@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. A Change's Way – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-keeping.html" title="Part IV. Keeping It">
+<link rel="prev" href="dev-upstream.html" title="Chapter 11. Following Upstream">
+<link rel="next" href="dev-release.html" title="Chapter 13. Releasing">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-keeping.html">Part IV. Keeping It</a></li><li><span aria-current="page">Chapter 12. A Change's Way</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-upstream.html" title="Chapter 11. Following Upstream"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-release.html" title="Chapter 13. Releasing"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>A Change's Way</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">12.1. </span>From the Reference's Function to the Port's</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop"><span class="label">12.2. </span>What Is Not Done Yet Is Said: the Stop</a></li>
+<li class="section"><a href="dev-change.html#dev-change-owes"><span class="label">12.3. </span>What a Change Owes</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.4. </span>The READMEs Are the Public Record</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.5. </span>The Licence Boundary</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.6. </span>What Is Public</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.7. </span>The Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-reference-order"><span class="label">12.8.1. </span>The port follows the reference's order and names, even where another form looks better</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop-said"><span class="label">12.8.2. </span>A stop is said, never returned as a value that already means something</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stage2-once"><span class="label">12.8.3. </span>Stage 1 while the change is made, stage 2 once before it is committed</a></li>
+<li class="section"><a href="dev-change.html#dev-change-no-code-out"><span class="label">12.8.4. </span>No code moves from tscaly into Scaly</a></li>
+<li class="section"><a href="dev-change.html#dev-change-spdx"><span class="label">12.8.5. </span>A source file of the port begins with its licence line</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme-true"><span class="label">12.8.6. </span>A README's sentence is changed by the change that makes it untrue, and its numbers carry their day</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public-tree"><span class="label">12.8.7. </span>The tree is public and English, and names no document that is not in it</a></li>
+<li class="section"><a href="dev-change.html#dev-change-one-line"><span class="label">12.8.8. </span>A commit is one line that says what the port does now</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>The chapters before this one say how the port is built and
+    how it is measured. This one follows a single change from its
+    beginning to its commit: where it starts (in the reference, not
+    in the port), how the reference's code becomes the port's, what
+    is done about a thing that is not ported yet, which instruments
+    the change must pass, and what it leaves in the public record --
+    the READMEs, the licence marks, the commit's line.</p>
+<section id="dev-change-way" class="section">
+<h2 class="title"><span class="label">12.1. </span>From the Reference's Function to the Port's</h2>
+<p class="para"><span id="dev-change-way-indexterm-1" class="indexterm"></span>A change to the compiler begins with a function of the
+      reference. The reference is in the submodule
+      (<a class="xref" href="dev-upstream.html">Chapter 11</a>), and it is read there, in
+      place: the function, the functions it calls, and the comments
+      over them, which are part of what is ported. The port is a
+      translation, line by line. It is not a second design: where
+      the reference tests three conditions in an order, the port
+      tests the same three in that order, even where another order
+      looks tidier, because the order is often the behaviour -- which
+      of two diagnostics is reported, which node is reached
+      first.</p>
+<p class="para"><span id="dev-change-way-indexterm-2" class="indexterm"></span>The function keeps its name, in the spelling the port uses:
+      words in lower case with underscores. The reference's</p>
+<pre class="programlisting">
+<code class="language-go"><span class="k">func</span> (c *Checker) checkExpression(node *ast.Node) *Type {
+	<span class="k">return</span> c.checkExpressionEx(node, CheckModeNormal)
+}</code></pre>
+<p class="para">is, in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>,</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; checkExpression, whole. The only mode any caller in this port passes.</span>
+<span class="k">procedure</span> check_expression(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> node: ref[AstNode]) <span class="k">returns</span> ref[Type]?
+    <span class="n">this</span>.check_expression_ex(node, CheckModeNormal)</code></pre>
+<p class="para">The comment names the reference's function and says how
+      much of it is there. That is not a courtesy. The instruments
+      that say how far the port is find a function of the reference
+      by its name written this way
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code>,
+      <a class="xref" href="dev-testing.html#dev-testing-work-list">Section 3.15</a>), and a person who
+      reads the port with the reference beside it finds the
+      counterpart by searching for one word. A function of the
+      reference lies in the module that stands for its package:
+      which module that is, and which package of the three, is in
+      <a class="xref" href="dev-overview.html">Chapter 1</a>.</p>
+<p class="para">How each thing of Go is written in Scaly -- an interface, a
+      slice, a map, several results, a closure, a
+      <code class="code">defer</code> -- is decided once and written down, with
+      the reason, in <a class="xref" href="dev-port.html">Chapter 4</a>; what the memory
+      model asks of a ported function is in
+      <a class="xref" href="dev-memory.html">Chapter 5</a>, and the ways a correct-looking
+      translation goes wrong in <a class="xref" href="dev-traps.html">Chapter 6</a>. A change
+      uses those decisions. Where it meets a construct of Go none of
+      them covers, the decision it takes is a new entry there, in
+      the same change.</p>
+<p class="para">Some files of the port are not written by hand at all: the
+      tables of kinds, flags, keywords, diagnostics, options and
+      Unicode ranges are written by generators from the reference's
+      sources. A change to one of those is a change to its
+      generator (<a class="xref" href="dev-upstream.html#dev-upstream-generators">Section 11.4</a>,
+      <a class="xref" href="dev-upstream.html#dev-upstream-generated">Section 11.7.3</a>).</p>
+</section>
+<section id="dev-change-stop" class="section">
+<h2 class="title"><span class="label">12.2. </span>What Is Not Done Yet Is Said: the Stop</h2>
+<p class="para"><span id="dev-change-stop-indexterm-1" class="indexterm"></span><span id="dev-change-stop-indexterm-2" class="indexterm"></span>A function of a compiler calls many others, and a change
+      does not port all of them. Where the port comes to a call, a
+      branch or a kind of node whose code is not there yet, it does
+      not guess and does not skip. It says a
+      <dfn class="firstterm">stop</dfn>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.record_unported(<span class="s">"get-base-types-no-symbol"</span>, <span class="n">0</span>)</code></pre>
+<p class="para">The first argument is a tag, a name for the place in lower
+      case with hyphens, often that of the reference's function
+      that is missing there. The second is a detail, a number
+      that tells arrivals at the same place apart: the kind of the
+      node, the flags of the type. The binder, the checker, the
+      printer and the emitter each have a
+      <code class="function">record_<wbr>unported</code>; the parser says its
+      own with the position at which it stopped, and the programs
+      print it in the same form.</p>
+<p class="para">What a stop does, in the checker
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>):
+      it counts, it appends the event to a log, and the first stop
+      of a file is kept apart. The walk goes on behind it. When the
+      file is done, a program that found a stop recorded prints the
+      line</p>
+<pre class="programlisting">
+<code class="language-sh">UNPORTED <var class="replaceable">number</var> <var class="replaceable">tag</var> <var class="replaceable">detail</var></code></pre>
+<p class="para">and the unit is neither matched nor failed on that
+      yardstick (<a class="xref" href="dev-testing.html#dev-testing-outcomes">Section 3.5</a>). The kept
+      first stop is what the line shows; the log of all of them is
+      what <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>frontier.sh</code>
+      read.</p>
+<p class="para">So "said stop" and <code class="literal">UNPORTED</code> are one
+      thing seen from two sides: the stop is what the port's code
+      says at the place, <code class="literal">UNPORTED</code> is how the
+      suite counts a unit that reached it. A change that ports the
+      missing code takes the stop out, and the units that stopped
+      there go on to the next stop or to a comparison. A stop that
+      no unit of the corpus reaches costs nothing and stays where
+      the reference has code the port has not: it is the record
+      that the port knows about that code.</p>
+<p class="para">A stop carries a note, the comment over it, that says why
+      the code is not there: which function is missing, or why the
+      branch cannot be reached yet. Such a note is an argument, and
+      its premises are facts about other parts of the port that
+      change. <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>expiredstops.py</code>
+      reads the notes for the one premise a program can check -- a
+      function named as missing that is there by now -- and lists
+      them to be read again.</p>
+</section>
+<section id="dev-change-owes" class="section">
+<h2 class="title"><span class="label">12.3. </span>What a Change Owes</h2>
+<p class="para"><span id="dev-change-owes-indexterm-1" class="indexterm"></span>Every change to the port's sources is held against the
+      reference before it is committed. The first row of this table
+      is the rule of this project for every change. The other rows
+      are no rule written down anywhere else: they are derived here
+      from what each instrument can see and the first row cannot,
+      as <a class="xref" href="dev-testing.html">Chapter 3</a> says it of each.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What was changed</th>
+<th class="entry" scope="col">What is run</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">anything in the three packages</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> at stage 1, again and again while the change is made, until it ends with <code class="literal">OK</code>; then <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> on that run; then stage 2 once, before the commit</td>
+</tr>
+<tr class="row"><td class="entry">the transformers, the printer, the emitter; how options reach them; how the files of a program are found</td>
+<td class="entry">also <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> and <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code>, after the run of stage 2</td>
+</tr>
+<tr class="row"><td class="entry">the command line, the build of several projects, watching, incremental state</td>
+<td class="entry">also <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code></td>
+</tr>
+<tr class="row"><td class="entry">how a <code class="filename made">tsconfig.json</code> is read</td>
+<td class="entry">also <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code></td>
+</tr>
+<tr class="row"><td class="entry">paths; numbers and their text; the operators on numbers; the name of a literal type; the hash</td>
+<td class="entry">the cross-check of that function (<a class="xref" href="dev-testing.html#dev-testing-cross-checks">Section 3.12</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a generator</td>
+<td class="entry">the generator, and a look at what it wrote differently; then as for the package the file is in</td>
+</tr>
+<tr class="row"><td class="entry">an instrument of the suite</td>
+<td class="entry">what shows that the instrument can fail (<a class="xref" href="dev-testing.html#dev-testing-refuter">Section 3.16.9</a>), and a comparison of its output with what it gave before</td>
+</tr>
+<tr class="row"><td class="entry">the oracle's sources</td>
+<td class="entry">the oracle's own checks (<a class="xref" href="dev-testing.html#dev-testing-instruments">Section 3.13</a>); the runner builds the oracle again by itself, because its stamp moved</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The first row is the one that matters every day, and its
+      order has a reason. Stage 1 is the stage that is run again
+      after every edit; it holds the fixtures written for what the
+      port was taught. The diagnostics check costs less than a second on
+      the store that run left and sees what the yardstick cannot
+      while a unit is still unported. Stage 2 is run once, when stage 1 is
+      green, and before anything else is built on the tree: it has
+      about ten times the cases, and what it finds is found while
+      the change that caused it is still the only one.</p>
+<p class="para">What "passes" means is a comparison of two runs, not a
+      green word alone. A change is expected to move verdicts in one
+      direction: units leave <code class="literal">UNPORTED</code> or
+      <code class="literal">FAIL</code> for <code class="literal">MATCH</code>. A unit
+      that leaves <code class="literal">MATCH</code> is a fault of the change
+      even if the totals rose. The runner keeps the verdicts of the
+      run before, and those of the last whole run of stage 2, for
+      exactly this
+      (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py transitions packages/tscaly/tests/out/verdicts-stage2.txt</code></pre>
+<p class="para">A change that comes with a new comparison -- a further
+      artifact, a new cross-check, a new program against baselines
+      -- brings the control that shows the comparison can fail
+      (<a class="xref" href="dev-testing.html#dev-testing-refuter">Section 3.16.9</a>), and enters a new
+      yardstick in every place that lists them
+      (<a class="xref" href="dev-testing.html#dev-testing-columns">Section 3.16.5</a>). A change that mends
+      a fault found through a case of the reference's corpus brings
+      a fixture for it
+      (<a class="xref" href="dev-testing.html#dev-testing-fixture-own">Section 3.16.8</a>).</p>
+</section>
+<section id="dev-change-readme" class="section">
+<h2 class="title"><span class="label">12.4. </span>The READMEs Are the Public Record</h2>
+<p class="para"><span id="dev-change-readme-indexterm-1" class="indexterm"></span>The READMEs say to somebody who has only the repository what
+      the port is. A change that makes one of their sentences untrue
+      owes the correction.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">README.md</code></dt>
+<dd class="listitem"><p class="para">What is ported and what is not, in one sentence
+            each; how the compiler is built, with the time and the
+            memory that takes; how the suite is run, with what it
+            needs and which yardsticks it has; where the
+            measurements are. A change that ports a further part of
+            the compiler or adds a yardstick changes a sentence
+            here. The name of the version directory of the package
+            <code class="literal">tscaly</code> is changed by
+            the script that begins a version, which rewrites every
+            mention of the old one in the tree
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code>,
+            <a class="xref" href="dev-release.html">Chapter 13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>README.md</code><span id="dev-change-readme-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The origin: the upstream repository, the pinned
+            commit with its tag and date, the upstream licence. The
+            statement of changes. Why the port exists. The layout of
+            the three packages. The submodule and its two purposes.
+            The licence boundary.
+            <code class="filename">packages/<wbr>tsbase/<wbr>README.md</code> and
+            <code class="filename">packages/<wbr>tsdriver/<wbr>README.md</code> point
+            here.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code><span id="dev-change-readme-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The measurements: a real project checked by the
+            original compiler, by the reference and by the port, with
+            the commands that measure, and what was measured under a
+            heading that carries the day.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-change-readme-indexterm-4" class="indexterm"></span>A number in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> is
+      a measurement, and it is written as one: with the day it was
+      taken, the versions of what was measured and of the Scaly
+      compiler that built the port, the machine, and the command.
+      (The few numbers of the other two READMEs -- how long a build
+      takes and what memory it needs, how large the submodules are
+      -- are round figures without a day.) When it is measured again
+      the new figures replace the old; a table of old and new side
+      by side is not kept, because the old ones were measured on
+      another tree. A count of the suite -- how many units, how many
+      matched -- is not in a README at all: it is printed by the
+      command the README shows, and it moves with every fixture
+      (<a class="xref" href="user-conformance.html">Chapter 6, “How Its Answers Compare with the Original's” in <cite>User's Guide</cite></a> says how to read it).</p>
+</section>
+<section id="dev-change-licence" class="section">
+<h2 class="title"><span class="label">12.5. </span>The Licence Boundary</h2>
+<p class="para"><span id="dev-change-licence-indexterm-1" class="indexterm"></span><span id="dev-change-licence-indexterm-2" class="indexterm"></span>tscaly is under the Apache License 2.0, because the compiler
+      it is made from is. Scaly -- compiler, runtime, standard
+      library -- is under the MIT licence and lives in a repository
+      of its own. The two meet in every ported file, which is a work
+      derived from Microsoft's and uses Scaly's library.
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> has the one
+      rule that follows:</p>
+<blockquote class="blockquote">
+<p class="para">No code moves out of tscaly into Scaly's compiler,
+        runtime or standard library. Concepts and ideas yes; literal
+        code no.</p>
+</blockquote>
+<p class="para">The direction is the point. Code under the MIT licence may
+      be used in a work under the Apache licence; that way is open
+      and is what every ported file does. The other way is the risk,
+      and it is taken by accident: while porting, a small helper --
+      a routine over strings, a set of bits, a table that grows --
+      looks like something the standard library should have. Lifted
+      over as it is, it would put a piece of a work derived from
+      Microsoft's into the standard library, and change the terms of
+      that piece without anybody having decided to. A helper that
+      does belong in the library is written there anew, from what it
+      should do, not from the file here.</p>
+<p class="para">What marks a file as part of the derived work:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-change-licence-indexterm-3" class="indexterm"></span>Every source file of the port begins with the line
+          <code class="literal">; SPDX<span class="nb">-L</span>icense-<wbr>Identifier: Apache<span class="nb">-2</span>.0</code>.
+          The oracle's programs and nearly all scripts of the suite
+          and the tools carry the same identifier in a comment of
+          their own language, in their first lines. A new file gets
+          the line before it gets anything else.</p>
+</li>
+<li class="listitem"><p class="para">The statement of changes in
+          <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> is made for
+          all files together: every file is modified with respect to
+          its upstream counterpart, none is a copy, and the port
+          changes the language, the memory model and the dispatch.
+          Files carry no logs of their own changes.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code> names
+          the work the port is derived from, with its commit, and
+          carries upstream's notices on. Each of the three packages
+          has the licence and the notice beside it
+          (<code class="filename">packages/<wbr>tsbase/<wbr>NOTICE.txt</code>,
+          <code class="filename">packages/<wbr>tsdriver/<wbr>NOTICE.txt</code>), so
+          that a package taken alone still has them.</p>
+</li>
+<li class="listitem"><p class="para">Nothing of the reference is copied into the
+          repository: not a source file, not a case, not a baseline
+          (<a class="xref" href="dev-upstream.html">Chapter 11</a>). The reference is there
+          as a submodule and is read where it lies.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">12.6. </span>What Is Public</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>The repository is public, all of it and all of its history.
+      What it holds is the port, its suite, its tools, the READMEs
+      with the licence and notice files, and these books; its text
+      is English. It does not hold working notes: no journal of how
+      a thing was found, no plan of what comes next, no record of a
+      working session. What a later reader needs of such a note --
+      the reason for a decision, the trap behind a rule -- is
+      written where that reader will look for it: as the comment
+      over the code it explains, or as a section of the Developer's
+      Guide (<a class="xref" href="dev-books.html">Chapter 14</a>).</p>
+<p class="para">A reader of the sources and of the suite's scripts meets
+      marks of the form <code class="literal">§3.5v</code> in many comments.
+      They refer to sections of notes that are not part of this
+      repository, and a few comments and two fixtures name such a
+      document by the name of its file. Read such a mark as "there
+      was a longer argument";
+      what the comment needs to say it says itself, and the rules
+      that came out of those arguments are in these books. A new
+      comment carries no such mark, and names no document that is
+      not in the tree.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">12.7. </span>The Commit</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>A commit of this repository is one line and no body. The
+      line is short -- fifty characters is the measure, and all but
+      a handful of the history's lines are within it -- and it says
+      what was done, as a plain sentence in the imperative or as a statement
+      of what is now true, in the words of the port and not of the
+      working day:</p>
+<pre class="programlisting">
+<code class="language-sh">Fix a lost assignment <span class="k">in</span> the printer
+Check files on a pool of checkers
+Cache tscaly reference oracle answers
+Runner: build the <span class="k">test</span> programs side by side
+Bench: measured again with Scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">15</span>
+README: how to get the stage-<span class="n">2</span> corpus</code></pre>
+<p class="para">Where the change is to one of the things around the port
+      and not to the port, the line begins with that thing and a
+      colon: <code class="literal">Runner:</code>, <code class="literal">Bench:</code>,
+      <code class="literal">README:</code>, <code class="literal">Tests:</code>,
+      <code class="literal">tools:</code>, or the name of a program
+      (<code class="literal">tscaly_dump:</code>). A few lines name a part of
+      the port the same way (<code class="literal">Checker:</code>,
+      <code class="literal">Printer:</code>). A release shows in the
+      history as a line that publishes a version and a line that
+      begins the next (<a class="xref" href="dev-release.html">Chapter 13</a>).</p>
+<p class="para">The lines of the history's first weeks carry the number
+      of the step of the port they belong to (<code class="literal">Port the
+      TypeScript class parser, slice 6</code>); about a fifth of
+      all lines do. The later ones do not, and a new line has none:
+      no number of a step, no name of a note, and no account of how
+      the fault was found; what must be known about the change later
+      is in the code's comment. Nor does a commit get a line under
+      its first; the one commit of the history that has such a line
+      is no model.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">12.8. </span>What Must Hold</h2>
+<section id="dev-change-reference-order" class="section">
+<h3 class="title"><span class="label">12.8.1. </span>The port follows the reference's order and names, even where another form looks better</h3>
+<p class="para">A ported function has the reference's name in the port's
+        spelling, does what the reference's does in the same order,
+        and has a comment that names its original. Two things depend
+        on it. The suite compares outputs in which order shows: the
+        order of the children of a node, the order in which the
+        nodes of the flow graph are reached and so numbered, the
+        number of a symbol where it is part of a name. A port that
+        does the same things in another order differs on the
+        yardsticks at places far from the cause. And the port is
+        followed forward: when the pin moves
+        (<a class="xref" href="dev-upstream.html">Chapter 11</a>), a change of the
+        reference's function is carried over by reading the two side
+        by side, which works only while the two have the same
+        shape.</p>
+<p class="para">Where the port must differ -- regions in place of the
+        garbage collector, sum types and pattern matching in place
+        of interface dispatch, as
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> states the
+        change, and what stands in for goroutines
+        (<a class="xref" href="dev-port.html">Chapter 4</a>, <a class="xref" href="dev-memory.html">Chapter 5</a>) --
+        the difference is one of the written decisions, and the
+        comment says which. A difference in what the port
+        <em class="emphasis">answers</em> is not a matter of style at
+        all: it is a failure of a yardstick, or an entry of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> with
+        the word <code class="literal">DIVERGENCE:</code> and its argument
+        (<a class="xref" href="dev-testing.html#dev-testing-accepted">Section 3.16.4</a>).</p>
+</section>
+<section id="dev-change-stop-said" class="section">
+<h3 class="title"><span class="label">12.8.2. </span>A stop is said, never returned as a value that already means something</h3>
+<p class="para">The place where code is missing calls
+        <code class="function">record_<wbr>unported</code>. It does not return
+        null, false, an empty list or the "any" type in the hope
+        that the caller will cope. Each of those is an ordinary
+        answer of some function of the reference -- null is "there
+        is no such namespace", an empty list is "no members" -- and
+        a caller that gets it goes on as the reference would on that
+        answer, and reports what the reference never reports. The
+        unit then fails, or, worse, matches on today's corpus.</p>
+<p class="para">The same holds for a guard written around a missing
+        part: a guard that returns the value the function would
+        return anyway changes nothing and says nothing. And a stop
+        is said where the missing thing could change the output, not
+        only where it would crash: an omission that can change what
+        is printed is exactly what a stop is for
+        (<a class="xref" href="dev-testing.html#dev-testing-unported">Section 3.16.3</a>).</p>
+<p class="para">What holds a part of it:
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code>,
+        whose check is that a unit's first logged stop is the tag of
+        its <code class="literal">UNPORTED</code> line and that a unit without
+        a stop has none; and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
+        which speaks on a unit that stopped, and catches the
+        diagnostic a wrong "nothing there" made the port invent.
+        No instrument sees a missing branch that returned an
+        ordinary value and changed no output of the corpus; that one
+        is found by reading the port with the reference beside
+        it.</p>
+</section>
+<section id="dev-change-stage2-once" class="section">
+<h3 class="title"><span class="label">12.8.3. </span>Stage 1 while the change is made, stage 2 once before it is committed</h3>
+<p class="para">A change is not committed on the first stage alone. The
+        first stage is small on purpose; the constructs that a few
+        of many thousand cases reach are not in it, and a change
+        that is green there and wrong on such a construct is found
+        by the second stage or by nobody. Nor is the second stage
+        run after every edit: it takes several times as long, and
+        whoever waits for it at every edit stops reading the
+        result. Once, when the first is green,
+        before the commit and before the next change starts.</p>
+<p class="para">The run of stage 2 is also the one whose verdicts are
+        kept for the comparison with the next
+        (<code class="filename made">verdicts-<wbr>stage2.txt</code>). A
+        commit made without it leaves the next change without the
+        list it is to be held against.</p>
+</section>
+<section id="dev-change-no-code-out" class="section">
+<h3 class="title"><span class="label">12.8.4. </span>No code moves from tscaly into Scaly</h3>
+<p class="para"><span id="dev-change-no-code-out-indexterm-1" class="indexterm"></span>The rule of <a class="xref" href="dev-change.html#dev-change-licence">Section 12.5</a>, as a
+        thing to do: a helper written here stays here. If the
+        standard library should have it, it is written again there
+        from its specification, without this repository's file open,
+        and the commit there says so. What goes wrong otherwise is
+        not a failing test -- nothing fails -- but a piece of
+        Apache-licensed, derived work inside a library that says it
+        is MIT. No script of this repository can see into the other;
+        the rule is kept by whoever makes the change.</p>
+</section>
+<section id="dev-change-spdx" class="section">
+<h3 class="title"><span class="label">12.8.5. </span>A source file of the port begins with its licence line</h3>
+<p class="para">The first line of every <code class="literal">.scaly</code> file
+        under the three packages is
+        <code class="literal">; SPDX<span class="nb">-L</span>icense-<wbr>Identifier: Apache<span class="nb">-2</span>.0</code>,
+        and the statement of changes in
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> rests on that
+        sentence being true of every file. One command says whether
+        it is; it prints the files that lack the line, and prints
+        nothing at the commit these books describe:</p>
+<pre class="programlisting">
+<code class="language-sh">git ls-files <span class="s">'*.scaly'</span> | <span class="k">while</span> <span class="k">read</span> f; <span class="k">do</span>
+  head -<span class="n">1</span> <span class="s">"$f"</span> | grep -q <span class="s">'^; SPDX-License-Identifier: Apache-2.0'</span> || <span class="k">echo</span> <span class="s">"$f"</span>
+<span class="k">done</span></code></pre>
+<p class="para">A file a generator writes gets the line from its
+        generator.</p>
+</section>
+<section id="dev-change-readme-true" class="section">
+<h3 class="title"><span class="label">12.8.6. </span>A README's sentence is changed by the change that makes it untrue, and its numbers carry their day</h3>
+<p class="para">The READMEs are short, and each of their sentences is a
+        claim somebody will act on: that a part is ported, that the
+        sources lie in a directory, that the suite has these
+        yardsticks, that a build takes so long. A change that makes
+        one of them false changes it, in the same commit; a sentence
+        left behind is found by the next person who trusts it. No
+        test holds a README, so the places that go stale are the
+        ones to look at: the name of the version directory in the
+        layout of <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>;
+        the list of yardsticks; the pinned commit and its tag, which
+        stand in more than one file
+        (<a class="xref" href="dev-upstream.html#dev-upstream-places">Section 11.6.1</a>).</p>
+<p class="para">A measured number is replaced, with its day, versions
+        and command, when it is measured again, and not otherwise
+        touched. A number without its day is taken for today's.</p>
+</section>
+<section id="dev-change-public-tree" class="section">
+<h3 class="title"><span class="label">12.8.7. </span>The tree is public and English, and names no document that is not in it</h3>
+<p class="para">No working note, no plan and no record of a session is
+        committed, and no new comment, fixture or commit names one;
+        the marks older comments carry
+        (<a class="xref" href="dev-change.html#dev-change-public">Section 12.6</a>) are what this rule
+        ends. The reason for a rule is
+        written with the rule. What goes wrong otherwise is small
+        each time and does not mend itself: a reader follows a
+        reference to a section of a document he cannot have, and
+        learns only that the argument exists.</p>
+</section>
+<section id="dev-change-one-line" class="section">
+<h3 class="title"><span class="label">12.8.8. </span>A commit is one line that says what the port does now</h3>
+<p class="para">One line, fifty characters as the measure, no body, no
+        number of a step, no trailing lines of any kind. The history is read as a list --
+        <b class="command">gi<span class="nb">t l</span>o<span class="nb">g --o</span>neline</b> is the changelog there
+        is -- and a line that says "more work on the checker" tells
+        that list nothing, where "Check affected files on the pool"
+        tells it what the compiler does from this commit on. What
+        does not fit a line belongs in a comment in the code, where
+        it is read by whoever changes that code next.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-upstream.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. Following Upstream</span></a><a rel="next" class="next" href="dev-release.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. Releasing</span></a></nav>
+</footer>
+</body>
+</html>

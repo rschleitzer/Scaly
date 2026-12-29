@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Building It – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What tscaly Is Made Of">
+<link rel="next" href="dev-testing.html" title="Chapter 3. The Golden-Master Suite">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Building It</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What tscaly Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Golden-Master Suite"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Building It</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.2. </span>How the Compiler Finds the Packages</a></li>
+<li class="section"><a href="dev-building.html#dev-building-exec"><span class="label">2.3. </span>The Compiler: One Command</a></li>
+<li class="section"><a href="dev-building.html#dev-building-yardsticks"><span class="label">2.4. </span>The Programs of the Suite: Built by Hand</a></li>
+<li class="section"><a href="dev-building.html#dev-building-cache"><span class="label">2.5. </span>What a Build Keeps: the Cache and the Interface</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack"><span class="label">2.6. </span>The Stack</a></li>
+<li class="section"><a href="dev-building.html#dev-building-memory"><span class="label">2.7. </span>Memory and Time</a></li>
+<li class="section"><a href="dev-building.html#dev-building-bench"><span class="label">2.8. </span>The Build for Measuring</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo"><span class="label">2.9. </span>A Build with a Profile</a></li>
+<li class="section"><a href="dev-building.html#dev-building-windows"><span class="label">2.10. </span>Windows</a></li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.11. </span>The Variables of a Build</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>The port builds with an installed Scaly, and names a compiler and its runtime together</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.12.2. </span>A build is started at the root of the repository</a></li>
+<li class="section"><a href="dev-building.html#dev-building-language"><span class="label">2.12.3. </span>The sources follow the language, and a toolchain is taken that reads them</a></li>
+<li class="section"><a href="dev-building.html#dev-building-interface-first"><span class="label">2.12.4. </span>A package's interface is written before the package above it is compiled</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack-first"><span class="label">2.12.5. </span>Whatever starts a program of the port raises the stack first</a></li>
+<li class="section"><a href="dev-building.html#dev-building-one-at-a-time"><span class="label">2.12.6. </span>One build at a time, and none beside a measurement</a></li>
+<li class="section"><a href="dev-building.html#dev-building-not-over"><span class="label">2.12.7. </span>A program is not built over one that is running</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo-named"><span class="label">2.12.8. </span>A profile is no part of the default build, and a number made with one says so</a></li>
+<li class="section"><a href="dev-building.html#dev-building-nothing-committed"><span class="label">2.12.9. </span>Nothing a build makes is committed</a></li>
+<li class="section"><a href="dev-building.html#dev-building-gates"><span class="label">2.12.10. </span>The runner reads the sources for two things no yardstick sees</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.13. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>tscaly needs no build script for the compiler: one
+    command of the Scaly tool builds it, and
+    <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a> shows that command at work. This
+    chapter is for whoever changes the port. It says what a build
+    needs, how the compiler finds the three packages, how the programs
+    of the suite are built -- differently from the compiler --, what a
+    build keeps so that the next one is shorter, and what a large
+    program asks of the stack and of the machine's memory.</p>
+<section id="dev-building-needs" class="section">
+<h2 class="title"><span class="label">2.1. </span>What a Build Needs</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly, installed</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>The tool <b class="command">scaly</b> and the compiler
+            <b class="command">scalyc</b> beside it, from
+            <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>, on the
+            <code class="envar">PATH</code>. The sources declare the standard
+            library as <code class="literal">package scaly 0.2.0</code> and name
+            no version of the toolchain; a toolchain is new enough when
+            it brings that line of the standard library and reads the
+            language as the sources write it
+            (<a class="xref" href="dev-building.html#dev-building-language">Section 2.12.3</a>). An installation
+            brings the runtime the programs are linked with,
+            <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, and uses
+            the C compiler of the machine to link.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">For the suite: the submodule, Go, python3, clang</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-2" class="indexterm"></span>The compiler builds without any of them. The suite
+            needs the reference in its place
+            (<code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o</code>),
+            a Go toolchain to build the programs that ask the reference
+            -- <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> ends
+            with "no Go toolchain on PATH (the reference needs go
+            1.26)" where there is none --, <b class="command">python3</b>
+            for the harness, and <b class="command">clang</b> by that name,
+            with which the scripts link the port's programs themselves
+            (<a class="xref" href="dev-building.html#dev-building-yardsticks">Section 2.4</a>). The generators
+            of <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> are scripts
+            in Python too, and read the submodule -- all but
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>,
+            whose head says that it asks the Go toolchain
+            instead.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">For a build with a profile: llvm-profdata</dt>
+<dd class="listitem"><p class="para">Of the LLVM the toolchain is built on
+            (<a class="xref" href="dev-building.html#dev-building-pgo">Section 2.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Memory</dt>
+<dd class="listitem"><p class="para">Several gigabytes for one build of the compiler
+            (<a class="xref" href="dev-building.html#dev-building-memory">Section 2.7</a>): the package
+            <code class="literal">tscaly</code> is compiled by one process as a
+            whole.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-building-packages" class="section">
+<h2 class="title"><span class="label">2.2. </span>How the Compiler Finds the Packages</h2>
+<p class="para"><span id="dev-building-packages-indexterm-1" class="indexterm"></span><span id="dev-building-packages-indexterm-2" class="indexterm"></span>A file of Scaly says which packages it uses, with a
+      version each, and the compiler looks for a package's root file at
+      <code class="filename made">packages/<wbr><var class="replaceable">name</var>/<wbr><var class="replaceable">version</var>/<wbr><var class="replaceable">name</var><wbr>.scaly</code>:
+      first in the installation, then under the directory it was
+      started in. That is the whole of the configuration: no file
+      lists the packages of the port for the compiler. What the sources of the
+      port declare, all root files and programs together:</p>
+<pre class="programlisting">
+<code class="language-sh">cat ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*.scaly | grep <span class="s">'^package '</span> | sort | uniq</code></pre>
+<pre class="screen">
+package scaly 0.2.0
+package tsbase 0.1.0
+package tscaly 0.2.0
+package tsdriver 0.1.0</pre>
+<p class="para">The first is the standard library, which the installation
+      has; the other three are found in
+      <code class="filename">packages/</code> of the repository. A package
+      declares what it is built over itself, so the chain is in the
+      root files -- the top one's:</p>
+<pre class="programlisting">
+<code class="language-sh">grep <span class="s">'^package '</span> ../../../packages/tsdriver/[<span class="n">0</span>-<span class="n">9</span>]*/tsdriver.scaly</code></pre>
+<pre class="screen">
+package scaly 0.2.0
+package tsbase 0.1.0
+package tscaly 0.2.0</pre>
+<p class="para">A program declares what it names:
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> and
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code> all
+      four, the other eleven programs the lower three.</p>
+<p class="para"><span id="dev-building-packages-indexterm-3" class="indexterm"></span>A declared version is a minimum within its line -- below
+      1.0 a line is one second number --, and the compiler takes the
+      highest version of that line it finds. So
+      <code class="literal">package scaly 0.2.0</code> is met by an installation
+      whose standard library is 0.2.1, and would not be met by one
+      that has 0.1 or 0.3 alone. The Scaly language book has the rules
+      in full, in its chapter on modules and packages; what they mean
+      for the versions of the port's own packages is in
+      <a class="xref" href="dev-release.html">Chapter 13</a>.</p>
+<p class="para">Because the port's packages are looked for under the
+      directory the compiler runs in, every build is started at the
+      root of the repository. Started elsewhere -- in the version
+      directory, say, with the program's file alone as the path --, the
+      tool says what it did not find and where it looked, and ends with
+      status 2 (the installation's directory is one machine's):</p>
+<pre class="screen">
+error: package not found: tsbase 0.1.0: <var class="replaceable">installation</var>/packages/tsbase/0.1.0/tsbase.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in
+error: package not found: tsdriver 0.1.0: <var class="replaceable">installation</var>/packages/tsdriver/0.1.0/tsdriver.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in
+error: package not found: tscaly 0.2.0: <var class="replaceable">installation</var>/packages/tscaly/0.2.0/tscaly.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in</pre>
+</section>
+<section id="dev-building-exec" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Compiler: One Command</h2>
+<p class="para"><span id="dev-building-exec-indexterm-1" class="indexterm"></span><span id="dev-building-exec-indexterm-2" class="indexterm"></span>At the root of the repository:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --release -o tscaly_exec</code></pre>
+<p class="para">The tool compiles the three packages, each once, and the
+      program, and links. With
+      <code class="option"><span class="nb">--r</span>elease</code> the program, the packages and the
+      runtime are optimized together as one module; that is the build
+      for use and for every measurement. Without it that step is left
+      out; the README of the measurement,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>, calls
+      this the debug build and says of it that the code of a large
+      package is generated in parts, by worker processes.</p>
+<p class="para">The command takes the file of any of the thirteen programs
+      (<a class="xref" href="dev-overview.html#dev-overview-programs">Section 1.6</a>); for these books only
+      the compiler was built with it. The suite does not build its
+      programs this way; the next section says how and why. One of the suite's
+      scripts expects a program no script builds:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> takes
+      the compiler at
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_exec</code>
+      unless its option <code class="option"><span class="nb">--b</span>inary</code> names another, and
+      that file is put there by the command above with that path
+      behind <code class="option"><span class="nb">-o</span></code>.</p>
+</section>
+<section id="dev-building-yardsticks" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Programs of the Suite: Built by Hand</h2>
+<p class="para"><span id="dev-building-yardsticks-indexterm-1" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-2" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-3" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-4" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-5" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> and the
+      scripts beside it call the compiler <b class="command">scalyc</b>
+      themselves, package by package, and link with
+      <b class="command">clang</b>. So seven programs share one compiled
+      copy of the packages, each program is a small object beside it,
+      and the scripts decide where every file lies: in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>.
+      Two files that every such script reads first say how.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> says
+      which compiler and which runtime: <code class="envar">SCALYC</code>, by
+      default the <b class="command">scalyc</b> on the
+      <code class="envar">PATH</code>, and <code class="envar">LIBSCALY</code>, by default
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> of the
+      installation that compiler belongs to -- found by following the
+      link on the <code class="envar">PATH</code> to the compiler itself and going
+      one directory up. Without a compiler it says "no scalyc on the
+      PATH: install Scaly (https://scaly.io) or set SCALYC" and the
+      script that read it ends with status 2.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> says
+      what the port is made of and in which order:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">package_root</code> <var class="replaceable">name</var></dt>
+<dd class="listitem"><p class="para">The root file of a package, with its version directory
+            asked of <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">build_<wbr>packages</code> <var class="replaceable">directory</var> <var class="replaceable">log</var></dt>
+<dd class="listitem"><p class="para">The three packages in the order of
+            <code class="literal">PORT_PACKAGES</code> -- <code class="literal">tsbase</code>,
+            <code class="literal">tscaly</code>, <code class="literal">tsdriver</code> --,
+            each to one object file
+            <code class="filename made"><var class="replaceable">directory</var>/<wbr><var class="replaceable">name</var>.o</code>
+            by <b class="command">scaly<span class="nb">c -c --n</span>o<span class="nb">-p</span>relude</b>; and before a
+            package is compiled, for the two below the top, its
+            interface written into the cache by <b class="command">scaly<span class="nb">c
+            --e</span>mit<span class="nb">-i</span>nterface</b>, for the packages above it to
+            read (<a class="xref" href="dev-building.html#dev-building-interface-first">Section 2.12.4</a>). It
+            ends at the first package that does not compile.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">package_<wbr>objects</code> <var class="replaceable">directory</var></dt>
+<dd class="listitem"><p class="para">The three objects in the order a link wants them, the
+            top one first.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A program is then two steps, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> runs the seven
+      of its yardsticks side by side:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="s">"$SCALYC"</span> -c -o <span class="s">"$OUT/$prog.o"</span> <span class="s">"$PKG/$(packages/tscaly/tools/version.sh)/$prog.scaly"</span>
+clang -o <span class="s">"$OUT/$prog$EXE"</span> <span class="s">"$OUT/$prog.o"</span> $(package_objects <span class="s">"$OUT"</span>) <span class="s">"$LIBSCALY"</span> <span class="e">$LINK_LIBS</span></code></pre>
+<p class="para">These builds are not optimized. That is right for the suite,
+      which compares answers, and wrong for a clock: the head of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> says a
+      time measured on such a program is several times too slow to
+      compare with the reference's.</p>
+<p class="para">The scripts of the five instruments that are not about a
+      file of TypeScript --
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code> -- build
+      the same way, each into a directory of its own under
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>: each
+      compiles the three packages again, the checker among them,
+      though its program is about numbers, paths, a hash or the names
+      of literal types.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code> build
+      nothing: they take the
+      <code class="filename made">tscaly_dump</code> a run of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> left.</p>
+<p class="para">Before it builds the port's side,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> reads the
+      sources of the three packages twice as text and refuses to go on
+      over two findings no comparison of answers would make
+      (<a class="xref" href="dev-building.html#dev-building-gates">Section 2.12.10</a>).</p>
+</section>
+<section id="dev-building-cache" class="section">
+<h2 class="title"><span class="label">2.5. </span>What a Build Keeps: the Cache and the Interface</h2>
+<p class="para"><span id="dev-building-cache-indexterm-1" class="indexterm"></span><span id="dev-building-cache-indexterm-2" class="indexterm"></span><span id="dev-building-cache-indexterm-3" class="indexterm"></span><b class="command">scal<span class="nb">y b</span>uild</b> writes nothing into the
+      repository but the program it was asked for. What it compiled it
+      keeps in the cache of the Scaly tool, the directory
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>cache</code> or the one
+      <code class="literal">SCALY_<wbr>CACHE</code> names. After the release build of the
+      compiler that directory holds, for each of the three
+      packages:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made"><var class="replaceable">name</var>-<var class="replaceable">version</var>-<wbr><var class="replaceable">key</var>.bc</code>, and a file <code class="filename made">.defs</code> of the same name</dt>
+<dd class="listitem"><p class="para">The compiled package -- <code class="filename made">tscaly-<wbr>0.2.0-<wbr><var class="replaceable">key</var>.bc</code>
+            for the middle one. A build without
+            <code class="option"><span class="nb">--r</span>elease</code> keeps a package as an object
+            file, <code class="filename made">.o</code>, in its
+            place -- for <code class="literal">tscaly</code> with more beside
+            it, <code class="filename made">.p1.o</code>,
+            <code class="filename made">.p2.o</code> and so on, the
+            parts its code was generated in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made"><var class="replaceable">name</var>-<var class="replaceable">version</var>-<wbr><var class="replaceable">key</var><wbr>.iface/</code></dt>
+<dd class="listitem"><p class="para">The package's interface: a tree of files shaped like
+            the package's own -- a root file, a file for each module
+            -- with the declarations and without the bodies. It is
+            what the compiler reads of a package when it compiles one
+            that uses it, in place of the sources.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">and for the program the file
+      <code class="filename made">tscaly_<wbr>exec-<wbr>program-<var class="replaceable">key</var>.o</code>.
+      The standard library lies there in the same way. A key is made
+      of what went into the entry, so an entry is never wrong, only no
+      longer asked for; the cache grows with every change, and
+      <b class="command">scal<span class="nb">y c</span>lean</b> empties it. The Scaly language
+      book says what a key covers.</p>
+<p class="para">This is what the three packages are for:
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> says that a
+      change to the checker does not compile the scanner and the
+      parser again, nor a change to the driver the checker. The README
+      of the measurement has the numbers of one machine: a build after
+      nothing changed, half a second; after one comment line was
+      added to the checker, almost the time of a build from nothing --
+      the whole package <code class="literal">tscaly</code> is compiled again,
+      and with <code class="option"><span class="nb">--r</span>elease</code> the whole program optimized
+      again. It also says, of the toolchain it measured with,
+      "<code class="literal">tsbase</code> and
+      <code class="literal">tsdriver</code> come from the cache,
+      <code class="literal">tsdriver</code> because it is keyed on the interface
+      of <code class="literal">tscaly</code>, which a change inside a body
+      leaves as it was". The build that repeated the experiment for
+      these books (<a class="xref" href="install-building.html#install-building-cache">Section 2.4, “The Cache, and a Second Build” in <cite>Installation</cite></a>) found
+      otherwise for the package above: after the comment line the
+      cache had new entries for <code class="literal">tscaly</code> and for
+      <code class="literal">tsdriver</code>, the interface of each among them,
+      and only <code class="literal">tsbase</code> came from it. What can be
+      relied on is the lower half of the README's sentence: a change
+      to a package does not compile the packages below it
+      again.</p>
+<p class="para">The interface is no file of the repository. The scripts that
+      build by hand ask for it in so many words,
+      <b class="command">scaly<span class="nb">c --e</span>mit<span class="nb">-i</span>nterface</b>, and it goes into the
+      cache like everything else.</p>
+</section>
+<section id="dev-building-stack" class="section">
+<h2 class="title"><span class="label">2.6. </span>The Stack</h2>
+<p class="para"><span id="dev-building-stack-indexterm-1" class="indexterm"></span><span id="dev-building-stack-indexterm-2" class="indexterm"></span>The port recurses where the reference does, and the
+      reference runs on Go's stacks, which grow. A program of the port
+      has the stack its process was given.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> says what that
+      costs: an expression of the corpus with 6 452 terms is some ten
+      frames a term through the printer, and at the usual 8 MB the
+      program ends with a fault -- a crash, which the suite then counts
+      against every yardstick of that file. So the scripts raise the
+      limit before they start anything:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span></code></pre>
+<p class="para">64 MB, the most macOS allows. The line stands in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, where every
+      program the runner starts inherits it, in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>, and
+      in <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+      before the build itself;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> raises the
+      same limit for its own process in Python. Whoever starts
+      <code class="filename made">tscaly_exec</code> by hand on a large
+      input types the line first
+      (<a class="xref" href="dev-building.html#dev-building-stack-first">Section 2.12.5</a>).</p>
+</section>
+<section id="dev-building-memory" class="section">
+<h2 class="title"><span class="label">2.7. </span>Memory and Time</h2>
+<p class="para"><span id="dev-building-memory-indexterm-1" class="indexterm"></span>The numbers of a build are one machine's on one day, and
+      this guide states none of its own.
+      <code class="filename">README.md</code> says "about 40 seconds and 5.5
+      GB". The README of the measurement has the table that sentence
+      is from, measured on 16 October 2026 with Scaly 0.2.15 on a
+      machine it describes: a release build 38.0 seconds and a largest
+      resident set of 5.5 GB, a build without
+      <code class="option"><span class="nb">--r</span>elease</code> 30.7 seconds and 5.7 GB. What a build
+      took with the toolchain of the day these books were written,
+      and the command that measures it, is in
+      <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a>; it needed more memory than
+      either README says.</p>
+<p class="para">What follows from the size does not depend on the day. A
+      build is one process that holds a whole package, and a release
+      build the whole program. Two builds at once need twice the
+      memory, and a build beside a measurement of the compiler on a
+      large project -- which the same README puts at more than 9 GB
+      for all of VS Code with four checkers -- can take a machine
+      into swapping, after which neither number means anything
+      (<a class="xref" href="dev-building.html#dev-building-one-at-a-time">Section 2.12.6</a>).</p>
+</section>
+<section id="dev-building-bench" class="section">
+<h2 class="title"><span class="label">2.8. </span>The Build for Measuring</h2>
+<p class="para"><span id="dev-building-bench-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+      is the release build with three things around it: it goes to
+      the root of the repository whatever directory it is started
+      from, it raises the stack, and it says how long the build
+      took.</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tools/bench/build.sh [out-binary] [scalyc-binary]</code></pre>
+<p class="para">Without arguments the program goes to
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_<wbr>exec_o2</code>
+      and the compiler is the <b class="command">scalyc</b> on the
+      <code class="envar">PATH</code>. The script needs the tool
+      <b class="command">scaly</b>, not the compiler: it takes the one
+      beside the compiler it was given, by the compiler's name without
+      its last letter, or the one <code class="envar">SCALY</code> names.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>
+      then runs a measurement under a limit of time and of memory
+      (<a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-building-pgo" class="section">
+<h2 class="title"><span class="label">2.9. </span>A Build with a Profile</h2>
+<p class="para"><span id="dev-building-pgo-indexterm-1" class="indexterm"></span><span id="dev-building-pgo-indexterm-2" class="indexterm"></span><span id="dev-building-pgo-indexterm-3" class="indexterm"></span>Profile-guided optimization is two switches of
+      <b class="command">scal<span class="nb">y b</span>uild</b> and a run between them: a build
+      that is instrumented, a run of that program over a workload,
+      which leaves a profile, and a build that is optimized with the
+      profile. The recipe is the last section of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>;
+      with a scenario of a project
+      (<a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a> says how one is made) and
+      directories of one's own it is:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --pgo-train -o bin/tscaly_pgogen
+LLVM_PROFILE_FILE=<span class="e">$PWD</span>/pgo/tscaly-%p.profraw bin/tscaly_pgogen --bench-batch project.scenario &#62; /dev/null
+llvm-profdata merge -o pgo/tscaly.profdata pgo/*.profraw
+scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --pgo pgo/tscaly.profdata -o bin/tscaly_pgo</code></pre>
+<p class="para">The instrumented program writes its profile where
+      <code class="envar">LLVM_PROFILE_FILE</code> says, and
+      <b class="command">llvm<span class="nb">-p</span>rofdata</b> must be that of the LLVM the
+      toolchain is built on -- the README names version 21, on macOS
+      Homebrew's <code class="literal">llvm@21</code>. The README says what the
+      three steps took on its machine, and that the training run uses
+      one checker. This guide did not run the recipe.</p>
+</section>
+<section id="dev-building-windows" class="section">
+<h2 class="title"><span class="label">2.10. </span>Windows</h2>
+<p class="para"><span id="dev-building-windows-indexterm-1" class="indexterm"></span>The scripts of the suite are written for a POSIX shell
+      and provide for one on Windows; what they say about it is all
+      this guide knows, and none of it was run for these books.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> takes the
+      runtime there as
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.lib</code>.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, where
+      <b class="command">unam<span class="nb">e -s</span></b> answers <code class="literal">MINGW</code>,
+      <code class="literal">MSYS</code> or <code class="literal">CYGWIN</code>, gives the
+      programs the ending <code class="filename made">.exe</code> and
+      links them with the socket library the runtime draws in and
+      without the mathematics library, which is part of the C runtime
+      there. A script named in <code class="envar">TSCALY_<wbr>WIN_ENV</code> is read
+      first: it sets what a developer's prompt sets, so that
+      <b class="command">clang</b> and its libraries are found.</p>
+<p class="para">The stack is the one thing that differs in kind. Windows has
+      no limit to raise before a program is started; the size is
+      written into the program when it is linked. So
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> links there
+      with a reserve of 64 MB, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> raises
+      nothing where the system is Windows. Two smaller provisions are
+      in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>: the
+      path of a program is normalized before it is started, because
+      a relative path written with forward slashes is not found there,
+      and the harness relies on the standard streams of a program of
+      Scaly being binary there, so that a pipe carries the bytes it
+      was given.</p>
+</section>
+<section id="dev-building-variables" class="section">
+<h2 class="title"><span class="label">2.11. </span>The Variables of a Build</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 30%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Read by</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALYC</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code></td>
+<td class="entry">The compiler the scripts of the suite call; else the <b class="command">scalyc</b> on the <code class="envar">PATH</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">LIBSCALY</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code></td>
+<td class="entry">The runtime the scripts link with; else that of the compiler's installation</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code></td>
+<td class="entry">The tool that builds; else the one beside the compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">TSCALY_<wbr>WIN_ENV</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code></td>
+<td class="entry">On Windows: a script that sets the environment of the C compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SCALY_<wbr>CACHE</code></td>
+<td class="entry">the Scaly tool</td>
+<td class="entry">The directory of the cache; else <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>cache</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">LLVM_PROFILE_FILE</code></td>
+<td class="entry">a program built with <code class="option"><span class="nb">--p</span>go<span class="nb">-t</span>rain</code></td>
+<td class="entry">Where it writes its profile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The variables a run of the suite reads are in
+      <a class="xref" href="dev-testing.html">Chapter 3</a>, those a run of the compiler reads
+      in <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.12. </span>What Must Hold</h2>
+<section id="dev-building-installed" class="section">
+<h3 class="title"><span class="label">2.12.1. </span>The port builds with an installed Scaly, and names a compiler and its runtime together</h3>
+<p class="para"><span id="dev-building-installed-indexterm-1" class="indexterm"></span>A reader who installed Scaly sets nothing: the tool is on
+        the <code class="envar">PATH</code>, and the scripts find the runtime from
+        the compiler's place. To build with a compiler from somewhere
+        else, <code class="envar">SCALYC</code> and <code class="envar">LIBSCALY</code> are
+        set both, as the head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> says.
+        With <code class="envar">SCALYC</code> alone the script looks for
+        <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> one directory
+        above the compiler; a compiler that lies in a build directory
+        has none there, and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> ends with
+        "runtime archive missing". Where it does find one, it is that
+        place's, and a program linked with a runtime of another
+        compiler than the one that compiled it is a program nobody
+        tested. <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> asks for
+        both before it builds: "no compiler at" and "runtime archive
+        missing" are the two lines.</p>
+</section>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.12.2. </span>A build is started at the root of the repository</h3>
+<p class="para"><span id="dev-building-root-indexterm-1" class="indexterm"></span>The compiler looks for the port's packages in
+        <code class="filename made">.<span class="nb">/p</span>ackages</code> of the directory
+        it runs in and nowhere else in the repository. The scripts
+        that build -- <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>,
+        the five checks,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> --
+        go to the root first, by their own path, so they may be called
+        from anywhere; a command typed by hand is typed at the root,
+        and the paths in it begin with
+        <code class="filename">packages/</code>. Elsewhere the build ends at
+        once with "package not found" for each of the port's packages
+        (<a class="xref" href="dev-building.html#dev-building-packages">Section 2.2</a> has the lines) --
+        nothing is built wrongly, so the only cost is the puzzle of a
+        message that names the installation.</p>
+</section>
+<section id="dev-building-language" class="section">
+<h3 class="title"><span class="label">2.12.3. </span>The sources follow the language, and a toolchain is taken that reads them</h3>
+<p class="para"><span id="dev-building-language-indexterm-1" class="indexterm"></span>Scaly changes, and the port is changed with it: the
+        public history has commits that do nothing else -- an
+        identifier renamed because it became a word of the language,
+        a way to write an assignment or a complement replaced by the
+        one the language has now, the line of the standard library
+        raised from 0.1 to 0.2. The tree therefore fits the toolchains
+        from some version on, and says nowhere which. What it does
+        say is the line of the standard library
+        (<code class="literal">package scaly 0.2.0</code>), and a toolchain that
+        has not that line does not find the package. A toolchain that
+        has it and is older than the newest of those commits may
+        still refuse the sources, and the tree cannot say which. The
+        history shows how such a change was made each time: the
+        sources follow in a commit of their own whose subject says
+        what the language changed. The repository states no rule
+        beyond that practice. These books add a consequence of their
+        own: <a class="xref" href="install-what.html">Chapter 1, “What Is Needed” in <cite>Installation</cite></a> names the version of Scaly
+        their commands were run with, and that sentence is true only
+        as long as it is raised with such a commit.</p>
+</section>
+<section id="dev-building-interface-first" class="section">
+<h3 class="title"><span class="label">2.12.4. </span>A package's interface is written before the package above it is compiled</h3>
+<p class="para"><span id="dev-building-interface-first-indexterm-1" class="indexterm"></span><b class="command">scal<span class="nb">y b</span>uild</b> does this by itself. A
+        script that calls <b class="command">scalyc</b> package by package
+        must do it in so many words, and
+        <code class="function">build_<wbr>packages</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> does:
+        <b class="command">scaly<span class="nb">c --e</span>mit<span class="nb">-i</span>nterface</b> for
+        <code class="literal">tsbase</code>, then for <code class="literal">tscaly</code>,
+        each before the compile of the next. The comment there has
+        the reason. Without an interface in the cache the compiler
+        reads a package it is to use from that package's sources, and
+        read so a package tells the compiler's checks less -- what a
+        routine's result reaches, for one -- than its interface does;
+        <code class="literal">tsdriver</code> was refused over that. A new
+        script that builds the port's programs sources
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> and
+        calls <code class="function">build_<wbr>packages</code>; it does not copy
+        the three compiler lines.</p>
+</section>
+<section id="dev-building-stack-first" class="section">
+<h3 class="title"><span class="label">2.12.5. </span>Whatever starts a program of the port raises the stack first</h3>
+<p class="para"><span id="dev-building-stack-first-indexterm-1" class="indexterm"></span>A new script that runs
+        <code class="filename made">tscaly_exec</code> or one of the
+        yardsticks' programs has the line <b class="command">ulimi<span class="nb">t -s
+        6</span>5520</b> before it, or is started only by a script that
+        has; a program in Python that starts them raises the limit of
+        its own process, as
+        <code class="function">stack_<wbr>wrapper</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> does.
+        Without it the port is right on every small file and ends with
+        a fault on a deeply nested one. That is not seen as what it
+        is: the runner counts a crashed program as an answer that
+        cannot be explained, for every yardstick of that file, and a
+        reader looks for a defect of the checker
+        (<a class="xref" href="dev-building.html#dev-building-stack">Section 2.6</a>). On Windows the same
+        is a matter of the link, and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> has it
+        there.</p>
+</section>
+<section id="dev-building-one-at-a-time" class="section">
+<h3 class="title"><span class="label">2.12.6. </span>One build at a time, and none beside a measurement</h3>
+<p class="para"><span id="dev-building-one-at-a-time-indexterm-1" class="indexterm"></span>The heads of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> and
+        of the measurement's README say it for their machine: never
+        build while a measurement runs, and never measure while a
+        build or a yardstick runs. The compiler takes gigabytes for
+        the package <code class="literal">tscaly</code>, a measurement of a
+        large project more, and a machine that swaps gives times that
+        are about its disk. The same follows for the scripts of the
+        five instruments, though no file says it of them: each
+        compiles the three packages itself
+        (<a class="xref" href="dev-building.html#dev-building-yardsticks">Section 2.4</a>), so two of them
+        side by side are two builds. No script
+        enforces this; <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>
+        limits one measurement's memory and ends it, which is the
+        other half.</p>
+</section>
+<section id="dev-building-not-over" class="section">
+<h3 class="title"><span class="label">2.12.7. </span>A program is not built over one that is running</h3>
+<p class="para"><span id="dev-building-not-over-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+        has the rule in its head: build to a path no running
+        measurement uses. On macOS a program that is written anew
+        while a process runs it loses its code signature, and the
+        system kills the process. A long run of the suite and a
+        measurement are both such processes, so a build while one of
+        them runs gets a name of its own behind
+        <code class="option"><span class="nb">-o</span></code>.</p>
+</section>
+<section id="dev-building-pgo-named" class="section">
+<h3 class="title"><span class="label">2.12.8. </span>A profile is no part of the default build, and a number made with one says so</h3>
+<p class="para"><span id="dev-building-pgo-named-indexterm-1" class="indexterm"></span>The build <code class="filename">README.md</code> shows, and the
+        one <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+        makes, has no profile. A program built with one is faster by
+        an amount that depends on what it was trained on, so a time
+        measured with it is another kind of number; the README of the
+        measurement keeps the two in rows of their own and ends:
+        "PGO stays out of the default build: name it whenever its
+        rows are quoted."</p>
+</section>
+<section id="dev-building-nothing-committed" class="section">
+<h3 class="title"><span class="label">2.12.9. </span>Nothing a build makes is committed</h3>
+<p class="para"><span id="dev-building-nothing-committed-indexterm-1" class="indexterm"></span><span id="dev-building-nothing-committed-indexterm-2" class="indexterm"></span>Not a program, not an object file, not the interface of
+        a package. What the scripts make lies in
+        <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>,
+        which <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code>
+        names; what the tool makes lies in its cache outside the
+        repository; a program built by hand at the root is the
+        builder's to keep out. The interface is the one that is
+        tempting: it is text, it reads like source, and a package's
+        version directory looks like its place. A committed interface
+        must be made again with every change to the sources and is
+        wrong the moment that is forgotten, while the one in the cache
+        is made by the build that needs it, under a key over the
+        sources it came from.</p>
+</section>
+<section id="dev-building-gates" class="section">
+<h3 class="title"><span class="label">2.12.10. </span>The runner reads the sources for two things no yardstick sees</h3>
+<p class="para"><span id="dev-building-gates-indexterm-1" class="indexterm"></span>Before
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> builds the
+        port's programs, it
+        ends with status 2 over either of two findings in the sources
+        of the three packages. The first: two modules that each
+        define a type of the same name at the top of the file. Such
+        a type's name carries no module in the compiled program, so
+        the two become one, and the code of one module reads the
+        fields of the other's layout; the comment in the script tells
+        what that did to the port once, silently. The script lists
+        every name that is defined twice. (The compiler reports such a
+        pair itself where both are laid out in one compilation and
+        their fields differ; the scan stays, because it asks about
+        the declaration: two types of one name in the port are a
+        mistake of porting also where their fields are alike.) The
+        second: a call that
+        prints to the standard error, <code class="function">scaly_eput</code>
+        and its kin, left in the sources from a search for a defect.
+        Every yardstick reads what a program writes to its standard
+        output and nothing reads the other stream, so such a line
+        passes every comparison. Both are scans of text and both are cheap. The answer to the
+        first is to rename one of the pair. The answer to the second
+        is to take the line out -- or, where a line to the standard
+        error is meant to stay, to put it behind a switch of the
+        environment and to exempt its file in the scan, with the
+        reason written there
+        (<a class="xref" href="dev-traps.html">Chapter 6</a>).</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.13. </span>The Tests That Hold It</h2>
+<p class="para">A build is held by being used. Every run of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> begins with
+      one: the packages through
+      <code class="function">build_<wbr>packages</code>, the seven programs, each
+      failure shown with the compiler's or the linker's own words and
+      status 2, the status of a run that measured nothing. The
+      release build of the compiler is held by every example of these
+      books, which are run with the program it makes. The two commands this chapter shows are examples too
+      (<a class="xref" href="dev-books.html">Chapter 14</a>). What no test holds: the build
+      with a profile, the build on Windows, and the rules about memory
+      and about a running program, which are rules for the one who
+      types.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What tscaly Is Made Of</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Golden-Master Suite</span></a></nav>
+</footer>
+</body>
+</html>

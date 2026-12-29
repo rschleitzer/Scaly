@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part IV. Keeping It – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-driver.html" title="Chapter 10. The Package tsdriver">
+<link rel="next" href="dev-upstream.html" title="Chapter 11. Following Upstream">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Part IV. Keeping It</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-driver.html" title="Chapter 10. The Package tsdriver"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-upstream.html" title="Chapter 11. Following Upstream"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="part-dev-keeping" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part IV. </span>Keeping It</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-upstream.html"><span class="label">Chapter 11. </span>Following Upstream</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-pin"><span class="label">11.1. </span>Which Commit Is Ported</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-submodule"><span class="label">11.2. </span>What the Submodule Is For</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-nested"><span class="label">11.3. </span>The Corpus Inside the Reference</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generators"><span class="label">11.4. </span>The Generators</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-tools"><span class="label">11.5. </span>Tools That Read the Port</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-newer"><span class="label">11.6. </span>Taking a Newer Commit</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must"><span class="label">11.7. </span>What Must Hold</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Chapter 12. </span>A Change's Way</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">12.1. </span>From the Reference's Function to the Port's</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop"><span class="label">12.2. </span>What Is Not Done Yet Is Said: the Stop</a></li>
+<li class="section"><a href="dev-change.html#dev-change-owes"><span class="label">12.3. </span>What a Change Owes</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.4. </span>The READMEs Are the Public Record</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.5. </span>The Licence Boundary</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.6. </span>What Is Public</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.7. </span>The Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.8. </span>What Must Hold</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-release.html"><span class="label">Chapter 13. </span>Releasing</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-what"><span class="label">13.1. </span>What a Release Is, and What Is Not There</a></li>
+<li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">13.2. </span>The Versions of the Three Packages</a></li>
+<li class="section"><a href="dev-release.html#dev-release-record"><span class="label">13.3. </span>The Record</a></li>
+<li class="section"><a href="dev-release.html#dev-release-history"><span class="label">13.4. </span>What the Releases So Far Consisted Of</a></li>
+<li class="section"><a href="dev-release.html#dev-release-next"><span class="label">13.5. </span>Beginning the Next Version</a></li>
+<li class="section"><a href="dev-release.html#dev-release-publishing"><span class="label">13.6. </span>Publishing</a></li>
+<li class="section"><a href="dev-release.html#dev-release-user"><span class="label">13.7. </span>What a Published Version Is for Somebody Who Uses the Package</a></li>
+<li class="section"><a href="dev-release.html#dev-release-must"><span class="label">13.8. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">13.9. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Chapter 14. </span>How These Books Are Made</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">14.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">14.2. </span>Chapters From Templates</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">14.3. </span>Examples That Run Again</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">14.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">14.5. </span>Setting the Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">14.6. </span>The Books' Copy of the Outfit</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">14.7. </span>A Set in Another Language</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">14.8. </span>Adding a Chapter</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">14.9. </span>What Must Hold</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-driver.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. The Package tsdriver</span></a><a rel="next" class="next" href="dev-upstream.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Following Upstream</span></a></nav>
+</footer>
+</body>
+</html>

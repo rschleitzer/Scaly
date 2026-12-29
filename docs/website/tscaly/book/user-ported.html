@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. What Is Ported and What Is Not – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-diagnostics.html" title="Chapter 4. Diagnostics">
+<link rel="next" href="user-conformance.html" title="Chapter 6. How Its Answers Compare with the Original's">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 5. What Is Ported and What Is Not</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-diagnostics.html" title="Chapter 4. Diagnostics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-conformance.html" title="Chapter 6. How Its Answers Compare with the Original's"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-ported" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>What Is Ported and What Is Not</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-ported.html#user-ported-program"><span class="label">5.1. </span>The Program Is a Replay, Not a <b class="command">tsc</b></a></li>
+<li class="section"><a href="user-ported.html#user-ported-packages"><span class="label">5.2. </span>The Reference's Packages and the Port's Files</a></li>
+<li class="section"><a href="user-ported.html#user-ported-stops"><span class="label">5.3. </span>Where the Port Says That It Stops</a><ol>
+<li class="section"><a href="user-ported.html#user-ported-stops-seen"><span class="label">5.3.1. </span>A Stop, Seen</a></li>
+<li class="section"><a href="user-ported.html#user-ported-stops-driver"><span class="label">5.3.2. </span>The Stops of the Driver</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-ported.html#user-ported-checker"><span class="label">5.4. </span>The Checker, Function by Function</a></li>
+<li class="section"><a href="user-ported.html#user-ported-transformers"><span class="label">5.5. </span>The Transformers, One by One</a></li>
+<li class="section"><a href="user-ported.html#user-ported-driver"><span class="label">5.6. </span>The Driver: Build, Watch, Incremental</a></li>
+<li class="section"><a href="user-ported.html#user-ported-absent"><span class="label">5.7. </span>What Has No File Here</a></li>
+<li class="section"><a href="user-ported.html#user-ported-messages"><span class="label">5.8. </span>The Texts of the Messages</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-ported-indexterm-1" class="indexterm"></span>The <code class="filename">README.md</code> of the repository says it in
+    two sentences: <span class="quote">“What is ported: scanner, parser, binder,
+    checker, the transformers, the emitter with declaration emit, and
+    the command-line driver. The language service is not.”</span> This
+    chapter makes the account behind those sentences, and makes it out
+    of things a reader can run again: the reference's packages held
+    against the port's files, the places where the port's own sources
+    say that they stop, the transformers one by one, the driver with
+    its build and watch modes, and the directories of the reference
+    that no file here corresponds to. Where a piece of evidence is
+    thin, the section says what was looked at and what was not.</p>
+<p class="para">The <dfn class="firstterm">reference</dfn> is microsoft/typescript-go
+    at the commit the port follows (<a class="xref" href="dev-upstream.html">Chapter 11, “Following Upstream” in <cite>Developer's Guide</cite></a>); it
+    is a submodule of this repository, at
+    <code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o</code>.
+    Several commands of this chapter read it and are run only where it
+    is there (<a class="xref" href="install-suite.html">Chapter 4, “Running the Suite” in <cite>Installation</cite></a> says how it is
+    fetched). All commands are run in a directory three levels below
+    the repository's root, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>ported/</code>
+    or one beside it, which is why their paths begin with
+    <code class="filename made">..<span class="nb">/.</span>.<span class="nb">/.</span>./</code>.</p>
+<section id="user-ported-program" class="section">
+<h2 class="title"><span class="label">5.1. </span>The Program Is a Replay, Not a <b class="command">tsc</b></h2>
+<p class="para"><span id="user-ported-program-indexterm-1" class="indexterm"></span>The first thing that is not here is a program that is
+      started like TypeScript's <b class="command">tsc</b>, with the names
+      of files on the machine. The one program the README builds,
+      <b class="command">tscaly_exec</b>, replays a scenarios file: a tree
+      of files that exists in its memory, and command lines run in that
+      tree (<a class="xref" href="user-intro.html">Chapter 1</a>, <a class="xref" href="install-first-run.html">Chapter 3, “A First Run” in <cite>Installation</cite></a>). The ported command line of
+      <b class="command">tsc</b> is inside it; the file system it works on
+      is the one the reference's own tests of the command line use, a
+      map of paths to texts with a clock that advances whenever it is
+      asked the time (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code>
+      says so at its head). Three consequences follow from that, and
+      each is by the code:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Nothing is written to the machine's disk. What a command
+          emits -- JavaScript, declaration files, source maps, a build
+          info -- lies in the tree the program prints after the step.</p>
+</li>
+<li class="listitem"><p class="para">A file of the machine is read only where a scenario names
+          it by its path (the lines <code class="literal">file</code> and
+          <code class="literal">file<span class="nb">-a</span>s</code> of a scenario), and then when its
+          text is first asked for.</p>
+</li>
+<li class="listitem"><p class="para"><span id="user-ported-program-indexterm-2" class="indexterm"></span><span id="user-ported-program-indexterm-3" class="indexterm"></span>The translated messages of <code class="option"><span class="nb">--l</span>ocale</code> are
+          not in the program. The reference embeds them; the port reads
+          the reference's own files,
+          <code class="filename made">internal/<wbr>diagnostics/<wbr>loc/<wbr><var class="replaceable">locale</var><wbr>.json.gz</code>
+          of the submodule, from the directory the environment variable
+          <code class="envar">TSCALY_<wbr>LOC_DIR</code> names, else from the
+          submodule's place below the current directory -- seen from
+          the repository's root or from
+          <code class="filename">packages/<wbr>tscaly/</code>. Started anywhere
+          else, a command line with a translated locale ends as a stop,
+          <code class="literal">locale-<wbr>messages</code> (<a class="xref" href="user-ported.html#user-ported-stops">Section 5.3</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-ported-packages" class="section">
+<h2 class="title"><span class="label">5.2. </span>The Reference's Packages and the Port's Files</h2>
+<p class="para"><span id="user-ported-packages-indexterm-1" class="indexterm"></span>The reference keeps its sources in the directories of
+      <code class="filename made">internal/</code>, a Go package each. The
+      port is three packages of Scaly:
+      <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code>,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> and
+      <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code>. Which file of the
+      port answers for which package of the reference is said by the
+      port's files themselves, in the comment each begins with. Such a
+      comment is as old as its file and some lag behind the code, so
+      the table takes a row from the comment and keeps it only where
+      the file was then seen to hold routines of that package: under
+      the reference's own names (<code class="code">fooBar</code> there,
+      <code class="code">foo_bar</code> here), or, where the port names them
+      otherwise, read at their place -- the number conversions of
+      <code class="filename made">internal/<wbr>jsnum</code> are the routines
+      <code class="function">jsnum_<wbr>from_<wbr>string</code>,
+      <code class="function">jsnum_<wbr>to_<wbr>string</code> and their kin, and the
+      declarations of the options are data a generator wrote.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Package of the reference</th>
+<th class="entry" scope="col">File of the port that names it at its head and
+              holds its routines</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>scanner</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>scanner<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>parser</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>parser<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal<span class="nb">/a</span>st</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>
+              (the tree) and
+              <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>
+              (the node factory and the node visitor, a generated file)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>jsnum</code>,
+              <code class="filename made">internal/<wbr>semver</code>,
+              <code class="filename made">internal/<wbr>tspath</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>jsnum<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>semver<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>binder</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>checker</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>module</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
+              (the module resolver, with the table of a program's files)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>modulespecifiers</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>printer</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>transformers</code>, and
+              of <code class="filename made">internal/<wbr>compiler/<wbr>emitter.go</code>
+              the emit of a JavaScript file and of a declaration
+              file</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>
+              (its head names the JavaScript half alone;
+              <code class="methodname">Emitter<wbr>.emit_dts</code> is in the file
+              beside <code class="methodname">Emitter<wbr>.emit_js</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>diagnosticwriter</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>tracing</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>tracing<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>tsoptions</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code>
+              (the declarations of the options, generated),
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>tsoptions<wbr>.scaly</code>
+              (a <code class="filename made">tsconfig.json</code> read) and
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code>
+              (the command line parsed)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>compiler</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>
+              (the files of a program loaded, its options verified) and
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>
+              (the program made, its diagnostics, its emit)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">internal/<wbr>execute</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code>
+              and <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code>;
+              its directory <code class="filename made">incremental</code> in
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code>,
+              <code class="filename made">build</code> in
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code>,
+              the watcher and <code class="filename made">watchmanager</code> in
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code>,
+              and the test system of <code class="filename made">tsctests</code> in
+              <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A table read off comments is a claim. A second witness counts
+      names. The script <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>refpackages.py</code>
+      -- a script of this book, not of the port -- takes every
+      directory of the reference's <code class="filename made">internal/</code>,
+      counts its Go files without the tests, their lines and the
+      functions they define, and asks of each function whether the
+      port's three packages define a function or a procedure of the
+      same name (<code class="code">fooBar</code> there, <code class="code">foo_bar</code>
+      here), and which file of the port defines the most of them. It
+      counts by name as the port's own
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code> does
+      (<a class="xref" href="user-ported.html#user-ported-checker">Section 5.4</a>), but over every package,
+      in every file of the port at once and without that script's
+      weighting by lines:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/refpackages.py</kbd></pre>
+<pre class="screen">
+                 files   lines functions  named  mostly in
+api                 20    9189       314     15  inflate.scaly
+ast                 21   20847      2205   1191  factory.scaly
+astnav               1     783        18      0  -
+binder               3    3555       197    169  binder.scaly
+bundled              6    1110        39      9  system.scaly
+checker             24   59818      2861   2202  checker.scaly
+collections          7     840        84     37  incremental.scaly
+compiler            14    5658       304     73  modulespecifiers.scaly
+core                28    2669       181     46  printer.scaly
+debug                1      61         5      1  program.scaly
+diagnostics          5    9423        24      5  DiagnosticMessages.scaly
+diagnosticwriter     1     506        27      4  diagnosticwriter.scaly
+evaluator            1     168         5      1  checker.scaly
+execute             33    9348       438    142  incremental.scaly
+format              10    4291       235      1  parser.scaly
+fourslash            7    9770       291     22  buildinfojson.scaly
+fswatch             19    5446       233     14  compiler.scaly
+glob                 1     349        15      2  commandline.scaly
+jsnum                3     584        39      1  jsnum.scaly
+json                 1     100        12      0  -
+jsonrpc              2     287        20      3  AstDump.scaly
+locale               1      28         3      1  commandline.scaly
+ls                  62   38930      1315     85  printer.scaly
+lsp                 12   21008       990     97  program.scaly
+module               4    2780       104     44  program.scaly
+modulespecifiers     5    2280        53     34  modulespecifiers.scaly
+nativepath           7     298        10      0  -
+nodebuilder          1      78         0      0  -
+outputpaths          2     307        20      2  modulespecifiers.scaly
+packagejson          6     662        38      4  program.scaly
+parser               6    9071       510    404  parser.scaly
+pprof                1     169         7      1  compiler.scaly
+printer             15   11442       733    682  printer.scaly
+project             38   11016       488     65  system.scaly
+pseudochecker        3    1126        72     36  emitter.scaly
+repo                 1      87         5      0  -
+scanner              4    4256       154    102  scanner.scaly
+semver               2     712        25     16  semver.scaly
+sourcemap            6    1013        50     14  printer.scaly
+stringutil           7    5573        49     17  scanner.scaly
+symlinks             1     134        12      1  modulespecifiers.scaly
+testrunner           3     889        25      0  -
+testutil            27    5730       255     13  system.scaly
+tracing              1     763        20      9  tracing.scaly
+transformers        40   24305       960    129  emitter.scaly
+tsoptions           18    6101       184     30  tsoptions.scaly
+tspath               3    1435        84     49  tspath.scaly
+vfs                 12    3131       188     63  system.scaly
+all                496  298126     13901   5836</pre>
+<p class="para"><span id="user-ported-packages-indexterm-2" class="indexterm"></span>The column <code class="literal">named</code> is wrong in both
+      directions, and the lines show it. A name as common as
+      <code class="code">string</code> or <code class="code">visit</code> is counted wherever it
+      stands: so <code class="literal">api</code>, a directory that no source
+      of the port names (<a class="xref" href="user-ported.html#user-ported-absent">Section 5.7</a>), comes
+      to fifteen names, <span class="quote">“mostly in”</span> a file that unpacks
+      compressed data. And a routine the port wrote under
+      another name is not counted: <code class="literal">jsnum</code> shows one
+      of 39, where
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>jsnum<wbr>.scaly</code> is a
+      file of some two thousand lines, and
+      <code class="literal">transformers</code> shows 129 of 960, where the port
+      writes the routines of a transformer with a prefix (<a class="xref" href="user-ported.html#user-ported-transformers">Section 5.5</a>). So the column proves no
+      package ported and none missing. What it is good for is the
+      shape: where the two witnesses agree -- the comment names the
+      package, and most of its functions are found under their own
+      names, more of them in that very file than in any other, as for <code class="literal">binder</code>,
+      <code class="literal">checker</code>, <code class="literal">parser</code>,
+      <code class="literal">printer</code> and <code class="literal">scanner</code> --
+      the claim stands on more than a comment; where the count is low,
+      the sections below say what else was looked at.</p>
+</section>
+<section id="user-ported-stops" class="section">
+<h2 class="title"><span class="label">5.3. </span>Where the Port Says That It Stops</h2>
+<p class="para"><span id="user-ported-stops-indexterm-1" class="indexterm"></span><span id="user-ported-stops-indexterm-2" class="indexterm"></span>The port has one rule for what it does not do: it says so,
+      at run time, instead of answering something plausible. A routine
+      that meets a construct it has no code for records a
+      <dfn class="firstterm">stop</dfn> -- a tag, a short name of what is
+      missing -- and the first stop of a run wins. Parser, binder,
+      checker, printer, emitter and driver each have such a
+      recorder (<code class="function">unported</code>,
+      <code class="function">record_<wbr>unported</code>, <code class="function">stop</code>),
+      and whatever a lower pass recorded is handed up until it reaches
+      the program's answer. (The scanner has one too, which keeps a
+      position and no tag, and the module resolver and the generator
+      of module specifiers each define a <code class="function">stop</code>:
+      no line of the sources calls any of the three.) In the answer of
+      <b class="command">tscaly_exec</b> a step that stopped has, in place
+      of its exit status, its text and the tree after it, the one line
+      <code class="literal">==== UNPORTED <var class="replaceable">tag</var></code>;
+      in the suite the unit counts as <code class="literal">UNPORTED</code>,
+      which is no pass (<a class="xref" href="user-conformance.html">Chapter 6</a>).</p>
+<p class="para">So the places where the port stops can be counted in its
+      sources. The lines that record a stop with a tag written out, by
+      file:</p>
+<pre class="screen">
+<kbd class="userinput">grep -cE '^[^;]*(record_unported|\.unported|\.stop)\("' ../../../packages/ts*/[0-9]*/ts*/*.scaly | grep -v ':0$'</kbd></pre>
+<pre class="screen">
+../../../packages/tsbase/0.1.0/tsbase/parser.scaly:5
+../../../packages/tscaly/0.2.0/tscaly/binder.scaly:16
+../../../packages/tscaly/0.2.0/tscaly/checker.scaly:275
+../../../packages/tscaly/0.2.0/tscaly/emitter.scaly:39
+../../../packages/tscaly/0.2.0/tscaly/printer.scaly:34
+../../../packages/tsdriver/0.1.0/tsdriver/commandline.scaly:2
+../../../packages/tsdriver/0.1.0/tsdriver/compiler.scaly:1
+../../../packages/tsdriver/0.1.0/tsdriver/execute.scaly:4
+../../../packages/tsdriver/0.1.0/tsdriver/programhost.scaly:11
+../../../packages/tsdriver/0.1.0/tsdriver/system.scaly:1
+../../../packages/tsdriver/0.1.0/tsdriver/tsoptions.scaly:5</pre>
+<p class="para">and the different tags among them:</p>
+<pre class="screen">
+<kbd class="userinput">grep -ohE '^[^;]*(record_unported|\.unported|\.stop)\("[a-z0-9-]+"' ../../../packages/ts*/[0-9]*/ts*/*.scaly | grep -oE '"[a-z0-9-]+"' | sort -u | grep -c .</kbd></pre>
+<pre class="screen">
+287</pre>
+<p class="para"><span id="user-ported-stops-indexterm-3" class="indexterm"></span>Two things this count is not. It is not complete: a call
+      that hands on a tag held in a variable is not in it, and the
+      pattern of files does not reach the program's own file,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>,
+      which has two stops more: <code class="literal">watch-<wbr>cycle</code>, for a
+      line <code class="literal">cycle</code> in a scenario whose command line
+      set up no watch, and
+      <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>, for a line
+      <code class="literal">unsupported</code>, which
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> writes
+      for an edit of a kind it does not know. And it is not a count of
+      missing features: a stop stands wherever the port chose to say
+      <span class="quote">“not here”</span> rather than guess, and that includes
+      places the reference itself cannot pass. The parser has five,
+      and the head of the suite's runner,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, says of them
+      that each stands where the reference panics:</p>
+<pre class="screen">
+<kbd class="userinput">grep -nE '^[^;]*\.unported\("' ../../../packages/tsbase/0.1.0/tsbase/parser.scaly | sed 's/: */: /'</kbd></pre>
+<pre class="screen">
+3087: return this.unported("declaration", token)
+5827: this.unported("jsx-child-token", tok)
+10425: return this.unported("class-element", token)
+18464: return this.unported("jsdoc-reparse-signature-host", fk)
+19300: this.unported("jsdoc-typedef-type-expression", type_expression.kind)</pre>
+<p class="para">What decides is whether an input reaches a stop. Over the
+      whole corpus of the suite, stage 2, not one unit did in the run
+      <a class="xref" href="user-conformance.html">Chapter 6</a> reports: the column
+      <code class="literal">unported</code> is 0 in all seven yardsticks. The
+      corpus is a sample, though a large one; that an input from
+      outside it reaches one of the stops counted above is possible,
+      and then the program says so by name.</p>
+<section id="user-ported-stops-seen" class="section">
+<h3 class="title"><span class="label">5.3.1. </span>A Stop, Seen</h3>
+<p class="para">Three stops of the driver can be reached with one file and
+        one line each. The file is
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>ported/<wbr>src<span class="nb">/a</span>.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">export</span> <span class="k">const</span> answer: number = <span class="n">42</span>;</code></pre>
+<p class="para">and the commands hand it to the compiler through a script
+        of this book,
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>scenario.py</code>, which
+        writes a scenario from the files of a directory, lets
+        <b class="command">tscaly_exec</b> replay it and shows the answer
+        (the command line and its options are the subject of <a class="xref" href="user-command-line.html">Chapter 2</a>). A module format that the
+        driver takes for removed:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py run src --module system a.ts</kbd></pre>
+<pre class="screen">
+== scenario, step 0
+UNPORTED: removed-option</pre>
+<p class="para"><span id="user-ported-stops-seen-indexterm-1" class="indexterm"></span>The comment at the stop
+        (<code class="function">uses_removed_<wbr>option</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>)
+        says what stands behind it: the reference reports a diagnostic
+        for an option value that TypeScript 7 removed, and the port
+        has that report for some of them only. (The comment names
+        <code class="option"><span class="nb">--d</span>ownlevelIteration</code> alone;
+        <code class="function">verify_<wbr>compiler_<wbr>options</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>
+        reports it also for <code class="option"><span class="nb">--t</span>arge<span class="nb">t E</span>S5</code> and for the
+        removed options its caller hands it as set to false.) The
+        values that stop are <code class="option"><span class="nb">--b</span>aseUrl</code> and
+        <code class="option"><span class="nb">--o</span>utFile</code> with any value, the module formats
+        <code class="literal">amd</code>, <code class="literal">system</code> and
+        <code class="literal">umd</code>, and the module resolutions
+        <code class="literal">classic</code>, <code class="literal">node10</code> and
+        <code class="literal">node</code>. A response file -- an argument that
+        begins with <code class="literal">@</code>:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py run src @options.txt</kbd></pre>
+<pre class="screen">
+== scenario, step 0
+UNPORTED: command-line-response-file</pre>
+<p class="para">And a trace of the compilation, which the port writes for
+        a plain compilation and not for an incremental one, for a
+        build or for a watch:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py run src --incremental --generateTrace trace a.ts</kbd></pre>
+<pre class="screen">
+== scenario, step 0
+UNPORTED: generate-trace</pre>
+</section>
+<section id="user-ported-stops-driver" class="section">
+<h3 class="title"><span class="label">5.3.2. </span>The Stops of the Driver</h3>
+<p class="para"><span id="user-ported-stops-driver-indexterm-1" class="indexterm"></span>The driver's stops are few enough to be listed whole. Their
+        tags:</p>
+<pre class="screen">
+<kbd class="userinput">grep -ohE '^[^;]*\.stop\("[a-z0-9-]+"' ../../../packages/tsdriver/0.1.0/tsdriver/*.scaly | grep -oE '"[a-z0-9-]+"' | sort -u | tr -d '"'</kbd></pre>
+<pre class="screen">
+buildinfo-unmarshal
+command-line-list-or-element
+command-line-response-file
+explain-lib-reason
+explain-lib-reference
+explain-reason-kind
+explain-synthetic-import
+forced-dts-of-json
+generate-trace
+lib-file-missing
+lib-no-tree
+locale-messages
+paths-validation
+program-without-source
+removed-option
+show-config-enum-list
+show-config-with-errors
+tsconfig
+tsconfig-extends-resolution
+tsconfig-json-parse</pre>
+<p class="para">and what each stands for, read at its place in the
+        sources of <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Tag</th>
+<th class="entry" scope="col">The command line stops when</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">command-<wbr>line-<wbr>response<span class="nb">-f</span>ile</code></td>
+<td class="entry">an argument begins with <code class="literal">@</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">command-<wbr>line-<wbr>list-<wbr>or-<wbr>element</code></td>
+<td class="entry">an option is given whose declaration says that it
+                takes a list or a single element</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">removed-<wbr>option</code></td>
+<td class="entry">an option has one of the removed values named
+                above</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paths-<wbr>validation</code></td>
+<td class="entry"><code class="option">paths</code> holds something the
+                reference would report: a key or a substitution with
+                more than one star, a substitution list that is no
+                array or is empty, a substitution that is no string or
+                is neither relative nor absolute</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">generate-<wbr>trace</code></td>
+<td class="entry"><code class="option"><span class="nb">--g</span>enerateTrace</code> is given to an
+                incremental compilation, a build or a watch</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">locale-<wbr>messages</code></td>
+<td class="entry">the file of a translated locale cannot be read
+                (<a class="xref" href="user-ported.html#user-ported-program">Section 5.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">show<span class="nb">-c</span>onfig-<wbr>with-<wbr>errors</code>,
+                <code class="literal">show<span class="nb">-c</span>onfig-<wbr>enum<span class="nb">-l</span>ist</code></td>
+<td class="entry"><code class="option"><span class="nb">--s</span>howConfig</code> meets a
+                configuration with errors, or a list option whose
+                elements are of an enumerated kind</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">tsconfig</code>,
+                <code class="literal">tsconfig-<wbr>json-<wbr>parse</code>,
+                <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code></td>
+<td class="entry">the configuration file cannot be taken: its
+                reading gave nothing, the parser stopped in its JSON,
+                or the module resolver stopped while looking for the
+                configuration an <code class="literal">extends</code> names
+                (which it cannot do as the sources are: nothing calls
+                its recorder)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">buildinfo-<wbr>unmarshal</code></td>
+<td class="entry">a build info about to be written is not JSON the
+                port's reader takes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">program-<wbr>without-<wbr>source</code></td>
+<td class="entry">no root file names a source file and there is no
+                library file either</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lib<span class="nb">-f</span>ile-<wbr>missing</code>,
+                <code class="literal">lib<span class="nb">-n</span>o<span class="nb">-t</span>ree</code></td>
+<td class="entry">a default library cannot be read, or its parse
+                gave no tree</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">forced-<wbr>dts-<wbr>of<span class="nb">-j</span>son</code></td>
+<td class="entry">a declaration file is forced of a JSON file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">explain-<wbr>lib-<wbr>reference</code>,
+                <code class="literal">explain-<wbr>lib-<wbr>reason</code>,
+                <code class="literal">explain-<wbr>synthetic-<wbr>import</code>,
+                <code class="literal">explain-<wbr>reason<span class="nb">-k</span>ind</code></td>
+<td class="entry"><code class="option"><span class="nb">--e</span>xplainFiles</code> has to give a
+                reason of a kind the port does not word: a library
+                file that references libraries or is in the program
+                for no reason the port knows, an import the compiler
+                added itself, any other kind of reason</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The other files were not gone through tag by tag for this
+        chapter; for them the measure is the suite's. Its column
+        <code class="literal">unported</code> keeps the first stop of a unit
+        only, and for the checker, which has the most of them, the
+        repository has a second instrument that logs every stop the
+        check of a unit and the walk over its types record:
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code>, started
+        after a run of the suite, over the units that
+        run left in its store. After the run of stage 2 that <a class="xref" href="user-conformance.html">Chapter 6</a> reports, on the same machine
+        and over a copy of that run's store:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/stops.sh</kbd>
+
+stops — EVERY stop of every unit, not just the first-wins one
+  units compared     18454
+  agreeing with the work list  18451
+  DISAGREEING        3
+  units with a stop  0
+  stop events        0
+  parse/bind stop    8   (the checker never ran, so the log is empty)
+  no reference dump  1</pre>
+<p class="para"><span id="user-ported-stops-driver-indexterm-2" class="indexterm"></span>No unit whose walk the instrument saw to its end has a stop
+        anywhere in its check. The
+        three units it calls disagreeing are no stops it found: the
+        instrument gives a unit ten seconds (the suite, by default,
+        sets no limit, and its run matched all three), and in this
+        run three units of the corpus took
+        longer, which it reports as a disagreement and ends with
+        status 1 for; what they would have logged it does not
+        say. The eight of the line <code class="literal">parse<span class="nb">/b</span>ind
+        stop</code> are no stops of the parser or the binder: the
+        script counts there, too, the units whose names have none of
+        the endings the suite compares, and the run of the suite
+        lists the same number as not compared. Its neighbour
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>frontier.sh</code>, which
+        ranks the stops by how many units each holds up, had nothing
+        to rank: it swept the 18455 units and counted every one as
+        complete. (It counts a unit that ran out of its time as
+        complete too, so its number is not a second proof of the
+        first.) <a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a> describes both. A third
+        tool, <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>expiredstops.py</code>,
+        reads the notes at the checker's stops for the name of a
+        routine said to be missing that the port has meanwhile
+        got.</p>
+</section>
+</section>
+<section id="user-ported-checker" class="section">
+<h2 class="title"><span class="label">5.4. </span>The Checker, Function by Function</h2>
+<p class="para"><span id="user-ported-checker-indexterm-1" class="indexterm"></span>For the checker the repository has a measure of its own:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code> takes the
+      functions of the reference's
+      <code class="filename made">internal/<wbr>checker</code> and asks which of
+      them have a routine of the same name in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>,
+      weighted by the lines the function has in the reference. Lines
+      of the port are no measure, its head says: the port's file is
+      largely commentary.</p>
+<pre class="screen">
+<kbd class="userinput">../../../packages/tscaly/tests/coverage.sh</kbd></pre>
+<pre class="screen">
+the WHOLE internal/checker package                   2006/2852 functions =  70%    41217/ 52646 ref lines =  78%
+the CHECKER PROPER (emit/service/tracing removed)    1917/2484 functions =  77%    39093/ 44045 ref lines =  89%
+
+the CHECKER PROPER by function SIZE — the big bucket is the honest signal:
+  1-9 lines   (fold-in territory)     867/1310 =  66%    4683/ 6580 lines =  71%
+  10-19 lines                         486/ 562 =  86%    6671/ 7686 lines =  87%
+  20-49 lines                         393/ 433 =  91%   11838/13041 lines =  91%
+  50+ lines   (real chapters)         171/ 179 =  96%   15901/16738 lines =  95%
+
+per FILE, by reference lines — where the remaining mass is:
+  checker.go              92% ported,  2359 reference lines still to go
+  types.go                 1% ported,   481 reference lines still to go
+  utilities.go            67% ported,   440 reference lines still to go
+  printer.go              11% ported,   370 reference lines still to go
+  relater.go              94% ported,   290 reference lines still to go
+  flow.go                 97% ported,    65 reference lines still to go
+  jsx.go                  97% ported,    38 reference lines still to go
+  grammarchecks.go        98% ported,    34 reference lines still to go
+  inference.go            99% ported,    19 reference lines still to go
+
+THE EMITTER CHAPTER — reference functions with a port, per package:
+  internal/printer          678/ 731 functions =  93%     8395/  8878 ref lines =  95%
+  internal/transformers     116/ 959 functions =  12%     2469/ 21268 ref lines =  12%
+  internal/compiler           0/  18 functions =   0%        0/   461 ref lines =   0%
+  internal/outputpaths        0/  20 functions =   0%        0/   257 ref lines =   0%
+  internal/sourcemap          0/  50 functions =   0%        0/   777 ref lines =   0%
+  the chapter, whole        794/1778 functions =  45%    10864/ 31641 ref lines =  34%</pre>
+<p class="para">The second line leaves out eight files of the reference's
+      package that the script holds to be no goal of the port -- the
+      node builder of the declaration emit, the language service's
+      part, node copying, symbol accessibility, tracing. The four
+      lines by size are the script's own caution: a small function may
+      have been folded into its caller and is then not found by name,
+      so the bucket of functions of fifty lines and more is, in the
+      script's word, the honest signal. A reader should take from this
+      block that of the reference's large checker functions nearly all
+      have a routine of their name here, and that eight of 179 do
+      not; it says nothing of whether a routine does what its
+      namesake does. That is the suite's question.</p>
+<p class="para">The last block of the output is to be read with more care
+      than its numbers invite. It counts the same way for the emitter,
+      and it looks for the routines of
+      <code class="filename made">internal/<wbr>transformers</code>,
+      <code class="filename made">internal/<wbr>compiler/<wbr>emitter.go</code>,
+      <code class="filename made">internal/<wbr>outputpaths</code> and
+      <code class="filename made">internal/<wbr>sourcemap</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>
+      alone, under their own names. The port wrote them under other
+      names or in another file: the transformers with a prefix, as
+      the next section shows; the reference's
+      <code class="code">emitJSFile</code> and <code class="code">emitDeclarationFile</code> as
+      <code class="methodname">Emitter<wbr>.emit_js</code> and
+      <code class="methodname">Emitter<wbr>.emit_dts</code>; the paths of the
+      output as <code class="function">js_output_path</code> and
+      <code class="function">dts_output_path</code>; and the source map
+      generator, <code class="classname">SourceMapGenerator</code>, in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>.
+      So the block reads 12 % and three times 0 % where there is
+      code; how much of each of the four packages that code covers,
+      it does not measure, and this chapter does not either.</p>
+</section>
+<section id="user-ported-transformers" class="section">
+<h2 class="title"><span class="label">5.5. </span>The Transformers, One by One</h2>
+<p class="para"><span id="user-ported-transformers-indexterm-1" class="indexterm"></span>A transformer rewrites the tree between the check and the
+      printing: it takes the types out, turns an <code class="code">enum</code>
+      into JavaScript, lowers a newer construct for an older target.
+      The reference has each in a file of
+      <code class="filename made">internal/<wbr>transformers/</code> and chains
+      them in <code class="code">getScriptTransformers</code> of
+      <code class="filename made">internal/<wbr>compiler/<wbr>emitter.go</code>. In
+      the port all of them are one record,
+      <code class="classname">Transformer</code>, with a tag that says which
+      it is, and one routine <code class="methodname">Transformer<wbr>.visit</code>
+      that goes by the tag to the transformer's own. Its branches are
+      the list of transformers the port has:</p>
+<pre class="screen">
+<kbd class="userinput">sed -n '/procedure visit(mutable this/,/"transformer-tag"/p' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly | grep -oE 'this\.visit_[a-z_]+' | sed 's/this\.//'</kbd></pre>
+<pre class="screen">
+visit_type_eraser
+visit_use_strict
+visit_es_module
+visit_chain
+visit_modifier
+visit_import_elision
+visit_runtime_syntax
+visit_const_enum_inlining
+visit_using
+visit_es_decorator
+visit_common_js
+visit_class_fields
+visit_logical_assignment
+visit_nullish_coalescing
+visit_optional_chain
+visit_optional_catch
+visit_object_rest_spread
+visit_for_await
+visit_tagged_template_lift
+visit_async
+visit_exponentiation
+visit_legacy_decorators
+visit_metadata
+visit_jsx
+visit_declaration</pre>
+<p class="para">Twenty-five branches, one for each tag but the first of the
+      twenty-six constants <code class="literal">TransformerTag...</code> the
+      file defines (<code class="constant">TransformerTagNone</code>). The routines of a transformer stand behind its
+      entry under a prefix of two or three letters, which is why a
+      count by the reference's names does not find them: the
+      reference's <code class="code">visitDeclarationSubtree</code> is
+      <code class="function">dt_visit_<wbr>declaration_<wbr>subtree</code> here. The four
+      prefixes with the most routines -- of the declaration
+      transformer, of class fields, of CommonJS and of the
+      decorators of ECMAScript:</p>
+<pre class="screen">
+<kbd class="userinput">grep -oE '^ +(function|procedure) [a-z]+_' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly | sed 's/.* //' | sort | uniq -c | sort -rn | sed -n 1,4p | sed 's/^ *//'</kbd></pre>
+<pre class="screen">
+197 dt_
+141 cf_
+95 cjs_
+87 esd_</pre>
+<p class="para">The table holds the entries against the reference's files,
+      in the order in which <code class="methodname">Emitter<wbr>.emit_js</code>
+      runs them, with the condition under which it does -- the
+      conditions are those of the routine's code.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 28%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File of the reference, below
+              <code class="filename made">internal/<wbr>transformers/</code></th>
+<th class="entry" scope="col">Entry in the port</th>
+<th class="entry" scope="col">Run for a file when</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">tstransforms/<wbr>metadata.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>metadata</code></td>
+<td class="entry"><code class="option">emitDecoratorMetadata</code> is set</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">tstransforms/<wbr>typeeraser.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>type_<wbr>eraser</code></td>
+<td class="entry">always</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">tstransforms/<wbr>importelision.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>import_<wbr>elision</code></td>
+<td class="entry"><code class="option">verbatimModuleSyntax</code> is not set and
+              the file is not JavaScript</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">tstransforms/<wbr>runtimesyntax.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>runtime_<wbr>syntax</code></td>
+<td class="entry">always</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">tstransforms/<wbr>legacydecorators.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>legacy_<wbr>decorators</code></td>
+<td class="entry"><code class="option">experimentalDecorators</code> is set</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">jsxtransforms/<wbr>jsx.go</code></td>
+<td class="entry"><code class="function">visit_jsx</code></td>
+<td class="entry">the file is of the JSX variant and
+              <code class="option">jsx</code> asks for a transformation</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>using.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>using</code></td>
+<td class="entry">the target is below ESNext</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>esdecorator.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>es_<wbr>decorator</code></td>
+<td class="entry"><code class="option">experimentalDecorators</code> is not set,
+              and the target is below ESNext or
+              <code class="option">useDefineForClassFields</code> is off</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>classfields.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>class_<wbr>fields</code></td>
+<td class="entry">the target is below ESNext or
+              <code class="option">useDefineForClassFields</code> is off</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>logicalassignment.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>logical_<wbr>assignment</code></td>
+<td class="entry">the target is below ES2021</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>nullishcoalescing.go</code>,
+              <code class="filename made">estransforms/<wbr>optionalchain.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>nullish_<wbr>coalescing</code>,
+              <code class="function">visit_<wbr>optional_<wbr>chain</code></td>
+<td class="entry">the target is below ES2020</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>optionalcatch.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>optional_<wbr>catch</code></td>
+<td class="entry">the target is below ES2019</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>objectrestspread.go</code>,
+              <code class="filename made">estransforms/<wbr>forawait.go</code>,
+              <code class="filename made">estransforms/<wbr>taggedtemplate.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>object_<wbr>rest_<wbr>spread</code>,
+              <code class="function">visit_<wbr>for_<wbr>await</code>,
+              <code class="function">visit_<wbr>tagged_<wbr>template_lift</code></td>
+<td class="entry">the target is below ES2018</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>async.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>async</code></td>
+<td class="entry">the target is below ES2017</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>exponentiation.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>exponentiation</code></td>
+<td class="entry">the target is below ES2016</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">estransforms/<wbr>usestrict.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>use_<wbr>strict</code></td>
+<td class="entry">always</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">moduletransforms/<wbr>esmodule.go</code>,
+              <code class="filename made">moduletransforms/<wbr>commonjsmodule.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>es_<wbr>module</code>,
+              <code class="function">visit_<wbr>common_js</code></td>
+<td class="entry">always one of the two: by the module format of the
+              file, and the first for every file under
+              <code class="option"><span class="nb">--m</span>odul<span class="nb">e p</span>reserve</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">inliners/<wbr>constenum.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>const_<wbr>enum_<wbr>inlining</code></td>
+<td class="entry"><code class="option">isolatedModules</code> is off</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">declarations/<wbr>transform.go</code></td>
+<td class="entry"><code class="function">visit_<wbr>declaration</code></td>
+<td class="entry">a declaration file is written
+              (<code class="methodname">Emitter<wbr>.emit_dts</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two entries left, <code class="function">visit_<wbr>chain</code> and
+      <code class="function">visit_<wbr>modifier</code>, are the reference's
+      <code class="filename made">chain.go</code> and
+      <code class="filename made">modifiervisitor.go</code>: tools of the
+      others, no transformers of their own. Of the two, only the
+      second is in use: no line of the port makes a transformer with
+      the tag <code class="constant">TransformerTagChain</code>, and
+      <code class="methodname">Emitter<wbr>.emit_js</code> runs the transformers
+      one after the other itself. The remaining files of the
+      reference's directory -- among them destructuring, named
+      evaluation, the serializer of types for metadata, the facts
+      about a module's imports and exports, the diagnostics and the
+      tracker of the declaration transformer, the utilities -- were
+      not held against the port one by one for this chapter.</p>
+<p class="para"><span id="user-ported-transformers-indexterm-2" class="indexterm"></span>The head of <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>
+      still says that every transformer the driver does not run yet is
+      a stop the driver scans the file for. In the code as it is, one
+      such gate is left in <code class="methodname">Emitter<wbr>.emit_js</code>,
+      and one stop for a transformer that returns no file:</p>
+<pre class="screen">
+<kbd class="userinput">grep -nE '^[^;]*record_unported\("transform-' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly | sed 's/: */: /'</kbd></pre>
+<pre class="screen">
+1669: this.record_unported("transform-dropped-source-file", tag)
+36450: this.record_unported("transform-system", module_kind)</pre>
+<p class="para"><code class="literal">transform-<wbr>system</code> is recorded when the
+      module format to emit is System. Through
+      <b class="command">tscaly_exec</b> it is not reached: the driver
+      stops such a command line before, at
+      <code class="literal">removed-<wbr>option</code>, as seen above.</p>
+<p class="para">That a transformer has its entry and is run says that it is
+      there, not that it is right. Two yardsticks of the suite hold
+      the emitted JavaScript against the reference's: one for every
+      unit under the default options, where only the transformers of
+      the default target run, and one for every case under the case's
+      own options, which is the one that reaches the lowering for
+      older targets, the decorators, JSX and CommonJS. Their numbers
+      are in <a class="xref" href="user-conformance.html">Chapter 6</a>.</p>
+</section>
+<section id="user-ported-driver" class="section">
+<h2 class="title"><span class="label">5.6. </span>The Driver: Build, Watch, Incremental</h2>
+<p class="para"><span id="user-ported-driver-indexterm-1" class="indexterm"></span><span id="user-ported-driver-indexterm-2" class="indexterm"></span><span id="user-ported-driver-indexterm-3" class="indexterm"></span><span id="user-ported-driver-indexterm-4" class="indexterm"></span>The package <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code> is
+      the command line of <b class="command">tsc</b>: the options and the
+      configuration file, the program, the incremental program with
+      its build info, the help texts, the build mode
+      <code class="option"><span class="nb">-b</span></code> with project references, and the watch
+      modes of both. Each of these has its file (the table of <a class="xref" href="user-ported.html#user-ported-packages">Section 5.2</a>), and for all of them together
+      there is a direct measure: the reference's own tests of its
+      command line. The reference keeps what those tests printed as
+      baselines, each the replay of a virtual tree through one or
+      several command lines and edits;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> replays
+      every one of them through <b class="command">tscaly_exec</b> and
+      compares each step's whole text. What there is to replay:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tests/casedriver.py --binary none | sed -n 1,5p</kbd></pre>
+<pre class="screen">
+driver yardstick — 483 scenarios, 1726 steps
+  tsc            191 scenarios   599 steps
+  tsbuild        186 scenarios   731 steps
+  tscWatch        41 scenarios   100 steps
+  tsbuildWatch    65 scenarios   296 steps</pre>
+<p class="para">The four lines are the four ways the command line runs: a
+      compilation, a build, and the watch of each. <a class="xref" href="user-conformance.html">Chapter 6</a> runs the replay and shows that all
+      of the 483 scenarios match. Among them are the directories
+      <code class="filename made">tsc<span class="nb">/i</span>ncremental</code>,
+      <code class="filename made">tsc<span class="nb">/p</span>rojectReferences</code>,
+      <code class="filename made">tsc<span class="nb">/c</span>omposite</code>,
+      <code class="filename made">tsc<span class="nb">/s</span>howConfig</code> and
+      <code class="filename made">tsc<span class="nb">/g</span>enerateTrace</code> of the
+      reference's baselines. So build mode, watch mode and incremental
+      compilation are ported as far as the reference's own tests of
+      them go, and no further claim is made here.</p>
+<p class="para">Two limits are in the code and belong to this account. The
+      watch is the test system's: a watching command line registers
+      what it watches, returns, and takes its next round when the
+      scenario says <code class="literal">cycle</code>; the changed paths are
+      handed to it then. Nothing waits on the machine's file system,
+      and the reference's package for that,
+      <code class="filename made">internal/<wbr>fswatch</code>, has no file here
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code>
+      says at its head that its backend is the harness's mock). And
+      the build builds its projects one after the other in the order
+      of the graph, where the reference hands them to a group of
+      workers and reports them in order: the port does what the
+      reference prints when it runs with one builder
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code>,
+      at its head).</p>
+</section>
+<section id="user-ported-absent" class="section">
+<h2 class="title"><span class="label">5.7. </span>What Has No File Here</h2>
+<p class="para"><span id="user-ported-absent-indexterm-1" class="indexterm"></span><span id="user-ported-absent-indexterm-2" class="indexterm"></span>The last question is put the other way round: which
+      directories of the reference does no source of the port so much
+      as name -- neither as <code class="literal">internal/<var class="replaceable">name</var></code>,
+      nor by one of its exported names, nor by one of its files?</p>
+<pre class="screen">
+<kbd class="userinput">for p in $(ls ../../../packages/tscaly/_submodules/typescript-go/internal); do grep -rqE "internal/$p\b|\b$p\.[A-Z]|\b$p/[a-z_]+\.go" ../../../packages/ts*/[0-9]*/ || echo $p; done | tr '\n' ' '</kbd></pre>
+<pre class="screen">
+api astnav format fourslash fswatch glob jsonrpc ls lsp nativepath pprof project repo symlinks testrunner </pre>
+<p class="para">Fifteen of the forty-eight. The language service of the
+      README's sentence is among them with what belongs to it.
+      <code class="filename made">internal<span class="nb">/l</span>s</code> is, by the count of
+      <a class="xref" href="user-ported.html#user-ported-packages">Section 5.2</a>, the largest directory of
+      the reference after the checker, and
+      <code class="filename made">internal<span class="nb">/l</span>sp</code>,
+      <code class="filename made">internal/<wbr>project</code> and
+      <code class="filename made">internal<span class="nb">/a</span>pi</code> stand beside it.
+      Who imports what is said here of the reference's Go files
+      without its tests (the files named
+      <code class="filename made">*_test.go</code>).
+      <code class="filename made">internal<span class="nb">/a</span>pi</code> is imported only
+      by <code class="filename made">internal<span class="nb">/l</span>sp</code> and by the
+      command's own start, <code class="filename made">cmd<span class="nb">/t</span>sgo</code>;
+      <code class="filename made">internal/<wbr>project</code> by
+      <code class="filename made">internal<span class="nb">/a</span>pi</code>,
+      <code class="filename made">internal<span class="nb">/l</span>sp</code> and
+      <code class="filename made">internal<span class="nb">/l</span>s</code>, and by the
+      reference's tooling for its tests
+      (<code class="filename made">internal/<wbr>fourslash</code>,
+      <code class="filename made">internal/<wbr>testutil</code>).
+      <code class="filename made">internal/<wbr>jsonrpc</code> is imported by
+      <code class="filename made">internal<span class="nb">/a</span>pi</code>,
+      <code class="filename made">internal<span class="nb">/l</span>sp</code> and that tooling;
+      <code class="filename made">internal/<wbr>astnav</code> by
+      <code class="filename made">internal<span class="nb">/l</span>s</code>,
+      <code class="filename made">internal<span class="nb">/a</span>pi</code>,
+      <code class="filename made">internal/<wbr>format</code> and by one
+      file of the checker, <code class="filename made">services.go</code>,
+      which is among the eight that
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code> leaves
+      out. <code class="filename made">internal/<wbr>fourslash</code> and
+      <code class="filename made">internal/<wbr>testrunner</code> belong to the
+      reference's own tests: the second is imported by the first
+      alone, the first by nothing outside its own directory. The suite of this repository has
+      a harness of its own (<a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>).</p>
+<p class="para">The rest of the list is smaller and nearer to the compiler,
+      and what could be said of each without guessing is this.
+      <code class="filename made">internal/<wbr>fswatch</code> watches the
+      machine's file system and is absent as the section before
+      said; <code class="filename made">internal/<wbr>nativepath</code> is
+      imported by it and by the file system of the machine alone.
+      <code class="filename made">internal/<wbr>pprof</code> is imported by
+      <code class="filename made">internal/<wbr>execute</code>,
+      <code class="filename made">internal<span class="nb">/a</span>pi</code>,
+      <code class="filename made">internal<span class="nb">/l</span>sp</code> and the command's
+      start.
+      <code class="filename made">internal/<wbr>symlinks</code> is imported by
+      the reference's module specifiers, its program and its
+      language service; the port's
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
+      keeps a cache of symbolic links of its own and says so at its
+      head, without the package's name.
+      <code class="filename made">internal<span class="nb">/g</span>lob</code> is imported by the
+      reference's parsed command line for its wildcard directories;
+      whether the port needs what it does there was not looked at.
+      <code class="filename made">internal<span class="nb">/r</span>epo</code> is imported by the
+      reference's tooling for its tests and by two generators of its
+      sources.</p>
+<p class="para">The same question can be asked of the reference alone, with
+      Go: which of its packages is the command line made of? The
+      packages <code class="filename made">internal/<wbr>execute</code>
+      depends on, directly or through others:</p>
+<pre class="screen">
+<kbd class="userinput">(cd ../../../packages/tscaly/_submodules/typescript-go &#38;&#38; go list -deps ./internal/execute) | grep typescript-go/internal/ | sed 's|.*/internal/||' | sort | tr '\n' ' '</kbd></pre>
+<pre class="screen">
+ast astnav binder bundled checker collections compiler core debug diagnostics diagnosticwriter evaluator execute execute/build execute/incremental execute/tsc execute/watchmanager format fswatch glob jsnum json jsonrpc locale ls/lsutil lsp/lsproto module modulespecifiers nativepath nodebuilder outputpaths packagejson parser pprof printer pseudochecker scanner semver sourcemap stringutil symlinks tracing transformers transformers/declarations transformers/estransforms transformers/inliners transformers/jsxtransforms transformers/moduletransforms transformers/tstransforms tsoptions tspath vfs vfs/cachedvfs vfs/trackingvfs vfs/vfsmatch </pre>
+<p class="para">Eight of the fifteen unnamed directories are in this list
+      -- <code class="literal">astnav</code>, <code class="literal">format</code>,
+      <code class="literal">fswatch</code>, <code class="literal">glob</code>,
+      <code class="literal">jsonrpc</code>, <code class="literal">nativepath</code>,
+      <code class="literal">pprof</code> and <code class="literal">symlinks</code> --,
+      and of two more one package each:
+      <code class="literal">ls<span class="nb">/l</span>sutil</code> and
+      <code class="literal">lsp<span class="nb">/l</span>sproto</code>. So
+      the reference's command line links code the port has nothing
+      for. Linked is not used: <code class="literal">format</code>, for one,
+      comes in through a function of
+      <code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code> whose
+      only call is commented out in the reference itself. But the
+      list is where a reader who needs one particular behaviour of
+      the original's command line should look first, and the honest
+      summary of this section is that for those ten the port was
+      not held against the reference function by function.</p>
+<p class="para"><span id="user-ported-absent-indexterm-3" class="indexterm"></span>Two directories that <em class="emphasis">are</em> named deserve a
+      word, because what the port has of them is not what the
+      reference has. <code class="filename made">internal/<wbr>bundled</code>
+      embeds the default libraries in the reference's program;
+      <b class="command">tscaly_exec</b> has none inside and takes them
+      from the scenario (<a class="xref" href="install-first-run.html">Chapter 3, “A First Run” in <cite>Installation</cite></a>).
+      <code class="filename made">internal<span class="nb">/v</span>fs</code> has, among others,
+      the file system of the machine; the port has the map of the
+      tests, and no other.</p>
+</section>
+<section id="user-ported-messages" class="section">
+<h2 class="title"><span class="label">5.8. </span>The Texts of the Messages</h2>
+<p class="para"><span id="user-ported-messages-indexterm-1" class="indexterm"></span>To the checker yardstick of the suite a diagnostic is three
+      numbers -- where it starts, where it ends, its code (the line
+      <code class="literal">C <var class="replaceable">pos</var> <var class="replaceable">end</var> <var class="replaceable">code</var></code>
+      of <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>types.go</code>)
+      --, so a place of the checker can match there and still pass
+      its message no arguments. The tool that keeps the
+      list of the places where that may be so is
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgpending.py</code>: it
+      prints the places that name a message with a placeholder and
+      pass no argument on the same line.</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tools/msgpending.py --summary</kbd></pre>
+<pre class="screen">
+pending sites: 140 members: 67</pre>
+<p class="para">The tool calls itself a heuristic, and the number must be
+      read so: a place that keeps its code in a variable and passes
+      the arguments later is listed too. The place that reports code
+      2345 is on the list, and the run of <a class="xref" href="user-performance.html">Chapter 7</a> prints that message with both of
+      its arguments. So 140 is the length of a list to read, not a
+      count of messages that come out incomplete; how the texts the
+      port prints compare with the reference's is measured by the
+      suite's comparison of whole cases (<a class="xref" href="user-conformance.html">Chapter 6</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-diagnostics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Diagnostics</span></a><a rel="next" class="next" href="user-conformance.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. How Its Answers Compare with the Original's</span></a></nav>
+</footer>
+</body>
+</html>

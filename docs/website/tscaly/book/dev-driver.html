@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. The Package tsdriver – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-compiler.html" title="Part III. The Compiler">
+<link rel="prev" href="dev-emit.html" title="Chapter 9. Transformers, Printer and Emitter">
+<link rel="next" href="part-dev-keeping.html" title="Part IV. Keeping It">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-compiler.html">Part III. The Compiler</a></li><li><span aria-current="page">Chapter 10. The Package tsdriver</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-emit.html" title="Chapter 9. Transformers, Printer and Emitter"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-driver" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>The Package tsdriver</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-driver.html#dev-driver-modules"><span class="label">10.1. </span>The Modules and What Each Ports</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-system"><span class="label">10.2. </span>The System: a Tree of Files in Memory, and a Clock</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-replay"><span class="label">10.3. </span>The Program That Replays</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-run"><span class="label">10.4. </span>The Way of a Run</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-options"><span class="label">10.5. </span>Options: the Command Line and the Configuration File</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-program"><span class="label">10.6. </span>The Program and Its Loader</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-check"><span class="label">10.7. </span>Checking, and One Order of Diagnostics</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-emitting"><span class="label">10.8. </span>Emitting</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-incremental"><span class="label">10.9. </span>Incremental Programs and the Build Info</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-build"><span class="label">10.10. </span>The Build of Several Projects</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-watch"><span class="label">10.11. </span>Watch Mode Without a Watcher</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-help"><span class="label">10.12. </span>Help, Version and a New Configuration File</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-machine"><span class="label">10.13. </span>What the Driver Reads of the Machine</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-yardstick"><span class="label">10.14. </span>The Yardstick of the Driver</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-must"><span class="label">10.15. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-driver.html#dev-driver-clock"><span class="label">10.15.1. </span>The Clock Ticks Where the Reference's Does, and Nowhere Else</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-through-system"><span class="label">10.15.2. </span>What a Command Reads and Writes Goes Through the System</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-stop"><span class="label">10.15.3. </span>What the Driver Does Not Do Is a Stop With a Tag, and the First One Stays</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-lifo"><span class="label">10.15.4. </span>Work Runs in the Order of the Reference's Work Group, and Results Are Read in the Program's</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-first-reach"><span class="label">10.15.5. </span>What Depends on Who Reached a File First Is Decided in <code class="function">collect_<wbr>files</code></a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-same-bytes"><span class="label">10.15.6. </span>One Checker and Several Give the Same Bytes</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-pool-off"><span class="label">10.15.7. </span>The Pool Is Off Unless a Driver Turns It On</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-never-submits"><span class="label">10.15.8. </span>A Task of the Parallel Walk Never Submits, and the Loader's Lock Is Taken First</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-scratch-page"><span class="label">10.15.9. </span>A Resolution Works on a Page That Goes Back; What Outlives It Is Copied</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-raw-map"><span class="label">10.15.10. </span>The Raw Map of the Command Line Keeps What Was Written</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-version"><span class="label">10.15.11. </span>The Version Is One Text in Several Files</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-driver-indexterm-1" class="indexterm"></span><span id="dev-driver-indexterm-2" class="indexterm"></span>The package <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code> is the
+    top of the port: the command line of TypeScript's
+    <b class="command">tsc</b>, the reading of a
+    <code class="filename made">tsconfig.json</code>, the program that is
+    built from root files, the incremental state, the build of several
+    projects and the watch mode. It is a package of its own above the
+    checker, and its package file says why: a change to the driver does
+    not compile the checker again. Everything below it -- scanner,
+    parser, binder, checker, transformers and printer -- answers for
+    one file or one program that somebody hands it; the driver is the
+    somebody.</p>
+<p class="para">This chapter goes through the package in the order in which a
+    command passes it: the system a command runs against, the program
+    that replays commands, the way of one <code class="literal">run</code> from
+    its arguments to its exit status, the options, the program and its
+    loader, checking and emitting, and then the three larger modes --
+    incremental, build, watch. The yardstick that holds all of it and
+    the rules a change must keep come last. What a transformer or the
+    printer does with a file is in <a class="xref" href="dev-emit.html">Chapter 9</a>; the
+    checker and the table of files are in
+    <a class="xref" href="dev-checker.html">Chapter 8</a>.</p>
+<section id="dev-driver-modules" class="section">
+<h2 class="title"><span class="label">10.1. </span>The Modules and What Each Ports</h2>
+<p class="para"><span id="dev-driver-modules-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code>
+      declares ten modules, each a file of
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/</code>. A file's
+      head comment names what of the reference it ports; the paths
+      below are the reference's, under its directory
+      <code class="filename made">internal/</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>tsoptions<wbr>.scaly</code><span id="dev-driver-modules-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The reading of a configuration file:
+          <code class="filename made">internal/<wbr>tsoptions/<wbr>tsconfigparsing.go</code>,
+          and the matcher of wildcards of
+          <code class="filename made">vfs<span class="nb">/v</span>fsmatch/</code>. Its records
+          are <code class="classname">TsOptions</code>,
+          <code class="classname">TsConfigParser</code>,
+          <code class="classname">TsParsedCommandLine</code>,
+          <code class="classname">ProjectReference</code> and the
+          <code class="classname">TsGlobPattern</code> family.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code><span id="dev-driver-modules-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The construction of a program:
+          <code class="filename made">internal/<wbr>compiler/<wbr>fileloader.go</code> and
+          <code class="filename made">internal/<wbr>compiler/<wbr>filesparser.go</code>, the
+          explaining diagnostics of
+          <code class="filename made">internal/<wbr>compiler/<wbr>processingDiagnostic.go</code>,
+          and <code class="code">verifyCompilerOptions</code> of
+          <code class="filename made">internal/<wbr>compiler/<wbr>program.go</code>. Its
+          record is <code class="classname">ProgramLoader</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code><span id="dev-driver-modules-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The system a command runs against, as the
+          reference's tests implement it
+          (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>):
+          <code class="classname">ExecSystem</code>,
+          <code class="classname">VfsFile</code>,
+          <code class="classname">CompileStats</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code><span id="dev-driver-modules-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The parser of the command line,
+          <code class="filename made">internal/<wbr>tsoptions/<wbr>commandlineparser.go</code>:
+          <code class="classname">CommandLine</code> and
+          <code class="classname">ParsedCommandLine</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code><span id="dev-driver-modules-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The driver's program over the system:
+          <code class="code">NewProgram</code>,
+          <code class="code">GetDiagnosticsOfAnyProgram</code> and
+          <code class="code">Program.Emit</code> of
+          <code class="filename made">internal/<wbr>compiler/<wbr>program.go</code>. Its
+          records are <code class="classname">DriverProgram</code> and
+          <code class="classname">ConfigFiles</code>, and for the pool of
+          checkers <code class="classname">CheckJob</code> and
+          <code class="classname">PoolRun</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code><span id="dev-driver-modules-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The directory
+          <code class="filename made">execute/<wbr>incremental/</code>: the
+          incremental program, its snapshot, the handlers of affected
+          files and of files to emit, and the build info in both
+          directions. Its records are
+          <code class="classname">IncProgram</code>,
+          <code class="classname">IncSnapshot</code>,
+          <code class="classname">AffectedFilesHandler</code>,
+          <code class="classname">EmitFilesHandler</code>,
+          <code class="classname">ToBuildInfo</code> and
+          <code class="classname">ToSnapshot</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code><span id="dev-driver-modules-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>help.go</code>
+          and <code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>init.go</code>:
+          <code class="classname">Help</code>,
+          <code class="classname">HelpWriter</code> and
+          <code class="classname">Init</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code><span id="dev-driver-modules-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The command itself,
+          <code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code> with the
+          directory <code class="filename made">execute<span class="nb">/t</span>sc/</code>:
+          <code class="classname">Execute</code> and
+          <code class="classname">Reporter</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code><span id="dev-driver-modules-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>watcher.go</code>
+          and the watch manager of
+          <code class="filename made">execute/<wbr>watchmanager/</code>, over
+          the backend of the reference's tests
+          (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>mock_<wbr>watch_<wbr>backend.go</code>):
+          <code class="classname">Watcher</code> and
+          <code class="classname">WatchManager</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code><span id="dev-driver-modules-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The directory
+          <code class="filename made">execute/<wbr>build/</code>: the
+          orchestrator of <b class="command">ts<span class="nb">c -b</span></b>, its tasks and
+          their up-to-date status.
+          <code class="classname">Orchestrator</code>,
+          <code class="classname">BuildTask</code>,
+          <code class="classname">BuildStatus</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The package has no program of its own. The program that runs
+      it is <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>,
+      which lies with the other programs of the suite and names
+      <code class="literal">tsdriver</code> among its packages. Two things the
+      driver needs lie below it, because other programs read them too:
+      the table of option declarations is the generated
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code>
+      (<a class="xref" href="dev-driver.html#dev-driver-options">Section 10.5</a>) and the table of messages
+      is <code class="classname">DiagnosticMessages</code> of the same package;
+      the translated messages (<code class="classname">Localization</code>),
+      the JSON reader and the writer of diagnostics are in the package
+      <code class="literal">tscaly</code>.</p>
+</section>
+<section id="dev-driver-system" class="section">
+<h2 class="title"><span class="label">10.2. </span>The System: a Tree of Files in Memory, and a Clock</h2>
+<p class="para"><span id="dev-driver-system-indexterm-1" class="indexterm"></span><span id="dev-driver-system-indexterm-2" class="indexterm"></span>The reference's command does not touch the machine directly. It
+      is handed a system -- a file system, a clock, an environment and
+      a place to write to -- and the reference's tests hand it one of
+      their own, where the files are entries of a map and the clock
+      goes on by one second each time it is asked.
+      <code class="classname">ExecSystem</code> is that system of the tests,
+      not the one of a real machine, and the reason is the measure:
+      the baselines the driver is held against
+      (<a class="xref" href="dev-driver.html#dev-driver-yardstick">Section 10.14</a>) were recorded with
+      it.</p>
+<p class="para"><span id="dev-driver-system-indexterm-3" class="indexterm"></span>A file of the system is a <code class="classname">VfsFile</code>: its
+      <code class="property">path</code>, its <code class="property">text</code>, a
+      modification time <code class="property">mtime</code>, and either a
+      symbolic link (<code class="property">is_link</code> with
+      <code class="property">link_target</code>) or a regular file. A regular
+      file may still be on the machine's disk: where
+      <code class="property">disk_path</code> is not empty the text is read the
+      first time somebody asks for it
+      (<code class="methodname">ExecSystem<wbr>.text_of</code>), so that a scenario
+      can name a whole directory and only what a program reaches is
+      read. A file is found by its path through a hash chain
+      (<code class="methodname">ExecSystem<wbr>.find_<wbr>index</code>); whether two
+      paths are one is asked with or without regard to case, as the
+      scenario says (<code class="property">case_sensitive</code>).</p>
+<p class="para"><span id="dev-driver-system-indexterm-4" class="indexterm"></span>The clock is a count of ticks:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">procedure</span> now(<span class="k">mutable</span> <span class="n">this</span>) <span class="k">returns</span> int
+    {
+        clock := clock + <span class="n">1</span>
+        clock
+    }</code></pre>
+<p class="para"><code class="methodname">ExecSystem<wbr>.put_file</code> gives a file the
+      next tick as its modification time,
+      <code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code> gives a file
+      that a command emitted one more when the command is done, and
+      the command asks <code class="function">now</code> where the reference's
+      command asks its clock. The time of the machine is not in it. That is deliberate:
+      modification times are part of what the baselines show, and the
+      build of several projects decides by them what is up to date
+      (<a class="xref" href="dev-driver.html#dev-driver-clock">Section 10.15.1</a>).</p>
+<p class="para">The rest of the system is bookkeeping of the same kind:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.read_file</code>,
+        <code class="methodname">ExecSystem<wbr>.write_file</code>,
+        <code class="methodname">ExecSystem<wbr>.file_<wbr>exists</code>,
+        <code class="methodname">ExecSystem<wbr>.directory_<wbr>exists</code> and
+        <code class="methodname">ExecSystem<wbr>.remove_file</code> are the file
+        system. A file that goes through
+        <code class="methodname">ExecSystem<wbr>.write_file</code> is recorded in
+        <code class="property">written</code>, which is how the answer of a
+        replay marks the files that the command of a step
+        wrote.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-system-indexterm-5" class="indexterm"></span>The default libraries are written when a scenario begins,
+        under <code class="property">default_<wbr>library_path</code>, and each is
+        remembered in <code class="property">default_libs</code> until
+        something reads or writes it. The baselines mark such a file
+        differently from one a program used, so a read through the
+        system is an event, not only an answer.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.get_<wbr>environment_<wbr>variable</code>
+        answers from the names and values the scenario gave
+        (<code class="literal">env</code>), not from the environment of the
+        process.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.write</code> appends
+        to <code class="property">output</code>. What a command says --
+        diagnostics, help, listings and status lines -- goes there and
+        is not printed; the three variables of
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Section 10.13</a> that make the checker
+        print are the exception.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-system-indexterm-6" class="indexterm"></span><code class="methodname">ExecSystem.stop</code> records the tag of the
+        first thing a command met that the port does not do
+        (<a class="xref" href="dev-driver.html#dev-driver-stop">Section 10.15.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.take_<wbr>snapshot</code> keeps the
+        modification times as a step begins, which
+        <code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code> asks;
+        <code class="methodname">ExecSystem<wbr>.take_<wbr>post_<wbr>snapshot</code> keeps
+        the regular files as a step ends, and
+        <code class="methodname">ExecSystem<wbr>.changed_<wbr>paths</code> compares the
+        tree with them. The watch mode lives on that comparison
+        (<a class="xref" href="dev-driver.html#dev-driver-watch">Section 10.11</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A build info file is treated specially on its way through the
+      system, as the reference's test file system treats it:
+      <code class="methodname">ExecSystem<wbr>.write_file</code> parses the text,
+      replaces the version in it by the word
+      <code class="literal">FakeTSVersion</code>, and first writes a second file
+      beside it, <code class="literal">.readable<wbr>.baseline.txt</code>, with the numbers
+      of files replaced by their names
+      (<code class="methodname">ReadableBuildInfo<wbr>.convert</code> of
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code>);
+      <code class="methodname">ExecSystem<wbr>.read_file</code> puts the version
+      back.</p>
+<p class="para"><span id="dev-driver-system-indexterm-7" class="indexterm"></span>One record of the file is not of the tests:
+      <code class="classname">CompileStats</code> holds the times that
+      <code class="option"><span class="nb">--d</span>iagnostics</code> prints, and those are taken from
+      the machine's monotonic clock. They are kept apart from
+      <code class="function">now</code> on purpose: the ticks are the
+      reference's, and the yardstick drops the block of statistics
+      before it compares.</p>
+</section>
+<section id="dev-driver-replay" class="section">
+<h2 class="title"><span class="label">10.3. </span>The Program That Replays</h2>
+<p class="para"><span id="dev-driver-replay-indexterm-1" class="indexterm"></span><span id="dev-driver-replay-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> is
+      the port of the loop of the reference's test runner
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>runner.go</code>):
+      it reads a scenarios file, builds an
+      <code class="classname">ExecSystem</code> for each scenario, applies the
+      edits of a step, runs the step's command and prints what the
+      command left. <a class="xref" href="install-first-run.html">Chapter 3, “A First Run” in <cite>Installation</cite></a> writes such a
+      file by hand; <span id="dev-driver-replay-indexterm-3" class="indexterm"></span>these are all its words, as
+      <code class="function">run_scenario</code> and
+      <code class="function">apply_edit</code> read them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cwd</code>, <code class="literal">case</code>, <code class="literal">root</code>, <code class="literal">env</code>, <code class="literal">deflib</code></dt>
+<dd class="listitem"><p class="para">The settings of a scenario, before its first
+          step: the working directory (without the word it is
+          <code class="filename made"><span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>workspaces/<wbr>project</code>),
+          whether paths differ by case, a root in the style of
+          Windows under which the default libraries then lie, a
+          variable of the environment with its value behind a tab, and the text that every default library file
+          has.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">step</code></dt>
+<dd class="listitem"><p class="para">Begins a step. The system is made at the first
+          one, and before the command of step 0 the default libraries
+          are written (<code class="function">ensure_<wbr>default_libs</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">write</code>, <code class="literal">file</code>, <code class="literal">file<span class="nb">-a</span>s</code>, <code class="literal">delete</code>, <code class="literal">touch</code>, <code class="literal">link</code></dt>
+<dd class="listitem"><p class="para">The edits of a step: a file with its text in
+          the scenario, a file whose text is on the machine's disk
+          under the same or another name, a file taken away, a
+          modification time moved to the next tick, a symbolic
+          link.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">run</code></dt>
+<dd class="listitem"><p class="para">The command of the step: the arguments,
+          parted by the character U+001F, are handed to
+          <code class="methodname">Execute<wbr>.command_line</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cycle</code></dt>
+<dd class="listitem"><p class="para">The command of a step in watch mode: no new
+          command line, the watcher that an earlier
+          <code class="literal">run</code> left is told what changed
+          (<a class="xref" href="dev-driver.html#dev-driver-watch">Section 10.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unsupported</code></dt>
+<dd class="listitem"><p class="para">An edit of a baseline that the writer of the
+          scenario could not express. The step stops with the tag
+          <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A scenario of two steps shows what a replay prints. The first
+      step writes a project of two files, one with an error; the second
+      writes the corrected file. The scenario is made from two
+      directories by the helper of the books' examples:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py make --name steps --env NO_COLOR=1 --lib ../lib/small-lib.d.ts first --listEmittedFiles + second --listEmittedFiles &#62; steps.scenario</kbd></pre>
+<p class="para">Behind the library text it reads:</p>
+<pre class="programlisting">
+<code class="language-sh">step <span class="n">0</span>
+write <span class="n">72</span> /home/src/workspaces/project/area.ts
+import { side } from <span class="s">"./side"</span>;
+<span class="k">export</span> const area: string = side * side;
+
+write <span class="n">23</span> /home/src/workspaces/project/side.ts
+<span class="k">export</span> const side = <span class="n">3</span>;
+
+write <span class="n">96</span> /home/src/workspaces/project/tsconfig.json
+{
+    <span class="s">"compilerOptions"</span>: { <span class="s">"target"</span>: <span class="s">"es2022"</span>, <span class="s">"module"</span>: <span class="s">"es2022"</span> },
+    <span class="s">"files"</span>: [<span class="s">"area.ts"</span>]
+}
+
+run --listEmittedFiles
+step <span class="n">1</span>
+write <span class="n">72</span> /home/src/workspaces/project/area.ts
+import { side } from <span class="s">"./side"</span>;
+<span class="k">export</span> const area: number = side * side;
+
+run --listEmittedFiles
+==== TSCALY-END</code></pre>
+<p class="para">The answer has the whole tree before and after each command,
+      every file with its text. The command below keeps only the lines
+      that begin a part, the lines of regular files without their
+      texts, and what the command wrote:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --batch steps.scenario | grep -E '^(====|[FS] |TSFILE)| error TS'</kbd></pre>
+<pre class="screen">
+==== TSCALY-SCENARIO steps
+==== TSCALY-STEP 0
+==== PRE
+F 1 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+==== EXIT DiagnosticsPresent_OutputsGenerated
+==== OUTPUT 209
+area.ts(2,14): error TS2322: Type 'number' is not assignable to type 'string'.
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== POST
+F 1 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 124 1 23 /home/src/workspaces/project/side.js
+F 125 1 64 /home/src/workspaces/project/area.js
+==== TSCALY-STEP 1
+==== PRE
+F 126 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 124 0 23 /home/src/workspaces/project/side.js
+F 125 0 64 /home/src/workspaces/project/area.js
+==== EXIT Success
+==== OUTPUT 130
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== POST
+F 126 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 139 1 23 /home/src/workspaces/project/side.js
+F 140 1 64 /home/src/workspaces/project/area.js
+==== SHADOW-FILE 23 /home/src/workspaces/project/side.js
+==== SHADOW-FILE 64 /home/src/workspaces/project/area.js
+==== SHADOW-OUTPUT 130
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== TSCALY-END</pre>
+<p class="para"><span id="dev-driver-replay-indexterm-4" class="indexterm"></span>A line that begins with <code class="literal">F</code> is a regular file:
+      its modification time, 1 if the command of this step wrote it,
+      its length in bytes and its path. A tree has two more kinds of
+      lines: <code class="literal">L</code> for a default library that nobody
+      has read yet, which the command above leaves out, and
+      <code class="literal">S</code> for a symbolic link, of which this scenario
+      has none. Three things of the driver can be read off the
+      answer.</p>
+<p class="para">The clock: the three files of step 0 have the times 1, 2 and
+      3, the libraries follow, and the two emitted files have 124 and
+      125. The edit of step 1 takes the next tick, 126, and the files
+      of the second command have 139 and 140. Of the twelve ticks
+      between, ten are places where the command asked the time and two
+      are the writes of the two files; 139 and 140 are the ticks the
+      two files get once more when the command is done
+      (<code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code>, as the
+      reference's tests touch what was emitted).</p>
+<p class="para">The libraries: before the first command no library is a
+      regular file. Afterwards one is,
+      <code class="filename made">lib.es2022<wbr>.full.d.ts</code> -- the
+      program read it, because the target says so, and reading ended
+      its standing as a default library.</p>
+<p class="para">The exit status: the first command reports an error and
+      writes its files all the same, which is the status
+      <code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code>. The lines
+      of <code class="option"><span class="nb">--l</span>istEmittedFiles</code> name the two outputs in
+      the order of the program, the imported file first.</p>
+<p class="para"><span id="dev-driver-replay-indexterm-5" class="indexterm"></span>The lines that begin with <code class="literal">==== SHADOW</code> belong
+      to a check of the reference's test runner that the program
+      repeats: for every step after the first it builds a fresh system,
+      applies all edits up to this step and runs the command once
+      (<code class="function">run_shadow</code>). The files and the output of
+      that clean run are printed behind the step, and the yardstick
+      holds them against the files of the step itself -- an
+      incremental run must leave what a clean one leaves.</p>
+<p class="para">The other parts a step can have are
+      <code class="literal">==== WATCH</code>, the open registrations of a watch
+      manager, <code class="literal">==== PROGRAMS</code>, what the reference's
+      runner records of an incremental program, and
+      <code class="literal">==== UNPORTED</code> with a tag, in the place of
+      <code class="literal">==== EXIT</code>, when the command stopped. A
+      scenario ends at its first stop. A step whose command is
+      <code class="literal">cycle</code> has no <code class="literal">==== EXIT</code>.</p>
+<p class="para">Under <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> the program prints no
+      trees, takes no snapshots and runs no shadow build, turns the pool of checkers on
+      (<a class="xref" href="dev-driver.html#dev-driver-check">Section 10.7</a>), and leaves the process
+      after the last scenario without giving memory back.</p>
+</section>
+<section id="dev-driver-run" class="section">
+<h2 class="title"><span class="label">10.4. </span>The Way of a Run</h2>
+<p class="para"><span id="dev-driver-run-indexterm-1" class="indexterm"></span><span id="dev-driver-run-indexterm-2" class="indexterm"></span><code class="methodname">Execute<wbr>.command_line</code> is the port of the
+      reference's <code class="code">CommandLine</code>
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code>). It takes the
+      system and the arguments and answers an exit status. If the first
+      argument is <code class="option"><span class="nb">-b</span></code> or <code class="option"><span class="nb">--b</span>uild</code> (or
+      one of the two other spellings the routine takes), the
+      arguments are parsed as a build command
+      (<code class="methodname">CommandLine<wbr>.parse_<wbr>build</code>) and
+      <code class="methodname">Orchestrator<wbr>.compile</code> goes on
+      (<a class="xref" href="dev-driver.html#dev-driver-build">Section 10.10</a>). Otherwise
+      <code class="methodname">CommandLine<wbr>.parse</code> parses them and
+      <code class="methodname">Execute<wbr>.tsc_<wbr>compilation</code> decides, in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Errors of the command line are reported; the
+        status is
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--i</span>nit</code>,
+        <code class="option"><span class="nb">--v</span>ersion</code>, <code class="option"><span class="nb">--h</span>elp</code> and
+        <code class="option"><span class="nb">--a</span>ll</code> are answered by
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code>
+        (<a class="xref" href="dev-driver.html#dev-driver-help">Section 10.12</a>).</p>
+</li>
+<li class="listitem"><p class="para">The configuration file is found: the one
+        <code class="option"><span class="nb">--p</span>roject</code> names, or, where no file is named
+        on the command line, a
+        <code class="filename made">tsconfig.json</code> in the working
+        directory or a directory above it
+        (<code class="methodname">Execute<wbr>.find_<wbr>config_file</code>). Files on
+        the command line together with a configuration file that was
+        found are an error unless <code class="option"><span class="nb">--i</span>gnoreConfig</code> is
+        given; neither files nor a configuration file prints the
+        version and the help, and the status is
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>.</p>
+</li>
+<li class="listitem"><p class="para">The configuration file is read through the system
+        and parsed (<a class="xref" href="dev-driver.html#dev-driver-options">Section 10.5</a>). A file that
+        cannot be read is a diagnostic and the status
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsGenerated</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--s</span>howConfig</code> prints the
+        configuration as it was understood and ends; with a
+        configuration file that has errors it stops
+        (<code class="literal">show<span class="nb">-c</span>onfig-<wbr>with-<wbr>errors</code>).</p>
+</li>
+<li class="listitem"><p class="para">With <code class="option"><span class="nb">--w</span>atch</code> a
+        <code class="classname">Watcher</code> is made, kept in the system and
+        started; the command answers at once.</p>
+</li>
+<li class="listitem"><p class="para">With <code class="literal">incremental</code> or
+        <code class="literal">composite</code> the way is
+        <code class="methodname">Execute<wbr>.perform_<wbr>incremental_<wbr>compilation</code>
+        (<a class="xref" href="dev-driver.html#dev-driver-incremental">Section 10.9</a>), else
+        <code class="methodname">Execute<wbr>.perform_<wbr>compilation</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-run-indexterm-3" class="indexterm"></span><code class="methodname">Execute<wbr>.perform_<wbr>compilation</code> is the plain
+      compilation, and the three other ways are variations of it:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">DriverProgram<wbr>.create</code> and
+        <code class="function">load</code> build the program
+        (<a class="xref" href="dev-driver.html#dev-driver-program">Section 10.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+        collects the diagnostics
+        (<a class="xref" href="dev-driver.html#dev-driver-check">Section 10.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">emit</code> writes the outputs,
+        unless <code class="option"><span class="nb">--l</span>istFilesOnly</code> is given
+        (<a class="xref" href="dev-driver.html#dev-driver-emitting">Section 10.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">The diagnostics are sorted and those that are
+        equal are made one
+        (<code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code>),
+        then reported, then the listings of files and, in the pretty
+        form, the summary of errors.</p>
+</li>
+<li class="listitem"><p class="para">The status is
+        <code class="constant">ExitStatusSuccess</code> without a diagnostic;
+        with diagnostics it is
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>
+        if the emit was skipped and
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsGenerated</code>
+        otherwise.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-run-indexterm-4" class="indexterm"></span>There are six statuses, the reference's, with its numbers 0
+      to 5. Of the three not named yet,
+      <code class="constant">ExitStatusProjectReferenceCycle_<wbr>OutputsSkipped</code>
+      is answered by the build of several projects, and
+      <code class="constant">ExitStatusInvalidProject_<wbr>OutputsSkipped</code> by
+      nothing in the port. The last,
+      <code class="constant">ExitStatusNotImplemented</code>, 5, is what the
+      port answers wherever the system holds a stop tag.</p>
+<p class="para"><span id="dev-driver-run-indexterm-5" class="indexterm"></span><span id="dev-driver-run-indexterm-6" class="indexterm"></span>How a diagnostic is written is two booleans. The reference
+      makes closures for its reporters; here a
+      <code class="classname">Reporter</code> has <code class="property">quiet</code>
+      and <code class="property">pretty</code>, and
+      <code class="methodname">Execute<wbr>.report</code> calls one of two writers
+      of
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code>:
+      the line with file, position and code, or the form with colours
+      and the line of source. The pretty form is the default
+      (<code class="methodname">Execute<wbr>.default_<wbr>is_<wbr>pretty</code>) unless the scenario's environment has
+      <code class="envar">NO_COLOR</code> or the option <code class="literal">pretty</code>
+      says otherwise -- which is why the scenarios of this book set
+      that variable.</p>
+</section>
+<section id="dev-driver-options" class="section">
+<h2 class="title"><span class="label">10.5. </span>Options: the Command Line and the Configuration File</h2>
+<p class="para"><span id="dev-driver-options-indexterm-1" class="indexterm"></span><span id="dev-driver-options-indexterm-2" class="indexterm"></span>Both readers work over one table of declarations,
+      <code class="classname">TsOptionDecls</code>. The file is generated --
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code> reads
+      the reference's declarations of the compiler, watch and build
+      options, its maps of enumerated values and the switch that
+      assigns a parsed value to a field -- and its head says not to
+      edit it. A declaration is asked through functions that take an
+      index (<code class="methodname">TsOptionDecls<wbr>.name_of</code>,
+      <code class="methodname">TsOptionDecls<wbr>.kind_of</code>,
+      <code class="methodname">TsOptionDecls<wbr>.index_of</code> and so on), with
+      a family of the same shape for the watch options and one for the
+      build options.</p>
+<p class="para"><span id="dev-driver-options-indexterm-3" class="indexterm"></span>The options a program runs under are a
+      <code class="classname">TsOptions</code>: the fields that are
+      <em class="emphasis">set</em>, as pairs of a declaration's name and a
+      converted value, in the order they were assigned. A field that
+      is assigned its zero value is taken out again
+      (<code class="methodname">TsOptions.put</code>), because the
+      reference's merging of an extended configuration asks whether a
+      field is zero. A reader asks by name:
+      <code class="methodname">TsOptions<wbr>.tristate_of</code> answers 1, 0 or
+      -1 for true, false and not set, and
+      <code class="methodname">TsOptions<wbr>.text_of</code> the text of a
+      value.</p>
+<p class="para"><span id="dev-driver-options-indexterm-4" class="indexterm"></span><span id="dev-driver-options-indexterm-5" class="indexterm"></span>On the command line, an argument that begins with a hyphen is
+      looked up by <code class="methodname">CommandLine<wbr>.find_decl</code>:
+      first among the short names, then among the names, without
+      regard to case, and of two declarations of one name the last
+      wins. A declaration is known by a table and an index
+      (<code class="constant">OptionTableCompiler</code>,
+      <code class="constant">OptionTableWatch</code>,
+      <code class="constant">OptionTableBuild</code>). The value is parsed by
+      the declaration's kind
+      (<code class="methodname">CommandLine<wbr>.parse_<wbr>option_<wbr>value</code>); an
+      argument without a hyphen is a file. The result, a
+      <code class="classname">ParsedCommandLine</code>, has the options twice:
+      as <code class="property">options</code>, and as
+      <code class="property">raw</code>, the map of what was written
+      (<a class="xref" href="dev-driver.html#dev-driver-raw-map">Section 10.15.10</a>). Two things of the
+      reference's parser are not ported and stop: a response file (an
+      argument that begins with <code class="literal">@</code>,
+      <code class="literal">command-<wbr>line-<wbr>response<span class="nb">-f</span>ile</code>) and an option
+      whose value is a list or one element
+      (<code class="literal">command-<wbr>line-<wbr>list-<wbr>or-<wbr>element</code>).</p>
+<p class="para"><span id="dev-driver-options-indexterm-6" class="indexterm"></span><span id="dev-driver-options-indexterm-7" class="indexterm"></span><span id="dev-driver-options-indexterm-8" class="indexterm"></span>A configuration file is read by
+      <code class="methodname">ConfigFiles<wbr>.parse</code>, which puts every
+      file of the system into a table of files and hands the text to a
+      <code class="classname">TsConfigParser</code>. The text is parsed by the
+      port's own parser in its JSON mode
+      (<code class="methodname">TsConfigParser<wbr>.parse_json</code>), so the
+      result is a syntax tree, and the diagnostics of a configuration
+      have positions in its text. The tree is converted to a JSON
+      value, and while it is converted each property of
+      <code class="literal">compilerOptions</code> is looked up in the table of
+      declarations and assigned. Then, as the reference does:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-9" class="indexterm"></span><code class="literal">extends</code> is a string or a list of strings.
+        A rooted or relative name is a path, with
+        <code class="literal">.json</code> added where the name as written does
+        not exist; any other name is a module, resolved by
+        <code class="methodname">ModuleResolver<wbr>.resolve_<wbr>config</code>. Each
+        extended file is parsed the same way, with its own
+        <code class="literal">extends</code> first, and merged in the order
+        written; the file's own options go over the result. A
+        configuration that extends itself through others is the
+        diagnostic about a circularity, found by a stack of paths that
+        each branch gets as a copy.</p>
+</li>
+<li class="listitem"><p class="para">The options of the command line are merged over
+        those of the file.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-10" class="indexterm"></span><code class="literal">files</code>, <code class="literal">include</code> and
+        <code class="literal">exclude</code> give the root files
+        (<code class="function">get_file_<wbr>names_<wbr>from_<wbr>config_<wbr>specs</code>). The
+        wildcards are matched by the port of the reference's matcher,
+        <code class="classname">TsGlobPattern</code> and
+        <code class="classname">TsGlobMatcher</code>, and the walk
+        (<code class="function">read_directory</code>) goes over the table of
+        files, not over a disk.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-11" class="indexterm"></span><code class="literal">references</code> become a list of
+        <code class="classname">ProjectReference</code>: the path made
+        absolute, the path as written, and whether the reference is
+        marked circular.</p>
+</li>
+</ul>
+</div>
+<p class="para">What comes out is a
+      <code class="classname">TsParsedCommandLine</code>: options, file names,
+      references, the specifications as written, and the extended
+      files that were read. The parser has two stops of its own,
+      <code class="literal">tsconfig-<wbr>json-<wbr>parse</code> where the JSON mode of
+      the parser met something it does not do, and
+      <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code>.</p>
+</section>
+<section id="dev-driver-program" class="section">
+<h2 class="title"><span class="label">10.6. </span>The Program and Its Loader</h2>
+<p class="para"><span id="dev-driver-program-indexterm-1" class="indexterm"></span><code class="classname">DriverProgram</code> is the program of one
+      compilation: the system, the options, the table of files
+      (<code class="classname">ProgramFiles</code>,
+      <a class="xref" href="dev-checker.html#dev-checker-program">Section 8.3</a>), the root names, the
+      loader, the checker, the library files and what project
+      references add. <code class="methodname">DriverProgram.load</code>
+      builds it, in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A value of an option that TypeScript 7 removed
+        -- a <code class="literal">baseUrl</code>, an
+        <code class="literal">outFile</code>, the module formats
+        <code class="literal">amd</code>, <code class="literal">system</code> and
+        <code class="literal">umd</code>, the older kinds of module resolution
+        -- stops with the tag <code class="literal">removed-<wbr>option</code>
+        (<code class="function">uses_removed_<wbr>option</code>).</p>
+</li>
+<li class="listitem"><p class="para">Every file of the system that does not lie under
+        <code class="property">default_<wbr>library_path</code> is registered in the
+        table, as a path and its raw text, and a symbolic link as a
+        link. Nothing is parsed here.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-program-indexterm-2" class="indexterm"></span>The chain of library files is read through the
+        system (<code class="function">load_lib_<wbr>chain</code>): the names the
+        option <code class="literal">lib</code> gives or the one file the target
+        stands for, none under <code class="literal">noLib</code>, each file's
+        own references to libraries before the file itself. A library
+        that is not in the system is the stop
+        <code class="literal">lib<span class="nb">-f</span>ile-<wbr>missing</code>.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="classname">ProgramLoader</code> walks from
+        the root names (see below).</p>
+</li>
+<li class="listitem"><p class="para">The files are bound, the program's first and the
+        libraries after
+        (<code class="methodname">ProgramLoader<wbr>.bind_all</code>,
+        <code class="function">bind_lib_<wbr>chain</code>).</p>
+</li>
+<li class="listitem"><p class="para">The checker is made over the files, the options
+        are verified
+        (<code class="methodname">ProgramLoader<wbr>.verify_<wbr>compiler_<wbr>options</code>),
+        and the checker is initialized.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-program-indexterm-3" class="indexterm"></span><span id="dev-driver-program-indexterm-4" class="indexterm"></span>The loader finds which files belong to the program. It keeps
+      a <code class="classname">LoaderNode</code> for every path it reaches and
+      a <code class="classname">LoaderEdge</code> for every way it got there: a
+      root file, an import, a reference directive that names a file or types, a type
+      directive the options imply. A reference directive that names a
+      library makes no edge: its name is kept
+      (<code class="property">lib_ref_<wbr>names</code>), and after the walk
+      <code class="function">load</code> reads the chain of libraries once
+      more, with those names first. A file is parsed the first time the walk reaches it
+      (<code class="methodname">ProgramLoader<wbr>.ensure_<wbr>parsed</code>), so a file
+      of the system that nothing asks for is never parsed. For a
+      reached file <code class="methodname">ProgramLoader<wbr>.load_node</code>
+      reads its reference directives and resolves its imports through
+      the module resolver; each resolution is made on a page of its
+      own that goes back when the answer is in
+      (<a class="xref" href="dev-driver.html#dev-driver-scratch-page">Section 10.15.9</a>).</p>
+<p class="para">When the walk is done,
+      <code class="methodname">ProgramLoader<wbr>.collect_<wbr>files</code> goes over
+      the graph once more, depth first, a file after the files it
+      leads to. This pass gives the program its order, and it decides
+      everything that depends on which edge reached a file first: the
+      reasons a file is in the program, the diagnostics about names
+      that differ only in case, the lines of a trace, which of two
+      copies of one package is kept (<a class="xref" href="dev-driver.html#dev-driver-first-reach">Section 10.15.5</a>).</p>
+<p class="para">The walk itself runs in one of two ways. The plain one,
+      <code class="methodname">ProgramLoader<wbr>.start</code>, takes the edges of
+      a node from the last to the first, because the reference queues
+      them on a work group that, with one thread, is a stack
+      (<a class="xref" href="dev-driver.html#dev-driver-lifo">Section 10.15.4</a>). The other,
+      <code class="methodname">ProgramLoader<wbr>.start_<wbr>parallel</code>, is used
+      where a driver turned the pool of checkers on and the option
+      <code class="literal">singleThreaded</code> is not given
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>), or where
+      <code class="envar">TSCALY_<wbr>PREPARSE</code> names a number of workers, and
+      never while a trace is recorded: tasks parse files on pages of
+      their own outside any lock and resolve them one at a time under
+      the loader's lock (<a class="xref" href="dev-driver.html#dev-driver-never-submits">Section 10.15.8</a>).
+      Both leave the same graph, and
+      <code class="function">collect_<wbr>files</code> reads it the same
+      way.</p>
+</section>
+<section id="dev-driver-check" class="section">
+<h2 class="title"><span class="label">10.7. </span>Checking, and One Order of Diagnostics</h2>
+<p class="para"><span id="dev-driver-check-indexterm-1" class="indexterm"></span><code class="methodname">DriverProgram<wbr>.diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+      collects in the order of the reference's function of that name:
+      the diagnostics of the configuration file; the syntactic ones of
+      every file, and if there are any, nothing more; the program's
+      own, about options and files; the global ones; and only if
+      nothing was found beyond the configuration's, the semantic ones
+      -- the libraries are checked first, then the files in the order
+      of the program, and the diagnostics of each file are taken as it
+      was checked -- and the global ones once more. What the check of
+      a library finds in the library itself is not collected
+      (<code class="methodname">DriverProgram<wbr>.semantic_lib</code>). Under
+      <code class="literal">noEmit</code>, a program that would write
+      declaration files and has no diagnostic so far is also asked
+      for the diagnostics of that emit. A file of JavaScript, while
+      <code class="literal">checkJs</code> is not set and the file has no comment
+      that turns checking on or off, contributes only the diagnostics
+      the reference reports for plain JavaScript
+      (<code class="methodname">DriverProgram<wbr>.is_<wbr>plain_<wbr>js_<wbr>error</code>).</p>
+<p class="para"><span id="dev-driver-check-indexterm-2" class="indexterm"></span>The semantic part is where several checkers may work
+      (<a class="xref" href="dev-checker.html#dev-checker-pool">Section 8.9</a>). The driver numbers what is
+      to be checked: a <dfn class="firstterm">position</dfn> is the place of
+      a library or a file in that walk, libraries first.
+      <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> gives
+      position <var class="replaceable">p</var> to checker
+      <var class="replaceable">p</var> modulo the number of checkers, runs
+      the share of checker 0 on its own thread and the others on
+      workers, and waits. Then
+      <code class="methodname">DriverProgram<wbr>.check_<wbr>parallel</code> reads the
+      diagnostics position by position, each file's from the checker
+      that checked it. The order of the result is therefore the order
+      of the positions, whatever the workers did in between; and if a
+      checker stopped, the stop that counts is the one at the lowest
+      position.</p>
+<p class="para">How many checkers there are is
+      <code class="methodname">DriverProgram<wbr>.pool_size</code>: one, unless a
+      driver turned the pool on
+      (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>,
+      which <b class="command">tscaly_exec</b> calls under
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>); then four, one under the option
+      <code class="literal">singleThreaded</code>, or what the option
+      <code class="literal">checkers</code> says.
+      <code class="envar">TSCALY_<wbr>CHECKERS</code> takes the place of that number,
+      for a measurement, whether a driver turned the pool on or not.
+      In every case there are never more checkers than positions, and
+      never more than 256, and while a trace is recorded there is
+      one.</p>
+<p class="para">A program of six files with two errors each shows that the
+      number of checkers is not seen in the answer. The answer of one
+      checker is kept and the answer of four is compared with it;
+      <b class="command">cmp</b> says nothing, which is its way of saying
+      the two are the same bytes:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py make --name pool --env NO_COLOR=1 --lib ../lib/small-lib.d.ts pool &#62; pool.scenario</kbd>
+<kbd class="userinput">TSCALY_CHECKERS=1 tscaly_exec --bench-batch pool.scenario &#62; one.answer</kbd>
+<kbd class="userinput">TSCALY_CHECKERS=4 tscaly_exec --bench-batch pool.scenario | cmp - one.answer</kbd>
+<kbd class="userinput">grep -c ' error TS' one.answer</kbd></pre>
+<pre class="screen">
+12</pre>
+<p class="para">After the collection, the command sorts.
+      <code class="methodname">DriverProgram<wbr>.compare</code> orders two
+      diagnostics by the name of the file, the position, the end, the
+      code, and then the arguments and what hangs on the message;
+      <code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code> is a
+      stable sort by it that makes one of each run of equal
+      diagnostics and joins their related information. The first lines
+      of the kept answer are in that order:</p>
+<pre class="screen">
+<kbd class="userinput">sed -n '4,8p' one.answer</kbd></pre>
+<pre class="screen">
+==== EXIT DiagnosticsPresent_OutputsSkipped
+==== OUTPUT 952
+a.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.
+a.ts(2,14): error TS2322: Type 'string' is not assignable to type 'number'.
+b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre>
+</section>
+<section id="dev-driver-emitting" class="section">
+<h2 class="title"><span class="label">10.8. </span>Emitting</h2>
+<p class="para"><span id="dev-driver-emitting-indexterm-1" class="indexterm"></span><code class="methodname">DriverProgram.emit</code> is the port of the
+      reference's <code class="code">Program.Emit</code>. Under
+      <code class="literal">noEmitOnError</code> it asks for the diagnostics
+      first and writes nothing if there are any. Otherwise it calls
+      <code class="methodname">DriverProgram<wbr>.emit_one</code> for every file of
+      the program that may be emitted, which makes an
+      <code class="classname">Emitter</code> for the JavaScript and one for the
+      declaration file, and answers
+      a <code class="classname">FileEmitOutput</code>: paths and texts, not
+      yet written. What happens inside the emitter is the subject of
+      <a class="xref" href="dev-emit.html">Chapter 9</a>.</p>
+<p class="para">The work is done from the last file to the first and the
+      results are written from the first to the last, a source map
+      before the file it belongs to
+      (<a class="xref" href="dev-driver.html#dev-driver-lifo">Section 10.15.4</a>). Every write goes through
+      <code class="methodname">ExecSystem<wbr>.write_file</code>. A file that the
+      transformers or the printer could not do is a stop of the whole
+      command with the emitter's tag. Emitting uses the first checker
+      only: it is the one the transformers and the declaration emit
+      ask.</p>
+</section>
+<section id="dev-driver-incremental" class="section">
+<h2 class="title"><span class="label">10.9. </span>Incremental Programs and the Build Info</h2>
+<p class="para"><span id="dev-driver-incremental-indexterm-1" class="indexterm"></span><span id="dev-driver-incremental-indexterm-2" class="indexterm"></span>An <code class="classname">IncProgram</code> holds a
+      <code class="classname">DriverProgram</code> and a memory of the
+      program before it. The memory is an
+      <code class="classname">IncSnapshot</code>: for every file a version and
+      a signature (<code class="classname">IncFileInfo</code>), the map of
+      which file refers to which, the diagnostics kept per file, the
+      set of changed files, and what is still to be emitted. The
+      reference's maps keyed by a path are
+      <code class="classname">PathMap</code> here, a list of keys and a list
+      of values that are searched one after the other, with a mark for
+      every place that says whether it is still in use.</p>
+<p class="para">The way of
+      <code class="methodname">Execute<wbr>.perform_<wbr>incremental_<wbr>compilation</code>
+      differs from the plain one in three places. Before the program
+      is loaded, <code class="methodname">ToSnapshot.read</code> reads the
+      build info of an earlier run and turns it into a snapshot -- or
+      answers null, where there is no such file, it cannot be parsed,
+      it has another version or it names no files.
+      <code class="methodname">IncProgram<wbr>.create</code> then compares: a
+      file's version is the hash of its text -- the 128-bit XXH3 of
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code> --
+      followed by a hyphen and the text itself
+      (<code class="methodname">IncOptions<wbr>.compute_hash</code> with
+      <code class="property">hash_with_text</code>, which the reference sets
+      in its tests and <code class="methodname">IncProgram<wbr>.create</code>
+      always), and a file goes into the set of changed files if the
+      old snapshot does not have it, or has it with another version,
+      another module format, another answer to whether it touches the
+      global scope, or another set of files it refers to. And the diagnostics and the emit are asked of the
+      incremental program, which answers from the snapshot for the
+      files that did not change.</p>
+<p class="para"><span id="dev-driver-incremental-indexterm-3" class="indexterm"></span>Which other files a change reaches is decided by
+      signatures
+      (<code class="methodname">AffectedFilesHandler<wbr>.files_<wbr>affected_by</code>).
+      The signature of a file is a hash of the declaration file it
+      would emit, together with the diagnostics of that emit; the
+      declaration text is made for this and not written. A declaration
+      file has its version for a signature. If the
+      signature of a changed file is what it was, only that file is
+      checked again. If it differs, the files that refer to it are
+      affected, and the walk goes on through each of those only if
+      its own signature changed too. A file that touches the global
+      scope affects all files, and under
+      <code class="literal">isolatedModules</code> a file affects only
+      itself.</p>
+<p class="para"><span id="dev-driver-incremental-indexterm-4" class="indexterm"></span><span id="dev-driver-incremental-indexterm-5" class="indexterm"></span>The build info is the snapshot as a file,
+      <code class="literal">.tsbuildinfo</code>. There is no record for it: the
+      reference has a struct, the port builds a tree of JSON values
+      in the order of that struct's fields
+      (<code class="methodname">ToBuildInfo<wbr>.convert</code>) and writes it
+      compact (<code class="methodname">JsonText<wbr>.to_text</code> of
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code>),
+      leaving out a list that is empty as the reference's encoder
+      leaves it out. What must agree is the text, and a tree built in
+      the order of the fields gives the same text. The file has a name
+      only under <code class="literal">incremental</code>,
+      <code class="literal">composite</code> or in a build
+      (<code class="methodname">ConfigFiles<wbr>.build_<wbr>info_<wbr>file_<wbr>name_of</code>):
+      the one <code class="literal">tsBuildInfoFile</code> names, or one derived
+      from the name of the configuration file, under
+      <code class="literal">outDir</code> where there is one. It is written by
+      <code class="methodname">IncProgram<wbr>.emit_<wbr>build_info</code>, through the
+      system, and only where the snapshot says that something of it
+      changed (<code class="property">build_<wbr>info_<wbr>emit_<wbr>pending</code>).</p>
+<p class="para">A project that is <code class="literal">composite</code> also remembers
+      the signature of every declaration file it wrote, and
+      <code class="function">skip_dts_<wbr>output_<wbr>of_<wbr>composite</code> does not write
+      one again whose signature is unchanged. That is what lets a
+      project downstream see that nothing it depends on moved.</p>
+</section>
+<section id="dev-driver-build" class="section">
+<h2 class="title"><span class="label">10.10. </span>The Build of Several Projects</h2>
+<p class="para"><span id="dev-driver-build-indexterm-1" class="indexterm"></span><span id="dev-driver-build-indexterm-2" class="indexterm"></span><code class="methodname">Orchestrator<wbr>.compile</code> answers
+      <b class="command">ts<span class="nb">c -b</span></b>. The projects named on the command
+      line -- the working directory if none is -- become
+      <code class="classname">BuildTask</code>s, and so does every project one
+      of them refers to
+      (<code class="methodname">Orchestrator<wbr>.create_<wbr>build_<wbr>tasks</code>).
+      <code class="methodname">Orchestrator<wbr>.setup_<wbr>build_task</code> puts them
+      in an order, depth first: a task is appended to
+      <code class="property">order</code> after the tasks it refers to. A task
+      met again while it is still being set up is a cycle, reported
+      unless the reference is marked circular, and then the status is
+      <code class="constant">ExitStatusProjectReferenceCycle_<wbr>OutputsSkipped</code>
+      and nothing is built.</p>
+<p class="para"><code class="methodname">Orchestrator<wbr>.build_<wbr>or_<wbr>clean</code> goes
+      through the order in one loop, a project after the other. The
+      reference builds tasks on a work group and reports them in
+      order; with one builder that is the order of the graph, each
+      report behind its build, and that is what the port does. The
+      option <code class="literal">builders</code> is declared and not
+      read.</p>
+<p class="para"><span id="dev-driver-build-indexterm-3" class="indexterm"></span><span id="dev-driver-build-indexterm-4" class="indexterm"></span>For each task
+      <code class="methodname">Orchestrator<wbr>.up_<wbr>to_<wbr>date_<wbr>status</code> finds a
+      <code class="classname">BuildStatus</code>, one of sixteen kinds in the
+      reference's order, from
+      <code class="constant">UpToDateConfigFileNotFound</code> to
+      <code class="constant">UpToDateSolution</code>. The questions are asked
+      in a fixed order and the first that applies answers: no
+      configuration; a project that has references and no files of
+      its own; errors upstream, under
+      <code class="literal">stopBuildOnErrors</code>; <code class="option"><span class="nb">--f</span>orce</code>;
+      no build info (<code class="constant">UpToDateOutputMissing</code>); a
+      build info of another version; a build info that recorded
+      errors. For a project that is incremental there follow: a build
+      info that names no files
+      (<code class="constant">UpToDateOutOfDateOptions</code>), one that still
+      holds diagnostics or changed files to check, one with an emit
+      pending
+      (<code class="constant">UpToDateOutOfDateBuildInfoWithPendingEmit</code>),
+      one written under options that emitted less than the options do
+      now (<code class="methodname">Orchestrator<wbr>.is_<wbr>emit_<wbr>pending</code>). Then
+      comes the comparison of times and texts: a root file that is
+      missing; a root file newer than the build info whose text also
+      hashes to another version than the build info has for it
+      (<code class="constant">UpToDateInputFileNewer</code>); a root of the
+      build info that is a root no longer
+      (<code class="constant">UpToDateOutOfDateRoots</code>); the same two
+      questions for the other files the build info names; for a project
+      that is not incremental, an output that is missing or older than
+      the newest input; a project upstream with an input that is not older than the
+      oldest output, unless the last change of its declaration files
+      is older; a
+      configuration file, or one it extends, that is newer; a
+      <code class="filename made">package.json</code> the build info
+      names that is newer or gone, or one it names as missing that is
+      there. The times are
+      the system's ticks, asked through a cache
+      (<code class="methodname">Orchestrator<wbr>.mtime_of</code>).</p>
+<p class="para">A status that needs no build is handled by
+      <code class="methodname">Orchestrator<wbr>.handle_<wbr>status_<wbr>that_<wbr>doesnt_<wbr>require_<wbr>build</code>;
+      every other leads to
+      <code class="methodname">Orchestrator<wbr>.compile_<wbr>and_emit</code>, which
+      builds a <code class="classname">DriverProgram</code> and an
+      <code class="classname">IncProgram</code> for the project and runs the
+      incremental way with the output collected in the task's own
+      builder. Two kinds are a build in name only
+      (<code class="methodname">BuildStatus<wbr>.is_<wbr>pseudo_<wbr>build</code>,
+      <code class="constant">UpToDateWithInputFileText</code> and
+      <code class="constant">UpToDateWithUpstreamTypes</code>): where an input
+      is newer and its text is what it was, or a project upstream was
+      built and its declaration files are what they were, the times of
+      the outputs are moved and nothing is compiled.</p>
+<p class="para">The four options of the build are flags of the
+      orchestrator. <code class="property">verbose</code> prints the list of
+      projects and a message for every status;
+      <code class="property">dry</code> says what would be built and builds
+      nothing; <code class="property">force</code> answers
+      <code class="constant">UpToDateForceBuild</code> and reads no old build
+      info; <code class="property">clean</code> takes the outputs and the build
+      info away (<code class="methodname">Orchestrator<wbr>.clean_<wbr>project</code>),
+      or under <code class="property">dry</code> lists them.</p>
+</section>
+<section id="dev-driver-watch" class="section">
+<h2 class="title"><span class="label">10.11. </span>Watch Mode Without a Watcher</h2>
+<p class="para"><span id="dev-driver-watch-indexterm-1" class="indexterm"></span><span id="dev-driver-watch-indexterm-2" class="indexterm"></span><span id="dev-driver-watch-indexterm-3" class="indexterm"></span>Nothing in the port waits for a file to change. The reference's
+      watcher has a run loop and locks; its tests replace the part
+      that listens to the operating system by a backend that is told
+      what changed and runs a cycle when the test asks. The port has
+      that backend and nothing else: no thread, no timer, no
+      polling.</p>
+<p class="para">A <code class="classname">WatchManager</code> holds the open
+      registrations, each a directory and whether it is watched
+      recursively (<code class="classname">WatchedDir</code>), and the events
+      that arrived since they were last taken. A
+      <code class="classname">Watcher</code> holds the parsed command line, the
+      configuration, the last program and the paths it has seen.
+      <code class="option"><span class="nb">--w</span>atch</code> makes one, stores it in the system
+      (<code class="property">watcher</code>) and starts it
+      (<code class="methodname">Watcher<wbr>.start</code>), which reads the
+      snapshot of an earlier build info, if there is one, and runs the
+      first build; the
+      command then answers, and the scenario goes on to its next
+      step.</p>
+<p class="para"><span id="dev-driver-watch-indexterm-4" class="indexterm"></span>A step whose command is <code class="literal">cycle</code> does what the
+      reference's test does between two builds:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.changed_<wbr>paths</code>
+        compares the tree with the tree after the last step and
+        answers the files that are new, rewritten or touched, then
+        those that are gone.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">WatchManager<wbr>.send_<wbr>changed_<wbr>paths</code>
+        makes an event of each path and of each directory above it,
+        and keeps those that an open registration covers.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Watcher<wbr>.do_<wbr>cycle</code> takes
+        the events, looks whether a configuration file changed
+        (<code class="methodname">Watcher<wbr>.recheck_<wbr>ts_<wbr>config</code>), and asks
+        whether a change concerns this program at all
+        (<code class="methodname">Watcher<wbr>.is_<wbr>relevant_<wbr>change</code>). If so,
+        or if the configuration changed, it reports the status and
+        calls
+        <code class="methodname">Watcher<wbr>.do_<wbr>build</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="methodname">Watcher<wbr>.do_<wbr>build</code> builds the whole
+      program again -- <code class="methodname">DriverProgram<wbr>.create</code>
+      and <code class="function">load</code> -- and no parsed file is carried
+      from the build before. What is carried is the snapshot: the new
+      <code class="classname">IncProgram</code> gets the old one's, so only
+      what a change affects is checked and emitted again. Afterwards
+      the registrations are brought in line with the new program
+      (<code class="methodname">WatchManager<wbr>.reconcile_<wbr>watches</code>).</p>
+<p class="para">A build in watch mode goes the same way with an
+      <code class="classname">Orchestrator</code> in the system's
+      <code class="property">build_<wbr>watcher</code>:
+      <code class="methodname">Orchestrator<wbr>.do_<wbr>cycle</code> finds the tasks
+      the events concern, builds the graph again if a configuration
+      changed, and runs
+      <code class="methodname">Orchestrator<wbr>.build_<wbr>or_<wbr>clean</code>.</p>
+<p class="para">The lines a watcher writes about its state carry a time.
+      The reference formats the time of its clock there; the port
+      takes a tick and writes the fixed text
+      <code class="literal">12:00:00 AM</code>. Neither is compared: the
+      reference's tests write <code class="literal">HH:MM:SS AM</code> in its
+      place before they record, and the yardstick renders the port's
+      line the same way.</p>
+</section>
+<section id="dev-driver-help" class="section">
+<h2 class="title"><span class="label">10.12. </span>Help, Version and a New Configuration File</h2>
+<p class="para"><span id="dev-driver-help-indexterm-1" class="indexterm"></span><code class="methodname">Help.print_<wbr>version</code> answers
+      <code class="option"><span class="nb">--v</span>ersion</code>;
+      <code class="methodname">Help.print_help</code> answers
+      <code class="option"><span class="nb">--h</span>elp</code> with the short view -- the common
+      commands and the options a declaration marks for it -- and
+      <code class="option"><span class="nb">--a</span>ll</code> with every option, sorted by name and
+      under its category, then the watch options and the build
+      options. <code class="methodname">Help.print_<wbr>build_help</code> answers
+      <b class="command">ts<span class="nb">c -b --h</span>elp</b>. The sentences are not in the
+      file, only the command lines of the examples are: every sentence
+      is a message of the table of diagnostics
+      (<code class="classname">DiagnosticMessages</code>, asked through
+      <code class="methodname">Localization<wbr>.text_of</code>), and what is said
+      of an option -- its type, its possible values, its default --
+      comes from <code class="classname">TsOptionDecls</code>.</p>
+<p class="para">The reference puts its help together from pieces and one of
+      its rules looks back at the piece before the last; the port's
+      <code class="classname">HelpWriter</code> therefore remembers of the last
+      two pieces whether they ended a line, and nothing else of them.
+      The width of the terminal and whether colours are used are read
+      from the scenario's environment.</p>
+<p class="para"><span id="dev-driver-help-indexterm-2" class="indexterm"></span><code class="methodname">Init.write_<wbr>config_file</code> answers
+      <code class="option"><span class="nb">--i</span>nit</code>: it writes a
+      <code class="filename made">tsconfig.json</code> into the working
+      directory, through the system, unless one is there.</p>
+</section>
+<section id="dev-driver-machine" class="section">
+<h2 class="title"><span class="label">10.13. </span>What the Driver Reads of the Machine</h2>
+<p class="para"><span id="dev-driver-machine-indexterm-1" class="indexterm"></span>A command sees files, time and environment through the system.
+      These are the places where the package, or what it calls, asks
+      the machine instead; each is outside what a baseline
+      shows.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>CHECKERS</code><span id="dev-driver-machine-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The number of checkers, whatever the options
+          say and whether a driver turned the pool on or not
+          (<code class="function">checkers_<wbr>from_<wbr>environment</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PREPARSE</code><span id="dev-driver-machine-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The number of workers of the loader's parallel
+          walk (<code class="methodname">ProgramLoader<wbr>.preparse_<wbr>workers</code>),
+          likewise for a measurement; a number there turns that walk
+          on where no driver did
+          (<code class="methodname">ProgramLoader<wbr>.preparse_<wbr>roots</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>POISON</code><span id="dev-driver-machine-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Turns on the poison mode of the runtime's pages
+          (<code class="methodname">Page.enable_<wbr>poison</code>): a page that
+          goes back is overwritten first, so that a read through a
+          reference into it fails at its first use
+          (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>LOC_DIR</code><span id="dev-driver-machine-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="dev-driver-machine-indexterm-6" class="indexterm"></span>The directory of the translated messages. Under the option
+          <code class="literal">locale</code>,
+          <code class="methodname">Localization.load</code> reads the
+          reference's packed file of that language from the machine's
+          disk -- from this directory, else from the submodule as seen
+          from the root of the repository or from the package's
+          directory. A file that is not found there is the stop
+          <code class="literal">locale-<wbr>messages</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-driver-machine-indexterm-7" class="indexterm"></span><span id="dev-driver-machine-indexterm-8" class="indexterm"></span><span id="dev-driver-machine-indexterm-9" class="indexterm"></span>Three more variables are read by the checker and reached from
+      the driver, and each makes it print lines to the standard output
+      of the process, not to the system's <code class="property">output</code>:
+      <code class="envar">TSCALY_<wbr>STATS</code> lines that begin with
+      <code class="literal">stat</code>, counts and sizes of what a program built
+      (<code class="methodname">Checker<wbr>.stats_<wbr>enabled</code>,
+      <code class="methodname">Checker<wbr>.report_stat</code>);
+      <code class="envar">TSCALY_<wbr>PROGRESS</code> a line
+      <code class="literal">check</code> with the number and the path of each
+      file as its check begins
+      (<code class="methodname">Checker<wbr>.report_<wbr>progress</code>);
+      <code class="envar">TSCALY_<wbr>DEBUG_<wbr>STOPS</code> a line
+      <code class="literal">stop</code> with the tag of every stop a checker
+      recorded (<code class="methodname">Checker<wbr>.print_<wbr>new_<wbr>stops</code>). The
+      lines stand in the middle of the answer of a replay, so an
+      answer made under one of them is not one to compare. Three
+      further variables of the checker's file,
+      <code class="envar">TSCALY_<wbr>LIB_DIR</code>, <code class="envar">TSCALY_LIB</code> and
+      <code class="envar">TSCALY_<wbr>DEBUG_LIBS</code>, belong to routines that load
+      libraries from the machine's disk for the dump programs; the
+      driver does not call them, it reads its libraries through the
+      system.</p>
+<p class="para">Besides these there is the monotonic clock of
+      <code class="classname">CompileStats</code>, the runtime's counts of
+      memory, which <code class="option"><span class="nb">--d</span>iagnostics</code> and
+      <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> switch on
+      (<code class="methodname">Page.enable_<wbr>statistics</code>), the number of
+      processors,
+      which sizes the parallel parse and bind where a driver turned
+      the pool on
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>), and the
+      disk behind a file that a scenario named with
+      <code class="literal">file</code> or <code class="literal">file<span class="nb">-a</span>s</code>.</p>
+</section>
+<section id="dev-driver-yardstick" class="section">
+<h2 class="title"><span class="label">10.14. </span>The Yardstick of the Driver</h2>
+<p class="para"><span id="dev-driver-yardstick-indexterm-1" class="indexterm"></span>The driver is held by
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a>). The reference's tests of
+      its command line write one baseline for each scenario -- the
+      files that were there, the command, the exit status, the output,
+      what changed in the tree, and the same again for every edit --
+      and the baselines of four directories are replayed:
+      <code class="filename made">tsc</code>,
+      <code class="filename made">tsbuild</code>,
+      <code class="filename made">tscWatch</code> and
+      <code class="filename made">tsbuildWatch</code>. A baseline is its
+      own scenario: the script reads the tree and the edits out of it,
+      writes all scenarios into one file, runs
+      <b class="command">tscaly_exe<span class="nb">c --b</span>atch</b> once over it, renders the
+      raw answer by the rules of the reference's test runner and
+      compares each step with the text of the baseline. A scenario is
+      a match, unported, a failure or a crash.</p>
+<p class="para">The script is not one of the runner's yardsticks;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> does not call
+      it. It is run by hand, from the directory
+      <code class="filename">packages/<wbr>tscaly/</code>, after a build of the
+      program it drives:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tests/casedriver.py --selftest         <span class="c"># no compiler needed</span>
+python3 tests/casedriver.py --filter tsbuild/
+python3 tests/casedriver.py                    <span class="c"># every scenario</span></code></pre>
+<p class="para"><code class="option"><span class="nb">--s</span>elftest</code> needs no compiler: for every
+      baseline it renders the tree it read out of the baseline and
+      holds it against the text it was read from, which shows that a
+      difference found later is the driver's and not the script's.
+      <code class="option"><span class="nb">--b</span>inary</code> names the program. Without the option
+      the script looks for
+      <code class="filename made">tests/<wbr>out/<wbr>tscaly_exec</code> under
+      <code class="filename">packages/<wbr>tscaly/</code>, and where no file of that
+      name is there it runs nothing: it counts the scenarios and
+      prints them all as unported. <code class="option"><span class="nb">--v</span>erdicts</code> names a
+      file for one line a scenario, and <code class="option"><span class="nb">--s</span>how</code> part
+      of a scenario's name whose difference is printed.</p>
+<p class="para">A second script,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>,
+      holds the reading of configuration files alone: what
+      <b class="command">tscaly_dump</b> answers for a configuration,
+      against the reference's own function, over every case of the
+      store that brings a configuration file and over a list of
+      configurations written into the script -- wildcards, the
+      priority of endings, chains of <code class="literal">extends</code>, a
+      circularity and others. It compares the options as a set and
+      the file names in their order. It is run by hand too, and it
+      needs more than the driver's script: the store of a run of the
+      suite, from which it takes the cases, and a Go toolchain, with
+      which it builds the oracle.</p>
+</section>
+<section id="dev-driver-must" class="section">
+<h2 class="title"><span class="label">10.15. </span>What Must Hold</h2>
+<section id="dev-driver-clock" class="section">
+<h3 class="title"><span class="label">10.15.1. </span>The Clock Ticks Where the Reference's Does, and Nowhere Else</h3>
+<p class="para"><span id="dev-driver-clock-indexterm-1" class="indexterm"></span>A call of <code class="methodname">ExecSystem.now</code> stands in
+        the driver wherever the reference's command asks its system
+        for the time, and at no other place. Each call is a tick, and
+        the ticks are the modification times of everything written
+        afterwards. A call too many or too few is not an error
+        anywhere near it: the outputs of the command get other times,
+        a baseline that lists a file as touched no longer agrees, and
+        in a build a project is found out of date, or up to date, that
+        is not. So a routine that is ported with a measurement of time
+        in it keeps the call, though nothing here reads the answer,
+        and time that the port itself wants to measure is taken from
+        the machine and kept in <code class="classname">CompileStats</code>.
+        This is how many of them the file of the command has:</p>
+<pre class="screen">
+<kbd class="userinput">grep -c 'sys.now()' ../../../packages/tsdriver/0.1.0/tsdriver/execute.scaly</kbd></pre>
+<pre class="screen">
+16</pre>
+<p class="para">Held by
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>: the
+        baselines of builds print which input is newer than which
+        output.</p>
+</section>
+<section id="dev-driver-through-system" class="section">
+<h3 class="title"><span class="label">10.15.2. </span>What a Command Reads and Writes Goes Through the System</h3>
+<p class="para">A routine of the driver that needs a file asks
+        <code class="methodname">ExecSystem<wbr>.read_file</code>, one that makes a
+        file calls <code class="methodname">ExecSystem<wbr>.write_file</code>, and
+        what a user is to see is appended to
+        <code class="property">output</code>. The system does more than hold
+        the bytes: a read ends a library's standing as a default
+        library, a write is recorded in <code class="property">written</code>
+        and takes a tick, a build info gets its second file. Text that
+        went around the system would be right and the baseline would
+        still differ. The exceptions are those of
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Section 10.13</a>, and a new one belongs in
+        that list.</p>
+<p class="para">Held by the comparison of trees in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>, which
+        counts the input tree of every step as a result of its
+        own.</p>
+</section>
+<section id="dev-driver-stop" class="section">
+<h3 class="title"><span class="label">10.15.3. </span>What the Driver Does Not Do Is a Stop With a Tag, and the First One Stays</h3>
+<p class="para"><span id="dev-driver-stop-indexterm-1" class="indexterm"></span>The rule of the passes below
+        (<a class="xref" href="dev-checker.html#dev-checker-said">Section 8.10.1</a>) holds at the top too. An
+        option, a shape of a configuration or an arm of the reference
+        that is not written calls
+        <code class="methodname">ExecSystem.stop</code> with a tag, and a stop
+        of the parser, the binder, the checker, the loader or the
+        emitter is handed up to it. The system keeps the first tag.
+        Every routine that can stop says so in its answer -- null,
+        false, or <code class="constant">ExitStatusNotImplemented</code> -- and
+        its caller asks before it goes on; a caller that did not would
+        print diagnostics of a half-made program under an exit status
+        that looks like an answer. <b class="command">tscaly_exec</b>
+        prints <code class="literal">==== UNPORTED</code> with the tag and ends
+        the scenario.</p>
+<p class="para">Held by the yardstick's count of unported scenarios, which
+        is printed beside the matches.</p>
+</section>
+<section id="dev-driver-lifo" class="section">
+<h3 class="title"><span class="label">10.15.4. </span>Work Runs in the Order of the Reference's Work Group, and Results Are Read in the Program's</h3>
+<p class="para"><span id="dev-driver-lifo-indexterm-1" class="indexterm"></span>The reference queues its tasks -- the edges of the loader's
+        walk, the files to bind, the files to emit -- on a work group,
+        and in a test the group has one thread and takes the task that
+        was queued last. That order can be seen: in the lines of a
+        trace, in which file a diagnostic about a second reach names,
+        in the times of outputs. The port therefore walks the edges of
+        a node from the last to the first
+        (<code class="methodname">ProgramLoader<wbr>.start</code>), binds the files
+        of the program from the last to the first
+        (<code class="methodname">ProgramLoader<wbr>.bind_all</code>) and emits
+        them from the last to the first
+        (<code class="methodname">DriverProgram.emit</code>), and reads the
+        results from the first to the last where the reference
+        consumes them so. The two orders belong together: turning both
+        around names the wrong output in the messages of a
+        build.</p>
+<p class="para">Held by
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>: its
+        baselines show the lines of traces and the messages of
+        builds.</p>
+</section>
+<section id="dev-driver-first-reach" class="section">
+<h3 class="title"><span class="label">10.15.5. </span>What Depends on Who Reached a File First Is Decided in <code class="function">collect_<wbr>files</code></h3>
+<p class="para">The walk may run backwards, or in parallel in an order
+        nobody can say. Whatever depends on the first way a file was
+        reached -- the reason it is in the program, the name whose
+        casing the others are held against, which copy of a package
+        stays -- is therefore not decided while walking.
+        <code class="methodname">ProgramLoader<wbr>.collect_<wbr>files</code> decides
+        it, on the finished graph, going through the edges in the
+        order they were written. A fact of that kind that is set in
+        <code class="methodname">ProgramLoader<wbr>.load_node</code> is right in
+        one of the two walks and wrong in the other.</p>
+<p class="para">Held by the yardstick for the plain walk. The parallel
+        walk does not run in the yardstick as it stands
+        (<a class="xref" href="dev-driver.html#dev-driver-pool-off">Section 10.15.7</a>); its answers are held
+        against the plain walk's by hand, the way
+        <a class="xref" href="dev-driver.html#dev-driver-check">Section 10.7</a> holds four checkers against
+        one: the same scenarios replayed with and without
+        <code class="envar">TSCALY_<wbr>PREPARSE</code>, and the two answers
+        compared.</p>
+</section>
+<section id="dev-driver-same-bytes" class="section">
+<h3 class="title"><span class="label">10.15.6. </span>One Checker and Several Give the Same Bytes</h3>
+<p class="para"><span id="dev-driver-same-bytes-indexterm-1" class="indexterm"></span>The diagnostics of a pool are collected by position, each
+        file's from the checker that checked it, and of several stops
+        the one at the lowest position is the command's. Nothing a
+        worker does may reach the output in the order the workers
+        finished. A table that the checkers share and fill lazily is
+        built before the workers start
+        (<code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> does
+        that for the tables of a file's lists and line starts), or it
+        is one of the cells
+        <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.11</a> speaks of.</p>
+<p class="para">Held by hand: the two commands of
+        <a class="xref" href="dev-driver.html#dev-driver-check">Section 10.7</a>, on a program large enough
+        to give every checker work.</p>
+</section>
+<section id="dev-driver-pool-off" class="section">
+<h3 class="title"><span class="label">10.15.7. </span>The Pool Is Off Unless a Driver Turns It On</h3>
+<p class="para"><code class="varname">checker_<wbr>pool_on</code> is false until
+        <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code> is
+        called, and only <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> calls it.
+        Without it there is one checker and the plain walk, unless one
+        of the two variables of a measurement says otherwise
+        (<code class="envar">TSCALY_<wbr>CHECKERS</code>,
+        <code class="envar">TSCALY_<wbr>PREPARSE</code>,
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Section 10.13</a>). The
+        harness of the reference's compiler tests leaves its programs
+        single-threaded unless it is told otherwise
+        (<code class="filename made">internal/<wbr>testutil/<wbr>testutil.go</code>),
+        and the answers the yardsticks compare are those of one checker;
+        nothing in the suite holds a run of four checkers against
+        them. The parallel parse of the loader and the
+        parallel bind hang on the same switch
+        (<code class="methodname">DriverProgram<wbr>.preparse_size</code>), and
+        both, like the pool, are off while a trace is
+        recorded.</p>
+<p class="para">Held by the program: <b class="command">tscaly_exe<span class="nb">c --b</span>atch</b>
+        never calls it. Nothing holds that the two variables are not
+        set where a yardstick runs: that is the caller's to
+        see.</p>
+</section>
+<section id="dev-driver-never-submits" class="section">
+<h3 class="title"><span class="label">10.15.8. </span>A Task of the Parallel Walk Never Submits, and the Loader's Lock Is Taken First</h3>
+<p class="para"><span id="dev-driver-never-submits-indexterm-1" class="indexterm"></span>In the parallel walk a task parses its file outside any lock
+        and resolves it under the loader's own lock
+        (<code class="function">enter_<wbr>loader</code>,
+        <code class="function">leave_<wbr>loader</code>), where everything the
+        sequential walk wrote is written one at a time. Two things
+        about it are not free. A task does not hand new tasks to the
+        pool: it puts the nodes it found on the loader's frontier, and
+        the thread of the walk, the only one that submits, moves them
+        into the pool
+        (<code class="methodname">ProgramLoader<wbr>.pump_<wbr>tasks</code>) while it
+        holds nothing. The pool takes submissions from one thread a
+        group, and a submission can block; a task that submitted under
+        the lock would block holding it, with every worker waiting for
+        the lock. And the loader's lock is not the lock the lazy
+        tables of the trees use (<code class="function">enter_<wbr>shared</code>,
+        <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.12</a>): the resolution
+        under it reaches a routine that takes that one, which nobody
+        may take twice. The order is always the loader's lock first
+        and the shared one inside it.</p>
+<p class="para">Held by nothing but a run: a break of either shows as a
+        program that does not end.</p>
+</section>
+<section id="dev-driver-scratch-page" class="section">
+<h3 class="title"><span class="label">10.15.9. </span>A Resolution Works on a Page That Goes Back; What Outlives It Is Copied</h3>
+<p class="para"><code class="methodname">ProgramLoader<wbr>.resolve_one</code> allocates
+        a page, makes the resolver and all the paths it tries on that
+        page, and releases the page when the answer is in. A large
+        program resolves many thousands of imports, and what one
+        resolution builds is of no use to the next. Whatever must
+        outlive the call -- the resolved name in an edge, a line of a
+        trace, a diagnostic -- is copied onto the loader's own page
+        before the release. A slice that still points into the
+        released page reads whatever is written there next
+        (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
+<p class="para">Held by a run of the yardstick with
+        <code class="envar">SCALY_<wbr>POISON</code> set, under which such a read fails
+        at its first use instead of now and then.</p>
+</section>
+<section id="dev-driver-raw-map" class="section">
+<h3 class="title"><span class="label">10.15.10. </span>The Raw Map of the Command Line Keeps What Was Written</h3>
+<p class="para"><code class="methodname">TsOptions.put</code> takes a field out
+        again that is assigned its zero value. The map
+        <code class="property">raw</code> of a
+        <code class="classname">ParsedCommandLine</code> is filled without
+        that (<code class="methodname">CommandLine<wbr>.raw_set</code>): it keeps
+        an explicit <code class="literal">null</code> and an empty list, in the
+        order written. Its readers need exactly that:
+        <code class="option"><span class="nb">--i</span>nit</code> writes the new configuration file
+        from the map as it stands
+        (<code class="methodname">Init.generate</code>), the merging of the
+        command line over a configuration file takes a
+        <code class="literal">null</code> for "set this back"
+        (<code class="methodname">TsOptions<wbr>.merge</code>), and the build
+        reads its own flags there
+        (<code class="methodname">CommandLine<wbr>.raw_true</code>).
+        <code class="option"><span class="nb">--s</span>howConfig</code> is not among them: it prints
+        the converted options
+        (<code class="methodname">Execute<wbr>.show_<wbr>config</code>). Reading the
+        converted options where the raw map is meant loses the
+        <code class="literal">null</code> and the empty list.</p>
+<p class="para">Held by the scenarios of
+        <code class="filename made">tsc<span class="nb">/c</span>ommandLine</code> in the
+        yardstick, those of <code class="option"><span class="nb">--i</span>nit</code> among
+        them.</p>
+</section>
+<section id="dev-driver-version" class="section">
+<h3 class="title"><span class="label">10.15.11. </span>The Version Is One Text in Several Files</h3>
+<p class="para"><span id="dev-driver-version-indexterm-1" class="indexterm"></span>The version the driver prints and writes is the literal
+        <code class="literal">7.0.0<span class="nb">-d</span>ev</code>, the version the baselines were
+        recorded with, not the one of the pinned commit's own
+        source. <code class="methodname">Help.version</code> answers it, and
+        the same literal stands again where a build info is written,
+        read and judged, and where the system swaps it for
+        <code class="literal">FakeTSVersion</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -n <span class="s">'"7\.0\.0-dev"'</span> packages/tsdriver/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsdriver/*.scaly</code></pre>
+<p class="para">A change to the text is a change to all of those lines,
+        and to <code class="literal">TS_VERSION</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>, which
+        renders the version as the reference's tests do.
+        One that is left behind makes every build info look as if
+        another version had written it, which the build answers with
+        <code class="constant">UpToDateTsVersionOutputOfDate</code> and the
+        incremental way by reading no old state at all.</p>
+<p class="para">Held by the yardstick's incremental and build
+        scenarios.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-emit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. Transformers, Printer and Emitter</span></a><a rel="next" class="next" href="part-dev-keeping.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. Keeping It</span></a></nav>
+</footer>
+</body>
+</html>

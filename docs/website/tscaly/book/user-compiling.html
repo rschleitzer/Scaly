@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. Checking and Emitting – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-command-line.html" title="Chapter 2. The Command Line">
+<link rel="next" href="user-diagnostics.html" title="Chapter 4. Diagnostics">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 3. Checking and Emitting</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-command-line.html" title="Chapter 2. The Command Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-diagnostics.html" title="Chapter 4. Diagnostics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-compiling" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>Checking and Emitting</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-compiling.html#user-compiling-project"><span class="label">3.1. </span>A Project</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-config"><span class="label">3.2. </span>The Configuration File</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-checked"><span class="label">3.3. </span>What Is Checked</a><ol>
+<li class="section"><a href="user-compiling.html#user-compiling-javascript"><span class="label">3.3.1. </span>JavaScript and JSX</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-compiling.html#user-compiling-emitted"><span class="label">3.4. </span>What Is Emitted</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-targets"><span class="label">3.5. </span>Targets</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-modules"><span class="label">3.6. </span>Kinds of Modules</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-libraries"><span class="label">3.7. </span>The Default Libraries</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-project-on-disk"><span class="label">3.8. </span>A Project on Disk, with the Repository's Script</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-build"><span class="label">3.9. </span>Several Projects: <code class="option"><span class="nb">--b</span>uild</code></a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-incremental"><span class="label">3.10. </span>Incremental Compilation</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-watch"><span class="label">3.11. </span>Watching</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-statistics"><span class="label">3.12. </span>What a Compilation Says about Itself</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-compiling-indexterm-1" class="indexterm"></span>This chapter is about what the command inside a scenario
+    does with the files it is given: what it checks, what it emits and
+    where, how a project with a configuration file is compiled, how
+    several projects are built in their order, what an incremental
+    compilation keeps, and what watching is in a program that replays
+    a file. Then it tries the values of the two options that decide
+    most about the emitted JavaScript -- the target and the kind of
+    module -- one after the other, and looks at the default libraries,
+    of which a scenario has a stand-in or the real ones.</p>
+<p class="para">The commands were run as they are printed, in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling/</code>, through the
+    <b class="command">run</b> of the book's script (<a class="xref" href="user-command-line.html#user-command-line-script">Section 2.5</a>): one scenario for each
+    command, with the small library as the default libraries and plain
+    text for the diagnostics. Where an option was tried and is not
+    shown, the text says what it gave. An option that is not named in
+    this chapter was not tried in it: <a class="xref" href="user-options.html">Appendix A</a>
+    has every option with what a single trial gave.</p>
+<section id="user-compiling-project" class="section">
+<h2 class="title"><span class="label">3.1. </span>A Project</h2>
+<p class="para"><span id="user-compiling-project-indexterm-1" class="indexterm"></span>The directory <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling/<wbr>project/</code>
+      is a project as TypeScript knows it: a configuration file and
+      sources below it.</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"target"</span>: <span class="s">"es2022"</span>,
+        <span class="s">"module"</span>: <span class="s">"commonjs"</span>,
+        <span class="s">"rootDir"</span>: <span class="s">"src"</span>,
+        <span class="s">"outDir"</span>: <span class="s">"dist"</span>,
+        <span class="s">"declaration"</span>: <span class="n">true</span>,
+        <span class="s">"sourceMap"</span>: <span class="n">true</span>
+    }
+}</code></pre>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">/** Something with an area. */</span>
+<span class="k">export</span> <span class="k">interface</span> Shape {
+    <span class="k">readonly</span> name: string;
+    area(): number;
+}
+
+<span class="k">export</span> <span class="k">class</span> Square <span class="k">implements</span> Shape {
+    <span class="k">readonly</span> name = <span class="s">"square"</span>;
+    constructor(<span class="k">private</span> side: number) {}
+    area(): number {
+        <span class="k">return</span> <span class="k">this</span>.side ** <span class="n">2</span>;
+    }
+}</code></pre>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">import</span> { Shape, Square } <span class="k">from</span> <span class="s">"./shapes"</span>;
+
+<span class="k">const</span> shapes: Shape[] = [<span class="k">new</span> Square(<span class="n">2</span>), <span class="k">new</span> Square(<span class="n">3</span>)];
+<span class="k">let</span> total = <span class="n">0</span>;
+<span class="k">for</span> (<span class="k">const</span> shape <span class="k">of</span> shapes) total += shape.area();
+console.log(shapes.length, <span class="s">"shapes,"</span>, total, <span class="s">"square metres"</span>);</code></pre>
+<p class="para">The script lays these files below the scenario's current
+      directory, and a command line without arguments compiles the
+      project (<a class="xref" href="user-command-line.html#user-command-line-project">Section 2.7.3</a>):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run project
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote dist/main.d.ts
+export {};
+-- wrote dist/main.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const shapes_1 = require("./shapes");
+const shapes = [new shapes_1.Square(2), new shapes_1.Square(3)];
+let total = 0;
+for (const shape of shapes)
+    total += shape.area();
+console.log(shapes.length, "shapes,", total, "square metres");
+//# sourceMappingURL=main.js.map
+-- wrote dist/main.js.map
+...
+-- wrote dist/shapes.d.ts
+/** Something with an area. */
+export interface Shape {
+    readonly name: string;
+    area(): number;
+}
+export declare class Square implements Shape {
+    private side;
+    readonly name = "square";
+    constructor(side: number);
+    area(): number;
+}
+-- wrote dist/shapes.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Square = void 0;
+class Square {
+    side;
+    name = "square";
+    constructor(side) {
+        this.side = side;
+    }
+    area() {
+        return this.side ** 2;
+    }
+}
+exports.Square = Square;
+//# sourceMappingURL=shapes.js.map
+-- wrote dist/shapes.js.map
+...</pre>
+<p class="para">For each of the two sources there are three files: the
+      JavaScript, the declaration file and the source map (the two
+      lines left out are the maps, a line of JSON each). They lie in
+      the tree of the scenario, in the directory the option
+      <code class="option">outDir</code> names, laid out as the sources are below
+      <code class="option">rootDir</code>. Nothing is written to the disk of the
+      machine. With <code class="option"><span class="nb">--o</span>ut</code> the book's script writes the
+      emitted files out, and then they can be run (the two commands
+      lie in <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling<span class="nb">-n</span>ode/</code>,
+      which <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> passes over on a
+      machine without node):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names --out built project
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote dist/main.d.ts
+-- wrote dist/main.js
+-- wrote dist/main.js.map
+-- wrote dist/shapes.d.ts
+-- wrote dist/shapes.js
+-- wrote dist/shapes.js.map
+$ node built/dist/main.js
+2 shapes, 13 square metres</pre>
+<p class="para"><code class="option"><span class="nb">--n</span>oEmit</code> checks and writes nothing:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run project --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end</pre>
+</section>
+<section id="user-compiling-config" class="section">
+<h2 class="title"><span class="label">3.2. </span>The Configuration File</h2>
+<p class="para"><span id="user-compiling-config-indexterm-1" class="indexterm"></span><span id="user-compiling-config-indexterm-2" class="indexterm"></span>The configuration file is read by the port's own parser,
+      as the original reads it: it may have comments and a comma behind
+      the last member. It may take the options of another file with
+      <code class="literal">extends</code>, and say with
+      <code class="literal">files</code>, <code class="literal">include</code> and
+      <code class="literal">exclude</code> which sources belong to the project.
+      A project made to show these
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling/<wbr>config/</code>) has a
+      file of options beside its configuration file:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    // what every project of the house has
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"target"</span>: <span class="s">"es2022"</span>,
+        <span class="s">"noUnusedLocals"</span>: <span class="n">true</span>,
+    }
+}</code></pre>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"extends"</span>: <span class="s">"./base.json"</span>,
+    <span class="s">"compilerOptions"</span>: { <span class="s">"rootDir"</span>: <span class="s">"src"</span>, <span class="s">"outDir"</span>: <span class="s">"out"</span> },
+    <span class="s">"include"</span>: [<span class="s">"src"</span>],
+    <span class="s">"exclude"</span>: [<span class="s">"src/skip"</span>]
+}</code></pre>
+<p class="para">It has three sources, each in a directory of its own:
+      <code class="filename made">src<span class="nb">/k</span>ept.ts</code>,
+      <code class="filename made">src<span class="nb">/s</span>kip/<wbr>skipped.ts</code> and
+      <code class="filename made">test<span class="nb">/e</span>lsewhere.ts</code>; the last two have an
+      error. Only the first is in the program:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names config --listFiles
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+/home/src/workspaces/project/src/kept.ts
+!!! List files end
+-- wrote out/kept.js</pre>
+<p class="para"><code class="option"><span class="nb">--s</span>howConfig</code> prints what the two files
+      come to together:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run config --showConfig
+== scenario, step 0
+exit status: Success
+{
+    "compilerOptions": {
+        "noUnusedLocals": true,
+        "outDir": "./out",
+        "rootDir": "./src",
+        "target": "es2022"
+    },
+    "files": [
+        "./src/kept.ts"
+    ],
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "src/skip"
+    ]
+}</pre>
+<p class="para">What is wrong in a configuration file is reported with its
+      place in the file -- a key that is none, a value of the wrong
+      type, an option there is not. The compilation goes on with what
+      it could read:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"target"</span>: <span class="s">"es2099"</span>,
+        <span class="s">"strict"</span>: <span class="s">"yes"</span>,
+        <span class="s">"outDirectory"</span>: <span class="s">"out"</span>
+    }
+}</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run config-bad
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+tsconfig.json(3,19): error TS6046: Argument for '--target' option must be: 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'es2022', 'es2023', 'es2024', 'es2025', 'esnext'.
+tsconfig.json(4,19): error TS5024: Compiler option 'strict' requires a value of type boolean.
+tsconfig.json(5,9): error TS5023: Unknown compiler option 'outDirectory'.
+!!! List files start
+!!! List files end
+-- wrote one.js
+export const one = 1;</pre>
+<p class="para">A project that is named and has no configuration file is an
+      error of the command line:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run js -p .
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5081: Cannot find a tsconfig.json file at the current directory: /home/src/workspaces/project/tsconfig.json.</pre>
+<p class="para"><span id="user-compiling-config-indexterm-3" class="indexterm"></span>The reading of a configuration file can stop instead of
+      answering. The driver has three tags for that:
+      <code class="literal">tsconfig-<wbr>json-<wbr>parse</code> where the port's parser
+      meets something in the file it does not do,
+      <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code> where the file
+      named by <code class="literal">extends</code> has to be found through a
+      package and that search stops, and
+      <code class="literal">paths-<wbr>validation</code> for a
+      <code class="option">paths</code> option that the original would report as
+      wrong -- two stars in a pattern, a substitution that is neither a
+      relative nor a rooted path, a list that is empty. None of the
+      three came up in the runs of this chapter.</p>
+</section>
+<section id="user-compiling-checked" class="section">
+<h2 class="title"><span class="label">3.3. </span>What Is Checked</h2>
+<p class="para"><span id="user-compiling-checked-indexterm-1" class="indexterm"></span>A compilation reports in a fixed order, and what comes
+      earlier can keep what comes later from being looked for
+      (<code class="methodname">DriverProgram<wbr>.diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+      in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>):
+      first what the configuration file had wrong, which keeps nothing
+      back; then the errors of syntax of every file; if there are any,
+      nothing more. Then what is wrong with the options and with the
+      program as a whole, and what the checker misses before it looks
+      at a file (a global type the libraries do not have); and only if
+      these two found nothing, what the checker finds in the files:
+      the errors of types.</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">const</span> count: number = <span class="s">"three"</span>;
+<span class="k">function</span> f( { <span class="k">return</span> <span class="n">1</span>; }</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run checks broken.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+broken.ts(2,22): error TS1005: ':' expected.
+broken.ts(2,23): error TS1005: ':' expected.
+broken.ts(3,1): error TS1005: ')' expected.
+!!! List files start
+!!! List files end</pre>
+<p class="para">The first line of that file assigns a text to a number, and
+      the answer does not say so, because the second line does not
+      parse.</p>
+<p class="para"><span id="user-compiling-checked-indexterm-2" class="indexterm"></span>The strict checks are on unless they are switched off; the
+      help names <code class="literal">true</code> as the default of
+      <code class="option"><span class="nb">--s</span>trict</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">function</span> double(n) {
+    <span class="k">return</span> n * <span class="n">2</span>;
+}
+<span class="k">function</span> first(names: string[] | <span class="n">null</span>): string {
+    <span class="k">return</span> names[<span class="n">0</span>];
+}</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run checks loose.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+loose.ts(1,17): error TS7006: Parameter 'n' implicitly has an 'any' type.
+loose.ts(5,12): error TS18047: 'names' is possibly 'null'.
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run checks loose.ts --noEmit --strict false
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-compiling-checked-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--n</span>oCheck</code> leaves the checker out and emits
+      what the file says:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run checks loose.ts --noCheck
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote loose.js
+"use strict";
+function double(n) {
+    return n * 2;
+}
+function first(names) {
+    return names[0];
+}</pre>
+<section id="user-compiling-javascript" class="section">
+<h3 class="title"><span class="label">3.3.1. </span>JavaScript and JSX</h3>
+<p class="para"><span id="user-compiling-javascript-indexterm-1" class="indexterm"></span><span id="user-compiling-javascript-indexterm-2" class="indexterm"></span><span id="user-compiling-javascript-indexterm-3" class="indexterm"></span>A JavaScript file is refused as a source unless
+        <code class="option"><span class="nb">--a</span>llowJs</code> lets it in. The refusal comes
+        twice, once with the path of the file from the root and once as
+        the command line named it. The two are two places of the
+        reference's source, which the port has both
+        (<code class="methodname">ProgramLoader<wbr>.add_<wbr>root_<wbr>file_task</code> and
+        <code class="methodname">ProgramLoader<wbr>.load_node</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>):
+        <code class="code">addRootFileTask</code> in
+        <code class="filename made">internal/<wbr>compiler/<wbr>fileloader.go</code>
+        keeps the refusal of the name as it was written, and
+        <code class="code">parseTask.load</code> in
+        <code class="filename made">internal/<wbr>compiler/<wbr>filesparser.go</code>
+        adds one for the full path when the file is to be read.</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="c">/** @param {number} n */</span>
+<span class="k">function</span> half(n) { <span class="k">return</span> n / <span class="n">2</span>; }
+half(<span class="s">"four"</span>);</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run js old.js
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+error TS6504: File '/home/src/workspaces/project/old.js' is a JavaScript file. Did you mean to enable the 'allowJs' option?
+  The file is in the program because:
+    Root file specified for compilation
+error TS6504: File 'old.js' is a JavaScript file. Did you mean to enable the 'allowJs' option?
+  The file is in the program because:
+    Root file specified for compilation
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run js old.js --allowJs --outDir out
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote out/old.js
+"use strict";
+/** @param {number} n */
+function half(n) { return n / 2; }
+half("four");</pre>
+<p class="para">With <code class="option"><span class="nb">--c</span>heckJs</code> the file is checked as
+        well, its types read from the JSDoc comment:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run js old.js --checkJs --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+old.js(3,6): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-compiling-javascript-indexterm-4" class="indexterm"></span><span id="user-compiling-javascript-indexterm-5" class="indexterm"></span>A file with JSX needs the option
+        <code class="option"><span class="nb">--j</span>sx</code>, which says what becomes of the
+        tags:</p>
+<pre class="programlisting">
+<code class="language-typescript">declare global {
+    namespace JSX { <span class="k">interface</span> IntrinsicElements { p: { className?: string }; } }
+}
+declare <span class="k">const</span> React: any;
+<span class="k">export</span> <span class="k">const</span> view = &#60;p className=<span class="s">"note"</span>&#62;hello&#60;/p&#62;;</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run jsx view.tsx --jsx react
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote view.js
+export const view = React.createElement("p", { className: "note" }, "hello");
+$ python3 ../lib/scenario.py run jsx view.tsx --jsx preserve
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote view.jsx
+export const view = &#60;p className="note"&#62;hello&#60;/p&#62;;
+$ python3 ../lib/scenario.py run jsx view.tsx
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+view.tsx(5,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+!!! List files start
+!!! List files end
+-- wrote view.js
+export const view = &#60;p className="note"&#62;hello&#60;/p&#62;;</pre>
+<p class="para">The key <code class="literal">react<span class="nb">-j</span>sx</code> was tried too: it
+        emits a call of <code class="literal">_jsx</code> and an import of
+        <code class="literal">react/<wbr>jsx-<wbr>runtime</code>, and reports two errors: that this module is not there, which
+        in a tree of one file is true, and that the sample's
+        declaration of <code class="literal">p</code> has no
+        <code class="literal">children</code>, which this form hands over as a
+        property.</p>
+</section>
+</section>
+<section id="user-compiling-emitted" class="section">
+<h2 class="title"><span class="label">3.4. </span>What Is Emitted</h2>
+<p class="para"><span id="user-compiling-emitted-indexterm-1" class="indexterm"></span>Errors of types do not keep the JavaScript from being
+      emitted. The status says both, that something was reported and
+      that the files were written (<a class="xref" href="user-diagnostics.html#user-diagnostics-status">Section 4.5</a>):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run checks loose.ts
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+loose.ts(1,17): error TS7006: Parameter 'n' implicitly has an 'any' type.
+loose.ts(5,12): error TS18047: 'names' is possibly 'null'.
+!!! List files start
+!!! List files end
+-- wrote loose.js
+"use strict";
+function double(n) {
+    return n * 2;
+}
+function first(names) {
+    return names[0];
+}</pre>
+<p class="para"><span id="user-compiling-emitted-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--n</span>oEmitOnError</code> turns that around:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run checks loose.ts --noEmitOnError
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+loose.ts(1,17): error TS7006: Parameter 'n' implicitly has an 'any' type.
+loose.ts(5,12): error TS18047: 'names' is possibly 'null'.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-compiling-emitted-indexterm-3" class="indexterm"></span><span id="user-compiling-emitted-indexterm-4" class="indexterm"></span><span id="user-compiling-emitted-indexterm-5" class="indexterm"></span><span id="user-compiling-emitted-indexterm-6" class="indexterm"></span><span id="user-compiling-emitted-indexterm-7" class="indexterm"></span>Beside the JavaScript a compilation writes, when asked,
+      a declaration file for each source
+      (<code class="option"><span class="nb">--d</span>eclaration</code>), a map from the declaration
+      file back to the source (<code class="option"><span class="nb">--d</span>eclarationMap</code>), and
+      a source map for the JavaScript (<code class="option"><span class="nb">--s</span>ourceMap</code>,
+      as the project above has it). The sources of the next examples
+      are three small modules in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling/<wbr>modules/</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">export</span> <span class="k">const</span> unit = <span class="s">"m"</span>;
+<span class="k">export</span> <span class="k">function</span> area(side: number): number {
+    <span class="k">return</span> side * side;
+}</code></pre>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">import</span> { area, unit } <span class="k">from</span> <span class="s">"./area"</span>;
+<span class="k">import</span> <span class="k">type</span> { Shape } <span class="k">from</span> <span class="s">"./types"</span>;
+<span class="k">const</span> s: Shape = { side: <span class="n">3</span> };
+console.log(area(s.side), unit);</code></pre>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">export</span> <span class="k">interface</span> Shape { side: number; }</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules area.ts --declaration --declarationMap --outDir d
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote d/area.d.ts
+export declare const unit = "m";
+export declare function area(side: number): number;
+//# sourceMappingURL=area.d.ts.map
+-- wrote d/area.d.ts.map
+...
+-- wrote d/area.js
+export const unit = "m";
+export function area(side) {
+    return side * side;
+}</pre>
+<p class="para">A file named on the command line brings the files it
+      imports with it. With <code class="option"><span class="nb">--e</span>mitDeclarationOnly</code> the
+      declarations are all that is written:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --declaration --emitDeclarationOnly
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote area.d.ts
+export declare const unit = "m";
+export declare function area(side: number): number;
+-- wrote main.d.ts
+export {};
+-- wrote types.d.ts
+export interface Shape {
+    side: number;
+}</pre>
+<p class="para"><span id="user-compiling-emitted-indexterm-8" class="indexterm"></span><span id="user-compiling-emitted-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--i</span>nlineSourceMap</code> writes the map into the
+      JavaScript as its last line, and <code class="option"><span class="nb">--i</span>nlineSources</code>
+      the text of the source into the map:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules area.ts --inlineSourceMap --inlineSources
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote area.js
+export const unit = "m";
+export function area(side) {
+    return side * side;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjoz...</pre>
+<p class="para"><span id="user-compiling-emitted-indexterm-10" class="indexterm"></span><span id="user-compiling-emitted-indexterm-11" class="indexterm"></span>Two options change the text itself.
+      <code class="option"><span class="nb">--r</span>emoveComments</code> leaves the comments out, here
+      the one of the JavaScript file above, and
+      <code class="option"><span class="nb">--n</span>ewLine</code> ends the lines as it says, which
+      <b class="command">ca<span class="nb">t -v</span></b> shows as <code class="literal">^M</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run js old.js --allowJs --outDir out --removeComments
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote out/old.js
+"use strict";
+function half(n) { return n / 2; }
+half("four");
+$ python3 ../lib/scenario.py run modules area.ts --newLine crlf | cat -v
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote area.js
+export const unit = "m";^M
+export function area(side) {^M
+    return side * side;^M
+}^M</pre>
+<p class="para"><span id="user-compiling-emitted-indexterm-12" class="indexterm"></span><span id="user-compiling-emitted-indexterm-13" class="indexterm"></span>One file for all the output is not to be had.
+      <code class="option"><span class="nb">--o</span>utFile</code> is one of the options TypeScript 7
+      has taken away. The original reports that as an error; the port
+      stops (<a class="xref" href="user-compiling.html#user-compiling-modules">Section 3.6</a> has the others
+      of this kind, and where the original's report is to be
+      found):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --outFile all.js
+== scenario, step 0
+UNPORTED: removed-option</pre>
+</section>
+<section id="user-compiling-targets" class="section">
+<h2 class="title"><span class="label">3.5. </span>Targets</h2>
+<p class="para"><span id="user-compiling-targets-indexterm-1" class="indexterm"></span><span id="user-compiling-targets-indexterm-2" class="indexterm"></span>The target says which edition of the language the emitted
+      JavaScript may use; what the source uses beyond it is rewritten.
+      The sample has something of several editions: a class with a
+      static field, a private field and a field that is only declared,
+      the operators <code class="literal">**</code>, <code class="literal">??=</code>,
+      <code class="literal">?.</code> and <code class="literal">??</code>, a
+      <code class="literal">catch</code> without a variable, and the spreading
+      of objects.</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">export</span> <span class="k">class</span> Counter {
+    <span class="k">static</span> made = <span class="n">0</span>;
+    #count = <span class="n">0</span>;
+    step?: number;
+    increment(): number {
+        <span class="k">this</span>.step ??= <span class="n">1</span>;
+        <span class="k">this</span>.#count += <span class="k">this</span>.step;
+        <span class="k">return</span> <span class="k">this</span>.#count ** <span class="n">2</span>;
+    }
+}
+<span class="k">export</span> <span class="k">function</span> label(c?: Counter): string {
+    <span class="k">try</span> {
+        <span class="k">return</span> <span class="s">"step "</span> + (c?.step ?? <span class="s">"none"</span>);
+    } <span class="k">catch</span> {
+        <span class="k">return</span> <span class="s">""</span>;
+    }
+}
+<span class="k">export</span> <span class="k">const</span> both = (a: object, b: object) =&#62; ({ ...a, ...b });</code></pre>
+<p class="para">A script of the example directory compiles it once for each
+      value the option's help names, and for two it does not
+      name:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># targets.sh -- a script of The tscaly Book: one compilation for every value</span>
+<span class="c"># of --target; a line each: the value, what the step answered, the code of</span>
+<span class="c"># the first diagnostic if there is one, and how many lines the emitted</span>
+<span class="c"># modern.js has.</span>
+<span class="k">for</span> target <span class="k">in</span> es3 es5 es6 es2015 es2016 es2017 es2018 es2019 es2020 es2021 \
+              es2022 es2023 es2024 es2025 esnext; <span class="k">do</span>
+    rm -rf built
+    python3 ../lib/scenario.py run --out built targets modern.ts \
+        --target <span class="e">$target</span> &#62; answer
+    status=$(sed -n <span class="s">'s/^exit status: //p'</span> answer)
+    error=$(sed -n <span class="s">'s/^.*error \(TS[0-9]*\).*$/\1/p'</span> answer | head -<span class="n">1</span>)
+    lines=$(cat built/modern.js <span class="n">2</span>&#62; /dev/null | grep -c <span class="s">''</span>)
+    <span class="k">echo</span> <span class="s">"$target: $status $error, $lines lines"</span>
+<span class="k">done</span></code></pre>
+<pre class="screen">
+$ sh targets.sh
+es3: DiagnosticsPresent_OutputsSkipped TS6046, 0 lines
+es5: DiagnosticsPresent_OutputsGenerated TS5108, 41 lines
+es6: Success , 35 lines
+es2015: Success , 35 lines
+es2016: Success , 35 lines
+es2017: Success , 35 lines
+es2018: Success , 35 lines
+es2019: Success , 35 lines
+es2020: Success , 33 lines
+es2021: Success , 33 lines
+es2022: Success , 19 lines
+es2023: Success , 19 lines
+es2024: Success , 19 lines
+es2025: Success , 19 lines
+esnext: Success , 19 lines</pre>
+<p class="para">Thirteen keys are taken, <code class="literal">es6</code> being
+      another name of <code class="literal">es2015</code>; the default is
+      <code class="literal">es2025</code>. <code class="literal">es3</code> is no key, and
+      the command line refuses it. <code class="literal">es5</code> is a key that
+      TypeScript 7 has taken away, which the compilation reports as an
+      error of its options:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run targets modern.ts --target es5 --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5108: Option 'target=ES5' has been removed. Please remove it from your configuration.
+!!! List files start
+!!! List files end</pre>
+<p class="para">The numbers of lines show where the rewriting ends: from
+      <code class="literal">es2022</code> on the class is emitted as it was
+      written. For the oldest target everything the list above names
+      is rewritten, with two helpers before it:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run targets modern.ts --target es2015
+};
+var _Counter_count;
+export class Counter {
+    constructor() {
+        _Counter_count.set(this, 0);
+    }
+    increment() {
+        var _a;
+        (_a = this.step) !== null &#38;&#38; _a !== void 0 ? _a : (this.step = 1);
+        __classPrivateFieldSet(this, _Counter_count, __classPrivateFieldGet(this, _Counter_count, "f") + this.step, "f");
+        return Math.pow(__classPrivateFieldGet(this, _Counter_count, "f"), 2);
+    }
+}
+_Counter_count = new WeakMap();
+Counter.made = 0;
+export function label(c) {
+    var _a;
+    try {
+        return "step " + ((_a = c === null || c === void 0 ? void 0 : c.step) !== null &#38;&#38; _a !== void 0 ? _a : "none");
+    }
+    catch (_b) {
+        return "";
+    }
+}
+export const both = (a, b) =&#62; (Object.assign(Object.assign({}, a), b));</pre>
+<p class="para">And for the newest only the types are gone:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run targets modern.ts --target esnext
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote modern.js
+export class Counter {
+    static made = 0;
+    #count = 0;
+    step;
+    increment() {
+        this.step ??= 1;
+        this.#count += this.step;
+        return this.#count ** 2;
+    }
+}
+export function label(c) {
+    try {
+        return "step " + (c?.step ?? "none");
+    }
+    catch {
+        return "";
+    }
+}
+export const both = (a, b) =&#62; ({ ...a, ...b });</pre>
+</section>
+<section id="user-compiling-modules" class="section">
+<h2 class="title"><span class="label">3.6. </span>Kinds of Modules</h2>
+<p class="para"><span id="user-compiling-modules-indexterm-1" class="indexterm"></span>The option <code class="option"><span class="nb">--m</span>odule</code> says in which form
+      a file that imports and exports is emitted. The same was done
+      for it, with the three modules of the section before:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># modules.sh -- a script of The tscaly Book: one compilation for every value</span>
+<span class="c"># of --module; a line each: the value, what the step answered, and the line</span>
+<span class="c"># of the emitted main.js that brings area in.</span>
+<span class="k">for</span> module <span class="k">in</span> commonjs es6 es2015 es2020 es2022 esnext node16 node18 node20 \
+              nodenext preserve amd umd system none; <span class="k">do</span>
+    rm -rf built
+    python3 ../lib/scenario.py run --out built modules main.ts \
+        --module <span class="e">$module</span> &#62; answer
+    status=$(sed -n -e <span class="s">'s/^exit status: //p'</span> -e <span class="s">'s/^UNPORTED: /UNPORTED /p'</span> answer)
+    error=$(sed -n <span class="s">'s/^.*error \(TS[0-9]*\).*$/ \1/p'</span> answer | head -<span class="n">1</span>)
+    line=$(grep -h <span class="s">'/area'</span> built/main.js <span class="n">2</span>&#62; /dev/null | head -<span class="n">1</span>)
+    <span class="k">echo</span> <span class="s">"$module: $status$error: $line"</span>
+<span class="k">done</span></code></pre>
+<pre class="screen">
+$ sh modules.sh
+commonjs: Success: const area_1 = require("./area");
+es6: Success: import { area, unit } from "./area";
+es2015: Success: import { area, unit } from "./area";
+es2020: Success: import { area, unit } from "./area";
+es2022: Success: import { area, unit } from "./area";
+esnext: Success: import { area, unit } from "./area";
+node16: Success: const area_1 = require("./area");
+node18: Success: const area_1 = require("./area");
+node20: Success: const area_1 = require("./area");
+nodenext: Success: const area_1 = require("./area");
+preserve: Success: import { area, unit } from "./area";
+amd: UNPORTED removed-option: 
+umd: UNPORTED removed-option: 
+system: UNPORTED removed-option: 
+none: DiagnosticsPresent_OutputsSkipped TS6046: </pre>
+<p class="para">Eleven keys are taken. Five of them emit CommonJS for these
+      files -- <code class="literal">commonjs</code>, and the four that follow node --
+      and six leave the <code class="literal">import</code> as it is. (The four
+      decide by the files: with a
+      <code class="filename made">package.json</code> beside the sources that
+      says <code class="literal">"type": "module"</code>, which was tried as
+      well, <code class="literal">node16</code> leaves the
+      <code class="literal">import</code> too, and asks for the file extension
+      in it.) In the CommonJS form the
+      three files come out so:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --module commonjs
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote area.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.unit = void 0;
+exports.area = area;
+exports.unit = "m";
+function area(side) {
+    return side * side;
+}
+-- wrote main.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const area_1 = require("./area");
+const s = { side: 3 };
+console.log((0, area_1.area)(s.side), area_1.unit);
+-- wrote types.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });</pre>
+<p class="para">The import of a type has left no trace, and the file that
+      holds only a type is emitted as an empty module.</p>
+<p class="para"><span id="user-compiling-modules-indexterm-2" class="indexterm"></span><code class="literal">amd</code>, <code class="literal">umd</code> and
+      <code class="literal">system</code> are kinds of modules TypeScript 7 has
+      taken away, and <code class="literal">none</code> is no key.
+      The original reports what was taken away as an error of the
+      options, TS5102 or TS5108: the reports are the calls of
+      <code class="code">createRemovedOptionDiagnostic</code> in
+      <code class="code">verifyCompilerOptions</code>
+      (<code class="filename made">internal/<wbr>compiler/<wbr>program.go</code> of
+      the reference). The port makes five of these reports itself --
+      for the target <code class="literal">es5</code>, as shown above, for
+      <code class="option"><span class="nb">--d</span>ownlevelIteration</code>, and for
+      <code class="option"><span class="nb">--a</span>lwaysStrict</code>,
+      <code class="option"><span class="nb">--e</span>sModuleInterop</code> and
+      <code class="option"><span class="nb">--a</span>llowSyntheticDefaultImports</code> where they are
+      set to <code class="literal">false</code>; each was tried. For the others
+      it stops, before it has compiled anything: for the three kinds
+      of modules, for the ways of finding modules that were taken away
+      (<code class="literal">classic</code>, and <code class="literal">node10</code> with
+      its other key <code class="literal">node</code>), for <code class="option"><span class="nb">--o</span>utFile</code> and for
+      <code class="option"><span class="nb">--b</span>aseUrl</code>, each of which was tried too.
+      <code class="methodname">DriverProgram<wbr>.uses_<wbr>removed_<wbr>option</code> is
+      the list.</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --module amd
+== scenario, step 0
+UNPORTED: removed-option
+$ python3 ../lib/scenario.py run modules main.ts --moduleResolution node10
+== scenario, step 0
+UNPORTED: removed-option</pre>
+</section>
+<section id="user-compiling-libraries" class="section">
+<h2 class="title"><span class="label">3.7. </span>The Default Libraries</h2>
+<p class="para"><span id="user-compiling-libraries-indexterm-1" class="indexterm"></span><span id="user-compiling-libraries-indexterm-2" class="indexterm"></span>What <code class="literal">Array</code> is, or
+      <code class="literal">Promise</code>, a compilation learns from the default
+      libraries: declaration files that come with the compiler. Which
+      of them a program reads follows from the target, or from the
+      option <code class="option"><span class="nb">--l</span>ib</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run project --listFiles --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+/home/src/workspaces/project/src/shapes.ts
+/home/src/workspaces/project/src/main.ts
+!!! List files end
+$ python3 ../lib/scenario.py run project --listFiles --noEmit --target es2017
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2017.full.d.ts
+/home/src/workspaces/project/src/shapes.ts
+/home/src/workspaces/project/src/main.ts
+!!! List files end
+$ python3 ../lib/scenario.py run project --listFiles --noEmit --lib es2015,dom
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2015.d.ts
+/home/src/tslibs/TS/Lib/lib.dom.d.ts
+/home/src/workspaces/project/src/shapes.ts
+/home/src/workspaces/project/src/main.ts
+!!! List files end</pre>
+<p class="para">The program has the names of these files and not their
+      text. The text comes with the scenario, in one of three
+      ways.</p>
+<p class="para"><span id="user-compiling-libraries-indexterm-3" class="indexterm"></span>A scenario that says nothing has library files that are
+      empty. The checker then misses the ten global types it asks for
+      by name, and a compilation says nothing else; the same is
+      reported under <code class="option"><span class="nb">--n</span>oLib</code>, which takes the
+      libraries out of the program:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py make --env NO_COLOR=1 project --noEmit &#62; bare.scenario
+$ tscaly_exec --batch bare.scenario | python3 ../lib/scenario.py show
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS2318: Cannot find global type 'Array'.
+error TS2318: Cannot find global type 'Boolean'.
+error TS2318: Cannot find global type 'CallableFunction'.
+error TS2318: Cannot find global type 'Function'.
+error TS2318: Cannot find global type 'IArguments'.
+error TS2318: Cannot find global type 'NewableFunction'.
+error TS2318: Cannot find global type 'Number'.
+error TS2318: Cannot find global type 'Object'.
+error TS2318: Cannot find global type 'RegExp'.
+error TS2318: Cannot find global type 'String'.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-compiling-libraries-indexterm-4" class="indexterm"></span>A scenario with a <code class="literal">deflib</code> line has one
+      text in every library file (<a class="xref" href="user-command-line.html#user-command-line-scenario">Section 2.2</a>). That is how the tests
+      of the original's command line run, with a text of some twenty
+      lines (<code class="code">tscDefaultLibContent</code> in
+      <code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>
+      of the reference), and it is
+      how the examples of this guide run, with the book's
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>small-<wbr>lib.d.ts</code>. It is
+      enough for a check of what a program says about its own types.
+      It is not enough for a program that uses the library:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">const</span> stock = <span class="k">new</span> Map&#60;string, number&#62;([[<span class="s">"nails"</span>, <span class="n">400</span>], [<span class="s">"screws"</span>, <span class="n">250</span>]]);
+
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> order(item: string, count: number): Promise&#60;string&#62; {
+    <span class="k">const</span> left = stock.get(item) - count;
+    stock.set(item, left);
+    <span class="k">return</span> <span class="s">`${count} ${item} ordered, ${left} left`</span>;
+}
+
+<span class="k">export</span> <span class="k">const</span> names = [...stock.keys()].sort().join(<span class="s">", "</span>);</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run stock
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS2318: Cannot find global type 'PromiseLike'.
+src/stock.ts(1,19): error TS2583: Cannot find name 'Map'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2015' or later.
+src/stock.ts(3,59): error TS2583: Cannot find name 'Promise'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2015' or later.
+src/stock.ts(9,40): error TS2339: Property 'sort' does not exist on type 'readonly any[]'.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-compiling-libraries-indexterm-5" class="indexterm"></span>The real libraries are not in the repository of the
+      port. They are files of the original,
+      <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs</code> in the reference,
+      which is there once its submodule is fetched (<a class="xref" href="install-suite.html">Chapter 4, “Running the Suite” in <cite>Installation</cite></a>). A scenario brings them in with a
+      <code class="literal">file<span class="nb">-a</span>s</code> line for each, under the path of the
+      library directory; <code class="option"><span class="nb">--b</span>undled</code> of the book's
+      script writes these lines. With them the same program has one
+      error, and it is one of its own:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --bundled stock
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+src/stock.ts(4,18): error TS2532: Object is possibly 'undefined'.
+!!! List files start
+!!! List files end</pre>
+<p class="para">The program now reads 51 library files, the one of its
+      target and all that this one refers to:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --bundled stock --listFiles | grep -c '/Lib/lib'
+51</pre>
+<p class="para"><span id="user-compiling-libraries-indexterm-6" class="indexterm"></span>One option does not go with them:
+      <code class="option"><span class="nb">--e</span>xplainFiles</code> stops where it would have to say
+      that one library is in the program because another refers to
+      it.</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --bundled stock --explainFiles | sed -n '2,12p'
+UNPORTED: explain-lib-reference</pre>
+<p class="para">With the real libraries the rewriting of an
+      <code class="literal">async</code> function for an old target can be
+      shown as well, which needs <code class="literal">Promise</code> to be
+      checked:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --bundled stock --noEmit false --target es2015 | sed -n '/^export function/,/^}/p'
+export function order(item, count) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const left = stock.get(item) - count;
+        stock.set(item, left);
+        return `${count} ${item} ordered, ${left} left`;
+    });
+}</pre>
+<p class="para">The examples with the real libraries lie in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling-<wbr>reference/</code>;
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> passes that directory
+      over where the reference is not there.</p>
+</section>
+<section id="user-compiling-project-on-disk" class="section">
+<h2 class="title"><span class="label">3.8. </span>A Project on Disk, with the Repository's Script</h2>
+<p class="para"><span id="user-compiling-project-on-disk-indexterm-1" class="indexterm"></span>For a whole project that lies on disk the repository has
+      a script of its own,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>.
+      It was written to measure the compiler on a large project
+      (<a class="xref" href="user-performance.html">Chapter 7</a>), and it takes what such a
+      project has: its <code class="filename made">package.json</code>, the
+      configuration file (and a second one of options, where there is a
+      <code class="filename made">src<span class="nb">/t</span>sconfig<wbr>.base.json</code> or the
+      option <code class="option"><span class="nb">--e</span>xtra-<wbr>config</code> names one), every file
+      below the source directory whose name ends in
+      <code class="filename made">.ts</code> or
+      <code class="filename made">.json</code> -- and no other: a
+      <code class="filename made">.tsx</code> file is left out --, the
+      declaration files and
+      <code class="filename made">package.json</code> files below
+      <code class="filename made">node_modules</code>, the
+      <code class="filename made">.json</code> files below a directory
+      <code class="filename made">extensions</code>, which the project it
+      was written for has, and the real default
+      libraries from the reference. The current directory of the
+      scenario is the project's directory on disk. With
+      <code class="option"><span class="nb">--p</span>aths<span class="nb">-o</span>nly</code> the script writes names and no
+      texts, <code class="literal">file</code> lines for the project and
+      <code class="literal">file<span class="nb">-a</span>s</code> lines for the libraries. The one
+      command it writes is fixed: the project of the
+      configuration file, checked and not emitted.</p>
+<pre class="screen">
+$ python3 ../../../packages/tscaly/tools/bench/mkscenario.py stock stock.scenario --paths-only --tsconfig tsconfig.json
+files 110 (paths only)
+$ grep -c '^file-as ' stock.scenario
+108
+$ tscaly_exec --bench-batch stock.scenario | cat -v
+==== TSCALY-SCENARIO stock
+==== TSCALY-STEP 0
+==== PRE
+==== EXIT DiagnosticsPresent_OutputsSkipped
+==== OUTPUT 300
+^[[96msrc/stock.ts^[[0m:^[[93m4^[[0m:^[[93m18^[[0m - ^[[91merror^[[0m^[[90m TS2532: ^[[0mObject is possibly 'undefined'.
+
+^[[7m4^[[0m     const left = stock.get(item) - count;
+^[[7m ^[[0m ^[[91m                 ~~~~~~~~~~~~~~~^[[0m
+
+!!! List files start
+!!! List files end
+
+Found 1 error in src/stock.ts^[[90m:4^[[0m
+
+
+==== POST
+==== TSCALY-END</pre>
+<p class="para">The 110 files are the 108 libraries, the configuration file
+      and the one source. The scenario has no line for the
+      environment, so the command writes its diagnostics in the
+      pretty format; <b class="command">ca<span class="nb">t -v</span></b> shows the escape
+      character of the colours as <code class="literal">^[</code> (<a class="xref" href="user-diagnostics.html#user-diagnostics-formats">Section 4.1</a>). The scenario itself holds
+      the paths of this machine and is good only where it was made:
+      it names the libraries where the reference lies, and a file that
+      is no longer where the scenario says is an empty file, without a
+      word. Both were tried: with the libraries moved away the
+      compilation finds no <code class="literal">Array</code> -- the ten errors
+      of a scenario without libraries --, and with the project moved
+      away it answers <code class="literal">Success</code>, having read an empty
+      configuration file.</p>
+</section>
+<section id="user-compiling-build" class="section">
+<h2 class="title"><span class="label">3.9. </span>Several Projects: <code class="option"><span class="nb">--b</span>uild</code></h2>
+<p class="para"><span id="user-compiling-build-indexterm-1" class="indexterm"></span><span id="user-compiling-build-indexterm-2" class="indexterm"></span>A project may refer to others, and
+      <code class="option"><span class="nb">--b</span>uild</code> compiles them in the order in which
+      they need one another, each only if it is out of date. The
+      example
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling<span class="nb">/t</span>wo/</code>) has a
+      project <code class="filename made">core</code>, one that uses it, and a
+      configuration file above the two that only names them:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: { <span class="s">"composite"</span>: <span class="n">true</span>, <span class="s">"outDir"</span>: <span class="s">"../out/core"</span> },
+    <span class="s">"files"</span>: [<span class="s">"greet.ts"</span>]
+}</code></pre>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: { <span class="s">"outDir"</span>: <span class="s">"../out/app"</span> },
+    <span class="s">"files"</span>: [<span class="s">"main.ts"</span>],
+    <span class="s">"references"</span>: [{ <span class="s">"path"</span>: <span class="s">"../core"</span> }]
+}</code></pre>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"files"</span>: [],
+    <span class="s">"references"</span>: [{ <span class="s">"path"</span>: <span class="s">"core"</span> }, { <span class="s">"path"</span>: <span class="s">"app"</span> }]
+}</code></pre>
+<p class="para">With <code class="option"><span class="nb">--v</span>erbose</code> the build says what it
+      does. The harness's marks are cut out here, and the book's
+      script prints the names of the written files only:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names two --build --verbose | grep -v '^!!!'
+== scenario, step 0
+exit status: Success
+12:00:00 AM - Projects in this build: 
+    * core/tsconfig.json
+    * app/tsconfig.json
+    * tsconfig.json
+
+12:00:00 AM - Project 'core/tsconfig.json' is out of date because output file 'out/core/tsconfig.tsbuildinfo' does not exist
+
+12:00:00 AM - Building project 'core/tsconfig.json'...
+
+12:00:00 AM - Project 'app/tsconfig.json' is out of date because output file 'out/app/tsconfig.tsbuildinfo' does not exist
+
+12:00:00 AM - Building project 'app/tsconfig.json'...
+
+-- wrote out/app/main.js
+-- wrote out/app/tsconfig.tsbuildinfo
+-- wrote out/app/tsconfig.tsbuildinfo.readable.baseline.txt
+-- wrote out/core/greet.d.ts
+-- wrote out/core/greet.js
+-- wrote out/core/tsconfig.tsbuildinfo
+-- wrote out/core/tsconfig.tsbuildinfo.readable.baseline.txt</pre>
+<p class="para"><span id="user-compiling-build-indexterm-3" class="indexterm"></span>Each of the two projects, the one without
+      <code class="option">composite</code> too, leaves a file
+      <code class="filename made">tsconfig<wbr>.tsbuildinfo</code> in its output
+      directory, the record a later build goes by. Beside it lies a
+      second file with a long name ending in
+      <code class="filename made">.readable<wbr>.baseline.txt</code>: the same in a
+      form meant to be read. That one is the test harness's, written
+      by the system and not by the compiler (<a class="xref" href="user-compiling.html#user-compiling-incremental">Section 3.10</a>).</p>
+<p class="para">The next scenario has three steps: the build, then an edit
+      of the source of <code class="filename made">core</code> that leaves its
+      declarations as they were and the build again, then the build a
+      third time with nothing changed. Its second and third step
+      answer:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names two -b -v + two-edit -b -v + - -b -v | grep -v '^!!!'
+...
+== scenario, step 1
+exit status: Success
+12:00:00 AM - Projects in this build: 
+    * core/tsconfig.json
+    * app/tsconfig.json
+    * tsconfig.json
+
+12:00:00 AM - Project 'core/tsconfig.json' is out of date because output 'out/core/tsconfig.tsbuildinfo' is older than input 'core/greet.ts'
+
+12:00:00 AM - Building project 'core/tsconfig.json'...
+
+12:00:00 AM - Project 'app/tsconfig.json' is up to date with .d.ts files from its dependencies
+
+12:00:00 AM - Updating output timestamps of project 'app/tsconfig.json'...
+
+-- wrote out/core/greet.js
+-- wrote out/core/tsconfig.tsbuildinfo
+-- wrote out/core/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 2
+exit status: Success
+12:00:00 AM - Projects in this build: 
+    * core/tsconfig.json
+    * app/tsconfig.json
+    * tsconfig.json
+
+12:00:00 AM - Project 'core/tsconfig.json' is up to date because newest input 'core/greet.ts' is older than output 'out/core/tsconfig.tsbuildinfo'
+
+12:00:00 AM - Project 'app/tsconfig.json' is up to date because newest input 'app/main.ts' is older than output 'out/app/tsconfig.tsbuildinfo'</pre>
+<p class="para">In the second step <code class="filename made">core</code> is built
+      again and the project that uses it is not, because the
+      declarations it reads did not change. In the third nothing is
+      built.</p>
+<p class="para"><span id="user-compiling-build-indexterm-4" class="indexterm"></span><span id="user-compiling-build-indexterm-5" class="indexterm"></span>What decides is
+      <code class="methodname">Orchestrator<wbr>.up_<wbr>to_<wbr>date_<wbr>status</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code>,
+      and it goes by the record and by the times of the files in the
+      tree. A project is built when <code class="option"><span class="nb">--f</span>orce</code> says so;
+      when its record is not there, was written by a compiler of
+      another version, or says that the last build had errors or left
+      something to check or to emit; when one of its sources is
+      missing, or the sources are not those the record names; and when
+      a file is newer than the record -- unless, in a project with
+      <code class="option">incremental</code> or <code class="option">composite</code>, the
+      record holds the hash of the text the file still has. A project
+      with neither option is built as well when one of its outputs is
+      missing or older than its newest source. Then the projects it
+      refers to are looked at: where the declaration file a referenced
+      project changed last, which that project's record names, is
+      older than the project's own oldest output, the project is not
+      compiled, and only the times of its outputs are moved -- the
+      line <code class="literal">Updating output timestamps</code> above. Last,
+      a project is built when its configuration file, a file that one
+      extends, or a <code class="filename made">package.json</code> its record
+      names is newer than its oldest output. A configuration file
+      without sources that refers to others, as the third of the
+      example, is never built itself.</p>
+<p class="para"><span id="user-compiling-build-indexterm-6" class="indexterm"></span><span id="user-compiling-build-indexterm-7" class="indexterm"></span><span id="user-compiling-build-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--d</span>ry</code> says what a build would do and does
+      nothing; <code class="option"><span class="nb">--f</span>orce</code> builds what is up to date (the
+      example directory has a scenario of three steps for it,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>compiling/<wbr>57-<wbr>build-<wbr>force.cmd</code>);
+      <code class="option"><span class="nb">--c</span>lean</code> takes the outputs and the records away
+      again, and leaves the readable forms the harness laid beside the
+      records:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run two -b --dry | grep -v '^!!!'
+== scenario, step 0
+exit status: Success
+12:00:00 AM - A non-dry build would build project '/home/src/workspaces/project/core/tsconfig.json'
+
+12:00:00 AM - A non-dry build would build project '/home/src/workspaces/project/app/tsconfig.json'
+$ python3 ../lib/scenario.py run --names two -b + - -b --clean
+...
+== scenario, step 1
+exit status: Success
+-- deleted out/app/main.js
+-- deleted out/app/tsconfig.tsbuildinfo
+-- deleted out/core/greet.d.ts
+-- deleted out/core/greet.js
+-- deleted out/core/tsconfig.tsbuildinfo</pre>
+<p class="para">A build may be given one project; it builds what that one
+      refers to first. And a project whose reference was never built
+      says so when it is compiled by itself, without
+      <code class="option"><span class="nb">--b</span>uild</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names two -b app --verbose | grep 'Project\|\*'
+12:00:00 AM - Projects in this build: 
+    * core/tsconfig.json
+    * app/tsconfig.json
+12:00:00 AM - Project 'core/tsconfig.json' is out of date because output file 'out/core/tsconfig.tsbuildinfo' does not exist
+12:00:00 AM - Project 'app/tsconfig.json' is out of date because output file 'out/app/tsconfig.tsbuildinfo' does not exist
+$ python3 ../lib/scenario.py run two -p app
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+app/main.ts(1,23): error TS6305: Output file '/home/src/workspaces/project/out/core/greet.d.ts' has not been built from source file '/home/src/workspaces/project/core/greet.ts'.
+!!! List files start
+!!! List files end
+-- wrote out/app/main.js
+import { greet } from "../core/greet";
+console.log(greet("world"));</pre>
+<p class="para">Projects that refer to each other in a circle are not
+      built, and the status has a name of its own:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cycle -b a
+== scenario, step 0
+exit status: ProjectReferenceCycle_OutputsSkipped
+error TS6202: Project references may not form a circular graph. Cycle detected: /home/src/workspaces/project/a/tsconfig.json
+/home/src/workspaces/project/b/tsconfig.json</pre>
+</section>
+<section id="user-compiling-incremental" class="section">
+<h2 class="title"><span class="label">3.10. </span>Incremental Compilation</h2>
+<p class="para"><span id="user-compiling-incremental-indexterm-1" class="indexterm"></span><span id="user-compiling-incremental-indexterm-2" class="indexterm"></span>With the option <code class="option">incremental</code> in its
+      configuration file a project keeps a record of what it compiled,
+      and the next compilation reads it. A scenario shows that with
+      steps: the tree stays from one step to the next. The example has
+      two files, the second importing from the first; the second step
+      changes a number in the first file, the third changes
+      nothing:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: { <span class="s">"incremental"</span>: <span class="n">true</span>, <span class="s">"outDir"</span>: <span class="s">"out"</span> }
+}</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names inc + inc-edit + -
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote out/a.js
+-- wrote out/b.js
+-- wrote out/tsconfig.tsbuildinfo
+-- wrote out/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 1
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote out/a.js
+-- wrote out/b.js
+-- wrote out/tsconfig.tsbuildinfo
+-- wrote out/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 2
+exit status: Success
+!!! List files start
+!!! List files end</pre>
+<p class="para">The third step finds everything up to date and writes
+      nothing, not even the record. The second writes both files
+      again, though only one was edited. The record of a first
+      compilation holds as the signature of a file the hash of its
+      text; a later compilation makes the signature of an edited file
+      from its declarations
+      (<code class="methodname">AffectedFilesHandler<wbr>.update_<wbr>shape_<wbr>signature</code>),
+      and only from then on an edit that leaves the declarations as
+      they were stays with its file. In the next scenario two more edits follow, one that
+      changes the number again and one that makes the number a
+      text:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">export</span> <span class="k">const</span> answer: string = <span class="s">"forty-four"</span>;</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names inc + inc-edit + inc-edit2 + inc-edit3 + - | grep -v '^!!!'
+...
+== scenario, step 2
+exit status: Success
+-- wrote out/a.js
+-- wrote out/tsconfig.tsbuildinfo
+-- wrote out/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 3
+exit status: DiagnosticsPresent_OutputsGenerated
+b.ts(2,22): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+-- wrote out/a.js
+-- wrote out/b.js
+-- wrote out/tsconfig.tsbuildinfo
+-- wrote out/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 4
+exit status: DiagnosticsPresent_OutputsGenerated
+b.ts(2,22): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.</pre>
+<p class="para">The third step writes the edited file alone. The fourth
+      writes the file that imports it too and reports the error the
+      edit made there, and the fifth, with nothing changed, writes
+      nothing and reports that error again, from the record.</p>
+<p class="para">The record is a line of JSON
+      (<code class="methodname">ToBuildInfo<wbr>.convert</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code>
+      makes it). For a project with <code class="option">incremental</code> or
+      <code class="option">composite</code> it names the roots and every file of
+      the program with a hash of its text, the options, which file
+      refers to which, and, where there are any, the diagnostics of
+      each file and what is still to be emitted. Behind each hash
+      stands the text of the file itself: the reference writes a
+      record so when it is tested (the last argument of
+      <code class="code">NewProgram</code> in
+      <code class="filename made">internal/<wbr>execute/<wbr>incremental/<wbr>program.go</code>),
+      and the port writes every record so
+      (<code class="methodname">IncProgram<wbr>.create</code>). On the command line
+      <code class="option"><span class="nb">--i</span>ncremental</code> wants either a configuration file
+      or <code class="option"><span class="nb">--t</span>sBuildInfoFile</code>.</p>
+<p class="para"><span id="user-compiling-incremental-indexterm-3" class="indexterm"></span>The record begins with the version of the compiler that
+      wrote it, and here the system of the test harness shows once
+      more. Where the name of the file ends in
+      <code class="filename made">.tsbuildinfo</code>, the system writes the
+      word <code class="literal">FakeTSVersion</code> in the place of the
+      version, gives the real one back when the file is read, and
+      lays the readable form beside it -- all of which the file system
+      of the original's tests does
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsctests<span class="nb">/f</span>s.go</code> of
+      the reference):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run inc | grep -A1 'tsbuildinfo$' | cut -c1-72
+-- wrote out/tsconfig.tsbuildinfo
+{"version":"FakeTSVersion","root":[[2,3]],"fileNames":["lib.es2025.full.</pre>
+<p class="para">Under another name the record is written as the compiler
+      makes it:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run inc --tsBuildInfoFile out/info | grep -A1 'out/info$' | cut -c1-72
+-- wrote out/info
+{"version":"7.0.0-dev","root":[[2,3]],"fileNames":["lib.es2025.full.d.ts</pre>
+</section>
+<section id="user-compiling-watch" class="section">
+<h2 class="title"><span class="label">3.11. </span>Watching</h2>
+<p class="para"><span id="user-compiling-watch-indexterm-1" class="indexterm"></span><span id="user-compiling-watch-indexterm-2" class="indexterm"></span>A command with <code class="option"><span class="nb">--w</span>atch</code> compiles and
+      then waits for files to change. In a scenario the waiting is a
+      step boundary: the step of the command ends when the first
+      compilation is done, and each later step that ends with the word
+      <code class="literal">cycle</code> is the watcher's answer to the edits
+      of that step (the book's script writes the word for
+      <code class="option"><span class="nb">--c</span>ycle</code>). Here the one source of a project is
+      made wrong and then right again:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run watch --watch --preserveWatchOutput + watch-bad --cycle + watch-good --cycle
+== scenario, step 0
+exit status: Success
+!!! Watch Status Report Start
+12:00:00 AM - Starting compilation in watch mode...
+
+!!! Watch Status Report End
+!!! List files start
+!!! List files end
+!!! Watch Status Report Start
+12:00:00 AM - Found 0 errors. Watching for file changes.
+
+!!! Watch Status Report End
+-- wrote out/a.js
+export const answer = 42;
+== scenario, step 1
+!!! Watch Status Report Start
+12:00:00 AM - File change detected. Starting incremental compilation...
+
+!!! Watch Status Report End
+a.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.
+!!! List files start
+!!! List files end
+!!! Watch Status Report Start
+12:00:00 AM - Found 1 error. Watching for file changes.
+
+!!! Watch Status Report End
+-- wrote out/a.js
+export const answer = "forty-two";
+== scenario, step 2
+!!! Watch Status Report Start
+12:00:00 AM - File change detected. Starting incremental compilation...
+
+!!! Watch Status Report End
+!!! List files start
+!!! List files end
+!!! Watch Status Report Start
+12:00:00 AM - Found 0 errors. Watching for file changes.
+
+!!! Watch Status Report End
+-- wrote out/a.js
+export const answer = 43;</pre>
+<p class="para">A <code class="literal">cycle</code> has no exit status; a watching
+      command does not end. <code class="option"><span class="nb">--p</span>reserveWatchOutput</code> is
+      in the command for the sake of this page: without it the two
+      reports that begin a compilation -- the first shown here, and
+      <code class="literal">File change detected</code> -- begin with the three
+      sequences that clear a terminal, in the plain format too
+      (<code class="option"><span class="nb">--d</span>iagnostics</code> and
+      <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> keep them away as
+      well):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run watch --watch | cat -v | head -4
+== scenario, step 0
+exit status: Success
+!!! Watch Status Report Start
+^[[2J^[[3J^[[H12:00:00 AM - Starting compilation in watch mode...</pre>
+<p class="para">A watching command compiles through an incremental program,
+      with or without the option <code class="option">incremental</code>
+      (<code class="methodname">Watcher<wbr>.do_<wbr>build</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code>).
+      Behind the trees the answer of a watching step says which
+      directories the watcher has registered to watch, and of that
+      program which files it checked anew
+      (<code class="literal">*refresh*</code>) and whose signatures it made; the
+      book's script prints these blocks with
+      <code class="option"><span class="nb">--a</span>ll</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --all watch --watch --preserveWatchOutput | sed -n '/^==== WATCH/,$p'
+==== WATCH 111
+Watch Registrations::
+Directory watches::
+  /home/src/tslibs/TS/Lib
+  /home/src/workspaces/project (recursive)
+
+==== PROGRAMS 156
+tsconfig.json::
+SemanticDiagnostics::
+*refresh*    /home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+*refresh*    /home/src/workspaces/project/a.ts
+Signatures::</pre>
+<p class="para">A build can watch too:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --names two -b -w --preserveWatchOutput + two-edit --cycle | grep -v '^!!!'
+== scenario, step 0
+exit status: Success
+12:00:00 AM - Starting compilation in watch mode...
+
+12:00:00 AM - Found 0 errors. Watching for file changes.
+
+-- wrote out/app/main.js
+-- wrote out/app/tsconfig.tsbuildinfo
+-- wrote out/app/tsconfig.tsbuildinfo.readable.baseline.txt
+-- wrote out/core/greet.d.ts
+-- wrote out/core/greet.js
+-- wrote out/core/tsconfig.tsbuildinfo
+-- wrote out/core/tsconfig.tsbuildinfo.readable.baseline.txt
+== scenario, step 1
+12:00:00 AM - File change detected. Starting incremental compilation...
+
+12:00:00 AM - Found 0 errors. Watching for file changes.
+
+-- wrote out/core/greet.js
+-- wrote out/core/tsconfig.tsbuildinfo
+-- wrote out/core/tsconfig.tsbuildinfo.readable.baseline.txt</pre>
+</section>
+<section id="user-compiling-statistics" class="section">
+<h2 class="title"><span class="label">3.12. </span>What a Compilation Says about Itself</h2>
+<p class="para"><span id="user-compiling-statistics-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--d</span>iagnostics</code> and
+      <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> print counts, the memory
+      used and the times of the phases, between marks of the
+      harness. The counts are the same on every run; the lines with
+      the memory and the times are left out here, since they are
+      one machine's:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run project --diagnostics --noEmit | grep -v 'time:\|Memory'
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+!!! Statistics start
+Files:               3
+Lines:              36
+Identifiers:        46
+Symbols:            39
+Types:             108
+Instantiations:      3
+!!! Statistics end</pre>
+<p class="para"><span id="user-compiling-statistics-indexterm-2" class="indexterm"></span><span id="user-compiling-statistics-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--t</span>raceResolution</code> says how each import was
+      found, a mark around every line:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --traceResolution --noEmit | grep -v '^!!!' | head -6
+======== Resolving module './area' from '/home/src/workspaces/project/main.ts'. ========
+Module resolution kind is not specified, using 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types'.
+...</pre>
+<p class="para"><code class="option"><span class="nb">--g</span>enerateTrace</code> with a directory writes
+      three files of events and types into the tree. In an
+      incremental compilation, in a watching one and in a build it
+      stops, with the tag <code class="literal">generate-<wbr>trace</code>; each of
+      the three was tried.</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run modules main.ts --generateTrace tr --noEmit | grep '^-- wrote'
+-- wrote tr/legend.json
+-- wrote tr/trace.json
+-- wrote tr/types_0.json</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-command-line.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. The Command Line</span></a><a rel="next" class="next" href="user-diagnostics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Diagnostics</span></a></nav>
+</footer>
+</body>
+</html>

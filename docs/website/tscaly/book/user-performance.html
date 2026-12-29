@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Performance and How to Measure It – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-conformance.html" title="Chapter 6. How Its Answers Compare with the Original's">
+<link rel="next" href="user-options.html" title="Appendix A. The Options">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 7. Performance and How to Measure It</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-conformance.html" title="Chapter 6. How Its Answers Compare with the Original's"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-options.html" title="Appendix A. The Options"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-performance" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>Performance and How to Measure It</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-performance.html#user-performance-warning"><span class="label">7.1. </span>Before Anything Is Measured</a></li>
+<li class="section"><a href="user-performance.html#user-performance-scenario"><span class="label">7.2. </span>A Project as a Scenario</a></li>
+<li class="section"><a href="user-performance.html#user-performance-replay"><span class="label">7.3. </span>The Replay That Is Measured</a></li>
+<li class="section"><a href="user-performance.html#user-performance-checkers"><span class="label">7.4. </span>How Many Checkers, and How Far It Came</a></li>
+<li class="section"><a href="user-performance.html#user-performance-runwatch"><span class="label">7.5. </span>Under a Watcher</a></li>
+<li class="section"><a href="user-performance.html#user-performance-vscode"><span class="label">7.6. </span>The Measurement on Visual Studio Code</a><ol>
+<li class="section"><a href="user-performance.html#user-performance-vscode-readme"><span class="label">7.6.1. </span>What the Repository's Document Reports</a></li>
+<li class="section"><a href="user-performance.html#user-performance-vscode-run"><span class="label">7.6.2. </span>One Run for This Book</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-performance.html#user-performance-pgo"><span class="label">7.7. </span>Building with a Profile</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-performance-indexterm-1" class="indexterm"></span><span id="user-performance-indexterm-2" class="indexterm"></span>The suite of <a class="xref" href="user-conformance.html">Chapter 6</a> decides
+    whether the port is right; it says nothing of how fast it is or
+    how much memory it takes. For that the repository has a second,
+    separate set of tools in
+    <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/</code>, made to check
+    one large real program -- the sources of Visual Studio Code --
+    with the port, with the reference and with the TypeScript compiler
+    written in TypeScript. This chapter goes through those tools on a
+    program of four files, so that every step can be repeated without
+    fetching anything; then says what the repository's own document
+    of the measurement reports, as that document's and with its date;
+    then shows one run made for this book.</p>
+<p class="para">The examples are run in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>performance/</code>; they need
+    the submodule of the reference, for its default libraries.</p>
+<section id="user-performance-warning" class="section">
+<h2 class="title"><span class="label">7.1. </span>Before Anything Is Measured</h2>
+<p class="para"><span id="user-performance-warning-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>
+      begins with a warning, and so does this chapter. Checking the
+      whole of Visual Studio Code takes the port, by that document,
+      9.4 GB of memory with four checkers and 7.8 GB with one;
+      building the compiler takes gigabytes of its own
+      (<a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a>). Three rules follow, in
+      the document's words and in the heads of its scripts:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A measurement is run under
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>,
+          with a limit on the memory well below what the machine
+          has (<a class="xref" href="user-performance.html#user-performance-runwatch">Section 7.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Nothing is measured while the compiler is being built
+          or the suite runs, and nothing is built while a
+          measurement runs.</p>
+</li>
+<li class="listitem"><p class="para">A compiler is built to a path that no running
+          measurement uses: on macOS, writing over a program that is
+          running ends it.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="user-performance-warning-indexterm-2" class="indexterm"></span>And one rule about which program is measured. The suite
+      builds the programs of its yardsticks without optimisation;
+      the head of <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+      says that a time taken on such a program is several times too
+      slow to be held against the reference. What is measured is a
+      release build, the one the README's command makes;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> is
+      that command with a path to write to and a count of the
+      seconds.</p>
+</section>
+<section id="user-performance-scenario" class="section">
+<h2 class="title"><span class="label">7.2. </span>A Project as a Scenario</h2>
+<p class="para"><span id="user-performance-scenario-indexterm-1" class="indexterm"></span><span id="user-performance-scenario-indexterm-2" class="indexterm"></span><b class="command">tscaly_exec</b> reads no project from disk; it
+      replays a scenarios file (<a class="xref" href="user-intro.html">Chapter 1</a>).
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>
+      writes such a file for a whole project. It is made for the
+      shape Visual Studio Code has, and its defaults say so: the
+      sources in <code class="filename made">src/</code>, the
+      configuration in <code class="filename made">src<span class="nb">/t</span>sconfig.json</code>.
+      It takes the project's <code class="filename made">package.json</code>,
+      the configuration, every <code class="filename made">.ts</code> and
+      <code class="filename made">.json</code> file below the sources
+      (and no file of another ending:
+      a <code class="filename made">.tsx</code> or
+      <code class="filename made">.mts</code> file of a project is not
+      in its scenario),
+      every declaration file and <code class="filename made">package.json</code>
+      below <code class="filename made">node_modules/</code>, the JSON files
+      below a directory <code class="filename made">extensions/</code>, and
+      the default libraries out of the submodule; and it ends the
+      scenario with one command line.</p>
+<p class="para">The project of this chapter is small enough to print. Its
+      configuration,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>performance/<wbr>project/<wbr>src/<wbr>tsconfig.json</code>:</p>
+<pre class="programlisting">
+<code class="language-json">{
+  <span class="s">"compilerOptions"</span>: {
+    <span class="s">"target"</span>: <span class="s">"es2022"</span>,
+    <span class="s">"module"</span>: <span class="s">"esnext"</span>,
+    <span class="s">"strict"</span>: <span class="n">true</span>
+  },
+  <span class="s">"include"</span>: [<span class="s">"**/*.ts"</span>]
+}</code></pre>
+<p class="para">and of its four source files the one with a mistake in it,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>performance/<wbr>project/<wbr>src/<wbr>main.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">import</span> { Circle } <span class="k">from</span> <span class="s">"./shapes/circle"</span>;
+<span class="k">import</span> { Shape } <span class="k">from</span> <span class="s">"./shapes/shape"</span>;
+<span class="k">import</span> { Square } <span class="k">from</span> <span class="s">"./shapes/square"</span>;
+
+<span class="k">const</span> shapes: Shape[] = [<span class="k">new</span> Circle(<span class="n">1</span>), <span class="k">new</span> Square(<span class="s">"2"</span>)];
+<span class="k">const</span> total: number = shapes.map(s =&#62; s.area()).reduce((a, b) =&#62; a + b, <span class="n">0</span>);
+console.log(total.toFixed(<span class="n">2</span>));</code></pre>
+<p class="para">The scenario is written with the option
+      <code class="option"><span class="nb">--p</span>aths<span class="nb">-o</span>nly</code>, as the measurement writes
+      it:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tools/bench/mkscenario.py project small.scenario --paths-only</kbd></pre>
+<pre class="screen">
+files 114 (paths only)</pre>
+<p class="para">114 files: the six of the project and the default
+      libraries. With <code class="option"><span class="nb">--p</span>aths<span class="nb">-o</span>nly</code> the scenario
+      holds the names of the files and not their texts -- a line
+      <code class="literal">file</code> for a file of the project, a line
+      <code class="literal">file<span class="nb">-a</span>s</code> for a library, which is to appear in
+      the virtual tree under another path than it has on disk -- and
+      the compiler reads a text from disk when something first asks
+      for it. Without the option the scenario holds every text. What
+      is in it besides the files:</p>
+<pre class="screen">
+<kbd class="userinput">grep -v '^file' small.scenario | sed 's|^cwd .*/project$|cwd &#60;the project on this machine&#62;|' | tr '\037' ' '</kbd></pre>
+<pre class="screen">
+==== TSCALY-SCENARIO project
+cwd &#60;the project on this machine&#62;
+case 1
+deflib 39
+/// &#60;reference no-default-lib="true"/&#62;
+
+step 0
+run -p src/tsconfig.json --noEmit
+==== TSCALY-END</pre>
+<p class="para">The command line is fixed by the script: the project of
+      the configuration, checked and not emitted. (Its arguments are
+      separated in the file by a control character, which the command
+      above turns into blanks.)</p>
+<p class="para"><span id="user-performance-scenario-indexterm-3" class="indexterm"></span>The paths in such a scenario are absolute: the project's, as
+      the virtual current directory, and the libraries', as they lie
+      in this checkout's submodule. A scenario is therefore made anew
+      when either moves. The README of the measurement says what an
+      old one does: it names libraries that are not there, and the
+      port reports that it cannot find the global type
+      <code class="code">Array</code>, and nine more of that kind, instead of the
+      project's errors.</p>
+</section>
+<section id="user-performance-replay" class="section">
+<h2 class="title"><span class="label">7.3. </span>The Replay That Is Measured</h2>
+<p class="para"><span id="user-performance-replay-indexterm-1" class="indexterm"></span><b class="command">tscaly_exec</b> replays a scenarios file in
+      two ways. <code class="option"><span class="nb">--b</span>atch</code> is the suite's: it prints
+      the whole tree before and after every step, and after every
+      step but the first it runs the command once more in a fresh
+      tree, for a comparison the suite makes.
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> is the same replay without the
+      trees and without that second run -- on Visual Studio Code,
+      the program's source says, the two trees alone would be about
+      a gigabyte of copies -- and with one more difference that
+      matters for a time: it checks with several checkers at once
+      (<a class="xref" href="user-performance.html#user-performance-checkers">Section 7.4</a>). The program
+      ends when the last scenario is done, without giving its memory
+      back piece by piece.</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --bench-batch small.scenario | tr -d '\033' | sed 's/\[[0-9;]*m//g'</kbd></pre>
+<pre class="screen">
+==== TSCALY-SCENARIO project
+==== TSCALY-STEP 0
+==== PRE
+==== EXIT DiagnosticsPresent_OutputsSkipped
+==== OUTPUT 379
+src/main.ts:5:52 - error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+
+5 const shapes: Shape[] = [new Circle(1), new Square("2")];
+                                                     ~~~
+
+!!! List files start
+!!! List files end
+
+Found 1 error in src/main.ts:5
+
+
+==== POST
+==== TSCALY-END</pre>
+<p class="para">The two commands behind the program's take the colours out
+      of the text: a scenario of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>
+      sets nothing that would switch them off, and the errors come in
+      the form with colours, a line of the source and a mark under
+      the place. Between <code class="literal">==== OUTPUT</code> and
+      <code class="literal">==== POST</code> is what the command line wrote.
+      The two lines with exclamation marks are marks of the
+      reference's test system, which the port's system writes as
+      that one does.</p>
+</section>
+<section id="user-performance-checkers" class="section">
+<h2 class="title"><span class="label">7.4. </span>How Many Checkers, and How Far It Came</h2>
+<p class="para"><span id="user-performance-checkers-indexterm-1" class="indexterm"></span><span id="user-performance-checkers-indexterm-2" class="indexterm"></span><span id="user-performance-checkers-indexterm-3" class="indexterm"></span>A checker checks one file at a time; several checkers check
+      several files at once, each in memory of its own. How many
+      there are is decided in
+      <code class="methodname">DriverProgram<wbr>.pool_size</code>, in this
+      order: under <code class="option"><span class="nb">--b</span>atch</code> one; under
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or one if the command line
+      has <code class="option"><span class="nb">--s</span>ingleThreaded</code>; and before all of these
+      the number in the environment variable
+      <code class="envar">TSCALY_<wbr>CHECKERS</code>, if it is set and not 0. There
+      are never more checkers than files to check. (The README of
+      the measurement calls one the default; that holds for
+      <code class="option"><span class="nb">--b</span>atch</code>, not for the replay it measures
+      with.) The routine also asks for the command line's option
+      <code class="option"><span class="nb">--c</span>heckers</code>, and to no effect: the command
+      line keeps the option's value as a number and the routine asks
+      for a text, so a scenario whose command line says
+      <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> is checked by four checkers all
+      the same -- tried for this chapter with the lines of the next
+      paragraph, of which none came, and shown as a command in <a class="xref" href="user-command-line.html">Chapter 2</a>. The variable is the way to set
+      the number.</p>
+<p class="para"><code class="envar">TSCALY_<wbr>PROGRESS</code>, set to anything, makes the
+      program print a line <code class="literal">check</code> with the file's
+      number and path when the check of a file begins, so that a run
+      that was ended early says how far it came. With one
+      checker:</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_CHECKERS=1 TSCALY_PROGRESS=1 tscaly_exec --bench-batch small.scenario | grep '^check ' | sed 's|/.*/project/||'</kbd></pre>
+<pre class="screen">
+check 4 src/shapes/shape.ts
+check 3 src/shapes/circle.ts
+check 5 src/shapes/square.ts
+check 2 src/main.ts</pre>
+<p class="para">The lines are printed where one checker goes through the
+      files in order, and only there. With the pool of
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> -- here four checkers, since
+      nothing says otherwise -- none appears:</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_PROGRESS=1 tscaly_exec --bench-batch small.scenario | grep -c '^check '</kbd></pre>
+<pre class="screen">
+0</pre>
+<p class="para">(<b class="command">grep</b> ends with status 1 for having
+      counted nothing.) So the count of these lines, which the README
+      of the measurement proposes for a run that ended early, is to
+      be taken with <kbd class="userinput">TSCALY_<wbr>CHECKERS=1</kbd>.</p>
+<p class="para">The number of checkers must change the time and must not
+      change the answer:</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_CHECKERS=1 tscaly_exec --bench-batch small.scenario &#62; one.out; TSCALY_CHECKERS=4 tscaly_exec --bench-batch small.scenario &#62; four.out; cmp one.out four.out &#38;&#38; echo the same bytes; rm one.out four.out</kbd></pre>
+<pre class="screen">
+the same bytes</pre>
+<p class="para"><span id="user-performance-checkers-indexterm-4" class="indexterm"></span><span id="user-performance-checkers-indexterm-5" class="indexterm"></span>Two more variables are read for measurements, by the
+      sources: <code class="envar">TSCALY_<wbr>PREPARSE</code> overrides the number of
+      workers that parse the root files ahead of the program's walk,
+      and <code class="envar">TSCALY_<wbr>STATS</code> makes the program print lines
+      <code class="literal">stat</code> with counts of its own -- nodes,
+      symbols, types, the bytes of its regions. Neither was used for
+      the numbers of this chapter.</p>
+</section>
+<section id="user-performance-runwatch" class="section">
+<h2 class="title"><span class="label">7.5. </span>Under a Watcher</h2>
+<p class="para"><span id="user-performance-runwatch-indexterm-1" class="indexterm"></span><span id="user-performance-runwatch-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>
+      runs one command under <b class="command"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>im<span class="nb">e -l</span></b> and
+      watches it: every five seconds it takes the process's memory,
+      and it kills the process when the memory passes a limit or the
+      time does. Its arguments are a name for the files it writes,
+      the most seconds, the most megabytes, two hyphens and the
+      command. It raises the stack to 64 MB before, as a run on a
+      large program needs.</p>
+<pre class="screen">
+<kbd class="userinput">../../../packages/tscaly/tools/bench/runwatch.sh small 60 2000 -- tscaly_exec --bench-batch small.scenario | sed 's/elapsed=.*/elapsed=.../'; ls small.*; rm small.mem small.out small.time small.status</kbd></pre>
+<pre class="screen">
+rc=0 exited elapsed=...
+small.mem
+small.out
+small.scenario
+small.status
+small.time</pre>
+<p class="para">The one line it prints is also the file
+      <code class="filename made">small<wbr>.status</code>: the command's exit
+      status, <code class="literal">exited</code> or why the watcher killed
+      it, and the seconds. <code class="filename made">small.out</code> is
+      what the command printed, <code class="filename made">small.time</code>
+      the report of <b class="command">time</b>,
+      <code class="filename made">small.mem</code> a line for each sample
+      with the seconds gone and the megabytes.</p>
+<p class="para">The limit is on the <dfn class="firstterm">footprint</dfn>, not
+      on the resident set, and the script's head says why with a
+      measurement of its own: on macOS memory that the system has
+      compressed leaves the resident set, so that the resident set
+      falls while the process grows -- a run of the port showed 7 GB
+      resident beside a footprint of 23 GB, the machine swapped, and
+      a limit of 20 GB on the resident set never fired. On macOS the
+      script asks the system's <b class="command">footprint</b>;
+      elsewhere it has only the resident set to go by. The same
+      distinction is in the report of <b class="command">time</b>: its
+      line <code class="literal">peak memory footprint</code> is the number to
+      read, <code class="literal">maximum resident set size</code> is
+      not.</p>
+</section>
+<section id="user-performance-vscode" class="section">
+<h2 class="title"><span class="label">7.6. </span>The Measurement on Visual Studio Code</h2>
+<p class="para"><span id="user-performance-vscode-indexterm-1" class="indexterm"></span>The measurement the tools are for needs things from
+      outside the repository, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>
+      lists them: a checkout of microsoft/vscode with its packages
+      installed -- without their install scripts, so that some
+      typings are missing and every compiler sees the same input and
+      reports the same errors --, the reference's command built from
+      the submodule, and the scenario:</p>
+<pre class="screen">
+<kbd class="userinput">python3 <var class="replaceable">repository</var>/packages/tscaly/tools/bench/mkscenario.py vscode vscode-paths.scenario --paths-only</kbd></pre>
+<p class="para">The port is then measured in the directory that holds the
+      checkout and the scenario:</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_CHECKERS=4 <var class="replaceable">repository</var>/packages/tscaly/tools/bench/runwatch.sh vscode 900 16000 -- <var class="replaceable">compiler</var> --bench-batch vscode-paths.scenario</kbd></pre>
+<p class="para">and the two originals with
+      <b class="command"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>im<span class="nb">e -l</span></b> on their own command lines,
+      which that document gives.</p>
+<section id="user-performance-vscode-readme" class="section">
+<h3 class="title"><span class="label">7.6.1. </span>What the Repository's Document Reports</h3>
+<p class="para"><span id="user-performance-vscode-readme-indexterm-1" class="indexterm"></span>The numbers that follow are not this book's. They are
+        the measurement of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>,
+        dated 2026-10-16, quoted here with what that document says
+        they were taken on: an Apple M4 with four performance and
+        six efficiency cores and 24 GB, macOS 26, freshly restarted;
+        Visual Studio Code at its commit <code class="literal">0a9c4d28</code>,
+        19259 files in the scenario; the port at an earlier state
+        than the one these books describe, its version 0.1.3, built
+        with Scaly 0.2.15; the reference built from the submodule;
+        the TypeScript compiler 6.0.3 on node 22. One run to warm
+        up, then rounds that alternate between the programs; the
+        median of each column, the footprint being
+        <b class="command">time</b>'s peak memory footprint.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Program</th>
+<th class="entry" scope="col">Wall time</th>
+<th class="entry" scope="col">User time</th>
+<th class="entry" scope="col">Footprint</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">TypeScript compiler 6.0.3</td>
+<td class="entry">68.88 s</td>
+<td class="entry">80.55 s</td>
+<td class="entry">9.6 GB</td>
+</tr>
+<tr class="row"><td class="entry">the reference</td>
+<td class="entry">6.85 s</td>
+<td class="entry">34.26 s</td>
+<td class="entry">8.0 GB</td>
+</tr>
+<tr class="row"><td class="entry">the reference, <code class="option"><span class="nb">--s</span>ingleThreaded</code></td>
+<td class="entry">17.87 s</td>
+<td class="entry">21.01 s</td>
+<td class="entry">7.0 GB</td>
+</tr>
+<tr class="row"><td class="entry">the port, four checkers</td>
+<td class="entry">4.90 s</td>
+<td class="entry">16.58 s</td>
+<td class="entry">9.4 GB</td>
+</tr>
+<tr class="row"><td class="entry">the port, one checker</td>
+<td class="entry">10.34 s</td>
+<td class="entry">13.12 s</td>
+<td class="entry">7.8 GB</td>
+</tr>
+<tr class="row"><td class="entry">the port, four checkers, built with a profile</td>
+<td class="entry">4.03 s</td>
+<td class="entry">13.29 s</td>
+<td class="entry">9.4 GB</td>
+</tr>
+<tr class="row"><td class="entry">the port, one checker, built with a profile</td>
+<td class="entry">8.51 s</td>
+<td class="entry">10.80 s</td>
+<td class="entry">7.8 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The document adds what the runs answered: every run of
+        the port reported the 359 errors the reference reports, the
+        same in file, line, column, code and text; one checker and
+        four printed the same bytes; the TypeScript compiler 6.0.3
+        reported the same 359 and six more. And it draws the
+        comparison: with four checkers the port took 0.72 of the
+        reference's wall time and about half of its user time, and
+        1.4 GB more memory. The same document has a second set of
+        tables, of the time and memory it takes to build each
+        compiler from its sources; <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a>
+        says what a build took for these books.</p>
+</section>
+<section id="user-performance-vscode-run" class="section">
+<h3 class="title"><span class="label">7.6.2. </span>One Run for This Book</h3>
+<p class="para">For this book the port was run once on Visual Studio Code,
+        with the commands of this section: a single run, with no run
+        before it to warm up and none to take a median of, on a
+        machine that did other work at the time. It is shown to say
+        what a run looks like and what it answers, and is no
+        measurement to set beside the table above. The machine: an
+        Apple M1 Pro with eight performance and two efficiency cores
+        and 32 GB, macOS 27. The program: the port as these books
+        describe it, built as <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a> says
+        with Scaly 0.2.38. The input: Visual Studio Code at the
+        commit of the document's measurement,
+        <code class="literal">0a9c4d28</code>; the script that writes the
+        scenario counted the 19259 files that document names. The
+        limits were fifteen minutes and 16000 MB.</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_CHECKERS=4 <var class="replaceable">repository</var>/packages/tscaly/tools/bench/runwatch.sh vscode 900 16000 -- <var class="replaceable">compiler</var> --bench-batch vscode-paths.scenario</kbd>
+rc=0 exited elapsed=10s
+<kbd class="userinput">head -1 vscode.time; grep 'peak memory footprint' vscode.time</kbd>
+        7.95 real        23.42 user         3.57 sys
+          9392938352  peak memory footprint
+<kbd class="userinput">tr -d '\033' &#60; vscode.out | sed 's/\[[0-9;]*m//g' | grep '^Found'</kbd>
+Found 359 errors in 64 files.</pre>
+<p class="para">Eight seconds of wall time, 23 seconds of the processors'
+        time in the program, and a footprint of 9.4 GB, which is what
+        the document's warning names for four checkers; and the
+        program's last line counts 359 errors, the number the document
+        says the port and the reference both report. The reference
+        was not run for this book; that the 359 are the same 359 is
+        the document's statement, not this run's. The times are one
+        run's on another processor and on a machine at work: they
+        say that such a run is a matter of seconds, and nothing else
+        is to be concluded from them.</p>
+<p class="para">What the run confirms for whoever plans one is the
+        warning this chapter began with. The watcher's second sample,
+        five seconds in, found the process at 6761 MB; by its end,
+        going by <b class="command">time</b>'s report, it had passed
+        9 GB. A machine that cannot give that much to one process
+        should not be asked to. (The ten seconds of the watcher's
+        line are counted in the steps of its samples; the time of the
+        run is the one <b class="command">time</b> reports.)</p>
+</section>
+</section>
+<section id="user-performance-pgo" class="section">
+<h2 class="title"><span class="label">7.7. </span>Building with a Profile</h2>
+<p class="para"><span id="user-performance-pgo-indexterm-1" class="indexterm"></span><span id="user-performance-pgo-indexterm-2" class="indexterm"></span><span id="user-performance-pgo-indexterm-3" class="indexterm"></span>Two rows of the table above are of a compiler built with
+      profile-guided optimisation: built once so that it counts what
+      it does, run once on the scenario to gather the counts, and
+      built again with them. <b class="command">scal<span class="nb">y b</span>uild</b> has a
+      switch for each of the two builds,
+      <code class="option"><span class="nb">--p</span>go<span class="nb">-t</span>rain</code> and <code class="option"><span class="nb">--p</span>go</code> with
+      the profile's file, and the README of the measurement gives
+      the four commands. The profile is merged from the run's raw
+      files by <b class="command">llvm<span class="nb">-p</span>rofdata</b>, of the LLVM the
+      Scaly toolchain is built on -- version 21, by that document.
+      By the same document the instrumented build took 46 seconds
+      there, the training run 8, the build with the profile 84; and
+      such a build is not the default one, so that its rows are to
+      be named as its rows wherever they are quoted.</p>
+<p class="para">None of this was run for this book: it takes two builds of
+      the compiler. One sentence of that document does not fit the
+      sources as they are and is corrected here rather than
+      repeated. It says that the training run uses one checker. The
+      training command it gives is a <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>
+      with no <code class="envar">TSCALY_<wbr>CHECKERS</code>, and by <a class="xref" href="user-performance.html#user-performance-checkers">Section 7.4</a> that checks with four;
+      whoever wants the profile of one checker sets the variable to
+      1.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-conformance.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. How Its Answers Compare with the Original's</span></a><a rel="next" class="next" href="user-options.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Options</span></a></nav>
+</footer>
+</body>
+</html>

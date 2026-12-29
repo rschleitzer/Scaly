@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. Regions, Purity and What Runs in Parallel – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-port.html" title="Part II. The Port">
+<link rel="prev" href="dev-port.html" title="Chapter 4. From Go to Scaly">
+<link rel="next" href="dev-traps.html" title="Chapter 6. Traps">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-port.html">Part II. The Port</a></li><li><span aria-current="page">Chapter 5. Regions, Purity and What Runs in Parallel</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-port.html" title="Chapter 4. From Go to Scaly"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-port.html" title="Part II. The Port"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-traps.html" title="Chapter 6. Traps"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-memory" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>Regions, Purity and What Runs in Parallel</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Pages, and How the Code Names Them</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Which Region Holds What</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Where the Garbage Collector Went</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>What a Signature Says</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Where the Goroutines Went</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-memory.html#dev-memory-anchor"><span class="label">5.6.1. </span>The anchor of a region is a small allocation of its own</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-outlives"><span class="label">5.6.2. </span>What outlives its routine says the page it lives on</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-keep-copy"><span class="label">5.6.3. </span>A table that keeps a name copies it onto its own page</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-scratch"><span class="label">5.6.4. </span>Garbage in quantity goes on a page that is given back</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-memo"><span class="label">5.6.5. </span>What a checker memoizes is the checker's, never the tree's</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-shared-options"><span class="label">5.6.6. </span>A global that workers read is shared, and set before they start</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-atomic"><span class="label">5.6.7. </span>A counter that threads share is shared atomic and written only through the atomic routines</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-clause"><span class="label">5.6.8. </span>A procedure that writes a global names it, and so does every caller</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-locks"><span class="label">5.6.9. </span>Two locks, one order, and nothing under the shared lock enters it again</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-worker"><span class="label">5.6.10. </span>Outside the locks a worker writes its own job and its own pages, and it never submits</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-single"><span class="label">5.6.11. </span>The yardsticks run one thread; a pool is held against that answer</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.html#dev-memory-tests"><span class="label">5.7. </span>What Holds It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-memory-indexterm-1" class="indexterm"></span><span id="dev-memory-indexterm-2" class="indexterm"></span>The reference is a Go program: it allocates where it
+    likes, a garbage collector takes back what nothing refers to any
+    more, and it starts a goroutine wherever work can be divided. Scaly
+    has no collector, and what the reference hands to goroutines the
+    port runs on one thread, or on the few workers it starts itself.
+    Memory belongs to regions
+    that go back as a whole, a routine says in its signature what it
+    writes, and the compiler holds both against the code. This chapter
+    says where each thing the reference leaves to its runtime went in
+    the port: which region holds what while a program is compiled, what
+    the port does where the reference makes garbage in quantity, what
+    the keywords <code class="code">function</code> and <code class="code">procedure</code> and
+    the list of names behind a signature mean here, and what runs on
+    several threads. How a single construct of Go is written in Scaly
+    is the subject of <a class="xref" href="dev-port.html">Chapter 4</a>; what goes wrong in
+    ways that are hard to see is collected in
+    <a class="xref" href="dev-traps.html">Chapter 6</a>.</p>
+<p class="para">The language itself is described in the Scaly book at
+    <a class="link" href="https://scaly.io">scaly.io</a>. What this
+    chapter says about the language it says of the constructs the port
+    uses, and each compiler message it quotes was produced by
+    the compiler the port is built with, from a file of a few lines:
+    the files lie in <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/</code>,
+    and <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-m</span>emory</b> builds them
+    again.</p>
+<section id="dev-memory-pages" class="section">
+<h2 class="title"><span class="label">5.1. </span>Pages, and How the Code Names Them</h2>
+<p class="para"><span id="dev-memory-pages-indexterm-1" class="indexterm"></span>A region is a chain of pages, and the standard library's
+      <code class="classname">Page</code> is the handle the port holds one by.
+      The records of the port that build much --
+      <code class="classname">Parser</code>, <code class="classname">Binder</code> and
+      <code class="classname">Checker</code> among them -- have a field
+      <code class="property">host</code> of type <code class="code">ref[Page]</code>, and
+      a routine that builds something that must outlive its
+      own call takes a parameter <code class="code">host: ref[Page]</code>: the page
+      the result is to live on. Five forms occur.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A construction without a suffix</dt>
+<dd class="listitem"><p class="para"><code class="code">var sb StringBuilder()</code>,
+          <code class="code">let wanted &#38;Array[int]()</code>: where the value
+          lives is the compiler's decision. A value used only inside
+          the routine goes with the routine's call. This is the form of
+          everything a routine needs only while it runs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-2" class="indexterm"></span>A construction with <code class="code">^name</code></dt>
+<dd class="listitem"><p class="para"><code class="code">&#38;Array[Slice[char]]^host()</code>,
+          <code class="code">String^pg(...)</code>: the value is allocated in the
+          region of what is named -- a page, or with
+          <code class="code">^this</code> the record a method runs on. The three
+          packages have some 2 270 such constructions
+          (<b class="command">gre<span class="nb">p -r</span>E<span class="nb">o '</span>\^[a<span class="nb">-z</span>_]+\(<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>),
+          about 2 170 of them <code class="code">^host</code>, 27
+          <code class="code">^this</code>, the rest on a page a routine
+          made or was handed under another name. The language's two
+          other suffixes for a construction, <code class="code">#</code> for the
+          caller's region and <code class="code">!</code> for a thrown value, are
+          not used by the port.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-3" class="indexterm"></span><code class="methodname">Page.get</code> of an address</dt>
+<dd class="listitem"><p class="para">The page an address lies on.
+          <code class="code">Page.get(this)</code> is the page of the record a
+          method runs on, and so the place for what must live as long
+          as that record;
+          <code class="code">Page.get(anchor<wbr>.get_<wbr>buffer())</code> at the top of a
+          program is how a call gets hold of its own region
+          (<a class="xref" href="dev-memory.html#dev-memory-anchor">Section 5.6.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-4" class="indexterm"></span><code class="methodname">Page.allocate_page</code></dt>
+<dd class="listitem"><p class="para">A page that belongs to no call. What is built
+          on it stays until
+          <code class="methodname">Page.release_page</code> gives it back,
+          and that is what a worker thread builds on, because its
+          result must outlive the worker. The port asks for such a page
+          in six places.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">allocate_<wbr>exclusive_page</code> of a page</dt>
+<dd class="listitem"><p class="para">A page of its own that is registered with the
+          page asked, so that it goes back with it at the latest, and
+          earlier through
+          <code class="methodname">deallocate_<wbr>exclusive_page</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A small record of the driver shows the usual shape: a
+      routine that makes the record on the page it is handed, and
+      lists inside it that live on the same page
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>).
+      The <code class="code">&#38;</code> before a construction answers a reference
+      to what was built: a name bound to it is another name for the
+      one object on the page, where a name bound without it holds the
+      value.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> ExplainMessages (codes: ref[Array[int]]  args: ref[Array[ref[Array[String]]?]])
+{
+    <span class="k">function</span> create(host: ref[Page]) <span class="k">returns</span> ref[ExplainMessages]
+        &#38;ExplainMessages^host(&#38;Array[int]^host(), &#38;Array[ref[Array[String]]?]^host())
+    ...
+}</code></pre>
+<p class="para">The suffix is written where it is needed and nowhere else. A
+      list a routine fills and drops carries none, and the compiler
+      places it; a list that a record on <code class="code">host</code> keeps must
+      say <code class="code">^host</code>, or it is gone when the routine that made
+      it returns. The compiler's escape check refuses a reference to a
+      local that is returned or stored into something that outlives
+      the call (<a class="xref" href="dev-memory.html#dev-memory-outlives">Section 5.6.2</a> has the message),
+      and the port does not wait to be told: a routine that keeps
+      something says where it lives.</p>
+</section>
+<section id="dev-memory-who" class="section">
+<h2 class="title"><span class="label">5.2. </span>Which Region Holds What</h2>
+<p class="para"><span id="dev-memory-who-indexterm-1" class="indexterm"></span>A compile has few regions, and each is tied to
+      something a reader can point at in the source.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 33%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">region</th>
+<th class="entry" scope="col">where it begins</th>
+<th class="entry" scope="col">what lives there</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the run's</td>
+<td class="entry">the call of <code class="function">run_batch</code> in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code></td>
+<td class="entry">the text of the scenarios file, of which every scenario's lines are views</td>
+</tr>
+<tr class="row"><td class="entry">a scenario's</td>
+<td class="entry">the anchor at the head of <code class="function">run_scenario</code></td>
+<td class="entry">the file system of the scenario (<code class="classname">ExecSystem</code>), the options, the program with its table of files (<code class="classname">DriverProgram</code>, <code class="classname">ProgramFiles</code>), what was written and printed; with one thread also every tree, binder and the checker</td>
+</tr>
+<tr class="row"><td class="entry">a shadow build's</td>
+<td class="entry">the anchor at the head of <code class="function">run_shadow</code></td>
+<td class="entry">the second, fresh build the driver yardstick holds an incremental step against; gone when the routine returns</td>
+</tr>
+<tr class="row"><td class="entry">a unit's</td>
+<td class="entry">the call of <code class="function">run_unit_at</code> in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code></td>
+<td class="entry">all a yardstick's program builds for one unit of the corpus; the next unit begins with nothing of it</td>
+</tr>
+<tr class="row"><td class="entry">a file's</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="function">preparse_run</code> (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>)</td>
+<td class="entry">with parse workers: the file's text, its scanner, its parser and its tree</td>
+</tr>
+<tr class="row"><td class="entry">a bind worker's</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="function">bind_task</code></td>
+<td class="entry">with bind workers: the binders of the files that worker binds, and their symbols</td>
+</tr>
+<tr class="row"><td class="entry">a checker's</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="methodname">DriverProgram.load</code> and <code class="methodname">DriverProgram<wbr>.create_<wbr>extra_<wbr>checkers</code></td>
+<td class="entry">with more than one checker: each checker with every type, signature and table it makes</td>
+</tr>
+<tr class="row"><td class="entry">a scratch page</td>
+<td class="entry">inside one routine, released before it returns</td>
+<td class="entry">what is garbage when the answer is in (<a class="xref" href="dev-memory.html#dev-memory-scratch">Section 5.6.4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Run with one thread -- which is how every yardstick runs it
+      -- a compile lives in one region: the scenario's or the unit's.
+      The parser puts its nodes on the page it was made on
+      (<code class="methodname">Parser<wbr>.parse_ex</code> begins with
+      <code class="code">&#38;Scanner^host(source)</code> and
+      <code class="code">&#38;Parser^host(host, sc)</code>), the binder its symbols,
+      the checker its types, and all of it goes back together when the
+      call that owns the region returns. Almost nothing is freed singly, and little needs to be: most of a
+      compiler's data is wanted until the last diagnostic is printed.
+      The exceptions are the scratch pages of the next section.</p>
+<p class="para"><span id="dev-memory-who-indexterm-2" class="indexterm"></span>The last scenario of a measurement is not even given
+      back. Under <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>,
+      <code class="function">run_scenario</code> calls <code class="code">exit(0)</code>
+      after the last scenario's output is written and before its
+      region would be returned page by page: the output is complete,
+      and a process that ends hands everything back at once, as the
+      reference's process does.</p>
+</section>
+<section id="dev-memory-gc" class="section">
+<h2 class="title"><span class="label">5.3. </span>Where the Garbage Collector Went</h2>
+<p class="para">What a compile keeps to its end needs no collector: its
+      region goes back at once. The reference's collector does work
+      of another kind in three situations, and the port has an answer
+      of its own for each.</p>
+<p class="para"><em class="emphasis">Garbage in quantity.</em> Some routines make
+      much that is dead the moment they answer: a module resolver with
+      every candidate path it builds, the visited set of a walk. In a
+      region all of it would stay to the end. Such a routine takes a
+      page of its own, works there, copies what outlives the answer
+      onto <code class="code">host</code>, and gives the page back. The module
+      instance state of the binder
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code>)
+      is the shortest case:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> get_module_instance_state(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> n: ref[AstNode]) <span class="k">returns</span> int
+{
+    <span class="k">let</span> scratch Page.allocate_page()
+    <span class="k">let</span> v &#38;VisitedSet^scratch(<span class="n">null</span>)
+    <span class="k">let</span> state <span class="n">this</span>.module_instance_state(n, <span class="n">null</span>, v)
+    scratch.deallocate_extensions()
+    Page.release_page(scratch)
+    state
+}</code></pre>
+<p class="para"><em class="emphasis">A view that is kept.</em> A Go string is
+      immutable and lives as long as anything refers to it, so the
+      reference stores a name in a table as it is. The port's
+      string is a <code class="code">Slice[char]</code>, a view of bytes that lie
+      somewhere -- in a file's text, in another table, or in a buffer on
+      the stack of the caller. A table that keeps a name copies it
+      first, onto its own page
+      (<code class="function">slice_<wbr>copy_on</code> in
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code>;
+      <a class="xref" href="dev-memory.html#dev-memory-keep-copy">Section 5.6.3</a>).</p>
+<p class="para"><span id="dev-memory-gc-indexterm-1" class="indexterm"></span><em class="emphasis">Caches that fill while others read.</em> The
+      checker is one long memoized computation: it writes what it
+      found about a symbol, a node or a type into a table and reads it
+      there the next time. The reference keeps these tables in maps of
+      the checker and lets the collector take them with it. In the port
+      they are fields of the record <code class="classname">Checker</code>,
+      built on the checker's own page: the trees and the symbols of the
+      binders are the input, which a checker writes only in the few
+      places <a class="xref" href="dev-memory.html#dev-memory-parallel">Section 5.5</a> names, and the tables
+      are the checker's, which nobody else reads
+      (<a class="xref" href="dev-memory.html#dev-memory-memo">Section 5.6.5</a>).</p>
+</section>
+<section id="dev-memory-purity" class="section">
+<h2 class="title"><span class="label">5.4. </span>What a Signature Says</h2>
+<p class="para"><span id="dev-memory-purity-indexterm-1" class="indexterm"></span><span id="dev-memory-purity-indexterm-2" class="indexterm"></span>Go says nothing in a signature about what a function
+      changes. Scaly does, in three places, and the compiler checks
+      each against the body.</p>
+<p class="para">The keyword. A <code class="code">function</code> writes nothing its
+      parameters reach, reads no global that can change and does no
+      input or output; a <code class="code">procedure</code> may. The port has some
+      2 950 functions and 6 300 procedures
+      (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E '</span>^\s*(function|procedure)\b<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | t</span><span class="nb">r -d ' ' | s</span>or<span class="nb">t | u</span>ni<span class="nb">q -c</span></b>,
+      the programs of the yardsticks included). The share of procedures is high
+      because the reference's algorithms are written around state:
+      a method of the checker that fills a memo table writes the
+      checker, and so does every method that calls it. Some 5 530 of
+      the procedures write the record they run on
+      (<b class="command">gre<span class="nb">p -r</span>h<span class="nb">E '</span>^\s*procedur<span class="nb">e \</span>S+\(mutabl<span class="nb">e t</span>his\b<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>).</p>
+<p class="para">The parameters. A procedure marks each parameter it writes
+      <code class="code">mutable</code>, its receiver included:
+      <code class="code">procedure add(mutable this, code: int, ...)</code>. A
+      parameter without the mark is read only, and a write through
+      one is refused:</p>
+<pre class="screen">
+unmarked.scaly:3:1: error: procedure move writes p:Point, which its
+signature does not declare `mutable`</pre>
+<p class="para">(The message is one line; it is broken here to fit.)</p>
+<p class="para"><span id="dev-memory-purity-indexterm-3" class="indexterm"></span><span id="dev-memory-purity-indexterm-4" class="indexterm"></span>The globals. A procedure that writes a global names it
+      behind its signature, and so does every procedure that calls it,
+      up to <code class="function">main</code>. That is the list a reader meets
+      first in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> main(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]]) <span class="k">returns</span> int
+    <span class="k">mutable</span> bench_mode, checker_allow_arbitrary_extensions, ..., localized_messages</code></pre>
+<p class="para">The source has the list on the signature's own line, thirty-one
+      names long. It is the author's statement, and the compiler checks it:
+      a procedure that writes a global its signature does not name is
+      refused, and the message says which name is missing and through
+      which call the write happens
+      (<a class="xref" href="dev-memory.html#dev-memory-clause">Section 5.6.8</a>). 41 signatures of the port
+      carry such a list
+      (<b class="command">gre<span class="nb">p -r</span>h<span class="nb">E '</span><span class="nb">^ *</span>procedur<span class="nb">e .</span>*\<span class="nb">) (</span>return<span class="nb">s [</span><span class="nb">^ ]</span><span class="nb">+ )</span>?mutabl<span class="nb">e [</span>a<span class="nb">-z</span>_]<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>).
+      They are the way from
+      <code class="function">main</code> down to the few routines that set the checker's options, the
+      table of localized messages and two switches, and nothing else: no routine of the scanner,
+      the parser, the binder or the printer writes a global that needs
+      naming.</p>
+<p class="para"><span id="dev-memory-purity-indexterm-5" class="indexterm"></span>A global that can change is one of three kinds, and
+      which it is decides who sees a write.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 40%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">declared</th>
+<th class="entry" scope="col">what it is</th>
+<th class="entry" scope="col">in the port</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">mutable</code></td>
+<td class="entry">a cell for each thread: a worker reads the value the source gives it, not what the main thread wrote</td>
+<td class="entry">two: <code class="varname">bench_mode</code> of <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> and <code class="varname">localized_<wbr>messages</code> of <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">shared</code></td>
+<td class="entry">one cell for the process; written like any global, and named in the list behind a signature</td>
+<td class="entry">the checker's options (<code class="varname">checker_<wbr>strict_<wbr>null_<wbr>checks</code> and twenty-seven more in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>) and <code class="varname">checker_<wbr>pool_on</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">shared atomic</code></td>
+<td class="entry">one cell for the process that is written only through the <code class="code">scaly_<wbr>atomic_</code> routines; a procedure that writes it so needs no name behind its signature</td>
+<td class="entry">nine: the counters that number nodes, symbols, emit contexts and generated names, and the cells of four locks</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The language's book says little of the three kinds; the
+      port relies on what the compiler does with them. A program of the
+      examples (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>threads<wbr>.scaly</code>)
+      sets a <code class="code">mutable</code> global <code class="varname">own</code> and a
+      <code class="code">shared</code> global <code class="varname">one</code>, both declared
+      with 1, to 7 on the main thread and lets one task of a
+      <code class="classname">TaskPool</code> read them:</p>
+<pre class="screen">
+main thread: own 7, one 7; worker: own 1, one 7</pre>
+<p class="para">What the compiler infers in all this is the placement of
+      every construction without a suffix, and the effects of every
+      routine: it computes what each one writes and whether it reaches
+      the world outside the program, and it compares that with the
+      keyword, the marks and the list. What it does not infer is the
+      list itself and the marks: a signature is the author's
+      statement. Nor does it move what a routine keeps by reference
+      beyond its own call: a value returned by value it places with
+      the caller, a reference to a local that is returned or stored it
+      refuses, and the author names the page.</p>
+</section>
+<section id="dev-memory-parallel" class="section">
+<h2 class="title"><span class="label">5.5. </span>Where the Goroutines Went</h2>
+<p class="para"><span id="dev-memory-parallel-indexterm-1" class="indexterm"></span><span id="dev-memory-parallel-indexterm-2" class="indexterm"></span>The reference parses its files on a group of workers
+      over every core, binds them the same way, and checks them with a
+      pool of checkers, file <var class="replaceable">i</var> going to
+      checker <var class="replaceable">i</var> modulo their number. The
+      port does the same three things, with the task pool of Scaly's
+      standard library (<code class="classname">TaskPool</code>,
+      <code class="classname">TaskGroup</code>) where the reference has its
+      work group:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">parsing</em>:
+        <code class="function">load_task</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>.
+        A task reads and parses its file outside the lock
+        (<code class="function">preparse_run</code>), onto a page
+        of the file's own, and then resolves the file's imports under
+        the loader's lock, one file at a time as the sequential walk
+        does;</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">binding</em>:
+        <code class="function">bind_task</code> there, file position
+        <var class="replaceable">p</var> to worker
+        <var class="replaceable">p</var> modulo the workers, of which the
+        calling thread is the first;</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">checking</em>:
+        <code class="function">check_task</code> and
+        <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>:
+        checker 0 on the calling thread, the others each on a worker,
+        and the diagnostics collected afterwards in the order of the
+        files, each file's from the checker that checked it.</p>
+</li>
+</ul>
+</div>
+<p class="para">These tasks are started by hand. Scaly's compiler decides by
+      itself whether the rounds of a <code class="code">for</code> loop may run at
+      the same time, and that is what the language's book means by
+      loops that run in parallel; a <code class="code">while</code> it never
+      divides. The port, a line-by-line rendering of
+      code written around <code class="code">while</code>-like loops and shared
+      tables, has a single <code class="code">for</code> in its three packages
+      (<b class="command">gre<span class="nb">p -r</span>n<span class="nb">E '</span>^\s*fo<span class="nb">r ' --i</span>nclude='*.scaly<span class="nb">' p</span>ackages</b>:
+      <code class="methodname">DriverProgram<wbr>.page_<wbr>bytes</code>, a sum over a
+      page's list). What runs on several threads here runs because
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/</code> submits
+      it, and that it may is not proved by the compiler but kept by the
+      rules of <a class="xref" href="dev-memory.html#dev-memory-must">Section 5.6</a>. The comments of the
+      source mark the parse and the check on workers as a
+      prototype.</p>
+<p class="para"><span id="dev-memory-parallel-indexterm-3" class="indexterm"></span><span id="dev-memory-parallel-indexterm-4" class="indexterm"></span><span id="dev-memory-parallel-indexterm-5" class="indexterm"></span>The workers are off unless a driver turns them on.
+      <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code> sets
+      <code class="varname">checker_<wbr>pool_on</code>, and only
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> of
+      <code class="filename made">tscaly_exec</code> calls it; under
+      <code class="option"><span class="nb">--b</span>atch</code>, and in every program of the
+      yardsticks, there is one thread and one checker. With the pool on,
+      <code class="methodname">DriverProgram<wbr>.pool_size</code> answers four
+      checkers, one under the option
+      <code class="option">singleThreaded</code> -- it asks for the option
+      <code class="option">checkers</code> too, but as the program runs that
+      option does not change the number
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9, “The Environment” in <cite>User's Guide</cite></a>) --, never more than
+      there are files to check, the default libraries included, and
+      never more than 256. The
+      environment variable <code class="envar">TSCALY_<wbr>CHECKERS</code> overrides the
+      number, within the same two limits, and also turns the pool on
+      where no driver did, and
+      <code class="envar">TSCALY_<wbr>PREPARSE</code> does the same for the number of
+      parse workers; both are there for measurements. The parse
+      workers a driver asks for
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>) are as
+      many as the machine has cores, at most 64, and none under
+      <code class="option">singleThreaded</code>; the files are
+      bound on as many workers whenever the driver asked for parse
+      workers. No worker is started while a trace is recorded.</p>
+<p class="para">What the threads share, and what each has for itself:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The trees and the binders' symbols are shared and
+        are not written while checkers run, with two exceptions: the
+        locked writes of the third item, and the numbers a node and a
+        symbol carry for the checkers. A node's link ordinal is handed
+        out the first time a checker asks for it
+        (<code class="methodname">AstNode<wbr>.link_<wbr>ordinal_of</code>), a symbol's
+        when the symbol is made, and a symbol's id the first time it
+        is asked for (<code class="methodname">Symbol.id_of</code>); each
+        comes once, from a counter that is
+        <code class="code">shared atomic</code>, and the two that are handed out on
+        the first ask are written under a small lock of their
+        own.</p>
+</li>
+<li class="listitem"><p class="para">Each checker has its page, and on it every table
+        it fills. With a pool, checker 0 gets a page of its own too
+        instead of the program's.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-memory-parallel-indexterm-6" class="indexterm"></span>The few other things checking does write into what all
+        share -- among them module resolution through the lazy caches of
+        <code class="classname">ProgramFiles</code> and the lazy parse of a
+        file's JSDoc -- happen between
+        <code class="function">enter_<wbr>shared</code> and
+        <code class="function">leave_<wbr>shared</code>
+        (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>),
+        one spinlock for all of them.</p>
+</li>
+<li class="listitem"><p class="para">The checker's options are <code class="code">shared</code>
+        globals, set on the main thread before the first worker
+        starts.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-memory-must" class="section">
+<h2 class="title"><span class="label">5.6. </span>What Must Hold</h2>
+<section id="dev-memory-anchor" class="section">
+<h3 class="title"><span class="label">5.6.1. </span>The anchor of a region is a small allocation of its own</h3>
+<p class="para"><span id="dev-memory-anchor-indexterm-1" class="indexterm"></span><span id="dev-memory-anchor-indexterm-2" class="indexterm"></span>A program gets the page of its own call by allocating
+        something and asking <code class="methodname">Page.get</code> for the
+        page its address lies on. That something is a short string made
+        for the purpose, never data the program happens to have:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> anchor String(<span class="s">"scenario"</span>)
+<span class="k">let</span> host Page.get(anchor.get_buffer())</code></pre>
+<p class="para">The text of the file just read looks like the natural
+        anchor and is the wrong one. An allocation that does not fit a
+        page is an oversized block with a page header of its own, on
+        which nothing more can be allocated.
+        <code class="methodname">Page.get</code> rounds an address down to
+        the page's size, so for the buffer's address, which lies right
+        behind that header, it answers the header, and the first
+        allocation on <code class="code">host</code> ends the program with
+        status 19 and this text:</p>
+<pre class="screen">
+Page.allocate: this page is OVERSIZED (next_object == null)
+  An oversized page holds one object and has no bump pointer.
+  Most likely Page.get() was called on an address inside an
+  oversized allocation: the page it answers cannot serve one.
+  Thread the owning page explicitly instead of deriving it.</pre>
+<p class="para">The failure depends on the size of the input: with a small
+        file the buffer lies on an ordinary page and all is well, so a
+        run over small cases is green and the first large file ends
+        it. The programs of
+        <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> that build anything
+        anchor on a string of their own; the comment at the anchor of
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>tokens<wbr>.scaly</code>
+        says why. One routine does not:
+        <code class="function">xxh3_probe</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>
+        takes the page of the text it read, and
+        <b class="command">tscaly_exe<span class="nb">c --x</span>xh3</b> over a file that does
+        not fit a page ends with the text above. No yardstick aims at
+        this: a large unit of the corpus is what would show it.</p>
+</section>
+<section id="dev-memory-outlives" class="section">
+<h3 class="title"><span class="label">5.6.2. </span>What outlives its routine says the page it lives on</h3>
+<p class="para"><span id="dev-memory-outlives-indexterm-1" class="indexterm"></span>A value that a record keeps, that is put into a list on
+        <code class="code">host</code>, or that is returned by reference is
+        constructed with <code class="code">^host</code> (or the page it belongs
+        to); a value that is only used inside the routine is
+        constructed without a suffix. Both halves matter. Without the
+        suffix where it is needed, the value goes with the routine's
+        call and the record would keep a reference to memory that is
+        given back. Where that reference is one the compiler follows,
+        its escape check refuses the program:</p>
+<pre class="screen">
+keep.scaly:13:12: error: reference into a local page escapes via store -
+allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</pre>
+<p class="para">(The message is one line; it is broken here to fit.) A
+        view made by hand from a raw pointer is not such a reference:
+        a routine of the examples that returns a
+        <code class="code">Slice[char]</code> over the buffer of a local string is
+        built without a message
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>view<wbr>.scaly</code>),
+        and the port's strings are such views
+        (<a class="xref" href="dev-memory.html#dev-memory-keep-copy">Section 5.6.3</a>). There a breach shows
+        as bytes that change under a reader. With the suffix where it
+        is not needed, a temporary list stays to the end of the region
+        -- once for every call, in a routine that runs for every node
+        of a program.</p>
+<p class="para">A routine that returns something built from its arguments
+        takes the page as a parameter rather than deriving it from one
+        of them: <code class="code">host</code> comes first in the parameter list
+        (<code class="function">slice_<wbr>copy_on</code>,
+        <code class="function">combine_<wbr>paths</code>,
+        <code class="methodname">Parser<wbr>.parse_ex</code>). The driver turns
+        the standard library's poison mode on when the environment
+        variable <code class="envar">SCALY_<wbr>POISON</code> is set
+        (<code class="methodname">DriverProgram.load</code>): a page that goes
+        back is overwritten first, so that a read through a reference
+        that outlived its page meets that pattern, and faults where it
+        follows a pointer read there, instead of working by
+        chance. That is the instrument for a suspected breach; the
+        yardsticks compare answers and see one only where the bytes
+        read wrongly happen to change an answer.</p>
+</section>
+<section id="dev-memory-keep-copy" class="section">
+<h3 class="title"><span class="label">5.6.3. </span>A table that keeps a name copies it onto its own page</h3>
+<p class="para"><span id="dev-memory-keep-copy-indexterm-1" class="indexterm"></span><span id="dev-memory-keep-copy-indexterm-2" class="indexterm"></span>A <code class="code">Slice[char]</code> is a view. Whoever keeps one
+        -- as the key of a table, as the name of a symbol it makes, in a
+        record that lives longer than the call -- cannot know where the
+        bytes lie, and copies them:
+        <code class="code">slice_<wbr>copy_<wbr>on(host, d)</code>. The reference never
+        copies, because a Go string cannot change and cannot go away.
+        In the port the same line, taken over literally, keeps a view
+        of whatever the caller had: for
+        <code class="methodname">Checker<wbr>.get_<wbr>union_<wbr>or_<wbr>intersection_<wbr>property</code>
+        that is, in the callers its comment counts, a number printed
+        into a buffer on the caller's stack. Without the copy the
+        table holds a key whose bytes the next call rewrites, and a
+        later lookup compares against bytes that are no longer the
+        name.</p>
+<p class="para">The copy is made on the miss, where the entry is stored,
+        not at every lookup. A routine that only compares or hashes a
+        name takes the view as it is. <code class="classname">ProgramFiles</code>
+        copies the keys of its caches itself
+        (<code class="code">slice_<wbr>copy_<wbr>on(Page<wbr>.get(this), ...)</code> throughout
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>),
+        so its callers need not.</p>
+</section>
+<section id="dev-memory-scratch" class="section">
+<h3 class="title"><span class="label">5.6.4. </span>Garbage in quantity goes on a page that is given back</h3>
+<p class="para"><span id="dev-memory-scratch-indexterm-1" class="indexterm"></span>Where the reference builds much that is dead when a
+        routine answers -- and the routine runs often -- the port gives
+        the work a page of its own and returns it: a page from
+        <code class="methodname">Page.allocate_page</code>, given back with
+        <code class="methodname">deallocate_<wbr>extensions</code> and
+        <code class="methodname">Page.release_page</code>
+        (<code class="methodname">Binder<wbr>.get_<wbr>module_<wbr>instance_<wbr>state</code>,
+        <code class="methodname">ProgramLoader<wbr>.resolve_one</code>), or an
+        exclusive page of <code class="code">host</code>, given back with
+        <code class="methodname">deallocate_<wbr>exclusive_page</code> (<code class="methodname">Checker<wbr>.resolution_<wbr>memo_for</code>, which resolves
+        a module, and <code class="methodname">PackageJsonInfo.read</code>). What the answer needs
+        afterwards is copied onto <code class="code">host</code> before the page
+        goes: <code class="methodname">ProgramLoader<wbr>.resolve_<wbr>one_on</code>
+        copies the package's id, a stop's tag, the lines of a trace and
+        the resolved path.</p>
+<p class="para">Without the scratch page nothing is wrong and everything
+        stays: the resolvers of a large program and every candidate
+        path they built remain in the region until the compile ends.
+        With the page and without the copy, the caller reads memory
+        that was returned. The first shows only in the memory a
+        measurement reports, the second as in
+        <a class="xref" href="dev-memory.html#dev-memory-outlives">Section 5.6.2</a>. A scratch page is worth
+        its two calls where the garbage is large and the routine hot;
+        the ordinary temporary needs none, because a construction
+        without a suffix already goes with its call.</p>
+</section>
+<section id="dev-memory-memo" class="section">
+<h3 class="title"><span class="label">5.6.5. </span>What a checker memoizes is the checker's, never the tree's</h3>
+<p class="para"><span id="dev-memory-memo-indexterm-1" class="indexterm"></span><span id="dev-memory-memo-indexterm-2" class="indexterm"></span>Every fact a checker computes and keeps -- the type of a
+        symbol, the links of a node, the kinds of reference a symbol
+        has seen -- is stored in a field of that
+        <code class="classname">Checker</code>, on its page. It is not
+        written into a node or a symbol of a binder, although the field would be
+        nearer there, because checkers share the trees and the binders'
+        symbols: a bit on a symbol that one checker sets is read by
+        the next as if it were its own.
+        <code class="property">symbol_<wbr>reference_<wbr>kinds</code> is the example the
+        source keeps a comment on. It decides whether an identifier is
+        reported as unused, and it is an array of the checker, indexed
+        by the symbol's link ordinal; on the symbol itself, the checker
+        that ran first would decide for all.</p>
+<p class="para">What a node and a symbol do carry for the checkers is that
+        ordinal (<code class="property">link_ordinal</code> of
+        <code class="classname">AstNode</code> and of
+        <code class="classname">Symbol</code>): a number handed out once,
+        process-wide -- a node's the first time any checker asks, a
+        symbol's when it is made --, so that each
+        checker can index flat arrays of its own with it. A checker's
+        own symbols number themselves from
+        <code class="constant">SymbolOrdinalPrivate</code> up and have tables
+        of their own (<code class="property">own_symbol_<wbr>reference_<wbr>kinds</code>). In a pool a
+        checker maps the ordinal to a dense index of its own
+        (<code class="property">node_local</code>, switched by
+        <code class="property">node_local_on</code>), since it sees only its
+        share of the nodes.</p>
+<p class="para">A breach is silent with one checker -- every yardstick runs
+        one -- and shows with several as diagnostics that differ from
+        run to run or from the single-threaded answer. The check is
+        the one a measurement makes: the output of a run with
+        <code class="envar">TSCALY_<wbr>CHECKERS</code> set to 1 and to 4 over the same
+        scenario is the same text
+        (<a class="xref" href="dev-memory.html#dev-memory-single">Section 5.6.11</a>).</p>
+</section>
+<section id="dev-memory-shared-options" class="section">
+<h3 class="title"><span class="label">5.6.6. </span>A global that workers read is shared, and set before they start</h3>
+<p class="para"><span id="dev-memory-shared-options-indexterm-1" class="indexterm"></span><span id="dev-memory-shared-options-indexterm-2" class="indexterm"></span>A <code class="code">mutable</code> global is a cell for each
+        thread. A value the main thread writes into one is not what a
+        worker reads: the worker has its own cell, with the value the
+        declaration gives it
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>threads<wbr>.scaly</code>
+        shows both kinds). The checker's options are
+        <code class="code">shared</code> for that reason,
+        and the comment over them in
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>
+        says so: as <code class="code">mutable</code> globals, a checker on a worker would check with the defaults
+        instead of the program's options. The mistake compiles, and
+        with one checker it changes nothing.</p>
+<p class="para">A <code class="code">shared</code> global is not protected by anything.
+        The options are written on the main thread before any checker
+        runs (<code class="methodname">Checker<wbr>.set_<wbr>strict_<wbr>null_<wbr>checks</code>,
+        <code class="methodname">Checker<wbr>.set_<wbr>options</code> and their kin,
+        called from <code class="methodname">DriverProgram.load</code>) and only read while checking; a new
+        global that workers read is set the same way, and one that
+        workers must write is not a plain <code class="code">shared</code> global
+        (<a class="xref" href="dev-memory.html#dev-memory-atomic">Section 5.6.7</a>). The cost of a thread's
+        own global shows in a second place: the page a parse worker
+        builds on is a page for each file and not one for each thread,
+        because a page a thread keeps would be a <code class="code">mutable</code>
+        global, and every routine from the worker's entry up would
+        have to name it (the comment over
+        <code class="function">preparse_run</code>).</p>
+</section>
+<section id="dev-memory-atomic" class="section">
+<h3 class="title"><span class="label">5.6.7. </span>A counter that threads share is shared atomic and written only through the atomic routines</h3>
+<p class="para"><span id="dev-memory-atomic-indexterm-1" class="indexterm"></span><span id="dev-memory-atomic-indexterm-2" class="indexterm"></span>The numbers handed out to nodes and symbols
+        (<code class="varname">ordinal_<wbr>nodes</code>,
+        <code class="varname">ordinal_<wbr>symbols</code>,
+        <code class="varname">symbol_ids</code> in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>),
+        the ids of emit contexts and generated names in the printer,
+        and the cells of the locks are declared
+        <code class="code">shared atomic</code> and touched only with
+        <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code> and their kin. Such a
+        cell needs no name behind the signatures of the routines that
+        draw from it
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>counted<wbr>.scaly</code>)
+        -- which is what keeps the list behind <code class="function">main</code> from
+        growing by every counter -- and the compiler refuses a plain
+        store into one:</p>
+<pre class="screen">
+error: reset writes atomic global counter other than through scaly_atomic_*</pre>
+<p class="para">A counter declared <code class="code">mutable</code> instead restarts on
+        every worker, and two checkers hand the same ordinal to
+        different nodes: they would then share rows of tables that
+        <a class="xref" href="dev-memory.html#dev-memory-memo">Section 5.6.5</a> keeps apart. The batch
+        programs of the yardsticks reset the symbol ids before every
+        unit (<code class="function">reset_<wbr>symbol_ids</code>), as the
+        reference's dump program resets its counter, because a private
+        name's key carries the id and the dumps are compared with the
+        reference's; that routine is for single-threaded callers.</p>
+</section>
+<section id="dev-memory-clause" class="section">
+<h3 class="title"><span class="label">5.6.8. </span>A procedure that writes a global names it, and so does every caller</h3>
+<p class="para"><span id="dev-memory-clause-indexterm-1" class="indexterm"></span>A procedure that sets one of the checker's options
+        carries <code class="code">mutable</code> and the option's name behind its
+        signature; a procedure that calls it carries the name too. The
+        compiler computes the writes of every routine through its
+        calls and refuses a signature that leaves one out:</p>
+<pre class="screen">
+clause.scaly:6:1: error: procedure outer writes global total, which its
+signature does not name: add `mutable total` after it
+clause.scaly:7:5: note: writes global total -&#62; add</pre>
+<p class="para">(The message is one line; it is broken here to fit.) A
+        <code class="code">function</code> may not write a global at all, and may
+        not read one that can change:</p>
+<pre class="screen">
+reads.scaly:3:1: error: function scaled reads global factor; a function
+reads no global that can change - pass the value in, or make it a procedure</pre>
+<p class="para">So a new global is a cost that the whole call chain pays,
+        which is the reason the port has so few: state belongs in a
+        field of the record a routine runs on --
+        <code class="classname">Checker</code>, <code class="classname">Parser</code>,
+        <code class="classname">Binder</code> -- and is written through
+        <code class="code">mutable this</code>. The reference's fields of the
+        checker are fields here; a value the reference threads through
+        many calls and the port keeps in one place is a field of the
+        <code class="classname">Checker</code> as well, not a global. The
+        names that <code class="function">main</code> carries are the
+        options, <code class="varname">bench_mode</code>,
+        <code class="varname">checker_<wbr>pool_on</code> and
+        <code class="varname">localized_<wbr>messages</code>. A routine that prints
+        or reads a file is a procedure for the same reason: the
+        compiler refuses input and output in a function.</p>
+</section>
+<section id="dev-memory-locks" class="section">
+<h3 class="title"><span class="label">5.6.9. </span>Two locks, one order, and nothing under the shared lock enters it again</h3>
+<p class="para"><span id="dev-memory-locks-indexterm-1" class="indexterm"></span><span id="dev-memory-locks-indexterm-2" class="indexterm"></span>Four cells of the port are locks. Two are held for a few
+        instructions and call nothing: <code class="varname">ordinal_lock</code>
+        and <code class="varname">symbol_<wbr>id_lock</code>, under which a node's
+        ordinal and a symbol's id are handed out. The other two are
+        spinlocks that code is written between.
+        <code class="function">enter_<wbr>loader</code> and
+        <code class="function">leave_<wbr>loader</code>
+        (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>)
+        guard the walk that loads a program: the table of files, the
+        resolution records, the program's diagnostics.
+        <code class="function">enter_<wbr>shared</code> and
+        <code class="function">leave_<wbr>shared</code>
+        (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>)
+        guard the rare writes into state that every checker shares.
+        Neither may be entered by a thread that holds it: a thread
+        that enters its own spinlock again waits for itself for ever. And the order is fixed:
+        the loader's lock first, the shared lock inside it, never the
+        other way round -- resolution under the loader's lock reaches
+        the lazy JSDoc parse, which takes the shared lock. A walk that
+        took the shared lock for itself would enter it a second time
+        there.</p>
+<p class="para">A breach does not fail; it hangs, and the threads that wait are busy while they do.
+        A new write into shared state during checking goes between
+        <code class="function">enter_<wbr>shared</code> and
+        <code class="function">leave_<wbr>shared</code>, calls nothing that takes
+        the lock, and is short. What checkers read often is not locked
+        at all but finished before they start:
+        <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> builds
+        each file's list-range index
+        (<code class="methodname">AstNode<wbr>.prepare_<wbr>list_<wbr>range_<wbr>index</code>) and
+        its line starts first, because both are built lazily, on the
+        first use, and two checkers would build them at once.</p>
+</section>
+<section id="dev-memory-worker" class="section">
+<h3 class="title"><span class="label">5.6.10. </span>Outside the locks a worker writes its own job and its own pages, and it never submits</h3>
+<p class="para"><span id="dev-memory-worker-indexterm-1" class="indexterm"></span><span id="dev-memory-worker-indexterm-2" class="indexterm"></span>A task that checks or binds is handed one record --
+        <code class="classname">CheckJob</code>,
+        <code class="classname">BindJob</code> --, a parse writes one
+        (<code class="classname">PreparseJob</code>), and beside the pages of
+        its own that record is the only place a worker leaves anything
+        outside a lock: its result, the position of the
+        first unit that stopped, a cell stored atomically when it is
+        done. (A <code class="function">load_task</code> writes the loader's
+        tables too, under the loader's lock.) A stop is recorded there and not raised on the worker;
+        the thread that started the tasks reads the jobs when all are
+        done and raises the stop the sequential walk would have met
+        first (<code class="methodname">DriverProgram<wbr>.pool_stop</code>; for
+        the bind, the highest position, since the walk binds last to
+        first). That is what keeps the answer of a run with workers the
+        answer of a run without.</p>
+<p class="para">Tasks are submitted by one thread only. The comment over
+        <code class="classname">LoadTask</code> gives the reason: the standard
+        library's <code class="methodname">TaskPool<wbr>.submit</code> allows one
+        submitting thread for a group. So a parse task that discovers
+        more files does not submit them: it puts them on the loader's
+        frontier, and the walk's own thread hands them to the pool,
+        holding no lock while it does. A task that submits under the
+        loader's lock can block in the submit with the lock held, while
+        the workers that should drain the queue wait for the
+        lock.</p>
+</section>
+<section id="dev-memory-single" class="section">
+<h3 class="title"><span class="label">5.6.11. </span>The yardsticks run one thread; a pool is held against that answer</h3>
+<p class="para">Every program of the suite parses, binds and checks on one
+        thread with one checker: <code class="option"><span class="nb">--b</span>atch</code> does not
+        call <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>,
+        and the dump programs never do. The answers the suite compares
+        with the reference are therefore single-threaded answers, and a
+        change that is right with one checker and wrong with four
+        passes the suite. Whoever changes what workers touch -- the
+        tables of <a class="xref" href="dev-memory.html#dev-memory-memo">Section 5.6.5</a>, a lock, a job --
+        runs a scenario with <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> and
+        compares its output with the same scenario under
+        <code class="envar">TSCALY_<wbr>CHECKERS</code><code class="code">=1</code>; the texts must
+        be equal. <a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a> shows the two runs
+        and the comparison on a small project; nothing in the suite
+        makes it. The variable sets the number of checkers only:
+        under <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> both runs parse and bind
+        on workers, since
+        <code class="methodname">DriverProgram<wbr>.preparse_size</code> does not
+        read it.</p>
+</section>
+</section>
+<section id="dev-memory-tests" class="section">
+<h2 class="title"><span class="label">5.7. </span>What Holds It</h2>
+<p class="para">The compiler holds the signatures: the keyword, the marks on
+      parameters, the list of globals and the atomic cells are checked
+      in every build, with the messages quoted above, and a build that
+      passes says each routine writes no more than it declares. The
+      escape check holds the references the compiler follows, and not
+      a view made from a raw pointer. The yardsticks
+      of <a class="xref" href="dev-testing.html">Chapter 3</a> hold the answers of the
+      single-threaded compile, and with them, indirectly, every table
+      that is read again after it was written. Nothing in the suite
+      holds the placement of memory -- a list on the wrong page that
+      is never read after its region went is invisible -- or the
+      workers; for those the instruments are
+      <code class="envar">SCALY_<wbr>POISON</code> and the comparison of
+      <a class="xref" href="dev-memory.html#dev-memory-single">Section 5.6.11</a>, run by hand.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-port.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. From Go to Scaly</span></a><a rel="next" class="next" href="dev-traps.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. Traps</span></a></nav>
+</footer>
+</body>
+</html>

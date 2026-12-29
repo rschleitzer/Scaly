@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Diagnostics – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-compiling.html" title="Chapter 3. Checking and Emitting">
+<link rel="next" href="user-ported.html" title="Chapter 5. What Is Ported and What Is Not">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 4. Diagnostics</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-compiling.html" title="Chapter 3. Checking and Emitting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-ported.html" title="Chapter 5. What Is Ported and What Is Not"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-diagnostics" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Diagnostics</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-formats"><span class="label">4.1. </span>The Two Formats</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-parts"><span class="label">4.2. </span>What a Diagnostic Holds</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-codes"><span class="label">4.3. </span>Codes, Categories and Texts</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-summary"><span class="label">4.4. </span>The Summary</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-status"><span class="label">4.5. </span>The Exit Status That Goes with Them</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-locale"><span class="label">4.6. </span>Messages in Other Languages</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-unported"><span class="label">4.7. </span>When the Port Does Not Do Something</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-diagnostics-indexterm-1" class="indexterm"></span>A diagnostic is what the compiler has to say about a
+    program: a place, a code, a text. This chapter shows the two forms
+    in which the command writes one, what a diagnostic holds, where the
+    texts come from and in which languages they can be had, the
+    summary behind the last one, and the exit status that goes with
+    them. It ends with what is no diagnostic at all: the answer of a
+    command that met something the port does not do.</p>
+<p class="para">The commands were run as they are printed, in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>diagnostics/</code>, through the
+    <b class="command">run</b> of the book's script (<a class="xref" href="user-command-line.html#user-command-line-script">Section 2.5</a>). The script puts
+    <code class="envar">NO_COLOR</code> into the environment of every scenario
+    unless it is called with <code class="option"><span class="nb">--c</span>olor</code>; what follows
+    from that is the first thing to say.</p>
+<section id="user-diagnostics-formats" class="section">
+<h2 class="title"><span class="label">4.1. </span>The Two Formats</h2>
+<p class="para"><span id="user-diagnostics-formats-indexterm-1" class="indexterm"></span><span id="user-diagnostics-formats-indexterm-2" class="indexterm"></span>Two lines with two errors:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">let</span> metres: number = <span class="s">"three"</span>;
+unknownName;</code></pre>
+<p class="para">The plain format has one line for a diagnostic: the file as
+      seen from the current directory, line and column in parentheses,
+      the category, the code, the text
+      (<code class="methodname">DiagnosticWriter<wbr>.write_<wbr>format_<wbr>diagnostic</code>
+      in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code>).</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.
+units.ts(2,1): error TS2304: Cannot find name 'unknownName'.
+!!! List files start
+!!! List files end</pre>
+<p class="para">The pretty format
+      (<code class="methodname">DiagnosticWriter<wbr>.format_<wbr>with_<wbr>color_<wbr>and_<wbr>context</code>)
+      writes the place with colons, colours its parts, and shows the
+      line of the source with the place underlined. Colours are
+      sequences that begin with the escape character, which a page
+      cannot show; <b class="command">ca<span class="nb">t -v</span></b> writes it as
+      <code class="literal">^[</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --color dg units.ts --noEmit | cat -v
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+^[[96munits.ts^[[0m:^[[93m1^[[0m:^[[93m5^[[0m - ^[[91merror^[[0m^[[90m TS2322: ^[[0mType 'string' is not assignable to type 'number'.
+
+^[[7m1^[[0m let metres: number = "three";
+^[[7m ^[[0m ^[[91m    ~~~~~~^[[0m
+
+^[[96munits.ts^[[0m:^[[93m2^[[0m:^[[93m1^[[0m - ^[[91merror^[[0m^[[90m TS2304: ^[[0mCannot find name 'unknownName'.
+
+^[[7m2^[[0m unknownName;
+^[[7m ^[[0m ^[[91m~~~~~~~~~~~^[[0m
+
+!!! List files start
+!!! List files end
+
+Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
+<p class="para">Read without the sequences, the first diagnostic is
+      <code class="literal">units.ts:1:5 - error TS2322: Type 'string' is not
+      assignable to type 'number'.</code>, an empty line, the line
+      of the source behind its number, and under it the tildes below
+      <code class="literal">metres</code>. The sequences are: 96 for the name of
+      the file, 93 for line and column, 91 for the word
+      <code class="literal">error</code> and for the tildes, 90 for the code, 7
+      -- reverse video -- for the number of the line, and 0 to end
+      each.</p>
+<p class="para">Which format a command writes is decided in this order
+      (<code class="methodname">Execute<wbr>.should_<wbr>be_<wbr>pretty</code>,
+      <code class="methodname">Execute<wbr>.default_<wbr>is_<wbr>pretty</code>):</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The option <code class="option"><span class="nb">--p</span>retty</code>, if it is given,
+          with <code class="literal">true</code> or <code class="literal">false</code> or
+          alone.</p>
+</li>
+<li class="listitem"><p class="para"><code class="envar">NO_COLOR</code><span id="user-diagnostics-formats-indexterm-3" class="indexterm"></span> in the environment of the scenario, with any
+          value: plain.</p>
+</li>
+<li class="listitem"><p class="para">Otherwise pretty. The original asks at this point
+          whether it writes to a terminal (<code class="code">defaultIsPretty</code>
+          in <code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>diagnostics.go</code>
+          of the reference), and the terminal of its test
+          harness, which is the port's system, always says yes
+          (<code class="code">WriteOutputIsTTY</code> in
+          <code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>). That
+          is also why <code class="envar">FORCE_<wbr>COLOR</code>, which is asked for
+          between the two, changes nothing here.</p>
+</li>
+</ol>
+</div>
+<pre class="screen">
+$ python3 ../lib/scenario.py run --color dg units.ts --noEmit --pretty false
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.
+units.ts(2,1): error TS2304: Cannot find name 'unknownName'.
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --pretty | cat -v | head -4
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+^[[96munits.ts^[[0m:^[[93m1^[[0m:^[[93m5^[[0m - ^[[91merror^[[0m^[[90m TS2322: ^[[0mType 'string' is not assignable to type 'number'.
+$ python3 ../lib/scenario.py run --env FORCE_COLOR=1 dg units.ts --noEmit | head -3
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.</pre>
+<p class="para">A scenario that says nothing about colours therefore gets
+      the pretty format. The help has colours of its own, by the same
+      environment and not by the option.</p>
+</section>
+<section id="user-diagnostics-parts" class="section">
+<h2 class="title"><span class="label">4.2. </span>What a Diagnostic Holds</h2>
+<p class="para"><span id="user-diagnostics-parts-indexterm-1" class="indexterm"></span>The place is a file, a line and a column, both counted
+      from 1; the column counts as JavaScript counts the characters of
+      a text, in units of UTF-16. A diagnostic that is about the
+      command line or about the program as a whole has no place:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --target es3
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6046: Argument for '--target' option must be: 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'es2022', 'es2023', 'es2024', 'es2025', 'esnext'.
+$ python3 ../lib/scenario.py run --color dg units.ts --noEmit --target es3 | cat -v
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+^[[91merror^[[0m^[[90m TS6046: ^[[0mArgument for '--target' option must be: 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'es2022', 'es2023', 'es2024', 'es2025', 'esnext'.</pre>
+<p class="para"><span id="user-diagnostics-parts-indexterm-2" class="indexterm"></span>The text may be a chain: a message and, indented below
+      it, the messages that say why. Both formats write the chain the
+      same way.</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">interface</span> Wheel { size: number; }
+<span class="k">interface</span> Car { wheels: { front: Wheel; rear: Wheel }; }
+
+<span class="k">const</span> parts = { wheels: { front: { size: <span class="n">16</span> }, rear: { size: <span class="s">"17"</span> } } };
+<span class="k">const</span> car: Car = parts;
+
+<span class="k">type</span> Handler = (event: { id: number }) =&#62; <span class="k">void</span>;
+<span class="k">const</span> handler: Handler = (event: { id: string }) =&#62; {};</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg chain.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+chain.ts(5,7): error TS2322: Type '{ wheels: { front: { size: number; }; rear: { size: string; }; }; }' is not assignable to type 'Car'.
+  The types of 'wheels.rear.size' are incompatible between these types.
+    Type 'string' is not assignable to type 'number'.
+chain.ts(8,7): error TS2322: Type '(event: { id: string; }) =&#62; void' is not assignable to type 'Handler'.
+  Types of parameters 'event' and 'event' are incompatible.
+    Type '{ id: number; }' is not assignable to type '{ id: string; }'.
+      Types of property 'id' are incompatible.
+        Type 'number' is not assignable to type 'string'.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-diagnostics-parts-indexterm-3" class="indexterm"></span>The chain is the part of a diagnostic in which the port is
+      not everywhere at the original. Over the cases of the
+      original's tests the port reports the original's diagnostics --
+      the same files, lines, columns and codes --, and the lines
+      below a message are not always the original's. <a class="xref" href="user-conformance.html#user-conformance-cases">Section 6.6</a> has the count, the command
+      that gives it, and what the difference was in the cases that
+      were read for it: mostly an explanation that ends sooner than
+      the original's. One such message can be shown here:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">function</span> measure(length: () =&#62; number): <span class="k">void</span> {}
+
+measure(() =&#62; { });</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg callback.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+callback.ts(3,9): error TS2345: Argument of type '() =&#62; void' is not assignable to parameter of type '() =&#62; number'.
+!!! List files start
+!!! List files end</pre>
+<p class="para">The port's message has no line below it. A case of the
+      original's tests reports the same message for an arrow function
+      of the same kind, and in its recorded answer
+      (<code class="filename made">testdata/<wbr>baselines/<wbr>reference/<wbr>submodule/<wbr>compiler/<wbr>arrowFunctionErrorSpan<wbr>.errors.txt</code>
+      of the reference) the message has a second line, indented:
+      <code class="literal">Type 'void' is not assignable to type
+      'number'.</code></p>
+<p class="para"><span id="user-diagnostics-parts-indexterm-4" class="indexterm"></span>And a diagnostic may point to a second place that
+      belongs to it -- where the type it expected was declared. This
+      related information is written in the pretty format only,
+      indented, with the line of the source it points at:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">interface</span> Point { x: number; y: number; }
+
+<span class="k">const</span> origin: Point = { x: <span class="n">0</span>, y: <span class="s">"0"</span> };
+
+<span class="k">function</span> dist(a: Point, b: Point): number {
+    <span class="k">return</span> a.x - b.x;
+}
+<span class="k">function</span> dist(a: Point): number {
+    <span class="k">return</span> a.x;
+}</code></pre>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg points.ts --noEmit --pretty | cat -v
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+^[[96mpoints.ts^[[0m:^[[93m3^[[0m:^[[93m31^[[0m - ^[[91merror^[[0m^[[90m TS2322: ^[[0mType 'string' is not assignable to type 'number'.
+
+^[[7m3^[[0m const origin: Point = { x: 0, y: "0" };
+^[[7m ^[[0m ^[[91m                              ~^[[0m
+
+  ^[[96mpoints.ts^[[0m:^[[93m1^[[0m:^[[93m30^[[0m - The expected type comes from property 'y' which is declared here on type 'Point'
+    ^[[7m1^[[0m interface Point { x: number; y: number; }
+    ^[[7m ^[[0m ^[[96m                             ~^[[0m
+
+...
+$ python3 ../lib/scenario.py run dg points.ts --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+points.ts(3,31): error TS2322: Type 'string' is not assignable to type 'number'.
+points.ts(5,10): error TS2393: Duplicate function implementation.
+points.ts(8,10): error TS2393: Duplicate function implementation.
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-diagnostics-parts-indexterm-5" class="indexterm"></span>Before they are written the diagnostics of a compilation
+      are put in order -- by the name of the file, those without a
+      file first, then by the place, then by the code -- and one that
+      is there twice is written once
+      (<code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code>).
+      The files below were named in another order than the answer
+      has them:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts points.ts chain.ts --noEmit | cut -c1-40
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsS
+chain.ts(5,7): error TS2322: Type '{ whe
+  The types of 'wheels.rear.size' are in
+    Type 'string' is not assignable to t
+chain.ts(8,7): error TS2322: Type '(even
+  Types of parameters 'event' and 'event
+    Type '{ id: number; }' is not assign
+      Types of property 'id' are incompa
+        Type 'number' is not assignable 
+points.ts(3,31): error TS2322: Type 'str
+points.ts(5,10): error TS2393: Duplicate
+points.ts(8,10): error TS2393: Duplicate
+units.ts(1,5): error TS2322: Type 'strin
+units.ts(2,1): error TS2304: Cannot find
+!!! List files start
+!!! List files end</pre>
+</section>
+<section id="user-diagnostics-codes" class="section">
+<h2 class="title"><span class="label">4.3. </span>Codes, Categories and Texts</h2>
+<p class="para"><span id="user-diagnostics-codes-indexterm-1" class="indexterm"></span><span id="user-diagnostics-codes-indexterm-2" class="indexterm"></span>The number behind <code class="literal">TS</code> names the message.
+      The texts and the categories of all messages are in one file of
+      the port,
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code>,
+      which is not written by hand:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genmessages.py</code> makes
+      it from the table of the original, so the words are the
+      original's, with <code class="literal">{0}</code>, <code class="literal">{1}</code>
+      in the places the compiler fills in. A script of the example
+      directory counts what the file has:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># count.sh -- a script of The tscaly Book: how many messages the port's</span>
+<span class="c"># table has, and how many of them are of a category other than error.</span>
+table=../../../packages/tsbase/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsbase/DiagnosticMessages.scaly
+awk <span class="s">'/ function text_of_/ { texts = 1 } / function category_of_/ { texts = 0 }</span>
+     texts &#38;&#38; /<span class="k">if</span> code =/ { n++ }
+     END { print <span class="s">"messages: "</span> n }<span class="s">' $table</span>
+awk <span class="s">'/ function category_of_/ { categories = 1 } / function text_of_/ { categories = 0 }</span>
+     categories &#38;&#38; /<span class="k">return</span> [<span class="n">0</span>-<span class="n">9</span>]/ { n[<span class="e">$2</span>]++ }
+     END { print <span class="s">"warning (0): "</span> n[<span class="n">0</span>] + <span class="n">0</span>; print <span class="s">"suggestion (2): "</span> n[<span class="n">2</span>] + <span class="n">0</span>
+           print <span class="s">"message (3): "</span> n[<span class="n">3</span>] + <span class="n">0</span> }<span class="s">' $table</span></code></pre>
+<pre class="screen">
+$ sh count.sh
+messages: 2154
+warning (0): 0
+suggestion (2): 20
+message (3): 778</pre>
+<p class="para"><span id="user-diagnostics-codes-indexterm-3" class="indexterm"></span>The category is a property of the message. The writer
+      has four names for it -- <code class="literal">warning</code>,
+      <code class="literal">error</code>, <code class="literal">suggestion</code>,
+      <code class="literal">message</code> --, and the table uses three: 778
+      messages are of the category message, 20 are suggestions, none
+      is a warning, and the other 1356 are errors (the script counts
+      the three that are named in the table; a message not named
+      there is an error). Among the messages of the category message
+      are the texts of the help, of the watcher's and the build's
+      reports and of the summary; in the answers recorded for this
+      guide every diagnostic that was written as one is an
+      error.</p>
+<p class="para"><span id="user-diagnostics-codes-indexterm-4" class="indexterm"></span>Where the sources of the compiler report, they write a name
+      rather than the number, with exceptions. The name is one a second generated
+      file gives to the codes that the ported sources of the
+      reference name -- scanner, parser, binder and checker first,
+      and the files of the program and the driver that report
+      (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticCodes<wbr>.scaly</code>,
+      made by
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendiagnostics.py</code>,
+      which has the list of these sources);
+      a name is the original's with <code class="literal">Diag</code> before
+      it. (The writer of the summary is one of the exceptions: it
+      writes the numbers of its five messages.) A third file of a similar name,
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>,
+      is the list in which the parser collects what it reports.</p>
+<pre class="screen">
+$ grep -c '^define Diag' ../../../packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly
+1446</pre>
+</section>
+<section id="user-diagnostics-summary" class="section">
+<h2 class="title"><span class="label">4.4. </span>The Summary</h2>
+<p class="para"><span id="user-diagnostics-summary-indexterm-1" class="indexterm"></span><span id="user-diagnostics-summary-indexterm-2" class="indexterm"></span>Behind the diagnostics of a compilation the pretty format
+      writes a line that counts the errors
+      (<code class="methodname">DiagnosticWriter<wbr>.write_<wbr>error_<wbr>summary</code>).
+      The plain format has no such line: every plain answer in this
+      guide ends with its last diagnostic and the marks of the
+      harness. The line has five forms. One error in a file names the
+      file and the line:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg one.ts --noEmit --pretty | cat -v | tail -3
+
+Found 1 error in one.ts^[[90m:1^[[0m</pre>
+<p class="para">Several errors in one file name the first; the answer in
+      the first section of this chapter ends so. Errors in several
+      files get a table, a row for each file with the number of its
+      errors and the line of its first:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts points.ts --noEmit --pretty | cat -v | tail -7
+
+Found 5 errors in 2 files.
+
+Errors  Files
+     3  points.ts^[[90m:3^[[0m
+     2  units.ts^[[90m:1^[[0m</pre>
+<p class="para">One error that has no file is counted without a place, and so
+      are several of them:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg fine.ts --noEmit --target es5 --pretty | cat -v
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+^[[91merror^[[0m^[[90m TS5108: ^[[0mOption 'target=ES5' has been removed. Please remove it from your configuration.
+!!! List files start
+!!! List files end
+
+Found 1 error.
+$ python3 ../lib/scenario.py run dg fine.ts --noEmit --target es5 --downlevelIteration --pretty | cat -v | tail -3
+
+Found 2 errors.</pre>
+<p class="para">A compilation without errors has no summary. Neither has a
+      command that fails on its command line: the unknown option of
+      <a class="xref" href="user-command-line.html#user-command-line-arguments">Section 2.6</a> is reported, and
+      nothing counts it.</p>
+<p class="para"><span id="user-diagnostics-summary-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--q</span>uiet</code> keeps the diagnostics back and
+      leaves the status and, in the pretty format, the summary:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --quiet
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --quiet --pretty | cat -v
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+!!! List files start
+!!! List files end
+
+Found 2 errors in the same file, starting at: units.ts^[[90m:1^[[0m</pre>
+<p class="para">A watching command writes a count of its own in every
+      round, in both formats (<a class="xref" href="user-compiling.html#user-compiling-watch">Section 3.11</a>).</p>
+</section>
+<section id="user-diagnostics-status" class="section">
+<h2 class="title"><span class="label">4.5. </span>The Exit Status That Goes with Them</h2>
+<p class="para"><span id="user-diagnostics-status-indexterm-1" class="indexterm"></span>Three of the statuses of <a class="xref" href="user-command-line.html#user-command-line-status">Section 2.4</a> belong to a compilation.
+      Nothing reported is <code class="literal">Success</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg fine.ts
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote fine.js
+export const fine = 1;</pre>
+<p class="para">Something reported and the files written all the same is
+      <code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code> -- more
+      exactly, the writing not held back: the JavaScript file that is
+      refused as a source (<a class="xref" href="user-compiling.html#user-compiling-javascript">Section 3.3.1</a>) has this status too, and
+      there was no file to write:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsGenerated
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.
+units.ts(2,1): error TS2304: Cannot find name 'unknownName'.
+!!! List files start
+!!! List files end
+-- wrote units.js
+"use strict";
+let metres = "three";
+unknownName;</pre>
+<p class="para">Something reported and nothing written is
+      <code class="literal">DiagnosticsPresent_<wbr>OutputsSkipped</code> -- because
+      <code class="option"><span class="nb">--n</span>oEmitOnError</code> held the files back, or because
+      the compilation was not to emit in the first place:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmitOnError
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.
+units.ts(2,1): error TS2304: Cannot find name 'unknownName'.
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run dg units.ts --noEmit | head -2
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped</pre>
+<p class="para">The name tells what was done, not how bad it is: any
+      diagnostic that is reported makes the status one of the two,
+      and an error of the command line gives the second without a
+      compilation.</p>
+</section>
+<section id="user-diagnostics-locale" class="section">
+<h2 class="title"><span class="label">4.6. </span>Messages in Other Languages</h2>
+<p class="para"><span id="user-diagnostics-locale-indexterm-1" class="indexterm"></span><span id="user-diagnostics-locale-indexterm-2" class="indexterm"></span>The option <code class="option"><span class="nb">--l</span>ocale</code> is ported, and the
+      translations are not in the repository of the port. They are
+      files of the original: thirteen packed files of JSON in the
+      reference, for twelve languages, of which the command unpacks
+      and reads one when it starts
+      (<code class="methodname">Localization.load</code>). So the option has
+      three answers.</p>
+<p class="para">A tag that is none is refused, and a tag of a language for
+      which there is no translation is taken and changes
+      nothing:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --locale german
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6048: Locale must be an IETF BCP 47 language tag. Examples: 'en', 'ja-jp'.
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --locale sw
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+units.ts(1,5): error TS2322: Type 'string' is not assignable to type 'number'.
+...</pre>
+<p class="para"><span id="user-diagnostics-locale-indexterm-3" class="indexterm"></span>A language that has a translation needs its file. Where
+      the program does not find it, the command stops:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg units.ts --noEmit --locale de
+== scenario, step 0
+UNPORTED: locale-messages</pre>
+<p class="para"><span id="user-diagnostics-locale-indexterm-4" class="indexterm"></span>The program looks for the files in the directory the
+      variable <code class="envar">TSCALY_<wbr>LOC_DIR</code> of its own environment
+      names. Without the variable it looks where the reference has
+      them, as seen from the directory it was started in:
+      <code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript-<wbr>go/<wbr>internal/<wbr>diagnostics<span class="nb">/l</span>oc</code>,
+      which is right from the root of the repository, and the same
+      without its first two parts, which is right from
+      <code class="filename">packages/<wbr>tscaly/</code>. Started anywhere else, it
+      needs the variable. The driver's yardstick
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>) has
+      one scenario with a translated locale and does not set the
+      variable, so that scenario matches only when the yardstick is
+      started from one of these two directories; started from a third
+      it stops with the tag below. Each of the three was
+      tried.</p>
+<p class="para">The examples that follow lie in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>diagnostics-<wbr>reference/</code>
+      and are passed over where the reference is not there. Their
+      first command lays a link to the directory, so that the others
+      stay short:</p>
+<pre class="screen">
+$ ln -s ../../../packages/tscaly/_submodules/typescript-go/internal/diagnostics/loc loc
+$ ls loc
+cs-CZ.json.gz
+de-DE.json.gz
+es-ES.json.gz
+fr-FR.json.gz
+it-IT.json.gz
+ja-JP.json.gz
+ko-KR.json.gz
+pl-PL.json.gz
+pt-BR.json.gz
+ru-RU.json.gz
+tr-TR.json.gz
+zh-CN.json.gz
+zh-TW.json.gz
+$ TSCALY_LOC_DIR=loc python3 ../lib/scenario.py run dg units.ts chain.ts --noEmit --locale de
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+chain.ts(5,7): error TS2322: Der Typ "{ wheels: { front: { size: number; }; rear: { size: string; }; }; }" kann dem Typ "Car" nicht zugewiesen werden.
+  Die Typen von "wheels.rear.size" sind zwischen diesen Typen nicht kompatibel.
+    Der Typ "string" kann dem Typ "number" nicht zugewiesen werden.
+chain.ts(8,7): error TS2322: Der Typ "(event: { id: string; }) =&#62; void" kann dem Typ "Handler" nicht zugewiesen werden.
+  Die Typen der Parameter "event" und "event" sind nicht kompatibel.
+    Der Typ "{ id: number; }" kann dem Typ "{ id: string; }" nicht zugewiesen werden.
+      Die Typen der Eigenschaft "id" sind nicht kompatibel.
+        Der Typ "number" kann dem Typ "string" nicht zugewiesen werden.
+units.ts(1,5): error TS2322: Der Typ "string" kann dem Typ "number" nicht zugewiesen werden.
+units.ts(2,1): error TS2304: Der Name "unknownName" wurde nicht gefunden.
+!!! List files start
+!!! List files end</pre>
+<p class="para">Only the language of the tag is looked at, its first two
+      letters: <code class="literal">de</code>, <code class="literal">de<span class="nb">-A</span>T</code> and
+      <code class="literal">de_CH</code> all read the one German file. Chinese
+      has two files, and a tag that names Taiwan, Hong Kong, Macao or
+      the traditional script reads the second. The chain of a message
+      is translated line by line, the names from the program stay as
+      they are, and the code is the same in every language. The
+      summary and the help are messages too:</p>
+<pre class="screen">
+$ TSCALY_LOC_DIR=loc python3 ../lib/scenario.py run dg units.ts --noEmit --locale cs | sed -n 3,4p
+units.ts(1,5): error TS2322: Typ string nejde přiřadit typu number.
+units.ts(2,1): error TS2304: Název unknownName se nenašel.
+$ TSCALY_LOC_DIR=loc python3 ../lib/scenario.py run dg units.ts --noEmit --locale es --pretty | cat -v | tail -2
+Se han encontrado 2 errores en el mismo archivo, empezando por: units.ts^[[90m:1^[[0m
+$ TSCALY_LOC_DIR=loc python3 ../lib/scenario.py run dg --help --locale fr | sed -n '3,8p'
+tsc : compilateur TypeScript - Version 7.0.0-dev
+
+COMMANDES COURANTES
+
+  tsc
+  Compile le projet actif (tsconfig.json sur le répertoire de travail.)</pre>
+</section>
+<section id="user-diagnostics-unported" class="section">
+<h2 class="title"><span class="label">4.7. </span>When the Port Does Not Do Something</h2>
+<p class="para"><span id="user-diagnostics-unported-indexterm-1" class="indexterm"></span><span id="user-diagnostics-unported-indexterm-2" class="indexterm"></span>A diagnostic is an answer about the program that was
+      compiled. There is a second kind of answer, which is about the
+      compiler: the command came to something the port does not do.
+      It then does not guess and does not go on. It stops, and the
+      program prints <code class="literal">==== UNPORTED</code> with a tag in
+      the place of the exit status, the output and the second tree
+      (<a class="xref" href="user-command-line.html#user-command-line-answer">Section 2.3</a>); the book's script
+      shows the line as <code class="literal">UNPORTED:</code> and the
+      tag.</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run dg @files.txt
+== scenario, step 0
+UNPORTED: command-line-response-file
+$ python3 ../lib/scenario.py run dg fine.ts --module umd
+== scenario, step 0
+UNPORTED: removed-option</pre>
+<p class="para">Such an answer has no text for a reader and no place in a
+      file. The tag is a word of the port's sources, the first thing the command met; the answer shows neither what
+      was reported before it nor a second tree. The scenario ends at
+      that step. The
+      stops met in this guide are these:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">command-<wbr>line-<wbr>response<span class="nb">-f</span>ile</code></dt>
+<dd class="listitem"><p class="para">An argument that names a file of arguments with an at
+            sign (<a class="xref" href="user-command-line.html#user-command-line-arguments">Section 2.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">removed-<wbr>option</code></dt>
+<dd class="listitem"><p class="para">An option or a value that TypeScript 7 has taken
+            away and that the original reports as an error:
+            <code class="option"><span class="nb">--o</span>utFile</code>, <code class="option"><span class="nb">--b</span>aseUrl</code>,
+            three kinds of modules and two ways of finding them (<a class="xref" href="user-compiling.html#user-compiling-modules">Section 3.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">locale-<wbr>messages</code></dt>
+<dd class="listitem"><p class="para">A translated locale whose file is not found (<a class="xref" href="user-diagnostics.html#user-diagnostics-locale">Section 4.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">explain-<wbr>lib-<wbr>reference</code></dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">--e</span>xplainFiles</code> with the real default
+            libraries (<a class="xref" href="user-compiling.html#user-compiling-libraries">Section 3.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">generate-<wbr>trace</code></dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">--g</span>enerateTrace</code> in an incremental
+            compilation, a watching one or a build (<a class="xref" href="user-compiling.html#user-compiling-statistics">Section 3.12</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">watch-<wbr>cycle</code>,
+          <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code></dt>
+<dd class="listitem"><p class="para">Two stops of the program around the command, not of
+            the command: a <code class="literal">cycle</code> where nothing
+            watches, and the word <code class="literal">unsupported</code> of a
+            scenario (<a class="xref" href="user-command-line.html#user-command-line-scenario">Section 2.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The driver has twenty tags of its own (<a class="xref" href="user-ported.html#user-ported-stops-driver">Section 5.3.2</a> lists them), and the parser,
+      the binder, the checker and the emitter hand theirs up through
+      it; which parts of TypeScript still end in a stop, and how many
+      of the original's tests do, is the subject of <a class="xref" href="user-ported.html">Chapter 5</a> and <a class="xref" href="user-conformance.html">Chapter 6</a>.
+      With <code class="envar">TSCALY_<wbr>DEBUG_<wbr>STOPS</code> in its environment the
+      program prints every stop the checker noted, not only the first
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-compiling.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Checking and Emitting</span></a><a rel="next" class="next" href="user-ported.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. What Is Ported and What Is Not</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. Traps – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-port.html" title="Part II. The Port">
+<link rel="prev" href="dev-memory.html" title="Chapter 5. Regions, Purity and What Runs in Parallel">
+<link rel="next" href="part-dev-compiler.html" title="Part III. The Compiler">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-port.html">Part II. The Port</a></li><li><span aria-current="page">Chapter 6. Traps</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-memory.html" title="Chapter 5. Regions, Purity and What Runs in Parallel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-port.html" title="Part II. The Port"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-traps" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>Traps</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-traps.html#dev-traps-status"><span class="label">6.1. </span>What an Exit Status Says</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-must"><span class="label">6.2. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>A name of the reference may be a word of Scaly, and the message does not say so</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>A type named like one of the standard library's breaks the library, not the file</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>A record given one value too many takes it without a word</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>A put past the end ends the program</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>A clone copies the list it will append to</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>A function of the reference has one port, and the port is looked for before it is written</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>A table is read through the routine the reference reads it through</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Where a comment and the code differ, the code is right</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>A sentence about the language is tried before it is believed</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>What the Compiler Refuses by Name</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-tests"><span class="label">6.4. </span>What Finds a Trap</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-traps-indexterm-1" class="indexterm"></span>A trap is a mistake that does not look like one where it
+    is made. This chapter collects those that whoever writes Scaly in
+    this repository, or ports the next piece of the reference, is
+    likely to meet: places where the compiler's message points away
+    from the fault, places where a wrong form compiles and answers
+    wrongly, places where the program ends at run time on the first
+    input that reaches them, and places where the reference's Go means
+    something other than what a line-by-line reading sees. The forms
+    themselves are in <a class="xref" href="dev-port.html">Chapter 4</a>, and the traps of
+    memory and of threads in <a class="xref" href="dev-memory.html">Chapter 5</a>; they are
+    not repeated here.</p>
+<p class="para">Every trap of the compiler below was tried with the compiler
+    the port is built with, Scaly 0.2.38: a file of a few lines, built with
+    <b class="command">scal<span class="nb">y b</span>uild</b>, and the message or the output it
+    gave is the one quoted. What is said here of the compiler is said
+    of that version. The files lie in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/</code>, each with the
+    command that builds it and what the compiler answered, and
+    <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-t</span>raps</b> builds them all
+    again and says where a newer compiler answers otherwise; a
+    directory that builds is run only when it is named. A message of the compiler that names the
+    fault and the remedy is no trap, and the last section lists
+    mistakes that are refused so.</p>
+<section id="dev-traps-status" class="section">
+<h2 class="title"><span class="label">6.1. </span>What an Exit Status Says</h2>
+<p class="para"><span id="dev-traps-status-indexterm-1" class="indexterm"></span>The first thing a failure shows is often a number, and the
+      number says in which class the fault lies.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 11%"><col style="width: 33%"><col style="width: 56%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">status</th>
+<th class="entry" scope="col">of</th>
+<th class="entry" scope="col">means</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><b class="command">scal<span class="nb">y b</span>uild</b></td>
+<td class="entry">the file does not parse: <samp class="computeroutput">expected ')'</samp>, <samp class="computeroutput">expected LetBinding</samp>, with a line and a column</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"><b class="command">scal<span class="nb">y b</span>uild</b></td>
+<td class="entry">the file parses and the compiler refuses it: a line with <samp class="computeroutput">error:</samp> behind the place</td>
+</tr>
+<tr class="row"><td class="entry">15</td>
+<td class="entry">the built program</td>
+<td class="entry">a store or a read past the end of a container: <samp class="computeroutput">Array.put: index out of bounds</samp>, <samp class="computeroutput">Array[]: index out of bounds</samp></td>
+</tr>
+<tr class="row"><td class="entry">19</td>
+<td class="entry">the built program</td>
+<td class="entry">an allocation on a page that cannot serve one (<a class="xref" href="dev-memory.html#dev-memory-anchor">Section 5.6.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">21</td>
+<td class="entry">the built program</td>
+<td class="entry">a null used as a reference that is there: <samp class="computeroutput">Scaly: null unwrapped as ref</samp></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A program of the suite that ends with 15 or 21 on a unit has
+      met a fault of the port on that unit, not one of the harness;
+      the line it wrote before it ended says which. The driver has statuses of its own
+      -- 2 for a wrong command line, 1 for a scenarios file that is
+      not there, 3 for one it cannot read as scenarios -- which are
+      <code class="filename made">tscaly_exec</code>'s and not the
+      runtime's.</p>
+</section>
+<section id="dev-traps-must" class="section">
+<h2 class="title"><span class="label">6.2. </span>What Must Hold</h2>
+<section id="dev-traps-reserved" class="section">
+<h3 class="title"><span class="label">6.2.1. </span>A name of the reference may be a word of Scaly, and the message does not say so</h3>
+<p class="para"><span id="dev-traps-reserved-indexterm-1" class="indexterm"></span>The reference names its parameters, locals and fields in
+        the vocabulary of a compiler, and so does Scaly its keywords.
+        Transcribing a signature of Go therefore runs into words that
+        cannot be names here. These were tried and are refused as the
+        name of a binding, a parameter or a field:
+        <code class="code">operator</code>, <code class="code">init</code>, <code class="code">union</code>,
+        <code class="code">returns</code>, <code class="code">use</code>, <code class="code">label</code>,
+        <code class="code">loop</code>, <code class="code">shared</code>, <code class="code">pending</code>,
+        <code class="code">relaxed</code>, <code class="code">reads</code>. The compiler does not say that the word
+        is taken. It says what it expected in its place:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> narrow(first: int, <span class="k">operator</span>: int) <span class="k">returns</span> int
+    first + <span class="k">operator</span></code></pre>
+<pre class="screen">
+reserved-parameter.scaly:1:29: expected ')'</pre>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> first <span class="n">1</span>
+<span class="k">let</span> <span class="k">union</span> <span class="n">2</span></code></pre>
+<pre class="screen">
+reserved-binding.scaly:2:5: expected LetBinding</pre>
+<p class="para">The position is the word's own -- column 29 is the
+        <code class="code">o</code> of <code class="code">operator</code>, and in a record whose
+        fields stand on lines of their own it is the line of the field
+        -- so the rule for reading the message is short:
+        <samp class="computeroutput">expected ')'</samp> at a name inside
+        a parameter list or a list of fields, and
+        <samp class="computeroutput">expected LetBinding</samp> at the
+        name behind <code class="code">let</code> or <code class="code">var</code>, mean a
+        reserved word until proven otherwise. (As the name of a
+        routine the same words give other messages again, among them
+        <samp class="computeroutput">expected Implementation</samp> and
+        <samp class="computeroutput">expected identifier</samp>.) The build ends with
+        status 2. The list above is not complete and grows with the
+        language: a word that was a good name can become a keyword in
+        a later Scaly, and the port then renames it, as it did
+        <code class="code">pending</code> and <code class="code">relaxed</code>. The names the
+        port uses instead are in
+        <a class="xref" href="dev-port.html#dev-port-names-taken">Section 4.3.11</a>; the reference's
+        concept is never reshaped to avoid a word.</p>
+</section>
+<section id="dev-traps-prelude" class="section">
+<h3 class="title"><span class="label">6.2.2. </span>A type named like one of the standard library's breaks the library, not the file</h3>
+<p class="para"><span id="dev-traps-prelude-indexterm-1" class="indexterm"></span><span id="dev-traps-prelude-indexterm-2" class="indexterm"></span>The reference's central type is <code class="code">Node</code>. A
+        record of that name compiles by itself. It stops compiling as
+        soon as the program uses an <code class="classname">Array</code>,
+        because the standard library's list, which comes in with its
+        containers, has a cell that is a generic record of the same
+        name, and the
+        program's own <code class="code">Node</code> takes its place:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">use</span> scaly.containers.Array
+
+<span class="k">define</span> Node (kind: int  flags: int  pos: int  end: int)
+
+<span class="k">var</span> list Array[int]()</code></pre>
+<pre class="screen">
+scaly/containers/List.scaly:20:5: error: the returned value does not
+conform to the declared type: ref[void] where Option[ref[int]] is declared
+scaly/containers/List.scaly:49:34: error: no matching initializer for Node
+with 2 argument(s): property pos would be left uninitialized</pre>
+<p class="para">(Two of the five messages, their paths shortened and their lines
+        broken.) Nothing in them points at the file that is wrong.
+        They name files of the standard library, and they name
+        <em class="emphasis">the program's</em> type and one of its fields,
+        so that they read like a fault in a construction of
+        <code class="code">Node</code> that the program does not contain. The
+        proof is a rename: with any other name the same file builds.
+        That is why the tree's node is
+        <code class="classname">AstNode</code>. Before a type of the reference
+        is given its name here, the name is looked for among the
+        standard library's:
+        <b class="command">gre<span class="nb">p -r</span>h<span class="nb">o '</span>^defin<span class="nb">e [</span>A<span class="nb">-Z</span>a<span class="nb">-z</span>_][A-<wbr>Za<span class="nb">-z</span>0<span class="nb">-9</span>_]*<span class="nb">' ~</span><span class="nb">/.</span>scaly/<wbr>toolchain/<wbr>packages/<wbr>scal<span class="nb">y | s</span>or<span class="nb">t -u</span></b>
+        lists them for an installed Scaly. Two records of the port's own with one name and different
+        fields are refused by name (<samp class="computeroutput">record Pair is laid
+        out twice with different fields</samp>): a top-level
+        record's name is its whole name, whatever file and package it
+        stands in, which is why a node's payload and a type's payload
+        are never named alike.</p>
+</section>
+<section id="dev-traps-trailing-comma" class="section">
+<h3 class="title"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</h3>
+<p class="para"><span id="dev-traps-trailing-comma-indexterm-1" class="indexterm"></span>A table of constants is
+        <code class="code">define NAME: int[] [ ... ]</code>. Written on one line
+        it needs nothing behind its last element. Written on several,
+        as every generated table is, it needs a comma there:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> PRIMES: int[] [
+    <span class="n">2</span>, <span class="n">3</span>, <span class="n">5</span>,
+    <span class="n">7</span>, <span class="n">11</span>, <span class="n">13</span>
+]</code></pre>
+<pre class="screen">
+comma.scaly:3:14: expected ']'</pre>
+<p class="para">The message asks for the bracket that stands on the next
+        line. With <code class="code">13,</code> the file builds. The trap is that
+        a short trial of a table passes, being on one line, and
+        the generated table of a thousand entries does not; the
+        generators of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> write the comma,
+        and a new generator must.</p>
+</section>
+<section id="dev-traps-choose-arm" class="section">
+<h3 class="title"><span class="label">6.2.4. </span>A choose without the arm does nothing, and nothing asks for the arm</h3>
+<p class="para"><span id="dev-traps-choose-arm-indexterm-1" class="indexterm"></span>A <code class="code">choose</code> used as a statement need not name
+        every arm of its union and need not have an
+        <code class="code">else</code>. For a value whose arm is not named it does
+        nothing, and control goes on behind it:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> name(u: U) <span class="k">returns</span> int
+{
+    <span class="k">choose</span> u
+        <span class="k">when</span> a: A
+            <span class="k">return</span> <span class="n">1</span>
+        <span class="k">when</span> b: B
+            <span class="k">return</span> <span class="n">2</span>
+    <span class="n">0</span>
+}</code></pre>
+<p class="para">For a third arm <code class="code">C</code> this answers 0, and it
+        builds without a word. (The language's book asks for an
+        <code class="code">else</code> where not every variant is named; the
+        compiler does not ask for it in this form.) The port uses the form on purpose --
+        <code class="function">identifier_<wbr>text_of</code> names two arms of 190 and answers an empty text for the rest -- so the
+        compiler cannot be asked to forbid it. The cost is that a
+        routine which <em class="emphasis">should</em> handle a kind and
+        does not is indistinguishable from one that rightly ignores
+        it: a new arm of <code class="classname">NodeData</code> or
+        <code class="classname">TypeData</code> is missing from a routine and
+        the routine answers its default. Where the default would be a
+        wrong answer rather than "none", the routine ends in a stop
+        instead of a value, so that the missing arm shows as
+        <samp class="computeroutput">UNPORTED</samp> and not as a
+        difference three passes later.</p>
+</section>
+<section id="dev-traps-bare-function" class="section">
+<h3 class="title"><span class="label">6.2.5. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</h3>
+<p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Go's methods without parameters are called with empty
+        parentheses, and a port that drops them by habit -- a field in
+        the reference became a routine here, say -- writes the name
+        alone. As a condition that compiles:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> ready() <span class="k">returns</span> bool
+    <span class="n">true</span>
+
+<span class="k">var</span> n <span class="n">0</span>
+<span class="k">if</span> ready
+{
+    n := <span class="n">1</span>
+}
+<span class="k">else</span>
+{
+    n := <span class="n">2</span>
+}
+print <span class="s">"n is `n`"</span></code></pre>
+<pre class="screen">
+n is 0</pre>
+<p class="para">Neither branch ran. The routine was never called, and no
+        message says so. The same holds inside a record for a member
+        named bare: where <code class="function">ready</code> is a method of
+        the record, <code class="code">if ready</code> in another of its methods
+        builds and runs neither branch
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>).
+        Named through a receiver the mistake is refused --
+        <code class="code">if this.ready</code> and <code class="code">if b.ready</code> get
+        <samp class="computeroutput">'ready' is a method and stands here without
+        its tuple - a call takes it: 'ready()'</samp> --, so
+        where the port calls a method through <code class="code">this.</code>, as
+        in <code class="code">if this.in_<wbr>await_<wbr>context()</code>, the
+        compiler finds a forgotten pair of parentheses. It does not
+        find one behind a bare name: a free routine, a member named
+        without <code class="code">this.</code>, a routine of a record named
+        through the record
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>),
+        with parameters or without. A
+        diagnostic that is then never reported shows in the yardstick
+        of its pass, on the inputs that needed it; nothing nearer
+        does.</p>
+</section>
+<section id="dev-traps-record-arity" class="section">
+<h3 class="title"><span class="label">6.2.6. </span>A record given one value too many takes it without a word</h3>
+<p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>A record is constructed from its fields' values in
+        order, and too few are filled up with zero
+        (<a class="xref" href="dev-port.html#dev-port-zero">Section 4.3.8</a>). Too many are not
+        refused:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> P (a: int  b: bool)
+
+<span class="k">let</span> p P(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
+<p class="para">builds, and <code class="code">p.a</code> is then 3: the value beyond
+        the last field has overwritten the first. A routine called
+        with one argument too many does not compile, so the
+        fault is special to records -- and it arises exactly when a
+        field is <em class="emphasis">removed</em> from a record whose
+        constructions list a dozen values each: a construction
+        that still has the old count compiles and builds a record
+        whose first field is wrong. After a field is taken from a
+        record, each of its constructions is found with
+        <b class="command">grep</b> and counted by hand.</p>
+</section>
+<section id="dev-traps-unwrap" class="section">
+<h3 class="title"><span class="label">6.2.7. </span>An unwrap is a claim that the value is there, checked when it runs</h3>
+<p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>An optional reference handed where a present one is
+        declared is refused by the compiler
+        (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
+        first(p: ref[P])</samp>), and the port answers it
+        with <code class="code">x as ref[P]</code>; its sources have
+        <code class="code">as ref[</code> more than eleven thousand times
+        (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E ' a</span><span class="nb">s r</span>ef\[<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>,
+        which counts the casts of a raw pointer too). Such a cast of
+        an optional is
+        not a conversion but an assertion. On a null it ends the
+        program there, with the name of the routine:</p>
+<pre class="screen">
+Scaly: null unwrapped as ref in main</pre>
+<p class="para">with status 21, in a release build as well. Each unwrap
+        is therefore the port's statement that the reference never has
+        a nil there -- because a test stands on the line above, or
+        because the reference's field is not marked optional
+        (<a class="xref" href="dev-port.html#dev-port-optional">Section 4.3.9</a>). The reference states
+        such guarantees of its own as assertions:
+        <code class="code">debug<wbr>.Assert(typeParameters[i] != nil, ...)</code> in
+        <code class="code">checkTypeArguments</code> holds because the function's
+        caller tested the arity first. Porting the callee without the caller's test turns the assertion
+        into an exit of this kind, or of the kind of
+        <a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.8</a> where the guarantee was about
+        an index, on the first input that has too many
+        type arguments. An
+        assertion of the reference is read as its callers' contract,
+        and the port of a callee is not reachable before the guard of
+        its caller is.</p>
+</section>
+<section id="dev-traps-put" class="section">
+<h3 class="title"><span class="label">6.2.8. </span>A put past the end ends the program</h3>
+<p class="para"><span id="dev-traps-put-indexterm-1" class="indexterm"></span>Go's <code class="code">s[i] = v</code> panics past the length;
+        <code class="code">append</code> grows. The standard library's
+        <code class="classname">Array</code> is the same:
+        <code class="methodname">add</code> grows,
+        <code class="methodname">put</code> does not, and a
+        <code class="methodname">put</code> at an index that is not there
+        prints</p>
+<pre class="screen">
+Array.put: index out of bounds (index 3, length 1)</pre>
+<p class="para">and ends the program with status 15. A table indexed by a
+        number that can exceed its length is grown first, with
+        <code class="methodname">add</code> in a loop, as the link tables do
+        (<a class="xref" href="dev-port.html#dev-port-links">Section 4.3.25</a>); an insertion appends
+        before it shifts (<a class="xref" href="dev-port.html#dev-port-slices">Section 4.3.6</a>). The same status with
+        <samp class="computeroutput">Array[]: index out of bounds</samp>
+        is a read past the end, which in Go would have been a panic as
+        well, and is as a rule a sign that a guard of the reference's
+        caller was not ported
+        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Section 6.2.7</a>).</p>
+</section>
+<section id="dev-traps-clone" class="section">
+<h3 class="title"><span class="label">6.2.9. </span>A clone copies the list it will append to</h3>
+<p class="para"><span id="dev-traps-clone-indexterm-1" class="indexterm"></span>The reference clones a symbol with one line that looks
+        like sharing
+        (<code class="filename made">internal/<wbr>checker/<wbr>checker.go</code>):</p>
+<pre class="programlisting">
+<code class="language-go"><span class="c">// Force reallocation if anything is ever appended to declarations</span>
+result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.Declarations):len(symbol.Declarations)]</code></pre>
+<p class="para">A Go slice whose capacity is clamped to its length is
+        copied by the first <code class="code">append</code>; until then it shares.
+        The port has no such slice. A list held by reference that is
+        assigned is shared for
+        good, and an <code class="methodname">add</code> to the clone's list
+        is an <code class="methodname">add</code> to the original's.
+        <code class="methodname">Checker<wbr>.clone_<wbr>symbol</code> therefore copies
+        the declarations element by element, and its comment says
+        why.</p>
+<p class="para">What makes this a trap is where it shows. The original in
+        that case is a symbol of a default library, and the library is
+        parsed once for all units a batch program checks: the unit's
+        declarations land in the library's symbol and stay there for
+        the next unit. A unit that is right when it runs alone can then
+        be wrong behind another in a batch. Whenever a unit
+        passes alone and fails in the suite, something shared between
+        units was written.</p>
+</section>
+<section id="dev-traps-one-predicate" class="section">
+<h3 class="title"><span class="label">6.2.10. </span>A function of the reference has one port, and the port is looked for before it is written</h3>
+<p class="para"><span id="dev-traps-one-predicate-indexterm-1" class="indexterm"></span>Two routines of one name and one parameter list in one
+        record are refused by the compiler. Two in two records are
+        not: <code class="code">ast.IsImportCall</code> can be written as a routine
+        of <code class="classname">AstNode</code> and again as a routine of
+        <code class="classname">Parser</code>, each with callers of its own,
+        and the two then drift -- one gains an arm the other lacks,
+        and the callers of the poorer one answer wrongly for the
+        syntax the arm is for. Before a predicate or a helper of the
+        reference is ported, its name in snake case is searched for in
+        all three packages
+        (<b class="command">gre<span class="nb">p -r</span><span class="nb">n '</span>is_import_call<span class="nb">' p</span>ackage<span class="nb">s --i</span>nclude='*.scaly'</b>).
+        Where two are found, the body stays in the file that the
+        widest set of callers reaches and the other becomes a call of
+        it, as <code class="methodname">Parser<wbr>.is_<wbr>import_call</code> is one
+        line that calls
+        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code>.</p>
+</section>
+<section id="dev-traps-door" class="section">
+<h3 class="title"><span class="label">6.2.11. </span>A table is read through the routine the reference reads it through</h3>
+<p class="para"><span id="dev-traps-door-indexterm-1" class="indexterm"></span>The reference has a symbol's members twice: the raw table
+        <code class="code">symbol<wbr>.Members</code>, which the binder fills, and
+        <code class="code">c.getMembersOfSymbol(symbol)</code>, which adds what the
+        checker binds late -- members with computed names. The two
+        look alike in a line of Go and differ in the port by a whole
+        routine: <code class="methodname">Symbol<wbr>.members_of</code> is the raw
+        table, <code class="methodname">Checker<wbr>.get_<wbr>members_<wbr>of_<wbr>symbol</code>
+        the complete one. Reading the raw table where the reference
+        calls the routine compiles and is right for every symbol
+        without late members; for an interface whose only member has a
+        computed name the raw table is empty (the comment over
+        <code class="methodname">Checker<wbr>.get_<wbr>members_<wbr>of_<wbr>symbol</code> has the
+        case). The port of a line
+        calls the port of the function that line calls, even where a
+        shorter reading offers itself -- and when a routine that
+        completes a table is ported, every earlier reader of the raw
+        table is read again.</p>
+</section>
+<section id="dev-traps-bool-switch" class="section">
+<h3 class="title"><span class="label">6.2.12. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</h3>
+<p class="para"><span id="dev-traps-bool-switch-indexterm-1" class="indexterm"></span>The reference decides between the three kinds of
+        <code class="code">for</code> statement with a switch whose cases are
+        expressions that consume tokens
+        (<code class="filename made">internal/<wbr>parser/<wbr>parser.go</code>):</p>
+<pre class="programlisting">
+<code class="language-go"><span class="k">switch</span> {
+<span class="k">case</span> awaitToken != <span class="n">nil</span> &#38;&#38; p.parseExpected(ast.KindOfKeyword) ||
+    awaitToken == <span class="n">nil</span> &#38;&#38; p.parseOptional(ast.KindOfKeyword):
+    ...
+<span class="k">case</span> p.parseOptional(ast.KindInKeyword):</code></pre>
+<p class="para">(The first case is one line in the source.) This is not a
+        table of conditions but a sequence of calls: with an
+        <code class="code">await</code> the <code class="code">of</code> is required, and its
+        absence is reported; without one it is optional; and the
+        second case is evaluated only if the first was false, after
+        whatever the first consumed. The port writes the chain out,
+        an <code class="code">is_of</code> assigned on two paths and tested, then
+        the <code class="code">in</code>
+        (<code class="methodname">Parser<wbr>.parse_<wbr>for_<wbr>or_<wbr>for_<wbr>in_<wbr>or_<wbr>for_<wbr>of_<wbr>statement</code>).
+        Evaluating the cases in another order, or all of them, parses
+        the same programs and reports other errors on the malformed
+        ones; the parser yardstick compares the diagnostics and sees
+        it there.</p>
+</section>
+<section id="dev-traps-comments" class="section">
+<h3 class="title"><span class="label">6.2.13. </span>Where a comment and the code differ, the code is right</h3>
+<p class="para"><span id="dev-traps-comments-indexterm-1" class="indexterm"></span>The sources are commented at length, and the comments were
+        written while the port grew. Some say what was true of an
+        earlier state: the head of
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>
+        says that a diagnostic carries a position, an end and a code
+        and that the table of messages is not ported, while the records
+        below it carry message arguments and
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code>
+        is that table; the comment over
+        <code class="function">run_unit_at</code> says the port keeps no
+        globals, a few lines above a call that resets one. A comment
+        that cites a section by a section sign and a number points
+        into working notes that are not in the repository. And a
+        comment that says a routine is called from one place, or that
+        a case cannot occur, was true of the callers ported at the
+        time. Before a decision rests on such a sentence, the callers
+        are counted again
+        (<b class="command">grep</b> for the routine's name) and the
+        reference is read at the place.</p>
+</section>
+<section id="dev-traps-probe" class="section">
+<h3 class="title"><span class="label">6.2.14. </span>A sentence about the language is tried before it is believed</h3>
+<p class="para"><span id="dev-traps-probe-indexterm-1" class="indexterm"></span>Scaly resembles several languages and is none of them:
+        what a reader expects from Go, C++ or Swift is right often
+        enough to be trusted, and not always.
+        Whether the language has a form, and what a form does, is
+        settled by a file of ten lines and
+        <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d p</span>robe<wbr>.scal<span class="nb">y -o p</span>robe</b>, not by
+        reasoning from a neighbouring rule. Every statement about the
+        compiler in this chapter was made that way. Three results of
+        such trials that a newcomer would not guess: the unary
+        complement <code class="code">~</code> exists; <code class="code"><span class="nb">-1</span></code> is a
+        literal, although the port mostly writes <code class="code">0 - 1</code>;
+        and a chain of sixty branches, an <code class="code">if</code> and fifty-nine
+        <code class="code">else if</code>, builds and runs,
+        although the scanner's main routine is written as a run of
+        independent <code class="code">if</code> blocks that each return.</p>
+<p class="para">One caution about the trial itself: the status of a build
+        is the build's only when nothing stands behind it in a
+        pipeline. <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d x</span>.scal<span class="nb">y 2</span>&#62;&#38;<span class="nb">1 | h</span>ead</b>
+        ends with the status of <b class="command">head</b>, 0, whatever
+        the compiler said, and a script that tests that status goes on
+        with the program of the build before.</p>
+</section>
+</section>
+<section id="dev-traps-refused" class="section">
+<h2 class="title"><span class="label">6.3. </span>What the Compiler Refuses by Name</h2>
+<p class="para"><span id="dev-traps-refused-indexterm-1" class="indexterm"></span>These mistakes are refused by the compiler with a message
+      that names them, and are listed so that nobody guards
+      against them by hand. Each is refused with status 4.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">An assignment written as in another language</dt>
+<dd class="listitem"><p class="para"><code class="code">n = 5</code>: <samp class="computeroutput">the result
+          of operator '=' is discarded - this statement has no effect
+          ('=' compares, it does not assign - write 'target :=
+          value')</samp>. <code class="code">written: true</code>:
+          <samp class="computeroutput">this statement is only a value and does
+          nothing - an assignment is written 'target := value' (a ':'
+          after a name ends the statement)</samp>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">this.</code> before a member declared without <code class="code">this</code></dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">wrong number of arguments for
+          twice: got 1, expected 0 (the receiver fills the first
+          parameter of a member that does not declare
+          this)</samp>. Such a member is called by its bare
+          name, or with its record's name in
+          front.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A method with the name of a field</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">method count of Box has the
+          name of a field; the field shadows it, so every call drops
+          its arguments and answers the field</samp>. A port
+          that turns a field into a method and keeps the field meets
+          it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A routine written twice</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">function answer of this file
+          is written twice with one parameter list; both mangle to one
+          symbol, the first body is kept and every call reaches
+          it</samp>. Within one file, and within one record
+          (<samp class="computeroutput">function answer of Box is written
+          twice</samp>); across
+          records see
+          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Section 6.2.10</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A method named through its receiver without its parentheses</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
+          here without its tuple - a call takes it:
+          'ready()'</samp>. A bare name is not refused
+          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Section 6.2.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A store into the binding of a <code class="code">when</code></dt>
+<dd class="listitem"><p class="para">Refused with the remedy
+          (<a class="xref" href="dev-port.html#dev-port-payload">Section 4.3.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A global written without being named, a function that reads one or prints</dt>
+<dd class="listitem"><p class="para">Refused with the name of the global and the
+          call that reaches it
+          (<a class="xref" href="dev-memory.html#dev-memory-clause">Section 5.6.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-traps-tests" class="section">
+<h2 class="title"><span class="label">6.4. </span>What Finds a Trap</h2>
+<p class="para">The compiler finds those of the last section. The runtime
+      finds an unwrap of a null and a store past the end, on the
+      input that reaches them, with a line that names the fault. The
+      yardsticks of <a class="xref" href="dev-testing.html">Chapter 3</a> find a wrong answer
+      where it changes what a pass prints for a unit of the corpus,
+      and count a stop as not ported; they do not find a mistake that
+      no unit of the corpus reaches. For that last class -- a missing
+      arm with a harmless default, a record built with a value too
+      many in a path no test takes -- there is only the reading of the
+      change against the reference, and the habits this chapter
+      names: search before writing, count the constructions, try the
+      language, end in a stop rather than in a default.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-memory.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Regions, Purity and What Runs in Parallel</span></a><a rel="next" class="next" href="part-dev-compiler.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. The Compiler</span></a></nav>
+</footer>
+</body>
+</html>

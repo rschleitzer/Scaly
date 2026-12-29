@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. How These Books Are Made – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-keeping.html" title="Part IV. Keeping It">
+<link rel="prev" href="dev-release.html" title="Chapter 13. Releasing">
+<link rel="next" href="index-developer.html" title="Index">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-keeping.html">Part IV. Keeping It</a></li><li><span aria-current="page">Chapter 14. How These Books Are Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.html" title="Chapter 13. Releasing"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-books" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>How These Books Are Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">14.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">14.2. </span>Chapters From Templates</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">14.3. </span>Examples That Run Again</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">14.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">14.5. </span>Setting the Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">14.6. </span>The Books' Copy of the Outfit</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">14.7. </span>A Set in Another Language</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">14.8. </span>Adding a Chapter</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">14.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">14.9.1. </span>An ID Is One in the Set, and One That Is Published Stays</a></li>
+<li class="section"><a href="dev-books.html#dev-books-recorded"><span class="label">14.9.2. </span>An Output Shown Is Recorded, Not Typed</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">14.9.3. </span>A Chapter With a Template Is Changed in Its Template</a></li>
+<li class="section"><a href="dev-books.html#dev-books-machine"><span class="label">14.9.4. </span>What a Command Says Is the Same on Every Machine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit-laid"><span class="label">14.9.5. </span>The Copy of the Outfit Is Laid, Never Edited</a></li>
+<li class="section"><a href="dev-books.html#dev-books-names"><span class="label">14.9.6. </span>What This Book Marks Up as a Name Is One</a></li>
+<li class="section"><a href="dev-books.html#dev-books-listings"><span class="label">14.9.7. </span>A Listing Says Its Language</a></li>
+<li class="section"><a href="dev-books.html#dev-books-public"><span class="label">14.9.8. </span>A Book Says Nothing That Is One Machine's, One Day's or One Person's</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">14.9.9. </span>Setting and Running Write Nothing Into the Tree</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">14.9.10. </span>The Sets of Two Languages Stay in Step by Their IDs</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-books-indexterm-1" class="indexterm"></span>The three books are one DocBook document, set by dazzle with the
+    dazy stylesheets for DocBook, and what they show of the compiler
+    is not typed: a listing of an example is the example's file, and
+    what a command printed is what it printed when the example last
+    ran. This chapter says where the pieces lie, how a chapter is made
+    and held, how the books are set to pages and to files, and what
+    whoever adds a chapter or a language must keep.</p>
+<p class="para">Everything lies under <code class="filename">book/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Where</th>
+<th class="entry" scope="col">What</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/t</span>scaly-<wbr>book.xml</code></td>
+<td class="entry">the document: a set of three books, every chapter an
+            entity</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/c</span>hapters/</code></td>
+<td class="entry">a file for each chapter and appendix, named as its
+            entity and as its ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>rc/</code></td>
+<td class="entry">the templates of the chapters that show commands and
+            what they printed</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/</code></td>
+<td class="entry">the examples of the chapters, in directories named
+            by the chapter's ID; <code class="filename">book<span class="nb">/e</span>xamples<span class="nb">/l</span>ib/</code>,
+            the scripts and files of the books that examples share; and
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>, which runs them
+            all again</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/t</span>ools/</code></td>
+<td class="entry"><code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> (chapters
+            from templates, and the checks),
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> and
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> (two of the
+            checks), <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> (the books
+            set to HTML and to PDF)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>tyle/</code></td>
+<td class="entry">the two stylesheets of the books, a few lines each
+            over those of the outfit</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">book<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">where it is laid, the books' copy of the dazy outfit for DocBook: the
+            document type, the SGML declaration for XML, the
+            stylesheets</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/R</span>EADME.md</code></td>
+<td class="entry">the same in short, with the commands</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The tools need a shell -- <b class="command">bash</b> for the
+    script of the examples -- and <b class="command">python3</b> with its
+    standard library; setting the books needs the engine, dazzle, and
+    running the examples needs the compiler this repository builds.
+    Nothing of the books is needed to build or to test the
+    compiler.</p>
+<section id="dev-books-set" class="section">
+<h2 class="title"><span class="label">14.1. </span>The Set and Its Files</h2>
+<p class="para"><span id="dev-books-set-indexterm-1" class="indexterm"></span><span id="dev-books-set-indexterm-2" class="indexterm"></span><code class="filename">book<span class="nb">/t</span>scaly-<wbr>book.xml</code> is a DocBook 5.2
+      <code class="tag">set</code> with three <code class="tag">book</code> elements:
+      <cite class="citetitle">Installation</cite> (<code class="literal">book<span class="nb">-i</span>nstall</code>),
+      the <cite class="citetitle">User's Guide</cite>
+      (<code class="literal">book<span class="nb">-u</span>ser</code>) and this book
+      (<code class="literal">book<span class="nb">-d</span>eveloper</code>), which alone has parts. Each
+      book has its title matter in an <code class="tag">info</code> -- title,
+      subtitle, a line that says the books are a first draft, an
+      abstract that says what the book is for, and the notice of the
+      licence -- and an <code class="tag">index</code> at its end. The document
+      names its document type in the copy of the outfit beside it,
+      <code class="filename made">book<span class="nb">/d</span>ocbook/<wbr>dazy.dtd</code>, which is DocBook
+      5.2.1 written as a DTD.</p>
+<p class="para">A chapter is a file of its own,
+      <code class="filename">book<span class="nb">/c</span>hapters/</code><var class="replaceable">id</var><code class="filename made">.xml</code>, declared as an entity at the head of
+      the document and named where it stands in its book. The file has
+      one element, a <code class="tag">chapter</code> or an <code class="tag">appendix</code>,
+      whose <code class="tag">xml:id</code> is the name of the
+      file; it has no document type declaration and no namespace
+      declaration of its own, since it is read as a part of the
+      document. The chapters of a book begin alike, so that an ID
+      tells its book: <code class="literal">install-</code>,
+      <code class="literal">user-</code>, and <code class="literal">dev-</code> in this
+      book.</p>
+</section>
+<section id="dev-books-templates" class="section">
+<h2 class="title"><span class="label">14.2. </span>Chapters From Templates</h2>
+<p class="para"><span id="dev-books-templates-indexterm-1" class="indexterm"></span><span id="dev-books-templates-indexterm-2" class="indexterm"></span>A chapter that shows a command and what it printed is not
+      written in <code class="filename">book<span class="nb">/c</span>hapters/</code>. Its text is a
+      template, <code class="filename">book<span class="nb">/s</span>rc/</code><var class="replaceable">id</var><code class="filename made">.xml</code>, which is the chapter with a
+      directive in the place of everything that an example holds, and
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> writes the chapter from
+      it. A directive stands between two pairs of at signs and is the
+      whole content of a <code class="tag">programlisting</code> or a
+      <code class="tag">screen</code>, or a line of one:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 44%"><col style="width: 56%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Directive</th>
+<th class="entry" scope="col">What stands in its place</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">@@cmd <var class="replaceable">dir</var>/<var class="replaceable">name</var>@@</code></td>
+<td class="entry">the command line of
+              <code class="filename">book<span class="nb">/e</span>xamples/</code><var class="replaceable">dir</var>/<var class="replaceable">name</var><code class="filename made">.cmd</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">@@exp <var class="replaceable">dir</var>/<var class="replaceable">file</var>@@</code></td>
+<td class="entry">what a command gave: the file of that name in the
+              directory's <code class="filename made">expected/</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">@@lines <var class="replaceable">dir</var>/<var class="replaceable">file</var> <var class="replaceable">a</var> <var class="replaceable">b</var>@@</code></td>
+<td class="entry">lines <var class="replaceable">a</var> to
+              <var class="replaceable">b</var> of that</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">@@file <var class="replaceable">dir</var>/<var class="replaceable">file</var>@@</code></td>
+<td class="entry">a file of the example, whole</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">@@flines <var class="replaceable">dir</var>/<var class="replaceable">file</var> <var class="replaceable">a</var> <var class="replaceable">b</var>@@</code></td>
+<td class="entry">lines <var class="replaceable">a</var> to
+              <var class="replaceable">b</var> of a file of the
+              example</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">What a directive brings is escaped for XML -- an ampersand
+      and the two angle brackets -- and loses the line ends at its
+      end. It is not read again, so a file that is shown may hold at
+      signs of its own. These lines of the template of this
+      chapter</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Asked for a set in a language that has none, the script says
+  so, and its status is 1:&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">programlisting</span> <span class="a">language</span>=<span class="s">"sh"</span>&#62;@@cmd dev-books/set-german@@&#60;/<span class="t">programlisting</span>&#62;
+&#60;<span class="t">screen</span>&#62;@@exp dev-books/set-german.err@@&#60;/<span class="t">screen</span>&#62;</code></pre>
+<p class="para">are the passage about a language that has no set in <a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>. The script is given the IDs of
+      the chapters to write, or none for every template there
+      is:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 book/tools/build.py dev-books
+python3 book/tools/build.py</code></pre>
+<p class="para">It says each chapter it wrote with the number of its words.
+      A directive that names a file that is not there, lines a file
+      has not, or a word that is no directive is said with the
+      template's name; that chapter is not written and the status is
+      1. With <code class="option"><span class="nb">--c</span>heck</code> the script writes nothing and
+      says of each template whether the chapter in
+      <code class="filename">book<span class="nb">/c</span>hapters/</code> is what the template gives
+      (<a class="xref" href="dev-books.html#dev-books-checks">Section 14.4</a>).</p>
+<p class="para">A chapter that shows no command has no template and is
+      written directly in <code class="filename">book<span class="nb">/c</span>hapters/</code>; the
+      script leaves it alone. Index terms are written by hand, in a
+      template as in a chapter.</p>
+</section>
+<section id="dev-books-examples" class="section">
+<h2 class="title"><span class="label">14.3. </span>Examples That Run Again</h2>
+<p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span><span id="dev-books-examples-indexterm-2" class="indexterm"></span>The examples of a chapter lie in
+      <code class="filename">book<span class="nb">/e</span>xamples/</code><var class="replaceable">id</var><code class="filename made">/</code>, the directory named by the chapter's
+      ID. Those of this chapter are in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>books/</code>. Where some
+      commands of a chapter need what the others do not, they have a
+      directory of their own, named by the ID with a word behind it,
+      so that the rest still runs on a machine without it:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>first-<wbr>run<span class="nb">-j</span>s/</code> holds
+      what needs a node. The commands of this chapter's own examples
+      are shown as they are run, in their directory: the tools of the
+      books are two levels up from there. A directory holds:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><var class="replaceable">name</var><code class="filename made">.cmd</code></td>
+<td class="entry">one command line, as the book prints it</td>
+</tr>
+<tr class="row"><td class="entry">any other file</td>
+<td class="entry">a file the chapter shows, or one a command
+              reads</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">needs</code></td>
+<td class="entry">optional: what the directory needs beyond the
+              compiler, a word a line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">unkept</code></td>
+<td class="entry">optional: shell patterns, one a line, of files a
+              command writes that are neither recorded nor compared --
+              a scenario with the text of the default libraries in
+              it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">expected/</code></td>
+<td class="entry">what the commands leave behind:
+              <var class="replaceable">name</var><code class="filename made">.out</code> and
+              <var class="replaceable">name</var><code class="filename made">.err</code>, what a command wrote to the
+              standard output and to the standard error (no file:
+              nothing); <var class="replaceable">name</var><code class="filename made">.status</code>, its exit status where
+              that is not 0; and every file a command wrote, at the
+              place it wrote it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs the
+      directories named, or all of them, and holds what the commands
+      give against <code class="filename made">expected/</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">TSCALY=./tscaly_exec book/examples/run.sh
+TSCALY=./tscaly_exec book/examples/run.sh install-first-run dev-books</code></pre>
+<p class="para"><span id="dev-books-examples-indexterm-3" class="indexterm"></span><code class="envar">TSCALY</code> names the compiler; without it the script
+      takes the <b class="command">tscaly_exec</b> on the
+      <code class="envar">PATH</code>, and without either it ends with status 2.
+      The commands of a directory are run by <b class="command">sh</b> in
+      the order of their names, each with the compiler on the
+      <code class="envar">PATH</code> as <b class="command">tscaly_exec</b> and
+      with nothing to read on the standard input. The
+      script says a line for each directory -- <code class="literal">ok</code>,
+      or what differs as a diff, or that a file was written and is not
+      expected, or expected and not written -- and at the end how many
+      commands ran and which directories were skipped. Its status is 0
+      when everything that ran is as expected and 1 when something
+      differs; a directory named that is not there ends the run with
+      status 2.</p>
+<p class="para"><span id="dev-books-examples-indexterm-4" class="indexterm"></span>A command does not run in the tree. The script copies the
+      directory, without its <code class="filename made">expected/</code>,
+      into a scratch tree that is laid out as the repository is: the
+      copy stands at <code class="filename made">book<span class="nb">/e</span>xamples/</code><var class="replaceable">id</var>
+      there, with a copy of <code class="filename">book<span class="nb">/e</span>xamples<span class="nb">/l</span>ib/</code>
+      beside it, copies of the set document and of
+      <code class="filename">book<span class="nb">/t</span>ools/</code>, <code class="filename">book<span class="nb">/s</span>tyle/</code>
+      and, where the copy of the outfit is laid, <code class="filename made">book<span class="nb">/d</span>ocbook/</code> two levels up, and
+      <code class="filename">README.md</code>, <code class="filename">LICENSE</code> and
+      <code class="filename">packages/</code> three levels up -- these not as
+      copies but as symbolic links into the tree. So a command
+      names a script of the repository as a reader standing in the
+      example's directory would,
+      <code class="literal">..<span class="nb">/.</span>.<span class="nb">/.</span>.<span class="nb">/p</span>ackages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>
+      or <code class="literal">..<span class="nb">/l</span>ib/</code><var class="replaceable">script</var>,
+      and what the book prints is what a reader can type. The chapters
+      and their templates are not in the scratch tree. Nothing else is
+      prepared: a command that needs a deeper stack than the shell
+      gives says <b class="command">ulimi<span class="nb">t -s</span></b> itself, as a reader
+      must.</p>
+<p class="para"><span id="dev-books-examples-indexterm-5" class="indexterm"></span>The suite is not run as an example. The scratch tree lies
+      in the machine's directory for temporary files, and where the
+      way to that goes through a symbolic link, as it does on macOS,
+      the binder yardstick fails for a reason that is the two
+      programs' of the yardstick and not the port's
+      (<a class="xref" href="user-conformance.html#user-conformance-run">Section 6.4, “The Command, and What One Run Gave” in <cite>User's Guide</cite></a>). And what the suite
+      writes it writes beside itself, which through the links is the
+      tree.</p>
+<p class="para"><span id="dev-books-examples-indexterm-6" class="indexterm"></span>The words of <code class="filename made">needs</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">node</code></dt>
+<dd class="listitem"><p class="para">a node, to run what the compiler emitted. It is asked
+            whether it starts, not whether one is found;
+            <code class="envar">NODE</code> names another than the one on the
+            <code class="envar">PATH</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">go</code></dt>
+<dd class="listitem"><p class="para">a Go toolchain on the <code class="envar">PATH</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">reference</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-books-examples-indexterm-7" class="indexterm"></span>the reference, microsoft/typescript-go at the commit
+            the port follows: the submodule, or the directory
+            <code class="envar">TSCALY_<wbr>REFERENCE</code> names. It is there only if
+            it has files (the script looks for its
+            <code class="filename made">go.mod</code>). The commands
+            find its directory in <code class="envar">TSCALY_<wbr>REFERENCE</code>, and
+            in the scratch tree at the submodule's place, so that a
+            script of the repository that takes the default libraries
+            from the submodule finds them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">python3</code></dt>
+<dd class="listitem"><p class="para">a <b class="command">python3</b> on the
+            <code class="envar">PATH</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly</code></dt>
+<dd class="listitem"><p class="para">an installed Scaly: the directory builds something,
+            and a build of the compiler is heavy (<a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a>). Such a directory is run
+            only when it is named on the command line. What a build
+            compiles on its way Scaly keeps in its cache, in the home
+            directory (<a class="xref" href="install-building.html#install-building-cache">Section 2.4, “The Cache, and a Second Build” in <cite>Installation</cite></a>); the
+            script names no other place, so whoever wants the cache
+            of the installation left as it is sets
+            <code class="literal">SCALY_<wbr>CACHE</code> to a directory of their
+            own for the run.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A directory whose need is not met is skipped, and the script
+      says so by its name and with what is missing; a word the script
+      does not know is a need that is not met.</p>
+<p class="para"><span id="dev-books-examples-indexterm-8" class="indexterm"></span>With <code class="option"><span class="nb">--r</span>ecord</code> before the directories the
+      script compares nothing and writes
+      <code class="filename made">expected/</code> anew from what the
+      commands give now:</p>
+<pre class="programlisting">
+<code class="language-sh">TSCALY=./tscaly_exec book/examples/run.sh --record dev-books
+python3 book/tools/build.py dev-books</code></pre>
+<p class="para">That is how an example comes into a book -- write the
+      command and its files, record, look at what was recorded, build
+      the chapter --, and how the books follow the compiler after a
+      change: record, and read the diff of
+      <code class="filename made">expected/</code> as the change it
+      is.</p>
+</section>
+<section id="dev-books-checks" class="section">
+<h2 class="title"><span class="label">14.4. </span>The Checks</h2>
+<p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span>One command runs the checks that need neither the engine nor
+      the compiler:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 book/tools/build.py --check</code></pre>
+<p class="para">It says of every template whether the chapter in
+      <code class="filename">book<span class="nb">/c</span>hapters/</code> is what the template gives
+      now, then runs <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> and
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> and shows what
+      they say. Its status is 1 if a chapter is not what its template
+      gives or one of the two fails. Given the IDs of chapters, it
+      holds only those against their templates and runs neither
+      script.</p>
+<p class="para"><span id="dev-books-checks-indexterm-2" class="indexterm"></span><code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> reads the chapters, those
+      of another language too, or the files it is given, and holds two things of every chapter and
+      four more of a chapter of this book, whose file begins with
+      <code class="literal">dev-</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Markup</th>
+<th class="entry" scope="col">What is held</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="tag">chapter</code>, <code class="tag">appendix</code></td>
+<td class="entry">every chapter: its ID is the name of its file;
+              and, where the script is given no files, an entity of
+              the set names the file of every English chapter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">programlisting</code></td>
+<td class="entry">every chapter: it says a <code class="tag">language</code>, one the stylesheets of
+              the outfit know</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">filename</code></td>
+<td class="entry">this book: a path from the root of the repository
+              that is there. A directory ends with a slash and is one;
+              a pattern matches something. A file that a build makes
+              or that lies outside the repository -- one of the
+              reference too -- says <code class="literal">role="made"</code> and
+              is not looked for, and a name with a
+              <code class="tag">replaceable</code> in it is not either</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">function</code>, <code class="tag">methodname</code>,
+              <code class="tag">property</code>, <code class="tag">classname</code>,
+              <code class="tag">constant</code></td>
+<td class="entry">this book: every part of the name between dots
+              occurs as a word in the sources. Parentheses behind a
+              name are not part of it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">envar</code></td>
+<td class="entry">this book: it occurs as a word in the
+              sources</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">section</code></td>
+<td class="entry">this book: it has an ID, and the ID begins with its
+              chapter's</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-books-checks-indexterm-3" class="indexterm"></span>The sources are the list <code class="constant">SOURCES</code> of the
+      script: the packages <code class="filename">packages/<wbr>tsbase/</code>,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> and
+      <code class="filename">packages/<wbr>tsdriver/</code>, the tools in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code>, the tests in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> without their
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> -- more
+      than a thousand files of TypeScript and JavaScript that are a
+      corpus, not the port --, the tools and stylesheets of the books, the
+      scripts of the examples, and the two READMEs. The reference is
+      not among them. A chapter with seven faults,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>books/<wbr>dev-<wbr>sample.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"dev-sample"</span>&#62;
+  &#60;<span class="t">title</span>&#62;A Sample With Faults&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;The suite is &#60;<span class="t">filename</span>&#62;packages/tscaly/tests/run.sh&#60;/<span class="t">filename</span>&#62;,
+    not &#60;<span class="t">filename</span>&#62;packages/tscaly/tests/runs.sh&#60;/<span class="t">filename</span>&#62;, and the
+    driver is a package of its own, &#60;<span class="t">filename</span>&#62;packages/tsdriver&#60;/<span class="t">filename</span>&#62;.
+    A source file is checked by
+    &#60;<span class="t">methodname</span>&#62;Checker.check_source_file&#60;/<span class="t">methodname</span>&#62;, and no
+    procedure is named &#60;<span class="t">function</span>&#62;check_sourcefile&#60;/<span class="t">function</span>&#62;;
+    &#60;<span class="t">envar</span>&#62;TSCALY_STAGE&#60;/<span class="t">envar</span>&#62; chooses the corpus, and
+    &#60;<span class="t">envar</span>&#62;TSCALY_STAGES&#60;/<span class="t">envar</span>&#62; nothing.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">programlisting</span>&#62;scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec&#60;/<span class="t">programlisting</span>&#62;
+  &#60;<span class="t">section</span>&#62;
+    &#60;<span class="t">title</span>&#62;What Must Hold&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"sample-rule"</span>&#62;
+      &#60;<span class="t">title</span>&#62;A Rule Has an ID That Begins With Its Chapter's&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">para</span>&#62;This one does not.&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">section</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;</code></pre>
+<p class="para">Run from the example's directory, the script says each with
+      its file and its line, and its status is 1:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 ../../tools/names.py dev-sample.xml</code></pre>
+<pre class="screen">
+book/examples/dev-books/dev-sample.xml:5: &#60;filename&#62;packages/tscaly/tests/runs.sh&#60;/filename&#62;: no such file in the tree (a file a build makes, or one outside the repository, says role="made")
+book/examples/dev-books/dev-sample.xml:6: &#60;filename&#62;packages/tsdriver&#60;/filename&#62;: is a directory, which is written with a slash at its end
+book/examples/dev-books/dev-sample.xml:9: &#60;function&#62;check_sourcefile&#60;/function&#62;: check_sourcefile is no word of the sources
+book/examples/dev-books/dev-sample.xml:11: &#60;envar&#62;TSCALY_STAGES&#60;/envar&#62;: no word of the sources
+book/examples/dev-books/dev-sample.xml:12: &#60;programlisting&#62; says no language (a command line is language="sh"; what a program printed is a &#60;screen&#62;)
+book/examples/dev-books/dev-sample.xml:13: a section without an xml:id ("What Must Hold"): its place on the pages of HTML is named after where it stands
+book/examples/dev-books/dev-sample.xml:15: &#60;section xml:id="sample-rule"&#62;: the ID of a section begins with its chapter's, "dev-sample-"
+names: FAIL -- 7 in 1 file</pre>
+<p class="para">Without a fault it says one line: how many chapters, files,
+      names, variables, listings and sections it held. The two names
+      of procedures in the sample show what the check can tell and
+      what it cannot. <code class="code">check_<wbr>sourcefile</code> is refused
+      because it stands nowhere in the sources; the sample itself is
+      not among them. But a word is a word wherever it stands: a
+      comment of the port that quotes a name of the Go original makes
+      that name a word of the sources, and the script takes it. It
+      catches the name that was misspelled or has gone; whether the
+      sentence around a name is true is read for, not checked.</p>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> holds a set in
+      another language against the English one (<a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>).</p>
+<p class="para">Two checks need more. That the document is valid is asked of
+      a parser, and needs the copy of the outfit laid beside the
+      document (<a class="xref" href="dev-books.html#dev-books-outfit">Section 14.6</a>), since the document
+      type is the outfit's:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> book &#38;&#38; xmllint --noout --valid tscaly-book.xml</code></pre>
+<p class="para">It says nothing when the document is valid; a reference to
+      an ID that no element has, an ID given twice and an element
+      where the document type takes none are each said. The file
+      such a message names is the set's, whichever chapter the fault
+      is in, so the place is found by what the message quotes; the
+      engine says the first two with the chapter's file and line when
+      the books are set, and sets nothing then. And that the examples still give what the books show is
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>, which needs the
+      compiler.</p>
+</section>
+<section id="dev-books-setting" class="section">
+<h2 class="title"><span class="label">14.5. </span>Setting the Books</h2>
+<p class="para"><span id="dev-books-setting-indexterm-1" class="indexterm"></span><span id="dev-books-setting-indexterm-2" class="indexterm"></span>One script sets the books, to pages of HTML or to a PDF for
+      each book. Called without what it needs it says how it is
+      called, and its status is 2:</p>
+<pre class="programlisting">
+<code class="language-sh">sh ../../tools/<span class="k">set</span>.sh</code></pre>
+<pre class="screen">
+book/tools/set.sh html &#60;out-dir&#62; [language] [-V &#60;definition&#62;]...
+book/tools/set.sh pdf  &#60;out-dir&#62; [language] [-V &#60;definition&#62;]...</pre>
+<p class="para"><span id="dev-books-setting-indexterm-3" class="indexterm"></span>The engine is the <b class="command">dazzle</b> on the
+      <code class="envar">PATH</code>, or the program <code class="envar">DAZZLE</code>
+      names:</p>
+<pre class="programlisting">
+<code class="language-sh">book/tools/<span class="k">set</span>.sh pdf out
+SET_PDFS=.. book/tools/<span class="k">set</span>.sh html out/html</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">pdf</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-books-setting-indexterm-4" class="indexterm"></span>writes <code class="filename made">tscaly-<wbr>install.pdf</code>,
+            <code class="filename made">tscaly-<wbr>user.pdf</code> and
+            <code class="filename made">tscaly-<wbr>developer.pdf</code> into
+            the directory: the engine is run once for each book of the
+            set, with the stylesheet
+            <code class="filename">book<span class="nb">/s</span>tyle/<wbr>tscaly-<wbr>book.dsl</code> and the
+            book named for the run (the parameter
+            <code class="code">%set<span class="nb">-b</span>ook%</code> of the outfit). A file is named
+            after the ID of its book without the
+            <code class="literal">book-</code>. The script says of each file how
+            many pages it has and which fonts it is set in -- those of
+            the machine it runs on. In a book set by itself a
+            reference into another book says the chapter and the book,
+            and is no link.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">html</code></dt>
+<dd class="listitem"><p class="para">writes the pages of all three books into one
+            directory, with the stylesheet
+            <code class="filename">book<span class="nb">/s</span>tyle/<wbr>tscaly-<wbr>book-<wbr>html.dsl</code>:
+            <code class="filename made">index.html</code> for the set, a
+            page for each book, part, chapter, appendix and index,
+            named after the ID of its element
+            (<code class="filename made">dev<span class="nb">-b</span>ooks.html</code>), and
+            beside them the style sheet, the script of the search and
+            the file it searches, which holds all three books. The engine must
+            have the output option <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>; the
+            script asks it first and fails with a line that says so
+            where it has not.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-books-setting-indexterm-5" class="indexterm"></span><span id="dev-books-setting-indexterm-6" class="indexterm"></span>The pages name no PDF unless <code class="envar">SET_PDFS</code> says
+      where the files lie, as a page is to say it: <code class="literal">.</code>
+      beside the pages, <code class="literal">..</code>, or an address -- a
+      directory, never a file. Then the first page leads to all three
+      and the page of each book to its own.
+      <code class="envar">SET_PDF_<wbr>PREFIX</code> is what the name of each PDF
+      begins with, <code class="literal">tscaly-</code> unless it is given: for
+      <code class="literal">pdf</code> the files written, for
+      <code class="literal">html</code> the files the pages lead to. Whoever
+      hands the books out under other names says the two and changes
+      no stylesheet.</p>
+<p class="para"><span id="dev-books-setting-indexterm-7" class="indexterm"></span><code class="envar">SET_FONTS</code>, for <code class="literal">pdf</code>, is a
+      pattern one of the fonts of each file must match; a machine
+      without the fonts that are wanted then fails instead of handing
+      out books in others. A third argument names a language (<a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>), and
+      <code class="option"><span class="nb">-V</span></code> with a definition behind it is handed to the
+      engine as it is, a parameter of the stylesheets defined for the
+      run.</p>
+<p class="para">An error of the engine fails the script with status 1, and
+      so does a page or a file that is not there afterwards. Of what
+      the engine says otherwise the script shows the number of lines
+      and the first five, and fails nothing: the books are to be set
+      without any such line, and a line that appears is read and its
+      cause mended.</p>
+<p class="para"><span id="dev-books-setting-indexterm-8" class="indexterm"></span><span id="dev-books-setting-indexterm-9" class="indexterm"></span>The two stylesheets say little. For print: the contents name
+      chapters and their sections and nothing below, and a title page
+      shows the title, the subtitle and the line about the draft on
+      its front and the abstract and the notice of the licence on its
+      back. For HTML: all pages lie in one directory, and the lines
+      that lead to the PDFs. Everything else is the outfit's.</p>
+</section>
+<section id="dev-books-outfit" class="section">
+<h2 class="title"><span class="label">14.6. </span>The Books' Copy of the Outfit</h2>
+<p class="para"><span id="dev-books-outfit-indexterm-1" class="indexterm"></span><span id="dev-books-outfit-indexterm-2" class="indexterm"></span>The document type, the SGML declaration and the stylesheets
+      are not this repository's: they are the dazy outfit for DocBook,
+      which lives in the repository of dazy, and
+      <code class="filename made">book<span class="nb">/d</span>ocbook/</code> is a copy of it. The copy is
+      not in the repository: <code class="filename">.gitignore</code> has its
+      line, and whoever works on the books lays it. It brings its own
+      licence, <code class="filename made">book<span class="nb">/d</span>ocbook/<wbr>LICENSE</code>, and its
+      stamp, <code class="filename made">book<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code>: the
+      version of the outfit, its day, and every file with a
+      digest.</p>
+<p class="para">The copy is written by the outfit's own script, in a
+      checkout of dazy, which is also what takes a newer
+      outfit:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 docbook/outfit.py <var class="replaceable">tscaly</var>/book/docbook
+python3 docbook/outfit.py --check <var class="replaceable">tscaly</var>/book/docbook</code></pre>
+<p class="para">The first lays the outfit, or a newer one in the place of an
+      older copy that is unchanged. The second says the version of
+      the copy and whether every file is as it was written. To see
+      what a newer outfit makes of the books before it is taken,
+      <code class="envar">OUTFIT</code> names that script for one run of
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>: the books are then set
+      with the outfit beside the script, and a line says so. The same
+      variable is how the books are set where no copy is laid, in an
+      export of a commit for one; without the variable and without a
+      copy, the script looks for a checkout of dazy beside this
+      repository, and says what it lacks where there is none.</p>
+</section>
+<section id="dev-books-languages" class="section">
+<h2 class="title"><span class="label">14.7. </span>A Set in Another Language</h2>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The books are written in English. A set in another language
+      is a second document at the top of <code class="filename">book/</code>,
+      <code class="filename made">book<span class="nb">/t</span>scaly-<wbr>book<wbr>.de.xml</code> for
+      German, with its chapters in
+      <code class="filename made">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code> and their
+      templates in <code class="filename made">book<span class="nb">/s</span>rc<span class="nb">/d</span>e/</code>,
+      under the names the English ones have;
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> writes a chapter
+      <code class="literal">de/</code><var class="replaceable">id</var> from the
+      template of that name, with the same examples.
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> takes the language as
+      its third argument and writes into a directory of that name
+      under the one it is given, so the pages and files of a language
+      have the names of the English ones.</p>
+<p class="para">No such set is written yet, and the tools say so. The check
+      passes with one line:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 ../../tools/languages.py</code></pre>
+<pre class="screen">
+languages: no set beside the English one (tscaly-book.&#60;language&#62;.xml): nothing to hold</pre>
+<p class="para">Asked for a set in a language that has none, the script says
+      so, and its status is 1:</p>
+<pre class="programlisting">
+<code class="language-sh">sh ../../tools/<span class="k">set</span>.sh html pages de</code></pre>
+<pre class="screen">
+set: FAIL -- there is no set in "de": book/tscaly-book.de.xml is not there</pre>
+<p class="para">Once a set is there, <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>
+      holds it against the English one: the root says the language;
+      the entities are the English set's, in its order, each naming
+      the file of the same name in the language's directory; the
+      books, parts and indexes with their IDs are the same; a chapter
+      that is there in English is there in the other language, with
+      the same elements that have an ID in the same order, as many
+      listings saying the same languages and as many screens; and a
+      chapter made from a template in one language is made from one in
+      the other, with the same directives in the same order.</p>
+</section>
+<section id="dev-books-adding" class="section">
+<h2 class="title"><span class="label">14.8. </span>Adding a Chapter</h2>
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter touches four places, and the checks find the
+      one that was forgotten:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Choose its ID, with the beginning its book's chapters
+          have. It is the name of the file, of the page and of the
+          examples' directory, and it stays (<a class="xref" href="dev-books.html#dev-books-ids">Section 14.9.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Write <code class="filename">book<span class="nb">/c</span>hapters/</code><var class="replaceable">id</var><code class="filename made">.xml</code>, or, where the chapter shows
+          commands, the template in <code class="filename">book<span class="nb">/s</span>rc/</code> and
+          the examples in <code class="filename">book<span class="nb">/e</span>xamples/</code><var class="replaceable">id</var><code class="filename made">/</code>; record them and build the
+          chapter.</p>
+</li>
+<li class="listitem"><p class="para">Declare the entity at the head of
+          <code class="filename">book<span class="nb">/t</span>scaly-<wbr>book.xml</code> and name it where
+          the chapter stands in its book.</p>
+</li>
+<li class="listitem"><p class="para">Run the checks of <a class="xref" href="dev-books.html#dev-books-checks">Section 14.4</a>,
+          the examples, and set the books to both forms; read what
+          the engine says.</p>
+</li>
+</ol>
+</div>
+<p class="para">A chapter file that no entity names is in no book, and the
+      books are set without it and without a word;
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> says such a
+      file.</p>
+</section>
+<section id="dev-books-must" class="section">
+<h2 class="title"><span class="label">14.9. </span>What Must Hold</h2>
+<section id="dev-books-ids" class="section">
+<h3 class="title"><span class="label">14.9.1. </span>An ID Is One in the Set, and One That Is Published Stays</h3>
+<p class="para"><span id="dev-books-ids-indexterm-1" class="indexterm"></span>The pages of HTML are named after the IDs of their elements,
+        and the pages of all three books lie in one directory. So an
+        ID is unique in the whole set, and it is an address: a
+        chapter or a section that is published keeps its ID as long
+        as its text is there, also when its title changes or it moves
+        to another chapter or another book. An ID that is changed
+        breaks every address from outside that names the old page,
+        and nothing in the repository can know of those.</p>
+<p class="para">That an ID is given once and that every reference leads
+        to one is held by the parser
+        (<kbd class="userinput">xmllint <span class="nb">--n</span>oout <span class="nb">--v</span>alid</kbd>, and the
+        engine when the books are set). That a chapter has the ID its
+        file is named after, and in this book every section an ID
+        that begins with its chapter's, is held by
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>: an element without
+        an ID is named on the pages after its place, and that name
+        moves when a section comes in before it. That a published ID
+        stays is held by no script; it is a thing to look for in the
+        diff of a change to a chapter.</p>
+</section>
+<section id="dev-books-recorded" class="section">
+<h3 class="title"><span class="label">14.9.2. </span>An Output Shown Is Recorded, Not Typed</h3>
+<p class="para"><span id="dev-books-recorded-indexterm-1" class="indexterm"></span>What a book shows as printed by the compiler or by a script
+        of the repository is a file of
+        <code class="filename made">expected/</code>, written by
+        <kbd class="userinput">book<span class="nb">/e</span>xamples/<wbr>run.sh <span class="nb">--r</span>ecord</kbd> and
+        brought into the chapter by a directive. An output typed into
+        a chapter is true on the day it is typed at best: the port
+        moves, a diagnostic gets its code, a count changes, and the
+        book goes on showing what the program no longer says, with
+        nothing to notice it.</p>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> holds every
+        recorded output against the compiler as it is now, and
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>
+        says a chapter that no longer shows what is recorded. Neither
+        finds an output that was typed: a <code class="tag">screen</code> without a
+        directive is taken as it stands, and a chapter without a
+        template is not looked at. The
+        exception is an output that cannot be the same twice, one with
+        a duration or a path of a machine in it: it is shown by hand
+        in a <code class="tag">screen</code>, and the text beside it says that it
+        is one machine's. The same holds for numbers: a number a book
+        states is one a command it shows gives, or it is quoted as
+        what a file of the repository says, with that file's date and
+        versions -- never a number from memory.</p>
+</section>
+<section id="dev-books-templates-src" class="section">
+<h3 class="title"><span class="label">14.9.3. </span>A Chapter With a Template Is Changed in Its Template</h3>
+<p class="para">What is typed into <code class="filename">book<span class="nb">/c</span>hapters/</code> of
+        a chapter that has a template is gone with the next run of
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code>, and nothing says so
+        then. The rule: look in <code class="filename">book<span class="nb">/s</span>rc/</code> first.
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>
+        says a chapter that is not what its template gives, before
+        the next run writes over it; it is run before a change to the
+        books is committed.</p>
+</section>
+<section id="dev-books-machine" class="section">
+<h3 class="title"><span class="label">14.9.4. </span>What a Command Says Is the Same on Every Machine</h3>
+<p class="para"><span id="dev-books-machine-indexterm-1" class="indexterm"></span>An expected output is compared character by character, on
+        the machine of whoever runs the examples. A command of an
+        example therefore says nothing that differs between machines
+        or between runs: no path of its scratch directory, no
+        duration, no size of memory, no date. Commands run in the
+        copy and name files by relative paths for that reason. A
+        command whose output has such a part is not an example: the
+        book shows it by hand and says so (<a class="xref" href="dev-books.html#dev-books-recorded">Section 14.9.2</a>). Otherwise the examples fail
+        on the second machine, and the first thing done about it is
+        to record again, which makes the failure go away and the
+        comparison worthless.</p>
+<p class="para">No script can know what differs elsewhere. What holds the
+        rule is the examples run on another machine than the one that
+        recorded them.</p>
+</section>
+<section id="dev-books-outfit-laid" class="section">
+<h3 class="title"><span class="label">14.9.5. </span>The Copy of the Outfit Is Laid, Never Edited</h3>
+<p class="para">No file under <code class="filename made">book<span class="nb">/d</span>ocbook/</code> is
+        changed here. What these books want otherwise is said in
+        <code class="filename">book<span class="nb">/s</span>tyle/</code>, in a stylesheet over the
+        outfit's; what is wrong in the outfit is mended in dazy, and
+        the copy is laid anew. A copy that was edited is no longer
+        the outfit its stamp names: the outfit's script refuses to
+        lay a newer one over it -- it names the files that differ,
+        writes nothing, and its status is 1 --, and the next person
+        who takes the copy away to get the newer outfit loses the
+        edit without knowing there was one.</p>
+<p class="para"><kbd class="userinput">python3 docbook/<wbr>outfit.py <span class="nb">--c</span>heck</kbd>
+        with the directory of the copy, run in a checkout of dazy,
+        says whether every file is as it was written (<a class="xref" href="dev-books.html#dev-books-outfit">Section 14.6</a>).</p>
+</section>
+<section id="dev-books-names" class="section">
+<h3 class="title"><span class="label">14.9.6. </span>What This Book Marks Up as a Name Is One</h3>
+<p class="para"><span id="dev-books-names-indexterm-1" class="indexterm"></span>A file is written as its path from the root of the
+        repository, a name of the sources as the source writes it,
+        and each is marked up as what it is. A name of the Go
+        original that the port does not have is a <code class="tag">code</code>,
+        and so is a word of TypeScript or of Scaly; a file of the
+        reference says <code class="literal">role="made"</code>. The book is
+        about a large program that changes: a procedure is renamed, a file moves, and a chapter that still
+        names the old one sends its reader to look for what is not
+        there.</p>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> holds it, run by
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>
+        (<a class="xref" href="dev-books.html#dev-books-checks">Section 14.4</a>). A change to the port
+        that renames or removes what a chapter names fails that
+        check, and the chapter is changed with the code.</p>
+</section>
+<section id="dev-books-listings" class="section">
+<h3 class="title"><span class="label">14.9.7. </span>A Listing Says Its Language</h3>
+<p class="para"><span id="dev-books-listings-indexterm-1" class="indexterm"></span>Every <code class="tag">programlisting</code> has a <code class="tag">language</code>: <code class="literal">sh</code> for a
+        command line, <code class="literal">typescript</code>,
+        <code class="literal">javascript</code>, <code class="literal">json</code>,
+        <code class="literal">go</code>, <code class="literal">scaly</code>,
+        <code class="literal">python</code>, <code class="literal">xml</code>. What a
+        program printed is a <code class="tag">screen</code> and says none. The
+        pages of HTML colour a listing by its language; one that says
+        none, or one the stylesheets do not know, is set without
+        colours beside others that have them.
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> holds it for every
+        chapter of the three books, and reads the languages from the
+        stylesheet of the copy,
+        <code class="filename made">book<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>html-<wbr>code.dsl</code>; where
+        no copy is laid it holds only that a language is said.</p>
+</section>
+<section id="dev-books-public" class="section">
+<h3 class="title"><span class="label">14.9.8. </span>A Book Says Nothing That Is One Machine's, One Day's or One Person's</h3>
+<p class="para"><span id="dev-books-public-indexterm-1" class="indexterm"></span>The books are read by strangers and are written for them.
+        They say what the program does and what must hold in it, in
+        the present tense. They have no path of a machine, no date of
+        a finding and no account of how something was found; no
+        working notes or lists of what to do next; no name or address
+        of a person beyond what the notices of the licence carry; and
+        no text of anybody else beyond what the licence of the
+        original allows and its notices name. Where the reason for a
+        rule is a failure, the failure is said in a clause as the
+        reason, not told as a story.</p>
+<p class="para">No script holds this. Before a change to the books is
+        committed, its diff is read once as a stranger would read
+        it.</p>
+</section>
+<section id="dev-books-tree" class="section">
+<h3 class="title"><span class="label">14.9.9. </span>Setting and Running Write Nothing Into the Tree</h3>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> copies the
+        document, the chapters and the stylesheets to a scratch
+        directory, lays the outfit beside them there -- the copy, or
+        the outfit its script lays -- and starts the engine there;
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs every command
+        in a scratch copy of its directory. So the tree may be
+        written on while its books are set or its examples run, a
+        command that fails halfway leaves nothing behind that the
+        next run would take for an input, and
+        <b class="command">gi<span class="nb">t s</span>tatus</b> after either shows what a
+        person changed and nothing else. A command of an example that
+        wrote beside itself in the tree would make the second run
+        differ from the first. Two things reach beyond the scratch
+        tree. It has the packages as links, so a script of the
+        repository that a command calls and that writes beside itself
+        -- a generator its file, the scripts of the suite their
+        results under <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> --
+        writes there, as it does for a reader. And a directory that
+        builds with Scaly writes into Scaly's cache
+        (<a class="xref" href="dev-books.html#dev-books-examples">Section 14.3</a>).</p>
+<p class="para">Two commands write into the tree, and only on purpose:
+        <kbd class="userinput">book<span class="nb">/e</span>xamples/<wbr>run.sh <span class="nb">--r</span>ecord</kbd> writes
+        <code class="filename made">expected/</code>, and
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py</kbd> without
+        <code class="option"><span class="nb">--c</span>heck</code> writes
+        <code class="filename">book<span class="nb">/c</span>hapters/</code>. Both changes are read as
+        a diff before they are committed. No script holds the rule;
+        <b class="command">gi<span class="nb">t s</span>tatus</b> is the check: it shows nothing
+        after the books were set or the examples run, and after
+        recording and building only what changed in
+        <code class="filename made">expected/</code> and in
+        <code class="filename">book<span class="nb">/c</span>hapters/</code>.</p>
+</section>
+<section id="dev-books-languages-step" class="section">
+<h3 class="title"><span class="label">14.9.10. </span>The Sets of Two Languages Stay in Step by Their IDs</h3>
+<p class="para">A page of one language has the name of the page of the
+        other, and every reference of one is a reference of the
+        other, because the two sets have the same elements with the
+        same IDs in the same order. A chapter added, a section moved
+        or an ID changed in one language is changed in the other in
+        the same commit. Otherwise a reader who changes the language
+        on a page arrives nowhere, and the second language falls
+        behind section by section without anybody seeing it.
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> holds it, run by
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>;
+        while there is one language it has nothing to hold and says
+        so.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Releasing</span></a><a rel="next" class="next" href="index-developer.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

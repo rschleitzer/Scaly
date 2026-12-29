@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. The Package tsbase: Scanner, Tree and Parser – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-compiler.html" title="Part III. The Compiler">
+<link rel="prev" href="part-dev-compiler.html" title="Part III. The Compiler">
+<link rel="next" href="dev-checker.html" title="Chapter 8. Binder, Program and Checker">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-compiler.html">Part III. The Compiler</a></li><li><span aria-current="page">Chapter 7. The Package tsbase: Scanner, Tree and Parser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-checker.html" title="Chapter 8. Binder, Program and Checker"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-base" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>The Package tsbase: Scanner, Tree and Parser</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-base.html#dev-base-modules"><span class="label">7.1. </span>The Modules and Their Order</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tables"><span class="label">7.2. </span>The Constant Tables</a></li>
+<li class="section"><a href="dev-base.html#dev-base-scanner"><span class="label">7.3. </span>The Scanner</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tree"><span class="label">7.4. </span>The Tree</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-walk"><span class="label">7.4.1. </span>Walking the Children of a Node</a></li>
+<li class="section"><a href="dev-base.html#dev-base-identity"><span class="label">7.4.2. </span>Which Node, Which Symbol</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-parser"><span class="label">7.5. </span>The Parser</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-jsdoc"><span class="label">7.5.1. </span>JSDoc, Parsed When It Is Asked For</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-ports"><span class="label">7.6. </span>The Small Ports Beside Them</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dumps"><span class="label">7.7. </span>What a Yardstick Prints Through</a></li>
+<li class="section"><a href="dev-base.html#dev-base-must"><span class="label">7.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-generated"><span class="label">7.8.1. </span>A Generated Table Is Changed in Its Generator</a></li>
+<li class="section"><a href="dev-base.html#dev-base-kind-order"><span class="label">7.8.2. </span>The Kinds Stand in the Reference's Order</a></li>
+<li class="section"><a href="dev-base.html#dev-base-go-tables"><span class="label">7.8.3. </span>The Table of <code class="literal">UnicodeCase</code> Is the Go Toolchain's, Not the Reference's</a></li>
+<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>A Constant Is Read Only From a Module Declared After Its Own</a></li>
+<li class="section"><a href="dev-base.html#dev-base-bytes"><span class="label">7.8.5. </span><code class="methodname">Scanner.char</code> Answers a Byte, and -1 Behind the End</a></li>
+<li class="section"><a href="dev-base.html#dev-base-ifs"><span class="label">7.8.6. </span>A Long Switch Is a Run of Independent Tests</a></li>
+<li class="section"><a href="dev-base.html#dev-base-state"><span class="label">7.8.7. </span>What a Scan Changes and a Parser Reads After Going Back Is in <code class="classname">ScannerState</code></a></li>
+<li class="section"><a href="dev-base.html#dev-base-shared-list"><span class="label">7.8.8. </span>Scanner and Parser Write One List of Diagnostics</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dedup"><span class="label">7.8.9. </span>A Second Report at the Same Place Is Dropped and Still Marks the Node</a></li>
+<li class="section"><a href="dev-base.html#dev-base-walk-order"><span class="label">7.8.10. </span>The Children of a Node Are Walked in the Reference's Order, the Absent Ones Left Out</a></li>
+<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>A New Arm Goes to the End of <code class="classname">NodeData</code>, and a Large One Is a Reference</a></li>
+<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>A Node Copied by Value Shares What Its Arm and Its Extras Point To</a></li>
+<li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> Writes Every Field of a Node</a></li>
+<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.14. </span>Whether a Slot May Be Empty Is Read From the Reference</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.15. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</a></li>
+<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.16. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</a></li>
+<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.17. </span>A Question the Port Cannot Answer Is Not Answered With No</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.18. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.19. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</a></li>
+<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.20. </span>A Dump Is One Text, Written Once, Through One Stream</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-base-indexterm-1" class="indexterm"></span><span id="dev-base-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code> is the bottom of the
+    three packages: the constant tables, the scanner, the syntax tree
+    and the parser, with the few small ports they need and the modules
+    that print what they made. It is one package file,
+    <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code>, and 37
+    module files under
+    <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/</code>, 69 000 lines
+    together, of which the parser is 20 000, the tree 11 000 and the
+    scanner 7 000. Nothing in it names the binder, the checker or
+    the driver; it is compiled by itself, to an object of its own,
+    before the two packages above it (<code class="function">build_<wbr>packages</code>
+    in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>). In the
+    reference most of its matter is spread over the Go packages
+    <code class="filename made">internal/<wbr>scanner/</code>, <code class="filename made">internal<span class="nb">/a</span>st/</code>,
+    <code class="filename made">internal/<wbr>parser/</code>, <code class="filename made">internal/<wbr>jsnum/</code>,
+    <code class="filename made">internal/<wbr>tspath/</code>, <code class="filename made">internal/<wbr>semver/</code>,
+    <code class="filename made">internal/<wbr>stringutil/</code> and
+    <code class="filename made">internal/<wbr>diagnostics/</code>. This chapter says what each
+    module holds and of what it is the port, how a token, a node and a
+    parse are stored, and the rules the code depends on. What is built
+    on it is <a class="xref" href="dev-checker.html">Chapter 8</a>.</p>
+<section id="dev-base-modules" class="section">
+<h2 class="title"><span class="label">7.1. </span>The Modules and Their Order</h2>
+<p class="para"><span id="dev-base-modules-indexterm-1" class="indexterm"></span>The package file declares the modules one after the other,
+      and the order is not free: its comments say that a constant
+      defined at the level of a module is seen only from a module
+      declared after it. So the constant tables come first
+      (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Kind<wbr>.scaly</code>
+      before all others, because the scanner, the tree, the parser and
+      several tables read the kinds), then the diagnostic list, the
+      keyword and Unicode tables, the numbers, the scanner, the tree,
+      the path functions, the parser, and behind them what only the
+      packages above ask for, and the modules of the tests. The rule
+      is of constants: a type is named across the order, as the
+      diagnostic list names the node and the tree names the
+      diagnostic list.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">modules, in the order declared</th>
+<th class="entry" scope="col">what they are</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Kind</code>, <code class="literal">TokenFlags</code>, <code class="literal">NodeFlags</code>, <code class="literal">FunctionFlags</code>, <code class="literal">ModifierFlags</code>, <code class="literal">SymbolFlags</code>, <code class="literal">TypeFlags</code>, <code class="literal">DeclarationKinds</code></td>
+<td class="entry">the kinds of tokens and nodes, the flag words of tokens, nodes, functions, modifiers, symbols and types, and which kinds are declarations</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DiagnosticCodes</code>, <code class="literal">DiagnosticMessages</code></td>
+<td class="entry">the numbers of the messages and their texts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">xxh3</code>, <code class="literal">FeatureMap</code>, <code class="literal">ScriptTarget</code></td>
+<td class="entry">a hash, a table of the checker, the language versions</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Diagnostics</code></td>
+<td class="entry">the list a scan and a parse report into</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Keywords</code>, <code class="literal">UnicodeId</code>, <code class="literal">UnicodeProps</code>, <code class="literal">JsCase</code>, <code class="literal">UnicodeCase</code>, <code class="literal">JsxEntities</code></td>
+<td class="entry">what the scanner and the checker know of words and characters</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">jsnum</code>, <code class="literal">scanner</code>, <code class="literal">ast</code>, <code class="literal">tspath</code>, <code class="literal">parser</code></td>
+<td class="entry">the numbers of ECMAScript, the scanner, the tree, what a file's name says, the parser</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">semver</code>, <code class="literal">addressindex</code>, <code class="literal">TsOptionDecls</code></td>
+<td class="entry">what the program, the checker and the driver need below themselves</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">HashCheck</code>, <code class="literal">NumCheck</code>, <code class="literal">ArithCheck</code>, <code class="literal">PathCheck</code>, <code class="literal">TokenDump</code>, <code class="literal">AstDump</code>, <code class="literal">JsDocDump</code>, <code class="literal">FlowDump</code></td>
+<td class="entry">the port's half of a comparison with the reference (<a class="xref" href="dev-base.html#dev-base-dumps">Section 7.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">inflate</code></td>
+<td class="entry">the last module: what unpacks the translated messages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A module file begins with a comment that says of what it is
+      the port and why it has the shape it has. Those comments were
+      written while the port grew, step by step, and many keep the
+      state of an earlier step beside the present one; where a comment
+      and the code below it differ, the code is what is compiled and
+      what the suite compares.</p>
+</section>
+<section id="dev-base-tables" class="section">
+<h2 class="title"><span class="label">7.2. </span>The Constant Tables</h2>
+<p class="para"><span id="dev-base-tables-indexterm-1" class="indexterm"></span><span id="dev-base-tables-indexterm-2" class="indexterm"></span>Most of the tables are not written but generated from the
+      reference, by a script in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> that reads the
+      submodule and writes the module file. The head of a generated
+      file names its generator; the head of a generator says what it
+      reads, most say why the table is generated, and several what the
+      generator refuses to write.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 21%"><col style="width: 36%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">module</th>
+<th class="entry" scope="col">generator</th>
+<th class="entry" scope="col">read from the reference</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="dev-base-tables-indexterm-3" class="indexterm"></span><code class="literal">Kind</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkind.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>kind_<wbr>generated.go</code>: the kinds, in their order, and the range markers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Keywords</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkeywords.py</code></td>
+<td class="entry">the map <code class="code">textToKeyword</code> of <code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code>; written as <code class="function">get_identifier_<wbr>token</code>, which looks a word up by its length and then by its bytes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-tables-indexterm-4" class="indexterm"></span><code class="literal">DiagnosticCodes</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendiagnostics.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>diagnostics/<wbr>diagnostics_<wbr>generated.go</code>: a constant <code class="literal">Diag...</code> with the reference's own name for every message that one of the files in the generator's list <code class="literal">SOURCES</code> reports</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DiagnosticMessages</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genmessages.py</code></td>
+<td class="entry">the same file: every message's text and category, found by its code</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SymbolFlags</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gensymbolflags.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>symbolflags.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">TypeFlags</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentypeflags.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>checker/<wbr>types.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DeclarationKinds</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>: which kinds are built from a record that embeds <code class="code">DeclarationBase</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">FeatureMap</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfeaturemap.py</code></td>
+<td class="entry"><code class="code">getFeatureMap</code> of <code class="filename made">internal/<wbr>checker/<wbr>utilities.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">UnicodeId</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicode.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>identifier_<wbr>parts_<wbr>generated.go</code>: the code points an identifier begins with and goes on with</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">UnicodeProps</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodeprops.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>scanner/<wbr>unicodeproperties.go</code>: the names a regular expression may write in <code class="literal">\p{...}</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">JsCase</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjscase.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>js_<wbr>case_<wbr>generated.go</code>: the case mapping of ECMAScript</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-tables-indexterm-5" class="indexterm"></span><code class="literal">UnicodeCase</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code></td>
+<td class="entry">nothing of the reference: the Go toolchain's own <code class="code">unicode<wbr>.ToLower</code> and <code class="code">unicode<wbr>.SimpleFold</code>, asked for every code point</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">JsxEntities</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjsxentities.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>transformers/<wbr>jsxtransforms/<wbr>jsx.go</code>: the named entities of JSX</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">TsOptionDecls</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>tsoptions/</code>: the declarations of the compiler's options</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Four flag words are written by hand, each from
+      one short file the reference writes by hand too:
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TokenFlags<wbr>.scaly</code>
+      (<code class="filename made">internal/<wbr>ast/<wbr>tokenflags.go</code>),
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>NodeFlags<wbr>.scaly</code>
+      (<code class="filename made">nodeflags.go</code>),
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FunctionFlags<wbr>.scaly</code>
+      (<code class="filename made">functionflags.go</code>),
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ModifierFlags<wbr>.scaly</code>
+      (<code class="filename made">modifierflags.go</code>). Written by hand
+      too is
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ScriptTarget<wbr>.scaly</code>,
+      which has some of the members of
+      <code class="code">core.ScriptTarget</code>
+      (<code class="filename made">internal/<wbr>core/<wbr>compileroptions.go</code>),
+      with the reference's numbers, and the values of
+      <code class="code">TypeReferenceSerializationKind</code>. The composites of
+      the flag words are written with the
+      names of the bits, not with numbers, so that a bit that moves
+      takes its composites along.</p>
+<p class="para">The reference declares a kind and each flag word with a width
+      of its own (<code class="code">int16</code>, <code class="code">int32</code>, <code class="code">uint32</code>); a constant
+      here is an <code class="code">int</code> of 64 bits, and only the positions
+      of the bits are the reference's. Where a complement is part of a
+      composite, the generators mask it to 32 bits and write the result
+      as the bits it contains.</p>
+<p class="para">A generator is run from the root of the repository, with the
+      submodule there, and says what it wrote:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tools/genkind.py
+python3 packages/tscaly/tools/gendiagnostics.py</code></pre>
+<pre class="screen">
+genkind: 351 kinds + 34 range markers -&#62; packages/tsbase/0.1.0/tsbase/Kind.scaly
+wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 messages in the table)</pre>
+<p class="para">Run at the commit of the reference the port is pinned to
+      (<a class="xref" href="dev-upstream.html">Chapter 11</a>), the thirteen generators that
+      read the submodule write the files as they are committed, byte
+      for byte. The fourteenth is another matter:
+      <a class="xref" href="dev-base.html#dev-base-go-tables">Section 7.8.3</a>.</p>
+<p class="para"><span id="dev-base-tables-indexterm-6" class="indexterm"></span><span id="dev-base-tables-indexterm-7" class="indexterm"></span><span id="dev-base-tables-indexterm-8" class="indexterm"></span><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>
+      is no table. It is the list the scanner and the parser report
+      into, the port of the parser's <code class="code">p.diagnostics</code> and of
+      <code class="code">ast.Diagnostic</code>. A
+      <code class="classname">Diagnostic</code> is a position, an end and a
+      code, and beside them what is filled only where it is needed: the
+      arguments of its message (<code class="classname">DiagnosticDetail</code>),
+      the lines of a message chain
+      (<code class="classname">ChainLine</code>), related information
+      (<code class="classname">RelatedInfo</code>) and the number of its file
+      in a program (<code class="property">file_tag</code>). The text is never
+      stored: whoever prints a diagnostic asks
+      <code class="methodname">DiagnosticMessages<wbr>.text_of</code> with the
+      code. A <code class="classname">DiagnosticList</code> keeps its length in
+      a field of its own, <code class="property">count</code>, because a parser
+      that takes back a speculation shortens the list; and it owns the
+      flag <code class="property">has_error</code>, which the next node the
+      parser finishes takes over as
+      <code class="constant">NodeFlagsThisNodeHasError</code>
+      (<a class="xref" href="dev-base.html#dev-base-dedup">Section 7.8.9</a>). The checker's diagnostics
+      are of the same record; how they are made is
+      <a class="xref" href="dev-checker.html#dev-checker-diagnostics">Section 8.6</a>.</p>
+</section>
+<section id="dev-base-scanner" class="section">
+<h2 class="title"><span class="label">7.3. </span>The Scanner</h2>
+<p class="para"><span id="dev-base-scanner-indexterm-1" class="indexterm"></span><span id="dev-base-scanner-indexterm-2" class="indexterm"></span><span id="dev-base-scanner-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>scanner<wbr>.scaly</code>
+      is the port of <code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code> and, in
+      its last 1 500 lines, of <code class="filename made">regexp.go</code>. A
+      <code class="classname">Scanner</code> is made over a text and asked for
+      one token after the other with
+      <code class="methodname">Scanner.scan</code>. What a scan changes is one
+      record of six fields, held in the scanner by value:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> ScannerState
+(
+    <span class="k">var</span> pos: int
+    <span class="k">var</span> full_start_pos: int
+    <span class="k">var</span> token_start: int
+    <span class="k">var</span> token: int
+    <span class="k">var</span> token_flags: int
+    <span class="k">var</span> token_value: Slice[char]
+)</code></pre>
+<p class="para"><span id="dev-base-scanner-indexterm-4" class="indexterm"></span>That record is what a token is. <code class="property">token</code>
+      is its kind, a constant of the module <code class="literal">Kind</code>.
+      It begins at <code class="property">token_<wbr>start</code> and ends at
+      <code class="property">pos</code>, where the scanner stopped;
+      <code class="property">full_start_pos</code> is where the white space and
+      the comments before it begin. <code class="property">token_<wbr>flags</code>
+      says what the scan saw on the way: a line break or a JSDoc
+      comment before the token, an escape in it, a literal that does
+      not end. <code class="property">token_<wbr>value</code> is the token's value
+      where it has one, as a pointer and a length: a piece of the
+      source where the value is the text as written, and bytes the
+      scanner built where an escape decoded to something else. A
+      keyword is looked up in the decoded text, so
+      <code class="literal">\u0063onst</code> is <code class="literal">const</code>. The
+      value of a numeric literal is not its text but the text
+      ECMAScript makes of the number it denotes
+      (<code class="methodname">Scanner<wbr>.normalize_<wbr>numeric_<wbr>token_<wbr>value</code>,
+      through the module <code class="literal">jsnum</code> of
+      <a class="xref" href="dev-base.html#dev-base-ports">Section 7.6</a>). The text of a literal later
+      becomes the name of a symbol, which is why that matters.</p>
+<p class="para">Most of the rest of a <code class="classname">Scanner</code> does
+      not change during a scan, or is used up within one: the text
+      (<code class="property">buffer</code>) and its end, whether white space
+      and comments are skipped (<code class="property">skip_trivia</code>),
+      whether the text is scanned as JSX
+      (<code class="property">jsx_variant</code>), the list diagnostics go to,
+      and a buffer in which a decoded value is built before it is put
+      into the state. Two fields are not of that sort, and the
+      reference has both in its state:
+      <code class="property">comment_<wbr>directives</code>, a list of the parser's
+      to which a scan appends every <code class="literal">@ts<span class="nb">-i</span>gnore</code> and
+      <code class="literal">@ts<span class="nb">-e</span>xpect-<wbr>error</code> comment it passes, and
+      <code class="property">skip_jsdoc_<wbr>leading_<wbr>asterisks</code>, a counter the
+      parser moves up and down while it reads a type inside JSDoc
+      (<a class="xref" href="dev-base.html#dev-base-state">Section 7.8.7</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Bytes, runes and the end</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-scanner-indexterm-5" class="indexterm"></span><code class="methodname">Scanner.char</code> answers the byte at
+            the position, not a decoded character, and -1 behind the
+            end of the text; <code class="methodname">Scanner<wbr>.char_at</code>
+            the same at a distance. A rune is decoded only at
+            particular places
+            (<code class="methodname">Scanner<wbr>.utf8_<wbr>decode_at</code>,
+            <code class="methodname">Scanner<wbr>.utf8_<wbr>size_at</code>): in
+            <code class="methodname">Scanner.scan</code> inside the two kinds
+            of comment and for a character none of the ASCII tests
+            took; and in the scanners of identifiers, of escapes, of
+            JSX and of JSDoc, which each decode where they stand.
+            <a class="xref" href="dev-base.html#dev-base-bytes">Section 7.8.5</a> says
+            why it must stay so.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The loop</dt>
+<dd class="listitem"><p class="para"><code class="methodname">Scanner.scan</code> notes the full
+            start, clears the flags and loops: what is white space or
+            a comment begins the loop again while it is skipped,
+            everything else sets the kind and returns it. The
+            reference's <code class="code">switch</code> over the character is a
+            run of <code class="code">if</code> blocks that each return
+            (<a class="xref" href="dev-base.html#dev-base-ifs">Section 7.8.6</a>). A JSDoc comment is
+            looked through for what the parser will ask of the token
+            behind it: whether it has a
+            <code class="literal">@deprecated</code>, a <code class="literal">@see</code>
+            or a <code class="literal">@link</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Scanning again</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-scanner-indexterm-6" class="indexterm"></span>Some characters are a token only for the one who knows
+            what is being read, and that is the parser. So the scanner
+            decides one way and the parser asks it to decide anew:
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>less_<wbr>than_<wbr>token</code>
+            takes <code class="literal">&#60;&#60;</code> apart where a list of
+            type arguments begins;
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>greater_<wbr>than_<wbr>token</code>
+            goes the other way -- a scan never joins
+            <code class="literal">&#62;</code> with what follows, so that
+            <code class="literal">Array&#60;Array&#60;string&#62;&#62;</code> closes
+            twice, and the parser asks before every test for a binary
+            operator;
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>template_<wbr>token</code>
+            reads on in a template behind the <code class="literal">}</code> of
+            a substitution;
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>slash_<wbr>token</code> reads
+            a regular expression where a <code class="literal">/</code> stood;
+            and <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>asterisk_<wbr>equals_<wbr>token</code>,
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>question_<wbr>token</code>
+            and <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>hash_<wbr>token</code>
+            serve JSDoc.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Other grammars of tokens</dt>
+<dd class="listitem"><p class="para">Inside JSX the parser asks
+            <code class="methodname">Scanner<wbr>.scan_<wbr>jsx_<wbr>token</code>,
+            <code class="methodname">Scanner<wbr>.scan_<wbr>jsx_<wbr>identifier</code> and
+            <code class="methodname">Scanner<wbr>.scan_<wbr>jsx_<wbr>attribute_<wbr>value</code>;
+            inside a JSDoc comment
+            <code class="methodname">Scanner<wbr>.scan_<wbr>jsdoc_<wbr>token</code> and
+            <code class="methodname">Scanner<wbr>.scan_<wbr>jsdoc_<wbr>comment_<wbr>text_<wbr>token</code>.
+            <span id="dev-base-scanner-indexterm-7" class="indexterm"></span><code class="classname">RegExpParser</code> is the port of
+            <code class="filename made">regexp.go</code>: it walks the body of a regular
+            expression, knowing the flags behind it, and does nothing
+            but report. It
+            runs only when the checker asks
+            (<code class="methodname">Scanner<wbr>.begin_<wbr>regexp_scan</code>, then
+            <code class="methodname">Scanner<wbr>.re_<wbr>scan_<wbr>slash_<wbr>token</code> with
+            <code class="literal">true</code>); the parser takes the extent of
+            the literal and none of that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Marking and going back</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-scanner-indexterm-8" class="indexterm"></span><span id="dev-base-scanner-indexterm-9" class="indexterm"></span><code class="methodname">Scanner.mark</code> answers the
+            state, <code class="methodname">Scanner<wbr>.rewind</code> puts one
+            back. That is all a look-ahead of the parser needs of the
+            scanner (<a class="xref" href="dev-base.html#dev-base-state">Section 7.8.7</a>).
+            <code class="methodname">Scanner<wbr>.reset_pos</code> is something
+            else: it moves the scan to a place nobody has scanned yet
+            and leaves the kind and the flags as they were, so the
+            caller scans at once.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Errors</dt>
+<dd class="listitem"><p class="para">The reference's scanner is given a function to call
+            for an error, and the parser's function appends to the
+            parser's list. Here the scanner holds a reference to that
+            list itself (<code class="property">diagnostics</code>, set with
+            <code class="methodname">Scanner<wbr>.set_<wbr>diagnostics</code>) and
+            <code class="methodname">Scanner<wbr>.error_at</code> appends to it; a
+            scanner without a list reports nothing
+            (<a class="xref" href="dev-base.html#dev-base-shared-list">Section 7.8.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Beside the methods of a scanner the module has what the
+      reference keeps as free functions of the package, as static
+      functions of <code class="classname">Scanner</code> over a text:
+      <code class="methodname">Scanner<wbr>.skip_<wbr>trivia</code>,
+      <code class="methodname">Scanner<wbr>.get_<wbr>leading_<wbr>comment_<wbr>ranges</code> and
+      <code class="methodname">Scanner<wbr>.get_<wbr>trailing_<wbr>comment_<wbr>ranges</code>
+      (which answer a list of <code class="classname">CommentRange</code>) and
+      <code class="methodname">Scanner<wbr>.token_<wbr>to_<wbr>string</code>.
+      <code class="methodname">Scanner<wbr>.compute_<wbr>ecma_<wbr>line_<wbr>starts</code> is a
+      method: it answers the starts of the lines of the scanner's own
+      text.</p>
+<p class="para"><span id="dev-base-scanner-indexterm-10" class="indexterm"></span>One field has no counterpart in the reference:
+      <code class="property">unported_pos</code>, the place of the first thing
+      the scanner could not scan, or -1. While the scanner was being
+      ported, a construct not yet written set it
+      (<code class="methodname">Scanner<wbr>.unported</code>) and the token dump
+      said <code class="literal">UNPORTED</code> in place of a stream of tokens
+      that would only have looked right. Today no line of the scanner
+      calls <code class="methodname">Scanner<wbr>.unported</code>; the field and
+      its readers stay, and what the same idea is in the parser and in
+      the checker is said below and in
+      <a class="xref" href="dev-checker.html#dev-checker-unported">Section 8.7</a>.</p>
+</section>
+<section id="dev-base-tree" class="section">
+<h2 class="title"><span class="label">7.4. </span>The Tree</h2>
+<p class="para"><span id="dev-base-tree-indexterm-1" class="indexterm"></span><span id="dev-base-tree-indexterm-2" class="indexterm"></span><span id="dev-base-tree-indexterm-3" class="indexterm"></span><span id="dev-base-tree-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>
+      is the port of <code class="filename made">internal/<wbr>ast/<wbr>ast.go</code> and
+      <code class="filename made">ast_generated.go</code>. The reference's node is a small
+      record -- kind, flags, range -- with a payload behind an
+      interface that a record for each sort of node implements. Here
+      the record is kept and the interface becomes a sum type: a node
+      is an <code class="classname">AstNode</code>, its payload a
+      <code class="classname">NodeData</code>, which is a
+      <code class="code">union</code>, and whatever the reference asks through the
+      interface is a <code class="code">choose</code> over the union
+      (<a class="xref" href="dev-port.html">Chapter 4</a> says why). The type is not called
+      <code class="literal">Node</code> as in the reference because Scaly's
+      standard library, whose types every program sees without naming
+      them, has a type of that name: the cell of its linked
+      list.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> AstNode
+(
+    <span class="k">var</span> kind: i16
+    <span class="k">var</span> data: NodeData
+    <span class="k">var</span> flags: u32
+    <span class="k">var</span> pos: i32
+    <span class="k">var</span> end: i32
+    <span class="k">var</span> subtree_facts: u32
+    <span class="k">var</span> link_ordinal: i32
+    <span class="k">var</span> parent: ref[AstNode]?
+    <span class="k">var</span> symbol: ref[Symbol]?
+    <span class="k">var</span> extras: ref[NodeExtras]?
+    <span class="k">var</span> flow_node: ref[FlowNode]?
+)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">kind</code> and <code class="property">data</code></dt>
+<dd class="listitem"><p class="para">The kind is kept beside the payload, not folded into
+            the union's tag, because many kinds share one payload:
+            every punctuation and every keyword is a node whose arm is
+            <code class="literal">Token</code>, of a record without fields
+            (<code class="classname">TokenData</code>), and only the kind
+            tells them apart. So are
+            <code class="constant">KindOmittedExpression</code>,
+            <code class="constant">KindSemicolonClassElement</code> and
+            <code class="constant">KindDebuggerStatement</code>. An arm of
+            <code class="classname">NodeData</code> is named after the
+            reference's record, and so is its payload:
+            <code class="classname">IfStatementData</code> for
+            <code class="code">IfStatement</code>. Kinds whose payloads have the same
+            fields share a record here, and each has its arm:
+            <code class="classname">ClassLikeData</code> is the payload of a
+            class declaration, a class expression and an interface;
+            <code class="classname">LiteralData</code> (the text and the token
+            flags) of every literal and of the pieces of a template;
+            <code class="classname">WrappedTypeData</code>, one node, of many
+            kinds, from a parenthesized expression to an array
+            type. An arm whose record is large holds
+            a reference to it, not the record, so that a node is as
+            large as its small arms need; the record is laid beside
+            the node with <code class="function">box_node_data</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">pos</code>, <code class="property">end</code>, <code class="property">flags</code></dt>
+<dd class="listitem"><p class="para"><code class="property">pos</code> is the full start of the
+            node, the white space and comments before its first token
+            included; <code class="property">end</code> is where its last token
+            ended. Both are set when the parser finishes the node
+            (<code class="methodname">Parser<wbr>.finish_node</code>), and there
+            the flags of the context the node was parsed in join its
+            own. <code class="property">flags</code> are the bits of
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>NodeFlags<wbr>.scaly</code>:
+            some the parser sets, some the binder, and three positions
+            mean something else on a node of another kind (the file
+            names them at its end).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">parent</code>, <code class="property">symbol</code>, <code class="property">flow_node</code>, <code class="property">extras</code></dt>
+<dd class="listitem"><p class="para">The reference has the parent on the node itself and
+            keeps the others in the payload of the kinds
+            that can have them. With one union for all kinds that
+            would be a field in dozens of records, so they are fields
+            of the node, and a node of a kind the reference gives no
+            symbol simply never gets one written.
+            <code class="property">parent</code> is set during the parse, by
+            the node that ends up owning the child
+            (<code class="methodname">Parser<wbr>.override_<wbr>parent_<wbr>in_<wbr>immediate_<wbr>children</code>);
+            <code class="property">symbol</code> and
+            <code class="property">flow_node</code> are the binder's.
+            <span id="dev-base-tree-indexterm-5" class="indexterm"></span>What only few nodes or only one pass fills -- the local
+            symbol and the table of locals of a container, three more
+            flow nodes, the emitter's original node and its slot --
+            is a record of its own,
+            <code class="classname">NodeExtras</code>, made at the first write
+            (<code class="methodname">AstNode<wbr>.extras_<wbr>for_<wbr>write</code>) and
+            read as zeros while it is not there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">subtree_<wbr>facts</code>, <code class="property">link_ordinal</code></dt>
+<dd class="listitem"><p class="para">The first is a cache of the emitter
+            (<a class="xref" href="dev-emit.html">Chapter 9</a>), the second the number under
+            which a checker keeps what it knows of the node
+            (<a class="xref" href="dev-base.html#dev-base-identity">Section 7.4.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-base-tree-indexterm-6" class="indexterm"></span><span id="dev-base-tree-indexterm-7" class="indexterm"></span>A list of nodes -- statements, parameters, modifiers -- is a
+      plain array of references,
+      <code class="literal">ref[Array[ref[AstNode]?]]</code>
+      (<code class="methodname">AstNode<wbr>.new_<wbr>node_list</code> makes an empty
+      one). The reference's
+      list carries a range of its own, and some diagnostics are
+      reported at that range. Here the range lies beside the list: the
+      parser records a <code class="classname">ListRange</code> (the list, a
+      position, an end) in a table that the file's node takes along
+      (<code class="property">list_ranges</code> of
+      <code class="classname">SourceFileData</code>), and whoever needs the
+      range of a list asks
+      <code class="methodname">AstNode<wbr>.list_<wbr>range_of</code> with a node of
+      the file (it goes up the parents to the file's node), or within
+      the parser
+      <code class="methodname">Parser<wbr>.list_<wbr>range</code>. A list the range of
+      which was never recorded answers false, and the caller reports
+      nothing rather than a range it made up.</p>
+<p class="para">The file's own node is the arm <code class="literal">SourceFile</code>
+      with a <code class="classname">SourceFileData</code>: the statements and
+      the token of the end of the file, which are its children, and
+      what the parse found out about the file and no walk visits --
+      the two lists of diagnostics, the table of list ranges, and
+      what its comments say to the compiler: the files and libraries
+      it refers to, the pragmas of JSX, whether its JavaScript is to
+      be checked.</p>
+<p class="para"><span id="dev-base-tree-indexterm-8" class="indexterm"></span>A node is asked through static functions of
+      <code class="classname">AstNode</code> that take it as their argument:
+      <code class="methodname">AstNode<wbr>.kind_of</code> (which answers
+      <code class="constant">KindUnknown</code> for no node, so that a test for
+      a kind needs no test for null before it),
+      <code class="methodname">AstNode<wbr>.name_of</code>,
+      <code class="methodname">AstNode<wbr>.type_of</code>,
+      <code class="methodname">AstNode<wbr>.expression_of</code>,
+      <code class="methodname">AstNode<wbr>.modifiers_of</code>,
+      <code class="methodname">AstNode<wbr>.parameters_of</code> and some
+      three hundred more. Each is what a method of the reference's interface
+      is: a <code class="code">choose</code> over the arms that have such a slot,
+      and null for the others. The predicates of
+      <code class="filename made">internal/<wbr>ast/<wbr>utilities.go</code> that the parser, the
+      binder and the checker share
+      (<code class="methodname">AstNode<wbr>.is_<wbr>declaration</code>,
+      <code class="methodname">AstNode<wbr>.is_<wbr>part_<wbr>of_<wbr>type_node</code>,
+      <code class="methodname">AstNode<wbr>.is_<wbr>expression_node</code>,
+      <code class="methodname">AstNode<wbr>.is_<wbr>function_like</code>) are here
+      too.</p>
+<p class="para"><span id="dev-base-tree-indexterm-9" class="indexterm"></span><span id="dev-base-tree-indexterm-10" class="indexterm"></span><span id="dev-base-tree-indexterm-11" class="indexterm"></span>Three types of the binder are declared in this file though
+      nothing here fills them: <code class="classname">Symbol</code>,
+      <code class="classname">SymbolTable</code> and
+      <code class="classname">FlowNode</code>. A node refers to its symbol and
+      a symbol to its declarations, and this package cannot refer to
+      the one above it, where the binder is; the reference has them
+      in its package <code class="code">ast</code>
+      (<code class="filename made">symbol.go</code>,
+      <code class="filename made">flow.go</code>), for two of its
+      packages cannot import each other either. What they hold is said
+      with the binder (<a class="xref" href="dev-checker.html#dev-checker-binder">Section 8.1</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-flow">Section 8.2</a>). The factory that makes
+      nodes outside a parse belongs to the emitter
+      (<a class="xref" href="dev-emit.html">Chapter 9</a>).</p>
+<section id="dev-base-walk" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>Walking the Children of a Node</h3>
+<p class="para"><span id="dev-base-walk-indexterm-1" class="indexterm"></span><span id="dev-base-walk-indexterm-2" class="indexterm"></span><span id="dev-base-walk-indexterm-3" class="indexterm"></span>The reference walks the children of a node with
+        <code class="code">ForEachChild</code>, which takes a function and calls it
+        for each child. The port hands no function over: the comment
+        at the walk says that a recursive walk which builds a closure
+        for every level is what Scaly's check of escaping closures
+        rejects (<a class="xref" href="dev-port.html">Chapter 4</a>). The children are asked
+        for by index instead, with two static functions,</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> child_count(n: ref[AstNode]?) <span class="k">returns</span> int
+<span class="k">function</span> child_at(n: ref[AstNode], i: int) <span class="k">returns</span> ref[AstNode]?</code></pre>
+<p class="para">and the loop is the caller's, so a recursion over the tree
+        is a plain one. This is the whole dump of a tree:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> i <span class="n">0</span>
+<span class="k">let</span> count AstNode.child_count(n)
+<span class="k">while</span> i &#60; count
+{
+    AstDump.tree(sb, AstNode.child_at(n <span class="k">as</span> ref[AstNode], i), depth + <span class="n">1</span>)
+    i := i + <span class="n">1</span>
+}</code></pre>
+<p class="para"><code class="methodname">AstNode<wbr>.child_at</code> is one
+        <code class="code">choose</code> over the arms. An arm names its slots in
+        the order of the reference's <code class="code">ForEachChild</code> for
+        that record, a slot being one node
+        (<code class="methodname">AstNode<wbr>.child_slot</code>,
+        <code class="methodname">AstNode<wbr>.slot_<wbr>count</code>) or one list
+        (<code class="methodname">AstNode<wbr>.child_<wbr>in_list</code>,
+        <code class="methodname">AstNode<wbr>.list_<wbr>count</code>): it asks the
+        first slot for its child of that index and, if the slot has
+        none, takes off what the slot did hold and asks the next.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">when</span> d: VariableDeclaration
+{
+    <span class="k">var</span> k i
+    <span class="k">let</span> a child_slot(d.name, k)
+    <span class="k">if</span> a &#60;&#62; <span class="n">null</span>
+        <span class="k">return</span> a
+    k := k - slot_count(d.name)
+    <span class="k">let</span> b child_slot(d.exclamation_token, k)
+    ...</code></pre>
+<p class="para">A slot that is null is passed over, as the reference's
+        <code class="code">visit</code> passes over <code class="code">nil</code>, so the child
+        of an index is the one of that index among those that are
+        there. <code class="methodname">AstNode<wbr>.child_<wbr>count</code> has no
+        list of its own: it asks
+        <code class="methodname">AstNode<wbr>.child_at</code> until that answers
+        null. The parser sets the parents with the same function, and
+        the dumps walk with it; the rule is
+        <a class="xref" href="dev-base.html#dev-base-walk-order">Section 7.8.10</a>.</p>
+</section>
+<section id="dev-base-identity" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>Which Node, Which Symbol</h3>
+<p class="para"><span id="dev-base-identity-indexterm-1" class="indexterm"></span><span id="dev-base-identity-indexterm-2" class="indexterm"></span>A node is the record at its address; two references are
+        the same node when they are the same address, and a list is
+        compared so too
+        (<code class="methodname">Parser<wbr>.is_<wbr>missing_<wbr>node_list</code>). A
+        checker, however, keeps much for a node that is not in the
+        node, and keeps it in arrays; for those a node has a number,
+        <code class="property">link_ordinal</code>. It is 0 when the node is
+        made and is handed out the first time somebody asks
+        (<code class="methodname">AstNode<wbr>.link_<wbr>ordinal_of</code>), from one
+        counter of the whole process, under a lock, because several
+        checkers on several threads share the tree: the node carries
+        the number once, and each checker has arrays of its own
+        (<a class="xref" href="dev-checker.html#dev-checker-records">Section 8.5</a>).</p>
+<p class="para"><span id="dev-base-identity-indexterm-3" class="indexterm"></span>A symbol has two numbers. Its
+        <code class="property">link_ordinal</code> is given when it is made
+        (<code class="methodname">Symbol<wbr>.create</code>) and serves the
+        checker's arrays in the same way. Its
+        <code class="property">id</code> is the port of the reference's
+        <code class="code">ast.GetSymbolId</code>: 0 until somebody asks, then the
+        next number of one counter of the process
+        (<code class="methodname">Symbol.id_of</code>). That number is seen
+        outside -- the name under which a private name of a class is
+        entered contains it -- so a symbol nobody asks about must not
+        take one, and a program that dumps several units in one
+        process sets the counter back before each
+        (<code class="function">reset_<wbr>symbol_ids</code>).</p>
+</section>
+</section>
+<section id="dev-base-parser" class="section">
+<h2 class="title"><span class="label">7.5. </span>The Parser</h2>
+<p class="para"><span id="dev-base-parser-indexterm-1" class="indexterm"></span><span id="dev-base-parser-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>parser<wbr>.scaly</code>
+      is the port of three files of <code class="filename made">internal/<wbr>parser/</code>:
+      <code class="filename made">parser.go</code>, and from the banner
+      <code class="literal">JSDOC</code> on <code class="filename made">jsdoc.go</code> and
+      <code class="filename made">reparser.go</code>, with what it needs of
+      <code class="filename made">utilities.go</code>. It is a parser by recursive descent,
+      a method of <code class="classname">Parser</code> for a method of the
+      reference's parser, with the reference's name in the port's
+      spelling: <code class="code">parseStatement</code> is
+      <code class="methodname">Parser<wbr>.parse_<wbr>statement</code>. Whoever looks
+      for the port of a function of the reference looks for that
+      name first.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The entry points</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-parser-indexterm-3" class="indexterm"></span><code class="methodname">Parser<wbr>.parse</code> takes the page the
+            tree is laid on, the file's name, its text and a script
+            kind, and answers the node of the file; through three
+            more arguments it hands back the place, the tag and the
+            detail of what was not ported
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.17</a>).
+            <code class="methodname">Parser<wbr>.parse_ex</code> is the same and
+            answers the parser, for a caller that will ask it for
+            more afterwards (the JSDoc of a node, the directives of
+            the comments). The name is asked two things by
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code>.
+            The parser itself asks
+            <code class="function">is_declaration_<wbr>file_name</code>: a
+            declaration file is ambient as a whole, and every node of
+            it gets <code class="constant">NodeFlagsAmbient</code>. The script
+            kind is the caller's to give; it gets it from the name with
+            <code class="methodname">Parser<wbr>.supported_<wbr>script_kind</code>
+            (<code class="function">script_<wbr>kind_<wbr>from_<wbr>file_name</code>), and it
+            decides the flags every node begins with, whether the
+            scanner reads JSX, and the grammar.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Two grammars</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-parser-indexterm-4" class="indexterm"></span>A file of the kind
+            <code class="constant">ScriptKindJSON</code> is not parsed by
+            <code class="methodname">Parser<wbr>.parse_<wbr>source_file</code> but by
+            <code class="methodname">Parser<wbr>.parse_<wbr>json_text</code>: a
+            value, parsed with the same methods an object or an array
+            literal of JavaScript is parsed with (more than one value
+            is a diagnostic, and the values become one array literal),
+            wrapped in an
+            expression statement so that the file's node has the shape
+            of any other, and then walked by
+            <code class="methodname">Parser<wbr>.validate_<wbr>json_<wbr>value</code>, which
+            reports what is not JSON. So a
+            <code class="filename made">tsconfig.json</code> with a
+            comment or a comma too many still has a tree. Both
+            grammars begin on the first token:
+            <code class="methodname">Parser<wbr>.parse_ex</code> scans it before
+            it chooses.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Making a node</dt>
+<dd class="listitem"><p class="para"><code class="methodname">Parser<wbr>.new_node</code> takes the
+            kind and the payload and writes every other field of the
+            node (<a class="xref" href="dev-base.html#dev-base-new-node">Section 7.8.13</a>);
+            <code class="methodname">Parser<wbr>.finish_node</code> gives it its
+            range -- from the position the caller noted before the
+            first token to the full start of the token the parser now
+            looks at --, joins the flags of the context, takes the
+            list's <code class="property">has_error</code> over as a flag of
+            the node, and makes it the parent of its children.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lists</dt>
+<dd class="listitem"><p class="para">A list the reference parses with its
+            <code class="code">parseList</code> or <code class="code">parseDelimitedList</code>,
+            the statements of the file among them,
+            goes through <code class="methodname">Parser<wbr>.parse_list</code> or
+            <code class="methodname">Parser<wbr>.parse_<wbr>delimited_list</code> with
+            a parsing context, one of the constants
+            <code class="constant">PCSourceElements</code>,
+            <code class="constant">PCParameters</code>,
+            <code class="constant">PCTypeArguments</code> and their fellows.
+            The reference hands these two a function that parses one
+            element; here the context is enough, and
+            <code class="methodname">Parser<wbr>.parse_<wbr>list_<wbr>element</code>,
+            <code class="methodname">Parser<wbr>.is_<wbr>list_<wbr>element</code> and
+            <code class="methodname">Parser<wbr>.is_<wbr>list_<wbr>terminator</code> branch
+            on it. What such a function of the reference took from
+            the place it was written in -- whether a parameter may be
+            ambiguous, whether a specifier is an import's or an
+            export's -- is a field of the parser that the caller sets
+            before the list and puts back after it
+            (<code class="property">parameter_<wbr>allow_<wbr>ambiguity</code>,
+            <code class="property">specifier_<wbr>is_<wbr>import</code>). The set of
+            lists that are open, <code class="property">parsing_<wbr>contexts</code>,
+            is what the recovery from an error asks: a token that
+            begins no element of the innermost list is offered to the
+            lists around it before it is skipped
+            (<code class="methodname">Parser<wbr>.abort_<wbr>parsing_<wbr>list_<wbr>or_<wbr>move_<wbr>to_<wbr>next_<wbr>token</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Looking ahead</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-parser-indexterm-5" class="indexterm"></span><span id="dev-base-parser-indexterm-6" class="indexterm"></span><span id="dev-base-parser-indexterm-7" class="indexterm"></span><span id="dev-base-parser-indexterm-8" class="indexterm"></span>The reference looks ahead with
+            <code class="code">lookAhead</code>, which takes a function, runs it
+            and puts the parser back. The port writes one method for
+            each place that looks ahead, and the method does all
+            three steps itself:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> look_ahead_next_token_is_open_brace(<span class="k">mutable</span> <span class="n">this</span>) <span class="k">returns</span> bool
+{
+    <span class="k">let</span> saved <span class="n">this</span>.mark()
+    <span class="k">let</span> r <span class="n">this</span>.next_token() = KindOpenBraceToken
+    <span class="n">this</span>.rewind(saved)
+    r
+}</code></pre>
+<p class="para"><code class="methodname">Parser.mark</code> answers a
+            <code class="classname">ParserState</code>: the scanner's state,
+            the flags of the context, the lengths of the two lists of
+            diagnostics with the flag <code class="property">has_error</code>,
+            the length of the table of JSDoc, and the record of what
+            was not ported. <code class="methodname">Parser<wbr>.rewind</code>
+            puts all of that back and shortens the lists. A parse that
+            may fail as a whole -- the parameters of an arrow function
+            that may be an expression in parentheses, type arguments
+            that may be a comparison -- is the same three steps around
+            a longer middle, and what it reported is gone with it
+            (<a class="xref" href="dev-base.html#dev-base-rewind">Section 7.8.16</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Diagnostics</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-parser-indexterm-9" class="indexterm"></span>The parser reports through
+            <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code>,
+            <code class="methodname">Parser<wbr>.parse_<wbr>error_<wbr>at_<wbr>current_<wbr>token</code>
+            and <code class="methodname">Parser<wbr>.parse_<wbr>error_<wbr>at_<wbr>range</code>,
+            with a code of
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticCodes<wbr>.scaly</code>
+            and up to three arguments of the message, and goes on: an
+            expected token that is missing is a diagnostic, not the
+            end of the parse
+            (<code class="methodname">Parser<wbr>.parse_<wbr>expected</code>). The list
+            is handed to the file's node at the end, in the order it
+            was written. A second list,
+            <code class="property">js_diagnostics</code>, takes what
+            <code class="methodname">Parser<wbr>.check_<wbr>js_<wbr>syntax</code> finds of
+            TypeScript in a JavaScript file; the reference keeps those
+            apart from the first, and so do the port and its
+            dump.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is not ported says so</dt>
+<dd class="listitem"><p class="para"><span id="dev-base-parser-indexterm-10" class="indexterm"></span>While the parser grew, a construct not yet written
+            called <code class="methodname">Parser<wbr>.unported</code> with a tag
+            and returned null, and the dump printed
+            <code class="literal">UNPORTED</code>, the position, the tag and a
+            detail in place of a tree. Five such places are left:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -v <span class="s">'^ *;'</span> packages/tsbase/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsbase/parser.scaly | grep -c <span class="s">'this\.unported("'</span></code></pre>
+<pre class="screen">
+5</pre>
+<p class="para">A sixth place of another kind,
+            <code class="methodname">Parser<wbr>.unanswerable_bool</code>, is kept
+            apart on purpose
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.17</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A second pass</dt>
+<dd class="listitem"><p class="para">A module may use <code class="literal">await</code> at its top
+            level, and whether a file is a module is known only when
+            all of it is parsed. So the parser notes the statements in
+            which <code class="literal">await</code> stood as a name
+            (<code class="property">possible_<wbr>await_<wbr>spans</code>), and
+            <code class="methodname">Parser<wbr>.reparse_<wbr>top_<wbr>level_<wbr>await</code>
+            parses those again, with
+            <code class="constant">NodeFlagsAwaitContext</code> set, into a
+            second node for the file; the scanner is moved to each of
+            them with <code class="methodname">Scanner<wbr>.reset_pos</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="dev-base-jsdoc" class="section">
+<h3 class="title"><span class="label">7.5.1. </span>JSDoc, Parsed When It Is Asked For</h3>
+<p class="para"><span id="dev-base-jsdoc-indexterm-1" class="indexterm"></span><span id="dev-base-jsdoc-indexterm-2" class="indexterm"></span><span id="dev-base-jsdoc-indexterm-3" class="indexterm"></span>A JSDoc comment is not a child of the node it documents.
+        The reference hangs the parsed comments on a node through a
+        table of the file, and for a TypeScript file it does not parse
+        them with the file at all: it marks the file
+        (<code class="code">hasLazyJSDoc</code>) and parses a comment the first
+        time somebody asks the node for it. The port has no such mark;
+        it asks the script kind
+        (<code class="methodname">Parser<wbr>.is_<wbr>java_<wbr>script</code>), which is
+        what the reference sets its mark from.</p>
+<p class="para">During the parse of a TypeScript file
+        <code class="methodname">Parser<wbr>.with_<wbr>jsdoc</code> only sets flags on
+        the node -- <code class="constant">NodeFlagsHasJSDoc</code>, and
+        <code class="constant">NodeFlagsPossiblyContainsDeprecatedTag</code> --
+        from what the scanner saw in the comment as it skipped it.
+        One case is parsed at once: a comment with
+        <code class="literal">@see</code> or <code class="literal">@link</code>. The
+        result goes into the parser's table
+        (<code class="property">jsdoc_<wbr>info_<wbr>nodes</code> and
+        <code class="property">jsdoc_<wbr>info_<wbr>lists</code>, two arrays side by side
+        with the length <code class="property">jsdoc_<wbr>infos_len</code>).</p>
+<p class="para">Afterwards <code class="methodname">Parser<wbr>.jsdoc_<wbr>for_node</code>
+        answers the JSDoc of a node: nothing for a node without the
+        flag; for a JavaScript file what the table has; for another
+        file what the table has, and else it parses the comments
+        before the node now
+        (<code class="methodname">Parser<wbr>.parse_<wbr>jsdoc_<wbr>comments_of</code>,
+        <code class="methodname">Parser<wbr>.parse_<wbr>jsdoc_<wbr>comment</code>) and makes
+        the node their parent. That is why the parser of a file
+        outlives its parse. <code class="methodname">Parser<wbr>.eager_<wbr>jsdoc</code>
+        answers only what the table has.</p>
+<p class="para">In a JavaScript file JSDoc is not a comment but the syntax
+        of types. Every comment is parsed with the file, and
+        <code class="methodname">Parser<wbr>.reparse_tags</code> turns its tags
+        into what a TypeScript file would have written: a type on a
+        parameter, a declaration of a type alias, type parameters.
+        What it puts into the tree are clones of the nodes in the
+        comment (<code class="methodname">Parser<wbr>.deep_<wbr>clone_node</code>,
+        through <code class="methodname">Parser<wbr>.add_<wbr>deep_<wbr>clone_<wbr>reparse</code>)
+        and nodes it makes itself
+        (<code class="methodname">Parser<wbr>.finish_<wbr>reparsed_node</code>), both
+        with the flag <code class="constant">NodeFlagsReparsed</code>, and a
+        declaration a tag makes waits in
+        <code class="property">reparse_list</code> until the list it belongs
+        to takes it in.</p>
+</section>
+</section>
+<section id="dev-base-ports" class="section">
+<h2 class="title"><span class="label">7.6. </span>The Small Ports Beside Them</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 45%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">module</th>
+<th class="entry" scope="col">the port of</th>
+<th class="entry" scope="col">asked by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-1" class="indexterm"></span><code class="literal">jsnum</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>jsnum/</code>, and the part of Go's own <code class="code">strconv</code> it rests on: a number from its text and back (<code class="function">jsnum_<wbr>from_<wbr>string</code>, <code class="function">jsnum_<wbr>to_<wbr>string</code>), in integer arithmetic on the bits of a double; and the operators of ECMAScript on numbers</td>
+<td class="entry">the scanner for the value of a numeric literal; the checker; the emitter</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-2" class="indexterm"></span><code class="literal">tspath</code></td>
+<td class="entry">the functions of <code class="filename made">internal/<wbr>tspath/</code> the port needs (roots, normalizing, combining, relative paths, extensions), and <code class="code">core.GetScriptKindFromFileName</code> with the constants <code class="literal">ScriptKind...</code></td>
+<td class="entry">the parser for what a file's name says; everything above for paths</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-3" class="indexterm"></span><code class="literal">semver</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>semver/</code>: versions and the ranges of npm, the reference's regular expressions written out as scanners</td>
+<td class="entry">the module resolution of <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-4" class="indexterm"></span><code class="literal">xxh3</code></td>
+<td class="entry">the hash XXH3 of the reference's dependency <code class="code">github<wbr>.com/<wbr>zeebo<span class="nb">/x</span>xh3</code>, whose notice is in the file: <code class="methodname">Xxh3.hash64</code> and <code class="methodname">Xxh3.hash128</code>, without a seed, the scalar way only</td>
+<td class="entry">the driver's incremental build, the trace, and the checker for the key of a reference in its flow analysis (<code class="methodname">Checker<wbr>.get_<wbr>flow_<wbr>reference_key</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-5" class="indexterm"></span><code class="literal">inflate</code></td>
+<td class="entry">no port: gzip over DEFLATE, written from the two RFCs (<code class="methodname">Inflate<wbr>.gunzip</code>); the first three bytes of the header are looked at, its checksum and the trailer are not</td>
+<td class="entry">whoever prints a message in another language: the reference embeds its translated messages compressed, and the port reads the same files</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-base-ports-indexterm-6" class="indexterm"></span><code class="literal">addressindex</code></td>
+<td class="entry">no port: a map from the address of an object to the index of a row (<code class="classname">AddressIndex</code>, <code class="classname">HashChain</code>), where the reference has a Go map keyed by a pointer</td>
+<td class="entry">the tree itself for the ranges of lists, the checker, the program, the emitter and the driver (<a class="xref" href="dev-checker.html#dev-checker-records">Section 8.5</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each is the file of its name under
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/</code>. The
+      functions of <code class="literal">jsnum</code> and
+      <code class="literal">tspath</code> are free functions of the package and
+      so share one space of names with every other module's; those of
+      <code class="literal">jsnum</code> therefore begin with
+      <code class="literal">jsnum_</code> or, where they are Go's
+      <code class="filename made">decimal.go</code>, with <code class="literal">dec_</code>.</p>
+</section>
+<section id="dev-base-dumps" class="section">
+<h2 class="title"><span class="label">7.7. </span>What a Yardstick Prints Through</h2>
+<p class="para"><span id="dev-base-dumps-indexterm-1" class="indexterm"></span>The suite holds the port against the reference by letting
+      both print what a pass made of a file and comparing the two
+      texts (<a class="xref" href="dev-testing.html">Chapter 3</a>). The port's half of each
+      text is written by a module of the package, so that the program
+      for one yardstick and the program that prints all of them in one
+      process (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>)
+      share one body; the reference's half is a small Go program
+      under <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>, which
+      prints the same lines with the name of the kind behind each. The
+      formats are the suite's own, not the reference's.</p>
+<p class="para">For this file of two lines,</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">/** The answer. */</span>
+<span class="k">const</span> x = <span class="n">6</span> * <span class="n">7</span>;</code></pre>
+<p class="para"><span id="dev-base-dumps-indexterm-2" class="indexterm"></span><code class="methodname">TokenDump<wbr>.write</code>, run as the
+      program <code class="filename made">tscaly_<wbr>tokens</code> the suite
+      builds, prints a line for each token: kind, start, end,
+      flags.</p>
+<pre class="screen">
+86 19 24 3
+79 25 26 0
+63 27 28 0
+8 29 30 0
+41 31 32 0
+8 33 34 0
+26 34 35 0
+1 36 36 1</pre>
+<p class="para">86 is <code class="constant">KindConstKeyword</code>, and its flags
+      are <code class="constant">TokenFlagsPrecedingLineBreak</code> and
+      <code class="constant">TokenFlagsPrecedingJSDocComment</code>.
+      <span id="dev-base-dumps-indexterm-3" class="indexterm"></span><code class="methodname">AstDump<wbr>.write</code>
+      (<code class="filename made">tscaly_ast</code>) walks the tree
+      with <code class="methodname">AstNode<wbr>.child_at</code> and prints for
+      each node its depth, kind, position, end and flags; behind the
+      tree a line <code class="literal">D</code> with position, end and code for
+      every diagnostic of the file, in the order they were reported,
+      and a line <code class="literal">J</code> for every one of the second
+      list.</p>
+<pre class="screen">
+0 307 0 36 0
+1 244 0 35 2097152
+2 262 0 34 2
+3 261 24 34 0
+4 79 24 26 0
+4 227 28 34 0
+5 8 28 30 0
+5 41 30 32 0
+5 8 32 34 0
+1 1 35 36 0</pre>
+<p class="para">The variable statement (244) begins at 0, with the comment,
+      and has <code class="constant">NodeFlagsHasJSDoc</code>; its declaration
+      list has <code class="constant">NodeFlagsConst</code>.
+      <span id="dev-base-dumps-indexterm-4" class="indexterm"></span><code class="methodname">JsDocDump<wbr>.write</code>
+      (<code class="filename made">tscaly_<wbr>jsdoc</code>) walks the same
+      tree, asks <code class="methodname">Parser<wbr>.jsdoc_<wbr>for_node</code> for
+      every node, and prints for a node that has JSDoc a line
+      <code class="literal">N</code> with the node's index in the walk and the
+      number of its comments, then each comment as a tree of its
+      own:</p>
+<pre class="screen">
+N 1 1
+0 315 0 18 4194304
+1 316 0 16 4194304</pre>
+<p class="para">A node without JSDoc prints nothing and is counted all the
+      same, so the index is a place in the walk the parser's yardstick
+      has compared already. The other modules of this kind:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="dev-base-dumps-indexterm-5" class="indexterm"></span><code class="classname">FlowDump</code></dt>
+<dd class="listitem"><p class="para">prints the flow graph the binder made; it can be in this
+            package because the flow nodes are declared in the tree's
+            module and it names nothing of the binder. Its sections
+            are said with the binder
+            (<a class="xref" href="dev-checker.html#dev-checker-flow">Section 8.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-base-dumps-indexterm-6" class="indexterm"></span><span id="dev-base-dumps-indexterm-7" class="indexterm"></span><span id="dev-base-dumps-indexterm-8" class="indexterm"></span><span id="dev-base-dumps-indexterm-9" class="indexterm"></span><code class="classname">NumCheck</code>, <code class="classname">ArithCheck</code>, <code class="classname">PathCheck</code>, <code class="classname">HashCheck</code></dt>
+<dd class="listitem"><p class="para">are not dumps of a file. Each reads the lines of a
+            corpus made for it and prints
+            what one of the small ports answers:
+            <code class="methodname">NumCheck.run</code> for a text the bits
+            of the number <code class="function">jsnum_<wbr>from_<wbr>string</code> makes
+            of it and the text
+            <code class="function">jsnum_<wbr>to_<wbr>string</code> makes of that;
+            <code class="methodname">ArithCheck.run</code> for two patterns
+            of bits the thirteen results of the operators, as bits;
+            <code class="methodname">PathCheck.run</code> for a working
+            directory and a path the length of the normalized absolute
+            path without its extension, and the path;
+            <code class="methodname">HashCheck.run</code> for a line the
+            sixteen digits of <code class="methodname">Xxh3.hash64</code>.
+            The scripts that run them are in
+            <a class="xref" href="dev-base.html#dev-base-tests">Section 7.9</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-base-must" class="section">
+<h2 class="title"><span class="label">7.8. </span>What Must Hold</h2>
+<section id="dev-base-generated" class="section">
+<h3 class="title"><span class="label">7.8.1. </span>A Generated Table Is Changed in Its Generator</h3>
+<p class="para"><span id="dev-base-generated-indexterm-1" class="indexterm"></span>A module file whose head says <code class="literal">GENERATED</code>
+        is never edited. What it should say differently is changed in
+        the script that wrote it, the script is run, and both are
+        committed; when the port is moved to another commit of the
+        reference, the generators are run again
+        (<a class="xref" href="dev-upstream.html">Chapter 11</a>). The tables are generated
+        because a slip in them does not fail to compile: a keyword
+        mapped to the wrong kind gives a stream of tokens that is
+        well formed and wrong; a bit too many in a set of symbol flags
+        lets two declarations merge that should collide; a type flag
+        at another position changes the order in which the members of
+        a union are printed. And the generators check what a reader
+        would not: <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicode.py</code>
+        refuses to write when the two halves of a range table overlap,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genmessages.py</code> when
+        a code occurs twice,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code>
+        when a token's record comes to embed the base of
+        declarations. An edit by hand is lost at the next run of the
+        generator, and until then it is a difference from the
+        reference that nothing but a failing unit far from the table
+        shows. Held by running the generators and looking at
+        <b class="command">gi<span class="nb">t s</span>tatus</b>;
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentypeflags.py</code> and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code>
+        can also hold their table against what the Go compiler says
+        (<code class="option"><span class="nb">--v</span>erify</code>).</p>
+</section>
+<section id="dev-base-kind-order" class="section">
+<h3 class="title"><span class="label">7.8.2. </span>The Kinds Stand in the Reference's Order</h3>
+<p class="para"><span id="dev-base-kind-order-indexterm-1" class="indexterm"></span>The number of a kind is its place in the reference's
+        list, and the range markers at the end of
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Kind<wbr>.scaly</code>
+        (<code class="constant">KindFirstKeyword</code>,
+        <code class="constant">KindLastKeyword</code>,
+        <code class="constant">KindFirstStatement</code> and so on) are the
+        numbers of other kinds. A test for a class of kinds is a
+        comparison with two of them, over a run without gaps. A kind
+        put in, left out or moved lets all of those tests compile and
+        answer wrongly; and the dumps of the yardsticks print kinds as
+        numbers, so the numbers themselves are compared with the
+        reference's. The scanner's and the parser's yardsticks hold
+        it.</p>
+</section>
+<section id="dev-base-go-tables" class="section">
+<h3 class="title"><span class="label">7.8.3. </span>The Table of <code class="literal">UnicodeCase</code> Is the Go Toolchain's, Not the Reference's</h3>
+<p class="para"><span id="dev-base-go-tables-indexterm-1" class="indexterm"></span><span id="dev-base-go-tables-indexterm-2" class="indexterm"></span>The head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>
+        gives the reason: the reference measures how far a misspelt
+        name is from a known one with Go's own
+        <code class="code">unicode<wbr>.ToLower</code> and
+        <code class="code">strings<wbr>.EqualFold</code>, so what it answers is what the
+        Go it was built with knows of Unicode.
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code>
+        is therefore generated from the Go toolchain on the path, not
+        from the submodule, and its head says the version of Unicode
+        that Go had. With a newer Go the generator writes another
+        file than the committed one:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tools/genunicodecase.py</code></pre>
+<pre class="screen">
+genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
+                -&#62; packages/tsbase/0.1.0/tsbase/UnicodeCase.scaly</pre>
+<p class="para">That is the answer with Go 1.27.0 on the path; the committed
+        file says Unicode 15.0.0 in its head and has 1433 pairs for
+        lower case. A change of the Go
+        toolchain is thus to this table what a new commit of the
+        reference is to the others: the generator is run again, and
+        the table goes with the Go that builds the reference's half
+        of the suite. The generator checks its tables against Go over
+        every code point before it writes. The table is not to be
+        mistaken for
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsCase<wbr>.scaly</code>,
+        the case mapping of ECMAScript with its mappings to several
+        characters, which the types <code class="literal">Uppercase</code> and
+        <code class="literal">Lowercase</code> are defined by and which does
+        come from the reference.</p>
+</section>
+<section id="dev-base-module-order" class="section">
+<h3 class="title"><span class="label">7.8.4. </span>A Constant Is Read Only From a Module Declared After Its Own</h3>
+<p class="para"><span id="dev-base-module-order-indexterm-1" class="indexterm"></span>A new table module is declared in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code> before
+        every module that reads its constants, and a new constant
+        goes into a module that stands before all its readers. The
+        package file says what happens otherwise: a constant read
+        from a module declared later is an unknown name where it
+        stands as an operand, and where it stands as an argument of a
+        call the call is dropped without a word. That is why
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ScriptTarget<wbr>.scaly</code>
+        is a module of this package at all: the constants lay in the
+        checker until the scanner became their second reader. For the
+        same reason a table module calls nothing of a module behind
+        it; <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FeatureMap<wbr>.scaly</code>
+        writes out a comparison of names that the checker also has.
+        A program outside the package does not read a constant of it
+        either: the package answers a question instead
+        (<code class="methodname">Scanner<wbr>.at_eof</code> in place of a
+        comparison with <code class="constant">KindEndOfFile</code>;
+        <a class="xref" href="dev-port.html">Chapter 4</a>).</p>
+</section>
+<section id="dev-base-bytes" class="section">
+<h3 class="title"><span class="label">7.8.5. </span><code class="methodname">Scanner.char</code> Answers a Byte, and -1 Behind the End</h3>
+<p class="para"><span id="dev-base-bytes-indexterm-1" class="indexterm"></span><span id="dev-base-bytes-indexterm-2" class="indexterm"></span>The reference reads one byte of the text and widens it;
+        every arm of its loop compares with an ASCII character, and
+        only what no arm took is decoded as UTF-8. The port does the
+        same, and <code class="methodname">Scanner.char</code> must not be
+        made to decode: a decoded character is several bytes long, the
+        position would move on by another amount, and every start and
+        end behind the first character that is not ASCII would differ
+        from the reference's while the kinds still look right. Behind
+        the end both <code class="methodname">Scanner.char</code> and
+        <code class="methodname">Scanner<wbr>.char_at</code> answer -1, and the
+        test for the end of the file is that the answer is below 0;
+        the head of the scanner notes what this rests on, that a byte
+        of 128 and more widens to a positive number in Scaly. A
+        position is a count of bytes everywhere in the port, as it is
+        in the reference. Held by the scanner's yardstick, whose
+        every line is a start and an end.</p>
+</section>
+<section id="dev-base-ifs" class="section">
+<h3 class="title"><span class="label">7.8.6. </span>A Long Switch Is a Run of Independent Tests</h3>
+<p class="para"><span id="dev-base-ifs-indexterm-1" class="indexterm"></span>The reference's <code class="code">switch</code> over a character in
+        <code class="code">Scan</code>, and over a token in the parser, is long.
+        Each arm is ported as an <code class="code">if</code> block of its
+        own that returns, not as a chain of <code class="code">else if</code>.
+        The heads of the scanner and of the parser give the reason: a
+        chain nests one level deeper with each arm, of which they
+        count about forty, and the Scaly
+        compiler's planner needs stack for each level. The two forms
+        mean the same because the arms exclude each other -- each
+        compares the same value with another constant. A block that
+        does not return, or two tests that both can be true, would
+        change the meaning; the scanner's and the parser's yardsticks
+        see that where a unit of the corpus reaches the arm.</p>
+</section>
+<section id="dev-base-state" class="section">
+<h3 class="title"><span class="label">7.8.7. </span>What a Scan Changes and a Parser Reads After Going Back Is in <code class="classname">ScannerState</code></h3>
+<p class="para"><span id="dev-base-state-indexterm-1" class="indexterm"></span><code class="methodname">Scanner.mark</code> is a copy of the
+        state and <code class="methodname">Scanner<wbr>.rewind</code> an
+        assignment. A field that a scan changes and that a parser may
+        read after it has gone back therefore belongs into
+        <code class="classname">ScannerState</code>; put into
+        <code class="classname">Scanner</code> it would keep, after a rewind,
+        what the discarded scan left there. The token's value is in
+        the state for this reason: the parser goes back over a string
+        literal and then reads the value of the same token without
+        scanning again. The bytes a value points to are never changed
+        once written, which is what lets the copy be the whole of the
+        saving. Not in the state are the buffer in which a value is
+        being built and the three numbers of the last escape
+        (<code class="property">esc_len</code>, <code class="property">esc_cp</code>,
+        <code class="property">esc_size</code>), which are written and read
+        within one scan, and <code class="property">unported_pos</code>, which
+        says something about the port, not about the text.</p>
+<p class="para">The port's state has six fields where the reference's has
+        eight. The two that are the scanner's own here are
+        <code class="property">comment_<wbr>directives</code> and
+        <code class="property">skip_jsdoc_<wbr>leading_<wbr>asterisks</code>, so a
+        rewind does not put them back as the reference's does: a
+        directive in a comment that a look-ahead scanned and the parse
+        then scans again is appended to the list twice, and whoever
+        reads the list must not take two entries of one comment for
+        two directives. A file with an unused
+        <code class="literal">@ts<span class="nb">-e</span>xpect-<wbr>error</code> behind a
+        <code class="literal">let</code> that is looked ahead from is reported
+        once, as it should be. The parser's and the JSDoc yardstick
+        hold the six fields; no yardstick prints the list of
+        directives by itself.</p>
+</section>
+<section id="dev-base-shared-list" class="section">
+<h3 class="title"><span class="label">7.8.8. </span>Scanner and Parser Write One List of Diagnostics</h3>
+<p class="para"><span id="dev-base-shared-list-indexterm-1" class="indexterm"></span>The order of the diagnostics of a file is the order in
+        which they were found, and the dump compares it. An error of
+        the scanner is found between two of the parser, so it must be
+        appended at the moment of the scan, to the same list:
+        <code class="methodname">Parser<wbr>.parse_ex</code> hands its list to the
+        scanner (<code class="methodname">Scanner<wbr>.set_<wbr>diagnostics</code>)
+        before the first token. The list is never exchanged for
+        another while a parse runs, because the scanner would go on
+        writing into the old one; where the reference sets its list
+        aside and begins a new one (for the second pass over
+        <code class="literal">await</code>), the port copies the entries out
+        (<code class="methodname">DiagnosticList<wbr>.snapshot</code>) and empties
+        the one list. The same holds for the flag
+        <code class="property">has_error</code>: it is the list's, because
+        both write it.</p>
+</section>
+<section id="dev-base-dedup" class="section">
+<h3 class="title"><span class="label">7.8.9. </span>A Second Report at the Same Place Is Dropped and Still Marks the Node</h3>
+<p class="para"><span id="dev-base-dedup-indexterm-1" class="indexterm"></span><span id="dev-base-dedup-indexterm-2" class="indexterm"></span><code class="methodname">DiagnosticList.add</code> is the
+        reference's <code class="code">parseErrorAtRange</code>: a diagnostic whose
+        position is that of the last one in the list is not appended,
+        and <code class="property">has_error</code> is set whether it was
+        appended or not. Both halves are compared: without the first
+        the recovery, which often reports twice at one token, gives
+        diagnostics the reference does not have; without the second a
+        node loses <code class="constant">NodeFlagsThisNodeHasError</code>.
+        <code class="methodname">DiagnosticList<wbr>.add_<wbr>direct</code> appends
+        without either, and is for the places where the reference
+        appends to its list directly: the diagnostics copied back
+        around the second pass, the walk that reports what is not
+        JSON, the list of TypeScript syntax in a JavaScript file,
+        where two complaints at one place are two, and the list the
+        diagnostics of the JSDoc of a JavaScript file are moved to
+        (<code class="property">jsdoc_<wbr>diagnostics</code>). The scanner appends
+        so too while the checker has it look through a regular
+        expression, with a rule of its own against a second report
+        at one place (<code class="methodname">Scanner<wbr>.error_at</code>). A
+        new place that
+        reports takes the one the reference takes at that
+        line.</p>
+</section>
+<section id="dev-base-walk-order" class="section">
+<h3 class="title"><span class="label">7.8.10. </span>The Children of a Node Are Walked in the Reference's Order, the Absent Ones Left Out</h3>
+<p class="para"><span id="dev-base-walk-order-indexterm-1" class="indexterm"></span><span id="dev-base-walk-order-indexterm-2" class="indexterm"></span>An arm of <code class="methodname">AstNode<wbr>.child_at</code>
+        names its slots in the order in which
+        <code class="code">ForEachChild</code> of that record in
+        <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code> visits them; it is
+        copied from there, not thought out. A null slot gives no
+        child. A new arm of <code class="classname">NodeData</code> gets its
+        arm in <code class="methodname">AstNode<wbr>.child_at</code> in the same
+        change: the count, the setting of parents
+        and the walk of every dump go through this one function.
+        <code class="methodname">Parser<wbr>.deep_<wbr>clone_node</code> has a list of
+        slots of its own, arm by arm, and wants the new arm too where
+        a JSDoc comment can hold the kind. A wrong order is
+        another tree -- the dump of the parser prints the nodes in the
+        order of the walk, and the JSDoc dump names a node by its
+        index in it --, and a child left out is given no parent by
+        <code class="methodname">Parser<wbr>.finish_node</code>. What is not a
+        child in the reference is not one here: the diagnostics of a
+        file and the range of a list are fields beside the children.
+        Held by the parser's yardstick for every kind a unit of the
+        corpus contains.</p>
+</section>
+<section id="dev-base-arms" class="section">
+<h3 class="title"><span class="label">7.8.11. </span>A New Arm Goes to the End of <code class="classname">NodeData</code>, and a Large One Is a Reference</h3>
+<p class="para"><span id="dev-base-arms-indexterm-1" class="indexterm"></span>The head of the tree's module asks that an arm be added
+        at the end of the union and not where the alphabet would have
+        it, and that arms are not moved for tidiness: the tag of an
+        arm is the index of a jump table, and the arms a hot
+        <code class="code">choose</code> distinguishes should stay beside each
+        other. The union is as wide as its widest arm and every node
+        of every kind pays for that width, so an arm whose record is
+        large holds a reference to it and is made with
+        <code class="function">box_node_data</code>; the comment there gives
+        the measure. The arm of the file is such a one
+        (<code class="methodname">AstNode<wbr>.box_<wbr>source_file</code>).</p>
+</section>
+<section id="dev-base-copy" class="section">
+<h3 class="title"><span class="label">7.8.12. </span>A Node Copied by Value Shares What Its Arm and Its Extras Point To</h3>
+<p class="para"><span id="dev-base-copy-indexterm-1" class="indexterm"></span><span id="dev-base-copy-indexterm-2" class="indexterm"></span><span id="dev-base-copy-indexterm-3" class="indexterm"></span>The port copies a node as a whole record in some places.
+        Such a copy has its own small payload, but for an arm that
+        holds a reference it has the same record as the original, and
+        the same <code class="classname">NodeExtras</code>. A copy that is
+        going to be changed is therefore given a record of its own
+        first, with <code class="methodname">AstNode<wbr>.unshare_data</code>, and
+        every write to the extras goes through
+        <code class="methodname">AstNode<wbr>.extras_<wbr>for_<wbr>write</code>, which
+        looks at the <code class="property">owner</code> of the record and
+        copies it when that is another node. The setters
+        (<code class="methodname">AstNode<wbr>.set_<wbr>locals</code>,
+        <code class="methodname">AstNode<wbr>.set_<wbr>original</code> and the rest)
+        do so; a write past them changes the node the copy was made
+        from. The record is laid on the page of the node, never on
+        the caller's, because it must live as long as the node
+        does.</p>
+</section>
+<section id="dev-base-new-node" class="section">
+<h3 class="title"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> Writes Every Field of a Node</h3>
+<p class="para"><span id="dev-base-new-node-indexterm-1" class="indexterm"></span><span id="dev-base-new-node-indexterm-2" class="indexterm"></span><code class="methodname">AstNode<wbr>.alloc</code> answers memory of
+        the region as it is: nothing constructs the record, so
+        nothing sets a field to zero. Whoever makes a node from it
+        writes all eleven fields, as
+        <code class="methodname">Parser<wbr>.new_node</code> does, and a field
+        added to <code class="classname">AstNode</code> is added there and at
+        every other place that calls
+        <code class="methodname">AstNode<wbr>.alloc</code>. A field left out is
+        whatever lay in the memory before: the binder reads it as a
+        reference to a symbol, a checker as a number already handed
+        out.</p>
+</section>
+<section id="dev-base-optional" class="section">
+<h3 class="title"><span class="label">7.8.14. </span>Whether a Slot May Be Empty Is Read From the Reference</h3>
+<p class="para"><span id="dev-base-optional-indexterm-1" class="indexterm"></span>A field of a payload that is declared
+        <code class="literal">ref[AstNode]</code> is one where the reference always
+        has a node, and <code class="literal">ref[AstNode]?</code> is for one where
+        it may have none. Which it is, is not guessed from how the
+        port's code uses it: the reference marks an optional field
+        with the comment <code class="code"><span class="nb">//</span> Optional</code> in
+        <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>, on the record or
+        on a base the record embeds
+        (<code class="classname">ExpressionWithTypeArgumentsData</code> has
+        its <code class="property">expression</code> without and its
+        <code class="property">type_arguments</code> with the question mark,
+        as the reference's record has them). A record that serves
+        several kinds takes the widest answer: optional when it is so
+        for one of them. The port is wider than the reference in
+        places -- <code class="classname">CallExpressionData</code> has its
+        <code class="property">expression</code> with the question mark, the
+        reference's record without the comment --, which costs a
+        test; the other direction, a field without the question mark
+        where the reference may have none, is the one that
+        breaks.</p>
+</section>
+<section id="dev-base-lookahead" class="section">
+<h3 class="title"><span class="label">7.8.15. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</h3>
+<p class="para"><span id="dev-base-lookahead-indexterm-1" class="indexterm"></span>Where the reference writes
+        <code class="code">p.lookAhead(f)</code>, the port has a method of its
+        own, mostly named <code class="literal">look_ahead_</code> and what
+        <code class="code">f</code> asks, which calls
+        <code class="methodname">Parser.mark</code>, asks, and calls
+        <code class="methodname">Parser<wbr>.rewind</code> on every way out. No
+        function is handed over: the head of the parser says that a
+        helper which takes one is what Scaly's check of closures
+        rejects. Two things are easy to get wrong. Go's
+        <code class="code">&#38;&#38;</code> stops at the first false, so a
+        second <code class="methodname">Parser<wbr>.next_<wbr>token</code> is called
+        only when the first test held, as in the reference. And a
+        method that returns before the rewind leaves the parser in
+        the middle of the text. Held by the parser's
+        yardstick.</p>
+</section>
+<section id="dev-base-rewind" class="section">
+<h3 class="title"><span class="label">7.8.16. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</h3>
+<p class="para"><span id="dev-base-rewind-indexterm-1" class="indexterm"></span><span id="dev-base-rewind-indexterm-2" class="indexterm"></span>The reference's <code class="code">rewind</code> cuts its list of
+        diagnostics back to the length it had at the mark: a
+        speculation that reported and was thrown away has reported
+        nothing. <code class="classname">ParserState</code> has the fields of
+        the reference's record -- the scanner's state, the context
+        flags, the two lengths, <code class="property">has_error</code>, the
+        length of the JSDoc table, whether the statement has an
+        <code class="literal">await</code> used as a name -- save one, the
+        length of a list of clones the reference keeps for the file
+        and the port does not keep at all
+        (<code class="code">reparsedClones</code>); and it has the port's own
+        record of what is not ported, which stood in for diagnostics
+        and so has their life. What the reference does
+        not put back, the port does not either:
+        <code class="property">source_<wbr>flags</code>, the flags of the file that
+        an import expression sets, stay set though the parse that saw
+        it is discarded, and the list of declarations the reparser
+        parked (<code class="property">reparse_list</code>) is not in the
+        state. A field added to the parser is put into the state
+        exactly when the reference has it in its own. A list range
+        recorded for a discarded list needs no taking back: it is a
+        row nobody finds, because its key is the address of that
+        list.</p>
+</section>
+<section id="dev-base-unanswerable" class="section">
+<h3 class="title"><span class="label">7.8.17. </span>A Question the Port Cannot Answer Is Not Answered With No</h3>
+<p class="para"><span id="dev-base-unanswerable-indexterm-1" class="indexterm"></span><span id="dev-base-unanswerable-indexterm-2" class="indexterm"></span>The parser has two records of what it could not do.
+        <code class="property">unported_pos</code> with its tag says that at
+        this place the port stopped; it goes back with a rewind,
+        because the parse that met the place may be discarded.
+        <code class="property">unanswerable_pos</code> says that a look-ahead
+        was asked something it could not decide, and it does not go
+        back: the answer leaves the speculation and steers the parse
+        that follows. One place writes it,
+        <code class="methodname">Parser<wbr>.skip_<wbr>binding_<wbr>pattern</code>, through
+        <code class="methodname">Parser<wbr>.unanswerable_bool</code>. The
+        comments there say what answering false instead would do: it
+        would send <code class="literal">([a]: T) =&#62; U</code> down the way of
+        a type in parentheses and build a tree that nothing was held
+        against. Either record makes
+        <code class="methodname">Parser<wbr>.unported_at</code> answer a position;
+        the dump then prints <code class="literal">UNPORTED</code> and no tree,
+        and the runner counts the unit as not compared -- which is
+        said and seen, where a wrong tree that looks right is not.
+        Whoever reads the result of
+        <code class="methodname">Parser<wbr>.parse</code> reads that position
+        first.</p>
+</section>
+<section id="dev-base-lazy-jsdoc" class="section">
+<h3 class="title"><span class="label">7.8.18. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</h3>
+<p class="para"><span id="dev-base-lazy-jsdoc-indexterm-1" class="indexterm"></span><span id="dev-base-lazy-jsdoc-indexterm-2" class="indexterm"></span>The reference parses a comment that was deferred on a new
+        parser, which knows the script kind and nothing of where the
+        node stood. The port parses on the parser that made the tree,
+        so <code class="methodname">Parser<wbr>.parse_<wbr>jsdoc_<wbr>for_node</code> sets
+        the context flags to what a new parser begins with
+        (<code class="methodname">Parser<wbr>.initial_<wbr>context_<wbr>flags</code>) for
+        the time of the parse; otherwise the flag of a declaration
+        file would be on every node of every comment in it, where the
+        reference has none. Before it parses it looks into the table,
+        because the comments parsed with the file (those with
+        <code class="literal">@see</code> or <code class="literal">@link</code>) were
+        made under the flags of that time and the reference answers
+        them so. And since such a parse writes into the file's parser
+        and onto its page while several checkers may be asking,
+        <code class="methodname">Parser<wbr>.jsdoc_<wbr>for_node</code> takes the one
+        lock for rare writes into shared state
+        (<code class="function">enter_<wbr>shared</code>,
+        <code class="function">leave_<wbr>shared</code>;
+        <a class="xref" href="dev-memory.html">Chapter 5</a>). That lock does not nest:
+        nothing called under it may take it again. The flags are held
+        by the JSDoc yardstick, whose dump prints them for every
+        JSDoc node; the yardstick asks from one thread, so it says
+        nothing of the lock.</p>
+</section>
+<section id="dev-base-dup" class="section">
+<h3 class="title"><span class="label">7.8.19. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</h3>
+<p class="para"><span id="dev-base-dup-indexterm-1" class="indexterm"></span>The head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code> says
+        what happens to two functions of one type with one name and
+        one list of parameters: they become one symbol, one body is
+        kept, nothing complains, and the callers of the other get it
+        (the comment at <code class="methodname">Scanner<wbr>.byte_at</code> tells
+        of such a pair). In files of this size a second definition
+        thousands of lines away is not seen by reading. The script
+        does not compare the parameters: it prints a row for every
+        name that one type defines more than once, with the lines, and
+        ends with status 1 when there is a row. Functions that differ
+        in their parameters are among the rows -- the forms of
+        <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code> with one, two
+        and three arguments of a message, for one --, so the script
+        prints some thirty rows and ends with status 1 on the tree as
+        it is. It is run after a change that added a function
+        (<a class="xref" href="dev-traps.html">Chapter 6</a>), and what is looked at is a row
+        that was not there before: its lines are read, and the two
+        lists of parameters must differ.</p>
+</section>
+<section id="dev-base-one-stream" class="section">
+<h3 class="title"><span class="label">7.8.20. </span>A Dump Is One Text, Written Once, Through One Stream</h3>
+<p class="para"><span id="dev-base-one-stream-indexterm-1" class="indexterm"></span>A dump module collects its lines in one
+        <code class="code">StringBuilder</code> and writes them with one
+        call of <code class="code">Console<wbr>.print</code>. The head of
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>AstDump<wbr>.scaly</code>
+        says why: the statement <code class="code">print</code> of the language and
+        <code class="code">Console<wbr>.print</code> are two streams to the
+        same file descriptor, one buffered and one not; a program that
+        uses both writes its lines in another order than it made them,
+        and a dump in another order is a failed comparison. So
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>,
+        which writes all sections of a unit, writes them through
+        <code class="code">Console</code>, and the programs for one yardstick use
+        <code class="code">print</code> only for a line that is the whole of their
+        answer -- the usage, a file that cannot be read,
+        <code class="literal">UNPORTED</code> -- and end behind it.</p>
+</section>
+</section>
+<section id="dev-base-tests" class="section">
+<h2 class="title"><span class="label">7.9. </span>The Tests</h2>
+<p class="para"><span id="dev-base-tests-indexterm-1" class="indexterm"></span><span id="dev-base-tests-indexterm-2" class="indexterm"></span><span id="dev-base-tests-indexterm-3" class="indexterm"></span><span id="dev-base-tests-indexterm-4" class="indexterm"></span>Three yardsticks of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> hold this
+      package, each over every unit of the corpus
+      (<a class="xref" href="dev-testing.html">Chapter 3</a> says what a unit is and how the
+      reference's half is built):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">scanner</dt>
+<dd class="listitem"><p class="para">the tokens of the unit -- kind, start, end and flags,
+            token for token (<code class="classname">TokenDump</code> against
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tokens.go</code>).
+            It holds the tables of kinds, keywords and identifier
+            characters with the scanner.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">parser</dt>
+<dd class="listitem"><p class="para">the tree in the order of the walk -- kind, position,
+            end and flags of every node --, the syntactic diagnostics
+            with code and range, and those of the second list
+            (<code class="classname">AstDump</code> against
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>ast.go</code>).
+            A unit named <code class="literal">.json</code> is parsed by the
+            second grammar on both sides.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">jsdoc</dt>
+<dd class="listitem"><p class="para">for every node of that walk the JSDoc trees that hang
+            on it (<code class="classname">JsDocDump</code> against
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>jsdoc.go</code>).
+            It is no part of the second: JSDoc is not in the tree the
+            parser's dump walks, so a port that made none and one that
+            made it wrongly would both pass there.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The runner takes a filter as its argument and prints for
+      each yardstick how many units matched, how many said
+      <code class="literal">UNPORTED</code>, how many differ in a way
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> explains,
+      and how many differ without an explanation. For the scanner a
+      run of the first stage of the corpus said:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh</code></pre>
+<pre class="screen">
+scanner yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">and the same four numbers for the parser and for JSDoc. The
+      programs it builds lie in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code> and
+      can be run on a file of one's own, as the dumps in
+      <a class="xref" href="dev-base.html#dev-base-dumps">Section 7.7</a> were; beside them lie the
+      reference's (<code class="filename made">oracle_<wbr>tokens</code>,
+      <code class="filename made">oracle_ast</code>,
+      <code class="filename made">oracle_<wbr>jsdoc</code>), which print the
+      same lines with the names of the kinds and are the quickest way
+      to read a dump.</p>
+<p class="para"><span id="dev-base-tests-indexterm-5" class="indexterm"></span><span id="dev-base-tests-indexterm-6" class="indexterm"></span><span id="dev-base-tests-indexterm-7" class="indexterm"></span><span id="dev-base-tests-indexterm-8" class="indexterm"></span>The small ports have arms that no unit of the corpus
+      reaches, and an arm nothing reaches is not told from a right
+      one. Four scripts therefore generate a corpus of their own from
+      a fixed seed, give it to a module of this package and to a Go
+      program over the reference's own code, and compare the two
+      outputs:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/numcheck.sh      <span class="c"># jsnum: text to number and back</span>
+packages/tscaly/tests/arithcheck.sh    <span class="c"># jsnum: the operators</span>
+packages/tscaly/tests/pathcheck.sh     <span class="c"># tspath: absolute paths</span>
+packages/tscaly/tests/hashcheck.sh     <span class="c"># xxh3: hash64</span></code></pre>
+<p class="para">Each takes the number of lines as its argument (20 000
+      without one). Three compare byte for byte. The fourth,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>, does
+      so for twelve of its thirteen columns: the result of
+      <code class="literal">**</code> must be of the reference's sort -- not a
+      number, an infinity and its sign, a zero, the sign of anything
+      else -- and may differ from it in the last digits, by up to 512
+      steps of a double, because
+      <code class="function">jsnum_<wbr>exponentiate</code> asks the C library's
+      <code class="code">pow</code> where the reference has Go's. A change to
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>jsnum<wbr>.scaly</code>,
+      to the absolute paths of
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code>
+      or to
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code> is
+      held by its script, not by the yardsticks, which may all stay
+      as they were.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-compiler.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. The Compiler</span></a><a rel="next" class="next" href="dev-checker.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. Binder, Program and Checker</span></a></nav>
+</footer>
+</body>
+</html>

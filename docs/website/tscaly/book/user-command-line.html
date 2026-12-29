@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. The Command Line – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-intro.html" title="Chapter 1. What tscaly Is">
+<link rel="next" href="user-compiling.html" title="Chapter 3. Checking and Emitting">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 2. The Command Line</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-intro.html" title="Chapter 1. What tscaly Is"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-compiling.html" title="Chapter 3. Checking and Emitting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-command-line" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>The Command Line</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-command-line.html#user-command-line-program"><span class="label">2.1. </span>The Program's Own Arguments</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-scenario"><span class="label">2.2. </span>The Scenarios File</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-answer"><span class="label">2.3. </span>What the Program Prints</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-status"><span class="label">2.4. </span>The Exit Statuses of a Command</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-script"><span class="label">2.5. </span>The Book's Script for Scenarios</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-arguments"><span class="label">2.6. </span>How the Arguments of the Command Are Read</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-order"><span class="label">2.7. </span>What a Command Does, in the Order It Decides</a><ol>
+<li class="section"><a href="user-command-line.html#user-command-line-help"><span class="label">2.7.1. </span>Help, All Options, the Version</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-init"><span class="label">2.7.2. </span>A New Configuration File</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-project"><span class="label">2.7.3. </span>A Project and Its Configuration File</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-show"><span class="label">2.7.4. </span>Showing the Configuration and the Files</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-command-line.html#user-command-line-build"><span class="label">2.8. </span>The Build Command and Watching</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-environment"><span class="label">2.9. </span>The Environment</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-command-line-indexterm-1" class="indexterm"></span><span id="user-command-line-indexterm-2" class="indexterm"></span>The compiler is one program,
+    <b class="command">tscaly_exec</b>, and it has two command lines. The
+    outer one is the program's own and takes two words: a mode and the
+    name of a scenarios file. The inner one is the command line of
+    <b class="command">tsc</b>, ported with the rest of the driver: it is
+    handed its arguments by a line of the scenarios file, compiles the
+    files of a tree that the same file describes, and its answer is
+    printed by the program -- the exit status as a name, what it wrote
+    to the terminal, and the tree with the files it made. This chapter
+    goes through both: the program's arguments, the scenarios file word
+    by word, what the program prints, and then the arguments of the
+    command inside, each as it answers here. <a class="xref" href="install-first-run.html">Chapter 3, “A First Run” in <cite>Installation</cite></a> has the smallest such run; this
+    chapter starts where that one ends.</p>
+<p class="para">Every command of this chapter was run as it is printed, in the
+    directory <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>command<span class="nb">-l</span>ine/</code> of
+    the repository, with the compiler on the path as
+    <b class="command">tscaly_exec</b> (the name <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a> builds it under).
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs them again and
+    compares what they give with what is printed here.</p>
+<section id="user-command-line-program" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Program's Own Arguments</h2>
+<p class="para"><span id="user-command-line-program-indexterm-1" class="indexterm"></span>The program wants exactly two arguments. Without
+      them it says how it is used and ends with status 2:</p>
+<pre class="screen">
+$ tscaly_exec
+usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
+<p class="para">A TypeScript file is no scenarios file, and one argument is
+      not two; the answer is the same line and the same status:</p>
+<pre class="screen">
+$ tscaly_exec one/hello.ts
+usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--b</span>atch</code><span id="user-command-line-program-indexterm-2" class="indexterm"></span> <var class="replaceable">scenarios file</var></dt>
+<dd class="listitem"><p class="para">Replays every scenario of the file and prints, for each
+            step, the tree of files before the command, the exit status,
+            what the command wrote, and the tree after it. This is the
+            mode the driver's yardstick uses
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>,
+            <a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>), and the mode in which a
+            reader sees the files a compilation emitted. The files are
+            checked by one checker, whatever the command line says,
+            unless the environment names another number (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--b</span>ench-<wbr>batch</code><span id="user-command-line-program-indexterm-3" class="indexterm"></span> <var class="replaceable">scenarios file</var></dt>
+<dd class="listitem"><p class="para">The same replay without the two trees and without the
+            second build that <code class="option"><span class="nb">--b</span>atch</code> makes of every
+            later step (<a class="xref" href="user-command-line.html#user-command-line-answer">Section 2.3</a>): what
+            a measurement wants. In this mode the program switches the
+            pool of checkers on, so the files are checked by four
+            checkers side by side -- by fewer where the program has
+            fewer files -- unless <code class="option"><span class="nb">--s</span>ingleThreaded</code> or
+            the environment says otherwise (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9</a>), and it ends the
+            process after the last scenario without giving the memory
+            back page by page. <a class="xref" href="user-performance.html">Chapter 7</a>
+            measures with it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--x</span>xh3</code> <var class="replaceable">file</var>,
+          <code class="option"><span class="nb">--g</span>unzip</code> <var class="replaceable">file</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-program-indexterm-4" class="indexterm"></span>Two probes that <code class="function">main</code> has
+            beside the modes and the usage line does not name. They hold
+            two small ports against what the original takes from
+            libraries: <code class="option"><span class="nb">--x</span>xh3</code> prints the hash of every
+            beginning of the file, from no byte to 2100 bytes or to the
+            whole file, a line each, and <code class="option"><span class="nb">--g</span>unzip</code> writes what a gzip file
+            unpacks to.</p>
+<pre class="screen">
+$ tscaly_exec --xxh3 one/hello.ts | head -3
+0 99aa06d3014798d86001c324468d497f
+1 12d8bdd17f74de858c40219a46b9f81b
+2 b3b186e95fe421f59554a4eadb1a903c
+$ gzip -c one/hello.ts &#62; hello.ts.gz
+$ tscaly_exec --gunzip hello.ts.gz
+const greeting: string = "hello";
+console.log(greeting);</pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Any other first word gives a second usage line, which names
+      one mode only, and status 2 again:</p>
+<pre class="screen">
+$ tscaly_exec --check hello.scenario
+usage: tscaly_exec --batch &#60;scenarios file&#62;</pre>
+<p class="para"><span id="user-command-line-program-indexterm-5" class="indexterm"></span>The status of the process says how the replay went, not
+      how the compilations in it went. It is 2 after a usage line, 1
+      where there is no file of the name given, and 0 where the replay
+      came to the end of the file -- also when a command in the file
+      reported errors or met something that is not ported. What a
+      command answered is in the text the program prints. The status
+      is 3 where a scenario has no end, and where something else than
+      the first line of a scenario stands at a place where one must
+      begin: at the beginning of the file, or behind the end of a
+      scenario, be it one empty line. The scenarios before that place
+      have been replayed by then.</p>
+<pre class="screen">
+$ tscaly_exec --batch nowhere.scenario
+cannot read nowhere.scenario</pre>
+<p class="para">Status 3 comes without a word: <b class="command">tscaly_exe<span class="nb">c --b</span>atc<span class="nb">h
+      o</span>ne<span class="nb">/h</span>ello.ts</b> prints nothing and ends with it. A file
+      that is there and cannot be read is taken for an empty one:
+      nothing is printed, and the status is 0.</p>
+</section>
+<section id="user-command-line-scenario" class="section">
+<h2 class="title"><span class="label">2.2. </span>The Scenarios File</h2>
+<p class="para"><span id="user-command-line-scenario-indexterm-1" class="indexterm"></span><span id="user-command-line-scenario-indexterm-2" class="indexterm"></span>The program reads no TypeScript file from the machine's
+      disk by itself and writes none. The system the ported command
+      line runs against is the one the original's tests run against: a
+      tree of files held in memory, with a clock that goes on by one
+      tick at every file written and at every time taken
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code>).
+      A scenarios file describes such a tree and what is done in it,
+      step by step. Here is one with a single file and a single
+      command, written by the book's script from the directory
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>command-<wbr>line<span class="nb">/o</span>ne/</code> (<a class="xref" href="user-command-line.html#user-command-line-script">Section 2.5</a>):</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts &#62; hello.scenario</pre>
+<pre class="screen">
+==== TSCALY-SCENARIO scenario
+cwd /home/src/workspaces/project
+deflib 526
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+step 0
+write 57 /home/src/workspaces/project/hello.ts
+const greeting: string = "hello";
+console.log(greeting);
+
+run hello.ts
+==== TSCALY-END</pre>
+<p class="para">The file is read line by line; a line is known by its first
+      word. A scenario begins with <code class="literal">==== TSCALY-<wbr>SCENARIO</code>
+      and a key, which the answer repeats, and ends with the line
+      <code class="literal">==== TSCALY<span class="nb">-E</span>ND</code>. One file may hold many
+      scenarios, one behind the other with nothing between them, not
+      an empty line either; each
+      gets a system of its own. Before the first step stand the words
+      that say what the system is like:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cwd</code> <var class="replaceable">path</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-3" class="indexterm"></span>The current directory of the command. Without the
+            line it is <code class="filename made"><span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>workspaces/<wbr>project</code>.
+            Relative names on the command line and the names in the
+            diagnostics are counted from it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">case</code> <code class="literal">0</code> or <code class="literal">1</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-4" class="indexterm"></span>Whether the file system tells <code class="filename made">Two.ts</code>
+            from <code class="filename made">two.ts</code>: <code class="literal">1</code>, which
+            is also what holds without the line, or <code class="literal">0</code>
+            for a file system that does not.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">root</code> <var class="replaceable">root</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-5" class="indexterm"></span>A root as Windows writes it, <code class="literal">c:/</code>.
+            The default libraries then lie under it, in
+            <code class="filename made">c:<span class="nb">/h</span>ome/<wbr>src/<wbr>tslibs/<wbr>TS<span class="nb">/L</span>ib</code>; without the
+            line they lie in <code class="filename made"><span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>tslibs/<wbr>TS<span class="nb">/L</span>ib</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">env</code> <var class="replaceable">name</var> tab <var class="replaceable">value</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-6" class="indexterm"></span>A variable of the environment the command sees. The
+            command inside does not see the environment of the process:
+            what it asks for -- whether to write colours, how wide the
+            terminal is -- it asks the scenario (<a class="xref" href="user-command-line.html#user-command-line-environment">Section 2.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">deflib</code> <var class="replaceable">bytes</var>, then the text on the lines that follow</dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-7" class="indexterm"></span><span id="user-command-line-scenario-indexterm-8" class="indexterm"></span>The text of the default libraries. Before a command of
+            step 0 the program lays 108 library files into the
+            library directory -- <code class="filename made">lib.d.ts</code> and the
+            107 that the port's table of options names --, each with
+            this one text, unless the scenario has written a
+            file of that name itself. The number before the text is its
+            length in bytes; the text ends with one line end more, which
+            is not counted. Without the line the library files are
+            empty, and a compilation then misses the global types
+            (<a class="xref" href="user-compiling.html#user-compiling-libraries">Section 3.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Then come the steps. A step is the line
+      <code class="literal">step</code> with its number, counted from 0, the edits
+      of the tree, and one command. The numbers are not only names:
+      the library files are laid before the commands of step 0, so
+      that a scenario whose first step has another number has none
+      and a compilation in it stops with the tag
+      <code class="literal">lib<span class="nb">-f</span>ile-<wbr>missing</code>; and it is the steps with a
+      number above 0 that get the second build of <a class="xref" href="user-command-line.html#user-command-line-answer">Section 2.3</a>. The system is made at the
+      first <code class="literal">step</code> line: an edit that stands before
+      it is passed over without a word, and a command there ends the
+      program with a message of the Scaly runtime and a status of its
+      own.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">write</code> <var class="replaceable">bytes</var> <var class="replaceable">path</var>, then the text</dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-9" class="indexterm"></span>A file with this text, new or in the place of the one
+            that was there. As with <code class="literal">deflib</code>, the
+            length is what lets the text hold any line, also one that
+            looks like a word of the format.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">file</code> <var class="replaceable">path</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-10" class="indexterm"></span>A file that lies on the machine's disk under this very
+            path. Its text is not in the scenario: the program reads it
+            from the disk the first time something asks for it. Under
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> a file nothing asks for is
+            never read; <code class="option"><span class="nb">--b</span>atch</code> reads every file
+            behind the second tree of a step, for the copy of the tree
+            it keeps. A path at which the disk has no file gives an
+            empty file, without a word.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>
+            writes a whole project so when it is given
+            <code class="option"><span class="nb">--p</span>aths<span class="nb">-o</span>nly</code> (<a class="xref" href="user-compiling.html#user-compiling-project-on-disk">Section 3.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">file<span class="nb">-a</span>s</code> <var class="replaceable">path</var> tab <var class="replaceable">path on disk</var></dt>
+<dd class="listitem"><p class="para">The same, with the file under another path in the tree
+            than on the disk: the way the real default libraries come
+            into the library directory. The path on disk may be relative
+            to the directory the program was started in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">delete</code> <var class="replaceable">path</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-11" class="indexterm"></span>The file is taken away.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">touch</code> <var class="replaceable">path</var></dt>
+<dd class="listitem"><p class="para">The file gets the time of the clock's next tick and
+            keeps its text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">link</code> <var class="replaceable">path</var> tab <var class="replaceable">target</var></dt>
+<dd class="listitem"><p class="para">A symbolic link.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">run</code> <var class="replaceable">arguments</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-12" class="indexterm"></span>The command: the arguments of <b class="command">tsc</b>,
+            separated not by blanks but by the character U+001F, the
+            unit separator, so that an argument may hold a blank.
+            <code class="literal">run</code> and a blank with nothing behind it is
+            a command line without arguments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cycle</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-13" class="indexterm"></span>In the place of <code class="literal">run</code>, behind a step
+            that started a watching command: the watcher is told which
+            files the edits of this step changed and does its next
+            round (<a class="xref" href="user-compiling.html#user-compiling-watch">Section 3.11</a>). Where no
+            command is watching, the step stops with the tag
+            <code class="literal">watch-<wbr>cycle</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unsupported</code> <var class="replaceable">anything</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-scenario-indexterm-14" class="indexterm"></span>Also in the place of a command: the step stops with
+            the tag <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>. The
+            yardstick writes this word where a baseline of the original
+            has an edit the format cannot say.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Paths are written with slashes and from the root; the path
+      of an edit is taken as it is written and not counted from
+      <code class="literal">cwd</code>. A script of the example directory writes a scenario by hand
+      that has these words, all but <code class="literal">file</code> and
+      <code class="literal">cycle</code>, which come with a project on disk and
+      with watching:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># words.sh -- a script of The tscaly Book: it writes a scenarios file by</span>
+<span class="c"># hand that holds the words of the format but file and cycle. (The lengths</span>
+<span class="c"># are counted in characters here; the texts are ASCII, so that is their</span>
+<span class="c"># length in bytes.)</span>
+tab=$(<span class="k">printf</span> <span class="s">'\t'</span>)
+us=$(<span class="k">printf</span> <span class="s">'\037'</span>)
+lib=../lib/small-lib.d.ts
+one=<span class="s">'import { two } from "./Two";</span>
+<span class="k">export</span> const one: number = two - <span class="n">1</span>;
+<span class="s">'</span>
+cat &#60;&#60;END
+==== TSCALY-SCENARIO words
+cwd c:/work
+<span class="k">case</span> <span class="n">0</span>
+root c:/
+env NO_COLOR<span class="e">${tab}</span><span class="n">1</span>
+deflib $(wc -c &#60; <span class="e">$lib</span> | tr -d <span class="s">' '</span>)
+$(cat <span class="e">$lib</span>)
+
+step <span class="n">0</span>
+write <span class="e">${#one}</span> c:/work/one.ts
+<span class="e">$one</span>
+file-as c:/work/two.ts<span class="e">${tab}</span>two.ts
+link c:/work/again.ts<span class="e">${tab}</span>c:/work/one.ts
+run one.ts<span class="e">${us}</span>--listFiles<span class="e">${us}</span>--noEmit
+step <span class="n">1</span>
+touch c:/work/one.ts
+delete c:/work/two.ts
+run one.ts<span class="e">${us}</span>--listFiles<span class="e">${us}</span>--noEmit
+step <span class="n">2</span>
+unsupported rewrite c:/work/one.ts
+==== TSCALY-END
+END</code></pre>
+<p class="para">As <b class="command">ca<span class="nb">t -v</span>t</b> shows the result, with
+      <code class="literal">^I</code> for a tab and <code class="literal">^_</code> for the
+      separator of the arguments:</p>
+<pre class="screen">
+$ sh words.sh &#62; words.scenario
+$ cat -vt words.scenario
+==== TSCALY-SCENARIO words
+cwd c:/work
+case 0
+root c:/
+env NO_COLOR^I1
+deflib 526
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+step 0
+write 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+file-as c:/work/two.ts^Itwo.ts
+link c:/work/again.ts^Ic:/work/one.ts
+run one.ts^_--listFiles^_--noEmit
+step 1
+touch c:/work/one.ts
+delete c:/work/two.ts
+run one.ts^_--listFiles^_--noEmit
+step 2
+unsupported rewrite c:/work/one.ts
+==== TSCALY-END</pre>
+<p class="para">What the program makes of it is the first thing the next
+      section reads.</p>
+</section>
+<section id="user-command-line-answer" class="section">
+<h2 class="title"><span class="label">2.3. </span>What the Program Prints</h2>
+<p class="para"><span id="user-command-line-answer-indexterm-1" class="indexterm"></span>The answer goes to the standard output. It repeats the
+      scenario's first line, and for every step it has a block of this
+      shape:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== TSCALY<span class="nb">-S</span>TEP</code> <var class="replaceable">number</var></dt>
+<dd class="listitem"><p class="para">The step, as the scenario numbers it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== PRE</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-answer-indexterm-2" class="indexterm"></span>The tree as the command finds it, after the edits of the
+            step. A line <code class="literal">F</code> is a file: the tick of the
+            clock at which it was last written or touched, a 1 if the command of the step wrote it -- so only in
+            the second tree -- and a 0 if not, the length of its text
+            in bytes, its path; the text follows on the next lines. A line
+            <code class="literal">S</code> is a symbolic link with its target. A
+            line <code class="literal">L</code> is a default library file that
+            nothing has read or written yet, with its tick and its path; its text
+            is the one of <code class="literal">deflib</code> and is not printed
+            again.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== EXIT</code> <var class="replaceable">name</var></dt>
+<dd class="listitem"><p class="para">The exit status of the command, by its name (<a class="xref" href="user-command-line.html#user-command-line-status">Section 2.4</a>). A
+            <code class="literal">cycle</code> has none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== OUTPUT</code> <var class="replaceable">bytes</var></dt>
+<dd class="listitem"><p class="para">What the command wrote to the terminal, as many bytes
+            as the number says, then a line end.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== POST</code></dt>
+<dd class="listitem"><p class="para">The tree after the command. What the command emitted is
+            here and nowhere else: the files with a 1 in their
+            line.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== UNPORTED</code> <var class="replaceable">tag</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-answer-indexterm-3" class="indexterm"></span><span id="user-command-line-answer-indexterm-4" class="indexterm"></span>In the place of the last three: the command met
+            something the port does not do, and stopped. The tag names
+            the first such thing. The scenario ends there; its later
+            steps are not replayed. <a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Section 4.7</a> says how that differs
+            from a diagnostic.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">For the scenario with the one file:</p>
+<pre class="screen">
+$ tscaly_exec --batch hello.scenario &#62; hello.answer
+$ grep -v '^L ' hello.answer
+==== TSCALY-SCENARIO scenario
+==== TSCALY-STEP 0
+==== PRE
+F 1 0 57 /home/src/workspaces/project/hello.ts
+const greeting: string = "hello";
+console.log(greeting);
+
+==== EXIT Success
+==== OUTPUT 40
+!!! List files start
+!!! List files end
+
+==== POST
+F 1 0 57 /home/src/workspaces/project/hello.ts
+const greeting: string = "hello";
+console.log(greeting);
+
+F 99 0 526 /home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+F 119 1 63 /home/src/workspaces/project/hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);
+
+==== TSCALY-END</pre>
+<p class="para">The lines left out by the <b class="command">grep</b> are the
+      library files nothing read. The first tree has 108 of them:</p>
+<pre class="screen">
+$ sed '/^==== EXIT/,$d' hello.answer | grep -c '^L '
+108</pre>
+<p class="para">In the second tree one of them has become a file with its
+      text, <code class="filename made">lib.es2025<wbr>.full.d.ts</code>: the command
+      read it, as the default library of the default target. The last
+      file of the second tree is the JavaScript the command emitted,
+      written at tick 119 of the clock.</p>
+<p class="para"><span id="user-command-line-answer-indexterm-5" class="indexterm"></span><span id="user-command-line-answer-indexterm-6" class="indexterm"></span>The two lines with the exclamation marks in the output are
+      not the compiler's. The system the command runs against is the
+      test harness's, and the harness of the original marks what a
+      listing option prints, so that it can leave these lines out
+      where it holds the output of two builds against each other
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>
+      of the original); the port prints the same marks at the same
+      places, and the yardstick reads them by the same rules. They
+      come with every compilation, also where nothing is listed
+      between them. The other marks of this kind are
+      <code class="literal">!!! Statistics start</code>,
+      <code class="literal">!!! Trace start</code>, <code class="literal">!!! Build Status
+      Report Start</code> and <code class="literal">!!! Watch Status Report
+      Start</code>, each with its <code class="literal">end</code>; the time
+      between the last two is no clock's and always reads
+      <code class="literal">12:00:00 AM</code>.</p>
+<p class="para">The scenario of the script <code class="filename made">words.sh</code>
+      shows the rest: a file named by its place on disk, a link, a
+      second step, and a stop.</p>
+<pre class="screen">
+$ tscaly_exec --batch words.scenario | grep -v '^L '
+==== TSCALY-SCENARIO words
+==== TSCALY-STEP 0
+==== PRE
+F 1 0 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+F 2 0 0 c:/work/two.ts
+
+S c:/work/again.ts	c:/work/one.ts
+==== EXIT Success
+==== OUTPUT 117
+!!! List files start
+c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+c:/work/Two.ts
+c:/work/one.ts
+!!! List files end
+
+==== POST
+F 1 0 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+F 2 0 0 c:/work/two.ts
+
+S c:/work/again.ts	c:/work/one.ts
+F 100 0 526 c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+==== TSCALY-STEP 1
+==== PRE
+F 119 0 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+S c:/work/again.ts	c:/work/one.ts
+F 100 0 526 c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+==== EXIT DiagnosticsPresent_OutputsSkipped
+==== OUTPUT 197
+one.ts(1,21): error TS2307: Cannot find module './Two' or its corresponding type declarations.
+!!! List files start
+c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+c:/work/one.ts
+!!! List files end
+
+==== POST
+F 119 0 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+S c:/work/again.ts	c:/work/one.ts
+F 100 0 526 c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+==== SHADOW-OUTPUT 197
+one.ts(1,21): error TS2307: Cannot find module './Two' or its corresponding type declarations.
+!!! List files start
+c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+c:/work/one.ts
+!!! List files end
+
+==== TSCALY-STEP 2
+==== PRE
+F 119 0 65 c:/work/one.ts
+import { two } from "./Two";
+export const one: number = two - 1;
+
+S c:/work/again.ts	c:/work/one.ts
+F 100 0 526 c:/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest
+// default library a check runs with. It declares the global types the
+// checker asks for by name, and a console.
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface RegExp {}
+interface String { length: number; }
+declare const console: { log(...data: any[]): void; };
+
+==== UNPORTED scenario-edit-unsupported
+==== TSCALY-END</pre>
+<p class="para">Four things are to be seen here. The file system does not
+      tell <code class="filename made">Two.ts</code> from <code class="filename made">two.ts</code>, so the import is found, and the
+      listing names the file as the import wrote it. The file that
+      lies on disk stands in both trees of the first step with a
+      length of 0: a tree prints the text the system holds, and the
+      compiler has read the text of this file from the disk for
+      itself, when it parsed it. (Had the second step not deleted the
+      file, its trees would show the text: <code class="option"><span class="nb">--b</span>atch</code>
+      reads every file into the system behind a step.) After the <code class="literal">touch</code> the first file has tick 119
+      in place of 1, and with the second file deleted the import is
+      no longer found. And the second step has a block more:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== SHADOW-<wbr>OUTPUT</code> <var class="replaceable">bytes</var>,
+          <code class="literal">==== SHADOW<span class="nb">-F</span>ILE</code> <var class="replaceable">bytes</var> <var class="replaceable">path</var>,
+          <code class="literal">==== SHADOW-<wbr>UNPORTED</code> <var class="replaceable">tag</var></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-answer-indexterm-7" class="indexterm"></span>For every step after the first,
+            <code class="option"><span class="nb">--b</span>atch</code> runs the step's command once more
+            -- for a <code class="literal">cycle</code> the command of step 0 --
+            in a fresh system that has all the edits up to this step,
+            and prints each file that run wrote and what it wrote to
+            the terminal, or the tag it stopped with. The harness of the original does the same to
+            hold an incremental build against a clean one;
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> leaves it out.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== WATCH</code> <var class="replaceable">bytes</var>,
+          <code class="literal">==== PROGRAMS</code> <var class="replaceable">bytes</var></dt>
+<dd class="listitem"><p class="para">Behind the second tree, where there is something to
+            say: what a watching command watches, and for an
+            incremental program which files it checked again and whose
+            signatures it computed (<a class="xref" href="user-compiling.html#user-compiling-watch">Section 3.11</a> shows both).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> prints the same lines without
+      the trees and without the shadow:</p>
+<pre class="screen">
+$ tscaly_exec --bench-batch hello.scenario
+==== TSCALY-SCENARIO scenario
+==== TSCALY-STEP 0
+==== PRE
+==== EXIT Success
+==== OUTPUT 40
+!!! List files start
+!!! List files end
+
+==== POST
+==== TSCALY-END</pre>
+</section>
+<section id="user-command-line-status" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Exit Statuses of a Command</h2>
+<p class="para"><span id="user-command-line-status-indexterm-1" class="indexterm"></span>The command line inside has six statuses
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code>),
+      and the program prints the name the original has for it
+      (<code class="function">exit_status_name</code>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 6%"><col style="width: 44%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">When</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry"><code class="literal">Success</code><span id="user-command-line-status-indexterm-2" class="indexterm"></span></td>
+<td class="entry">no diagnostic was reported; also what
+              <code class="option"><span class="nb">--i</span>nit</code>, <code class="option"><span class="nb">--v</span>ersion</code>,
+              <code class="option"><span class="nb">--h</span>elp</code> and the start of a watching
+              command answer</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry"><code class="literal">DiagnosticsPresent_<wbr>OutputsSkipped</code><span id="user-command-line-status-indexterm-3" class="indexterm"></span></td>
+<td class="entry">something was reported and no file was emitted: an
+              error of the command line itself, or of a compilation
+              that emits nothing</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code><span id="user-command-line-status-indexterm-4" class="indexterm"></span></td>
+<td class="entry">something was reported, and the files were emitted
+              all the same</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry"><code class="literal">InvalidProject_<wbr>OutputsSkipped</code></td>
+<td class="entry">the name is there; nothing in the driver answers
+              with it</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"><code class="literal">ProjectReferenceCycle_<wbr>OutputsSkipped</code><span id="user-command-line-status-indexterm-5" class="indexterm"></span></td>
+<td class="entry">a build whose projects refer to each other in a
+              circle (<a class="xref" href="user-compiling.html#user-compiling-build">Section 3.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry"><code class="literal">NotImplemented</code></td>
+<td class="entry">the command stopped; the program then prints
+              <code class="literal">==== UNPORTED</code> with the tag in the place
+              of the status</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Which of the three first ones a compilation ends with is the
+      subject of <a class="xref" href="user-diagnostics.html#user-diagnostics-status">Section 4.5</a>.</p>
+</section>
+<section id="user-command-line-script" class="section">
+<h2 class="title"><span class="label">2.5. </span>The Book's Script for Scenarios</h2>
+<p class="para"><span id="user-command-line-script-indexterm-1" class="indexterm"></span><span id="user-command-line-script-indexterm-2" class="indexterm"></span>The repository has two programs that write scenarios
+      files, and both have another purpose than a reader's:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> writes
+      them from the baselines of the original's tests, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>
+      writes one for a whole project with its configuration file, for a
+      measurement. For the small trees of this guide the book brings a
+      script of its own, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>scenario.py</code>.
+      It is a script of the book and no part of the port; it needs
+      Python 3 and nothing else. Its head says what it does:</p>
+<pre class="screen">
+  scenario.py make [options] STEP [+ STEP ...]
+      writes the scenarios file to the standard output
+      --name KEY          the scenario's key (default: scenario)
+      --cwd PATH          the virtual current directory
+                          (default: /home/src/workspaces/project)
+      --case 0|1          file names without or with regard to case
+      --root ROOT         a Windows-style root, e.g. c:/
+      --env NAME=VALUE    an environment variable of the scenario (repeatable)
+      --lib FILE          the text every default library file gets (deflib)
+      --libs DIR          the real default libraries: every lib*.d.ts of DIR,
+                          named by its path on disk (file-as), read by
+                          tscaly_exec when first asked for
+      --bundled           --libs with the directory of the reference, where
+                          the repository this script lies in has it:
+                          packages/tscaly/_submodules/typescript-go/
+                          internal/bundled/libs
+    STEP is  [--delete PATH] [--touch PATH] [--link PATH=TARGET] DIR [ARG ...]
+      DIR                 every file under this directory is written into the
+                          virtual tree, below the virtual current directory;
+                          - for no files
+      ARG ...             the arguments of the command line of this step
+                          (none: a command line without arguments), or the
+                          one word --cycle: a watching command's next round
+      --delete, --touch, --link (repeatable) are applied after the files; a
+      relative PATH is below the virtual current directory
+
+  scenario.py show [--all] [--names] [--out DIR] [--cwd PATH] [ANSWER]
+      reads what tscaly_exec --batch printed (a file, or the standard input)
+      and prints for every step its exit status, the text the command wrote,
+      and the files it wrote or deleted
+      --all               the other blocks of the answer too, as they are
+      --names             of a written file its name only, not its text
+      --out DIR           the written files also as files below DIR, by their
+                          path below the virtual current directory
+      --cwd PATH          the virtual current directory, where it is not the
+                          usual one (for --out and the names printed)
+
+  scenario.py run [options] STEP [+ STEP ...]
+      make, tscaly_exec --batch and show in one: the scenario goes to a
+      temporary file, the tscaly_exec on the PATH replays it (with a stack of
+      64 MB where the system allows), and the answer is shown. It takes the
+      options of make and of show, and does two usual things that make leaves
+      to its caller: without --lib, --libs and --bundled every default library
+      file gets the text of small-lib.d.ts beside this script, and the
+      scenario's environment has NO_COLOR=1, so the command writes plain text
+      --color             no NO_COLOR</pre>
+<p class="para"><b class="command">make</b> was used above. <b class="command">show</b>
+      reads an answer and prints of every step what a reader looks
+      for:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py show hello.answer
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para"><b class="command">run</b> does all three things in one, and it
+      is how the examples from here on are written. It adds two things
+      that <b class="command">make</b> leaves to its caller and that would
+      otherwise stand in every command of this guide: the text of
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>small-<wbr>lib.d.ts</code> as the
+      default libraries, and <code class="envar">NO_COLOR</code> in the scenario's
+      environment, so that the command writes plain text (<a class="xref" href="user-diagnostics.html#user-diagnostics-formats">Section 4.1</a>).</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para">The small library is the least a check runs with -- the
+      global types the checker asks for by name, and a
+      <code class="literal">console</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">// small-lib.d.ts -- a file of The tscaly Book, not of the port: the smallest</span>
+<span class="c">// default library a check runs with. It declares the global types the</span>
+<span class="c">// checker asks for by name, and a console.</span>
+<span class="k">interface</span> Array&#60;T&#62; { length: number; [n: number]: T; }
+<span class="k">interface</span> Boolean {}
+<span class="k">interface</span> CallableFunction {}
+<span class="k">interface</span> Function {}
+<span class="k">interface</span> IArguments {}
+<span class="k">interface</span> NewableFunction {}
+<span class="k">interface</span> Number {}
+<span class="k">interface</span> Object {}
+<span class="k">interface</span> RegExp {}
+<span class="k">interface</span> String { length: number; }
+declare <span class="k">const</span> console: { log(...data: any[]): <span class="k">void</span>; };</code></pre>
+</section>
+<section id="user-command-line-arguments" class="section">
+<h2 class="title"><span class="label">2.6. </span>How the Arguments of the Command Are Read</h2>
+<p class="para"><span id="user-command-line-arguments-indexterm-1" class="indexterm"></span><span id="user-command-line-arguments-indexterm-2" class="indexterm"></span>The arguments of a <code class="literal">run</code> line go to
+      <code class="methodname">Execute<wbr>.command_line</code>, the port of the
+      original's entry. If the first argument is
+      <code class="option"><span class="nb">--b</span>uild</code> or <code class="option"><span class="nb">-b</span></code> the command is a
+      build (<a class="xref" href="user-command-line.html#user-command-line-build">Section 2.8</a>); otherwise
+      <code class="methodname">CommandLine<wbr>.parse</code> reads the arguments
+      one after the other
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">An argument that does not begin with a hyphen is the
+          name of a file to compile.</p>
+</li>
+<li class="listitem"><p class="para">An argument that begins with one hyphen or with two is
+          an option. It is looked up among the short names first, then
+          among the names, without regard to case in both; then among
+          the options of watching. <a class="xref" href="user-options.html">Appendix A</a> has
+          all of them.</p>
+</li>
+<li class="listitem"><p class="para">An option that is a switch is on when it is named. If
+          the next argument is <code class="literal">true</code> or
+          <code class="literal">false</code>, that is its value; any other next
+          argument is left where it is and read by itself.</p>
+</li>
+<li class="listitem"><p class="para">An option with a number, a text or a key takes the next
+          argument as its value. A key is one of a fixed set and is
+          read without regard to case.</p>
+</li>
+<li class="listitem"><p class="para">An option with a list takes the next argument and parts
+          it at the commas. If the next argument begins with a hyphen,
+          the list is empty and that argument is read by itself.</p>
+</li>
+<li class="listitem"><p class="para">The value <code class="literal">null</code> behind any option
+          takes the option back: it then counts as not set, also where
+          the configuration file sets it (<a class="xref" href="user-command-line.html#user-command-line-project">Section 2.7.3</a> has an
+          example).</p>
+</li>
+</ul>
+</div>
+<p class="para">One command with four of these forms -- a short name in the
+      wrong case, a key in capitals, a name in small letters with a
+      value, and a short name alone:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts -T ES2020 --noemit false -D
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote hello.d.ts
+declare const greeting: string;
+-- wrote hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para">The declaration file is there because of
+      <code class="option"><span class="nb">-D</span></code>, the JavaScript because
+      <code class="option"><span class="nb">--n</span>oemi<span class="nb">t f</span>alse</code> did not switch emitting off.
+      What is not understood is reported as an error of the command
+      line, and nothing is compiled:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts --foo
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5023: Unknown compiler option '--foo'.
+$ python3 ../lib/scenario.py run one hello.ts --target
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6044: Compiler option 'target' expects an argument.
+error TS6046: Argument for '--target' option must be: 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'es2022', 'es2023', 'es2024', 'es2025', 'esnext'.
+$ python3 ../lib/scenario.py run one hello.ts --target es3
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6046: Argument for '--target' option must be: 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'es2022', 'es2023', 'es2024', 'es2025', 'esnext'.
+$ python3 ../lib/scenario.py run one hello.ts --checkers 0
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5002: Option 'checkers' requires value to be greater than '1'.</pre>
+<p class="para">A switch does not take a word it does not know as its value;
+      the word is then a file name, and the compilation says that
+      there is no such file:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts --noEmit yes
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6231: Could not resolve the path 'yes' with the extensions: '.ts', '.tsx', '.d.ts', '.cts', '.d.cts', '.mts', '.d.mts'.
+  The file is in the program because:
+    Root file specified for compilation
+!!! List files start
+!!! List files end</pre>
+<p class="para"><span id="user-command-line-arguments-indexterm-3" class="indexterm"></span>Seven options are for the configuration file alone. On
+      the command line they may only be taken back, with
+      <code class="literal">null</code> -- or, if they are switches, with
+      <code class="literal">false</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts --paths x
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6064: Option 'paths' can only be specified in 'tsconfig.json' file or set to 'null' on command line.</pre>
+<p class="para"><span id="user-command-line-arguments-indexterm-4" class="indexterm"></span><span id="user-command-line-arguments-indexterm-5" class="indexterm"></span>One form of an argument is not ported: a file of
+      arguments, named with an at sign before it. The command stops at
+      any argument that begins with that sign:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run resp @args.txt
+== scenario, step 0
+UNPORTED: command-line-response-file</pre>
+</section>
+<section id="user-command-line-order" class="section">
+<h2 class="title"><span class="label">2.7. </span>What a Command Does, in the Order It Decides</h2>
+<p class="para"><span id="user-command-line-order-indexterm-1" class="indexterm"></span>With the arguments read,
+      <code class="methodname">Execute<wbr>.tsc_<wbr>compilation</code> decides what the
+      command is. It asks in this order, and the first answer
+      holds:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Were there errors in the arguments? They are reported;
+          the status is
+          <code class="literal">DiagnosticsPresent_<wbr>OutputsSkipped</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--i</span>nit</code>: write a configuration
+          file.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--v</span>ersion</code>: print the version.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--h</span>elp</code> or <code class="option"><span class="nb">--a</span>ll</code>: print
+          the help.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--w</span>atch</code> together with
+          <code class="option"><span class="nb">--l</span>istFilesOnly</code>: an error.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--p</span>roject</code>: the configuration file it
+          names, or the <code class="filename made">tsconfig.json</code> of the
+          directory it names. File names beside it are an
+          error.</p>
+</li>
+<li class="listitem"><p class="para">No <code class="option"><span class="nb">--p</span>roject</code>: a
+          <code class="filename made">tsconfig.json</code> is looked for in the
+          current directory and then in each directory above it. If
+          one is found and the command line names files, that is an
+          error, unless <code class="option"><span class="nb">--i</span>gnoreConfig</code> says to pass
+          the file over; without file names that option changes
+          nothing, and the file is found and used. If none is found
+          and no file is named, the
+          command prints the version and the help -- or, with
+          <code class="option"><span class="nb">--s</span>howConfig</code>, an error -- and ends with
+          <code class="literal">DiagnosticsPresent_<wbr>OutputsSkipped</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--s</span>howConfig</code>: print the configuration
+          and compile nothing.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--w</span>atch</code>: compile, and stay for
+          <code class="literal">cycle</code> steps.</p>
+</li>
+<li class="listitem"><p class="para">Otherwise compile once -- as an incremental program if
+          <code class="option"><span class="nb">--i</span>ncremental</code> is set or the configuration
+          file sets <code class="literal">composite</code>, plainly if not (<a class="xref" href="user-compiling.html">Chapter 3</a>).</p>
+</li>
+</ol>
+</div>
+<section id="user-command-line-help" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>Help, All Options, the Version</h3>
+<p class="para"><span id="user-command-line-help-indexterm-1" class="indexterm"></span><span id="user-command-line-help-indexterm-2" class="indexterm"></span><span id="user-command-line-help-indexterm-3" class="indexterm"></span>A command line without arguments, in a tree without a
+        configuration file, prints the version and the help and
+        counts as failed:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+Version 7.0.0-dev
+tsc: The TypeScript Compiler - Version 7.0.0-dev
+
+COMMON COMMANDS
+
+  tsc
+  Compiles the current project (tsconfig.json in the working directory.)
+
+  tsc app.ts util.ts
+  Ignoring tsconfig.json, compiles the specified files with default compiler options.
+...</pre>
+<p class="para"><code class="option"><span class="nb">--h</span>elp</code>, <code class="option"><span class="nb">-h</span></code> and
+        <code class="option"><span class="nb">-?</span></code> print the same help without the version
+        line and end with <code class="literal">Success</code>. The help is the
+        original's, in the original's words: it speaks of
+        <b class="command">tsc</b>, and a line like <b class="command">ts<span class="nb">c
+        a</span>pp.ts</b> is to be read as a <code class="literal">run</code>
+        line of a scenario. It lists the commands in common use, the
+        switches of the command line and the options most asked for,
+        each with its type and its default.</p>
+<p class="para"><code class="option"><span class="nb">--a</span>ll</code> prints every option with its
+        description, in the groups the original has -- 138 entries
+        under these headings:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one --all | grep '^[#A-Z][#A-Z]'
+ALL COMPILER OPTIONS
+### Command-line Options
+### Modules
+### JavaScript Support
+### Interop Constraints
+### Type Checking
+### Watch and Build Modes
+### Projects
+### Emit
+### Compiler Diagnostics
+### Editor Support
+### Language and Environment
+### Output Formatting
+### Completeness
+WATCH OPTIONS
+BUILD OPTIONS
+$ python3 ../lib/scenario.py run one --all | grep -c '^--'
+138</pre>
+<p class="para">The version the command names is not that of the release
+        the port follows:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one --version
+== scenario, step 0
+exit status: Success
+Version 7.0.0-dev</pre>
+<p class="para"><span id="user-command-line-help-indexterm-4" class="indexterm"></span>The port follows the original at its release 7.0.2
+        (<a class="xref" href="user-intro.html">Chapter 1</a>), and that is also what the
+        original's own source calls itself
+        (<code class="filename made">internal/<wbr>core/<wbr>version.go</code>). The port
+        answers <code class="literal">7.0.0<span class="nb">-d</span>ev</code> on purpose: the comment at
+        <code class="methodname">Help.version</code> says that the baselines
+        of the original's tests, which the port's answers are held
+        against, are laid out for a version of that length
+        (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code>).</p>
+</section>
+<section id="user-command-line-init" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>A New Configuration File</h3>
+<p class="para"><span id="user-command-line-init-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--i</span>nit</code> writes a
+        <code class="filename made">tsconfig.json</code> into the current directory.
+        The hyphen in the place of a directory makes a scenario
+        without files:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run - --init
+== scenario, step 0
+exit status: Success
+
+Created a new tsconfig.json
+
+You can learn more at https://aka.ms/tsconfig
+-- wrote tsconfig.json
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext",
+    "target": "esnext",
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}</pre>
+<p class="para">Where the directory has one already, the command says so
+        and writes nothing. Its status is <code class="literal">Success</code>
+        all the same:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --init
+== scenario, step 0
+exit status: Success
+error TS5054: A 'tsconfig.json' file is already defined at: '/home/src/workspaces/project/tsconfig.json'.</pre>
+</section>
+<section id="user-command-line-project" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>A Project and Its Configuration File</h3>
+<p class="para"><span id="user-command-line-project-indexterm-1" class="indexterm"></span><span id="user-command-line-project-indexterm-2" class="indexterm"></span>The directory <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>command-<wbr>line<span class="nb">/c</span>fg/</code>
+        has the same source file and a configuration file beside
+        it:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"target"</span>: <span class="s">"es2020"</span>,
+        <span class="s">"outDir"</span>: <span class="s">"out"</span>,
+        <span class="s">"declaration"</span>: <span class="n">true</span>
+    }
+}</code></pre>
+<p class="para">A command line without arguments finds it and compiles
+        the project as it says:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote out/hello.d.ts
+declare const greeting: string;
+-- wrote out/hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para">It is found from a directory below as well. Here the
+        current directory of the scenario is moved two levels down,
+        with the files where they were:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py make cfg --listFilesOnly | sed 's|^cwd .*|&#38;/deep/down|' &#62; above.scenario
+$ tscaly_exec --batch above.scenario | python3 ../lib/scenario.py show
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2020.full.d.ts
+/home/src/workspaces/project/hello.ts
+!!! List files end</pre>
+<p class="para">The library the listing names,
+        <code class="filename made">lib.es2020<wbr>.full.d.ts</code>, is that of the
+        target the configuration file sets.
+        <code class="option"><span class="nb">--p</span>roject</code>, or <code class="option"><span class="nb">-p</span></code>, names the
+        file or its directory; options beside it go before what the
+        file says, here another target and with it another
+        library:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg -p tsconfig.json --target es2022 --listFiles --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+/home/src/workspaces/project/hello.ts
+!!! List files end
+$ python3 ../lib/scenario.py run cfg --project nowhere
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5058: The specified path does not exist: '/home/src/workspaces/project/nowhere'.</pre>
+<p class="para">The value <code class="literal">null</code> takes back what the file
+        says; the library is then that of the default target:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --target null --listFiles --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2025.full.d.ts
+/home/src/workspaces/project/hello.ts
+!!! List files end</pre>
+<p class="para">File names and a configuration file do not go together,
+        unless the command says that the file is to be passed
+        over:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg hello.ts
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+$ python3 ../lib/scenario.py run cfg hello.ts --ignoreConfig
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para">The second command compiled with the defaults: there is
+        no declaration file, and the JavaScript lies beside its
+        source.</p>
+</section>
+<section id="user-command-line-show" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>Showing the Configuration and the Files</h3>
+<p class="para"><span id="user-command-line-show-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--s</span>howConfig</code> prints the configuration the
+        command would compile with, as a configuration file, and
+        compiles nothing. Beside what the file says it has what
+        follows from it -- here the kind of module and the setting of
+        <code class="literal">useDefineForClassFields</code> that go with the
+        target --, the files the project has, and the output directory
+        among what is left out:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --showConfig
+== scenario, step 0
+exit status: Success
+{
+    "compilerOptions": {
+        "declaration": true,
+        "outDir": "./out",
+        "target": "es2020",
+        "module": "es2020",
+        "useDefineForClassFields": false
+    },
+    "files": [
+        "./hello.ts"
+    ],
+    "exclude": [
+        "/home/src/workspaces/project/out"
+    ]
+}</pre>
+<p class="para"><span id="user-command-line-show-indexterm-2" class="indexterm"></span><span id="user-command-line-show-indexterm-3" class="indexterm"></span>Two configurations it does not print. One has an option
+        that is a list of keys, as <code class="option"><span class="nb">--l</span>ib</code> is; the
+        other has an error in its file
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>command-<wbr>line/<wbr>faulty/</code>
+        names a target that is none). The command stops at
+        both:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --lib es2020,dom --showConfig
+== scenario, step 0
+UNPORTED: show-config-enum-list
+$ python3 ../lib/scenario.py run faulty --showConfig
+== scenario, step 0
+UNPORTED: show-config-with-errors</pre>
+<p class="para"><span id="user-command-line-show-indexterm-4" class="indexterm"></span><span id="user-command-line-show-indexterm-5" class="indexterm"></span><span id="user-command-line-show-indexterm-6" class="indexterm"></span><span id="user-command-line-show-indexterm-7" class="indexterm"></span>Four options list files, between the harness's marks.
+        <code class="option"><span class="nb">--l</span>istFiles</code> names every file of the program,
+        the default library first:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --listFiles --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2020.full.d.ts
+/home/src/workspaces/project/hello.ts
+!!! List files end</pre>
+<p class="para"><code class="option"><span class="nb">--l</span>istEmittedFiles</code> names what was
+        written:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --listEmittedFiles
+== scenario, step 0
+exit status: Success
+!!! List files start
+TSFILE: /home/src/workspaces/project/out/hello.js
+TSFILE: /home/src/workspaces/project/out/hello.d.ts
+!!! List files end
+-- wrote out/hello.d.ts
+declare const greeting: string;
+-- wrote out/hello.js
+"use strict";
+const greeting = "hello";
+console.log(greeting);</pre>
+<p class="para"><code class="option"><span class="nb">--e</span>xplainFiles</code> says of each file why it
+        is in the program:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --explainFiles --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+../../tslibs/TS/Lib/lib.es2020.full.d.ts
+   Default library for target 'ES2020'
+hello.ts
+   Matched by default include pattern '**/*'
+!!! List files end</pre>
+<p class="para">With the real default libraries, which refer to one
+        another, this option stops, with the tag
+        <code class="literal">explain-<wbr>lib-<wbr>reference</code> (<a class="xref" href="user-compiling.html#user-compiling-libraries">Section 3.7</a>).
+        <code class="option"><span class="nb">--l</span>istFilesOnly</code> lists and does little more:
+        what is wrong in the configuration file or in the syntax of a
+        file is reported, but the types are not checked and nothing is
+        emitted. It cannot be combined
+        with <code class="option"><span class="nb">--w</span>atch</code>:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run cfg --listFilesOnly
+== scenario, step 0
+exit status: Success
+!!! List files start
+/home/src/tslibs/TS/Lib/lib.es2020.full.d.ts
+/home/src/workspaces/project/hello.ts
+!!! List files end
+$ python3 ../lib/scenario.py run one hello.ts --watch --listFilesOnly
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6370: Options 'watch' and 'listFilesOnly' cannot be combined.</pre>
+</section>
+</section>
+<section id="user-command-line-build" class="section">
+<h2 class="title"><span class="label">2.8. </span>The Build Command and Watching</h2>
+<p class="para"><span id="user-command-line-build-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--b</span>uild</code>, or <code class="option"><span class="nb">-b</span></code>, is another
+      command with a command line of its own. It must be the first
+      argument:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts --build
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6369: Option '--build' must be the first command line argument.</pre>
+<p class="para">Behind it, the arguments without a hyphen are projects --
+      directories or configuration files; without one the project is
+      the current directory. The options are those of building
+      (<code class="option"><span class="nb">--v</span>erbose</code>, <code class="option"><span class="nb">--d</span>ry</code>,
+      <code class="option"><span class="nb">--f</span>orce</code>, <code class="option"><span class="nb">--c</span>lean</code>,
+      <code class="option"><span class="nb">--b</span>uilders</code>, <code class="option"><span class="nb">--s</span>topBuildOnErrors</code>),
+      those of watching, and the first 28 of the compiler's table,
+      which the two commands share (<a class="xref" href="user-options.html">Appendix A</a>
+      marks them). Each side refuses the other's options, and names
+      the right place:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one hello.ts --verbose
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5093: Compiler option '--verbose' may only be used with '--build'.
+$ python3 ../lib/scenario.py run cfg -b --strict
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5094: Compiler option '--strict' may not be used with '--build'.
+$ python3 ../lib/scenario.py run cfg -b --foo
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5072: Unknown build option '--foo'.</pre>
+<p class="para"><code class="option"><span class="nb">--c</span>lean</code> does not go with
+      <code class="option"><span class="nb">--f</span>orce</code>, <code class="option"><span class="nb">--v</span>erbose</code> or
+      <code class="option"><span class="nb">--w</span>atch</code>, and <code class="option"><span class="nb">--w</span>atch</code> not with
+      <code class="option"><span class="nb">--d</span>ry</code>. The build has a help of its own:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one --build --help | head -8
+== scenario, step 0
+exit status: Success
+Version 7.0.0-dev
+tsc: The TypeScript Compiler - Version 7.0.0-dev
+
+BUILD OPTIONS
+...</pre>
+<p class="para">What a build does is shown in <a class="xref" href="user-compiling.html#user-compiling-build">Section 3.9</a>.</p>
+<p class="para"><span id="user-command-line-build-indexterm-2" class="indexterm"></span>A watching command, <code class="option"><span class="nb">--w</span>atch</code> or
+      <code class="option"><span class="nb">-w</span></code>, cannot wait for files to change in a
+      program that replays a file. It compiles once, registers what it
+      would watch, and its step ends with <code class="literal">Success</code>;
+      each later step that ends with the word <code class="literal">cycle</code>
+      is one round of the watcher over the edits of that step (<a class="xref" href="user-compiling.html#user-compiling-watch">Section 3.11</a>). A <code class="literal">cycle</code>
+      where nothing watches is a stop:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run one --cycle
+== scenario, step 0
+UNPORTED: watch-cycle</pre>
+</section>
+<section id="user-command-line-environment" class="section">
+<h2 class="title"><span class="label">2.9. </span>The Environment</h2>
+<p class="para"><span id="user-command-line-environment-indexterm-1" class="indexterm"></span>There are two environments. The command inside a scenario
+      asks the scenario, through its <code class="literal">env</code> lines, and
+      it asks for these names:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">NO_COLOR</code>, <code class="envar">FORCE_<wbr>COLOR</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-2" class="indexterm"></span>With <code class="envar">NO_COLOR</code> set to anything the command
+            writes plain text unless <code class="option"><span class="nb">--p</span>retty</code> says
+            otherwise. <code class="envar">FORCE_<wbr>COLOR</code> is asked for behind
+            it and changes nothing here, because the harness's
+            terminal counts as one that shows colours (<a class="xref" href="user-diagnostics.html#user-diagnostics-formats">Section 4.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TS_TEST_<wbr>TERMINAL_<wbr>WIDTH</code>, <code class="envar">OS</code>,
+          <code class="envar">TERM_PROGRAM</code>, <code class="envar">COLORTERM</code>,
+          <code class="envar">TERM</code>, <code class="envar">WT_SESSION</code></dt>
+<dd class="listitem"><p class="para">What the help asks before it draws its coloured
+            form: how wide the terminal is, whether the system is
+            Windows, and which colours the terminal has
+            (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The process itself reads these from its own
+      environment:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>CHECKERS</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-3" class="indexterm"></span>The number of checkers that check the files of a
+            program side by side, in the place of whatever else would
+            decide it: one under <code class="option"><span class="nb">--b</span>atch</code>; under
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> four, or one with
+            <code class="option"><span class="nb">--s</span>ingleThreaded</code>. There are never more
+            checkers than the program has files, the library files
+            counted, and never more than 256; a value of 0, or one
+            that does not begin with a digit, counts as not set. The option
+            <code class="option"><span class="nb">--c</span>heckers</code> does not change the number.
+            The command line takes it and holds its value against the
+            least it may be, as seen above, and
+            <code class="methodname">DriverProgram<wbr>.pool_size</code> asks for
+            it, but the value does not arrive there: the lines of
+            <code class="envar">TSCALY_<wbr>PROGRESS</code> below show it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PREPARSE</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-4" class="indexterm"></span>The number of workers that read and parse the files
+            ahead of the walk through the program, for measurements:
+            in the place of the number the program takes by itself,
+            which is none under <code class="option"><span class="nb">--b</span>atch</code> and with
+            <code class="option"><span class="nb">--s</span>ingleThreaded</code>, and under
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> one for each processor of
+            the machine, 64 at most. Nothing is parsed ahead while a
+            trace is recorded (<code class="option"><span class="nb">--g</span>enerateTrace</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PROGRESS</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-5" class="indexterm"></span>Prints a line <code class="literal">check</code> with the index
+            and the path of each file as its check begins, so that a
+            run that ends early says how far it came. The lines come
+            only where one checker checks; with more than one, as
+            <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> has them, nothing is
+            printed:</p>
+<pre class="screen">
+$ TSCALY_PROGRESS=1 tscaly_exec --batch hello.scenario | grep '^check'
+check 0 /home/src/workspaces/project/hello.ts
+$ TSCALY_PROGRESS=1 tscaly_exec --bench-batch hello.scenario | grep -c '^check' || true
+0
+$ TSCALY_CHECKERS=1 TSCALY_PROGRESS=1 tscaly_exec --bench-batch hello.scenario | grep -c '^check'
+1</pre>
+<p class="para">The same count tells what the two options of the
+            command line do to the pool. With
+            <code class="option"><span class="nb">--s</span>ingleThreaded</code> one checker checks, and
+            the line is there; with <code class="option"><span class="nb">--c</span>hecker<span class="nb">s 1</span></code> it
+            is not:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --singleThreaded &#62; single.scenario
+$ TSCALY_PROGRESS=1 tscaly_exec --bench-batch single.scenario | grep -c '^check'
+1
+$ python3 ../lib/scenario.py make --lib ../lib/small-lib.d.ts one hello.ts --checkers 1 &#62; checkers.scenario
+$ TSCALY_PROGRESS=1 tscaly_exec --bench-batch checkers.scenario | grep -c '^check' || true
+0</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>STATS</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-6" class="indexterm"></span>Prints lines <code class="literal">stat</code> with a name and a
+            number: how many nodes, symbols and types the program
+            made, how large its regions of memory grew, and how many
+            entries each table of the checker holds (<a class="xref" href="user-performance.html">Chapter 7</a>).</p>
+<pre class="screen">
+$ TSCALY_STATS=1 tscaly_exec --batch hello.scenario | grep -c '^stat '
+116</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>DEBUG_<wbr>STOPS</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-7" class="indexterm"></span>Prints a line <code class="literal">stop</code> with the tag of
+            everything the checker met and does not do, not only the
+            first, and a number behind the tag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>LOC_DIR</code></dt>
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-8" class="indexterm"></span>The directory with the translated messages that
+            <code class="option"><span class="nb">--l</span>ocale</code> loads (<a class="xref" href="user-diagnostics.html#user-diagnostics-locale">Section 4.6</a>). Without the variable
+            they are looked for at the reference's place below the
+            directory the program was started in,
+            <code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript-<wbr>go/<wbr>internal/<wbr>diagnostics<span class="nb">/l</span>oc</code>,
+            and then at
+            <code class="filename made">_submodules/<wbr>typescript-<wbr>go/<wbr>internal/<wbr>diagnostics<span class="nb">/l</span>oc</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>POISON</code></dt>
+<dd class="listitem"><p class="para">A debugging aid of the Scaly runtime: memory that was
+            given back is overwritten, so that a read of it fails at
+            once.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">All these lines go to the standard output, between the lines
+      of the answer. Three more names are in the sources and are not
+      read by this program: <code class="envar">TSCALY_LIB</code>,
+      <code class="envar">TSCALY_<wbr>LIB_DIR</code> and
+      <code class="envar">TSCALY_<wbr>DEBUG_LIBS</code> belong to the programs of the
+      yardsticks, which take the default libraries from the disk
+      (<a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-intro.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What tscaly Is</span></a><a rel="next" class="next" href="user-compiling.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Checking and Emitting</span></a></nav>
+</footer>
+</body>
+</html>

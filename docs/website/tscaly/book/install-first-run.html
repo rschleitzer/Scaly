@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. A First Run – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-building.html" title="Chapter 2. Building the Compiler">
+<link rel="next" href="install-suite.html" title="Chapter 4. Running the Suite">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 3. A First Run</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-building.html" title="Chapter 2. Building the Compiler"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-suite.html" title="Chapter 4. Running the Suite"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-first-run" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>A First Run</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-first-run.html#install-first-run-program"><span class="label">3.1. </span>What the Program Takes</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-scenario"><span class="label">3.2. </span>A File and Its Scenario</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-run"><span class="label">3.3. </span>The Run and Its Answer</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-javascript"><span class="label">3.4. </span>Taking the JavaScript Out</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-error"><span class="label">3.5. </span>A Run That Reports an Error</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-libraries"><span class="label">3.6. </span>The Stand-in and the Real Default Libraries</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-wrong"><span class="label">3.7. </span>When a Run Says Nothing, or the Wrong Thing</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-first-run-indexterm-1" class="indexterm"></span>This chapter goes once from a TypeScript file on disk to the
+    compiler's answer: the errors it reports, and the JavaScript it
+    emits. The way leads through a file of a kind of its own, a
+    scenario, because the program that <a class="xref" href="install-building.html">Chapter 2</a> built reads nothing else. The chapter
+    writes one such file by hand and says what each of its lines is,
+    runs it, reads the answer, runs a second file that has an error,
+    and then sets the small library text of these runs against the
+    default libraries of TypeScript. It stops there: the command line
+    with its options is the subject of <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>.</p>
+<section id="install-first-run-program" class="section">
+<h2 class="title"><span class="label">3.1. </span>What the Program Takes</h2>
+<p class="para"><span id="install-first-run-program-indexterm-1" class="indexterm"></span>The program is not started with the name of a TypeScript
+      file. It says so:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec hello.ts</kbd></pre>
+<pre class="screen">
+usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
+<p class="para">and ends with the status 2. <b class="command">tscaly_exec</b> is
+      the program of the suite that holds the ported command line
+      against the original's tests, and it does there what those tests
+      do: it <em class="emphasis">replays</em>. A <dfn class="firstterm">scenarios
+      file</dfn> describes a tree of files that exists only in the
+      program's memory, and the command lines to run in it;
+      the program runs them and prints what each left behind. The
+      ported command line -- the one of TypeScript's
+      <b class="command">tsc</b>, with its options -- is in the program,
+      and a line of the scenario hands it its arguments. What the
+      repository does not have is a program that takes those arguments
+      from the shell and the files from the disk.</p>
+<p class="para">The program has two ways to replay.
+      <code class="option"><span class="nb">--b</span>atch</code><span id="install-first-run-program-indexterm-2" class="indexterm"></span> prints the tree of files before and after every command,
+      which is how the emitted JavaScript comes to be seen.
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code><span id="install-first-run-program-indexterm-3" class="indexterm"></span> prints no trees and checks with a pool of checkers -- four, where
+      neither the command nor the variable
+      <code class="envar">TSCALY_<wbr>CHECKERS</code> says another number, and never
+      more than there are files to check --, where
+      <code class="option"><span class="nb">--b</span>atch</code> checks with one unless that variable is
+      set; it is the way for a large project and for a measurement
+      (<a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-first-run-scenario" class="section">
+<h2 class="title"><span class="label">3.2. </span>A File and Its Scenario</h2>
+<p class="para">Make a directory anywhere, and in it the file
+      <code class="filename made">hello.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">function</span> greet(name: string): string {
+    <span class="k">return</span> <span class="s">"Hello, "</span> + name + <span class="s">"!"</span>;
+}
+
+console.log(greet(<span class="s">"world"</span>));</code></pre>
+<p class="para">and beside it the scenario, <code class="filename made">hello<wbr>.scenario</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">==== TSCALY-SCENARIO hello
+env NO_COLOR	<span class="n">1</span>
+deflib <span class="n">344</span>
+interface Array&#60;T&#62; { length: number; [n: number]: T; }
+interface Boolean {}
+interface CallableFunction {}
+interface Function {}
+interface IArguments {}
+interface NewableFunction {}
+interface Number {}
+interface Object {}
+interface ReadonlyArray&#60;T&#62; {}
+interface RegExp {}
+interface String {}
+declare const console: { log(message: any): void; };
+
+step <span class="n">0</span>
+file-as /home/src/workspaces/project/hello.ts	hello.ts
+run hello.ts
+==== TSCALY-END</code></pre>
+<p class="para">The program reads it line by line (the procedure
+      <code class="function">run_scenario</code> of
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>),
+      and every line of this one is needed:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== TSCALY-<wbr>SCENARIO hello</code></dt>
+<dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-1" class="indexterm"></span>A scenario begins. What follows the two words is its key,
+            a name the answer repeats. A file may hold several
+            scenarios, one behind the other.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">env NO_COLOR</code>, a tab, <code class="literal">1</code></dt>
+<dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-2" class="indexterm"></span>A variable of the scenario's environment: its name, one tab
+            character, its value. The command line inside the program
+            sees this environment, not the shell's. With
+            <code class="envar">NO_COLOR</code> set it writes its messages as plain
+            text; without the line it writes them for a terminal, with
+            the escape sequences of colours in them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">deflib 344</code> and the twelve lines behind it</dt>
+<dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-3" class="indexterm"></span><span id="install-first-run-scenario-indexterm-4" class="indexterm"></span>The text every default library file of the scenario
+            gets. TypeScript checks a program against declarations of
+            what the language itself brings -- <code class="literal">Array</code>,
+            <code class="literal">String</code>, and so on --, which it reads
+            from library files; this text stands in for them. The
+            number is the length of the text in bytes, and behind the
+            text one more line end is passed over: here the text is
+            twelve lines of 344 bytes, their line ends counted
+            (<kbd class="userinput">wc <span class="nb">-c</span></kbd> says the number of a text
+            kept in a file of its own), and an empty line follows. Ten
+            of the interfaces are the global types the checker asks for
+            by name; <code class="literal">ReadonlyArray</code> is there because
+            without it a message calls the type of an array
+            <code class="literal">readonly number[]</code>; and the last line
+            declares the
+            <code class="literal">console</code> that
+            <code class="filename made">hello.ts</code> writes to.
+            <a class="xref" href="install-first-run.html#install-first-run-libraries">Section 3.6</a> shows what
+            a run without the text says.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">step 0</code></dt>
+<dd class="listitem"><p class="para">The first step begins. With this line the tree of files
+            is made, so a current directory or a rule for upper and lower
+            case, where the defaults do not serve, stands before it: a
+            line of either kind behind it comes too late for the tree.
+            The environment and the library text stand before it too,
+            as in the scenarios the suite writes. A step is changes to
+            the tree, then one command.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">file<span class="nb">-a</span>s <span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>workspaces/<wbr>project/<wbr>hello.ts</code>, a tab, <code class="literal">hello.ts</code></dt>
+<dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-5" class="indexterm"></span>A file of the tree whose text is on disk: the path it has
+            in the tree, one tab character, the path the program reads
+            it from when the text is first asked for -- relative to
+            the directory the program is started in.
+            <code class="filename made"><span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>workspaces/<wbr>project</code><span id="install-first-run-scenario-indexterm-6" class="indexterm"></span> is the current directory of a scenario that names no
+            other, so the file is <code class="filename made">hello.ts</code> to the command. An editor
+            that writes blanks where the Tab key is pressed makes a
+            line that names no file (<a class="xref" href="install-first-run.html#install-first-run-wrong">Section 3.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">run hello.ts</code></dt>
+<dd class="listitem"><p class="para"><span id="install-first-run-scenario-indexterm-7" class="indexterm"></span>The command: what follows the word and its blank are the
+            arguments of the command line, here the one file. Several
+            arguments are separated not by blanks but by the character
+            U+001F, the unit separator; <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a> says how such a line is
+            written.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">==== TSCALY<span class="nb">-E</span>ND</code></dt>
+<dd class="listitem"><p class="para">The scenario ends.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A scenario may hold more: files whose text stands in the
+      scenario itself, files deleted and touched, links, further steps,
+      a watching command's next round. The head of
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>
+      lists the words -- all but <code class="literal">file</code> and
+      <code class="literal">file<span class="nb">-a</span>s</code>, which a comment in the procedure
+      <code class="function">apply_edit</code> of that file says --, and <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a> uses them.</p>
+</section>
+<section id="install-first-run-run" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Run and Its Answer</h2>
+<p class="para">With the program on the <code class="envar">PATH</code> -- or named by
+      its path --, in the directory of the two files:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --batch hello.scenario</kbd></pre>
+<p class="para">The answer is 250 lines. It begins:</p>
+<pre class="screen">
+==== TSCALY-SCENARIO hello
+==== TSCALY-STEP 0
+==== PRE
+F 1 0 0 /home/src/workspaces/project/hello.ts
+
+L 2 /home/src/tslibs/TS/Lib/lib.d.ts
+L 3 /home/src/tslibs/TS/Lib/lib.es5.d.ts</pre>
+<p class="para"><span id="install-first-run-run-indexterm-1" class="indexterm"></span>The scenario's key, the step, and under <code class="literal">====
+      PRE</code> the tree as it is before the command. A line that
+      begins with <code class="literal">F</code> is a file: its modification time, which is a tick of the
+      scenario's own clock and no time of day, a 1 if the
+      command of this step wrote it, the length of its text in bytes,
+      its path; the text follows, and one line end. A file named by
+      <code class="literal">file<span class="nb">-a</span>s</code> stands there with a length of 0 and
+      no text, before the command and after it: the two trees of a
+      first step do not show what is on disk. (Behind a step's second
+      tree the program reads every such file, and the trees of a later
+      step have its text.) A line that begins with <code class="literal">L</code> is
+      a default library file nothing has read yet; there are 108 of
+      them, and their text, the stand-in, is not repeated. Behind the
+      last of them:</p>
+<pre class="screen">
+==== EXIT Success
+==== OUTPUT 40
+!!! List files start
+!!! List files end
+
+==== POST</pre>
+<p class="para"><span id="install-first-run-run-indexterm-2" class="indexterm"></span><code class="literal">==== EXIT</code> is how the command ended, by
+      the names the compiler has for its exit statuses:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 71%"><col style="width: 29%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">The command's status</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Success</code></td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DiagnosticsPresent_<wbr>OutputsSkipped</code></td>
+<td class="entry">1</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code></td>
+<td class="entry">2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">InvalidProject_<wbr>OutputsSkipped</code></td>
+<td class="entry">3</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ProjectReferenceCycle_<wbr>OutputsSkipped</code></td>
+<td class="entry">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The status of <b class="command">tscaly_exec</b> itself is
+      another thing: it is 0 when the scenarios were replayed, whatever
+      their commands found.</p>
+<p class="para"><code class="literal">==== OUTPUT</code> is what the command wrote,
+      with its length in bytes before it. Here that is two lines that
+      are not the compiler's own: the tests the program replays mark
+      the place where a command lists its files, and the marks are
+      written though nothing is listed. A compiler that has nothing to report
+      writes nothing else.</p>
+<p class="para">Under <code class="literal">==== POST</code> the tree stands once more,
+      as the command left it. Two things have changed. One library
+      file is no <code class="literal">L</code> line any more but a file with the
+      344 bytes of the stand-in: the one the compiler read. And at the
+      end there is a new file, with the 1 that says this command wrote
+      it:</p>
+<pre class="screen">
+L 109 /home/src/tslibs/TS/Lib/lib.es6.d.ts
+F 119 1 103 /home/src/workspaces/project/hello.js
+"use strict";
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+console.log(greet("world"));
+
+==== TSCALY-END</pre>
+<p class="para"><span id="install-first-run-run-indexterm-3" class="indexterm"></span>That is the JavaScript the compiler emitted for
+      <code class="filename made">hello.ts</code>, and the line that ends
+      the scenario's answer. The JavaScript is in the answer
+      and nowhere else: no file was written to the disk.</p>
+</section>
+<section id="install-first-run-javascript" class="section">
+<h2 class="title"><span class="label">3.4. </span>Taking the JavaScript Out</h2>
+<p class="para"><span id="install-first-run-javascript-indexterm-1" class="indexterm"></span>The length before a text is what makes the answer readable
+      by a program. This book has such a program among its examples,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>scenario.py</code> -- a script of
+      the book, not of the port; python3 runs it. Its part
+      <code class="literal">show</code> reads an answer, prints for every step
+      the status, the command's text and the files it wrote, and with
+      <code class="option"><span class="nb">--o</span>ut</code> lays those files into a directory. The
+      commands here are given as from a directory beside the script's;
+      name the script by the path it has from yours.</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --batch hello.scenario &#62; hello.answer</kbd>
+<kbd class="userinput">python3 ../lib/scenario.py show --out out hello.answer</kbd></pre>
+<pre class="screen">
+== hello, step 0
+exit status: Success
+!!! List files start
+!!! List files end
+-- wrote hello.js
+"use strict";
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+console.log(greet("world"));</pre>
+<p class="para">The file is on the disk now, and node runs it:</p>
+<pre class="screen">
+<kbd class="userinput">node out/hello.js</kbd></pre>
+<pre class="screen">
+Hello, world!</pre>
+<p class="para">The same script writes scenarios, and replays one and shows
+      the answer in one command; that is how the User's Guide works
+      (<a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-first-run-error" class="section">
+<h2 class="title"><span class="label">3.5. </span>A Run That Reports an Error</h2>
+<p class="para">A second file, <code class="filename made">wrong.ts</code>,
+      calls the function with a number:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">function</span> greet(name: string): string {
+    <span class="k">return</span> <span class="s">"Hello, "</span> + name + <span class="s">"!"</span>;
+}
+
+console.log(greet(<span class="n">42</span>));</code></pre>
+<p class="para">Its scenario is the first one with the other name wherever
+      <code class="literal">hello</code> stands, which <b class="command">sed</b>
+      writes:</p>
+<pre class="screen">
+<kbd class="userinput">sed 's/hello/wrong/g' hello.scenario &#62; wrong.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch wrong.scenario</kbd></pre>
+<p class="para">Between the two trees the answer now has:</p>
+<pre class="screen">
+==== EXIT DiagnosticsPresent_OutputsGenerated
+==== OUTPUT 145
+wrong.ts(5,19): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+!!! List files start
+!!! List files end
+
+==== POST</pre>
+<p class="para"><span id="install-first-run-error-indexterm-1" class="indexterm"></span>The message names the file as the command was given it, the
+      line and the column, the number of the diagnostic and its text,
+      as TypeScript writes them (<a class="xref" href="user-diagnostics.html">Chapter 4, “Diagnostics” in <cite>User's Guide</cite></a>).
+      The command ended with
+      <code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code>, and the
+      second half of that name holds: the tree under <code class="literal">====
+      POST</code> has a <code class="filename made">wrong.js</code>.
+      An error of the types does not keep the compiler from emitting,
+      unless an option says so (<a class="xref" href="user-compiling.html">Chapter 3, “Checking and Emitting” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-first-run-libraries" class="section">
+<h2 class="title"><span class="label">3.6. </span>The Stand-in and the Real Default Libraries</h2>
+<p class="para"><span id="install-first-run-libraries-indexterm-1" class="indexterm"></span>The library text of the scenario declares what
+      <code class="filename made">hello.ts</code> needs and little else.
+      Without it -- the scenario with the fourteen lines from
+      <code class="literal">deflib</code> to the empty line taken out -- the
+      compiler finds none of the types it must know:</p>
+<pre class="screen">
+<kbd class="userinput">sed '3,16d' hello.scenario &#62; bare.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch bare.scenario</kbd></pre>
+<pre class="screen">
+==== EXIT DiagnosticsPresent_OutputsGenerated
+==== OUTPUT 545
+error TS2318: Cannot find global type 'Array'.
+error TS2318: Cannot find global type 'Boolean'.
+error TS2318: Cannot find global type 'CallableFunction'.
+error TS2318: Cannot find global type 'Function'.
+error TS2318: Cannot find global type 'IArguments'.
+error TS2318: Cannot find global type 'NewableFunction'.
+error TS2318: Cannot find global type 'Number'.
+error TS2318: Cannot find global type 'Object'.
+error TS2318: Cannot find global type 'RegExp'.
+error TS2318: Cannot find global type 'String'.
+!!! List files start
+!!! List files end
+
+==== POST</pre>
+<p class="para">And with it, a program that uses what the text does not
+      declare is refused. <code class="filename made">squares.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">const</span> squares = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].map(n =&#62; n * n);
+
+console.log(squares.join(<span class="s">", "</span>));</code></pre>
+<pre class="screen">
+<kbd class="userinput">sed 's/hello/squares/g' hello.scenario &#62; squares.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch squares.scenario</kbd></pre>
+<pre class="screen">
+==== EXIT DiagnosticsPresent_OutputsGenerated
+==== OUTPUT 198
+squares.ts(1,27): error TS2339: Property 'map' does not exist on type 'number[]'.
+squares.ts(1,31): error TS7006: Parameter 'n' implicitly has an 'any' type.
+!!! List files start
+!!! List files end
+
+==== POST</pre>
+<p class="para">The array of the stand-in has a length and elements and no
+      <code class="literal">map</code>. A real program needs the real
+      declarations: the default libraries of TypeScript, 108 files
+      that the reference has in its directory
+      <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs</code>. They are
+      not in this repository; they come with the submodule that the
+      suite needs too (<a class="xref" href="install-suite.html#install-suite-reference">Section 4.1</a>).</p>
+<p class="para"><span id="install-first-run-libraries-indexterm-2" class="indexterm"></span>For a project in a directory the repository has a script
+      that writes the scenario with those libraries in it,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>.
+      It was written to measure the port on a large project (<a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a>) and takes what such a one has: the
+      project's <code class="filename made">package.json</code>, a
+      configuration file <code class="filename made">src<span class="nb">/t</span>sconfig.json</code> (another one with
+      <code class="option"><span class="nb">--t</span>sconfig</code>), a <code class="filename made">src<span class="nb">/t</span>sconfig<wbr>.base.json</code> where there is one,
+      every file under
+      <code class="filename made">src</code> whose name ends in
+      <code class="literal">.ts</code> or <code class="literal">.json</code> (another
+      directory with <code class="option"><span class="nb">--s</span>rc</code>), the declaration
+      files and <code class="filename made">package.json</code> files
+      under <code class="filename made">node_modules</code>, and the
+      files ending in <code class="literal">.json</code> of a directory
+      <code class="filename made">extensions</code>, which the project
+      it was written for has. The default
+      libraries it takes from the submodule of the repository it lies
+      in; where the submodule has no files, the script ends with
+      Python's <code class="literal">FileNotFoundError</code> for the directory
+      of the libraries. The command of its scenario is fixed: <code class="literal"><span class="nb">-p</span></code>
+      with the configuration file, and <code class="option"><span class="nb">--n</span>oEmit</code> -- it
+      checks and emits nothing.</p>
+<p class="para">A project of one file: <code class="filename made">shapes/<wbr>src/<wbr>tsconfig.json</code></p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"strict"</span>: <span class="n">true</span>
+    }
+}</code></pre>
+<p class="para">and <code class="filename made">shapes/<wbr>src/<wbr>shapes.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">interface</span> Circle {
+    radius: number;
+}
+
+<span class="k">function</span> area(circle: Circle): number {
+    <span class="k">return</span> Math.PI * circle.radius ** <span class="n">2</span>;
+}
+
+<span class="k">const</span> circles: Circle[] = [{ radius: <span class="n">1</span> }, { radius: <span class="n">2</span> }];
+<span class="k">const</span> total = circles.map(area).reduce((sum, a) =&#62; sum + a, <span class="n">0</span>);
+console.log(total.toFixed(<span class="n">2</span>));</code></pre>
+<p class="para">The script is given the project's directory and the file to
+      write; the path here is the one it has from a directory of this
+      book's examples.</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tools/bench/mkscenario.py shapes shapes.scenario</kbd></pre>
+<pre class="screen">
+files 110, bytes 3785583</pre>
+<p class="para">The 110 files are the 108 libraries and the two of the
+      project; the bytes are their texts, which stand in the scenario.
+      Its current directory is the project's directory by its full path
+      on the machine. With <code class="option"><span class="nb">--p</span>aths<span class="nb">-o</span>nly</code> the script
+      writes the files' paths instead of their texts, as
+      <code class="literal">file</code> and <code class="literal">file<span class="nb">-a</span>s</code> lines, and
+      such a scenario is made anew when the project or the repository
+      moves. A scenario of this size is replayed without the
+      trees:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --bench-batch shapes.scenario</kbd></pre>
+<pre class="screen">
+==== TSCALY-SCENARIO shapes
+==== TSCALY-STEP 0
+==== PRE
+==== EXIT Success
+==== OUTPUT 40
+!!! List files start
+!!! List files end
+
+==== POST
+==== TSCALY-END</pre>
+<p class="para"><code class="literal">Math</code>, <code class="literal">map</code>,
+      <code class="literal">reduce</code> and <code class="literal">toFixed</code> are
+      known now, and under the option <code class="literal">strict</code> of the
+      configuration file the compiler has nothing to say.</p>
+</section>
+<section id="install-first-run-wrong" class="section">
+<h2 class="title"><span class="label">3.7. </span>When a Run Says Nothing, or the Wrong Thing</h2>
+<p class="para"><span id="install-first-run-wrong-indexterm-1" class="indexterm"></span>The program reads a scenario without much comment on what it
+      cannot use. Four things to know:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A scenarios file that is not there is said, and the
+          status is 1:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --batch nothere.scenario</kbd></pre>
+<pre class="screen">
+cannot read nothere.scenario</pre>
+</li>
+<li class="listitem"><p class="para">A file that does not begin with <code class="literal">====
+          TSCALY-<wbr>SCENARIO</code>, or a scenario without its
+          <code class="literal">==== TSCALY<span class="nb">-E</span>ND</code>, ends the program with the
+          status 3 and without a word.
+          <kbd class="userinput">tscaly_exec <span class="nb">--b</span>atch hello.ts</kbd>
+          is such a run. Anything behind a scenario's <code class="literal">====
+          TSCALY<span class="nb">-E</span>ND</code> that is not the next scenario, one empty
+          line too, does the same once the scenarios before it are
+          replayed.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="literal">file<span class="nb">-a</span>s</code> line without its tab names
+          no file. With blanks for the tabs of the first scenario,</p>
+<pre class="screen">
+<kbd class="userinput">tr '\t' ' ' &#60; hello.scenario &#62; blanks.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch blanks.scenario</kbd></pre>
+<p class="para">the tree before the command has no
+          <code class="filename made">hello.ts</code>, and the command
+          reports <code class="literal">TS6053</code>, <code class="literal">File 'hello.ts'
+          not found</code> -- in colours, because the line of the
+          environment lost its tab too.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="literal">file<span class="nb">-a</span>s</code> line whose file on disk is
+          not there -- a name mistyped behind the tab -- gives an empty
+          file, and an empty file is a correct program:</p>
+<pre class="screen">
+<kbd class="userinput">sed '/^file-as/s/hello.ts$/hallo.ts/' hello.scenario &#62; typo.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch typo.scenario</kbd></pre>
+<p class="para">The run says <code class="literal">Success</code>, and its answer
+          ends:</p>
+<pre class="screen">
+F 119 1 14 /home/src/workspaces/project/hello.js
+"use strict";
+
+==== TSCALY-END</pre>
+<p class="para">When a run is clean that should not be, look first at
+          what was emitted.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Building the Compiler</span></a><a rel="next" class="next" href="install-suite.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Running the Suite</span></a></nav>
+</footer>
+</body>
+</html>

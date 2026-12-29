@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>tscaly — the TypeScript compiler, ported from Go — scaly.io</title>
+    <meta name="description" content="tscaly is a port of the TypeScript compiler, microsoft/typescript-go, from Go to Scaly: scanner, parser, binder, checker, the transformers, the emitter with declaration emit and the command-line driver, held against the original's own output unit by unit. Three handbooks say how it is built, used and made.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../dazy/site.css">
+    <style>
+        .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="tscaly">
+            <a class="product" href="./" aria-current="page">tscaly</a>
+            <a href="#build">Build</a>
+            <a href="#numbers">In numbers</a>
+            <a href="book/">Handbooks</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../scaly/">Scaly</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>The TypeScript compiler, ported from Go.</h1>
+        <p class="lead">tscaly is a port of the TypeScript compiler, <a href="https://github.com/microsoft/typescript-go">microsoft/typescript-go</a>, TypeScript 7, from Go to <a href="../scaly/">Scaly</a>. Everything written in Scaly before it was also designed in Scaly. This is the test on foreign ground: a large program nobody here designed, with a garbage collector and goroutines in its bones. <strong>Its answers are held against the original's own, unit by unit.</strong></p>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What it is</p>
+        <div class="points">
+            <div>
+                <h2>A compiler, pass by pass</h2>
+                <p>Ported are the scanner, the parser, the binder, the checker, the transformers, the emitter with declaration emit, and the command-line driver. The language service is not. The port follows the original line by line, and most of its routines are found from their names in Go.</p>
+            </div>
+            <div>
+                <h2>Conformance is measured</h2>
+                <p>The tests compare the port with the reference over the reference's own corpus, in seven yardsticks: scanner, parser, JSDoc, binder, control flow, checker, and what is emitted. The expected side is always printed by the reference, built from the pinned commit. A construct the port does not do yet says so and is counted, never passed.</p>
+            </div>
+            <div>
+                <h2>Regions in place of a garbage collector</h2>
+                <p>The port changes the language, the memory model and the dispatch: memory is managed in regions, and sum types with pattern matching stand where Go dispatches through interfaces. Files are checked by several checkers in parallel.</p>
+            </div>
+            <div>
+                <h2>One program that replays a scenario</h2>
+                <p>What is built is <code>tscaly_exec</code>. It does not read the files of your machine as <code>tsc</code> does: it replays a scenario, a tree of files and the command lines to run in it, and prints what each left behind. A script writes the scenario of a whole project.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="build">
+        <p class="section-label" id="build">Build it</p>
+        <div class="install">
+            <p class="install-label">With Scaly installed, in a clone of the repository</p>
+            <div class="install-cmd">
+                <code class="install-text"><span class="prompt">$ </span>scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec</code>
+                <button class="copy-btn" type="button" aria-label="Copy the build command" data-copy="scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+            <p class="foot">There is no archive to download and no installer: tscaly is built from its sources, and the build needs several gigabytes of memory. What else is needed, a first run and the run of the tests are the subject of <a href="book/book-install.html">Installation</a>.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">In numbers</p>
+        <div class="facts">
+            <div class="fact"><b>359</b><span>errors on all of VS Code: the same as tsgo reports, each with the same file, line, column, code and text.</span></div>
+            <div class="fact"><b>4.9 s</b><span>for that check with four checkers, where tsgo takes 6.9 s; on one thread each, 10.3 s against 17.9 s.</span></div>
+            <div class="fact"><b>9.4 GB</b><span>of memory for it, 1.4 GB more than tsgo: a compiler run keeps what it allocates.</span></div>
+            <div class="fact"><b>326&nbsp;000</b><span>lines of Scaly are the three packages of the port; the checker alone is 154&nbsp;000.</span></div>
+            <div class="fact"><b>18&nbsp;455</b><span>units are compared in the full run of the suite, each in seven yardsticks: the port's own fixtures and the test corpus of the original.</span></div>
+            <div class="fact"><b>1</b><span>deviation from the original is accepted in that run, the checker's, and listed with its reason. Nothing is unexplained; three answers the original's own programs could not give.</span></div>
+        </div>
+        <p class="facts-note">The first four are stated in the repository's <a href="https://github.com/rschleitzer/tscaly/blob/main/packages/tscaly/tools/bench/README.md">record of the measurement</a>, with the machine, the versions, the day and the commands: an Apple M4, 2026-10-16. The last two are what the suite prints at its end, <code>TSCALY_STAGE=2 packages/tscaly/tests/run.sh</code>; the <a href="book/install-suite.html">Installation</a> book says how it is run. How to measure it again is a chapter of the <a href="book/user-performance.html">User's Guide</a>.</p>
+    </section>
+
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The tscaly Book</h2>
+        <p>The handbooks of tscaly are one DocBook document, a set of three books, set by <a href="../dazzle/">dazzle</a> with the outfit for DocBook of <a href="../dazy/">dazy</a>. The commands they show were run as they are printed, and a script of the repository runs them again. All of it is a first draft.</p>
+        <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Building tscaly, running it, and running its suite</p>
+                <p>How tscaly gets onto a machine: what is needed for it, building the compiler from its sources, building a newer one and taking it away again, a first run on a TypeScript file, and running the suite that compares the port with the original.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/tscaly-install.pdf">PDF</a><span class="handbook-size">26 pages, 1.1 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">The compiler as it is: what it is given, what it answers, and how that is measured</p>
+                <p>The manual of tscaly: what the program is and how it is given its files and its command line, what it checks and emits, its diagnostics, what of the original is ported and what is not, how its answers compare with the original&#x27;s, and its performance and how to measure it. The appendix lists the options.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-index.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/tscaly-user.pdf">PDF</a><span class="handbook-size">110 pages, 3.4 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How tscaly is made, for whoever changes it</p>
+                <p>How the port is made, and what must hold when it is changed: the method that carries a program from Go to Scaly, the three packages pass by pass, the golden-master suite as the measure, following the original, a change&#x27;s way, a release, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/tscaly-developer.pdf">PDF</a><span class="handbook-size">206 pages, 7.9 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a></p>
+        <!-- /handbooks -->
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here" style="margin-top:14px">
+            <li>The language service is not ported.</li>
+            <li>Over the original's corpus the port reports its errors at the same places with the same codes. The lines of explanation under an error are not always the original's: in about one of twenty-three compared pairs they differ, mostly by a last line that is missing.</li>
+            <li>There is no program that compiles the files of a directory as <code>tsc</code> does. The ported command line runs inside a scenario, and what it emits lies in the tree the program prints.</li>
+            <li>There is no release with programs: the compiler is built from its sources, with an installed Scaly.</li>
+            <li>It follows one commit of the original, the one its README names.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">What is ported and what is not, piece by piece: <a href="book/user-ported.html">a chapter of the User's Guide</a>.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>The original is <a href="https://github.com/microsoft/typescript-go">microsoft/typescript-go</a>, under the Apache License 2.0. tscaly is its port to Scaly, at the commit its README names, and keeps that license. Every file of it is changed with respect to its counterpart: the language, the memory model and the dispatch.</p>
+        <p>How the port is made, what must hold when it is changed and how the tests measure it is the subject of the <a href="book/book-developer.html">Developer's Guide</a>.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/tscaly">Source on GitHub</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../scaly/">Scaly</a>
+    <a href="https://github.com/rschleitzer/tscaly">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../dazy/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Building the Compiler – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Chapter 1. What Is Needed">
+<link rel="next" href="install-first-run.html" title="Chapter 3. A First Run">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 2. Building the Compiler</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html" title="Chapter 1. What Is Needed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-first-run.html" title="Chapter 3. A First Run"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Building the Compiler</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-building.html#install-building-command"><span class="label">2.1. </span>The Clone and the Command</a></li>
+<li class="section"><a href="install-building.html#install-building-cost"><span class="label">2.2. </span>What a Build Costs</a></li>
+<li class="section"><a href="install-building.html#install-building-stack"><span class="label">2.3. </span>The Stack</a></li>
+<li class="section"><a href="install-building.html#install-building-cache"><span class="label">2.4. </span>The Cache, and a Second Build</a></li>
+<li class="section"><a href="install-building.html#install-building-programs"><span class="label">2.5. </span>The Other Programs</a></li>
+<li class="section"><a href="install-building.html#install-building-newer"><span class="label">2.6. </span>A Newer One</a></li>
+<li class="section"><a href="install-building.html#install-building-away"><span class="label">2.7. </span>Taking It Away</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-building-indexterm-1" class="indexterm"></span>The compiler is built from a clone of the repository with one
+    command of Scaly's tool. This chapter has the command, what it
+    costs in time and memory, where Scaly keeps what it compiled and
+    what a second build costs because of that, the other programs of
+    the sources, and at its end how a newer state is built and how
+    everything is taken away again.</p>
+<section id="install-building-command" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Clone and the Command</h2>
+<p class="para"><span id="install-building-command-indexterm-1" class="indexterm"></span>Clone the repository (<a class="xref" href="install-what.html#install-what-sources">Section 1.2</a>) with git and go to the top of
+      the clone. The submodule is not needed for a build; a plain clone
+      leaves it out, and it stays out until the suite is run (<a class="xref" href="install-suite.html#install-suite-reference">Section 4.1</a>).</p>
+<p class="para"><span id="install-building-command-indexterm-2" class="indexterm"></span><span id="install-building-command-indexterm-3" class="indexterm"></span>With Scaly's commands on the <code class="envar">PATH</code> (<a class="xref" href="install-what.html#install-what-scaly">Section 1.3</a>), the command of
+      <code class="filename">README.md</code> builds the compiler:</p>
+<pre class="screen">
+<kbd class="userinput">scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec</kbd></pre>
+<p class="para">It prints nothing when it succeeds, and the program is
+      <code class="filename made">tscaly_exec</code> in the directory it
+      was started in, a file of six megabytes. Started without
+      arguments the program says what it takes, and ends with the
+      status 2:</p>
+<pre class="screen">
+<kbd class="userinput">./tscaly_exec</kbd></pre>
+<pre class="screen">
+usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
+<p class="para">That line is all there is to see before a scenarios file is
+      written, which <a class="xref" href="install-first-run.html">Chapter 3</a> does.</p>
+<p class="para"><span id="install-building-command-indexterm-4" class="indexterm"></span>The file the command names,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>, is
+      the root of one program. Behind its head comment it declares what
+      it is built from: the standard library and the three packages of
+      the port.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> tsbase <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tsdriver <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tscaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span></code></pre>
+<p class="para">The compiler finds the three in the directory
+      <code class="filename">packages/</code> of the directory it is started in,
+      each under its name and its version --
+      <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code>,
+      <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code>,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> --, and the standard
+      library in the installation. That is why the command is given at
+      the top of the clone.</p>
+<p class="para"><code class="option"><span class="nb">--r</span>elease</code> makes the program with
+      optimization, as one unit of program, packages and runtime;
+      without it the build is a debug build, which is of use to whoever
+      changes the port (<a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>).
+      <code class="option"><span class="nb">-o</span></code> names the program;
+      <code class="filename made">tscaly_exec</code> is the name
+      <code class="filename">README.md</code> gives it and this book calls it
+      by.</p>
+</section>
+<section id="install-building-cost" class="section">
+<h2 class="title"><span class="label">2.2. </span>What a Build Costs</h2>
+<p class="para"><span id="install-building-cost-indexterm-1" class="indexterm"></span><span id="install-building-cost-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> says of the build: about 40
+      seconds and 5.5 GB of memory.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> has
+      the measurement behind it, with its day, its machine and the
+      version of Scaly it was made with (0.2.15): 38.0 s for a release
+      build and 30.7 s for a debug build, with 5.5 and 5.7 GB.</p>
+<p class="para">The builds of this book were measured with
+      <kbd class="userinput"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span></kbd> before the command, on
+      one machine (<a class="xref" href="install-what.html#install-what-systems">Section 1.4</a>), with Scaly
+      0.2.38, each once, and while the machine did other work: the
+      wall times say as much about that other work as about the build,
+      the user times do not.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Build</th>
+<th class="entry" scope="col">Wall time</th>
+<th class="entry" scope="col">User time</th>
+<th class="entry" scope="col">Largest resident set</th>
+<th class="entry" scope="col">Peak memory footprint</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">release, Scaly's cache empty</td>
+<td class="entry">133 s</td>
+<td class="entry">66.7 s</td>
+<td class="entry">6.6 GB</td>
+<td class="entry">6.9 GB</td>
+</tr>
+<tr class="row"><td class="entry">release, after a debug build of a one-line program</td>
+<td class="entry">76 s</td>
+<td class="entry">65.2 s</td>
+<td class="entry">7.0 GB</td>
+<td class="entry">6.8 GB</td>
+</tr>
+<tr class="row"><td class="entry">the same, the stack limit left at the system's 8 MB</td>
+<td class="entry">303 s</td>
+<td class="entry">68.8 s</td>
+<td class="entry">5.8 GB</td>
+<td class="entry">6.8 GB</td>
+</tr>
+<tr class="row"><td class="entry">debug (no <code class="option"><span class="nb">--r</span>elease</code>), after a debug build of a one-line program</td>
+<td class="entry">111 s</td>
+<td class="entry">71.0 s</td>
+<td class="entry">7.4 GB</td>
+<td class="entry">7.3 GB</td>
+</tr>
+<tr class="row"><td class="entry">release again, nothing changed</td>
+<td class="entry">2.7 s</td>
+<td class="entry">0.8 s</td>
+<td class="entry">0.4 GB</td>
+<td class="entry">0.4 GB</td>
+</tr>
+<tr class="row"><td class="entry">release again, a comment line appended to the checker's file</td>
+<td class="entry">64 s</td>
+<td class="entry">61.8 s</td>
+<td class="entry">7.9 GB</td>
+<td class="entry">6.7 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A gigabyte in the table is a thousand million bytes. The
+      first row is what a machine sees on which Scaly has compiled
+      nothing yet: the standard library is compiled with the port. For
+      the next three rows Scaly had built a one-line program before,
+      without <code class="option"><span class="nb">--r</span>elease</code>, and the cache held what that
+      left of the standard library: its interface and its objects. The
+      debug build of the fourth row takes those. A release build takes
+      a package in another form, which the cache did not have, so the
+      second and the third row made the standard library again as the
+      first did; they are not quite the build the repository's own
+      numbers speak of, which starts with the standard library already
+      compiled. The library is the small part in any case: the build
+      of the one-line program, the library with it, took 4.0 s of user
+      time. The
+      wall times differ by what else the machine did, and the resident
+      set by how much memory the system left the compiler; what holds
+      from one whole build to the next is the user time, a little more
+      than a minute,
+      and the footprint, 6.7 to 6.9 GB for a release build. That is more than
+      <code class="filename">README.md</code> says, in time and in memory: a
+      machine should have eight gigabytes free for a build.</p>
+<p class="para">The line that measures is the build with the time command
+      before it:</p>
+<pre class="screen">
+<kbd class="userinput">/usr/bin/time -l scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec</kbd></pre>
+<p class="para">and of what it prints to the standard error these lines are
+      the ones in the table -- here those of the second row:</p>
+<pre class="screen">
+       76.14 real        65.19 user         1.79 sys
+          6978650112  maximum resident set size
+          6783309320  peak memory footprint</pre>
+</section>
+<section id="install-building-stack" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Stack</h2>
+<p class="para"><span id="install-building-stack-indexterm-1" class="indexterm"></span><span id="install-building-stack-indexterm-2" class="indexterm"></span>The scripts of the repository ask the shell for a larger
+      stack before they build or run anything,</p>
+<pre class="screen">
+<kbd class="userinput">ulimit -s 65520</kbd></pre>
+<p class="para">which is 64 MB, the most macOS grants. For the suite and for
+      the compiler at work the reason is given where it is done: the
+      port recurses where the original's stack grows, and a deeply
+      nested source does not fit the usual eight megabytes (<a class="xref" href="install-suite.html#install-suite-order">Section 4.2</a>). For the build itself the
+      script that builds for a measurement,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>, sets
+      the limit too, and <code class="filename">README.md</code> does not. On
+      the machine of this book the build did not need it: the third row
+      of the table is a build in a shell that had the system's limit of
+      8 MB, and it ended well, with a program that answers as the
+      others do. The line costs nothing, and a shell that has it set
+      builds and runs under the same conditions as the scripts.</p>
+</section>
+<section id="install-building-cache" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Cache, and a Second Build</h2>
+<p class="para"><span id="install-building-cache-indexterm-1" class="indexterm"></span><span id="install-building-cache-indexterm-2" class="indexterm"></span>A build writes one file into the tree: the program. What it
+      compiled on the way -- each package, its interface, the program's
+      object -- Scaly keeps in its own cache, the directory
+      <code class="filename made">.scaly/<wbr>cache</code> of the home
+      directory, or the directory <code class="envar">SCALY_<wbr>CACHE</code>
+      names. The files there
+      are named by a package, its version and a key:</p>
+<pre class="screen">
+tsbase-0.1.0-61c63deaecf4438d.iface
+tsbase-0.1.0-8a8f630ea47cb1ab.bc
+tsbase-0.1.0-8a8f630ea47cb1ab.defs
+tscaly-0.2.0-dd74ba5f76a4c582.bc
+tscaly-0.2.0-dd74ba5f76a4c582.defs
+tscaly-0.2.0-ee8955c60e87ba7f.iface
+tscaly_exec-program-c41527d3c827de3f.o
+tsdriver-0.1.0-6989157727008f39.bc
+tsdriver-0.1.0-6989157727008f39.defs
+tsdriver-0.1.0-a8295ba30ed39620.iface</pre>
+<p class="para">These ten are what the release build of the second row
+      left, 37 MB on disk; the keys are those of one state of the sources and
+      one Scaly, and another state has others. The entries of the
+      standard library lie beside them under the name
+      <code class="literal">scaly</code>. A debug build leaves the packages there as objects, files ending
+      in <code class="literal">.o</code>, where a release build leaves the files
+      ending in <code class="literal">.bc</code>.</p>
+<p class="para">The cache is why a build with nothing changed is short: the
+      same command ended after 2.7 seconds on the machine of the table.
+      It saves little once a file of the port has changed. The last row
+      of the table is the release build after one comment line was
+      appended to the checker's file,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>:
+      it took nearly the time of the whole, and the cache had new
+      entries for the packages <code class="literal">tscaly</code> and
+      <code class="literal">tsdriver</code> afterwards -- only
+      <code class="literal">tsbase</code>, which is below the changed one, came
+      from it.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> has
+      the same experiment with Scaly 0.2.15, 35.6 s against 38.0 s for
+      the whole build, and says that a release build generates the code
+      of the whole program again.</p>
+<p class="para">The cache is Scaly's and holds what every program built on
+      the machine left there. The tool has a command for it,
+      <kbd class="userinput">scaly clean</kbd>, of which its own summary
+      says: it empties the cache of compiled packages and interfaces,
+      and they are made again when needed.</p>
+</section>
+<section id="install-building-programs" class="section">
+<h2 class="title"><span class="label">2.5. </span>The Other Programs</h2>
+<p class="para"><span id="install-building-programs-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> has twelve more
+      root files of programs beside
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>
+      (and <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code>,
+      which is the root of the package and no program). They are the
+      port's halves of the suite's comparisons: each prints what one
+      part of the compiler made of a file -- the tokens, the tree, the
+      JSDoc, the symbols, the control flow, the types, or all of these
+      at once -- or answers one small question of numbers, of
+      the names of literal types, of hashing, of paths, for the suite to hold against what the
+      original answers. The suite builds the ones it runs itself
+      (<a class="xref" href="install-suite.html#install-suite-order">Section 4.2</a>); nobody who wants to
+      compile TypeScript needs them. <a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>
+      describes the suite they belong to.</p>
+</section>
+<section id="install-building-newer" class="section">
+<h2 class="title"><span class="label">2.6. </span>A Newer One</h2>
+<p class="para"><span id="install-building-newer-indexterm-1" class="indexterm"></span>There is nothing to update but the clone:
+      <kbd class="userinput">git pull</kbd> at its top, and the build command
+      once more. It costs seconds where the pull changed none of the
+      port's sources, and about a whole build where it did (<a class="xref" href="install-building.html#install-building-cache">Section 2.4</a>).</p>
+<p class="para"><span id="install-building-newer-indexterm-2" class="indexterm"></span>Two things can change that the command itself names. The
+      version of the package is in the path of the root file, and
+      when the port begins a new version its directory is renamed; the
+      command then names the new number.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> prints the
+      number the clone is at:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tools/version.sh</kbd></pre>
+<pre class="screen">
+0.2.0</pre>
+<p class="para">and <code class="filename">README.md</code> has the command with it.
+      The other is Scaly: a newer state of the port may need a newer
+      Scaly, and the line that installs Scaly installs the newest
+      (<a class="xref" href="install-what.html#install-what-scaly">Section 1.3</a>).</p>
+<p class="para">The program has no option that prints a version, and the
+      <code class="option"><span class="nb">--v</span>ersion</code> of the command line inside it prints
+      a text that is fixed in the sources and says nothing of the
+      state of the port (<a class="xref" href="user-command-line.html#user-command-line-help">Section 2.7.1, “Help, All Options, the Version” in <cite>User's Guide</cite></a>).
+      Which state a program was built from is known by the commit of
+      the clone, <kbd class="userinput">git log <span class="nb">-1</span></kbd>.</p>
+</section>
+<section id="install-building-away" class="section">
+<h2 class="title"><span class="label">2.7. </span>Taking It Away</h2>
+<p class="para"><span id="install-building-away-indexterm-1" class="indexterm"></span>Nothing was installed, so there is nothing to uninstall. What
+      building and running left behind is in three places:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the clone, with the program where <code class="option"><span class="nb">-o</span></code> put
+          it, the two submodules if they were fetched, and what the
+          suite wrote under
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>:
+          deleting the directory of the clone takes all of it;</p>
+</li>
+<li class="listitem"><p class="para">Scaly's cache, where the compiled packages of the port
+          lie among those of everything else Scaly built:
+          <kbd class="userinput">scaly clean</kbd> empties the whole cache
+          (<a class="xref" href="install-building.html#install-building-cache">Section 2.4</a>), and the entries of
+          the port alone are those whose names begin with
+          <code class="literal">tsbase-</code>, <code class="literal">tscaly-</code>,
+          <code class="literal">tsdriver-</code> and
+          <code class="literal">tscaly_</code>;</p>
+</li>
+<li class="listitem"><p class="para">for the suite, what Go kept: the modules the reference
+          is built with, in Go's module cache, and Go's own cache of
+          compiled packages. They are Go's to clean;
+          <kbd class="userinput">go env GOMODCACHE GOCACHE</kbd> says where
+          the two lie.</p>
+</li>
+</ul>
+</div>
+<p class="para">Scaly itself is taken away as its own books say.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What Is Needed</span></a><a rel="next" class="next" href="install-first-run.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. A First Run</span></a></nav>
+</footer>
+</body>
+</html>

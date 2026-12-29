@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What tscaly Is – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="book-user.html" title="User's Guide">
+<link rel="next" href="user-command-line.html" title="Chapter 2. The Command Line">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 1. What tscaly Is</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-command-line.html" title="Chapter 2. The Command Line"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="user-intro" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What tscaly Is</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-intro.html#user-intro-why"><span class="label">1.1. </span>Why There Is Such a Port</a></li>
+<li class="section"><a href="user-intro.html#user-intro-ported"><span class="label">1.2. </span>What Is Ported</a></li>
+<li class="section"><a href="user-intro.html#user-intro-form"><span class="label">1.3. </span>The Form It Has Today</a></li>
+<li class="section"><a href="user-intro.html#user-intro-licence"><span class="label">1.4. </span>Licence</a></li>
+<li class="section"><a href="user-intro.html#user-intro-books"><span class="label">1.5. </span>The Three Books</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-intro-indexterm-1" class="indexterm"></span><span id="user-intro-indexterm-2" class="indexterm"></span><span id="user-intro-indexterm-3" class="indexterm"></span><span id="user-intro-indexterm-4" class="indexterm"></span><span id="user-intro-indexterm-5" class="indexterm"></span>tscaly is a port of the TypeScript compiler from Go to
+    Scaly. The compiler it ports is microsoft/typescript-go, the
+    TypeScript compiler written in Go, which is TypeScript 7; these
+    books call it the original, and
+    the copy of it that the port is held against the reference. The
+    port follows the original at one commit,
+    <code class="literal">2bd066d87f5bafd315be9f40889d0a60b9e58e0b</code>, which
+    is its release 7.0.2
+    (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>). It is written
+    line by line after the original's sources, in another language:
+    Scaly manages memory in regions that its compiler infers where Go
+    collects garbage, and it has sum types and pattern matching where
+    the original's core dispatches through interfaces.</p>
+<p class="para">This guide describes the program as it is today. It does not
+    describe TypeScript, the language, nor <b class="command">tsc</b> as
+    its own handbook does: an option, a diagnostic or an emitted file
+    is in this guide because it was tried with the port and gave what
+    is printed here.</p>
+<section id="user-intro-why" class="section">
+<h2 class="title"><span class="label">1.1. </span>Why There Is Such a Port</h2>
+<p class="para"><span id="user-intro-why-indexterm-1" class="indexterm"></span>The repository gives three reasons
+      (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>). Everything
+      written in Scaly before was also designed in Scaly; a large
+      program that nobody here designed, with a garbage collector and
+      goroutines in its bones, is the test of whether the language's
+      model of memory and of concurrency carries. A run of a compiler
+      is the kind of work that regions of memory are made for, and
+      this compiler has published numbers to be measured against. And
+      the original comes with a suite of recorded answers, so that
+      how far the port agrees with it can be measured and need not be
+      claimed.</p>
+<p class="para">A reader who wants to compile TypeScript has the original
+      for that. What the port offers such a reader is the same
+      compiler in a second making, whose answers can be laid beside
+      the original's one by one (<a class="xref" href="user-conformance.html">Chapter 6</a>)
+      and whose time and memory can be measured beside it (<a class="xref" href="user-performance.html">Chapter 7</a>).</p>
+</section>
+<section id="user-intro-ported" class="section">
+<h2 class="title"><span class="label">1.2. </span>What Is Ported</h2>
+<p class="para"><span id="user-intro-ported-indexterm-1" class="indexterm"></span>In the words of the repository: the scanner, the parser,
+      the binder, the checker, the transformers, the emitter with the
+      emit of declarations, and the command-line driver. The language
+      service is not. Inside the parts
+      that are ported, a construct the port does not do yet is not
+      passed over in silence: the compilation stops and says which
+      (<a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Section 4.7</a>). The exact
+      account, part by part and with the numbers of the suite, is
+      <a class="xref" href="user-ported.html">Chapter 5</a>.</p>
+<p class="para">The sources are three packages, each built over the one
+      before it: <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code> with the
+      tables of constants, the scanner, the syntax tree and the
+      parser; <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> with the
+      binder, the program, the checker, the printer and the emitter;
+      and <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code> with the
+      options, the configuration file, the command line, the build of
+      several projects and watching. The <a class="xref" href="book-developer.html">“Developer's Guide”</a> goes through them.</p>
+</section>
+<section id="user-intro-form" class="section">
+<h2 class="title"><span class="label">1.3. </span>The Form It Has Today</h2>
+<p class="para"><span id="user-intro-form-indexterm-1" class="indexterm"></span><span id="user-intro-form-indexterm-2" class="indexterm"></span>The port is built as one program,
+      <b class="command">tscaly_exec</b> (<a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a>). It is the whole compiler, and it
+      is not a <b class="command">tsc</b> that one starts in a directory
+      of sources. Said plainly:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The program takes one file, a scenarios file. The file
+          describes a tree of files and, step by step, command lines
+          to run in it.</p>
+</li>
+<li class="listitem"><p class="para">The command line of <b class="command">tsc</b> is inside:
+          a line of the scenarios file hands it its arguments, and it
+          parses them, reads a <code class="filename made">tsconfig.json</code>, checks, emits, builds
+          projects in their order and watches, as the original's
+          does.</p>
+</li>
+<li class="listitem"><p class="para">The files it reads and writes are those of the tree in
+          the scenarios file, which holds the text of a file or names
+          the place on the machine's disk to read it from. What a
+          compilation emits is printed, in the tree after the command;
+          nothing is written to the disk of the machine.</p>
+</li>
+<li class="listitem"><p class="para">The default libraries -- the declarations of
+          <code class="literal">Array</code>, <code class="literal">Promise</code> and the
+          rest -- are not in the repository. A scenario brings a small
+          stand-in, or names the real ones where the reference has
+          been fetched.</p>
+</li>
+</ul>
+</div>
+<p class="para">The reason is what the program was made for. It is the program of the suite's yardstick for the driver, which replays the
+      recorded tests of the original's command line against the
+      port's (<a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>), and those tests run in
+      a file system held in memory, with a clock that ticks when it
+      is asked. The port ported that system with the driver. A
+      program that compiles the files of a directory on disk and
+      writes its output there, as <b class="command">tsc</b> does, is not
+      in the repository.</p>
+<p class="para">For a reader this means one step more between a TypeScript
+      file and the compiler's answer: the scenarios file. <a class="xref" href="install-first-run.html">Chapter 3, “A First Run” in <cite>Installation</cite></a> takes that step once by hand;
+      <a class="xref" href="user-command-line.html">Chapter 2</a> describes the file and the
+      program word by word, and brings a small script that writes the
+      one from a directory of sources and reads the other. With it, a
+      compilation is one line, and the rest of this guide is written
+      in such lines.</p>
+</section>
+<section id="user-intro-licence" class="section">
+<h2 class="title"><span class="label">1.4. </span>Licence</h2>
+<p class="para"><span id="user-intro-licence-indexterm-1" class="indexterm"></span><span id="user-intro-licence-indexterm-2" class="indexterm"></span>tscaly is distributed under the Apache License, version
+      2.0, like the original: <code class="filename">LICENSE</code> at the root
+      of the repository, and the same text with a notice in each of
+      the three packages. It is a derivative work of
+      microsoft/typescript-go, copyright Microsoft Corporation; the
+      port is copyright 2026 Ralf Schleitzer
+      (<code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>, which also
+      carries the notices of the original in full). Every file of the
+      port is a changed work and none is a copy: the statement of
+      changes in <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> says
+      so for all of them together, and every ported file names the
+      licence in its first line.</p>
+<p class="para">The reference -- the original at the commit the port
+      follows, with its tests -- is not part of the repository's
+      files. It is a submodule that a clone does not fetch unless
+      asked, and nothing is copied out of it into the repository
+      (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>, under "The
+      submodule"; <a class="xref" href="install-suite.html">Chapter 4, “Running the Suite” in <cite>Installation</cite></a>).</p>
+<p class="para">Scaly itself, the language with its compiler, its runtime
+      and its standard library, is a work of its own under the MIT
+      licence and lives in another repository. The port's README
+      states the one rule that follows: no code moves from the port
+      into Scaly.</p>
+</section>
+<section id="user-intro-books" class="section">
+<h2 class="title"><span class="label">1.5. </span>The Three Books</h2>
+<p class="para"><span id="user-intro-books-indexterm-1" class="indexterm"></span>This guide is the second of three books.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The <a class="xref" href="book-install.html">“Installation”</a> says what is needed,
+          builds the compiler, runs it a first time and runs the
+          suite.</p>
+</li>
+<li class="listitem"><p class="para">This guide goes on from there. <a class="xref" href="user-command-line.html">Chapter 2</a> is about the program and the
+          command line in it; <a class="xref" href="user-compiling.html">Chapter 3</a> about
+          what a compilation checks and emits; <a class="xref" href="user-diagnostics.html">Chapter 4</a> about what it reports and how.
+          <a class="xref" href="user-ported.html">Chapter 5</a>, <a class="xref" href="user-conformance.html">Chapter 6</a> and <a class="xref" href="user-performance.html">Chapter 7</a> measure the port against the
+          original: what of it is there, how its answers compare, how
+          fast it is and what it costs. <a class="xref" href="user-options.html">Appendix A</a> lists every option.</p>
+</li>
+<li class="listitem"><p class="para">The <a class="xref" href="book-developer.html">“Developer's Guide”</a> says how the port
+          is made and what must hold when it is changed.</p>
+</li>
+</ul>
+</div>
+<p class="para">The commands these books show were run, and their output is
+      what the program gave. They are kept with the books, and a
+      script of the repository runs them again and compares
+      (<a class="xref" href="dev-books.html">Chapter 14, “How These Books Are Made” in <cite>Developer's Guide</cite></a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">User's Guide</span></a><a rel="next" class="next" href="user-command-line.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. The Command Line</span></a></nav>
+</footer>
+</body>
+</html>

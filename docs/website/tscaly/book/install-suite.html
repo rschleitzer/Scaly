@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Running the Suite – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-first-run.html" title="Chapter 3. A First Run">
+<link rel="next" href="index-install.html" title="Index">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 4. Running the Suite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-first-run.html" title="Chapter 3. A First Run"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-install.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-suite" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Running the Suite</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-suite.html#install-suite-reference"><span class="label">4.1. </span>The Reference</a></li>
+<li class="section"><a href="install-suite.html#install-suite-order"><span class="label">4.2. </span>What the Runner Does, in Order</a></li>
+<li class="section"><a href="install-suite.html#install-suite-path"><span class="label">4.3. </span>The Suite Runs at the Clone's Real Path, and Its Kept Answers Belong to That Path</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage1"><span class="label">4.4. </span>Stage 1</a></li>
+<li class="section"><a href="install-suite.html#install-suite-reading"><span class="label">4.5. </span>Reading the Report</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage2"><span class="label">4.6. </span>Stage 2</a></li>
+<li class="section"><a href="install-suite.html#install-suite-filter"><span class="label">4.7. </span>A Filter</a></li>
+<li class="section"><a href="install-suite.html#install-suite-time"><span class="label">4.8. </span>How Long It Takes, and What It Needs</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-suite-indexterm-1" class="indexterm"></span>The suite is what says that the compiler built in <a class="xref" href="install-building.html">Chapter 2</a> is the TypeScript compiler. It takes
+    the test cases of the original, lets the original and the port each
+    print what they made of every file -- tokens, trees, symbols,
+    types, the emitted text --, and compares the two printings line for
+    line. Nothing in it is an expectation somebody wrote down. This
+    chapter fetches what the suite needs, runs it, and reads what it
+    prints; what its yardsticks compare and how a difference is
+    followed up is the subject of <a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>.</p>
+<section id="install-suite-reference" class="section">
+<h2 class="title"><span class="label">4.1. </span>The Reference</h2>
+<p class="para"><span id="install-suite-reference-indexterm-1" class="indexterm"></span><span id="install-suite-reference-indexterm-2" class="indexterm"></span>The original is a submodule of the repository, and a clone
+      leaves it out. <code class="filename">README.md</code> has the command
+      that fetches it, from the top of the clone:</p>
+<pre class="screen">
+<kbd class="userinput">git submodule update --init packages/tscaly/_submodules/typescript-go</kbd></pre>
+<p class="para">It brings microsoft/typescript-go at the commit the port
+      follows -- <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> names
+      it, and <a class="xref" href="dev-upstream.html">Chapter 11, “Following Upstream” in <cite>Developer's Guide</cite></a> says what follows from it
+      --, 332 MB of files, most of them test data. That is all stage 1
+      of the suite needs.</p>
+<p class="para"><span id="install-suite-reference-indexterm-3" class="indexterm"></span>Stage 2 runs over TypeScript's own test cases as well. They
+      are a submodule of the submodule, 603 MB, and
+      <code class="filename">README.md</code> has the command for them too; a
+      clone without history is enough, because nothing
+      reads the history:</p>
+<pre class="screen">
+<kbd class="userinput">git -C packages/tscaly/_submodules/typescript-go submodule update --init --depth 1 _submodules/TypeScript</kbd></pre>
+<p class="para">Neither is changed by anything here, and the runner holds to
+      that: it asks git whether the submodule has local changes before
+      it starts and again after it built its programs, and refuses to
+      run on one that has.</p>
+</section>
+<section id="install-suite-order" class="section">
+<h2 class="title"><span class="label">4.2. </span>What the Runner Does, in Order</h2>
+<p class="para"><span id="install-suite-order-indexterm-1" class="indexterm"></span>The suite is one script,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>. It goes to
+      the top of the repository itself, so it is started from
+      anywhere. What it then does:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It finds the compiler and the runtime archive
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>,
+          <a class="xref" href="install-what.html#install-what-suite">Section 1.6</a>) and asks the shell for
+          a stack of 64 MB: the port recurses where the original's
+          stack grows, and a case of the corpus with an expression of
+          several thousand terms does not fit the usual eight.</p>
+</li>
+<li class="listitem"><p class="para">It looks for what it needs and ends with the status 2 and
+          a line that says how the thing is got when one is missing:
+          the reference, for stage 2 the corpus inside it,
+          <b class="command">go</b>, the compiler, the archive.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-2" class="indexterm"></span>It builds the <dfn class="firstterm">oracles</dfn>, eight small
+          programs in Go that print the reference's side. Their sources
+          are the repository's
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>), but
+          they can be built only inside the reference's module, so the
+          runner copies them into a directory
+          <code class="filename made">oracle</code> of the submodule,
+          builds, and takes the directory away again. The programs are
+          kept, with a stamp over their sources, the submodule's commit
+          and the version of Go; a later run builds them again only
+          when the stamp differs, or when
+          <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code><span id="install-suite-order-indexterm-3" class="indexterm"></span> is set.</p>
+</li>
+<li class="listitem"><p class="para">It reads the port's sources for two things no compiler
+          reports and ends with the status 2 if it finds one: two
+          top-level definitions of one name in the port's packages, and
+          a call of the runtime's printers to the standard error, a
+          debugging line left behind (<a class="xref" href="dev-testing.html">Chapter 3, “The Golden-Master Suite” in <cite>Developer's Guide</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">It builds the port: the three packages to an object file
+          each, with <b class="command">scalyc</b>, and seven programs over
+          them, each linked with <b class="command">clang</b>. This is the
+          build of <a class="xref" href="install-building.html">Chapter 2</a> once more, by
+          other means and without optimization, and it is done in
+          every run.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-4" class="indexterm"></span><span id="install-suite-order-indexterm-5" class="indexterm"></span>It collects the cases: the port's own fixtures under
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code>, 1116
+          files, and the 316 cases the reference has under
+          <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>compiler</code>
+          and <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>conformance</code>;
+          in stage 2 also the 12 444 of TypeScript's
+          <code class="filename made">tests/<wbr>cases/<wbr>compiler</code> and
+          <code class="filename made">tests/<wbr>cases/<wbr>conformance</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-6" class="indexterm"></span>It compares
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>). One
+          oracle splits every case into its
+          <dfn class="firstterm">units</dfn><span id="install-suite-order-indexterm-7" class="indexterm"></span> -- a case of the corpus is a script for the original's
+          test harness and may hold several files -- and prints the
+          reference's answers for each; the port's program
+          <code class="filename made">tscaly_dump</code> prints the
+          port's; the two are compared for every unit and every
+          yardstick, and the answers and verdicts go into one database,
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>run.db</code>.</p>
+</li>
+<li class="listitem"><p class="para">It prints the report, and ends with the status 0 and the
+          word <code class="literal">OK</code>, or with 1.</p>
+</li>
+</ol>
+</div>
+<p class="para">What the runner keeps it keeps in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>,
+      which git ignores: the oracles and their stamp, the objects and
+      programs of the port, the logs of the builds, the database, the
+      oracle's answers for the next run, and the lists the report is
+      printed from. Beside that it writes in
+      two places. The packages' interfaces go into Scaly's cache
+      (<a class="xref" href="install-building.html#install-building-cache">Section 2.4</a>). And the submodule's
+      own list of ignored files gets a line for the directory
+      <code class="filename made">oracle</code>, so that one left behind
+      by a run that was killed does not make the reference look
+      changed.</p>
+</section>
+<section id="install-suite-path" class="section">
+<h2 class="title"><span class="label">4.3. </span>The Suite Runs at the Clone's Real Path, and Its Kept Answers Belong to That Path</h2>
+<p class="para"><span id="install-suite-path-indexterm-1" class="indexterm"></span><span id="install-suite-path-indexterm-2" class="indexterm"></span>The binder yardstick prints symbols whose name is the full path
+      of a unit, and the two programs of the yardstick make that path
+      from the current directory, each in its own way: the oracles ask
+      Go's <code class="code">os.Getwd</code> for it, the port's dump programs the C
+      library's <code class="function">getcwd</code>. Where the directory the
+      runner is started in was entered through a symbolic link -- or
+      the runner is named by a path with one --, the reference's side
+      prints the path with the link in it and the port's side the path
+      the link leads to. That is a difference between the two programs
+      of the suite, not between the two binders (<a class="xref" href="user-conformance.html">Chapter 6, “How Its Answers Compare with the Original's” in <cite>User's Guide</cite></a>), but the yardstick wants the same
+      bytes: it counts nearly every unit as
+      <code class="literal">UNEXPLAINED</code> -- eleven of the twelve of the
+      filter shown below --, the other six yardsticks match, and the
+      run ends with the status 1.
+      <code class="filename made"><span class="nb">/t</span>mp</code> of a Mac is such a link.
+      <kbd class="userinput">pwd <span class="nb">-P</span></kbd> prints the
+      real path of the directory a shell is in; start the runner from a
+      shell that went there by that path.</p>
+<p class="para"><span id="install-suite-path-indexterm-3" class="indexterm"></span>The answers of the oracle that the runner keeps for the next
+      run, <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle-<wbr>cache.db</code>,
+      hold those paths too, and a kept answer is found again by the
+      case, not by the place of the clone. After a clone was moved or
+      renamed, and after a run through a link, the next run takes the
+      kept answers, and the binder yardstick fails on the paths in
+      them as above -- in a run of a whole stage the checker
+      yardstick too, for a few units. Delete the file then; the runner makes it
+      again. A run with <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> set does it
+      without the deleting: it builds the oracles again, asks them
+      for every case and keeps the new answers (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8, “The Store, and the Cache of Reference Answers” in <cite>Developer's Guide</cite></a>).</p>
+</section>
+<section id="install-suite-stage1" class="section">
+<h2 class="title"><span class="label">4.4. </span>Stage 1</h2>
+<p class="para"><span id="install-suite-stage1-indexterm-1" class="indexterm"></span>With no argument and nothing set the runner runs stage 1, the
+      fixtures and the reference's own cases:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/run.sh</kbd></pre>
+<p class="para">It says nothing while it builds and compares. Then the report
+      begins -- here as one machine printed it for the sources this
+      book was written with:</p>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 1432 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">and goes on with a block of the same shape for each of the
+      other six yardsticks: parser, jsdoc, binder, flow, checker,
+      emit. (<code class="filename">README.md</code> counts six yardsticks and
+      leaves the last one out; the runner prints seven.) Behind the
+      blocks come paragraphs that say what some of the counts do not
+      mean -- how many of the units carry a symbol at all, or JSDoc,
+      how many are JSON or JSX -- and at the very end the verdict:</p>
+<pre class="screen">
+1 units have NO reference answer — the oracle panicked inside the
+  reference and exited 3. Not a port defect and not a pass: an UNMEASURED
+  unit. tests/oracle/types.go's header bounds the shape.
+    types/fixtures_parser_jsdoc_reparse_full_signature_guard
+OK</pre>
+</section>
+<section id="install-suite-reading" class="section">
+<h2 class="title"><span class="label">4.5. </span>Reading the Report</h2>
+<p class="para"><span id="install-suite-reading-indexterm-1" class="indexterm"></span>Each block counts the units of one yardstick by what became of
+      them, and the lines add up to the number in its head:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">matched</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-2" class="indexterm"></span>The port printed what the reference printed, line for
+            line.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unported</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-3" class="indexterm"></span>The port met something it does not implement and said so
+            instead of answering. This is not a pass; it is counted so
+            that it cannot hide. (The words in brackets behind the
+            count are from the time the port was made in steps, the
+            slices.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">accepted deviation</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-4" class="indexterm"></span>The two differ, and
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> has
+            a line for the unit and the yardstick that says why.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNEXPLAINED</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-5" class="indexterm"></span>The two differ and nothing says why, or the port's program
+            did not end well. This is a failure.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">no reference answer</code>, <code class="literal">slow</code></dt>
+<dd class="listitem"><p class="para">Two lines that are printed only when their count is not
+            0: units the oracle could not answer because the reference
+            itself failed on them -- each with a line in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            that argues it, or it counts as
+            <code class="literal">UNEXPLAINED</code> --, and units that
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> excuses
+            from a time limit. Both are named one by one further down,
+            as the one unit above is.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The run is good when the last line is <code class="literal">OK</code>
+      -- green in a terminal -- and the status is 0. That needs every
+      <code class="literal">UNEXPLAINED</code> to be 0, and two more things: no
+      line of <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+      for a unit that now matches, and no line of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> for a unit
+      that was fast enough. A list that excuses is held to be true like
+      the port itself. Where the run is not good the status is 1, the
+      report names what failed -- the first forty failures;
+      <code class="envar">TSCALY_SHOW</code><span id="install-suite-reading-indexterm-6" class="indexterm"></span> sets another number, and
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>failures.txt</code>
+      has them all -- and says with which command the two answers of a
+      unit are looked at. The status 2 is never a result: something the
+      run needs was missing, or the runner itself failed.</p>
+</section>
+<section id="install-suite-stage2" class="section">
+<h2 class="title"><span class="label">4.6. </span>Stage 2</h2>
+<p class="para"><span id="install-suite-stage2-indexterm-1" class="indexterm"></span><span id="install-suite-stage2-indexterm-2" class="indexterm"></span>With the second submodule fetched,</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_STAGE=2 packages/tscaly/tests/run.sh</kbd></pre>
+<p class="para">runs the same over nearly ten times as many cases. This run
+      says how far it is, in three lines on the standard error: the
+      cases the oracle answered, how many of those answers it had kept
+      from an earlier run, and the units the port answered. The
+      report has the same shape, and
+      its head says which stage it is of -- a count without its corpus
+      says nothing. From the same machine:</p>
+<pre class="screen">
+corpus stage 2 — our fixtures + typescript-go's repo-local cases + the
+  TypeScript submodule's own {compiler,conformance} corpus, 13876 cases in all.
+
+scanner yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">What the numbers of the two stages say about the port is in
+      <a class="xref" href="user-conformance.html">Chapter 6, “How Its Answers Compare with the Original's” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="install-suite-filter" class="section">
+<h2 class="title"><span class="label">4.7. </span>A Filter</h2>
+<p class="para"><span id="install-suite-filter-indexterm-1" class="indexterm"></span>The runner takes one argument, a text, and then compares only
+      the cases whose key contains it. The key of a case is its path
+      without the ending <code class="filename made">.ts</code> and with
+      an underscore for every slash: from
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> on for a fixture, so
+      that the keys of all fixtures begin with
+      <code class="literal">fixtures_</code>; from the directory of the cases on
+      for a case of the reference; and with
+      <code class="literal">submodule_</code> before it for one of stage 2.</p>
+<p class="para">The twelve fixtures whose names begin with
+      <code class="literal">alias</code>:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/run.sh fixtures_alias</kbd></pre>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 12 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 12 units (from 12 cases)
+  matched            12
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">and so on to <code class="literal">OK</code>. A filter saves the
+      comparing and none of the building: the packages and the programs
+      are compiled as in every run, and that is nearly all the time of
+      a short one. The database of the run then holds the filtered
+      cases alone.</p>
+</section>
+<section id="install-suite-time" class="section">
+<h2 class="title"><span class="label">4.8. </span>How Long It Takes, and What It Needs</h2>
+<p class="para"><span id="install-suite-time-indexterm-1" class="indexterm"></span>Measured with <kbd class="userinput"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span></kbd> before
+      the command, on the machine of this book (<a class="xref" href="install-what.html#install-what-systems">Section 1.4</a>) while it did other work, with
+      Scaly 0.2.38 and Go 1.27.0, each run once:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 20%"><col style="width: 20%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Run</th>
+<th class="entry" scope="col">Wall time</th>
+<th class="entry" scope="col">User time</th>
+<th class="entry" scope="col">Largest resident set of one process</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">stage 1, the first run of a clone: the oracles built too</td>
+<td class="entry">106 s</td>
+<td class="entry">307 s</td>
+<td class="entry">6.6 GB</td>
+</tr>
+<tr class="row"><td class="entry">stage 2, behind it</td>
+<td class="entry">706 s</td>
+<td class="entry">1784 s</td>
+<td class="entry">6.7 GB</td>
+</tr>
+<tr class="row"><td class="entry">the twelve cases of the filter above, the oracles there</td>
+<td class="entry">32 s</td>
+<td class="entry">33 s</td>
+<td class="entry">6.7 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The memory is the compiler's -- the third row has it too, a
+      run that builds the port and compares next to nothing --; the
+      comparing itself runs as many of
+      the port's and the oracle's programs at once as the machine has
+      cores, sixteen at most, and
+      <code class="envar">TSCALY_JOBS</code><span id="install-suite-time-indexterm-2" class="indexterm"></span> sets another number. The head of the runner has times of its
+      own for the two stages, from another day and an earlier state:
+      12 seconds and 7 minutes 23 seconds. Its 12 seconds are no longer
+      what a run of stage 1 takes: every run compiles the port first,
+      and the third row, which compares next to nothing, shows what
+      that alone costs.</p>
+<p class="para">A run that seems to hang is not stopped by the runner: there
+      is no time limit unless
+      <code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="install-suite-time-indexterm-3" class="indexterm"></span> gives one, in seconds for a program that has fallen
+      silent.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-first-run.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. A First Run</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

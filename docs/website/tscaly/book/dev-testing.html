@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Golden-Master Suite – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-building.html" title="Chapter 2. Building It">
+<link rel="next" href="part-dev-port.html" title="Part II. The Port">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Golden-Master Suite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Building It"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-port.html" title="Part II. The Port"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Golden-Master Suite</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-runner"><span class="label">3.1. </span>The Runner</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-yardsticks"><span class="label">3.2. </span>The Seven Yardsticks</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-oracle"><span class="label">3.3. </span>The Oracle</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unit"><span class="label">3.4. </span>What Is Compared: a Unit, Not a Case</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-outcomes"><span class="label">3.5. </span>The Outcomes</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-report"><span class="label">3.6. </span>Reading the Report</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-stages"><span class="label">3.7. </span>The Stages of the Corpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-store"><span class="label">3.8. </span>The Store, and the Cache of Reference Answers</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-lists"><span class="label">3.9. </span>The Lists a Person Keeps</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.10. </span>The Fixtures</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cases"><span class="label">3.11. </span>Whole Cases against the Reference's Own Baselines</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cross-checks"><span class="label">3.12. </span>Cross-Checks over a Generated Corpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-instruments"><span class="label">3.13. </span>Instruments That Read a Run</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-controls"><span class="label">3.14. </span>Controls</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-work-list"><span class="label">3.15. </span>What Is Left: Stops, Frontier, Coverage</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.16. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-reference-only"><span class="label">3.16.1. </span>The expected side comes from the reference, never from the port</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-submodule-clean"><span class="label">3.16.2. </span>The submodule is clean before and after an oracle is built</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unported"><span class="label">3.16.3. </span>UNPORTED is not a pass, and what is not done says so</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-accepted"><span class="label">3.16.4. </span>An accepted difference is one line typed by a person, with its reason, and the run fails when it is no longer needed</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-columns"><span class="label">3.16.5. </span>A column that cannot fail the run is not measured</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-nothing-measured"><span class="label">3.16.6. </span>A run that measured nothing says so and ends with status 2</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-keys"><span class="label">3.16.7. </span>No two cases have one key, and a unit is known by its place, not by its key</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixture-own"><span class="label">3.16.8. </span>What the port is taught has a fixture of the repository's own</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-refuter"><span class="label">3.16.9. </span>An instrument is shown to fail before it is believed</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-control-one"><span class="label">3.16.10. </span>A control patches one place and breaks one claim</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-belongs"><span class="label">3.16.11. </span>While a control runs, the tree is its own</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-define-once"><span class="label">3.16.12. </span>Two top-level definitions of the port's packages do not share a name</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-no-probe"><span class="label">3.16.13. </span>Nothing in the ported sources writes to the standard error</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.17. </span>What Holds the Suite</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span><span id="dev-testing-indexterm-2" class="indexterm"></span>tscaly has no unit tests of its own invention. It has one
+    question, asked many thousands of times: given this text, does the
+    port answer what the reference answers? The reference is the
+    compiler the port is made from, microsoft/typescript-go at the
+    pinned commit (<a class="xref" href="dev-upstream.html">Chapter 11</a>), and its answer is
+    taken from the reference itself, at the moment of the run. Nobody
+    writes down what the right answer is. That is what "golden master"
+    means here, and it is the measure of the port: a part of the
+    compiler counts as ported when its answers are the reference's
+    over the whole corpus, and not before.</p>
+<p class="para">Everything of the suite lies in
+    <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code>. This chapter says what
+    is there: the runner and its yardsticks, the oracle that gives the
+    reference's side, what is compared with what, how a result is read,
+    the lists of differences a person has argued, the other
+    instruments around the runner, and the controls that show an
+    instrument can fail. Then the rules that keep the measure a
+    measure. How long a run takes and what its totals are today is in
+    <a class="xref" href="install-suite.html">Chapter 4, “Running the Suite” in <cite>Installation</cite></a> and
+    <a class="xref" href="user-conformance.html">Chapter 6, “How Its Answers Compare with the Original's” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-testing-runner" class="section">
+<h2 class="title"><span class="label">3.1. </span>The Runner</h2>
+<p class="para"><span id="dev-testing-runner-indexterm-1" class="indexterm"></span><span id="dev-testing-runner-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> is the
+      suite. It takes one optional argument, a filter, and is started
+      from anywhere; it goes to the root of the repository
+      itself:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh              <span class="c"># every case of stage 1</span>
+packages/tscaly/tests/run.sh binder_class <span class="c"># the cases whose key has this text in it</span>
+TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
+<p class="para">What it does, in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It asks for what it needs and ends with status 2, saying
+          what is missing and how to get it, where something is: the
+          reference (the submodule's <code class="filename made">go.mod</code>),
+          for stage 2 the TypeScript corpus nested in it, a Go
+          toolchain on the <code class="envar">PATH</code>, the Scaly compiler
+          and the runtime archive
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>
+          finds both from the <b class="command">scalyc</b> on the
+          <code class="envar">PATH</code>; <code class="envar">SCALYC</code> and
+          <code class="envar">LIBSCALY</code> name others).</p>
+</li>
+<li class="listitem"><p class="para">It asks git whether the submodule has local changes and
+          refuses to run if it has
+          (<a class="xref" href="dev-testing.html#dev-testing-submodule-clean">Section 3.16.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">It builds the oracle, the reference's side, unless the
+          programs it has still answer to their stamp
+          (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>), and asks git about
+          the submodule again.</p>
+</li>
+<li class="listitem"><p class="para">It reads the port's sources twice as text, for two faults
+          no comparison can see
+          (<a class="xref" href="dev-testing.html#dev-testing-define-once">Section 3.16.12</a>,
+          <a class="xref" href="dev-testing.html#dev-testing-no-probe">Section 3.16.13</a>).</p>
+</li>
+<li class="listitem"><p class="para">It compiles the port: the three packages, one object
+          each
+          (<code class="function">build_<wbr>packages</code> of
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>),
+          and the seven programs of
+          <a class="xref" href="dev-testing.html#dev-testing-yardsticks">Section 3.2</a>, each linked with
+          those objects, side by side. This is done at every run,
+          whatever was built before.</p>
+</li>
+<li class="listitem"><p class="para">It collects the cases: the fixtures of the repository,
+          then the reference's cases, read in place out of the
+          submodule (<a class="xref" href="dev-testing.html#dev-testing-stages">Section 3.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">It hands the list to
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>,
+          which asks both sides, compares, and writes the run's store
+          and its counters
+          (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">It prints the report
+          (<a class="xref" href="dev-testing.html#dev-testing-report">Section 3.6</a>) and ends with
+          status 0, or with 1 where something differs that no entry
+          explains or where a list holds an entry the run did not
+          need.</p>
+</li>
+</ol>
+</div>
+<p class="para">The status says which of three things happened, and a script
+      that calls the runner must tell them apart: 0 is a run that
+      measured and found agreement; 1 is a run that measured and found
+      something; 2 is a run that measured nothing
+      (<a class="xref" href="dev-testing.html#dev-testing-nothing-measured">Section 3.16.6</a>).</p>
+<p class="para">The runner asks for a stack of 64 megabytes before it starts
+      anything (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>): the port recurses
+      where the reference's Go stack grows, and a long chain of
+      operators in one of the corpus's cases ends the process on the
+      default stack. A crash of that kind is not a difference; it
+      turns every yardstick of the unit to a failure at once.</p>
+<p class="para"><span id="dev-testing-runner-indexterm-3" class="indexterm"></span>What a run reads from the environment:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>STAGE</code><span id="dev-testing-runner-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">1 (the default) or 2: the corpus. Any other value is
+            refused.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code><span id="dev-testing-runner-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Set to anything: the oracle is built again whatever
+            its stamp says, and no answer is taken from the cache of
+            reference answers (the cache is still written).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_JOBS</code><span id="dev-testing-runner-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many processes of each side work at once. The
+            default is the number of cores, sixteen at most.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="dev-testing-runner-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Seconds a process may stay silent before it is
+            stopped and the unit it was at is blamed. Unset or 0:
+            no limit, and a unit that does not end shows as a run
+            that does not end. The limit is one of silence, not of
+            the whole time: a process that answers thousands of units
+            runs for minutes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_SHOW</code><span id="dev-testing-runner-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many failures the report lists (40); the rest are
+            in a file the report names.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PROFILE</code><span id="dev-testing-runner-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Set: the comparator says on the standard error how
+            long each of its phases took.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>WIN_ENV</code><span id="dev-testing-runner-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">On Windows, a script the runner sources first, for a
+            shell that has not the compiler's and the linker's
+            variables set.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What a run leaves behind lies under
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>,
+      which <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code>
+      keeps out of the repository: the oracle's programs and the
+      port's, the build logs, the store, the cache, the lists of the
+      report. The one thing a run writes elsewhere is in the
+      submodule, for the build of the oracle
+      (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>). Two runs at one tree at the same time write the same
+      files; run one after the other, or at two copies.</p>
+</section>
+<section id="dev-testing-yardsticks" class="section">
+<h2 class="title"><span class="label">3.2. </span>The Seven Yardsticks</h2>
+<p class="para"><span id="dev-testing-yardsticks-indexterm-1" class="indexterm"></span>A yardstick is one thing a compiler makes of a text, written
+      out line by line by both sides in the same form, and compared
+      as bytes. There are seven, one behind the other as the passes of
+      the compiler are, and each exists because the one before it
+      cannot see what it compares. The runner's name for what a
+      yardstick compares is an <dfn class="firstterm">artifact</dfn><span id="dev-testing-yardsticks-indexterm-2" class="indexterm"></span>; the
+      names are those of the second column, and they are the names a
+      list entry and a failure message use.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 12%"><col style="width: 44%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Yardstick</th>
+<th class="entry" scope="col">Artifact</th>
+<th class="entry" scope="col">What is compared</th>
+<th class="entry" scope="col">Written by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">scanner</td>
+<td class="entry"><code class="literal">tokens</code></td>
+<td class="entry">the token stream: kind, start, end and flags of every token</td>
+<td class="entry"><code class="classname">TokenDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tokens.go</code></td>
+</tr>
+<tr class="row"><td class="entry">parser</td>
+<td class="entry"><code class="literal">ast</code></td>
+<td class="entry">the tree, walked in the reference's own order of children: depth, kind, position, end and flags of every node; then the diagnostics of the parse, and those the reference keeps apart for TypeScript syntax in a JavaScript file, each as position, end and code</td>
+<td class="entry"><code class="classname">AstDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>ast.go</code></td>
+</tr>
+<tr class="row"><td class="entry">jsdoc</td>
+<td class="entry"><code class="literal">jsdoc</code></td>
+<td class="entry">for every node that carries JSDoc comments: which node of the walk, how many comments, and their trees</td>
+<td class="entry"><code class="classname">JsDocDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>jsdoc.go</code></td>
+</tr>
+<tr class="row"><td class="entry">binder</td>
+<td class="entry"><code class="literal">symbols</code></td>
+<td class="entry">the symbol each declaration owns, numbered so that a merged declaration shows as one number; the tables of locals, members and exports with their entries, sorted by name; the file's counts; the diagnostics of the bind</td>
+<td class="entry"><code class="classname">SymbolDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>symbols.go</code></td>
+</tr>
+<tr class="row"><td class="entry">flow</td>
+<td class="entry"><code class="literal">flow</code></td>
+<td class="entry">the control flow graph the bind built: the flow nodes each tree node holds, every flow node's flags, tree node and antecedents, and the three bits the bind sets on a tree node for reachability and returns</td>
+<td class="entry"><code class="classname">FlowDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>flow.go</code></td>
+</tr>
+<tr class="row"><td class="entry">checker</td>
+<td class="entry"><code class="literal">types</code></td>
+<td class="entry">the checker's diagnostics as position, end and code, in the order the reference's collection sorts them into; then for every node the reference's own type walk asks about, its kind, position, end and the name of its type</td>
+<td class="entry"><code class="classname">TypeDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>types.go</code></td>
+</tr>
+<tr class="row"><td class="entry">emit</td>
+<td class="entry"><code class="literal">emit</code></td>
+<td class="entry">the JavaScript written for the unit under the default options, character for character</td>
+<td class="entry"><code class="function">emit_unit</code> of <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>; <code class="code">dumpEmit</code> of <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The argument for each further yardstick is the same and is
+      worth knowing, because it is the argument for the next one too.
+      JSDoc is not in the tree the parser yardstick walks: the
+      reference hangs it beside the node it documents, and for a
+      TypeScript file does not even parse it until somebody asks. So
+      a port that made no JSDoc and a port that made wrong JSDoc
+      compare equal on the parser yardstick. The same holds one pass
+      on: symbols hang off nodes and tables off symbols; the flow
+      graph is in slots the symbols dump does not print; a type is
+      computed when asked for and written nowhere; and the text that
+      is emitted is made by the transformers and the printer after
+      all of that. <em class="emphasis">A dump that does not show a distinction
+      hides every fault in it</em>, and the heads of the oracle
+      programs for the tree, the JSDoc, the symbols and the flow
+      therefore say, under "what this format does not show", what
+      their yardsticks are blind to: the text of a diagnostic's
+      message everywhere (position and code are compared; the port's
+      dumps carry no message), the extent of most lists of nodes, a
+      symbol's flags that only the checker sets.</p>
+<p class="para">The checker yardstick is narrower than a compiler run in
+      three ways its oracle states and both sides share. The unit is
+      checked alone: an import resolves to nothing. The options a
+      case asks for in its comments are not honoured. And the
+      library is one file,
+      <code class="filename made">lib.es5.d.ts</code>, not the set a
+      compiler takes by default. The emit yardstick is the same shape
+      one pass on: one file, the default options. What only another
+      target, another module format or several files together can
+      reach is measured by the case yardsticks
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a>).</p>
+<p class="para"><span id="dev-testing-yardsticks-indexterm-3" class="indexterm"></span>The port's side of a run is written by one program,
+      <code class="filename made">tscaly_dump</code>
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>):
+      started with <code class="option"><span class="nb">--b</span>atch</code> it reads units from a file,
+      or from its standard input where the file is
+      <code class="literal">-</code>, which is how the runner starts it, and
+      answers each with all seven artifacts. The tokens are a scan of
+      their own; one parse and one bind serve the others, in an order
+      that puts everything read before the bind in front of it -- the
+      binder writes flags into the tree, and the tree's dump prints
+      flags. Each unit is answered in a call of its own
+      (<code class="function">run_unit_at</code>): its head says that
+      everything the port allocates for the unit lives on that call's
+      region and goes with it. The call begins by setting back the
+      counter the port numbers symbols from
+      (<code class="function">reset_<wbr>symbol_ids</code>), as the oracle sets
+      back the reference's, because a symbol's number is part of a
+      name that is printed. The six programs
+      <code class="filename made">tscaly_<wbr>tokens</code>,
+      <code class="filename made">tscaly_ast</code>,
+      <code class="filename made">tscaly_<wbr>jsdoc</code>,
+      <code class="filename made">tscaly_<wbr>symbols</code>,
+      <code class="filename made">tscaly_flow</code> and
+      <code class="filename made">tscaly_<wbr>types</code> print one artifact
+      of one file each. The runner builds them too; they are for a
+      person who looks at one unit, and for the instruments of
+      <a class="xref" href="dev-testing.html#dev-testing-instruments">Section 3.13</a>.</p>
+</section>
+<section id="dev-testing-oracle" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Oracle</h2>
+<p class="para"><span id="dev-testing-oracle-indexterm-1" class="indexterm"></span><span id="dev-testing-oracle-indexterm-2" class="indexterm"></span>The reference's side is written by programs in Go that this
+      repository owns: <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>.
+      Each is a small <code class="code">main</code> that calls the reference's own
+      packages -- its scanner, its parser, its binder, its checker,
+      its emitter -- and prints what they made. What is printed is
+      the reference's own work: an oracle that worked something out
+      again would be a second port, and the suite would compare two
+      guesses. Where an oracle must bring something of its own, its
+      head says so and says what it costs. The checker's is the
+      largest such case: the reference's checker wants a whole
+      program around a file, so the oracle stands a small one around
+      the unit, and it asks for the type of exactly those nodes the
+      reference's own baseline writer asks about, by a rule copied
+      from there, because asking at every node makes the reference
+      panic.</p>
+<p class="para">They cannot be built where they lie. Every package of the
+      reference is under a directory named
+      <code class="filename made">internal/</code>, and Go lets only
+      code inside the same module import such a package; a module of
+      the repository's own, with whatever directive, is refused. So
+      the runner builds them inside the submodule, and these are its
+      steps:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The submodule is asked whether it is clean
+          (<code class="function">submodule_<wbr>dirty</code>:
+          <b class="command">gi<span class="nb">t s</span>tatu<span class="nb">s --p</span>orcelain</b> there says
+          nothing). If it is not, the run ends.</p>
+</li>
+<li class="listitem"><p class="para">The line <code class="literal"><span class="nb">/o</span>racle/</code> is added to the
+          exclusions of the submodule's own git directory, once, so
+          that a copy a stopped run left behind does not make the
+          submodule look changed for ever.</p>
+</li>
+<li class="listitem"><p class="para">A stamp is computed
+          (<code class="function">oracle_<wbr>stamp</code>): the checksums of the
+          eight oracle sources of a run, the commit the submodule
+          stands at, and the version the Go toolchain says. If the
+          stamp kept from the last build
+          (<code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle<wbr>.stamp</code>)
+          is the same and all eight programs are there, nothing is
+          built.</p>
+</li>
+<li class="listitem"><p class="para">Otherwise each source is copied into the submodule as
+          <code class="filename made">oracle/<wbr><var class="replaceable">name</var>/<wbr>main.go</code>
+          -- a directory each, because two files that are both a
+          <code class="code">main</code> are not one Go package --, and
+          <b class="command">g<span class="nb">o b</span>uild</b> is run there for each, writing
+          the program to
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle_<var class="replaceable">name</var></code>.</p>
+</li>
+<li class="listitem"><p class="para">The directory <code class="filename made">oracle/</code>
+          is removed from the submodule again, whether the build
+          went well or not. If it did not, the build's log is shown
+          and the run ends; if it did, the stamp is written.</p>
+</li>
+<li class="listitem"><p class="para">The submodule is asked again whether it is clean. If it
+          is not now, the runner says that this is a fault of its own
+          and that no result it would print can be trusted, and
+          ends.</p>
+</li>
+</ol>
+</div>
+<p class="para">The stamp skips the copying and the build; it never skips
+      the two questions. Those are about the corpus, the thing every
+      comparison is measured against, and are asked at every
+      run.</p>
+<p class="para">Eight programs come out of a run's build. Seven have the
+      name of their artifact or their task:
+      <code class="filename made">oracle_<wbr>tokens</code>,
+      <code class="filename made">oracle_ast</code>,
+      <code class="filename made">oracle_<wbr>jsdoc</code>,
+      <code class="filename made">oracle_<wbr>symbols</code>,
+      <code class="filename made">oracle_flow</code>,
+      <code class="filename made">oracle_<wbr>types</code> and
+      <code class="filename made">oracle_<wbr>split</code>, which cuts a case
+      into its files (<a class="xref" href="dev-testing.html#dev-testing-unit">Section 3.4</a>). The
+      eighth, <code class="filename made">oracle_<wbr>batch</code><span id="dev-testing-oracle-indexterm-3" class="indexterm"></span>, is the
+      one a run asks: it has the dumps of the others in it, function
+      for function, and the emit dump besides; it reads a list of
+      cases, splits each, and writes every artifact of every unit
+      into one stream. The single programs stay as the forms a
+      person reads and runs by hand, and three of them are what the
+      oracle's own checks start
+      (<a class="xref" href="dev-testing.html#dev-testing-instruments">Section 3.13</a>).</p>
+<p class="para">Two things the batch program does that a reader of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code>
+      would otherwise take for oddities. It resets two counters of
+      the reference before every artifact: the reference numbers
+      nodes and symbols from counters of the whole process, and a
+      symbol's number is part of the name of a private member, so
+      without the reset the second unit of a process would be named
+      differently from the first. And it runs every dump under a
+      <code class="code">recover</code>: where the reference panics on a unit, the
+      answer for that artifact is the status 3 with the panic's text,
+      and the next artifact goes on. Status 3 is an outcome of its
+      own (<a class="xref" href="dev-testing.html#dev-testing-outcomes">Section 3.5</a>).</p>
+<p class="para">Six more oracle sources lie in the directory. Five are
+      each the reference's half of a cross-check that builds it by
+      the same steps (<a class="xref" href="dev-testing.html#dev-testing-cross-checks">Section 3.12</a>):
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>paths.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>nums.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>arith.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>lits.go</code> and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>hash.go</code>. The
+      sixth,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>,
+      is the oracle of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a>).</p>
+</section>
+<section id="dev-testing-unit" class="section">
+<h2 class="title"><span class="label">3.4. </span>What Is Compared: a Unit, Not a Case</h2>
+<p class="para"><span id="dev-testing-unit-indexterm-1" class="indexterm"></span><span id="dev-testing-unit-indexterm-2" class="indexterm"></span>A <dfn class="firstterm">case</dfn> is one file of the corpus. A
+      file of the reference's corpus is not one source text, though:
+      it is a script for the reference's own test harness. Lines of
+      the form <code class="literal"><span class="nb">//</span> @option: value</code> configure the
+      compile, and a line <code class="literal"><span class="nb">//</span> @Filename: path</code>
+      begins another file, which may be TypeScript, JavaScript, a
+      declaration file or a <code class="filename made">tsconfig.json</code>.
+      Handing such a case whole to a parser of TypeScript measures a
+      document no compiler ever reads.</p>
+<p class="para">So the reference's own splitter cuts each case
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>split.go</code>
+      calls the function the reference's test runner calls), and what
+      is compared is a <dfn class="firstterm">unit</dfn>: one file of a
+      case, with the text the splitter gives it. That text is not a
+      slice of the case's bytes -- the option lines are gone, leading
+      empty lines too, line ends are made alike -- and so every
+      position in it is the one the reference's harness would see. A
+      case of one file is one unit. Both sides decide by the unit's
+      name alone what it is: which grammar (TypeScript, JSX,
+      JavaScript, JSON) and whether it is a declaration file.</p>
+<p class="para"><span id="dev-testing-unit-indexterm-3" class="indexterm"></span>A case has a <dfn class="firstterm">key</dfn>, and a filter, a
+      list entry and a failure message all speak in keys. It is the
+      case's path under the directory of its corpus with every slash
+      made an underscore and a final <code class="literal">.ts</code> dropped:
+      the fixture
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>
+      is <code class="literal">fixtures_<wbr>binder_<wbr>class_<wbr>optional</code>, a case
+      of the reference's own directories begins
+      <code class="literal">compiler_</code> or <code class="literal">conformance_</code>,
+      and a case of the second stage has
+      <code class="literal">submodule_</code> before that. A unit of a case
+      with several files is
+      <code class="literal"><var class="replaceable">case</var>@<var class="replaceable">unit's path</var></code>,
+      the path's slashes made underscores too. The prefix of the
+      second stage is not decoration: the same relative path occurs
+      in both corpora, and one key for two cases would let one
+      result overwrite the other without a word. The comparator
+      refuses a corpus in which two cases come to one key
+      (<a class="xref" href="dev-testing.html#dev-testing-keys">Section 3.16.7</a>).</p>
+<p class="para">A unit is compared if its name ends in one of the endings
+      of <code class="constant">SUFFIXES</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>
+      (<code class="literal">.ts</code>, <code class="literal">.mts</code>,
+      <code class="literal">.cts</code>, <code class="literal">.tsx</code>,
+      <code class="literal">.jsx</code>, <code class="literal">.js</code>,
+      <code class="literal">.cjs</code>, <code class="literal">.mjs</code>,
+      <code class="literal">.json</code>). Any other -- a text file a case
+      carries along -- is counted in the report as not compared, and
+      named so; it is in no yardstick's total.</p>
+</section>
+<section id="dev-testing-outcomes" class="section">
+<h2 class="title"><span class="label">3.5. </span>The Outcomes</h2>
+<p class="para"><span id="dev-testing-outcomes-indexterm-1" class="indexterm"></span>For each unit and each artifact the comparator comes to one
+      verdict (<code class="function">verdict_of</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>). Three
+      are the ordinary ones:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">MATCH</code><span id="dev-testing-outcomes-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The port's output is the reference's, byte for byte.
+            One thing is taken from the reference's side first, and
+            only for the first three artifacts: the last column of
+            each line, the name of a kind, which the oracle prints so
+            that a person can read a difference and the port does not
+            print at all (<code class="function">cut_fields</code>). Nothing
+            else is normalised, on either side.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNPORTED</code><span id="dev-testing-outcomes-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The port met something it does not do yet and
+            <em class="emphasis">said so</em>: its output has a line that
+            begins with <code class="literal">UNPORTED</code>, followed by a
+            number, a tag that names the place, and a
+            detail. No claim is made about the unit. This is not a
+            pass (<a class="xref" href="dev-testing.html#dev-testing-unported">Section 3.16.3</a>); it has a
+            column of its own.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">FAIL</code><span id="dev-testing-outcomes-indexterm-4" class="indexterm"></span><span id="dev-testing-outcomes-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The outputs differ and no entry of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            names this unit and artifact; or the port's program ended
+            with another status than 0; or it answered that it has no
+            tree and gave no <code class="literal">UNPORTED</code> reason
+            (<code class="literal">no<span class="nb">-t</span>ree</code> -- a fault of the port, not a
+            thing not yet done); or the oracle failed in a way that
+            is the suite's own fault. The report's word for this
+            column is <code class="literal">UNEXPLAINED</code>. A case the
+            reference's splitter refuses has no unit at all: it is
+            counted once as a failure of the scanner and of the
+            parser yardstick, and listed as
+            <code class="literal">split/<var class="replaceable">key</var></code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Four more come from the lists and from the reference
+      itself:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">accepted deviation</dt>
+<dd class="listitem"><p class="para">The outputs differ and an entry of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            names the unit and the artifact
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Section 3.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">stale</dt>
+<dd class="listitem"><p class="para">An entry names the unit and the artifact, and the
+            outputs are the same. The unit is counted as matched,
+            the entry is listed, and the run fails until the entry is
+            taken out.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">no reference answer<span id="dev-testing-outcomes-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The reference panicked on the unit (the oracle's
+            status 3) <em class="emphasis">and</em> an entry of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            argues that. Such a unit is not measured; it is named in
+            every report. Without the entry a panic of the reference
+            is a failure, so that an oracle that died on every unit
+            cannot read as a quiet column.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">slow<span id="dev-testing-outcomes-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Only where <code class="envar">TSCALY_<wbr>TIMEOUT</code> is set: the
+            port's process fell silent for that long on a unit that
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> names
+            with the seconds somebody measured and the cause. Not
+            listed, the same silence is a failure, counted once more
+            under "did not finish".</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A process that dies or falls silent does not cost the run.
+      Both sides answer in a stream in which the supervisor can tell
+      a finished answer from one that broke off: the port's program
+      ends every unit with a mark, the oracle says the length of
+      every part before it writes it. The supervisor
+      (<code class="function">run_batch</code>, <code class="function">run_oracle</code>
+      in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>)
+      keeps what was finished, blames the unit that was being
+      answered -- on the reference's side the case, whose finished
+      units stay --, and starts the program again on the rest.</p>
+</section>
+<section id="dev-testing-report" class="section">
+<h2 class="title"><span class="label">3.6. </span>Reading the Report</h2>
+<p class="para"><span id="dev-testing-report-indexterm-1" class="indexterm"></span>This is a run with a filter, at the commit these books
+      describe, and the beginning of what it printed:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh binder_class</code></pre>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 7 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 7 units (from 7 cases)
+  matched            7
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">The first line says the stage and how many cases the
+      filter left. Then a block like the one shown follows for each
+      of the seven yardsticks, in the order scanner, parser, jsdoc,
+      binder, flow, checker, emit. The number in a block's head is
+      the sum of its lines, and every compared unit is in every
+      yardstick, under one outcome. Two
+      more lines appear in a block only when they are not zero:
+      <code class="literal">no reference answer</code> and
+      <code class="literal">slow</code>.</p>
+<p class="para">Between the blocks and the end the report says what the
+      corpus it measured holds: in counts taken from the reference's
+      dumps, how many units carry a symbol at all and how many a
+      diagnostic of the bind, how many carry JSDoc, how many
+      diagnostics of the JavaScript kind were compared; and by the
+      units' names, how many units are JSON, JSX or JavaScript. They are there because most
+      units are empty for some yardstick -- a file without a comment
+      matches on the jsdoc yardstick by both sides printing nothing
+      -- and a matched total reads as more than it is without the
+      number beside it. A line "units not compared" counts the units
+      whose name has none of the endings.</p>
+<p class="para">Then come the lists, each only where it has something:
+      the units with no reference answer, by artifact and key; the
+      entries of <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+      that now match, with the request to remove them; and the
+      failures. A failure is one line,</p>
+<pre class="programlisting">
+<code class="language-sh"><var class="replaceable">artifact</var>/<var class="replaceable">key</var>: <var class="replaceable">the first line of the difference</var></code></pre>
+<p class="para">where the difference is in the form <b class="command">diff</b>
+      prints (<code class="literal">3c3</code>: line 3 of the reference's
+      output against line 3 of the port's), or a sentence where
+      there is no difference to show: the port's program ended with
+      a status, the oracle panicked and no entry argues it. For the
+      three artifacts whose reference lines carry a name at the end
+      (<code class="literal">tokens</code>, <code class="literal">ast</code>,
+      <code class="literal">jsdoc</code>) this difference is taken against the
+      reference's output as the oracle printed it, name included, so
+      every line of it reads as changed (<code class="literal">1,14c1,14</code>
+      for a dump of fourteen lines of which some differ); the lines
+      that differ are found by comparing the columns
+      <code class="literal">cut</code> and <code class="literal">ours</code> of the
+      store. The
+      first forty are printed and all of them are in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>failures.txt</code>.
+      Both whole outputs of a failing artifact are in the store, and
+      the report ends by saying how to print them:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py show <var class="replaceable">key</var> <var class="replaceable">artifact</var> diff</code></pre>
+<p class="para">The last line of a run that found nothing is
+      <code class="literal">OK</code>, and the status is 0. A run whose only
+      finding is an entry it did not need prints that list in red
+      and ends with status 1 without the word.</p>
+<p class="para">What the two sides print can be read for any unit of the
+      last run. These are the first lines of the token dump of the
+      fixture
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>,
+      which begins <code class="literal">class A {</code>, from the port and
+      from the reference; the name in the fifth column is the one
+      the comparison takes away first:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py show fixtures_binder_class_optional tokens ours
+python3 packages/tscaly/tests/harness.py show fixtures_binder_class_optional tokens ref</code></pre>
+<pre class="screen">
+85 0 5 0
+79 6 7 0
+18 8 9 0</pre>
+<pre class="screen">
+85 0 5 0 KindClassKeyword
+79 6 7 0 KindIdentifier
+18 8 9 0 KindOpenBraceToken</pre>
+</section>
+<section id="dev-testing-stages" class="section">
+<h2 class="title"><span class="label">3.7. </span>The Stages of the Corpus</h2>
+<p class="para"><span id="dev-testing-stages-indexterm-1" class="indexterm"></span><span id="dev-testing-stages-indexterm-2" class="indexterm"></span>A count without its corpus is not a result, and the report
+      begins by saying which corpus it measured.
+      <code class="envar">TSCALY_<wbr>STAGE</code> chooses between two:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Stage 1</dt>
+<dd class="listitem"><p class="para">The repository's own fixtures
+            (<a class="xref" href="dev-testing.html#dev-testing-fixtures">Section 3.10</a>) and the cases
+            the reference keeps in its own repository, under
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>compiler/</code>
+            and
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>conformance/</code>
+            of the submodule. Both directories are walked to their
+            depth: the second is nested, and a search of its top
+            alone finds a few of its cases and looks complete. This
+            is the working stage, the one a change is held against
+            while it is made.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Stage 2</dt>
+<dd class="listitem"><p class="para">All of stage 1, and the corpus of the TypeScript
+            project itself: the directories
+            <code class="filename made">tests/<wbr>cases/<wbr>compiler/</code>
+            and
+            <code class="filename made">tests/<wbr>cases/<wbr>conformance/</code>
+            of the submodule the reference has in turn
+            (<a class="xref" href="dev-upstream.html">Chapter 11</a>), which the reference's
+            own test runner reads from there. It is about ten times
+            the first stage, and it is the one that finds what a
+            small corpus has no case for.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">From the reference's directories the runner takes the
+      files that end in <code class="literal">.ts</code> and
+      <code class="literal">.tsx</code>, as the reference's runner does; from
+      the fixtures also <code class="literal">.js</code> and
+      <code class="literal">.mts</code>. The reference's runner skips a list of
+      cases by name, first among them those that need a built
+      declaration file of the compiler itself. The seven yardsticks
+      skip none of that list: both sides read the same bytes there,
+      and leaving cases out would only make the yardsticks shorter.
+      (The case yardsticks, which compare with the reference's
+      recorded baselines, skip the cases that need the declaration
+      file by name, as the reference's runner does.)</p>
+<p class="para">A third stage is named and not built: the runner's message
+      for any other value says that 3 would be the reference's
+      <code class="filename made">internal/<wbr>fourslash/</code> tests.
+      Those drive the language service, which is not ported
+      (<a class="xref" href="user-ported.html">Chapter 5, “What Is Ported and What Is Not” in <cite>User's Guide</cite></a>).</p>
+<p class="para">The two stages answer different questions. Stage 1 is small
+      enough to run after every edit and holds a fixture for each
+      thing the port was taught on purpose. Stage 2 is a sample of
+      what people write, and neither is the specification: the
+      reference is. A unit that matches says the port agrees there;
+      it does not say the function that answered is finished.</p>
+</section>
+<section id="dev-testing-store" class="section">
+<h2 class="title"><span class="label">3.8. </span>The Store, and the Cache of Reference Answers</h2>
+<p class="para"><span id="dev-testing-store-indexterm-1" class="indexterm"></span><span id="dev-testing-store-indexterm-2" class="indexterm"></span>A run writes one file that holds everything it saw:
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>run.db</code>,
+      an SQLite database (<code class="classname">Store</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>). For
+      every case it has the name and the file; for every unit the
+      name, the key and the text the splitter gave it; for every
+      artifact of every unit both outputs with their statuses and
+      what they wrote to the standard error, the reference's output
+      as it was compared, the verdict, the message and the
+      difference. No output of either side lies in a file of its
+      own beside it, and every instrument that needs a run reads this
+      file. (What does lie beside it is what the runner's report is
+      printed from: the counters and the lists of failures, of
+      entries not needed and of units without a reference
+      answer.)</p>
+<p class="para">The store is made anew by every run, and the one before is
+      deleted first. A person reads it through
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py units
+python3 packages/tscaly/tests/harness.py show <var class="replaceable">key</var> <var class="replaceable">artifact</var> diff
+python3 packages/tscaly/tests/harness.py verdicts <var class="replaceable">file</var>
+python3 packages/tscaly/tests/harness.py transitions <var class="replaceable">file</var></code></pre>
+<p class="para"><code class="literal">units</code> lists, for every compared unit, the
+      path it would have as a file. <code class="literal">show</code> prints one column of one
+      artifact: <code class="literal">ours</code>, <code class="literal">ref</code>,
+      <code class="literal">cut</code> (the reference's output as compared),
+      <code class="literal">diff</code>, <code class="literal">message</code>, and for
+      the artifact <code class="literal">types</code> also
+      <code class="literal">walk</code> and <code class="literal">diags</code>.
+      <code class="literal">verdicts</code> writes one line for every judged
+      artifact, the verdict first, and <code class="literal">transitions</code>
+      holds the store against such a file and lists every artifact
+      whose verdict moved, with the units one of the two runs did not
+      have.</p>
+<p class="para"><span id="dev-testing-store-indexterm-3" class="indexterm"></span>That pair exists because three totals cannot show a unit that
+      went from matching to failing while another went the other
+      way. Since the store of the run before is the only record of
+      what the tree before a change answered, the runner writes its
+      verdicts out before it deletes it:
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>verdicts-<wbr>prev.txt</code>
+      at every run, and
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>verdicts-<wbr>stage2.txt</code>
+      only when the outgoing store was a whole run of stage 2, so
+      that runs of stage 1 in between do not lose it. Neither file
+      is an expectation: nothing compares a run against it by
+      itself.</p>
+<p class="para"><span id="dev-testing-store-indexterm-4" class="indexterm"></span><span id="dev-testing-store-indexterm-5" class="indexterm"></span>The reference's side is the same at every run as long as
+      neither the reference nor the oracle nor the case changes, and
+      at stage 2 it is a large part of a run. So its answers are
+      kept, in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle-<wbr>cache.db</code>
+      (<code class="classname">OracleCache</code>). An answer is filed under
+      a checksum over the oracle's stamp, the output directory, the
+      case's path, its name and <em class="emphasis">the bytes of the case
+      file</em>; it is used only if all of them are what they
+      were. An answer that says only that the oracle's process died
+      or hung is not kept; a panic of the reference is, because it
+      comes again. A run without a filter drops the entries it did
+      not use. <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> asks the oracle
+      for everything.</p>
+<p class="para"><span id="dev-testing-store-indexterm-6" class="indexterm"></span>One thing an answer depends on is not in that checksum:
+      where the tree lies. The paths in it are those the runner
+      uses, from the root of the repository; but the oracle gives
+      the reference's parser the whole path of a unit, from the root
+      of the file system, and that path is part of the name of an
+      external module's symbol and of the name of a type that is
+      such a module. A tree that was copied or moved <em class="emphasis">with
+      its</em>
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>
+      therefore takes the answers of the place it came from, and a
+      run there lists hundreds of failures of the binder and the
+      checker yardstick that are none: each is the other place's
+      path against this one's. Run once with
+      <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> set, or remove the cache's
+      file, after a tree has changed its place.</p>
+<p class="para">The cache holds the reference's answers and
+      nothing of the port; that it can miss is held by
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code>,
+      which changes a case, then the stamp, and looks whether the
+      oracle is asked again.</p>
+<p class="para">The entry <code class="literal">.tscaly-<wbr>refcache/</code> of the
+      repository's <code class="filename">.gitignore</code> names a directory
+      no script makes any more: an earlier runner kept the
+      reference's dumps there, a file each.</p>
+</section>
+<section id="dev-testing-lists" class="section">
+<h2 class="title"><span class="label">3.9. </span>The Lists a Person Keeps</h2>
+<p class="para"><span id="dev-testing-lists-indexterm-1" class="indexterm"></span><span id="dev-testing-lists-indexterm-2" class="indexterm"></span>Three files in the directory are lists a person answers for,
+      and each says in its head what may stand in it. The two a
+      yardstick reads are written by hand and by hand only.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> is
+      the list of differences from the reference that are known and
+      argued. A line is three fields with tabs between them: the key
+      of the unit, the artifact, the reason. The artifact is a field
+      of its own so that an entry written for one yardstick cannot
+      excuse another. The reason begins with one of three
+      words:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">DIVERGENCE:</code></dt>
+<dd class="listitem"><p class="para">The port differs on purpose, and will. The argument
+            is written out in the entry, not pointed to.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNPORTED:</code></dt>
+<dd class="listitem"><p class="para">Something not done yet shows as a differing output.
+            This is for the case where the port cannot say it at run
+            time; what the port can recognise it reports itself, and
+            the unit then needs no entry.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UPSTREAM:</code></dt>
+<dd class="listitem"><p class="para">The reference's own answer is wrong, depends on the
+            machine, or is a panic. Rare, and the entry carries the
+            evidence.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The rules of the list are in
+      <a class="xref" href="dev-testing.html#dev-testing-accepted">Section 3.16.4</a>. The comments between
+      its entries are part of it: where entries were taken out again,
+      the comment that says why stays, so that the same excuse is not
+      written a second time.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> names
+      units that end, but not within the limit a run was given. A
+      line is the key, the seconds one artifact took when somebody
+      let it finish, and the cause. It is a list apart because a
+      difference is a statement about an answer, and a unit that did
+      not answer in time has given none. An entry excuses a unit only
+      in a run that sets <code class="envar">TSCALY_<wbr>TIMEOUT</code>; in a run
+      without a limit the unit finishes, and the entry is reported
+      as one the run did not need. The list holds no entry.</p>
+<p class="para"><span id="dev-testing-lists-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>
+      belongs to another instrument,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code>
+      (<a class="xref" href="dev-upstream.html">Chapter 11</a>), which counts which of the
+      port's places that report a diagnostic never did so over the
+      corpus. A line there retires such a place from the list of
+      leads with the reason its silence is honest -- an option the
+      harness fixes, a report only a second file could reach, a code
+      the reference itself emits on no unit of the corpus. Rows of
+      that last kind are appended by the instrument itself
+      (<b class="command">errorsites.p<span class="nb">y r</span>etire</b>, which wants the
+      store of a whole run of stage 2), so this list is not written
+      by hand alone. It
+      excuses no difference and no yardstick reads it.</p>
+</section>
+<section id="dev-testing-fixtures" class="section">
+<h2 class="title"><span class="label">3.10. </span>The Fixtures</h2>
+<p class="para"><span id="dev-testing-fixtures-indexterm-1" class="indexterm"></span><span id="dev-testing-fixtures-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> holds
+      the cases the repository wrote itself: more than a thousand
+      small files in one directory, each aimed at one construct.
+      A fixture is an input and nothing else. There is no file
+      beside it that says what should come out; what should come out
+      is what the reference makes of it at the run
+      (<a class="xref" href="dev-testing.html#dev-testing-reference-only">Section 3.16.1</a>).</p>
+<p class="para">A name says which part of the port the fixture was written
+      for and what it holds, with underscores:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>jsx_<wbr>spread_<wbr>child.tsx</code>.
+      The ending is part of the input, because both sides choose the
+      grammar by it: <code class="literal">.ts</code> for most,
+      <code class="literal">.tsx</code> for JSX, <code class="literal">.js</code> for
+      what only a JavaScript file reaches (there JSDoc is not a
+      comment but the syntax of types), <code class="literal">.mts</code> for
+      a check that fires only in a file of that ending or of
+      <code class="literal">.cts</code>. A fixture may use
+      the corpus's own form and hold several files behind
+      <code class="literal"><span class="nb">//</span> @Filename:</code> lines; it is split like any
+      case.</p>
+<p class="para">Why they exist beside a corpus of many thousand cases is a
+      rule: <a class="xref" href="dev-testing.html#dev-testing-fixture-own">Section 3.16.8</a>.</p>
+</section>
+<section id="dev-testing-cases" class="section">
+<h2 class="title"><span class="label">3.11. </span>Whole Cases against the Reference's Own Baselines</h2>
+<p class="para"><span id="dev-testing-cases-indexterm-1" class="indexterm"></span><span id="dev-testing-cases-indexterm-2" class="indexterm"></span>The seven yardsticks compare one unit under fixed options.
+      What a compiler does with a whole case -- several files, the
+      options the case asks for, each combination of them where it
+      asks for several -- the reference has already written down: its
+      repository holds, under
+      <code class="filename made">testdata/<wbr>baselines/<wbr>reference/</code>,
+      the output its own test runner accepted for every case. Three
+      programs compare the port with those files, read in place in
+      the submodule. No oracle runs for them; the reference answered
+      when it recorded its baseline.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code><span id="dev-testing-cases-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The JavaScript -- and, where a configuration asks
+            for declarations, the declaration files -- for every case
+            of the second stage's corpus and every configuration its
+            option lines spell, against the reference's
+            <code class="literal">.js</code> baselines in
+            <code class="filename made">testdata/<wbr>baselines/<wbr>reference/<wbr>submodule/<wbr>compiler/</code>
+            and
+            <code class="filename made">conformance/</code> beside it.
+            The port's answer comes from
+            <code class="filename made">tscaly_dump</code> with
+            <code class="option"><span class="nb">--e</span>mit=</code> and the options. The program
+            works the configurations out by the rules of the
+            reference's harness, written out again in the script,
+            and names the baseline as the harness does. It skips,
+            each under a reason it counts and prints: what the
+            reference skips, what has no baseline, a case whose
+            <code class="filename made">tsconfig.json</code> the
+            port's reader stops at, a configuration that emits
+            nothing, a baseline that records a difference
+            between two emits of the reference itself, and a
+            configuration that sets one of three options of module
+            resolution the port does not read
+            (<code class="literal">paths</code>, <code class="literal">rootDirs</code>,
+            <code class="literal">moduleSuffixes</code>). What is compared is
+            the text of each output file with the line ends made
+            alike and those at the end dropped; where a baseline has
+            several sections of one name, the port's file may be any
+            of them, so their order is not compared; and the
+            section in which the reference's runner checks the
+            declaration files it wrote is left out, with the number
+            of cases that have one printed. Its option
+            <code class="option"><span class="nb">--r</span>efute</code> appends a byte to every
+            section of the reference: then nothing may match, and a
+            count other than 0 shows a comparison that cannot
+            fail.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code><span id="dev-testing-cases-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The diagnostics of the same cases and
+            configurations, against the head lines of the
+            reference's <code class="literal">.errors.txt</code> baselines:
+            file, line, column and code. The port's answer comes
+            from <code class="filename made">tscaly_dump</code> with
+            <code class="option"><span class="nb">--e</span>rrors=</code>, which prints for every file
+            of the program its diagnostics as they were found, kept
+            apart by where they come from: the parse, the bind, the
+            check. Which of them a compile reports for a file -- none
+            of the bind's and the check's where checking is switched
+            off for the file, only a fixed list of codes in a JavaScript file
+            that is not checked, none behind a comment that
+            suppresses the next line, and a diagnostic of its own
+            for such a comment that suppressed nothing -- is worked
+            out <em class="emphasis">in the script</em>
+            (<code class="function">compose</code>), by the rules of the
+            reference's program written out again. That part of a
+            compile is therefore not the port's in this comparison.
+            A configuration whose test
+            ran and that has no such baseline expects no
+            diagnostic. The verdict goes by those four, and by
+            whether a diagnostic is there, not by how often: the two
+            sides are compared as sets. For the
+            pairs that match, the program also counts whether the
+            text of each message, the lines of explanation under it
+            and its related information are the baseline's; those
+            counts are printed beside the verdicts and change
+            none. The texts compared there are made by the script,
+            from the reference's own table of messages and the
+            arguments the port printed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code><span id="dev-testing-cases-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The command line: the reference's baselines of
+            <code class="literal">tsc</code>, of a build of several projects
+            and of both in watch mode
+            (<code class="filename made">testdata/<wbr>baselines/<wbr>reference<span class="nb">/t</span>sc/</code>,
+            <code class="filename made">tsbuild/</code>,
+            <code class="filename made">tscWatch/</code>,
+            <code class="filename made">tsbuildWatch/</code>). Such a
+            baseline is its own scenario: it holds the files before
+            the first command, the command line, and for every
+            later edit what changed. The program makes a scenarios
+            file of it for
+            <code class="filename made">tscaly_exec</code>
+            (<a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>); what a baseline
+            does not print of its scenario -- variables of the
+            environment, a root in the style of Windows -- it reads
+            out of the reference's test sources. The port answers
+            the facts of each step: the status, the text written,
+            the tree of files before and after. The program renders
+            them as the reference's harness prints a step, by that
+            harness's rules written out again in the script, and
+            compares each step's whole text with the baseline's. The
+            rendering of the port's side is thus the script's.
+            <code class="option"><span class="nb">--s</span>elftest</code> holds the reading alone:
+            every step read from a baseline must render back to the
+            very text it was read from.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The first two read the cases and units out of a store, so
+      they follow a run of stage 2 (with the same filter, if it had
+      one), and take the port's program from the same directory:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh arrowFunction
+python3 packages/tscaly/tests/casejs.py
+python3 packages/tscaly/tests/caseerrors.py</code></pre>
+<p class="para">The stack is raised in the shell first, as the runner
+      raises its own: the port's program needs it here too. The two
+      programs try to raise it themselves
+      (<code class="function">stack_<wbr>wrapper</code>), but on the Mac these
+      books were checked on that attempt ends them with an error of
+      Python (<code class="literal">current limit exceeds maximum limit</code>)
+      unless the shell has done it before. Each ends with its
+      counts: <code class="literal">MATCH</code>, <code class="literal">UNPORTED</code>,
+      <code class="literal">FAIL</code>, <code class="literal">CRASH</code>, and the
+      configurations it skipped, by reason. The exit status of both
+      is 0 whatever the counts are: a script that calls them reads
+      the counts.</p>
+<p class="para">The third reads the baselines directly and wants
+      <code class="filename made">tscaly_exec</code>, which the runner
+      does not build: it is built as
+      <a class="xref" href="install-building.html">Chapter 2, “Building the Compiler” in <cite>Installation</cite></a> says and named with
+      <code class="option"><span class="nb">--b</span>inary</code>, or laid at
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_exec</code>.
+      Without the program it only lists what there is to replay, all
+      of it counted as <code class="literal">UNPORTED</code>. All three take
+      <code class="option"><span class="nb">--f</span>ilter</code> with a part of a name, and
+      <code class="option"><span class="nb">--s</span>how</code> with a case, to print the two sides or
+      their difference for it.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+      belongs beside them: how a case's
+      <code class="filename made">tsconfig.json</code> is read -- the
+      options it sets, the files it names -- by
+      <code class="filename made">tscaly_dump</code> with
+      <code class="option"><span class="nb">--t</span>sconfig=</code> against an oracle of its own,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>,
+      which calls the reference's reader. It reads every case of
+      the store that has such a file and nineteen small
+      configurations written in the script; the options are
+      compared as a set, the names of the files in their order. It
+      ends with status 1 where a configuration differs.</p>
+</section>
+<section id="dev-testing-cross-checks" class="section">
+<h2 class="title"><span class="label">3.12. </span>Cross-Checks over a Generated Corpus</h2>
+<p class="para"><span id="dev-testing-cross-checks-indexterm-1" class="indexterm"></span>Some functions decide much and are reached by almost nothing
+      a corpus of TypeScript sources holds. The text of a number is
+      one: the scanner turns every numeric literal into the text
+      JavaScript would print for its value, and that text becomes a
+      name; but the corpus's literals are small whole numbers, and
+      the rounding of a long fraction, a denormal, a negative zero
+      are in no case at all. A branch nothing reaches cannot be told
+      from a right one. For these there are five scripts of one
+      shape: a corpus made in the script -- cases written out by
+      hand first, then random ones from a seed written there --, the
+      port's function and the reference's each run over it by a
+      small program, and the two outputs compared as bytes. One
+      column of one of them is the exception, and its script says
+      so: the power operator of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>.
+      There the port calls the C library where the reference has an
+      implementation of its own, and the two results are held to be
+      of the same kind -- not a number, an infinity and its sign, a
+      zero, the sign of a finite result -- and to lie within a bound
+      of 512 neighbouring floating-point numbers of each other. The
+      script prints how many lines differed inside the bound and
+      the widest gap it saw.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 46%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Script</th>
+<th class="entry" scope="col">What is compared</th>
+<th class="entry" scope="col">The two programs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code><span id="dev-testing-cross-checks-indexterm-2" class="indexterm"></span></td>
+<td class="entry">a path made absolute and normal against a working directory: drive letters, network roots, URLs, dots and doubled separators</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>paths<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>paths.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code><span id="dev-testing-cross-checks-indexterm-3" class="indexterm"></span></td>
+<td class="entry">a text to a number and the number to its text, the bits of the number included</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>nums<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>nums.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code><span id="dev-testing-cross-checks-indexterm-4" class="indexterm"></span></td>
+<td class="entry">JavaScript's operators on two numbers given as bit patterns, as the evaluation of enum members needs them: twelve results as bytes, the power within the bound said above</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>arith<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>arith.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code><span id="dev-testing-cross-checks-indexterm-5" class="indexterm"></span></td>
+<td class="entry">the name of a literal type: a string quoted and escaped, a big integer parsed and printed</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>lits<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>lits.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code><span id="dev-testing-cross-checks-indexterm-6" class="indexterm"></span></td>
+<td class="entry">the 64-bit hash the trace of a compile numbers its files by, over inputs of every length class of the algorithm</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>hash<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>hash.go</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each takes the number of inputs as its argument (20000
+      where none is given). Each builds its oracle inside the
+      submodule by the steps of <a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>,
+      with the two questions about the submodule around the build,
+      and each needs what the runner needs. The corpus is generated
+      and not kept in the repository, so that both sides read the
+      same file and a wider corpus is a larger number.</p>
+</section>
+<section id="dev-testing-instruments" class="section">
+<h2 class="title"><span class="label">3.13. </span>Instruments That Read a Run</h2>
+<p class="para">These need no oracle and no submodule: both of their inputs
+      are in the store a run left, and they say so and end where
+      there is none. Which stage they speak of is the stage of that
+      run.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code><span id="dev-testing-instruments-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The checker yardstick counts a unit as matched only
+            when the whole check is ported; until then the unit is
+            <code class="literal">UNPORTED</code> and nothing of what the
+            checker did say is compared. This instrument compares
+            it. The port prints the diagnostics it found before it
+            stopped (<code class="filename made">tscaly_<wbr>types</code>
+            with <code class="option"><span class="nb">--d</span>iags</code>; for the program the run
+            built, the same lines are taken from the run's store),
+            and they must be a
+            <em class="emphasis">subsequence</em> of the reference's: each
+            of them among the reference's, in the same order. It
+            catches a diagnostic the port invents, one at a wrong
+            place or with a wrong code, and two in the wrong order.
+            It cannot catch a missing one -- nothing is a
+            subsequence of everything --, so it prints on how many
+            units the port said anything.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code><span id="dev-testing-instruments-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The same for the other half of the checker's
+            artifact: which nodes the type walk asks about
+            (<code class="option"><span class="nb">--w</span>alk</code>) must be exactly the nodes of
+            the reference's type lines, whether or not the port can
+            name their types yet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkdump.py</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checktypes.py</code><span id="dev-testing-instruments-indexterm-3" class="indexterm"></span><span id="dev-testing-instruments-indexterm-4" class="indexterm"></span><span id="dev-testing-instruments-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Checks of the <em class="emphasis">oracle</em>, for the
+            symbols, the flow and the types dump: each runs the
+            single oracle program over the fixtures and holds the
+            dump against its own contract -- every number that is
+            referred to is defined, numbering has no holes, a count
+            printed beside a list is the list's length, positions
+            lie inside the file -- and runs it several times to see
+            the same bytes each time. Two dumps written from one
+            misreading compare equal; a dump that breaks its own
+            contract does not pass these. They need the programs a
+            run built, not its store, and
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code>
+            can be pointed at the port's program with
+            <code class="option"><span class="nb">--o</span>racle</code> to ask the same of the port's
+            dump.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkloop.py</code> is
+      the loop over the units that
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code> and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> share; it
+      is not started by hand.</p>
+</section>
+<section id="dev-testing-controls" class="section">
+<h2 class="title"><span class="label">3.14. </span>Controls</h2>
+<p class="para"><span id="dev-testing-controls-indexterm-1" class="indexterm"></span><span id="dev-testing-controls-indexterm-2" class="indexterm"></span>A yardstick that is green says the port agrees with the
+      reference wherever the yardstick looks. It does not say where
+      it looks. A <dfn class="firstterm">control</dfn> answers that: it
+      breaks one thing in the port on purpose -- takes a branch
+      away, turns a ported function back into a stop -- runs the
+      instruments, and reports what turned red. A control whose
+      fault nothing notices has found code that no case reaches or
+      no dump shows.</p>
+<p class="para"><span id="dev-testing-controls-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> runs one.
+      It takes the claim as its argument and on its standard input a
+      file to patch, the text to find and the text to put in its
+      place:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/ctl.sh \
+  <span class="s">"the scanner marks a token that follows a line break"</span> &#60;&#60;<span class="s">'SPEC'</span>
+FILE packages/tsbase/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsbase/scanner.scaly
+&#60;&#60;&#60;OLD
+            ; describes the token that follows and must survive skipping.
+            <span class="k">if</span> is_line_break(ch)
+            {
+                state.token_flags := state.token_flags | TokenFlagsPrecedingLineBreak
+&#62;&#62;&#62;NEW
+            ; describes the token that follows and must survive skipping.
+            <span class="k">if</span> is_line_break(ch)
+            {
+                state.token_flags := state.token_flags | <span class="n">0</span>
+SPEC</code></pre>
+<p class="para">The text behind <code class="literal">OLD</code> is the text as it
+      stands, with as many lines around the one that matters as it
+      takes to be found exactly once in the file; the text behind
+      <code class="literal">NEW</code> replaces it. This control takes one
+      flag away from the tokens. At the commit these books describe
+      it begins and ends so:</p>
+<pre class="screen">
+CONTROL: the scanner marks a token that follows a line break
+  patching packages/tsbase/0.1.0/tsbase/scanner.scaly:3467</pre>
+<pre class="screen">
+RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
+<p class="para">Between them it prints, for the tree as it stands and for
+      the patched one, three numbers for each yardstick it reads --
+      matched, unported, unexplained --, and that the file came
+      back; behind the verdict, the first of the units that
+      differ.</p>
+<p class="para">The script refuses a text that is found more than once or
+      not at all, says the file and line it patched, runs
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> on the tree
+      as it stands and on the patched tree, puts the file back, and
+      proves that it did: the file is compared byte for byte with
+      the copy taken before, and a checksum over every input of a
+      run (<code class="function">fingerprint</code>: the port's sources, the
+      fixtures, the oracle's sources,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>, the
+      compiler, the runtime archive, the submodule's commit) must be
+      what it was before the patch. Then it says one of three
+      things: <code class="literal">RED</code> with the number of units that
+      now differ; that only the count of matched units moved, units
+      having fallen to <code class="literal">UNPORTED</code> -- real, and
+      weaker; or <code class="literal">UNGATED</code>, nothing moved. It reads
+      five columns of the two reports for that
+      (<code class="function">parse_<wbr>counts</code>): scanner, parser, jsdoc,
+      binder and checker. A fault that shows in the flow or the emit
+      column alone it calls ungated, though the patched run's status,
+      which it prints, is 1.</p>
+<p class="para"><span id="dev-testing-controls-indexterm-4" class="indexterm"></span><span id="dev-testing-controls-indexterm-5" class="indexterm"></span>The files
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice22.sh</code>
+      to
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice119.sh</code>
+      are <dfn class="firstterm">batteries</dfn>: the controls that were
+      run when one step of the port was made -- the repository's
+      word for such a step is a <dfn class="firstterm">slice</dfn><span id="dev-testing-controls-indexterm-6" class="indexterm"></span>, and
+      the number is the step's --, each control with its label and
+      its patch, so that a table of results can be made again. The
+      early ones call
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> once for each
+      control, and most of them share one run of the yardsticks on
+      the unpatched tree among all their controls
+      (<code class="envar">TSCALY_<wbr>BASELINE</code>), which each control trusts
+      only while the checksum of the inputs is what it was when that
+      run was made. The later ones are about the checker, where most of what a step
+      produces is no difference in a dump: they build
+      <code class="filename made">tscaly_<wbr>types</code> from the patched
+      tree and ask it directly. The last eleven take that machinery
+      from one file,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>lib.sh</code>; a
+      battery there is its list of fixtures to watch, its patches
+      and a line for each control.</p>
+<p class="para">What such a battery asks for every control: the diagnostics
+      check of <a class="xref" href="dev-testing.html#dev-testing-instruments">Section 3.13</a>; a row of
+      <dfn class="firstterm">pins</dfn><span id="dev-testing-controls-indexterm-7" class="indexterm"></span> -- for each of the battery's
+      fixtures, what one mode of
+      <code class="filename made">tscaly_<wbr>types</code> prints (the
+      diagnostics, the tag of the first stop, every stop, the type
+      dump, and a log each for comparisons of types, calls resolved,
+      members, functions and object literals); and a row of
+      <dfn class="firstterm">gates</dfn> -- the same logs over every unit
+      of the store, reduced to a few counts and a checksum. The pins and
+      the gates are the port against itself, before and after the
+      patch; no reference is asked for them, because the question is
+      not whether the port is right but whether the instrument sees
+      the fault. Every
+      call of the program runs under a limit of seconds
+      (<code class="envar">LIMIT</code>), since a broken branch may be the one
+      that ended a recursion.</p>
+<p class="para">The batteries are kept as what they were when they were
+      run. A control finds its place by the text of the port at
+      that time, and names its files by the directories of that
+      time; where the port has moved on -- most of the batteries
+      name a file that has since moved to another package or
+      version directory -- the control no longer applies as it
+      is written. Such a control does not measure something else instead:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> ends with
+      status 2 where the file is not there or the text is not found
+      exactly once, and a control of the library says that its
+      patch did not apply and that the row measures nothing. The
+      batteries are material to
+      take a control from, not a suite to run from first to last.
+      What is run when an instrument itself is changed is
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code><span id="dev-testing-controls-indexterm-8" class="indexterm"></span>:
+      one control through the library, after a run of stage 1. Its
+      head lists the movements that control caused when the head
+      was written, and says that two of them change with the port;
+      at the commit these books describe the control still
+      finds its place and moves the same instruments, by other
+      amounts.</p>
+<p class="para">The rules for writing a control are in
+      <a class="xref" href="dev-testing.html#dev-testing-control-one">Section 3.16.10</a> and
+      <a class="xref" href="dev-testing.html#dev-testing-tree-belongs">Section 3.16.11</a>.</p>
+</section>
+<section id="dev-testing-work-list" class="section">
+<h2 class="title"><span class="label">3.15. </span>What Is Left: Stops, Frontier, Coverage</h2>
+<p class="para"><span id="dev-testing-work-list-indexterm-1" class="indexterm"></span>Where the port comes to something it does not do yet, it
+      says a <dfn class="firstterm">stop</dfn>: a call of
+      <code class="function">record_<wbr>unported</code> with a tag that names the
+      place (<a class="xref" href="dev-change.html#dev-change-stop">Section 12.2</a>). The first stop of a
+      unit is what its <code class="literal">UNPORTED</code> line shows; the
+      walk goes on behind it, and every stop is logged. Four
+      programs are about what is left, and they answer four
+      different questions. The first three read the store of the
+      last run, the fourth the sources. None of them says whether
+      the port is right.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>triage.py</code><span id="dev-testing-work-list-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Two histograms of a run: the units that are
+            <code class="literal">UNPORTED</code> by the tag of their first
+            stop, and the failures by the first line at which the two
+            outputs part, named with the reference's name of the
+            kind there. A hundred failures with one such line are
+            one fault. It reads five artifacts; the flow and the
+            emit column are not in its histograms.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code><span id="dev-testing-work-list-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Every stop of every unit
+            (<code class="filename made">tscaly_<wbr>types</code> with
+            <code class="option"><span class="nb">--s</span>tops</code>), counted twice: by event, how
+            often the walk arrives at a tag, and by unit, in how many
+            units. A histogram of first stops shows a tag as zero
+            wherever every unit that reaches it stopped somewhere
+            else first; this one does not. It checks itself against
+            the run: a unit's first logged stop must be the tag of
+            its <code class="literal">UNPORTED</code> line, and a unit without
+            a stop must have no such line.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>frontier.sh</code><span id="dev-testing-work-list-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Which stops, taken away, would let the most units
+            <em class="emphasis">complete</em>. That is another order than
+            the one by frequency: a unit matches only when every
+            stop it meets is gone, and the commonest stop is often
+            not among those the stuck units share. The list is the
+            present edge, not a countdown; taking one stop away
+            shows those behind it.
+            <code class="envar">FRONTIER_GRAN</code> chooses whether stops are
+            grouped by tag or by tag and detail.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code><span id="dev-testing-work-list-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How much of the reference is ported, for the checker
+            and for the emitter with the printer and the
+            transformers: which functions of the reference have a
+            function of the port, weighted by the reference's lines.
+            It reads the submodule's sources and the port's, not a
+            run. Lines of the port are not counted, because much of
+            the port's text is comment; and what the project does
+            not port at all is left out of the base by name, with
+            the figure for the whole package printed beside it. A
+            match of names is an estimate, and its head says in which
+            two directions it is wrong. For the emitter's part it is
+            a lower bound: the port names a transformer's functions
+            with a prefix for the transformer, and a function named
+            so is not found.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.16. </span>What Must Hold</h2>
+<section id="dev-testing-reference-only" class="section">
+<h3 class="title"><span class="label">3.16.1. </span>The expected side comes from the reference, never from the port</h3>
+<p class="para"><span id="dev-testing-reference-only-indexterm-1" class="indexterm"></span><span id="dev-testing-reference-only-indexterm-2" class="indexterm"></span>Nothing in this repository says what the right output of the
+        compiler is. The expected side of every comparison is made by
+        the reference: by an oracle built from the pinned submodule
+        at the run, or by a baseline the reference's own test runner
+        recorded, read where it lies in the submodule. The port's
+        output is never written down as what is expected -- not for a
+        fixture, not for a case, and not to make a red run
+        green.</p>
+<p class="para">The runner's head says it in its first sentence: the
+        yardsticks are all built from the pinned submodule, "so
+        'green' means our port agrees with the TypeScript compiler's
+        own output and not with an expectation someone typed". The
+        splitter's head says the same of every step in between:
+        compare against the reference's own output, "never against a
+        reading of it".</p>
+<p class="para">The reason is what a recorded output measures. A port
+        held against its own earlier answers is held to not having
+        changed; a wrong answer recorded once is right from then on,
+        and each later run confirms it. And where recording is
+        possible, it is the cheapest way out of every failure. A
+        port of a compiler is right when it does what the original
+        does, and the only witness of that is the original.</p>
+<p class="para">What holds the rule is mostly what is not there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A fixture is an input.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code>
+            holds source files and nothing else, and no other
+            directory of the suite holds an output.</p>
+</li>
+<li class="listitem"><p class="para">No program of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> or
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> has a mode
+            that writes an expectation. The two lists a yardstick
+            reads,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            and <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code>,
+            are kept by hand, and their heads say that there is
+            deliberately no switch to rewrite them
+            (<a class="xref" href="dev-testing.html#dev-testing-accepted">Section 3.16.4</a>). The one list a
+            program appends to,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>,
+            is read by no yardstick
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Section 3.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">What a run keeps of the reference's answers
+            (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8</a>) is filed under the
+            oracle's sources, the submodule's commit and the bytes
+            of the case, and is asked for again when any of them
+            changes. It never holds an answer of the port. (It does
+            hold the place of the tree it was made in, which is the
+            one thing to know about it:
+            <a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8</a>.)</p>
+</li>
+<li class="listitem"><p class="para">The submodule the answers come from is the commit
+            that is pinned, unchanged
+            (<a class="xref" href="dev-testing.html#dev-testing-submodule-clean">Section 3.16.2</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Three things in the suite look like recorded outputs of
+        the port and are not expectations. The verdict files a run
+        leaves (<a class="xref" href="dev-testing.html#dev-testing-store">Section 3.8</a>) are for
+        setting two runs side by side; nothing passes or fails
+        against them, and the same holds for the list of verdicts
+        each of the three case programs writes where
+        <code class="option"><span class="nb">--v</span>erdicts</code> names a file. A battery's pins and gates
+        (<a class="xref" href="dev-testing.html#dev-testing-controls">Section 3.14</a>) are the port before
+        a patch held against the port after it, both made in the
+        same minutes, to see whether an instrument moves. And
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code>
+        states in a comment the movement one control caused; a
+        person reads it, and no program holds a run against
+        it.</p>
+<p class="para">What follows for a change: a new fixture is one file. A
+        new comparison is a program that prints what the reference
+        makes, built into the submodule like the others, or a
+        program that reads a baseline of the reference; never a
+        directory of expected files. (The examples of these books
+        are another matter, <a class="xref" href="dev-books.html">Chapter 14</a>: they hold
+        that the books show what the program prints, not that what
+        it prints is right.)</p>
+</section>
+<section id="dev-testing-submodule-clean" class="section">
+<h3 class="title"><span class="label">3.16.2. </span>The submodule is clean before and after an oracle is built</h3>
+<p class="para"><span id="dev-testing-submodule-clean-indexterm-1" class="indexterm"></span>The submodule is two things at once: the sources the oracle
+        is built from, and the corpus. Building an oracle writes into
+        it, for the length of the build
+        (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>). So whatever builds
+        one asks git on both sides of the build whether the
+        submodule has local changes, and ends with status 2 if it
+        has: before, because a submodule that carries edits no
+        longer says what the pin says, and every comparison against
+        it is worthless; after, because then the script itself left
+        something behind. The stamp that saves the build does not
+        save the questions. What the second question can see is
+        anything the build changed in the submodule besides the
+        copied sources: the directory
+        <code class="filename made">oracle/</code> itself is on the
+        submodule's list of exclusions
+        (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>), and git says nothing
+        of what is excluded. That the directory is gone again is the
+        script's own line, which removes it on every path.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> and the
+        five cross-checks have the same lines for it. A new script
+        that builds an oracle copies them, and removes what it
+        copied in on every path out, a failed build included.
+        (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+        copies its oracle in and removes it again, and does not ask
+        the two questions.)</p>
+<p class="para">The question is git's. In a tree that is not a checkout
+        -- the files copied somewhere without the repository's data
+        -- git answers nothing, the check passes, and the stamp has
+        no commit in it. The suite runs there; the guarantee is not
+        there.</p>
+</section>
+<section id="dev-testing-unported" class="section">
+<h3 class="title"><span class="label">3.16.3. </span>UNPORTED is not a pass, and what is not done says so</h3>
+<p class="para"><span id="dev-testing-unported-indexterm-1" class="indexterm"></span>Where the port does not do something yet, it says a stop
+        (<a class="xref" href="dev-change.html#dev-change-stop">Section 12.2</a>), the unit's output
+        carries the <code class="literal">UNPORTED</code> line, and the unit
+        is counted in a column of its own: not among the matched,
+        printed in every report, part of every total. An incomplete
+        port that reported nothing but green would be worth less
+        than no runner at all.</p>
+<p class="para">The other half of the rule is for whoever writes the
+        port: a thing left out is <em class="emphasis">said</em>. A
+        branch that is silently not there does one of two things. It
+        produces a different output, which is a failure nobody can
+        tell from a fault; or it produces the same output on every
+        unit of today's corpus, because none reaches it, and then
+        the unit matches and the hole is invisible. A stop makes the
+        first honest and the second countable: the stops are the
+        work list (<a class="xref" href="dev-testing.html#dev-testing-work-list">Section 3.15</a>).</p>
+<p class="para">And the column itself is watched, because an honest "not
+        compared" is also the cheapest place for a fault to hide:
+        nobody looks into a unit that declares itself not compared.
+        That is why the report prints the column even where it is
+        zero, why an answer without a tree and without a stop
+        (<code class="literal">no<span class="nb">-t</span>ree</code>) is a failure and not an
+        unported unit, and why
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>
+        compares what the checker said on a unit before it
+        stopped.</p>
+</section>
+<section id="dev-testing-accepted" class="section">
+<h3 class="title"><span class="label">3.16.4. </span>An accepted difference is one line typed by a person, with its reason, and the run fails when it is no longer needed</h3>
+<p class="para"><span id="dev-testing-accepted-indexterm-1" class="indexterm"></span>The head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> and
+        the comments between its entries are the rule, and whoever
+        adds a line is bound by it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Entries are added one at a time, by hand. There is
+            no mode of any program that adds an entry; the head
+            says why: a switch that rewrites it turns the discipline
+            into a rubber stamp.</p>
+</li>
+<li class="listitem"><p class="para">An entry names one unit and one artifact, and its
+            reason begins with <code class="literal">DIVERGENCE:</code>,
+            <code class="literal">UNPORTED:</code> or
+            <code class="literal">UPSTREAM:</code>
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Section 3.9</a>). The reason is the
+            argument, written out: what differs, why, and for
+            <code class="literal">UPSTREAM:</code> the evidence that the
+            reference is the one that is wrong or cannot
+            answer.</p>
+</li>
+<li class="listitem"><p class="para">A reason can be refuted. It names the thing that
+            would make the difference go away -- the declaration of
+            the library that is missed, the function not yet ported
+            -- so that the day that thing is done, the entry fails
+            as stale and is taken out.</p>
+</li>
+<li class="listitem"><p class="para">An entry is not a way to leave something out. What
+            the port can recognise at run time it reports as a stop,
+            and the unit is then honestly
+            <code class="literal">UNPORTED</code>. The file keeps the record
+            of seven entries that all said "this function is not
+            ported yet" of one function, were about to be joined by
+            eight more, and were replaced by one stop in the port: a
+            difference that grows line by line is a hole being
+            covered.</p>
+</li>
+</ul>
+</div>
+<p class="para">The runner holds the last part of it. An entry whose
+        unit now matches is listed as stale and the run ends with
+        status 1; so the list cannot become a record of things that
+        used to be true. The same holds for
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code>, whose
+        entry needs a measured number of seconds before it needs a
+        line. And the list is short because of the rule: almost
+        every difference there has ever been was either mended or
+        said as a stop.</p>
+</section>
+<section id="dev-testing-columns" class="section">
+<h3 class="title"><span class="label">3.16.5. </span>A column that cannot fail the run is not measured</h3>
+<p class="para"><span id="dev-testing-columns-indexterm-1" class="indexterm"></span>The runner ends with status 1 when the sum of the failures
+        over all yardsticks is not zero, and the same for the stale
+        entries. Those sums name every yardstick. A yardstick that
+        is printed in the report and missing from a sum can show
+        hundreds of failures in its block while the run says
+        <code class="literal">OK</code>. A total that leaves an outcome out is
+        the same fault one step over: the units of that outcome
+        vanish from the count, and a total that shrinks in silence
+        reads as a smaller corpus.</p>
+<p class="para">So a yardstick is added in every place that lists them,
+        in one change: <code class="constant">ARTIFACTS</code> and
+        <code class="constant">DUMP_SEPS</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>; the
+        list <code class="code">artifacts</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code>;
+        the sections
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>
+        writes and <code class="function">fill</code> there; in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> its
+        <code class="function">report</code> line and the five sums
+        <code class="literal">total_<wbr>failed</code>,
+        <code class="literal">total_<wbr>stale</code>,
+        <code class="literal">total_<wbr>timeout</code>,
+        <code class="literal">total_slow</code> and
+        <code class="literal">total_<wbr>refcrash</code>; the list
+        <code class="constant">ARTS</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>triage.py</code>; the
+        columns
+        <code class="function">parse_<wbr>counts</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> reads; the
+        names an entry may carry, in the head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>;
+        and the sentence of <code class="filename">README.md</code> that
+        names the yardsticks. An outcome is added to the total of
+        <code class="function">report</code> the same way.</p>
+<p class="para">The test is the control that found the fault: make the
+        new yardstick's oracle fail on every unit, and see that the
+        run ends with status 1.</p>
+</section>
+<section id="dev-testing-nothing-measured" class="section">
+<h3 class="title"><span class="label">3.16.6. </span>A run that measured nothing says so and ends with status 2</h3>
+<p class="para">"0 failures over 0 cases" is the same line as success.
+        Whatever keeps a script of the suite from measuring -- no
+        submodule, no corpus of the second stage, no Go, no
+        compiler, a submodule with changes, an oracle or the port
+        that does not build, the comparator itself failing -- is
+        said in a sentence that names what is missing and how to
+        get it, and ends the script with status 2, which is neither
+        the status of agreement nor that of a finding. An instrument
+        that reads a run's store says that there is none and ends,
+        and does not answer about an older one.
+        (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code> and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> end
+        with status 1 there, which is also their status for a
+        disagreement; whoever calls them reads the message. The
+        two programs of <a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a> that
+        read a store do not ask whether there is one, and end with
+        an error of Python where there is none.) A script that calls
+        another reads the status before it reads any number.</p>
+</section>
+<section id="dev-testing-keys" class="section">
+<h3 class="title"><span class="label">3.16.7. </span>No two cases have one key, and a unit is known by its place, not by its key</h3>
+<p class="para"><span id="dev-testing-keys-indexterm-1" class="indexterm"></span>A result is filed under the key of its case. Two cases with
+        one key would mean that the second overwrites the first:
+        one result less, in the direction that makes a count
+        smaller, and no message. The comparator therefore refuses
+        a corpus in which that happens, before it asks either side,
+        and a corpus added to the runner gets a prefix of its own,
+        as the second stage has.</p>
+<p class="para">The key of a <em class="emphasis">unit</em> is not unique: it
+        is made from the unit's path with the slashes replaced, and
+        two files of one case whose paths differ only there come to
+        the same key. Whatever walks the verdicts of a run goes by
+        case, number of the unit in its case, and artifact -- the
+        rows of the store -- and never fills a table by unit key;
+        the totals do not add up otherwise.</p>
+</section>
+<section id="dev-testing-fixture-own" class="section">
+<h3 class="title"><span class="label">3.16.8. </span>What the port is taught has a fixture of the repository's own</h3>
+<p class="para"><span id="dev-testing-fixture-own-indexterm-1" class="indexterm"></span>A fault found through a case of the reference's corpus is
+        mended together with a fixture that shows it. The corpus
+        belongs to the reference: it changes when the pin moves
+        (<a class="xref" href="dev-upstream.html#dev-upstream-newer">Section 11.6</a>), a case can be
+        rewritten or dropped there, and a fault whose only witness
+        is such a case has a witness that can leave. A fixture
+        stays, is small enough to read, and is aimed at one
+        thing.</p>
+<p class="para">The runner's collector is widened where a fixture needs
+        it: a construct that only one kind of file reaches needs a
+        fixture of that kind, and the endings the collector takes
+        from the fixtures' directory were added one by one for that
+        reason. A fixture of an ending the collector does not take
+        is seen by no yardstick, and nothing says so.</p>
+</section>
+<section id="dev-testing-refuter" class="section">
+<h3 class="title"><span class="label">3.16.9. </span>An instrument is shown to fail before it is believed</h3>
+<p class="para"><span id="dev-testing-refuter-indexterm-1" class="indexterm"></span>A comparison that cannot come out red is worse than none,
+        because it is read as evidence. These instruments of the
+        suite therefore have something that makes them fail on
+        purpose, and a new one comes with its own:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">for a yardstick, a control that breaks the port
+            where the yardstick should look
+            (<a class="xref" href="dev-testing.html#dev-testing-controls">Section 3.14</a>);</p>
+</li>
+<li class="listitem"><p class="para">for a program that compares with baselines, a switch
+            that spoils the expected side:
+            <code class="option"><span class="nb">--r</span>efute</code> of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>;</p>
+</li>
+<li class="listitem"><p class="para">for the cache, the two cases in which it must miss
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code>);</p>
+</li>
+<li class="listitem"><p class="para">for a check of a dump's contract, faults put into a
+            real dump, each of which must bring exactly its own
+            message (the head of
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code>
+            lists four);</p>
+</li>
+<li class="listitem"><p class="para">for the library of the batteries,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">An instrument also says what it cannot see. The head of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> is the
+        model: it names the fault its own check is blind to, a log
+        cut short after its first entry, and the number in its
+        output that shows that fault instead.</p>
+</section>
+<section id="dev-testing-control-one" class="section">
+<h3 class="title"><span class="label">3.16.10. </span>A control patches one place and breaks one claim</h3>
+<p class="para">The number a control reports is believed only if the
+        control did what its label says.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> holds the
+        mechanical half: the text to replace must occur exactly once
+        in the file, and the line that was patched is printed. The
+        other half is in how the patch is written, and the head of
+        that script gives each rule with what it cost:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Switch a branch off; do not turn its test around. A
+            test turned around stops the behaviour where it belongs
+            <em class="emphasis">and adds it everywhere else</em>, and the
+            number that comes out is too high -- which reads as
+            strong evidence for the claim and is looked into by
+            nobody.</p>
+</li>
+<li class="listitem"><p class="para">Do not walk into what the branch guarded. A test for
+            null turned around sends every input that has a null
+            into the code that reads it.</p>
+</li>
+<li class="listitem"><p class="para">Where the patch takes away something later code
+            relies on, make the patched place say a stop instead of
+            leaving it silently out. Otherwise the units turn red
+            because the program crashed, and a crash is not a
+            disagreement.</p>
+</li>
+<li class="listitem"><p class="para">Read the list of units, not the number. The sign of
+            a control gone wrong is in which units turned and what
+            their messages say.</p>
+</li>
+</ul>
+</div>
+<p class="para">A control that moves nothing has one of four meanings,
+        and they want different answers: no case reaches the place
+        (write the fixture); no text can reach it while another part
+        of the port is missing; both answers are
+        <code class="literal">UNPORTED</code> and tags are not compared; or the
+        difference is in something the port does not store.</p>
+</section>
+<section id="dev-testing-tree-belongs" class="section">
+<h3 class="title"><span class="label">3.16.11. </span>While a control runs, the tree is its own</h3>
+<p class="para">A control patches a source file of the port, builds, and
+        puts the file back. An edit made to that file by somebody else between
+        the patch and the restore is undone with it; one made
+        between two controls of a battery becomes part of what the
+        next one is measured against. Both look exactly like no edit
+        having been made. Nothing else writes the tree while a
+        control or a battery runs; the checksum over every input
+        (<code class="function">fingerprint</code>) is there to notice that
+        something did.</p>
+<p class="para">And a source put back is not a program built again. The
+        programs under
+        <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>
+        are those of the patched tree until the next run of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, which
+        builds everything anew. The control leaves a file
+        <code class="filename made">.built-<wbr>from-<wbr>patched<span class="nb">-t</span>ree</code>
+        there and says so in its last lines; the runner removes it
+        after its build. Nobody starts one of those programs by hand
+        while that file is there.</p>
+</section>
+<section id="dev-testing-define-once" class="section">
+<h3 class="title"><span class="label">3.16.12. </span>Two top-level definitions of the port's packages do not share a name</h3>
+<p class="para"><span id="dev-testing-define-once-indexterm-1" class="indexterm"></span>Before it builds, the runner lists every line of the port's
+        modules that begins a definition at the top level
+        (<code class="literal">define</code> at the first column), and ends
+        with status 2 if a name stands twice, over all three
+        packages. The reason it gives: two records of one name in
+        two modules can come out of the build as one record, and
+        every access to a field in one of the modules then reads the
+        other's layout -- nothing crashes, a predicate just answers
+        wrongly, and no yardstick names the cause. The Scaly
+        compiler reports such a pair when both are laid out in one
+        compilation and their fields differ; the scan refuses the
+        pair as it is written, whether or not today's programs use
+        both, and it also catches the pair with the same fields.
+        Give a record of the checker another name than a record of
+        the tree has (<a class="xref" href="dev-traps.html">Chapter 6</a>).</p>
+</section>
+<section id="dev-testing-no-probe" class="section">
+<h3 class="title"><span class="label">3.16.13. </span>Nothing in the ported sources writes to the standard error</h3>
+<p class="para">Every yardstick reads what a program of the port writes
+        to its standard output and compares it. Nothing reads the
+        standard error. A line of debugging left in the port and
+        written there passes every comparison of the suite. So the
+        runner looks for the runtime's printers of the standard
+        error in the sources of the three packages
+        (<code class="literal">scaly_eput</code>) and ends with status 2 where
+        it finds one. A printer that is needed there belongs behind
+        a switch of the environment, and its file gets an exception
+        in the runner's line, with the reason.</p>
+</section>
+</section>
+<section id="dev-testing-tests" class="section">
+<h2 class="title"><span class="label">3.17. </span>What Holds the Suite</h2>
+<p class="para">The suite is held by the things of
+      <a class="xref" href="dev-testing.html#dev-testing-refuter">Section 3.16.9</a>, and each is for the
+      piece it belongs to, run when that piece is changed and not
+      with every change of the port:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code>
+      for <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>lib.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code>
+      for the cache, the three checks of the oracle's dumps for the
+      oracle programs,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> with
+      <code class="option"><span class="nb">--s</span>elftest</code> for its reader of baselines. A
+      change of the runner or the comparator is held as their own
+      heads say they were: the counters, the list of failures and
+      every output of both sides compared byte for byte with what
+      the version before gave, over a whole stage.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Building It</span></a><a rel="next" class="next" href="part-dev-port.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. The Port</span></a></nav>
+</footer>
+</body>
+</html>

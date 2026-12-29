@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. Following Upstream – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="part-dev-keeping.html" title="Part IV. Keeping It">
+<link rel="prev" href="part-dev-keeping.html" title="Part IV. Keeping It">
+<link rel="next" href="dev-change.html" title="Chapter 12. A Change's Way">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-keeping.html">Part IV. Keeping It</a></li><li><span aria-current="page">Chapter 11. Following Upstream</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.html" title="Chapter 12. A Change's Way"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-upstream" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>Following Upstream</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-pin"><span class="label">11.1. </span>Which Commit Is Ported</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-submodule"><span class="label">11.2. </span>What the Submodule Is For</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-nested"><span class="label">11.3. </span>The Corpus Inside the Reference</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generators"><span class="label">11.4. </span>The Generators</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-tools"><span class="label">11.5. </span>Tools That Read the Port</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-newer"><span class="label">11.6. </span>Taking a Newer Commit</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-places"><span class="label">11.6.1. </span>Where the Pin Is Written</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-steps"><span class="label">11.6.2. </span>The Steps the Tools Imply</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must"><span class="label">11.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-nothing-out"><span class="label">11.7.1. </span>Nothing Is Copied Out of the Submodule</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-clean"><span class="label">11.7.2. </span>The Submodule Is Clean Before and After Every Run</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generated"><span class="label">11.7.3. </span>A Generated File Is Never Edited by Hand</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-go"><span class="label">11.7.4. </span>A Change of the Go Toolchain Is a Change of the Reference</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-readme"><span class="label">11.7.5. </span>The README Says the Pin, With Its Tag</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-absent"><span class="label">11.7.6. </span>A Script Without the Reference Says So, and Measures Nothing</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-fixture"><span class="label">11.7.7. </span>A Defect Found Through a Corpus Case Gets a Fixture of the Repository's Own</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-accepted"><span class="label">11.7.8. </span>After a Moved Pin Every New Difference Is Mended or Accepted With a Reason</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-upstream-indexterm-1" class="indexterm"></span><span id="dev-upstream-indexterm-2" class="indexterm"></span>tscaly is not a compiler designed in this repository. It is
+    one commit of another project, carried over into another language,
+    and everything the port is held against comes from that commit: the
+    Go sources that are read line by line, the cases and baselines of
+    the suite, the declaration files of the default library, and the
+    tables the generators read. This chapter says which commit that is
+    and where it is written down, what the submodule that holds it is
+    for, which files of the port a generator writes, which tools read
+    the port beside the reference, and what taking a newer commit
+    means. The suite that measures the port against the reference is
+    the subject of <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
+<section id="dev-upstream-pin" class="section">
+<h2 class="title"><span class="label">11.1. </span>Which Commit Is Ported</h2>
+<p class="para"><span id="dev-upstream-pin-indexterm-1" class="indexterm"></span><span id="dev-upstream-pin-indexterm-2" class="indexterm"></span>The reference is the repository
+      <code class="literal">microsoft/<wbr>typescript<span class="nb">-g</span>o</code>, the TypeScript
+      compiler written in Go. It is a git submodule of this repository:
+      <code class="filename">.gitmodules</code> names its path,
+      <code class="filename">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o/</code>,
+      and its address, and the tree of every commit of tscaly records
+      for that path the one commit of the reference it belongs to. That
+      record is the <em class="emphasis">pin</em>. It is the statement git
+      acts on; every other one is for a reader.</p>
+<pre class="programlisting">
+<code class="language-sh">git submodule status packages/tscaly/_submodules/typescript-go
+git ls-tree HEAD packages/tscaly/_submodules/</code></pre>
+<p class="para">The first command prints the commit, the path and, in
+      parentheses, the tag git finds for that commit; in a clone whose
+      submodule is not initialised the line begins with a hyphen and
+      names no tag. The second prints the record itself, an entry of
+      mode 160000 with the commit's hash.</p>
+<p class="para"><span id="dev-upstream-pin-indexterm-3" class="indexterm"></span><span id="dev-upstream-pin-indexterm-4" class="indexterm"></span>For a reader the same is said in
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>, in the table
+      under "Origin": the upstream repository, the pinned commit by its
+      whole hash, the release it is (the tag
+      <code class="literal">typescript<span class="nb">/v</span>7.0.2</code>, TypeScript 7.0), the date of
+      the commit and the licence of the original. Directly under the
+      table stands the statement of changes: tscaly is a port of the
+      reference <em class="emphasis">at the commit above</em>, every file of
+      the package is modified with respect to its upstream counterpart,
+      none is a verbatim copy, and this one statement stands in place
+      of a change log in each file. The statement leans on the table,
+      so the table is not decoration: a pin that the README does not
+      say is a statement of changes about another commit
+      (<a class="xref" href="dev-upstream.html#dev-upstream-readme">Section 11.7.5</a>). The other places that
+      repeat the commit are listed in
+      <a class="xref" href="dev-upstream.html#dev-upstream-places">Section 11.6.1</a>.</p>
+</section>
+<section id="dev-upstream-submodule" class="section">
+<h2 class="title"><span class="label">11.2. </span>What the Submodule Is For</h2>
+<p class="para"><span id="dev-upstream-submodule-indexterm-1" class="indexterm"></span><span id="dev-upstream-submodule-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> gives the submodule two purposes at once: it is
+      the reference source for the line-by-line port, and it is the
+      test corpus. The code adds a third that follows from the second
+      and is easy to overlook: it holds the default library the
+      checker reads.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The reference to read</dt>
+<dd class="listitem"><p class="para">The Go sources are under
+            <code class="filename made">internal/</code> of the
+            submodule, and the comments of the port name the function,
+            and often the file, of the reference a function was read
+            from. They are read where they lie
+            (<a class="xref" href="dev-port.html">Chapter 4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The corpus</dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-submodule-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> collects
+            its cases from
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>compiler</code>
+            and
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>conformance</code>
+            of the submodule, after the fixtures of the repository's
+            own. <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code> and
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> read
+            the reference's baselines under
+            <code class="filename made">testdata/<wbr>baselines/<wbr>reference</code>.
+            All of them open the files by their path inside the
+            submodule. <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code>
+            holds no baseline, and the cases in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> are
+            written for this repository
+            (<a class="xref" href="dev-upstream.html#dev-upstream-nothing-out">Section 11.7.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The default library</dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-submodule-indexterm-4" class="indexterm"></span><span id="dev-upstream-submodule-indexterm-5" class="indexterm"></span><span id="dev-upstream-submodule-indexterm-6" class="indexterm"></span><span id="dev-upstream-submodule-indexterm-7" class="indexterm"></span>The repository holds no declaration file of the default
+            library, no <code class="literal">lib.es5.d.ts</code> and none of its
+            kin. They are the reference's, in
+            <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs/</code>.
+            <code class="methodname">Checker<wbr>.load_lib</code> reads
+            <code class="literal">lib.es5.d.ts</code> there by a path that begins
+            at the root of the repository, which is why the programs of
+            the yardsticks are started from that directory;
+            <code class="envar">TSCALY_LIB</code> names another file.
+            <code class="methodname">Checker<wbr>.lib_dir</code> answers the
+            directory for the chain of libraries a configuration asks
+            for (<code class="methodname">Checker<wbr>.load_<wbr>lib_<wbr>chain</code>), and
+            <code class="envar">TSCALY_<wbr>LIB_DIR</code> names another directory. The
+            two programs that call them,
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>types<wbr>.scaly</code>
+            and
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>,
+            print <code class="literal">UNPORTED 0 lib 0</code> in place of a
+            unit's answer where the library cannot be read. The oracle takes the same library from the reference's own
+            package <code class="code">bundled</code>.</p>
+<p class="para"><span id="dev-upstream-submodule-indexterm-8" class="indexterm"></span>The compiler itself,
+            <code class="filename made">tscaly_exec</code>, opens no
+            library on the disk by a path of its own: its files are a
+            scenario's (<a class="xref" href="user-ported.html">Chapter 5, “What Is Ported and What Is Not” in <cite>User's Guide</cite></a>). A scenario
+            holds or names the libraries, or gets, from
+            <code class="function">ensure_<wbr>default_libs</code>, the short text
+            the scenario says with <code class="literal">deflib</code> at the
+            place of each one it lacks.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>,
+            which writes a whole project as one scenario, takes the
+            real ones from
+            <code class="filename made">internal/<wbr>bundled<span class="nb">/l</span>ibs/</code> of
+            the submodule. So the submodule is an input of every check
+            with the real library, on the port's side as on the
+            reference's, and not only a thing the suite compares
+            with.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-upstream-submodule-indexterm-9" class="indexterm"></span>The submodule is not part of a default clone.
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>
+      gives its size as roughly 339 MB, most of it
+      <code class="filename made">testdata/</code>, says that
+      <code class="option"><span class="nb">--r</span>ecurse-<wbr>submodules</code> stays a choice, and asks of
+      every script that walks <code class="filename">packages/</code> that it
+      tolerate the directory being empty. The build in
+      <code class="filename">README.md</code> at the root asks for
+      an installed Scaly; the submodule and Go come in with its
+      section on testing. What
+      the scripts do without it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> first
+          lets <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>
+          find the Scaly compiler, and ends with status 2 where there
+          is none. Its next question is for
+          <code class="filename made">go.mod</code> of the submodule:
+          not finding it, the runner says "corpus not
+          present: the reference submodule is not initialized.", prints
+          the command that initialises it, and ends with status 2. It
+          has built nothing and written nothing by then.</p>
+</li>
+<li class="listitem"><p class="para">A generator that reads the submodule ends with a status that
+          is not 0 and writes nothing; the committed file stays what
+          it was, and stays valid. Eleven say in a sentence what is
+          missing, most of them with the command that brings it;
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code>,
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code>
+          and
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjsxentities.py</code>
+          end with Python's own message for a file that is not
+          there, and so do the two tools that read the reference,
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgsites.py</code> and
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgpending.py</code>
+          (<a class="xref" href="dev-upstream.html#dev-upstream-absent">Section 11.7.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> and
+          <code class="function">version_dir</code> of
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>portfiles.py</code> take
+          for a version only a directory whose name begins with a
+          digit, so <code class="literal">_submodules</code> is never one;
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code>
+          leaves the submodule's path out of both the question whether
+          the tree is clean and the renaming.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-upstream-nested" class="section">
+<h2 class="title"><span class="label">11.3. </span>The Corpus Inside the Reference</h2>
+<p class="para"><span id="dev-upstream-nested-indexterm-1" class="indexterm"></span><span id="dev-upstream-nested-indexterm-2" class="indexterm"></span>The reference has a submodule of its own. Its
+      <code class="filename made">.gitmodules</code> names
+      <code class="filename made">_submodules/<wbr>TypeScript</code>, the
+      repository <code class="literal">microsoft/<wbr>TypeScript</code> on its branch
+      <code class="literal">tsgo<span class="nb">-p</span>ort</code>: the corpus of the TypeScript
+      project itself, which the reference's own test runner reaches by
+      that path. The commit of it is recorded in the tree of the
+      reference, exactly as the reference's is recorded here, so the
+      one pin of this repository decides both. Inside the submodule,
+      <b class="command">gi<span class="nb">t s</span>ubmodul<span class="nb">e s</span>tatus</b> prints it.</p>
+<p class="para">The setup of the first stage does not fetch it. The second
+      stage of the corpus (<a class="xref" href="dev-testing.html#dev-testing-stages">Section 3.7</a>) needs
+      it, and <code class="filename">README.md</code> and the runner give the
+      same command:</p>
+<pre class="programlisting">
+<code class="language-sh">git -C packages/tscaly/_submodules/typescript-go submodule update --init --depth <span class="n">1</span> _submodules/TypeScript
+TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
+<p class="para">A shallow clone of the one commit is enough, 603 MB by the
+      count of <code class="filename">README.md</code> and of the runner's
+      message; nothing reads its history. From it the runner
+      takes <code class="filename made">tests/<wbr>cases/<wbr>compiler</code> and
+      <code class="filename made">tests/<wbr>cases/<wbr>conformance</code>, the
+      files that end in <code class="literal">.ts</code> or
+      <code class="literal">.tsx</code>, and gives each case a key that begins
+      with <code class="literal">submodule_</code>, as the reference keeps the
+      baselines of these cases in a directory of that name apart from
+      those of its own cases.</p>
+<p class="para">With <code class="envar">TSCALY_<wbr>STAGE</code> set to 2 and the nested
+      submodule not there, the runner says "stage-2 corpus not present:
+      the TypeScript submodule is not initialized.", prints the command
+      above, and ends with status 2. It does not go on with the cases
+      of the first stage under the name of the second; the comment
+      there gives the reason, that a run which lacks its cases
+      reports no failures either.</p>
+</section>
+<section id="dev-upstream-generators" class="section">
+<h2 class="title"><span class="label">11.4. </span>The Generators</h2>
+<p class="para"><span id="dev-upstream-generators-indexterm-1" class="indexterm"></span><span id="dev-upstream-generators-indexterm-2" class="indexterm"></span>Fifteen files of the port are not written by hand. Each is
+      the output of a script
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gen*.py</code> that reads
+      files of the reference -- one of them asks the Go toolchain
+      instead -- and writes a file of Scaly, and the output
+      is committed. What they read is data rather than logic: long
+      lists of names, numbers or flags, and code so regular that
+      upstream generates it too and says so in the first line of the
+      file. A slip in copying such a file by hand does not fail to
+      compile. It gives a keyword the wrong kind, a
+      flag one bit too many, a constructor its children in the wrong
+      order, and shows as a wrong answer of the checker or the emitter
+      far from the table.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 36%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">generator</th>
+<th class="entry" scope="col">reads, in the reference</th>
+<th class="entry" scope="col">writes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkind.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>kind_<wbr>generated.go</code>:
+              the kinds of syntax, in their order</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Kind<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkeywords.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code>:
+              the map <code class="code">textToKeyword</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Keywords<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-5" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>,
+              <code class="filename made">internal/<wbr>ast/<wbr>ast.go</code>,
+              <code class="filename made">internal/<wbr>ast/<wbr>kind_<wbr>generated.go</code>:
+              which node structures hold a declaration</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DeclarationKinds<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-6" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendiagnostics.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>diagnostics/<wbr>diagnostics_<wbr>generated.go</code>,
+              and the sources of its own list
+              <code class="constant">SOURCES</code>, for the messages they
+              name</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticCodes<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-7" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genmessages.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>diagnostics/<wbr>diagnostics_<wbr>generated.go</code>:
+              every message, its text and its category</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-8" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfeaturemap.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>checker/<wbr>utilities.go</code>:
+              <code class="code">getFeatureMap</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FeatureMap<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-9" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjsxentities.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>transformers/<wbr>jsxtransforms/<wbr>jsx.go</code>:
+              the table of named entities</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsxEntities<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-10" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjscase.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>js_<wbr>case_<wbr>generated.go</code>:
+              the case mappings of ECMAScript</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsCase<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-11" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gensymbolflags.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>symbolflags.go</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>SymbolFlags<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-12" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentypeflags.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>checker/<wbr>types.go</code>:
+              the flags of a type</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TypeFlags<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-13" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code></td>
+<td class="entry">six files of
+              <code class="filename made">internal/<wbr>tsoptions/</code>,
+              the declarations of the options and how they are parsed,
+              with
+              <code class="filename made">internal/<wbr>core/<wbr>compileroptions.go</code>
+              and the table of messages</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-14" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicode.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>identifier_<wbr>parts_<wbr>generated.go</code>:
+              the code points of an identifier</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeId<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-15" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodeprops.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>scanner/<wbr>unicodeproperties.go</code>:
+              the property names a regular expression may say</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeProps<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-16" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code></td>
+<td class="entry">no file: it asks the Go toolchain on the path for
+              <code class="code">unicode<wbr>.ToLower</code> and
+              <code class="code">unicode<wbr>.SimpleFold</code> of every code
+              point</td>
+<td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-upstream-generators-indexterm-17" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>,
+              and the port's own node records in
+              <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Fourteen of the fifteen outputs are modules of
+      <code class="literal">tsbase</code>, one is a module of
+      <code class="literal">tscaly</code>, none is in
+      <code class="literal">tsdriver</code>. Every output names its generator in
+      its head and says that it is not to be edited: "GENERATED by
+      packages/tscaly/tools/genkind.py. Do not edit; edit the
+      generator.", in these or nearly these words in each of the
+      fifteen, and ten add when it is to be written again: "Regenerate
+      after a submodule pin bump."
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code>
+      says it of a change of the Go toolchain instead
+      (<a class="xref" href="dev-upstream.html#dev-upstream-go">Section 11.7.4</a>), and
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>
+      says that its hand-written end, the visitor's own methods, is a
+      part of the generator too, the text
+      <code class="constant">FACTORY_TAIL</code> there.</p>
+<p class="para">A generator is started without arguments. Their heads say
+      from the root of the repository; each finds its input and its
+      output by its own place in the tree, so another directory does
+      as well. It says in a line or two what it wrote. Its output is
+      the whole file each time; what a hand added to the file
+      is not there afterwards
+      (<a class="xref" href="dev-upstream.html#dev-upstream-generated">Section 11.7.3</a>). Several check their
+      input before they write and stop with a sentence where the shape
+      of the reference's file is not the one they were written for:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkind.py</code> where the
+      block of constants or its last member is not found,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkeywords.py</code> at an
+      entry of the map it cannot read,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code>
+      where a structure it argues from is gone or a token would have
+      become a declaration. A generator that stops so has found that
+      the reference changed, and it is the generator that is
+      mended.</p>
+<p class="para">Three of them take an option.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code> <code class="option"><span class="nb">--v</span>erify</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-generators-indexterm-18" class="indexterm"></span>The table is derived by reading the text of the
+            reference: which structures embed the base of a
+            declaration, and with which kind each is built. With
+            <code class="option"><span class="nb">--v</span>erify</code> a second producer answers the
+            first half. The script writes a test in Go into the
+            reference's package
+            <code class="filename made">internal<span class="nb">/a</span>st/</code>, which asks
+            every node structure for its
+            <code class="code">DeclarationData()</code>, runs it with
+            <b class="command">g<span class="nb">o t</span>est</b>, and takes the file away again.
+            The test holds the generator's own answers and fails for
+            every structure on which the two differ. The table is not
+            written then; the status says whether the two agree.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentypeflags.py</code> <code class="option"><span class="nb">--v</span>erify</code></dt>
+<dd class="listitem"><p class="para">The flags of a type that are not a single bit are
+            expressions over other flags, and the script evaluates
+            them with a small parser of
+            its own for Go's precedences. With
+            <code class="option"><span class="nb">--v</span>erify</code> it writes a test into
+            <code class="filename made">internal/<wbr>checker/</code> that
+            prints every constant as the Go compiler computed it, runs
+            it, compares each value with its own and removes the file.
+            A value that differs is named, and the status is 1.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code> <code class="option"><span class="nb">--r</span>eport</code></dt>
+<dd class="listitem"><p class="para">Writes nothing and prints how many constructors,
+            updaters, visitors and clones it read, and every problem
+            it met in laying the reference's parameters onto the
+            port's records. Without the option the file is written,
+            and the same lines are printed only where there is a
+            problem. A problem does not stop it: the file is written
+            and the status is 0 all the same, so the lines are what
+            says it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Both <code class="option"><span class="nb">--v</span>erify</code> runs write into the submodule
+      for as long as the test runs, as the build of the oracle does
+      (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>), and both need Go. A run
+      that is killed leaves its file behind,
+      <code class="filename made">zz_declkinds_<wbr>probe_<wbr>test.go</code> or
+      <code class="filename made">zz_gentypeflags_<wbr>probe_<wbr>test.go</code>,
+      and the runner refuses to work until it is gone
+      (<a class="xref" href="dev-upstream.html#dev-upstream-clean">Section 11.7.2</a>).</p>
+<p class="para"><span id="dev-upstream-generators-indexterm-19" class="indexterm"></span>No script of the repository runs the fifteen together or
+      holds their outputs against the committed files. (The heads of
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsxEntities<wbr>.scaly</code>,
+      of its generator and of
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodeprops.py</code>
+      name a script <code class="literal">tools/<wbr>gencheck.sh</code> for it; the
+      repository holds no file of that name.) The proof that
+      a tree's generated files are what the generators write at its pin
+      is to run them and ask git what changed:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> g <span class="k">in</span> packages/tscaly/tools/gen*.py; <span class="k">do</span> python3 <span class="s">"$g"</span> &#62; /dev/null || <span class="k">echo</span> <span class="s">"FAILED: $g"</span>; <span class="k">done</span>
+git diff --stat packages/</code></pre>
+<p class="para">The loop needs the submodule, and Go on the path for one
+      of the fifteen. It throws away what the generators print, so a
+      problem the factory's generator names is seen only in the
+      second command, which names every file a generator wrote
+      otherwise than it is committed, and prints nothing where there
+      is none. One file depends on the machine and may be named
+      though nothing is wrong with the tree:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>
+      writes what the installed Go says
+      (<a class="xref" href="dev-upstream.html#dev-upstream-go">Section 11.7.4</a>).</p>
+</section>
+<section id="dev-upstream-tools" class="section">
+<h2 class="title"><span class="label">11.5. </span>Tools That Read the Port</h2>
+<p class="para"><span id="dev-upstream-tools-indexterm-1" class="indexterm"></span>Beside the generators,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> holds scripts that
+      answer one question each about the port. None of them is a
+      gate: no script of the suite starts one. Each prints a list of
+      places to read, and the heads of most say for which fault the
+      tool was written and what a row of it does
+      not prove. They fall into three kinds by what they read.</p>
+<p class="para">Two read the reference beside the port's sources:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgsites.py</code> <var class="replaceable">code</var> ...</dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-2" class="indexterm"></span>For each code of a diagnostic: the places where the
+            port reports it, with the function each is in, beside the
+            lines of the reference that name the same message, on
+            which the arguments it passes are to be read.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgpending.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-3" class="indexterm"></span>The port's reports of a message with placeholders
+            whose line passes no argument, each beside the lines that name
+            a message in the reference's function of the same name. A list to judge by
+            reading: an argument computed on the line before still
+            shows.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two read the store a run of the suite leaves in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>diagcensus.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-4" class="indexterm"></span>The checker's diagnostics counted by code over the
+            whole run: for every code whose two counts differ, the
+            reference's count beside the port's and the number of
+            units that carry the difference. It
+            shows what no count of units can: a code the port never
+            reports at all. It is started from the root of the
+            repository, where it looks for the store; without a run
+            it says that there is no store, and ends with status
+            2.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-5" class="indexterm"></span>Which places that report a diagnostic never do so
+            over the corpus. It changes the
+            sources: <code class="literal">apply</code> gives every reporting
+            call in the checker and the binder a number,
+            <code class="literal">run</code> counts the numbers a patched
+            program prints, <code class="literal">report</code> lists the places
+            that were never reached, and <code class="literal">restore</code>
+            puts the two files back.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>
+            holds the rows whose reason is known, and
+            <code class="literal">retire</code> adds to it every row whose code
+            the reference reports on no unit; it asks for the store
+            of a whole run of the second stage. The patched sources
+            write to the standard error, and the runner refuses a tree
+            in which a ported source does.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The others read the port's sources alone and look for one
+      shape that a translation from Go leaves behind
+      (<a class="xref" href="dev-traps.html">Chapter 6</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-6" class="indexterm"></span>Every name that one concept defines more than once,
+            with the lines; its status is 1 where there is one. It
+            compares names, not parameter lists, so functions that
+            differ in their parameters are listed too and are told
+            apart by reading.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>nocaller.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-7" class="indexterm"></span>The ported functions that have no call, each with a
+            label for the kind it probably is: an entry of a program,
+            a writer of a dump, a helper for an arm not written yet,
+            a forward to the function of the same name with
+            <code class="literal">_ex</code> behind it. A call is text to it, a
+            name followed by a parenthesis anywhere outside a
+            comment.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>rebind.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-8" class="indexterm"></span>Functions in which a parameter got a second name for
+            its normalised value, as Scaly asks where Go assigns to
+            the parameter, and a line still reads the first.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>literalview.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-9" class="indexterm"></span>Bindings without a type to a string literal that are
+            then walked byte by byte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>emptylist.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-10" class="indexterm"></span>The places in the checker where a list that may be
+            null because it is empty is tested for null, and what the
+            test then does. Each is read against the reference's line
+            behind its loop.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>expiredstops.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-11" class="indexterm"></span>The notes at a place where the port says it stops
+            (<code class="function">record_<wbr>unported</code>) that name a function
+            as missing which the file now defines; with the word
+            <code class="literal">tags</code> as the last argument, the stops
+            whose own tag is the name of a function the file defines
+            somewhere else. The file is the checker's unless another
+            is named.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>roleanalyze.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-upstream-tools-indexterm-12" class="indexterm"></span>For the lists of types the checker makes with
+            <code class="function">new_type_list</code>: how each mention of
+            such a list in its function uses it, and how many of the
+            lists are used in no way but those it knows to be safe
+            for a plain array. It reads
+            <code class="literal">checker<wbr>.scaly</code> of the directory it is
+            started in, and no other; given
+            <code class="option"><span class="nb">--a</span>pply</code>, it rewrites the bindings of
+            those lists in that file.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-upstream-tools-indexterm-13" class="indexterm"></span><span id="dev-upstream-tools-indexterm-14" class="indexterm"></span><span id="dev-upstream-tools-indexterm-15" class="indexterm"></span>Three files serve the others.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>portfiles.py</code> is the
+      module the tools import to find the sources: the three packages,
+      each at its highest version, and the file of a module in
+      whichever of them has it.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> prints the
+      version of a package that is being worked on, the highest
+      directory of a version under it.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code> begins
+      the next version of the package <code class="literal">tscaly</code>: it
+      renames the directory, changes every mention of the old number
+      in the repository's files that is not the version of another
+      package, and refuses while the tree has uncommitted changes
+      (<a class="xref" href="dev-release.html">Chapter 13</a>).</p>
+</section>
+<section id="dev-upstream-newer" class="section">
+<h2 class="title"><span class="label">11.6. </span>Taking a Newer Commit</h2>
+<p class="para"><span id="dev-upstream-newer-indexterm-1" class="indexterm"></span>The history of the repository shows the pin set once and
+      never moved:</p>
+<pre class="programlisting">
+<code class="language-sh">git log --oneline -- packages/tscaly/_submodules</code></pre>
+<p class="para">prints one commit, the one that added the package's skeleton
+      with the record of the submodule in it, and the record has the
+      same hash today. So what follows is not a practised procedure.
+      It is what the scripts, the heads of the generated files and the
+      comments of the sources say a move of the pin touches, put in an
+      order. Whoever moves the pin first will find what this list
+      lacks, and should write it here.</p>
+<section id="dev-upstream-places" class="section">
+<h3 class="title"><span class="label">11.6.1. </span>Where the Pin Is Written</h3>
+<p class="para"><span id="dev-upstream-places-indexterm-1" class="indexterm"></span>The record in the tree is the pin. These repeat it, or
+        something that follows from it, and nothing but a person keeps
+        them in step:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>: the
+            hash, the tag and the date of the commit in the table
+            under "Origin".</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-upstream-places-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>,
+            <code class="filename">packages/<wbr>tsbase/<wbr>NOTICE.txt</code> and
+            <code class="filename">packages/<wbr>tsdriver/<wbr>NOTICE.txt</code>: the hash
+            and the tag at the head of each, and under it the
+            reference's own <code class="filename made">NOTICE.txt</code>
+            reproduced in full "at the pinned commit named above". A
+            newer commit may have a newer notice.</p>
+</li>
+<li class="listitem"><p class="para">The head comments of the three package roots,
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code>,
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code> and
+            <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code>:
+            the first eight digits of the hash, and the tag.</p>
+</li>
+<li class="listitem"><p class="para">The version of the compiler, which the reference says
+            in <code class="filename made">internal/<wbr>core/<wbr>version.go</code>
+            and the port says by hand:
+            <code class="function">typescript_<wbr>version</code> in
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>semver<wbr>.scaly</code>
+            as three numbers, <code class="function">sanitize_<wbr>trace</code> in
+            <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code>
+            as the quoted text it replaces in a trace, and three
+            traces of the module resolver in
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>:
+            <code class="function">version_<wbr>paths_<wbr>traced</code> names the first
+            two numbers,
+            <code class="function">load_node_<wbr>module_<wbr>from_<wbr>directory_<wbr>worker</code>
+            and
+            <code class="function">load_module_<wbr>from_<wbr>specific_<wbr>node_<wbr>modules_<wbr>directory</code>
+            all three. No generator carries these.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-upstream-places-indexterm-3" class="indexterm"></span>A second text for the version, <code class="literal">7.0.0<span class="nb">-d</span>ev</code>,
+            which is not the one of
+            <code class="filename made">internal/<wbr>core/<wbr>version.go</code>
+            at the pin. <code class="methodname">Help.version</code> answers
+            it on purpose, and its comment says why: the reference's
+            baselines of the help screen were written with it. The
+            same text stands by hand where the driver deals with
+            build information:
+            <code class="function">convert</code> of
+            <code class="classname">ToBuildInfo</code> writes it and
+            <code class="function">read</code> of
+            <code class="classname">ToSnapshot</code> asks for it, both in
+            <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code>;
+            <code class="function">up_to_date_<wbr>status</code> and
+            <code class="function">report_<wbr>up_<wbr>to_<wbr>date_<wbr>status</code> in
+            <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code>
+            compare with it and report it; and
+            <code class="function">read_file</code> and
+            <code class="function">write_file</code> of
+            <code class="classname">ExecSystem</code> in
+            <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code>
+            exchange it for the word the baselines have in its place.
+            <code class="constant">TS_VERSION</code> in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>
+            is the same text on the suite's side. Whether a newer
+            commit's baselines still want it is read from those
+            baselines.</p>
+</li>
+<li class="listitem"><p class="para">The version of Go the reference asks for: the
+            <code class="literal">go</code> line of its
+            <code class="filename made">go.mod</code>, which the
+            runner's message for a machine without Go repeats.</p>
+</li>
+<li class="listitem"><p class="para">The sizes of the two submodules, which
+            <code class="filename">README.md</code>,
+            <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> and the
+            runner's message for the missing corpus of the second
+            stage give.</p>
+</li>
+<li class="listitem"><p class="para">These books: <a class="xref" href="user-intro.html">Chapter 1, “What tscaly Is” in <cite>User's Guide</cite></a> says the
+            hash and the release,
+            <a class="xref" href="user-command-line.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a> and
+            <a class="xref" href="dev-driver.html">Chapter 10</a> the two texts of the version,
+            and the recorded outputs of the examples show what the
+            program prints for it
+            (<a class="xref" href="dev-books.html#dev-books-recorded">Section 14.9.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>
+            names the commit the reference's compiler was built from
+            for the measurement it records. That is a record of a
+            measurement, and changes with a new measurement, not with
+            the pin (<a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-upstream-places-indexterm-4" class="indexterm"></span><span id="dev-upstream-places-indexterm-5" class="indexterm"></span>Two things follow the pin by themselves.
+        <code class="function">oracle_<wbr>stamp</code> of the runner takes the
+        commit the submodule stands at, with the oracle's sources and
+        the version of Go, into the stamp of the oracle: after a move
+        the oracle programs are built anew, and because the stamp is
+        part of the key under which <code class="classname">OracleCache</code>
+        keeps the reference's answers, no answer of the old commit is
+        used again. <code class="function">fingerprint</code> of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> takes the
+        same commit into the hash over all inputs of a run, so a
+        baseline of a control battery that was measured at the old
+        commit is refused.</p>
+</section>
+<section id="dev-upstream-steps" class="section">
+<h3 class="title"><span class="label">11.6.2. </span>The Steps the Tools Imply</h3>
+<p class="para">None of these steps has been taken in this repository;
+        each says what a script or a comment that exists today would
+        do or asks for at a moved pin.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Move both submodules.</em> The
+            reference to the new commit, and the nested corpus to the
+            commit the reference's new tree names
+            (<a class="xref" href="dev-upstream.html#dev-upstream-nested">Section 11.3</a>); then both are
+            clean and say what the pin says.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Write the pin where it is written.</em>
+            The places of <a class="xref" href="dev-upstream.html#dev-upstream-places">Section 11.6.1</a>, the
+            README with hash <em class="emphasis">and</em> tag first.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Run every generator and read every
+            difference.</em> A changed table is the smallest and
+            surest statement of what upstream changed: a new kind, a
+            new message, a flag that moved. A generator that stops has
+            met a file whose shape changed; the generator is mended.
+            The two <code class="option"><span class="nb">--v</span>erify</code> runs and
+            <code class="option"><span class="nb">--r</span>eport</code> of the factory's generator
+            belong here, and a new field or kind the factory's
+            generator cannot place is named by it.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Port what upstream changed by
+            hand.</em> The difference of the reference's
+            <code class="filename made">internal/</code> between the two
+            commits is the list. Two functions of the binder are kept
+            for this step, although they decide almost nothing any
+            more: <code class="function">kind_has_<wbr>unported_<wbr>bind_arm</code> and
+            <code class="function">kind_has_<wbr>unported_<wbr>bind_<wbr>children_arm</code>
+            are, by their comments, the inventory of the reference's
+            two switches, to be read again against
+            <code class="filename made">internal/<wbr>binder/<wbr>binder.go</code>
+            after a move, because a kind that upstream newly binds
+            and the port does not produces nothing, and nothing is
+            what no measurement of the suite sees.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Build the oracle.</em> Its sources,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>, are
+            compiled inside the reference's module against its
+            internal packages (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>).
+            Where one of those changed its interface the build fails,
+            and the runner shows the log under "an oracle failed to
+            build:" and ends with status 2.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Run the first stage, then the
+            second.</em> The cases changed and the reference's
+            answers changed, both at once, so the counts of the new
+            run are not the old counts plus or minus the port's
+            faults. Upstream's own churn in cases and baselines is
+            expected and is no evidence of a defect here. What is
+            evidence is unit by unit: the runner writes the verdicts
+            of the run before into
+            <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>verdicts-<wbr>prev.txt</code>
+            before it replaces its store (and those of the last whole
+            run of the second stage into
+            <code class="filename made">verdicts-<wbr>stage2.txt</code>
+            beside it), and
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code> with
+            the word <code class="literal">transitions</code> and the name of
+            such a file lists the units whose verdict is another now,
+            and those that came or went
+            (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Close every new difference.</em> It is
+            mended, or it goes into
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            with its reason; and an entry there that now matches fails
+            the run until it is taken out
+            (<a class="xref" href="dev-upstream.html#dev-upstream-accepted">Section 11.7.8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Nothing in the repository says that the move is a commit of
+        its own. The reason to make it one is in the list above: the
+        stamp, the cache and the fingerprint all treat a moved pin as
+        a new measurement, and a change to the port that arrives in
+        the same commit cannot be told apart, in the transitions, from
+        what upstream changed.</p>
+</section>
+</section>
+<section id="dev-upstream-must" class="section">
+<h2 class="title"><span class="label">11.7. </span>What Must Hold</h2>
+<section id="dev-upstream-nothing-out" class="section">
+<h3 class="title"><span class="label">11.7.1. </span>Nothing Is Copied Out of the Submodule</h3>
+<p class="para"><span id="dev-upstream-nothing-out-indexterm-1" class="indexterm"></span>The README says it of the submodule, "never copied from",
+        "Nothing is copied out of it into this repository", and
+        <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code> says it again:
+        the reference "is present only as a pinned git submodule", it
+        "is a reference and a test corpus; none of it is copied into
+        this repository." That is the rule for a source file, a case,
+        a baseline and a declaration file of the library alike. The
+        one text of the reference that the notice files say they
+        reproduce is its
+        <code class="filename made">NOTICE.txt</code>, in full, for the
+        reason they give: section 4(d) of the licence requires a
+        derivative work to carry the attribution notices.</p>
+<p class="para">Two things rest on it. The statement of changes says that
+        no file of the port is a verbatim copy, and it is true only as
+        long as none is. And a file that was copied no longer follows
+        the pin: a case in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> that is a
+        copy of a case of the corpus stays what it was when upstream
+        changes or drops the original, and nothing says that the two
+        were once the same. A fixture is therefore written for the
+        construct it is to witness, and small
+        (<a class="xref" href="dev-upstream.html#dev-upstream-fixture">Section 11.7.7</a>).</p>
+<p class="para">The fixtures are where the rule is nearest to its edge. A
+        fixture that is to witness what one small case of the corpus
+        witnessed has little room to be another text:
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>checker_<wbr>spread_<wbr>in_<wbr>flow_<wbr>loop.ts</code>
+        says in its head which case of the corpus it stands for, and
+        its five lines of code are that case's. What the fixture adds is
+        the comment that says what it guards; what it leaves out is
+        everything of the case that is not the construct.</p>
+<p class="para">No script holds this rule, and no test compares the
+        fixtures with the corpus. It is held by whoever reads a
+        change before it is committed.</p>
+</section>
+<section id="dev-upstream-clean" class="section">
+<h3 class="title"><span class="label">11.7.2. </span>The Submodule Is Clean Before and After Every Run</h3>
+<p class="para"><span id="dev-upstream-clean-indexterm-1" class="indexterm"></span><span id="dev-upstream-clean-indexterm-2" class="indexterm"></span>The traffic that is allowed goes inward and comes back. Go
+        admits an import of the reference's internal packages only
+        from inside the reference's module, so the oracle's sources,
+        which are this repository's, are copied into a directory
+        <code class="filename made">oracle/</code> of the submodule,
+        built there, and removed
+        (<a class="xref" href="dev-testing.html#dev-testing-oracle">Section 3.3</a>); the two
+        <code class="option"><span class="nb">--v</span>erify</code> runs of the generators do the same
+        with one test file each, and so do the other scripts of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> that build an
+        oracle of their own.</p>
+<p class="para">The runner asks the submodule whether it has local changes,
+        <code class="function">submodule_<wbr>dirty</code>, before it builds the
+        oracle and again afterwards. Before: "the reference submodule
+        has local changes -- refusing to run.", with git's list of
+        them, status 2, because a submodule that carries edits no
+        longer says what the pin says and every comparison against it
+        is worthless. Afterwards a change can only be the runner's own
+        leftover, and it says so and ends with status 2 as well. The
+        stamp that spares the build of the oracle spares the copying
+        in, never the two questions: they are about the corpus, not
+        about the copy. The scripts of the cross-checks,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code> and
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code>, ask
+        the same two questions in the same places.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+        copies its oracle in and takes it out again and asks
+        neither.</p>
+<p class="para">What the question does not see is worth knowing. It is
+        git's answer for the submodule, so the nested corpus is
+        covered, since the reference's status reports a nested
+        submodule that was changed. But the runner also writes
+        <code class="literal"><span class="nb">/o</span>racle/</code> into the list of names git leaves
+        out for the submodule, so that the copy a killed run left
+        behind does not block the next run; that directory is
+        therefore not looked at. And where the submodule's directory
+        is no git repository, in a copy of the tree made without
+        git's data, the question has no answer and is taken for "no":
+        such a copy is not held clean by anything.</p>
+</section>
+<section id="dev-upstream-generated" class="section">
+<h3 class="title"><span class="label">11.7.3. </span>A Generated File Is Never Edited by Hand</h3>
+<p class="para"><span id="dev-upstream-generated-indexterm-1" class="indexterm"></span>A file whose head says "GENERATED by" is changed in its
+        generator, or it changes because the reference did, and then
+        it is written again by the generator. That holds for a mended
+        line and just as much for an addition: a constant that belongs
+        beside the generated ones goes into the generator's text, or
+        into a hand-written module.</p>
+<p class="para">Every generator writes its whole file from what it read,
+        so the next run takes a hand's change away without a word: a
+        constant that was added is gone, and a mended line is the
+        fault again, in a commit that seems to have nothing to do with
+        either. Before a line is added to a module of
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/</code>, or to
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>,
+        its head is read.</p>
+<p class="para">The check is the pair of commands in
+        <a class="xref" href="dev-upstream.html#dev-upstream-generators">Section 11.4</a>: after every
+        generator has run, git names no changed file. It is run by
+        hand; nothing runs it for a commit.</p>
+</section>
+<section id="dev-upstream-go" class="section">
+<h3 class="title"><span class="label">11.7.4. </span>A Change of the Go Toolchain Is a Change of the Reference</h3>
+<p class="para"><span id="dev-upstream-go-indexterm-1" class="indexterm"></span><span id="dev-upstream-go-indexterm-2" class="indexterm"></span>The reference is Go source, and what it answers is what
+        the installed Go makes of it. In one place that reaches the
+        port's tables. The reference's suggestion for a misspelled
+        name is written on <code class="code">unicode<wbr>.ToLower</code> and on Go's
+        case folding, and those are tables of Go's standard library,
+        not of the submodule.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>
+        therefore asks the Go on the path for both functions over
+        every code point, checks the tables it built against those
+        answers, and writes into the head of
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code>
+        the version of Unicode that Go reported.</p>
+<p class="para">So the file is right for one Unicode version, and a Go
+        with a newer one writes another file. The oracle follows the
+        toolchain by itself: the version of Go is part of its stamp,
+        and it is built anew. The table of the port does not; it is
+        regenerated by hand, as its head says, and until it is, the
+        port and the oracle may answer differently for the code
+        points the two versions of Unicode do not map alike. Which
+        Unicode the committed table has is in its head; which the
+        machine's Go has, the generator says when it is run.</p>
+</section>
+<section id="dev-upstream-readme" class="section">
+<h3 class="title"><span class="label">11.7.5. </span>The README Says the Pin, With Its Tag</h3>
+<p class="para"><span id="dev-upstream-readme-indexterm-1" class="indexterm"></span>A commit that moves the record of the submodule changes the
+        table under "Origin" of
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> in the same
+        commit: the hash, the tag of the release and the date. The
+        hash alone tells a reader nothing; the tag says which release
+        of TypeScript the port answers as. And the statement
+        of changes under the table, which the README calls the change
+        marking of the whole port, is a statement about "the commit
+        above": with a stale table it is about a commit the
+        port no longer follows. The notice files and the heads of the
+        package roots repeat the pin and move with it
+        (<a class="xref" href="dev-upstream.html#dev-upstream-places">Section 11.6.1</a>).</p>
+<p class="para">Nothing compares the README with the record. The two
+        commands of <a class="xref" href="dev-upstream.html#dev-upstream-pin">Section 11.1</a> beside the
+        table are the check.</p>
+</section>
+<section id="dev-upstream-absent" class="section">
+<h3 class="title"><span class="label">11.7.6. </span>A Script Without the Reference Says So, and Measures Nothing</h3>
+<p class="para"><span id="dev-upstream-absent-indexterm-1" class="indexterm"></span>The submodule may be absent, and so may the nested corpus
+        and Go. A script that needs one of them and does not find it
+        names what is missing and the command that brings it, and
+        ends with a status that is not 0, 2 for the runner; it does
+        not go on with what is there. The runner and the scripts of the
+        cross-checks keep the rule today; eleven of the generators
+        say what is missing, most of them with the command; three
+        generators and the two tools that read the
+        reference let Python say it
+        (<a class="xref" href="dev-upstream.html#dev-upstream-submodule">Section 11.2</a>). The runner's comment on its
+        preconditions gives the reason: "0 failures over 0 cases" is
+        the same output as success. The same holds one level down for
+        a stage that was not asked for: only the stages 1 and 2 exist,
+        and another number is refused.</p>
+<p class="para">A new script that reads the submodule begins as the runner
+        does, with the test for
+        <code class="filename made">go.mod</code> there and a sentence.
+        A new generator says that its input is missing rather than
+        letting Python say it.</p>
+</section>
+<section id="dev-upstream-fixture" class="section">
+<h3 class="title"><span class="label">11.7.7. </span>A Defect Found Through a Corpus Case Gets a Fixture of the Repository's Own</h3>
+<p class="para"><span id="dev-upstream-fixture-indexterm-1" class="indexterm"></span>A case of the corpus belongs to upstream. A newer commit
+        may change it, split it or drop it, and then whatever only
+        that case witnessed is witnessed by nothing. The runner's
+        comments say it twice, where the fixtures of JavaScript and of
+        <code class="literal">.mts</code> files were let in: a defect whose only
+        gate is a corpus case is a defect whose gate can move under a
+        pin bump. So a defect that a case of the corpus brought to
+        light is mended together with a fixture in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> that
+        shows it, written for the construct, and the fixture is what
+        holds the mend from then on.</p>
+<p class="para">The runner reads the fixtures before the corpus, in every
+        stage, and compares them with the reference like any case
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>). They are the part of the
+        measure that does not move when the pin does.</p>
+</section>
+<section id="dev-upstream-accepted" class="section">
+<h3 class="title"><span class="label">11.7.8. </span>After a Moved Pin Every New Difference Is Mended or Accepted With a Reason</h3>
+<p class="para"><span id="dev-upstream-accepted-indexterm-1" class="indexterm"></span>A unit that differed from the reference at no entry of
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> fails
+        the run; that is the rule of every day
+        (<a class="xref" href="dev-testing.html#dev-testing-accepted">Section 3.16.4</a>). At a moved pin it
+        has a sharper edge, because many units change at once and the
+        easy way out is to add lines until the run is green. The list
+        has no mode that writes it, by design: an entry is one line,
+        typed by a person, with a reason that begins with one of
+        three words, <code class="literal">DIVERGENCE:</code>,
+        <code class="literal">UNPORTED:</code> or <code class="literal">UPSTREAM:</code>.
+        The binder's comments name the step in a
+        clause: every new deviation after a pin bump gets a reason or
+        a fix. A move of the pin that grows the list by entries nobody
+        argued has hidden a regression behind the churn it was
+        expected to bring.</p>
+<p class="para">The runner holds the other direction itself: an entry
+        whose unit now matches is named and fails the run, so the
+        list cannot keep what the new commit made untrue.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-keeping.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Keeping It</span></a><a rel="next" class="next" href="dev-change.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. A Change's Way</span></a></nav>
+</footer>
+</body>
+</html>

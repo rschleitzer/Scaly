@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What Is Needed – The tscaly Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The tscaly Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-building.html" title="Chapter 2. Building the Compiler">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 1. What Is Needed</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-building.html" title="Chapter 2. Building the Compiler"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What Is Needed</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-who"><span class="label">1.1. </span>Three Things to Do, and What Each Needs</a></li>
+<li class="section"><a href="install-what.html#install-what-sources"><span class="label">1.2. </span>The Sources</a></li>
+<li class="section"><a href="install-what.html#install-what-scaly"><span class="label">1.3. </span>Scaly</a></li>
+<li class="section"><a href="install-what.html#install-what-systems"><span class="label">1.4. </span>The Systems</a></li>
+<li class="section"><a href="install-what.html#install-what-memory"><span class="label">1.5. </span>Memory and Disk</a></li>
+<li class="section"><a href="install-what.html#install-what-suite"><span class="label">1.6. </span>For the Suite</a></li>
+<li class="section"><a href="install-what.html#install-what-measuring"><span class="label">1.7. </span>For Measuring</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-what-indexterm-1" class="indexterm"></span>tscaly is a port of the TypeScript compiler -- microsoft/typescript-go,
+    TypeScript 7 -- from Go to Scaly. Ported are the scanner, the
+    parser, the binder, the checker, the transformers, the emitter with
+    declaration emit, and the command-line driver; the language service
+    is not.</p>
+<p class="para"><span id="install-what-indexterm-2" class="indexterm"></span>It is not handed out built. The repository has no release with
+    an archive to unpack and no script that installs: whoever wants the
+    compiler clones the sources and builds it, with an installed Scaly
+    and one command. This chapter says what a machine must have for
+    that, and what more it must have for the two things the repository
+    is made for beside the compiler itself: the suite that holds the
+    port against the original, and the measurement of its speed. The
+    chapters behind it build the compiler (<a class="xref" href="install-building.html">Chapter 2</a>), run it a first time (<a class="xref" href="install-first-run.html">Chapter 3</a>) and run the suite (<a class="xref" href="install-suite.html">Chapter 4</a>).</p>
+<section id="install-what-who" class="section">
+<h2 class="title"><span class="label">1.1. </span>Three Things to Do, and What Each Needs</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">To</th>
+<th class="entry" scope="col">a machine needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">build the compiler and run it</td>
+<td class="entry">git, an installed Scaly with the C compiler it links
+              with, eight gigabytes of memory to spare</td>
+</tr>
+<tr class="row"><td class="entry">run the suite</td>
+<td class="entry">all of that; the reference, a submodule of a third
+              of a gigabyte, and for the larger corpus another of 603
+              MB; Go; python3; <b class="command">clang</b> by that
+              name</td>
+</tr>
+<tr class="row"><td class="entry">measure</td>
+<td class="entry">all of that; a clone of a large TypeScript project
+              with its packages, which needs node and
+              <b class="command">npm</b>; memory for a compiler run of
+              more than nine gigabytes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The sections below take them one at a time. A number in them
+      that says how large or how long is either what a file of the
+      repository says, and then that file is named, or what one machine
+      measured while this book was written, and then the command that
+      measures stands with it in the chapter that uses it.</p>
+</section>
+<section id="install-what-sources" class="section">
+<h2 class="title"><span class="label">1.2. </span>The Sources</h2>
+<p class="para"><span id="install-what-sources-indexterm-1" class="indexterm"></span><span id="install-what-sources-indexterm-2" class="indexterm"></span>The repository is
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>tscaly</code>, and git fetches
+      it. A clone without the submodule is small: its directory
+      <code class="filename">packages/</code> is 22 MB, 14 of them the
+      compiler's own sources and most of the rest the suite's scripts
+      and fixtures. The sources are three packages of Scaly under
+      <code class="filename">packages/</code> -- <code class="filename">packages/<wbr>tsbase/</code>,
+      <code class="filename">packages/<wbr>tscaly/</code> and
+      <code class="filename">packages/<wbr>tsdriver/</code>, 326 000 lines together
+      with the root files of the programs -- and <a class="xref" href="dev-overview.html">Chapter 1, “What tscaly Is Made Of” in <cite>Developer's Guide</cite></a> says what is in which.</p>
+<p class="para"><span id="install-what-sources-indexterm-3" class="indexterm"></span><span id="install-what-sources-indexterm-4" class="indexterm"></span>The package <code class="literal">tscaly</code> has versions, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>published</code> names those that
+      were published as a package of Scaly, each with its commit. That
+      is a record for programs that build on the package; it is not a
+      download. The directory of the sources carries the number of the
+      version being worked on,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code>, and
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> prints it.
+      (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> still calls the
+      directory by an older number in its picture of the layout.)
+      <a class="xref" href="dev-release.html">Chapter 13, “Releasing” in <cite>Developer's Guide</cite></a> has the rest.</p>
+</section>
+<section id="install-what-scaly" class="section">
+<h2 class="title"><span class="label">1.3. </span>Scaly</h2>
+<p class="para"><span id="install-what-scaly-indexterm-1" class="indexterm"></span>The compiler is built by Scaly's tool,
+      <b class="command">scaly</b>. <code class="filename">README.md</code> gives
+      the one line that installs Scaly,</p>
+<pre class="screen">
+<kbd class="userinput">curl -fsSL https://scaly.io/install.sh | sh</kbd></pre>
+<p class="para">and names <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>download/</code> beside it.
+      Scaly goes
+      into the home directory and needs no rights of an administrator.
+      What Scaly itself asks of a machine -- a C compiler to link with,
+      for one -- is said there.</p>
+<p class="para">The sources do not name a version of the tool. What every
+      root file of the port declares is the version of the standard
+      library it is written against, in its line <code class="literal">package scaly
+      0.2.0</code>. The commands of this book were run with Scaly 0.2.38,
+      whose standard library is the package <code class="literal">scaly</code>
+      in version 0.2.1.
+      An installation says its version in the file <code class="filename made">VERSION</code> of its directory
+      <code class="filename made">toolchain</code>.</p>
+<p class="para">A build needs no more of Scaly than the tool. The suite also
+      calls the compiler under its other name,
+      <b class="command">scalyc</b>, and links against the runtime archive
+      of the installation; both come with it (<a class="xref" href="install-what.html#install-what-suite">Section 1.6</a>).</p>
+</section>
+<section id="install-what-systems" class="section">
+<h2 class="title"><span class="label">1.4. </span>The Systems</h2>
+<p class="para"><span id="install-what-systems-indexterm-1" class="indexterm"></span><span id="install-what-systems-indexterm-2" class="indexterm"></span><span id="install-what-systems-indexterm-3" class="indexterm"></span><span id="install-what-systems-indexterm-4" class="indexterm"></span>The build is Scaly's, and runs where Scaly runs. What the
+      repository itself says about systems is in its scripts, and it is
+      little:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The suite's runner,
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, is a bash
+          script and knows two kinds of system. Where
+          <b class="command">uname</b> answers with
+          <code class="literal">MINGW</code>, <code class="literal">MSYS</code> or
+          <code class="literal">CYGWIN</code> -- a shell of that kind on Windows
+          -- it gives its programs the ending
+          <code class="filename made">.exe</code>, links them against
+          <code class="filename made">libscaly.lib</code> and the socket
+          library with a stack of 64 MB reserved, and reads a script
+          named in <code class="envar">TSCALY_<wbr>WIN_ENV</code><span id="install-what-systems-indexterm-5" class="indexterm"></span> first, for a shell that has not the compiler's
+          environment. Everywhere else it links against
+          <code class="filename made">libscaly.a</code> and the
+          mathematics library, and asks the shell for a stack of 64 MB.
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> makes
+          the same distinction where it looks for the archive.</p>
+</li>
+<li class="listitem"><p class="para">macOS is named where its limits are: 64 MB is the largest
+          stack it grants, and the measurement's
+          <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>
+          watches a process's memory with the system's
+          <b class="command">footprint</b> there, and with the resident set
+          size elsewhere.</p>
+</li>
+<li class="listitem"><p class="para">Linux is named in no script. They treat it as every
+          system that is not Windows.</p>
+</li>
+</ul>
+</div>
+<p class="para">The machine of this book is a Mac with Apple silicon, ten
+      cores and 32 GB of memory, under macOS 27. Its numbers are its
+      own.</p>
+</section>
+<section id="install-what-memory" class="section">
+<h2 class="title"><span class="label">1.5. </span>Memory and Disk</h2>
+<p class="para"><span id="install-what-memory-indexterm-1" class="indexterm"></span>Memory is what the build asks most of. The Scaly compiler is
+      one process that holds a whole package while it compiles it, and
+      the package <code class="literal">tscaly</code> is 232 000 lines.
+      <code class="filename">README.md</code> says the build takes about 5.5 GB;
+      on the machine of this book, with Scaly 0.2.38, the compiler's
+      peak memory footprint was between 6.7 and 6.9 GB in the release
+      builds that were measured, and its largest resident set between
+      5.8 and 7.9 GB
+      (<a class="xref" href="install-building.html#install-building-cost">Section 2.2</a>). A machine should have
+      eight gigabytes free for a build.</p>
+<p class="para">The suite needs the same, because it compiles the same
+      packages, and no more: the largest process of a run of both
+      stages was 6.7 GB there (<a class="xref" href="install-suite.html#install-suite-time">Section 4.8</a>).
+      A measurement on a large project is another matter (<a class="xref" href="install-what.html#install-what-measuring">Section 1.7</a>).</p>
+<p class="para"><span id="install-what-memory-indexterm-2" class="indexterm"></span>On disk, as <kbd class="userinput">du <span class="nb">-s</span>h</kbd> says it of each: the
+      room the files take, in units of 1024 times 1024 bytes.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 67%"><col style="width: 33%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What</th>
+<th class="entry" scope="col">Size</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/</code> of a clone, without the submodule</td>
+<td class="entry">22 MB</td>
+</tr>
+<tr class="row"><td class="entry">the built compiler, <code class="filename made">tscaly_exec</code></td>
+<td class="entry">6 MB</td>
+</tr>
+<tr class="row"><td class="entry">what a release build of the compiler leaves in Scaly's cache, the standard library not counted</td>
+<td class="entry">37 MB</td>
+</tr>
+<tr class="row"><td class="entry">the reference, the files of the submodule</td>
+<td class="entry">332 MB</td>
+</tr>
+<tr class="row"><td class="entry">the corpus of stage 2, the submodule inside it</td>
+<td class="entry">603 MB</td>
+</tr>
+<tr class="row"><td class="entry">what the suite writes, <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>, after a run over twelve cases</td>
+<td class="entry">220 MB</td>
+</tr>
+<tr class="row"><td class="entry">the same after stage 2</td>
+<td class="entry">1.0 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two submodules are measured as their files lie in a
+      working tree; what git keeps of them beside the files comes on
+      top. <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> says "roughly
+      339 MB, of which <code class="filename made">testdata/</code> is
+      about 289 MB" of the first; the files here were 332 MB and 283
+      MB.</p>
+</section>
+<section id="install-what-suite" class="section">
+<h2 class="title"><span class="label">1.6. </span>For the Suite</h2>
+<p class="para"><span id="install-what-suite-indexterm-1" class="indexterm"></span>The suite compares what the port makes of a file with what
+      the original makes of it. So it needs the original, and the means
+      to build it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The reference</dt>
+<dd class="listitem"><p class="para"><span id="install-what-suite-indexterm-2" class="indexterm"></span><span id="install-what-suite-indexterm-3" class="indexterm"></span>microsoft/typescript-go at the commit the port follows, a
+            submodule of the repository at
+            <code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o</code>.
+            A clone does not fetch it; one command does (<a class="xref" href="install-suite.html#install-suite-reference">Section 4.1</a>). It is the source the
+            port was made from, and it is the corpus: the files the two
+            compilers are compared on are its test cases. The corpus of
+            stage 2 is TypeScript's own, a submodule of the
+            submodule.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Go</dt>
+<dd class="listitem"><p class="para"><span id="install-what-suite-indexterm-4" class="indexterm"></span>The suite builds small programs in Go that print what the
+            reference made of a file, the oracles. The reference's
+            <code class="filename made">go.mod</code> asks for Go 1.26,
+            and the runner names that version where it finds no
+            <b class="command">go</b>; the runs of this book were made with
+            Go 1.27.0. The same file names the modules the reference is
+            built with, fifteen of them. They are not in the submodule:
+            Go has them in its module cache or fetches them when the
+            oracles are first built.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">python3</dt>
+<dd class="listitem"><p class="para"><span id="install-what-suite-indexterm-5" class="indexterm"></span>The comparison is a program in Python,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code> over
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>. It
+            uses the standard library alone, its
+            <code class="literal">sqlite3</code> among it: the results of a run
+            are one database file. Python 3.9 ran it here.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">bash, and the usual tools</dt>
+<dd class="listitem"><p class="para">The runner is written for bash, and the bash 3.2 of a
+            Mac is enough for it. It calls <b class="command">git</b>,
+            <b class="command">shasum</b>, <b class="command">find</b>,
+            <b class="command">grep</b>, <b class="command">sed</b>,
+            <b class="command">awk</b>, <b class="command">sort</b> and
+            <b class="command">uniq</b>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">scalyc</b>, the runtime archive, and <b class="command">clang</b></dt>
+<dd class="listitem"><p class="para"><span id="install-what-suite-indexterm-6" class="indexterm"></span><span id="install-what-suite-indexterm-7" class="indexterm"></span><span id="install-what-suite-indexterm-8" class="indexterm"></span>The runner does not build its programs with the tool. It
+            compiles each package and each program to an object file
+            with <b class="command">scalyc</b> and links them itself, with
+            <b class="command">clang</b>, against the runtime archive.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>
+            finds the two: the <b class="command">scalyc</b> on the
+            <code class="envar">PATH</code>, and
+            <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> of the
+            installation that command belongs to, which it reaches by
+            following the command's links. <code class="envar">SCALYC</code> and
+            <code class="envar">LIBSCALY</code> name others, for a compiler built
+            somewhere else. <b class="command">clang</b> must be a command
+            of that name.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The runner looks for the reference, for
+      <b class="command">go</b>, for the compiler and for the archive
+      before it does anything, and says which is missing and how it is
+      got (<a class="xref" href="install-suite.html#install-suite-order">Section 4.2</a>).</p>
+</section>
+<section id="install-what-measuring" class="section">
+<h2 class="title"><span class="label">1.7. </span>For Measuring</h2>
+<p class="para"><span id="install-what-measuring-indexterm-1" class="indexterm"></span>The measurement is described in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>, and
+      <a class="xref" href="user-performance.html">Chapter 7, “Performance and How to Measure It” in <cite>User's Guide</cite></a> goes through it. It checks
+      one large project, VS Code, with three compilers. By that file it
+      needs, outside the repository:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a clone of VS Code with its packages installed, which
+          takes node and <b class="command">npm</b> -- the same node then
+          runs the TypeScript compiler written in TypeScript, one of
+          the three;</p>
+</li>
+<li class="listitem"><p class="para">the original compiler built from the submodule with Go,
+          the second of the three;</p>
+</li>
+<li class="listitem"><p class="para">python3, for the script that writes the project as a
+          scenario for the port
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>mkscenario.py</code>);</p>
+</li>
+<li class="listitem"><p class="para">memory: the file gives the port's footprint on the whole
+          of VS Code as 9.4 GB with four checkers and 7.8 GB with one,
+          measured on a machine of 24 GB, and tells the reader to run a
+          measurement only under its watching script, with a limit well
+          below the machine's memory, and never beside a build or the
+          suite;</p>
+</li>
+<li class="listitem"><p class="para">for the build with profile-guided optimization only, the
+          <b class="command">llvm<span class="nb">-p</span>rofdata</b> of the LLVM that Scaly is
+          built on.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-building.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Building the Compiler</span></a></nav>
+</footer>
+</body>
+</html>
