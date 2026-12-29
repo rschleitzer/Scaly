@@ -667,7 +667,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">409<span id="user-overview-errors-indexterm-5" class="indexterm"></span></td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">die Version, die <code class="literal">If<span class="nb">-M</span>atch</code> nennt, ist nicht die aktuelle; oder die einzige Version einer Ressource soll zurückgenommen oder eine Suchtabelle angelegt werden, die schon da ist und Zeilen hat (<a class="xref" href="user-databases.html">Kapitel 6</a>)</td>
+<td class="entry">die Version, die <code class="literal">If<span class="nb">-M</span>atch</code> nennt, ist nicht die aktuelle; oder die einzige Version einer Ressource soll zurückgenommen oder eine Suchtabelle angelegt werden, die schon da ist und Zeilen hat (<a class="xref" href="user-databases.html">Kapitel 6</a>); oder ein bedingtes Aktualisieren findet nichts, und sein Rumpf nennt eine Ressource, die da ist</td>
 </tr>
 <tr class="row"><td class="entry">410<span id="user-overview-errors-indexterm-6" class="indexterm"></span></td>
 <td class="entry"><code class="literal">deleted</code></td>
@@ -675,7 +675,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">412<span id="user-overview-errors-indexterm-7" class="indexterm"></span></td>
 <td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code>, <code class="literal">conflict</code></td>
-<td class="entry">ein bedingtes Anlegen oder Aktualisieren, dessen Suche mehr als eine Ressource findet; <code class="literal">conflict</code>: eine Aktualisierung mit <code class="literal">If<span class="nb">-M</span>atch</code> unter einer ID, die es nicht gibt</td>
+<td class="entry">ein bedingtes Anlegen oder Aktualisieren, dessen Suche mehr als eine Ressource findet; <code class="literal">conflict</code>: eine Aktualisierung mit <code class="literal">If<span class="nb">-M</span>atch</code> unter einer ID, die es nicht gibt, oder eine bedingte, deren Suche nichts findet</td>
 </tr>
 <tr class="row"><td class="entry">500<span id="user-overview-errors-indexterm-8" class="indexterm"></span></td>
 <td class="entry"><code class="literal">exception</code></td>

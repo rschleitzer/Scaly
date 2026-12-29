@@ -268,8 +268,8 @@
           zehntausend davon weiter
           (<a class="xref" href="user-not-here.html#user-not-here-search">Abschnitt A.3</a>).</p>
 </li>
-<li class="listitem"><p class="para">Ein bedingtes Löschen mit <code class="literal">:not</code> wird mit
-          400 abgelehnt, wenn keine Ressource des Typs den Wert hat, der
+<li class="listitem"><p class="para">Ein bedingtes Löschen oder Aktualisieren mit
+          <code class="literal">:not</code> wird mit 400 abgelehnt, wenn keine Ressource des Typs den Wert hat, der
           ausgeschlossen wird, auch wenn es so gemeint ist: Die Tasks,
           die nicht abgeschlossen sind, lassen sich auf diesem Weg erst
           löschen, wenn einer abgeschlossen ist
@@ -289,10 +289,10 @@
           gelöscht.</p>
 </li>
 <li class="listitem"><p class="para">Ein bedingtes Aktualisieren, das nichts findet und dessen
-          Rumpf die ID einer vorhandenen Ressource nennt, wird mit 503
-          beantwortet und mit der Meldung, der Datenspeicher sei nicht
-          verfügbar. Geschrieben wird nichts, und ein neuer Versuch hilft
-          nicht.</p>
+          Rumpf die ID einer vorhandenen Ressource nennt, wird mit 409
+          abgelehnt: Die Suche hat diese Ressource nicht gefunden, und
+          geschrieben wird nichts
+          (<a class="xref" href="user-rest.html#user-rest-conditional-update">Abschnitt 2.7.2</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">_summary</code>,
           <code class="literal">_elements</code> und
@@ -365,7 +365,8 @@
 <li class="listitem"><p class="para"><code class="literal">_sort</code> nimmt nur an, wofür das Modell
           eine Sortierung hat: Ein ganzer Name
           (<code class="literal">name</code>) und <code class="literal">_id</code> werden
-          abgelehnt, ebenso <code class="literal">_sort:desc</code>; absteigend
+          abgelehnt, ebenso eine URI, eine Quantity und
+          <code class="literal">_sort:desc</code>; absteigend
           sortiert das Minuszeichen.</p>
 </li>
 <li class="listitem"><p class="para">Ein Modifikator, den der Server nicht kennt oder für diese
@@ -432,11 +433,30 @@
           <code class="literal">identifier=|v</code> findet den Identifier
           <code class="literal">v</code> aus jedem System.</p>
 </li>
-<li class="listitem"><p class="para">Der Parameter <code class="literal">probability</code> von
-          RiskAssessment findet nichts: Der Server liest den Wert dafür
-          nicht, und so findet
+<li class="listitem"><p class="para">Eine Zahl hinter anderen Elementen wird nicht gelesen. Deshalb
+          findet der Parameter <code class="literal">probability</code> von
+          RiskAssessment nichts, ebenso wenig
+          <code class="literal">recruitment-<wbr>actual</code> und
+          <code class="literal">recruitment-<wbr>target</code> von ResearchStudy und
+          <code class="literal">factor-<wbr>override</code> von ChargeItem; und so
+          findet
           <code class="literal">probability:<wbr>missing=true</code> auch die
           RiskAssessments, die eine Wahrscheinlichkeit haben.</p>
+</li>
+<li class="listitem"><p class="para">Manche Werte, die FHIR einem Parameter gibt, werden für ihn
+          nicht gelesen, und eine Ressource, die nur solche hat, wird
+          nicht gefunden. Von einem Parameter mit mehreren Pfaden wird in
+          den meisten Fällen nur der erste gelesen: Der Parameter
+          <code class="literal">name</code> einer Organization oder einer Location
+          findet deren Aliasnamen nicht. Ein Datum, das als Timing
+          angegeben ist, wird nicht gelesen, ebenso wenig ein Alter, ein
+          Bereich oder Messreihen, wo nach einer Quantity gefragt wird.
+          Und <code class="literal">composed<span class="nb">-o</span>f</code>,
+          <code class="literal">depends<span class="nb">-o</span>n</code>, <code class="literal">derived<span class="nb">-f</span>rom</code>,
+          <code class="literal">predecessor</code> und
+          <code class="literal">successor</code> finden nichts über ein verwandtes
+          Artefakt. Die ganze Liste, jede Zeile mit ihrem Grund, ist
+          <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code>.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">phonetic</code> sucht nicht nach dem Klang. Es
           wird wie <code class="literal">name</code> beantwortet.</p>
@@ -579,10 +599,7 @@
           <code class="literal">Patient/<wbr>_search?family=Brown</code> eine Ressource
           neben sich, legt er diese Ressource an.</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">ifMatch</code> eines Eintrags wird nicht
-          beachtet, wenn es die Ressource nicht gibt: Sie wird angelegt,
-          während eine für sich allein gesendete Aktualisierung mit 412
-          beantwortet wird. <code class="literal">ifNoneMatch</code> wird nicht
+<li class="listitem"><p class="para"><code class="literal">ifNoneMatch</code> eines Eintrags wird nicht
           gelesen.</p>
 </li>
 <li class="listitem"><p class="para">Eine Suche in einem Eintrag wird mit den ersten zehn
@@ -813,7 +830,7 @@
           Upgrade-Schritt für sie hat. Von den Schritten, die ein Modell
           haben kann, brechen diejenigen, die ein Bundle anwenden oder eine
           Datenmigration ausführen, den Start mit Status 3 ab (aus dem
-          Code gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.4, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
+          Code gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.5, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
 </li>
 </ul>
 </div>

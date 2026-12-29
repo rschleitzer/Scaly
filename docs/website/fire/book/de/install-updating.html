@@ -33,11 +33,12 @@
 <ol>
 <li class="section"><a href="install-updating.html#install-updating-newer"><span class="label">6.1. </span>Neuere Quellen</a></li>
 <li class="section"><a href="install-updating.html#install-updating-callers"><span class="label">6.2. </span>Skripte, Jobs und Seiten, die Daten ändern</a></li>
-<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.3. </span>Die Version einer Datenbank</a></li>
-<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.4. </span>Upgrade-Schritte</a></li>
-<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.5. </span>An die Stelle des C#-Servers, und zurück</a></li>
-<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.6. </span>Ein neueres Modell</a></li>
-<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.7. </span>fire entfernen</a></li>
+<li class="section"><a href="install-updating.html#install-updating-searchtables"><span class="label">6.3. </span>Suchtabellen, die ein älterer Server ohne Zeilen gelassen hat</a></li>
+<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.4. </span>Die Version einer Datenbank</a></li>
+<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.5. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.6. </span>An die Stelle des C#-Servers, und zurück</a></li>
+<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.7. </span>Ein neueres Modell</a></li>
+<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.8. </span>fire entfernen</a></li>
 </ol>
 </nav>
 <p class="para">Eine Installation von fire besteht aus einem Quellbaum, einem
@@ -110,8 +111,59 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
       genannt, in der Umgebung als <code class="envar">Origins__1</code>. Ein Programm,
       das kein Browser ist, braucht keine Änderung.</p>
 </section>
+<section id="install-updating-searchtables" class="section">
+<h2 class="title"><span class="label">6.3. </span>Suchtabellen, die ein älterer Server ohne Zeilen gelassen hat</h2>
+<p class="para"><span id="install-updating-searchtables-indexterm-1" class="indexterm"></span>Eine Suche
+      fragt die Zeilen ab, die geschrieben wurden, als eine Ressource
+      gespeichert wurde. Ein älteres fire schreibt sie für etwa zweihundert
+      Suchparameter nicht, meist für solche, deren Wert hinter einem Element
+      liegt, das keine Liste ist: für
+      <code class="literal">medication</code> und <code class="literal">code</code> eines
+      MedicationRequest, für <code class="literal">source</code> eines AuditEvent.
+      Sein Scaly-Server speichert eine solche Ressource und findet sie mit
+      dem Parameter nicht; sein C#-Server lehnt viele dieser Ressourcen
+      mit 400 ab. Ein neuer Server schreibt die Zeilen für alles, was er
+      speichert, und ergänzt sie nicht für das, was schon da ist: Das tut
+      kein Start. Gefüllt werden die Tabellen eines Typs aus seinen
+      Ressourcen mit den beiden Anfragen aus
+      <a class="xref" href="user-databases.html#user-databases-searchtables">Abschnitt 6.6.5, „Eine Suchtabelle entfernen und neu anlegen“ im Buch <cite>Benutzerhandbuch</cite></a>, hier für jeden
+      Parameter, den der Typ hat:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> parameter <span class="k">in</span> $(curl -s <span class="s">"http://localhost:5080/fire/SearchParameter?base=MedicationRequest"</span> |
+    grep -o <span class="s">'"code":"[^"]*"'</span> | cut -d<span class="s">'"'</span> -f4); <span class="k">do</span>
+  curl -s -o /dev/null -X POST <span class="s">"http://localhost:5080/admin/dropsearch/MedicationRequest/$parameter"</span>
+  curl -s -o /dev/null -w <span class="s">"$parameter %{http_code}\n"</span> -X POST <span class="s">"http://localhost:5080/admin/createsearch/MedicationRequest/$parameter"</span>
+<span class="k">done</span></code></pre>
+<aside class="caution" role="alert">
+<p class="title">Vorsicht</p>
+<p class="para">Tun Sie das, bevor wieder jemand in die Datenbank schreibt.
+        Haben manche Ressourcen eines Typs ihre Zeilen und andere keine, so
+        hält ein bedingtes Löschen oder Aktualisieren nach dem, was etwas nicht ist
+        (<code class="literal">context-<wbr>type:not=...</code>), oder nach
+        <code class="literal">:missing=true</code> eine Ressource ohne Zeilen für
+        eine, der der Wert fehlt, und löscht oder ersetzt sie.</p>
+</aside>
+<p class="para">Ein Parameter ohne Tabelle, zum Beispiel
+      <code class="literal">status</code>, lehnt die erste Anfrage mit 400 ab;
+      einer, der aus anderen zusammengesetzt ist, und
+      <code class="literal">_lastUpdated</code> lehnen beide ab. Das schadet
+      nicht. Die Schleife gibt für jeden Parameter den Status der
+      zweiten Anfrage aus.
+      Ist er bei einem Parameter, der eine Tabelle hat, nicht 200, so
+      fehlt die Tabelle oder ist nicht bis zum Ende gefüllt, bei
+      PostgreSQL zum Beispiel, weil ein Datum in einer der gespeicherten
+      Ressourcen keines ist: Klären Sie den Grund, bevor jemand
+      schreibt. Solange eine Tabelle fehlt, nimmt der Typ
+      keine Aktualisierung an und unter Umständen kein Anlegen; tun Sie das
+      also, wenn niemand schreibt, und für die Typen, von denen Sie
+      Ressourcen haben. Das Beispiel
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>updating/<wbr>searchtables.sh</code>
+      nimmt einer Tabelle ihre Zeilen weg und tut genau das: Die Suche
+      findet einen MedicationRequest, dann keinen und danach wieder
+      einen.</p>
+</section>
 <section id="install-updating-version" class="section">
-<h2 class="title"><span class="label">6.3. </span>Die Version einer Datenbank</h2>
+<h2 class="title"><span class="label">6.4. </span>Die Version einer Datenbank</h2>
 <p class="para"><span id="install-updating-version-indexterm-1" class="indexterm"></span><span id="install-updating-version-indexterm-2" class="indexterm"></span>Das
       Modell hat eine Version: das Attribut <code class="tag">version</code> des Elements <code class="tag">fhir</code> am
       Anfang von <code class="filename">model/<wbr>fhir.xml</code>, drei Zahlen mit
@@ -154,7 +206,7 @@ status 3</pre>
 </div>
 </section>
 <section id="install-updating-steps" class="section">
-<h2 class="title"><span class="label">6.4. </span>Upgrade-Schritte</h2>
+<h2 class="title"><span class="label">6.5. </span>Upgrade-Schritte</h2>
 <p class="para"><span id="install-updating-steps-indexterm-1" class="indexterm"></span><span id="install-updating-steps-indexterm-2" class="indexterm"></span>Ein
       Upgrade-Schritt ist ein Element <code class="tag">upgrade</code> des Modells. Es
       nennt die Version, zu der er führt, und was auf dem Weg dorthin
@@ -244,7 +296,7 @@ The upgrade to 5.0.1 failed.</pre>
       wurde.</p>
 </section>
 <section id="install-updating-csharp" class="section">
-<h2 class="title"><span class="label">6.5. </span>An die Stelle des C#-Servers, und zurück</h2>
+<h2 class="title"><span class="label">6.6. </span>An die Stelle des C#-Servers, und zurück</h2>
 <p class="para"><span id="install-updating-csharp-indexterm-1" class="indexterm"></span><span id="install-updating-csharp-indexterm-2" class="indexterm"></span>Das
       README nennt den Scaly-Server einen direkten Ersatz für den
       C#-Server: Er beantwortet dieselben Anfragen mit denselben Bytes und
@@ -324,14 +376,14 @@ The upgrade to 5.0.1 failed.</pre>
           (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9</a>).</p>
 </li>
 <li class="listitem"><p class="para">Upgrade-Schritte, die ein Bundle anwenden oder eine
-          Datenmigration ausführen, beherrscht nur der C#-Server (<a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.4</a>).</p>
+          Datenmigration ausführen, beherrscht nur der C#-Server (<a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.5</a>).</p>
 </li>
 </ul>
 </div>
 <p class="para">Wie der C#-Server erzeugt und gebaut wird, steht in <a class="xref" href="dev-upstream.html">Kapitel 5, „Upstream: die C#-Seite“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
 </section>
 <section id="install-updating-model" class="section">
-<h2 class="title"><span class="label">6.6. </span>Ein neueres Modell</h2>
+<h2 class="title"><span class="label">6.7. </span>Ein neueres Modell</h2>
 <p class="para"><span id="install-updating-model-indexterm-1" class="indexterm"></span><span id="install-updating-model-indexterm-2" class="indexterm"></span>Das
       Modell, aus dem der Server erzeugt wird, liegt im Quellbaum,
       <code class="filename">model/<wbr>fhir.xml</code>, und mehr braucht ein Build
@@ -349,7 +401,7 @@ The upgrade to 5.0.1 failed.</pre>
       neue Server mit ihr gestartet wird.</p>
 </section>
 <section id="install-updating-removing" class="section">
-<h2 class="title"><span class="label">6.7. </span>fire entfernen</h2>
+<h2 class="title"><span class="label">6.8. </span>fire entfernen</h2>
 <p class="para"><span id="install-updating-removing-indexterm-1" class="indexterm"></span>Der
       Server installiert nichts: keinen Dienst und keine Datei außerhalb
       der Stellen, die ihm genannt wurden. Entfernt wird er, indem man ihn

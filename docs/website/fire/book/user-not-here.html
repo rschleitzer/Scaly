@@ -248,7 +248,7 @@
           ten thousand of them
           (<a class="xref" href="user-not-here.html#user-not-here-search">Section A.3</a>).</p>
 </li>
-<li class="listitem"><p class="para">A conditional delete by <code class="literal">:not</code> is
+<li class="listitem"><p class="para">A conditional delete or update by <code class="literal">:not</code> is
           refused with 400 where no resource of the type has the value
           that is excluded, also when it is meant so: the Tasks that
           are not completed cannot be deleted in this way before one
@@ -266,9 +266,9 @@
           was deleted before stays deleted.</p>
 </li>
 <li class="listitem"><p class="para">A conditional update that finds nothing, with a body
-          that names the id of a resource that is there, is answered
-          with 503 and the words that the data store is unavailable.
-          Nothing is written, and trying again does not help.</p>
+          that names the id of a resource that is there, is refused with
+          409: the search did not find that resource, and nothing is
+          written (<a class="xref" href="user-rest.html#user-rest-conditional-update">Section 2.7.2</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">_summary</code>,
           <code class="literal">_elements</code> and
@@ -340,8 +340,8 @@
 </li>
 <li class="listitem"><p class="para"><code class="literal">_sort</code> takes only what the model has a sort
           for: a whole name (<code class="literal">name</code>) and
-          <code class="literal">_id</code> are refused, and so is
-          <code class="literal">_sort:desc</code>; descending is the minus
+          <code class="literal">_id</code> are refused, and so are a uri, a
+          quantity and <code class="literal">_sort:desc</code>; descending is the minus
           sign.</p>
 </li>
 <li class="listitem"><p class="para">A modifier the server does not know, or does not have
@@ -405,11 +405,27 @@
           system: <code class="literal">identifier=|v</code> finds the
           identifier <code class="literal">v</code> of every system.</p>
 </li>
-<li class="listitem"><p class="para">The parameter <code class="literal">probability</code> of
-          RiskAssessment finds nothing: the server does not read the
-          value for it, so
+<li class="listitem"><p class="para">A number behind other elements is not read. So the
+          parameter <code class="literal">probability</code> of
+          RiskAssessment finds nothing, and neither do
+          <code class="literal">recruitment-<wbr>actual</code> and
+          <code class="literal">recruitment-<wbr>target</code> of ResearchStudy and
+          <code class="literal">factor-<wbr>override</code> of ChargeItem;
           <code class="literal">probability:<wbr>missing=true</code> finds the
           RiskAssessments that have a probability too.</p>
+</li>
+<li class="listitem"><p class="para">Some values FHIR gives a parameter are not read for it, and
+          a resource that has only them is not found. Of a parameter with
+          several paths the first alone is read in most cases: the
+          <code class="literal">name</code> of an Organization or a Location does
+          not find its alias. A date given as a Timing, and an age, a
+          range or sampled data where a quantity is asked for, are not
+          read. And <code class="literal">composed<span class="nb">-o</span>f</code>,
+          <code class="literal">depends<span class="nb">-o</span>n</code>, <code class="literal">derived<span class="nb">-f</span>rom</code>,
+          <code class="literal">predecessor</code> and
+          <code class="literal">successor</code> find nothing by a related
+          artifact. The whole list, each line with its reason, is
+          <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code>.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">phonetic</code> does no phonetic matching.
           It is answered like <code class="literal">name</code>.</p>
@@ -547,10 +563,8 @@
           <code class="literal">Patient/<wbr>_search?family=Brown</code> creates
           that resource.</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">ifMatch</code> of an entry is not looked at
-          when the resource is not there: it is created, where an
-          update by itself is answered with 412.
-          <code class="literal">ifNoneMatch</code> is not read.</p>
+<li class="listitem"><p class="para"><code class="literal">ifNoneMatch</code> of an entry is not
+          read.</p>
 </li>
 <li class="listitem"><p class="para">A search in an entry answers the first ten matches,
           whatever <code class="literal">_count</code>,
@@ -769,7 +783,7 @@
           served without a word when the model has no upgrade step
           for it. Of the steps a model can have, those that apply a
           Bundle or run a data migration end the start with status 3
-          (read from the code; <a class="xref" href="install-updating.html#install-updating-steps">Section 6.4, “Upgrade Steps” in <cite>Installation</cite></a>).</p>
+          (read from the code; <a class="xref" href="install-updating.html#install-updating-steps">Section 6.5, “Upgrade Steps” in <cite>Installation</cite></a>).</p>
 </li>
 </ul>
 </div>

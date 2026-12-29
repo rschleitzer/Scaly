@@ -61,8 +61,9 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-store-fault"><span class="label">7.12.13. </span>An error of the driver is not the client's</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.14. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.15. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Which Tests Hold It</a></li>
@@ -776,7 +777,7 @@ Application is shutting down...</pre>
       routes for upkeep (<code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code>, seven
       under <code class="literal"><span class="nb">/a</span>dmin/</code>), each a pair that
       <code class="function">change_<wbr>route</code> sets
-      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.19</a>), and the two health routes
+      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.20</a>), and the two health routes
       <code class="literal"><span class="nb">/h</span>ealthz</code> and <code class="literal"><span class="nb">/r</span>eadyz</code>; and
       last <code class="literal">POST</code> on <code class="literal"><span class="nb">/f</span>ire</code> itself,
       <code class="function">bundle_post</code>. Their handlers are the subject
@@ -1042,7 +1043,7 @@ Content-Length: 298
 </tr>
 <tr class="row"><td class="entry">409</td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">the version an <code class="literal">If<span class="nb">-M</span>atch</code> names is not the current one; a rollback of the only version</td>
+<td class="entry">the version an <code class="literal">If<span class="nb">-M</span>atch</code> names is not the current one; a rollback of the only version; a conditional update without a match whose body names a resource that is there</td>
 </tr>
 <tr class="row"><td class="entry">410</td>
 <td class="entry"><code class="literal">deleted</code></td>
@@ -1054,7 +1055,7 @@ Content-Length: 298
 </tr>
 <tr class="row"><td class="entry">412</td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">a <code class="literal">PUT</code> whose <code class="literal">If<span class="nb">-M</span>atch</code> names a version of a resource that is not there</td>
+<td class="entry">a <code class="literal">PUT</code> whose <code class="literal">If<span class="nb">-M</span>atch</code> names a version of a resource that is not there, or, with criteria, that is not found</td>
 </tr>
 <tr class="row"><td class="entry">500</td>
 <td class="entry"><code class="literal">exception</code></td>
@@ -1267,7 +1268,7 @@ Content-Length: 15153
         without an accent and the Cyrillic ones, and leaves what lies
         beyond as it is; it lowers a file's ending and a word of a
         request, never the value of a search
-        (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.12</a>). The comment over
+        (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.13</a>). The comment over
         <code class="function">put_bytes</code> records a trap of the compiler:
         it calls <code class="methodname">append</code> and not
         <code class="methodname">add</code>, because of the three routines
@@ -1746,7 +1747,7 @@ Content-Length: 447
 </div>
 <p class="para">A new route owes this gate two things. One that changes data
         is no <code class="literal">GET</code>
-        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.19</a>): the gate would let
+        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.20</a>): the gate would let
         it pass. And one that only reads by <code class="literal">POST</code> is
         refused to a page of another origin unless
         <code class="function">asks_for_<wbr>change</code> knows it, as it knows
@@ -1824,16 +1825,49 @@ Content-Length: 447
         (<a class="xref" href="dev-runtime.html#dev-runtime-reading">Section 7.8</a>), and so is a kinder
         status: where upstream lets something fail without an answer
         of its own, the handler answers the unexpected error with 500
-        and the comment over it says so -- the conditional update is
-        the example. A change to a message is made in the C# generator
+        as well. A change to a message is made in the C# generator
         and here together, or not at all
         (<a class="xref" href="dev-upstream.html">Chapter 5</a>). The steps of
         <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> and the resources
         of <code class="filename">tools/<wbr>turns/<wbr>refused/</code> are sent to both
         servers, and status and body must be alike.</p>
 </section>
+<section id="dev-runtime-store-fault" class="section">
+<h3 class="title"><span class="label">7.12.13. </span>An error of the driver is not the client's</h3>
+<p class="para"><span id="dev-runtime-store-fault-indexterm-1" class="indexterm"></span><span id="dev-runtime-store-fault-indexterm-2" class="indexterm"></span>Status
+        400 with a message says that the request is wrong and that the
+        client must change it. It is for what is wrong in the request, such
+        as what the reading of the content refuses, and for nothing else. That the connection broke, that the
+        driver met a message it did not expect or that a statement failed
+        is no fault of a resource that is right: a client told 400 does not
+        send it again, and the driver's text tells a stranger about the
+        database. On the Scaly side the two never meet, because a store
+        operation answers a status and not a text:
+        <code class="constant">UNREADABLE</code> is the content's,
+        <code class="constant">FAILED</code> and <code class="constant">BROKEN</code> are
+        not, and a handler that asks one of them asks the others too. An
+        entry of a batch has no 503: <code class="function">failed_<wbr>entry</code>
+        answers 400 and the words of the 503, that the data store is
+        unavailable.</p>
+<p class="para">On the C# side both are exceptions, and there the rule is kept
+        by a class of its own: what reads a content runs inside
+        <code class="function">ContentException<wbr>.Reading</code>, and a write handler
+        answers 400 with the message of a
+        <code class="classname">ContentException</code> and of nothing else that
+        writing throws. A
+        <code class="literal">catch (Exception)</code> that answers
+        <code class="literal">ex.Message</code> is what must not come back;
+        everything else goes on to the middleware, which answers 503 or
+        500 without the text, and an entry of a batch answers as the Scaly
+        server's does. A new step that reads a content is wrapped so, or
+        its refusal becomes status 500. The words of the refusals are held
+        by the resources of <code class="filename">tools/<wbr>turns/<wbr>refused/</code>. No
+        script makes a driver fail; that a store which cannot answer is
+        503 is seen where a search table is missing, in
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>databases/<wbr>upkeep.sh</code>.</p>
+</section>
 <section id="dev-runtime-form-order" class="section">
-<h3 class="title"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</h3>
+<h3 class="title"><span class="label">7.12.14. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</h3>
 <p class="para"><span id="dev-runtime-form-order-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>format</code> is not content negotiation
         and must not become it. It reads no quality values, does not
         take the field's first type, compares the field as it came --
@@ -1849,7 +1883,7 @@ Content-Length: 447
         Patient/<wbr>p1?_format=nonsense</code> among them.</p>
 </section>
 <section id="dev-runtime-files-reach" class="section">
-<h3 class="title"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</h3>
+<h3 class="title"><span class="label">7.12.15. </span>The web root hands out a file with a known ending below the root, and nothing else</h3>
 <p class="para"><span id="dev-runtime-files-reach-indexterm-1" class="indexterm"></span><code class="function">send_file</code> refuses before it touches the
         file system: a name whose ending
         <code class="function">file_media_type</code> does not know, and a path

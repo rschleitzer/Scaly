@@ -224,7 +224,8 @@
               (<code class="literal">W<span class="nb">/"</span>3"</code> oder die Nummer allein) geschieht das
               nur, wenn die genannte Version die aktuelle ist; sonst 409,
               <samp class="computeroutput">Version conflict</samp>
-              (Versionskonflikt).</td>
+              (Versionskonflikt), oder 412, wenn es die Ressource nicht
+              gibt.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">DELETE <var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
 <td class="entry">löscht die Ressource (204); 404, wenn sie nicht da
@@ -302,10 +303,13 @@
           nach einer, die es nie gab.)</p>
 </li>
 <li class="listitem"><p class="para">Ein <code class="literal">ifMatch</code> wird an der Ressource geprüft,
-          die da ist. Ist keine da, legt der Eintrag die Ressource an; ein
-          <code class="literal">PUT</code>, das für sich allein gesendet wird, wird in
-          diesem Fall abgelehnt
-          (<a class="xref" href="user-rest.html#user-rest-if-match">Abschnitt 2.4.1</a>).</p>
+          die da ist. Ist keine da, scheitert der Eintrag mit 412 und legt
+          nichts an, wie ein <code class="literal">PUT</code>, das für sich allein
+          gesendet wird (<a class="xref" href="user-rest.html#user-rest-if-match">Abschnitt 2.4.1</a>):
+          <samp class="computeroutput">If<span class="nb">-M</span>atch names version 3, but there is no
+          Patient/<wbr>nobody</samp> (If-Match nennt Version 3, aber
+          es gibt keinen Patient/nobody). Eine Transaktion mit einem
+          solchen Eintrag wird als Ganzes abgelehnt.</p>
 </li>
 <li class="listitem"><p class="para"><span id="user-bundles-entry-indexterm-3" class="indexterm"></span>Eine
           Suche in einem Eintrag findet, was dieselbe Suche findet, wenn sie

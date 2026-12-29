@@ -281,8 +281,9 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-store-fault"><span class="label">7.12.13. </span>An error of the driver is not the client's</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.14. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.15. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Which Tests Hold It</a></li>
@@ -313,24 +314,25 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>What Must Hold</a><ol>
 <li class="section"><a href="dev-interactions.html#dev-interactions-address"><span class="label">8.10.1. </span>A write stores the resource its address names</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-rollback"><span class="label">8.10.2. </span>A rollback leaves a trace: an only version is not undone</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.3. </span>What a client stored is sent to a browser as a stranger's</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.4. </span>The words of a refusal are the C# server's, and each handler has its own for the same failure</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.5. </span>The class is asked in the document's order and writes the document as it goes; the rules are asked in the model's</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.6. </span>The look before a transaction is not the validator, and does not become it</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.7. </span>Every call of the repository an entry makes is given the Bundle's scope</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.8. </span>An entry's answer begins with its status, and two readers count on the place</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.9. </span>An entry stores what the single request would store, in the place it stands</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.10. </span>A patch writes the whole document anew in .NET's text, and compares texts</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.11. </span>What a patch leaves is stored unchecked</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.12. </span>A patch writes against the version it read, and reads If-Match its own way</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.13. </span>A new write or a new listing asks whether the type has a history</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.14. </span>Where a Binary's bytes lie is asked while the server runs, and the raw answer does not depend on it</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.15. </span>The history of the server is ordered by a copy of .NET's sort, and that copy is not replaced by a better one</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>An address in an answer is made of the server's own route, never of a path written down</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>What the server says it can do is written by the generator, in the C# server's bytes</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>A route that destroys data keeps its path, and the one with a secret is silent without it</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>An address that changes data answers to POST alone</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unfound"><span class="label">8.10.3. </span>A conditional update never touches what its search did not find</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.4. </span>What a client stored is sent to a browser as a stranger's</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.5. </span>The words of a refusal are the C# server's, and each handler has its own for the same failure</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.6. </span>The class is asked in the document's order and writes the document as it goes; the rules are asked in the model's</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.7. </span>The look before a transaction is not the validator, and does not become it</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.8. </span>Every call of the repository an entry makes is given the Bundle's scope</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.9. </span>An entry's answer begins with its status, and two readers count on the place</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.10. </span>An entry stores what the single request would store, in the place it stands</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.11. </span>A patch writes the whole document anew in .NET's text, and compares texts</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.12. </span>What a patch leaves is stored unchecked</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.13. </span>A patch writes against the version it read, and reads If-Match its own way</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.14. </span>A new write or a new listing asks whether the type has a history</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.15. </span>Where a Binary's bytes lie is asked while the server runs, and the raw answer does not depend on it</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.16. </span>The history of the server is ordered by a copy of .NET's sort, and that copy is not replaced by a better one</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.17. </span>An address in an answer is made of the server's own route, never of a path written down</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.18. </span>What the server says it can do is written by the generator, in the C# server's bytes</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.19. </span>A route that destroys data keeps its path, and the one with a secret is silent without it</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.20. </span>An address that changes data answers to POST alone</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.21. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>The Scripts That Hold It</a></li>
@@ -402,16 +404,17 @@
 <li class="section"><a href="dev-search.html#dev-search-groups"><span class="label">10.14.3. </span>The alternatives of a condition are written in groups: no request ends the process</a></li>
 <li class="section"><a href="dev-search.html#dev-search-rows-same"><span class="label">10.14.4. </span>A resource leaves the rows the C# server leaves, in its order</a></li>
 <li class="section"><a href="dev-search.html#dev-search-shape-routine"><span class="label">10.14.5. </span>A shape the generator writes has its case in search_rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.6. </span>A reference is read by its last parts in three places alike</a></li>
-<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.7. </span>A date is one span, at a write and in a query</a></li>
-<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.8. </span>A value of a request is a parameter of the statement, numbered as it was added</a></li>
-<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.9. </span>What is refused is refused with the same status and the same words</a></li>
-<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.10. </span>The order of a page is whole: the id is its last key</a></li>
-<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.11. </span>Count and page are of resources, not of joined rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.12. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</a></li>
-<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.13. </span>The builder writes only SQL that the two renderings know</a></li>
-<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.14. </span>The links of a page lead to the same search, encoded one way</a></li>
-<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.15. </span>A search inside a search sees ten thousand resources</a></li>
+<li class="section"><a href="dev-search.html#dev-search-one-or-list"><span class="label">10.14.6. </span>An element on the way to a value may be one or a list</a></li>
+<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.7. </span>A reference is read by its last parts in three places alike</a></li>
+<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.8. </span>A date is one span, at a write and in a query</a></li>
+<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.9. </span>A value of a request is a parameter of the statement, numbered as it was added</a></li>
+<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.10. </span>What is refused is refused with the same status and the same words</a></li>
+<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.11. </span>The order of a page is whole: the id is its last key</a></li>
+<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.12. </span>Count and page are of resources, not of joined rows</a></li>
+<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.13. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</a></li>
+<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.14. </span>The builder writes only SQL that the two renderings know</a></li>
+<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.15. </span>The links of a page lead to the same search, encoded one way</a></li>
+<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.16. </span>A search inside a search sees ten thousand resources</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>What Holds Search</a></li>

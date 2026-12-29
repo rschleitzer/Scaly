@@ -785,15 +785,24 @@ Content-Length: 273
 "code":"invalid",
 "diagnostics":"Resource ID in body (other) does not match the resource found (38ef176b-2f05-4857-8781-3a29201560fb)"}]}</pre>
 <p class="para">An <code class="literal">If<span class="nb">-M</span>atch</code> is held against the version of
-        the resource found, as in an update; when the search finds
-        nothing, it is not looked at.</p>
-<p class="para">When the search finds nothing, the resource is created: under
+        the resource found, as in an update. When it names a version and
+        the search finds nothing, nothing is created:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -H <span class="s">'If-Match: W/"2"'</span> -d \
+  <span class="s">'{"resourceType":"Patient","gender":"female"}'</span> \
+  <span class="s">"$BASE/Patient?identifier=urn:example:mrn|00000"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 412 Unknown
+...
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"conflict",
+"diagnostics":"If-Match names version 2, but no Patient matches the search"}]}</pre>
+<p class="para">Without such a version, a search that finds nothing creates the
+        resource: under
         the id the body names, when it names one, else under a new
         UUID. (An id that does not have the form the id of an update has
         is refused here with status 400 and <code class="literal">Invalid resource ID
-        format</code>. An id a resource of the type has already is
-        answered with status 503, though nothing ails the database, and
-        nothing is written.) Both are answered with status 201 and a
+        format</code>.) Both are answered with status 201 and a
         <code class="literal">Location</code>:</p>
 <pre class="programlisting">
 <code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"seven",</span>
@@ -805,6 +814,16 @@ Date: Tue, 29 Dec 2026 12:26:54 GMT
 Location: http://localhost:5830/fire/Patient/seven/_history/1
 ETag: W/"1"
 ...</pre>
+<p class="para">A body that names the id of a resource that is there, where
+        the search found nothing, asks for two things at once: that
+        resource is not the one searched for, and its id is not free. It
+        is refused, and the resource stays as it is:</p>
+<pre class="screen">
+HTTP/1.1 409 Unknown
+...
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"conflict",
+"diagnostics":"Patient/seven is there, but does not match the search"}]}</pre>
 <p class="para">More than one match is refused, and so is a
         <code class="literal">PUT</code> to the type without a query string:</p>
 <pre class="screen">
@@ -1052,16 +1071,17 @@ Content-Length: 149
         400. A criterion that fewer meet is needed. For a composite
         parameter it is the resources of its code that count, those the
         other criteria leave.</p>
-<p class="para">A conditional delete is refused, too, by a
-        <code class="literal">:not</code> whose value no resource of the type has:
+<p class="para">A conditional delete and a conditional update are refused, too,
+        by a <code class="literal">:not</code> whose value no resource of the type has:
         <samp class="computeroutput">Criterion 'status:not' cannot be applied: nothing
         has the value it excludes</samp>. Such a
         <code class="literal">:not</code> holds for every resource, and a value with
         a slip in it looks like the right one. The rule also meets a
         delete that is meant as it stands: of the Tasks that are not
-        completed, while no Task is completed. Delete by what the
+        completed, while no Task is completed. Name what the
         resources are, or see to it that the value to be excluded is
-        there. A conditional create and update are not asked this.</p>
+        there. A conditional create is not asked this: what it finds it
+        leaves as it is.</p>
 <p class="para">What a search refuses itself -- a parameter the type does not
         have, a <code class="literal">_lastUpdated</code> that is no date -- keeps
         the search's words (<code class="literal">Unknown search parameter:

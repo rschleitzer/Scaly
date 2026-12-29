@@ -972,7 +972,7 @@ client: csharp ended in order on SIGTERM</pre>
 <td class="entry">ein bedingtes Löschen für jede Zeile der Tabelle <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>: der Status, wie viele Ressourcen übrig sind, der Wortlaut einer Ablehnung</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>writes.sh</code></td>
-<td class="entry">eine übernommene Version und ein PUT in einem Bundle haben den Typ und die ID, die ihre Adresse nennt; der Rollback einer einzigen Version wird abgelehnt</td>
+<td class="entry">eine übernommene Version und ein PUT in einem Bundle haben den Typ und die ID, die ihre Adresse nennt; der Rollback einer einzigen Version wird abgelehnt; ein Schreibvorgang, der eine Version nennt, legt nichts an, wo keine ist, und ein bedingtes Aktualisieren lässt unangetastet, was seine Suche nicht gefunden hat</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
 <td class="entry">eine fehlerhafte Anfrage wird abgelehnt und der Fehler genannt, mit 400 und nicht mit 500 oder 503; die Links eines Bundles führen zu dem, was sie nennen; ein Wert einer Suche steht für sich selbst; ein Schreibvorgang, der eine andere Version verlangt oder den Typ einer Ressource ändern würde, wird nicht ausgeführt</td>
@@ -998,6 +998,9 @@ client: csharp ended in order on SIGTERM</pre>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>binary.sh</code></td>
 <td class="entry">ein Binary, das als seine Bytes gelesen wird, geht so hinaus, wie es hereingekommen ist, mit den Kopfzeilen, die einen Browser davon abhalten, es auszuführen</td>
 </tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code></td>
+<td class="entry">jeder Suchparameter jedes Typs findet eine Ressource, die hat, wonach er fragt, außer denen, die mit einem Grund in <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code> stehen; ein Typ, oder ein Typ und ein Parameter, hinter dem Namen des Skripts beschränkt die Prüfung darauf (<a class="xref" href="dev-search.html#dev-search-one-or-list">Abschnitt 10.14.6</a>)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1011,7 +1014,7 @@ client: csharp ended in order on SIGTERM</pre>
 alive: passed -- 4 checks
 admin: passed -- 217 checks
 origin: passed -- 112 checks
-writes: passed -- 43 checks
+writes: passed -- 74 checks
 checks: passed -- 4 scripts</pre>
 <p class="para">Eine Prüfung, die fehlschlägt, meldet jede Abweichung in einer
       eigenen Zeile und macht weiter, und der Lauf endet mit Status 1.
@@ -1021,7 +1024,7 @@ checks: passed -- 4 scripts</pre>
 <pre class="screen">
 writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
 ...
-writes: FAILED -- 32 of 43 checks
+writes: FAILED -- 53 of 74 checks
 checks: FAILED -- 1 of 1 scripts</pre>
 <p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Vier
       Variablen bestimmen, was geprüft wird. <code class="envar">FIRE_SERVER</code>
@@ -1110,7 +1113,15 @@ finish</code></pre>
         liegen. Ein neuer Fall eines Kriteriums ist eine Zeile in
         <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>, mit Tabulatoren
         zwischen der Anfrage, dem Status, der Anzahl der übrigen
-        Ressourcen und dem Wortlaut der Ablehnung.</p>
+        Ressourcen und dem Wortlaut der Ablehnung. Eine Zeile in
+        <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code> nennt einen Typ,
+        einen Parameter mit der Nummer seines Pfads und die Frage, die
+        nicht beantwortet wird (<code class="literal">*</code> für alle), unter einem Kommentar mit dem Grund. Sie
+        wird herausgenommen, wenn der Server die Frage beantwortet, sonst
+        schlägt die Prüfung fehl.
+        <b class="command">tools/<wbr>checks/<wbr>parameters.s<span class="nb">h r</span>ows</b> mit den Namen
+        zweier Datenbanken vergleicht die Zeilen ihrer
+        Suchtabellen.</p>
 </section>
 <section id="dev-testing-pages" class="section">
 <h3 class="title"><span class="label">3.6.2. </span>Die Skripte des Web-Verzeichnisses: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></h3>

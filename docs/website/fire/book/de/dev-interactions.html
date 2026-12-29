@@ -55,24 +55,25 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-interactions.html#dev-interactions-address"><span class="label">8.10.1. </span>Ein Schreibvorgang speichert die Ressource, die seine Adresse nennt</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-rollback"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unfound"><span class="label">8.10.3. </span>Ein bedingtes Aktualisieren rührt nie an, was seine Suche nicht gefunden hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.4. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.5. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.6. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.7. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.8. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.9. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.10. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.11. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.12. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.13. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.14. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.15. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.16. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.17. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.18. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.19. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.20. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.21. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
@@ -579,7 +580,7 @@
               Ressource mit dieser ID (200) oder wird unter ihr angelegt
               (201). <code class="literal">ifMatch</code> nennt die erwartete Version;
               eine falsche ergibt 409, und wenn es keine Ressource mit dieser
-              ID gibt, wird die Angabe nicht beachtet</td>
+              ID gibt, ist es 412, und nichts wird angelegt</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">DELETE</code></td>
 <td class="entry">Die Adresse muss eine ID haben; 204, oder 404, wenn es keine
@@ -791,7 +792,7 @@
       (Versionskonflikt, die aktuelle Version ist) und die Nummer. Das ist ein
       anderer Leser als <code class="function">version_of</code>, den eine
       Aktualisierung benutzt und der auch eine bloße Zahl annimmt
-      (<a class="xref" href="dev-interactions.html#dev-interactions-patch-version">Abschnitt 8.10.12</a>).</p>
+      (<a class="xref" href="dev-interactions.html#dev-interactions-patch-version">Abschnitt 8.10.13</a>).</p>
 <p class="para">Nach dem Schreiben ist die Antwort dieselbe wie bei einer
       Aktualisierung:
       <code class="function">version_<wbr>fields</code> gibt <code class="literal">ETag</code> und
@@ -829,7 +830,7 @@
             darin war. Ein Text, der kein base64 ist, kann nicht gespeichert
             werden: Der Schreibvorgang endet mit
             <code class="constant">UNREADABLE</code>, und jeder Handler beantwortet das
-            auf seine Weise (<a class="xref" href="dev-interactions.html#dev-interactions-words">Abschnitt 8.10.4</a>). Bei
+            auf seine Weise (<a class="xref" href="dev-interactions.html#dev-interactions-words">Abschnitt 8.10.5</a>). Bei
             SQLite und SQL Server bleiben die Daten im Inhalt, wie sie gesendet
             wurden, und werden beim Schreiben nicht dekodiert. Die Tabelle und
             die Anweisungen stehen in <a class="xref" href="dev-storage.html">Kapitel 9</a>.</p>
@@ -926,7 +927,7 @@ hello</pre>
       <code class="literal">PUT</code> und <code class="literal">200</code>.</p>
 <p class="para">Eines sieht in dieser Datei wie ein Fehler aus und bleibt mit Absicht:
       Die Sortierung ist die Kopie einer Sortierung, die nicht stabil ist
-      (<a class="xref" href="dev-interactions.html#dev-interactions-history-sort">Abschnitt 8.10.15</a>). Und eines folgt
+      (<a class="xref" href="dev-interactions.html#dev-interactions-history-sort">Abschnitt 8.10.16</a>). Und eines folgt
       daraus, wie die Antwort zusammengesetzt wird: Jede Anfrage liest bis zu
       zehntausend Zeilen jedes Typs samt ihrem Inhalt, um zwanzig zu
       senden.</p>
@@ -1006,7 +1007,7 @@ hello</pre>
       <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code> ein: den
       Handler für <code class="literal">POST</code> und
       <code class="function">post_only</code>, die Ablehnung, für jede andere
-      Methode (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>).</p>
+      Methode (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.20</a>).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 37%"><col style="width: 21%"><col style="width: 42%"></colgroup>
@@ -1169,7 +1170,7 @@ hello</pre>
         mit dem eine Version durch <code class="literal">PUT</code> an
         <code class="literal">Patient/<wbr>_history<span class="nb">/x</span></code> übernommen wird, ruft
         <code class="function">acceptable</code> nicht auf
-        (<a class="xref" href="dev-interactions.html#dev-interactions-patch-unchecked">Abschnitt 8.10.11</a>), lässt aber nur
+        (<a class="xref" href="dev-interactions.html#dev-interactions-patch-unchecked">Abschnitt 8.10.12</a>), lässt aber nur
         das weg: Es prüft die Form der ID, den Typ und die ID, und jede
         Ablehnung hat Status 400. Und <code class="function">put_entry</code> prüft
         dasselbe bei einem <code class="literal">PUT</code> in einem Batch und in
@@ -1221,8 +1222,39 @@ hello</pre>
         Ressource und ihre Historie danach und den Rollback einer zweiten
         Version, nach dem die erste wieder die einzige ist.</p>
 </section>
+<section id="dev-interactions-unfound" class="section">
+<h3 class="title"><span class="label">8.10.3. </span>Ein bedingtes Aktualisieren rührt nie an, was seine Suche nicht gefunden hat</h3>
+<p class="para"><span id="dev-interactions-unfound-indexterm-1" class="indexterm"></span><span id="dev-interactions-unfound-indexterm-2" class="indexterm"></span>Ein
+        bedingtes Aktualisieren sagt mit seinen Kriterien, um welche
+        Ressource es geht. Ein einziger Treffer wird ersetzt; ohne einen
+        legt <code class="function">resource_<wbr>put_<wbr>conditional</code> eine Ressource
+        an, und zweierlei, was ein Client gesagt haben kann, verbietet das.
+        Ein <code class="literal">If<span class="nb">-M</span>atch</code>, das eine Version nennt, sagt, dass
+        etwas da ist: Ist nichts gefunden, ergibt das Status 412. Eine ID
+        im Rumpf kann die einer Ressource sein, die die Kriterien
+        ausgelassen haben: Sie zu überschreiben hieße ersetzen, was der
+        Client nicht verlangt hat, und unter ihr anzulegen ist unmöglich;
+        das ergibt also Status 409, und die Ressource bleibt. Die
+        Reihenfolge ist die der Antworten: die Kriterien, mehr als ein
+        Treffer, die Version, die Form der ID, die vergebene ID. Eine ID,
+        deren Ressource gelöscht wurde, ist frei.
+        <code class="function">put_entry</code> prüft das Erste von beiden für den
+        Eintrag eines Bundles, dessen Adresse eine ID ist.</p>
+<p class="para">Die Kriterien selbst müssen die Ressource gefunden haben, und
+        nicht einfach alles: Ein <code class="literal">:not</code>, das nichts
+        ausschließt, wird beim Aktualisieren wie beim Löschen abgelehnt
+        (<a class="xref" href="dev-search.html#dev-search-strict">Abschnitt 10.14.2</a>). Eine neue Interaktion, die
+        überschreibt, was eine Suche findet, prüft all das. Ein Typ ohne
+        Historie hat keine Versionen, nach denen sich fragen ließe, und ein
+        <code class="literal">If<span class="nb">-M</span>atch</code> ohne eine Zahl fragt nach keiner. Das
+        sichert <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: Das Skript
+        sieht nach jeder Ablehnung nach, dass nichts angelegt wurde und
+        dass die andere Ressource ist, wie sie war. Für beide Server
+        sichern es die Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>.</p>
+</section>
 <section id="dev-interactions-raw" class="section">
-<h3 class="title"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</h3>
+<h3 class="title"><span class="label">8.10.4. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</h3>
 <p class="para"><span id="dev-interactions-raw-indexterm-1" class="indexterm"></span>Die
         Seiten des Servers und die Bytes eines Binarys haben denselben
         Ursprung. Eine gespeicherte Seite, deren Skripte dort liefen, könnte
@@ -1239,7 +1271,7 @@ hello</pre>
         Zeichen außerhalb von ASCII darin und die Antworten in XML.</p>
 </section>
 <section id="dev-interactions-words" class="section">
-<h3 class="title"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</h3>
+<h3 class="title"><span class="label">8.10.5. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</h3>
 <p class="para"><span id="dev-interactions-words-indexterm-1" class="indexterm"></span>Jeder
         Diagnosetext in diesen Modulen, jeder Code eines Issues und jeder
         Status ist der, mit dem der C#-Server dieselbe Anfrage beantwortet;
@@ -1253,12 +1285,10 @@ hello</pre>
         (Füllzeichen) abgelehnt. Aus demselben Grund wird derselbe Fehler
         von Stelle zu Stelle verschieden beantwortet.
         <code class="constant">UNREADABLE</code> ergibt Status 400 mit dem Code
-        <code class="literal">invalid</code> beim Anlegen, beim Aktualisieren und bei
-        einem Patch, Status 400 in einem Eintrag eines Bundles, Status 500 mit
-        dem Code <code class="literal">exception</code> bei einer übernommenen Version
-        und Status 500 mit <code class="literal">An unexpected internal error
-        occurred.</code> (ein unerwarteter interner Fehler ist
-        aufgetreten) beim bedingten Aktualisieren. Ein Eintrag eines Bundles
+        <code class="literal">invalid</code> beim Anlegen, beim Aktualisieren, ob
+        bedingt oder nicht, und bei einem Patch, Status 400 in einem Eintrag
+        eines Bundles und Status 500 mit dem Code
+        <code class="literal">exception</code> bei einer übernommenen Version. Ein Eintrag eines Bundles
         meldet <code class="literal">Entry missing request</code> (dem Eintrag fehlt
         die Anfrage), die Vorprüfung einer Transaktion <code class="literal">Bundle entry
         missing request</code>. Eine Änderung, die das vereinheitlicht
@@ -1273,7 +1303,7 @@ hello</pre>
         werden.</p>
 </section>
 <section id="dev-interactions-document-order" class="section">
-<h3 class="title"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</h3>
+<h3 class="title"><span class="label">8.10.6. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</h3>
 <p class="para"><span id="dev-interactions-document-order-indexterm-1" class="indexterm"></span>Die
         beiden Teile des Validators gehen in verschiedener Reihenfolge vor,
         und keiner darf die des anderen übernehmen.
@@ -1300,7 +1330,7 @@ hello</pre>
         verletzt Regeln in mehreren Tiefen.</p>
 </section>
 <section id="dev-interactions-first-look" class="section">
-<h3 class="title"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</h3>
+<h3 class="title"><span class="label">8.10.7. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</h3>
 <p class="para"><span id="dev-interactions-first-look-indexterm-1" class="indexterm"></span><code class="function">transaction_<wbr>entry_<wbr>valid</code>
         verlangt von einem Eintrag wenig, darunter etwas, das fehl am Platz
         scheint: Ein Member <code class="literal">active</code> muss ein boolescher
@@ -1327,7 +1357,7 @@ hello</pre>
         <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>).</p>
 </section>
 <section id="dev-interactions-scope" class="section">
-<h3 class="title"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</h3>
+<h3 class="title"><span class="label">8.10.8. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</h3>
 <p class="para"><span id="dev-interactions-scope-indexterm-1" class="indexterm"></span><span id="dev-interactions-scope-indexterm-2" class="indexterm"></span>Von
         der Transaktion eines Bundles weiß das Repository nicht von selbst.
         <code class="function">bundle_post</code> hat den <code class="varname">scope</code>
@@ -1358,7 +1388,7 @@ hello</pre>
         verglichen werden.</p>
 </section>
 <section id="dev-interactions-entry-shape" class="section">
-<h3 class="title"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</h3>
+<h3 class="title"><span class="label">8.10.9. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</h3>
 <p class="para"><span id="dev-interactions-entry-shape-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>entry</code>
         schreibt <code class="literal">{"response":{"status":"</code> und dann den
         Status. Das sind 23 Bytes, und an dieser Stelle wird der Status
@@ -1379,7 +1409,7 @@ hello</pre>
         <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>.</p>
 </section>
 <section id="dev-interactions-bundle-bytes" class="section">
-<h3 class="title"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</h3>
+<h3 class="title"><span class="label">8.10.10. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</h3>
 <p class="para">Nichts in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Bundle<wbr>.scaly</code>
         ändert eine Ressource, bevor sie gespeichert wird, oder verschiebt
         einen Eintrag: Keine Referenz wird umgeschrieben, keine Reihenfolge
@@ -1396,7 +1426,7 @@ hello</pre>
         vierte Eintrag liest dort, was der erste geschrieben hat.</p>
 </section>
 <section id="dev-interactions-patch-text" class="section">
-<h3 class="title"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</h3>
+<h3 class="title"><span class="label">8.10.11. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</h3>
 <p class="para"><span id="dev-interactions-patch-text-indexterm-1" class="indexterm"></span>Das
         Ergebnis eines Patches wird gespeichert, also muss es aus den Bytes
         bestehen, die der C#-Server für denselben Patch speichert. Deshalb
@@ -1419,7 +1449,7 @@ hello</pre>
         Leseanfragen und Historien, die dort auf sie folgen.</p>
 </section>
 <section id="dev-interactions-patch-unchecked" class="section">
-<h3 class="title"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</h3>
+<h3 class="title"><span class="label">8.10.12. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</h3>
 <p class="para">Es liegt nahe, <code class="function">acceptable</code> auf das Ergebnis
         eines Patches anzuwenden. Warum das nicht geschieht, sagt der Kopf
         von <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Patch<wbr>.scaly</code>: Der
@@ -1446,7 +1476,7 @@ hello</pre>
         Ressource, die der Validator ablehnen würde.</p>
 </section>
 <section id="dev-interactions-patch-version" class="section">
-<h3 class="title"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</h3>
+<h3 class="title"><span class="label">8.10.13. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</h3>
 <p class="para"><span id="dev-interactions-patch-version-indexterm-1" class="indexterm"></span>Zwischen
         dem Lesen und dem Schreiben eines Patches kann eine andere Anfrage
         die Ressource schreiben. <code class="function">resource_<wbr>patch</code> hält
@@ -1477,7 +1507,7 @@ hello</pre>
         sendet zwei Schreibvorgänge gleichzeitig.</p>
 </section>
 <section id="dev-interactions-versioned-asked" class="section">
-<h3 class="title"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</h3>
+<h3 class="title"><span class="label">8.10.14. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</h3>
 <p class="para"><span id="dev-interactions-versioned-asked-indexterm-1" class="indexterm"></span>In
         dem Modell, aus dem der Server gewöhnlich gebaut wird, steht nirgends
         <code class="tag">history</code><code class="literal">="false"</code>.
@@ -1503,7 +1533,7 @@ hello</pre>
         Antworten und Zeilen werden verglichen.</p>
 </section>
 <section id="dev-interactions-binary-asked" class="section">
-<h3 class="title"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</h3>
+<h3 class="title"><span class="label">8.10.15. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</h3>
 <p class="para"><span id="dev-interactions-binary-asked-indexterm-1" class="indexterm"></span>Ein
         einziges Programm bedient drei Datenbanken, und nur bei PostgreSQL
         hat ein Binary eine Tabelle für seine Bytes. Deshalb fragt
@@ -1530,7 +1560,7 @@ hello</pre>
         gespeichert wird.</p>
 </section>
 <section id="dev-interactions-history-sort" class="section">
-<h3 class="title"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</h3>
+<h3 class="title"><span class="label">8.10.16. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</h3>
 <p class="para"><span id="dev-interactions-history-sort-indexterm-1" class="indexterm"></span><span id="dev-interactions-history-sort-indexterm-2" class="indexterm"></span>Zeilen
         mit demselben Zeitpunkt sind in dieser Liste häufig: Eine Löschmarke
         hat die Zeit der Version, die durch die Löschung endete. In welcher
@@ -1558,7 +1588,7 @@ hello</pre>
         <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>.</p>
 </section>
 <section id="dev-interactions-history-fhir" class="section">
-<h3 class="title"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</h3>
+<h3 class="title"><span class="label">8.10.17. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</h3>
 <p class="para"><span id="dev-interactions-history-fhir-indexterm-1" class="indexterm"></span>Die
         Route, unter der der Server antwortet, ist die des Modells:
         <code class="function">model_<wbr>route</code>. <code class="function">system_<wbr>history</code>
@@ -1578,7 +1608,7 @@ hello</pre>
         <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>.</p>
 </section>
 <section id="dev-interactions-capability" class="section">
-<h3 class="title"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</h3>
+<h3 class="title"><span class="label">8.10.18. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</h3>
 <p class="para"><span id="dev-interactions-capability-indexterm-1" class="indexterm"></span>Das
         Laufzeitsystem kann dem CapabilityStatement nichts hinzufügen: Es
         sendet einen Text. Eine Route, die im Laufzeitsystem hinzukommt,
@@ -1598,7 +1628,7 @@ hello</pre>
         <code class="filename">tools/<wbr>variant-<wbr>test.sh</code>.</p>
 </section>
 <section id="dev-interactions-admin-open" class="section">
-<h3 class="title"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</h3>
+<h3 class="title"><span class="label">8.10.19. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</h3>
 <p class="para"><span id="dev-interactions-admin-open-indexterm-1" class="indexterm"></span>Der
         Kopf von <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Admin<wbr>.scaly</code>
         sagt, dass seine Routen die von upstream sind, und sie werden wie
@@ -1626,7 +1656,7 @@ hello</pre>
         geladen werden.</p>
 </section>
 <section id="dev-interactions-post-alone" class="section">
-<h3 class="title"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</h3>
+<h3 class="title"><span class="label">8.10.20. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</h3>
 <p class="para"><span id="dev-interactions-post-alone-indexterm-1" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-2" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-3" class="indexterm"></span>Ein
         GET sendet alles, was nur etwas ansehen will: ein Link, dem jemand
         folgt, ein Browser, der im Voraus holt, eine Vorschau, ein Crawler,
@@ -1670,7 +1700,7 @@ hello</pre>
         <code class="literal">DELETE</code> an sie.</p>
 </section>
 <section id="dev-interactions-seed-put" class="section">
-<h3 class="title"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</h3>
+<h3 class="title"><span class="label">8.10.21. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</h3>
 <p class="para"><span id="dev-interactions-seed-put-indexterm-1" class="indexterm"></span><code class="function">seed_load</code>
         hat keinen eigenen Weg in die Datenbank. Es ruft
         <code class="function">searchset_<wbr>entry</code> auf. Eine Ressource der
@@ -1748,8 +1778,9 @@ hello</pre>
             <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>: das bedingte
             Anlegen und die Suche in einem Eintrag eines Bundles.
             <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: die übernommene
-            Version, das <code class="literal">PUT</code> eines Eintrags, der
-            Rollback. <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>: die
+            Version, das <code class="literal">PUT</code> eines Eintrags, ein
+            bedingtes Aktualisieren und eine genannte Version, wo nichts da
+            ist, der Rollback. <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>: die
             Methoden der Wartungsrouten.
             <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: die rohe
             Antwort eines Binarys.

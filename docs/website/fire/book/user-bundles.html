@@ -215,7 +215,8 @@
               <code class="literal">request<wbr>.ifMatch</code>
               (<code class="literal">W<span class="nb">/"</span>3"</code>, or the number alone) only when
               the current version is the one named; else 409,
-              <samp class="computeroutput">Version conflict</samp>.</td>
+              <samp class="computeroutput">Version conflict</samp>, or 412
+              when there is no such resource.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">DELETE <var class="replaceable">Type</var>/<var class="replaceable">id</var></code></td>
 <td class="entry">deletes the resource (204); 404 when it is not
@@ -288,9 +289,12 @@
           never was.)</p>
 </li>
 <li class="listitem"><p class="para">An <code class="literal">ifMatch</code> is held against the resource
-          that is there. Where there is none, the entry creates the
-          resource; a <code class="literal">PUT</code> sent by itself is refused
-          then (<a class="xref" href="user-rest.html#user-rest-if-match">Section 2.4.1</a>).</p>
+          that is there. Where there is none, the entry fails with 412 and
+          creates nothing, as a <code class="literal">PUT</code> sent by itself
+          does (<a class="xref" href="user-rest.html#user-rest-if-match">Section 2.4.1</a>):
+          <samp class="computeroutput">If<span class="nb">-M</span>atch names version 3, but there is no
+          Patient/<wbr>nobody</samp>. A transaction with such an
+          entry is refused as a whole.</p>
 </li>
 <li class="listitem"><p class="para"><span id="user-bundles-entry-indexterm-3" class="indexterm"></span>A
           search in an entry finds what the same search finds when it is

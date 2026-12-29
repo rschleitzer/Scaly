@@ -656,7 +656,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">409<span id="user-overview-errors-indexterm-5" class="indexterm"></span></td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">the version <code class="literal">If<span class="nb">-M</span>atch</code> names is not the current one; or the only version of a resource is to be rolled back, or a search table made that is there and has rows (<a class="xref" href="user-databases.html">Chapter 6</a>)</td>
+<td class="entry">the version <code class="literal">If<span class="nb">-M</span>atch</code> names is not the current one; or the only version of a resource is to be rolled back, or a search table made that is there and has rows (<a class="xref" href="user-databases.html">Chapter 6</a>); or a conditional update finds nothing and its body names a resource that is there</td>
 </tr>
 <tr class="row"><td class="entry">410<span id="user-overview-errors-indexterm-6" class="indexterm"></span></td>
 <td class="entry"><code class="literal">deleted</code></td>
@@ -664,7 +664,7 @@ Content-Length: 239
 </tr>
 <tr class="row"><td class="entry">412<span id="user-overview-errors-indexterm-7" class="indexterm"></span></td>
 <td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code>, <code class="literal">conflict</code></td>
-<td class="entry">a conditional create or update whose search finds more than one resource; <code class="literal">conflict</code>: an update with <code class="literal">If<span class="nb">-M</span>atch</code> to an id that is not there</td>
+<td class="entry">a conditional create or update whose search finds more than one resource; <code class="literal">conflict</code>: an update with <code class="literal">If<span class="nb">-M</span>atch</code> to an id that is not there, or a conditional one whose search finds nothing</td>
 </tr>
 <tr class="row"><td class="entry">500<span id="user-overview-errors-indexterm-8" class="indexterm"></span></td>
 <td class="entry"><code class="literal">exception</code></td>

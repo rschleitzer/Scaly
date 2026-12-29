@@ -621,8 +621,12 @@ dazzle:I: maximum number of errors (200) reached; change with -E option</pre>
       <code class="function">search-<wbr>is-<wbr>served?</code> says which parameters the
       servers answer at all: those with a column or a table of one of
       the seven plain types, <code class="literal">_lastUpdated</code>, and of the
-      composites four, by their names. How a table is filled and asked
-      is <a class="xref" href="dev-search.html">Chapter 10</a>.</p>
+      composites four, by their names. <code class="function">search-<wbr>is<span class="nb">-c</span>ast?</code> and, for a date,
+      <code class="function">search-<wbr>is-<wbr>date<span class="nb">-l</span>ist?</code> say which searches are
+      read by walking their paths, among them most of those whose path goes
+      through other elements
+      (<a class="xref" href="dev-search.html#dev-search-one-or-list">Section 10.14.6</a>). How a table is filled
+      and asked is <a class="xref" href="dev-search.html">Chapter 10</a>.</p>
 <p class="para">Two things about what is written and not read. The components
       of a composite are in the model for all but a few of the composite
       parameters HL7 defines, and no generator reads them: the four composites that are

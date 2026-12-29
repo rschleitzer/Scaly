@@ -53,16 +53,17 @@
 <li class="section"><a href="dev-search.html#dev-search-groups"><span class="label">10.14.3. </span>The alternatives of a condition are written in groups: no request ends the process</a></li>
 <li class="section"><a href="dev-search.html#dev-search-rows-same"><span class="label">10.14.4. </span>A resource leaves the rows the C# server leaves, in its order</a></li>
 <li class="section"><a href="dev-search.html#dev-search-shape-routine"><span class="label">10.14.5. </span>A shape the generator writes has its case in search_rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.6. </span>A reference is read by its last parts in three places alike</a></li>
-<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.7. </span>A date is one span, at a write and in a query</a></li>
-<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.8. </span>A value of a request is a parameter of the statement, numbered as it was added</a></li>
-<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.9. </span>What is refused is refused with the same status and the same words</a></li>
-<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.10. </span>The order of a page is whole: the id is its last key</a></li>
-<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.11. </span>Count and page are of resources, not of joined rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.12. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</a></li>
-<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.13. </span>The builder writes only SQL that the two renderings know</a></li>
-<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.14. </span>The links of a page lead to the same search, encoded one way</a></li>
-<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.15. </span>A search inside a search sees ten thousand resources</a></li>
+<li class="section"><a href="dev-search.html#dev-search-one-or-list"><span class="label">10.14.6. </span>An element on the way to a value may be one or a list</a></li>
+<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.7. </span>A reference is read by its last parts in three places alike</a></li>
+<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.8. </span>A date is one span, at a write and in a query</a></li>
+<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.9. </span>A value of a request is a parameter of the statement, numbered as it was added</a></li>
+<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.10. </span>What is refused is refused with the same status and the same words</a></li>
+<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.11. </span>The order of a page is whole: the id is its last key</a></li>
+<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.12. </span>Count and page are of resources, not of joined rows</a></li>
+<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.13. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</a></li>
+<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.14. </span>The builder writes only SQL that the two renderings know</a></li>
+<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.15. </span>The links of a page lead to the same search, encoded one way</a></li>
+<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.16. </span>A search inside a search sees ten thousand resources</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>What Holds Search</a></li>
@@ -201,7 +202,7 @@ t search_identifier identifier identifier
 t search_phone telecom telecom phone
 d search_birthdate date birthDate
 r search_general_practitioner ref generalPractitioner
-r search_link refin link other</pre>
+r search_link reach link.other:r</pre>
 <p class="para">The first field is the kind of the table: <code class="literal">s</code>
       string, <code class="literal">t</code> token, <code class="literal">d</code> date,
       <code class="literal">r</code> reference, <code class="literal">n</code> number,
@@ -210,9 +211,9 @@ r search_link refin link other</pre>
       the way the value is read out of the resource, with the members to
       read behind it. <code class="literal">each name family</code> is "of every item
       of the array <code class="literal">name</code> its member
-      <code class="literal">family</code>"; <code class="literal">refin link other</code> is
-      "the reference <code class="literal">other</code> of every item of
-      <code class="literal">link</code>". The head of
+      <code class="literal">family</code>"; <code class="literal">reach link.other:r</code>
+      is "what the path <code class="literal">link.other</code> reaches, read as a
+      reference". The head of
       <code class="filename">codegen/<wbr>search.scm</code> lists every shape with its
       meaning. The generator chooses a shape with the predicates of the C#
       generator, whose files it reads
@@ -327,14 +328,16 @@ r search_link refin link other</pre>
       for a cell written piece by piece). A caller knows where a row ends
       from <code class="function">row_width</code>.</p>
 <p class="para">The routine is a dispatch on the shape. The simple shapes read a
-      member of the resource and are done; the shapes over an array
+      member of the resource and are done; the shapes over the items of a member
       (<code class="literal">names</code>, <code class="literal">each</code>,
       <code class="literal">identifier</code>, <code class="literal">telecom</code>,
-      <code class="literal">ccin</code>, <code class="literal">refin</code> and their kin)
-      share the loop at the end of the routine. Two shapes walk paths:
+      <code class="literal">concept</code> and their kin)
+      share the loop at the end of the routine, which takes a member that
+      is one value for a list of one (<code class="function">item_count</code>,
+      <code class="function">item_at</code>). Two shapes walk paths:
       <code class="literal">reach</code> (<code class="function">reached_rows</code>: a path
       like <code class="literal">component<wbr>.valueCodeableConcept</code>, arrays on
-      the way taken item by item, and a letter that says how the end is
+      the way taken item by item and single values as they are, and a letter that says how the end is
       read) and <code class="literal">quantity</code>
       (<code class="function">quantity_rows</code>). A shape the routine has no
       case for writes no row and says nothing.</p>
@@ -555,7 +558,7 @@ r search_link refin link other</pre>
       parameters</code>), and calls
       <code class="function">search_<wbr>matches</code> with <code class="varname">strict</code>
       set, which reads every pair as a criterion that must narrow the
-      search (<a class="xref" href="dev-search.html#dev-search-strict">Section 10.14.2</a>). For a delete it then
+      search (<a class="xref" href="dev-search.html#dev-search-strict">Section 10.14.2</a>). For a delete and an update it then
       asks whether anything has what a <code class="literal">:not</code> excludes.
       <code class="function">search_<wbr>matches</code> also takes the
       <code class="varname">scope</code> of a transaction: a search inside one, the
@@ -832,7 +835,7 @@ general-practitioner !</pre>
 </li>
 <li class="listitem"><p class="para"><code class="function">put_like_<wbr>escape</code>: whether a pattern
           is followed by <code class="literal">ESCAPE '\'</code>
-          (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.12</a>).</p>
+          (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.13</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">autocomplete_<wbr>column</code>: how a date is
           shown as a day.</p>
@@ -1030,7 +1033,7 @@ general-practitioner !</pre>
       <code class="literal">system|code</code> is compared by what it names (a bar
       alone names nothing and takes every value), everything else by its
       beginning without regard to case
-      (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.12</a>). The answer
+      (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.13</a>). The answer
       is a plain JSON array of strings, not a FHIR resource.</p>
 </section>
 <section id="dev-search-walk" class="section">
@@ -1170,7 +1173,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 <h3 class="title"><span class="label">10.14.2. </span>The criteria of a conditional interaction are read strictly: nothing is passed over</h3>
 <p class="para"><span id="dev-search-strict-indexterm-1" class="indexterm"></span><span id="dev-search-strict-indexterm-2" class="indexterm"></span><span id="dev-search-strict-indexterm-3" class="indexterm"></span>A search passes over what it finds nothing to do with: an
         empty value, a modifier without a case, a date that is none
-        (<a class="xref" href="dev-search.html#dev-search-refusals">Section 10.14.9</a>). What is passed over does
+        (<a class="xref" href="dev-search.html#dev-search-refusals">Section 10.14.10</a>). What is passed over does
         not narrow, and where the matches are deleted or replaced, a
         criterion that does not narrow stands for more than the client
         said. So with <code class="varname">strict</code> every pair must leave a
@@ -1268,7 +1271,8 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         resources match it</code>.
         <code class="filename">tools/<wbr>checks/<wbr>limits.sh</code> holds it for a chain
         and a reverse chain, and not for a composite.</p>
-<p class="para">One rule is the conditional delete's alone, and
+<p class="para">One rule is for the interactions that take away what they
+        find, the conditional delete and the conditional update, and
         <code class="function">conditional_<wbr>matches</code> has it. A
         <code class="literal">:not</code> whose value nothing has holds for every
         resource, and a value that only looks like a stored one is such a
@@ -1276,13 +1280,15 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         search each criterion of the request that ends in
         <code class="literal">:not</code> is searched for once by itself and without
         the <code class="literal">:not</code>, as an ordinary search. Where that
-        finds nothing, the delete is refused with <code class="literal">: nothing has
+        finds nothing, the request is refused with <code class="literal">: nothing has
         the value it excludes</code> behind the usual words, and with
         the usual words alone where that search is refused itself or
         fails. The
         other criteria are not looked at in this, and a delete that is
         meant so is refused with the rest.
-        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code> holds it.</p>
+        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code> holds it for the
+        delete, <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> for the
+        update.</p>
 <p class="para">The ids of a reverse chain travel on as one value with commas
         between, so a stored reference <code class="literal">Patient<span class="nb">/a</span>,b</code>
         would name the Patients <code class="literal">a</code> and
@@ -1384,7 +1390,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 <p class="para"><span id="dev-search-shape-routine-indexterm-1" class="indexterm"></span>The generator and the runtime agree on the shapes by their
         names and on nothing else. <code class="function">search_rows</code> does
         not complain about a shape it does not know: the line falls
-        through to the loop over an array, no case matches, and the table
+        through to the loop over the items, no case matches, and the table
         stays empty for every resource. The server starts, writes and
         answers, and the parameter finds nothing. A shape added in
         <code class="filename">codegen/<wbr>search.scm</code> is therefore added in
@@ -1392,11 +1398,48 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         line in the list at the head of
         <code class="filename">codegen/<wbr>search.scm</code>. The comparison of the
         rows notices a missing case only for a type and a member one of
-        the files of <code class="filename">tools/<wbr>turns/<wbr>search/</code> has; no
-        test goes through all shapes of the model.</p>
+        the files of <code class="filename">tools/<wbr>turns/<wbr>search/</code> has;
+        <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code> notices it for
+        every parameter of the model.</p>
+</section>
+<section id="dev-search-one-or-list" class="section">
+<h3 class="title"><span class="label">10.14.6. </span>An element on the way to a value may be one or a list</h3>
+<p class="para"><span id="dev-search-one-or-list-indexterm-1" class="indexterm"></span><span id="dev-search-one-or-list-indexterm-2" class="indexterm"></span>A
+        path of the model names the members from the resource to the value
+        and does not say how many each may be: the
+        <code class="literal">link</code> of a Patient is a list, the
+        <code class="literal">medication</code> of a MedicationRequest one value. In
+        JSON the first is an array and the second is not. A routine that
+        asks for the items of a list and gets one value finds no item, so
+        the resource is stored and its table stays empty, and the
+        parameter finds nothing. In the C# server the same mistake throws,
+        and a resource that is right is refused. So nothing on the way is
+        taken for a list or for one value because it is so in the type at
+        hand: a string, token, reference or date parameter whose path has
+        more than one member has the shape <code class="literal">reach</code>, whose walk
+        takes both, but for the parts of a name and of an address and for
+        a contact point, which have shapes of their own; a shape that
+        loops asks <code class="function">item_count</code> and
+        <code class="function">item_at</code>, never the length of the array; and
+        the C# extractors ask <code class="function">Items</code> and
+        <code class="function">Reach</code>
+        (<code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code>). Which searches
+        are walked is asked once, by
+        <code class="function">search-<wbr>is<span class="nb">-c</span>ast?</code> and
+        <code class="function">search-<wbr>is-<wbr>date<span class="nb">-l</span>ist?</code>, for both
+        servers.</p>
+<p class="para">Held by <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code>. It
+        makes, from the model alone, the smallest valid resource for every
+        path of every search parameter of every type, stores it and asks
+        for it by the parameter, by <code class="literal">:missing</code> and in
+        <code class="literal">_sort</code>, and for a reference in a chain, in
+        <code class="literal">_has</code> and in <code class="literal">_include</code>, too;
+        composite parameters are left out. What is not answered by design
+        stands in <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code> with its
+        reason, and a line there that is not true fails, too.</p>
 </section>
 <section id="dev-search-reference-parts" class="section">
-<h3 class="title"><span class="label">10.14.6. </span>A reference is read by its last parts in three places alike</h3>
+<h3 class="title"><span class="label">10.14.7. </span>A reference is read by its last parts in three places alike</h3>
 <p class="para"><span id="dev-search-reference-parts-indexterm-1" class="indexterm"></span>How a reference is taken apart is said three times:
         <code class="function">reference_<wbr>cells</code> for the row of a write, the
         case of a reference in <code class="function">table_<wbr>condition</code> for
@@ -1419,7 +1462,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         has a reference with a version for the rows.</p>
 </section>
 <section id="dev-search-span" class="section">
-<h3 class="title"><span class="label">10.14.7. </span>A date is one span, at a write and in a query</h3>
+<h3 class="title"><span class="label">10.14.8. </span>A date is one span, at a write and in a query</h3>
 <p class="para"><span id="dev-search-span-indexterm-1" class="indexterm"></span><span id="dev-search-span-indexterm-2" class="indexterm"></span><code class="function">range_<wbr>cells</code> is called for the row of a
         date and, by <code class="function">date_part</code>, for the value of a
         query. That is the rule: the two sides of a comparison are made
@@ -1438,7 +1481,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         <code class="literal">qualification-<wbr>period=1999<span class="nb">-1</span>0</code>).</p>
 </section>
 <section id="dev-search-values-bound" class="section">
-<h3 class="title"><span class="label">10.14.8. </span>A value of a request is a parameter of the statement, numbered as it was added</h3>
+<h3 class="title"><span class="label">10.14.9. </span>A value of a request is a parameter of the statement, numbered as it was added</h3>
 <p class="para"><span id="dev-search-values-bound-indexterm-1" class="indexterm"></span><span id="dev-search-values-bound-indexterm-2" class="indexterm"></span>Every value goes through <code class="function">put_param</code> (or
         <code class="function">put_like_<wbr>pattern</code>, or
         <code class="function">range_<wbr>cells</code> with
@@ -1462,7 +1505,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         back.</p>
 </section>
 <section id="dev-search-refusals" class="section">
-<h3 class="title"><span class="label">10.14.9. </span>What is refused is refused with the same status and the same words</h3>
+<h3 class="title"><span class="label">10.14.10. </span>What is refused is refused with the same status and the same words</h3>
 <p class="para"><span id="dev-search-refusals-indexterm-1" class="indexterm"></span>The answer to a request that is not taken is compared byte for
         byte like any other, so the status and the text of the
         OperationOutcome are part of the rule, and so is the border
@@ -1534,7 +1577,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         alone.</p>
 </section>
 <section id="dev-search-order-whole" class="section">
-<h3 class="title"><span class="label">10.14.10. </span>The order of a page is whole: the id is its last key</h3>
+<h3 class="title"><span class="label">10.14.11. </span>The order of a page is whole: the id is its last key</h3>
 <p class="para"><span id="dev-search-order-whole-indexterm-1" class="indexterm"></span><span id="dev-search-order-whole-indexterm-2" class="indexterm"></span>Two requests for the same search must give the same resources
         in the same order, or paging skips and repeats, and the Bundles
         of the two servers cannot be the same bytes. A database promises
@@ -1575,7 +1618,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         and with a target type or a key that is none.</p>
 </section>
 <section id="dev-search-distinct" class="section">
-<h3 class="title"><span class="label">10.14.11. </span>Count and page are of resources, not of joined rows</h3>
+<h3 class="title"><span class="label">10.14.12. </span>Count and page are of resources, not of joined rows</h3>
 <p class="para"><span id="dev-search-distinct-indexterm-1" class="indexterm"></span><span id="dev-search-distinct-indexterm-2" class="indexterm"></span>A resource with three names has three rows in
         <code class="literal">search_name</code>, and a join finds it once for each
         row that matches. The count is therefore
@@ -1598,7 +1641,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         general.</p>
 </section>
 <section id="dev-search-lowered-here" class="section">
-<h3 class="title"><span class="label">10.14.12. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</h3>
+<h3 class="title"><span class="label">10.14.13. </span>A value compared without regard to case is lowered by the database, as the column is, and escaped by the server</h3>
 <p class="para"><span id="dev-search-lowered-here-indexterm-1" class="indexterm"></span><span id="dev-search-lowered-here-indexterm-2" class="indexterm"></span>A string search compares without regard to case, and one
         function lowers both sides, the database's:
         <code class="literal">LOWER(s0<wbr>.value) LIKE LOWER($1)</code>.
@@ -1653,7 +1696,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         ASCII on the database the comparison is run on.</p>
 </section>
 <section id="dev-search-postgresql-text" class="section">
-<h3 class="title"><span class="label">10.14.13. </span>The builder writes only SQL that the two renderings know</h3>
+<h3 class="title"><span class="label">10.14.14. </span>The builder writes only SQL that the two renderings know</h3>
 <p class="para"><span id="dev-search-postgresql-text-indexterm-1" class="indexterm"></span><code class="function">put_for_<wbr>sqlite</code> and
         <code class="function">put_for_<wbr>sqlserver</code> are not parsers of SQL.
         They know the forms the code of
@@ -1675,7 +1718,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         PostgreSQL alone such a form passes every line.</p>
 </section>
 <section id="dev-search-links-query" class="section">
-<h3 class="title"><span class="label">10.14.14. </span>The links of a page lead to the same search, encoded one way</h3>
+<h3 class="title"><span class="label">10.14.15. </span>The links of a page lead to the same search, encoded one way</h3>
 <p class="para"><span id="dev-search-links-query-indexterm-1" class="indexterm"></span><span id="dev-search-links-query-indexterm-2" class="indexterm"></span>The link <code class="literal">self</code> repeats the query string
         byte for byte; <code class="literal">next</code> and
         <code class="literal">previous</code> are written anew from the decoded
@@ -1709,7 +1752,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         (<code class="literal">name=a%26b+c&#38;name=m%C3%BC</code>).</p>
 </section>
 <section id="dev-search-ten-thousand" class="section">
-<h3 class="title"><span class="label">10.14.15. </span>A search inside a search sees ten thousand resources</h3>
+<h3 class="title"><span class="label">10.14.16. </span>A search inside a search sees ten thousand resources</h3>
 <p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span>The searches a chain, a reverse chain, a
         <code class="literal">_revinclude</code> and a composite parameter are
         answered with ask for 10000 resources from the first, in the

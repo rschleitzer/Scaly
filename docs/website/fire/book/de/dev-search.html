@@ -53,16 +53,17 @@
 <li class="section"><a href="dev-search.html#dev-search-groups"><span class="label">10.14.3. </span>Die Alternativen einer Bedingung werden in Gruppen geschrieben: keine Anfrage beendet den Prozess</a></li>
 <li class="section"><a href="dev-search.html#dev-search-rows-same"><span class="label">10.14.4. </span>Eine Ressource hinterlässt dieselben Zeilen wie beim C#-Server, in derselben Reihenfolge</a></li>
 <li class="section"><a href="dev-search.html#dev-search-shape-routine"><span class="label">10.14.5. </span>Jede Gestalt, die der Generator schreibt, hat ihren Fall in search_rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.6. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</a></li>
-<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.7. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</a></li>
-<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.8. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</a></li>
-<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.9. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</a></li>
-<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.10. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</a></li>
-<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.11. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</a></li>
-<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.12. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</a></li>
-<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.13. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</a></li>
-<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.14. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</a></li>
-<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.15. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-one-or-list"><span class="label">10.14.6. </span>Ein Element auf dem Weg zu einem Wert kann eines sein oder eine Liste</a></li>
+<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.7. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.8. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</a></li>
+<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.9. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</a></li>
+<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.10. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.11. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</a></li>
+<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.12. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</a></li>
+<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.13. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.14. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.15. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.16. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>Was die Suche sichert</a></li>
@@ -207,7 +208,7 @@ t search_identifier identifier identifier
 t search_phone telecom telecom phone
 d search_birthdate date birthDate
 r search_general_practitioner ref generalPractitioner
-r search_link refin link other</pre>
+r search_link reach link.other:r</pre>
 <p class="para">Das erste Feld ist die Art der Tabelle: <code class="literal">s</code>
       String, <code class="literal">t</code> Token, <code class="literal">d</code> Datum,
       <code class="literal">r</code> Referenz, <code class="literal">n</code> Zahl,
@@ -217,9 +218,9 @@ r search_link refin link other</pre>
       gelesen wird; dahinter stehen die Member, die zu lesen sind.
       <code class="literal">each name family</code> heißt „von jedem Element des
       Arrays <code class="literal">name</code> der Member
-      <code class="literal">family</code>“, <code class="literal">refin link other</code> heißt
-      „die Referenz <code class="literal">other</code> jedes Elements von
-      <code class="literal">link</code>“. Der Kopf von
+      <code class="literal">family</code>“, <code class="literal">reach link.other:r</code> heißt
+      „was der Pfad <code class="literal">link.other</code> erreicht, als Referenz
+      gelesen“. Der Kopf von
       <code class="filename">codegen/<wbr>search.scm</code> führt alle Gestalten mit ihrer
       Bedeutung auf. Der Generator wählt eine Gestalt mit den Prädikaten des
       C#-Generators, dessen Dateien er liest
@@ -340,14 +341,16 @@ r search_link refin link other</pre>
       <code class="function">row_width</code>.</p>
 <p class="para">Die Routine verzweigt nach der Gestalt. Die einfachen Gestalten
       lesen einen Member der Ressource und sind damit fertig; die Gestalten,
-      die ein Array durchlaufen (<code class="literal">names</code>,
+      die die Elemente eines Members durchlaufen (<code class="literal">names</code>,
       <code class="literal">each</code>, <code class="literal">identifier</code>,
-      <code class="literal">telecom</code>, <code class="literal">ccin</code>,
-      <code class="literal">refin</code> und ihre Verwandten), teilen sich die
-      Schleife am Ende der Routine. Zwei Gestalten folgen Pfaden:
+      <code class="literal">telecom</code>, <code class="literal">concept</code> und ihre
+      Verwandten), teilen sich die Schleife am Ende der Routine; sie nimmt
+      einen Member, der ein einzelner Wert ist, als Liste aus einem
+      (<code class="function">item_count</code>, <code class="function">item_at</code>). Zwei Gestalten folgen Pfaden:
       <code class="literal">reach</code> (<code class="function">reached_rows</code>: ein Pfad
       wie <code class="literal">component<wbr>.valueCodeableConcept</code>, bei dem Arrays
-      unterwegs Element für Element genommen werden, und ein Buchstabe, der
+      unterwegs Element für Element genommen werden und einzelne Werte, wie
+      sie sind, und ein Buchstabe, der
       sagt, wie das Ende gelesen wird) und <code class="literal">quantity</code>
       (<code class="function">quantity_rows</code>). Für eine Gestalt, zu der die
       Routine keinen Fall hat, schreibt sie keine Zeile und meldet
@@ -587,8 +590,8 @@ r search_link refin link other</pre>
       Suchparameter), und ruft <code class="function">search_<wbr>matches</code> mit
       eingeschaltetem <code class="varname">strict</code> auf; dann wird jedes Paar als
       Kriterium gelesen, das die Suche einschränken muss
-      (<a class="xref" href="dev-search.html#dev-search-strict">Abschnitt 10.14.2</a>). Bei einem Löschen prüft sie
-      danach, ob irgendetwas den Wert hat, den ein <code class="literal">:not</code>
+      (<a class="xref" href="dev-search.html#dev-search-strict">Abschnitt 10.14.2</a>). Bei einem Löschen und
+      bei einem Aktualisieren prüft sie danach, ob irgendetwas den Wert hat, den ein <code class="literal">:not</code>
       ausschließt.
       <code class="function">search_<wbr>matches</code> nimmt auch den
       <code class="varname">scope</code> einer Transaktion entgegen: Eine Suche
@@ -879,7 +882,7 @@ general-practitioner !</pre>
 </li>
 <li class="listitem"><p class="para"><code class="function">put_like_<wbr>escape</code>: ob hinter einem Muster
           <code class="literal">ESCAPE '\'</code> steht
-          (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.12</a>).</p>
+          (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.13</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">autocomplete_<wbr>column</code>: wie ein Datum als Tag
           gezeigt wird.</p>
@@ -1091,7 +1094,7 @@ general-practitioner !</pre>
       was es nennt (ein senkrechter Strich allein nennt nichts und lässt
       jeden Wert zu), alles andere nach seinem Anfang, ohne Unterscheidung
       von Groß- und Kleinschreibung
-      (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.12</a>). Die Antwort ist ein
+      (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.13</a>). Die Antwort ist ein
       einfaches JSON-Array von Zeichenketten, keine FHIR-Ressource.</p>
 </section>
 <section id="dev-search-walk" class="section">
@@ -1240,7 +1243,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
 <h3 class="title"><span class="label">10.14.2. </span>Die Kriterien einer bedingten Interaktion werden streng gelesen: nichts wird übergangen</h3>
 <p class="para"><span id="dev-search-strict-indexterm-1" class="indexterm"></span><span id="dev-search-strict-indexterm-2" class="indexterm"></span><span id="dev-search-strict-indexterm-3" class="indexterm"></span>Eine Suche übergeht, womit sie nichts anfangen kann: einen
         leeren Wert, einen Modifikator, für den es keinen Fall gibt, ein
-        Datum, das keines ist (<a class="xref" href="dev-search.html#dev-search-refusals">Abschnitt 10.14.9</a>). Was
+        Datum, das keines ist (<a class="xref" href="dev-search.html#dev-search-refusals">Abschnitt 10.14.10</a>). Was
         übergangen wird, schränkt nicht ein, und wenn die Treffer gelöscht
         oder ersetzt werden, steht ein Kriterium, das nicht einschränkt, für
         mehr, als der Client gesagt hat. Deshalb muss mit
@@ -1353,22 +1356,25 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         <code class="filename">tools/<wbr>checks/<wbr>limits.sh</code> sichert das für eine
         Kette und eine umgekehrte Kette, nicht aber für einen
         zusammengesetzten Parameter.</p>
-<p class="para">Eine Regel gilt nur für das bedingte Löschen, und sie steht in
-        <code class="function">conditional_<wbr>matches</code>. Ein
+<p class="para">Eine Regel gilt nur für die Interaktionen, die wegnehmen, was
+        sie finden, das bedingte Löschen und das bedingte Aktualisieren,
+        und sie steht in <code class="function">conditional_<wbr>matches</code>. Ein
         <code class="literal">:not</code>, dessen Wert nichts hat, trifft auf jede
         Ressource zu, und ein solcher Wert ist auch einer, der nur aussieht
         wie ein gespeicherter; keine Liste von Zeichen erfasst alle
         solchen Werte. Deshalb wird im Anschluss an die strenge Suche nach
         jedem Kriterium der Anfrage, das auf <code class="literal">:not</code> endet,
         einmal für sich allein und ohne das <code class="literal">:not</code> gesucht,
-        mit einer gewöhnlichen Suche. Findet sie nichts, wird das Löschen abgelehnt, mit
+        mit einer gewöhnlichen Suche. Findet sie nichts, wird die Anfrage abgelehnt, mit
         <code class="literal">: nothing has the value it excludes</code> (nichts hat
         den Wert, den es ausschließt) hinter dem üblichen Wortlaut, und mit
         dem üblichen Wortlaut allein, wenn schon diese Suche abgelehnt wird
         oder scheitert.
         Die übrigen Kriterien werden dabei nicht beachtet, und auch ein
         Löschen, das genau so gemeint ist, wird abgelehnt.
-        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code> sichert das.</p>
+        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code> sichert das für das
+        Löschen, <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> für das
+        Aktualisieren.</p>
 <p class="para">Die IDs einer umgekehrten Kette werden als ein einziger Wert
         weitergereicht, durch Kommas getrennt; eine gespeicherte Referenz
         <code class="literal">Patient<span class="nb">/a</span>,b</code> würde deshalb die Patienten
@@ -1483,7 +1489,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         Gestalten nur durch deren Namen und durch nichts sonst.
         <code class="function">search_rows</code> beschwert sich nicht über eine
         Gestalt, die sie nicht kennt: Die Zeile gelangt bis zur Schleife
-        über ein Array, kein Fall passt, und die Tabelle bleibt bei jeder
+        über die Elemente, kein Fall passt, und die Tabelle bleibt bei jeder
         Ressource leer. Der Server startet, schreibt und antwortet, und der
         Parameter findet nichts. Kommt in
         <code class="filename">codegen/<wbr>search.scm</code> eine Gestalt hinzu, so kommt
@@ -1492,11 +1498,51 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         am Kopf von <code class="filename">codegen/<wbr>search.scm</code>. Der Vergleich
         der Zeilen bemerkt einen fehlenden Fall nur bei einem Typ und einem
         Member, die in einer der Dateien aus
-        <code class="filename">tools/<wbr>turns/<wbr>search/</code> vorkommen; kein Test geht
-        alle Gestalten des Modells durch.</p>
+        <code class="filename">tools/<wbr>turns/<wbr>search/</code> vorkommen; <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code> bemerkt ihn bei jedem
+        Parameter des Modells.</p>
+</section>
+<section id="dev-search-one-or-list" class="section">
+<h3 class="title"><span class="label">10.14.6. </span>Ein Element auf dem Weg zu einem Wert kann eines sein oder eine Liste</h3>
+<p class="para"><span id="dev-search-one-or-list-indexterm-1" class="indexterm"></span><span id="dev-search-one-or-list-indexterm-2" class="indexterm"></span>Ein
+        Pfad des Modells nennt die Member von der Ressource bis zum Wert und
+        sagt nicht, wie viele es jeweils sein dürfen: Der Member
+        <code class="literal">link</code> eines Patienten ist eine Liste, der Member
+        <code class="literal">medication</code> eines MedicationRequest ein einzelner
+        Wert. In JSON ist das eine ein Array und das andere nicht. Eine
+        Routine, die nach den Elementen einer Liste fragt und einen
+        einzelnen Wert bekommt, findet kein Element: Die Ressource wird
+        gespeichert, ihre Tabelle bleibt leer, und der Parameter findet
+        nichts. Im C#-Server führt derselbe Fehler zu einer Exception, und
+        eine richtige Ressource wird abgelehnt. Deshalb wird nichts auf dem
+        Weg als Liste oder als einzelner Wert genommen, weil es bei dem
+        Typ, um den es gerade geht, so ist: Ein Suchparameter der Typen
+        String, Token, Referenz und Datum mit einem Pfad aus mehr als
+        einem Member hat die Gestalt <code class="literal">reach</code>, deren Durchlauf beides
+        nimmt, außer bei den Teilen eines Namens und einer Adresse und bei
+        einem ContactPoint, die eigene Gestalten haben; eine Gestalt, die eine Schleife durchläuft, fragt
+        <code class="function">item_count</code> und <code class="function">item_at</code>,
+        nie die Länge des Arrays; und die Extraktoren in C# fragen
+        <code class="function">Items</code> und <code class="function">Reach</code>
+        (<code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code>). Welche Suchen
+        so gelesen werden, wird an einer Stelle gefragt, mit
+        <code class="function">search-<wbr>is<span class="nb">-c</span>ast?</code> und
+        <code class="function">search-<wbr>is-<wbr>date<span class="nb">-l</span>ist?</code>, für beide
+        Server.</p>
+<p class="para">Das sichert <code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code>. Das
+        Skript erzeugt allein aus dem Modell für jeden Pfad jedes
+        Suchparameters jedes Typs die kleinste gültige Ressource, speichert
+        sie und fragt nach ihr mit dem Parameter, mit
+        <code class="literal">:missing</code> und in <code class="literal">_sort</code>, bei
+        einer Referenz auch in einer Kette, in <code class="literal">_has</code> und
+        in <code class="literal">_include</code>; zusammengesetzte Parameter sind
+        ausgenommen. Was mit Absicht nicht beantwortet wird,
+        steht mit seinem Grund in
+        <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code>, und auch eine
+        Zeile dort, die nicht stimmt, lässt die Prüfung
+        fehlschlagen.</p>
 </section>
 <section id="dev-search-reference-parts" class="section">
-<h3 class="title"><span class="label">10.14.6. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</h3>
+<h3 class="title"><span class="label">10.14.7. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</h3>
 <p class="para"><span id="dev-search-reference-parts-indexterm-1" class="indexterm"></span>Wie eine Referenz zerlegt wird, steht an drei Stellen: in
         <code class="function">reference_<wbr>cells</code> für die Zeile eines
         Schreibvorgangs, im Fall einer Referenz in
@@ -1521,7 +1567,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         enthält für die Zeilen eine Referenz mit Version.</p>
 </section>
 <section id="dev-search-span" class="section">
-<h3 class="title"><span class="label">10.14.7. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</h3>
+<h3 class="title"><span class="label">10.14.8. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</h3>
 <p class="para"><span id="dev-search-span-indexterm-1" class="indexterm"></span><span id="dev-search-span-indexterm-2" class="indexterm"></span><code class="function">range_<wbr>cells</code> wird für die Zeile eines Datums
         aufgerufen und, durch <code class="function">date_part</code>, für den Wert
         einer Abfrage. Das ist die Regel: Dieselbe Routine erzeugt beide
@@ -1541,7 +1587,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         <code class="literal">qualification-<wbr>period=1999<span class="nb">-1</span>0</code>).</p>
 </section>
 <section id="dev-search-values-bound" class="section">
-<h3 class="title"><span class="label">10.14.8. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</h3>
+<h3 class="title"><span class="label">10.14.9. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</h3>
 <p class="para"><span id="dev-search-values-bound-indexterm-1" class="indexterm"></span><span id="dev-search-values-bound-indexterm-2" class="indexterm"></span>Jeder Wert geht durch <code class="function">put_param</code> (oder
         durch <code class="function">put_like_<wbr>pattern</code> oder durch
         <code class="function">range_<wbr>cells</code> mit
@@ -1566,7 +1612,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         zurückgenommen werden.</p>
 </section>
 <section id="dev-search-refusals" class="section">
-<h3 class="title"><span class="label">10.14.9. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</h3>
+<h3 class="title"><span class="label">10.14.10. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</h3>
 <p class="para"><span id="dev-search-refusals-indexterm-1" class="indexterm"></span>Die Antwort auf eine Anfrage, die nicht angenommen wird, wird
         wie jede andere Byte für Byte verglichen. Deshalb gehören der Status
         und der Text des OperationOutcome zur Regel und ebenso die Grenze
@@ -1642,7 +1688,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         allein.</p>
 </section>
 <section id="dev-search-order-whole" class="section">
-<h3 class="title"><span class="label">10.14.10. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</h3>
+<h3 class="title"><span class="label">10.14.11. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</h3>
 <p class="para"><span id="dev-search-order-whole-indexterm-1" class="indexterm"></span><span id="dev-search-order-whole-indexterm-2" class="indexterm"></span>Zwei Anfragen mit derselben Suche müssen dieselben Ressourcen in
         derselben Reihenfolge ergeben. Sonst überspringt und wiederholt das
         Blättern Ressourcen, und die Bundles der beiden Server können nicht
@@ -1686,7 +1732,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         und mit einem Zieltyp oder einem Schlüssel, der keiner ist.</p>
 </section>
 <section id="dev-search-distinct" class="section">
-<h3 class="title"><span class="label">10.14.11. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</h3>
+<h3 class="title"><span class="label">10.14.12. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</h3>
 <p class="para"><span id="dev-search-distinct-indexterm-1" class="indexterm"></span><span id="dev-search-distinct-indexterm-2" class="indexterm"></span>Eine Ressource mit drei Namen hat drei Zeilen in
         <code class="literal">search_name</code>, und ein Join findet sie einmal für
         jede Zeile, die passt. Deshalb ist die Zählung
@@ -1710,7 +1756,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         Allgemeinen.</p>
 </section>
 <section id="dev-search-lowered-here" class="section">
-<h3 class="title"><span class="label">10.14.12. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</h3>
+<h3 class="title"><span class="label">10.14.13. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</h3>
 <p class="para"><span id="dev-search-lowered-here-indexterm-1" class="indexterm"></span><span id="dev-search-lowered-here-indexterm-2" class="indexterm"></span>Die Suche mit einem String-Parameter vergleicht ohne
         Unterscheidung von Groß- und Kleinschreibung, und beide Seiten
         wandelt dieselbe Funktion in Kleinbuchstaben um, die der Datenbank:
@@ -1771,7 +1817,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         läuft.</p>
 </section>
 <section id="dev-search-postgresql-text" class="section">
-<h3 class="title"><span class="label">10.14.13. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</h3>
+<h3 class="title"><span class="label">10.14.14. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</h3>
 <p class="para"><span id="dev-search-postgresql-text-indexterm-1" class="indexterm"></span><code class="function">put_for_<wbr>sqlite</code> und
         <code class="function">put_for_<wbr>sqlserver</code> sind keine Parser für SQL.
         Sie kennen die Formen, die der Code in
@@ -1795,7 +1841,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         PostgreSQL allein kommt eine solche Form durch jede Zeile.</p>
 </section>
 <section id="dev-search-links-query" class="section">
-<h3 class="title"><span class="label">10.14.14. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</h3>
+<h3 class="title"><span class="label">10.14.15. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</h3>
 <p class="para"><span id="dev-search-links-query-indexterm-1" class="indexterm"></span><span id="dev-search-links-query-indexterm-2" class="indexterm"></span>Der Link <code class="literal">self</code> wiederholt den Query-String
         Byte für Byte; <code class="literal">next</code> und
         <code class="literal">previous</code> werden von
@@ -1830,7 +1876,7 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         (<code class="literal">name=a%26b+c&#38;name=m%C3%BC</code>).</p>
 </section>
 <section id="dev-search-ten-thousand" class="section">
-<h3 class="title"><span class="label">10.14.15. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</h3>
+<h3 class="title"><span class="label">10.14.16. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</h3>
 <p class="para"><span id="dev-search-ten-thousand-indexterm-1" class="indexterm"></span>Die Suchen, mit denen eine Kette, eine umgekehrte Kette, ein
         <code class="literal">_revinclude</code> und ein zusammengesetzter Parameter
         beantwortet werden, verlangen 10 000 Ressourcen von der ersten

@@ -934,7 +934,7 @@ client: csharp ended in order on SIGTERM</pre>
 <td class="entry">a conditional delete for each line of the table <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>: the status, how many resources are left, the words of a refusal</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>writes.sh</code></td>
-<td class="entry">a version taken in and a PUT inside a Bundle are of the type and under the id their address names; the rollback of an only version is refused</td>
+<td class="entry">a version taken in and a PUT inside a Bundle are of the type and under the id their address names; the rollback of an only version is refused; a write that names a version creates nothing where there is none, and a conditional update leaves alone what its search did not find</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
 <td class="entry">a request that is at fault is refused by name, with 400 and not with 500 or 503; the links of a Bundle lead where they say; a value of a search stands for itself; a write that asks for another version, or that would change a resource's type, is not carried out</td>
@@ -960,6 +960,9 @@ client: csharp ended in order on SIGTERM</pre>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>binary.sh</code></td>
 <td class="entry">a Binary read as its bytes goes out as it came in, with the header fields that keep a browser from running it</td>
 </tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>parameters.sh</code></td>
+<td class="entry">every search parameter of every type finds a resource that has what it asks for, but for those listed with a reason in <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code>; a type, or a type and a parameter, behind the script's name asks for them alone (<a class="xref" href="dev-search.html#dev-search-one-or-list">Section 10.14.6</a>)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -973,7 +976,7 @@ client: csharp ended in order on SIGTERM</pre>
 alive: passed -- 4 checks
 admin: passed -- 217 checks
 origin: passed -- 112 checks
-writes: passed -- 43 checks
+writes: passed -- 74 checks
 checks: passed -- 4 scripts</pre>
 <p class="para">A check that fails says a line for each thing that was not so
       and goes on, and the run ends with status 1. This is what
@@ -983,7 +986,7 @@ checks: passed -- 4 scripts</pre>
 <pre class="screen">
 writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
 ...
-writes: FAILED -- 32 of 43 checks
+writes: FAILED -- 53 of 74 checks
 checks: FAILED -- 1 of 1 scripts</pre>
 <p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Four
       variables choose what is checked. <code class="envar">FIRE_SERVER</code> names
@@ -1067,7 +1070,14 @@ finish</code></pre>
         there. A new case of a criterion is a line of
         <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>, with tabs
         between the request, the status, the number of resources left
-        and the words of the refusal.</p>
+        and the words of the refusal. A line of
+        <code class="filename">tools/<wbr>checks/<wbr>parameters.txt</code> names a type, a
+        parameter with the number of its path, and the question that is
+        not answered (<code class="literal">*</code> for all of them), under a comment with the reason. It is taken out
+        when the server answers it, or the check fails.
+        <b class="command">tools/<wbr>checks/<wbr>parameters.s<span class="nb">h r</span>ows</b> and the names
+        of two databases compares the rows of their search
+        tables.</p>
 </section>
 <section id="dev-testing-pages" class="section">
 <h3 class="title"><span class="label">3.6.2. </span>The Scripts of the Web Root: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></h3>

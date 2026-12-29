@@ -538,9 +538,9 @@ b1|1|Hello, fire!</pre>
       they write for the resources of the test. It needs dotnet and, except for SQLite,
       Docker. Two runs made
       for this book, one on SQLite and one on PostgreSQL, passed: a
-      Patient went through four turns, the 223 rows of the search tables
+      Patient went through four turns, the 238 rows of the search tables
       were equal, more than 460 searches, histories and Bundles were
-      answered the same by both servers, and so were 353 writing steps.
+      answered the same by both servers, and so were 369 writing steps.
       It was not run on SQL Server. <a class="xref" href="dev-testing.html">Chapter 3, “The Tests” in <cite>Developer's Guide</cite></a> describes the test,
       and <a class="xref" href="user-measuring.html">Chapter 9</a> the measuring as a
       whole. Where the Scaly server does something only because the C#
@@ -796,7 +796,8 @@ sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type =
         <code class="literal">dropsearch</code> drops it. The parameter is named
         as a search names it (<code class="literal">address<span class="nb">-c</span>ity</code>). The use
         is a table that is missing or whose rows are in doubt: drop it,
-        make it anew.</p>
+        make it anew. When an older fire has been replaced by a newer one,
+        some parameters need it (<a class="xref" href="install-updating.html#install-updating-searchtables">Section 6.3, “Search Tables an Older Server Left Without Rows” in <cite>Installation</cite></a>).</p>
 <pre class="programlisting">
 <code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/dropsearch/Patient/family
 curl -s -X POST http://localhost:<span class="n">5080</span>/admin/createsearch/Patient/family

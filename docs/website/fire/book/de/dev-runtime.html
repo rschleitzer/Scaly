@@ -61,8 +61,9 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-store-fault"><span class="label">7.12.13. </span>Ein Fehler des Treibers ist nicht der des Clients</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.14. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.15. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
@@ -797,7 +798,7 @@ Application is shutting down...</pre>
       Wartungsrouten (<code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code> und sieben
       unter <code class="literal"><span class="nb">/a</span>dmin/</code>), jede ein Paar, das
       <code class="function">change_<wbr>route</code> einträgt
-      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>), und die beiden Routen zur
+      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.20</a>), und die beiden Routen zur
       Zustandsabfrage <code class="literal"><span class="nb">/h</span>ealthz</code> und
       <code class="literal"><span class="nb">/r</span>eadyz</code>; und zuletzt <code class="literal">POST</code> auf
       <code class="literal"><span class="nb">/f</span>ire</code> selbst, <code class="function">bundle_post</code>.
@@ -1074,7 +1075,7 @@ Content-Length: 298
 </tr>
 <tr class="row"><td class="entry">409</td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">die Version, die ein <code class="literal">If<span class="nb">-M</span>atch</code> nennt, ist nicht die aktuelle; ein Rollback der einzigen Version</td>
+<td class="entry">die Version, die ein <code class="literal">If<span class="nb">-M</span>atch</code> nennt, ist nicht die aktuelle; ein Rollback der einzigen Version; ein bedingtes Aktualisieren ohne Treffer, dessen Rumpf eine Ressource nennt, die da ist</td>
 </tr>
 <tr class="row"><td class="entry">410</td>
 <td class="entry"><code class="literal">deleted</code></td>
@@ -1086,7 +1087,7 @@ Content-Length: 298
 </tr>
 <tr class="row"><td class="entry">412</td>
 <td class="entry"><code class="literal">conflict</code></td>
-<td class="entry">ein <code class="literal">PUT</code>, dessen <code class="literal">If<span class="nb">-M</span>atch</code> für eine Ressource, die es nicht gibt, eine Version nennt</td>
+<td class="entry">ein <code class="literal">PUT</code>, dessen <code class="literal">If<span class="nb">-M</span>atch</code> für eine Ressource, die es nicht gibt oder die, bei Kriterien, nicht gefunden wird, eine Version nennt</td>
 </tr>
 <tr class="row"><td class="entry">500</td>
 <td class="entry"><code class="literal">exception</code></td>
@@ -1318,7 +1319,7 @@ Content-Length: 15153
         kyrillischen in Kleinbuchstaben um und lässt alles andere, wie es
         ist. Umgewandelt werden damit die Endung einer Datei und ein Wort
         einer Anfrage, nie der Wert einer Suche
-        (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.12</a>). Der Kommentar über
+        (<a class="xref" href="dev-search.html#dev-search-lowered-here">Abschnitt 10.14.13</a>). Der Kommentar über
         <code class="function">put_bytes</code> hält eine Falle des Compilers
         fest: Die Prozedur ruft <code class="methodname">append</code> auf und
         nicht <code class="methodname">add</code>, denn von den drei Routinen
@@ -1838,7 +1839,7 @@ Content-Length: 447
 </div>
 <p class="para">Diese Schranke verlangt von einer neuen Route zweierlei. Eine, die
         Daten ändert, ist kein <code class="literal">GET</code>
-        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>): Die Schranke ließe
+        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.20</a>): Die Schranke ließe
         es durch. Und eine, die per <code class="literal">POST</code> nur liest, wird
         einer Seite eines anderen Ursprungs verweigert, wenn
         <code class="function">asks_for_<wbr>change</code> sie nicht kennt, wie es
@@ -1921,17 +1922,53 @@ Content-Length: 447
         Unterschied. Ein Unterschied ist es auch, wenn zwei Prüfungen die
         Plätze tauschen (<a class="xref" href="dev-runtime.html#dev-runtime-reading">Abschnitt 7.8</a>), und
         ein freundlicherer Status ist ebenfalls einer: Wo upstream etwas
-        ohne eigene Antwort scheitern lässt, antwortet der Handler mit dem unerwarteten
-        Fehler und 500, und der Kommentar darüber sagt es – das bedingte
-        Aktualisieren ist das Beispiel. Eine Meldung wird im C#-Generator
+        ohne eigene Antwort scheitern lässt, antwortet auch der Handler mit dem
+        unerwarteten Fehler und 500. Eine Meldung wird im C#-Generator
         und hier zusammen geändert oder gar nicht
         (<a class="xref" href="dev-upstream.html">Kapitel 5</a>). Die Schritte aus
         <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> und die Ressourcen aus
         <code class="filename">tools/<wbr>turns/<wbr>refused/</code> gehen an beide Server,
         und Status und Rumpf müssen gleich sein.</p>
 </section>
+<section id="dev-runtime-store-fault" class="section">
+<h3 class="title"><span class="label">7.12.13. </span>Ein Fehler des Treibers ist nicht der des Clients</h3>
+<p class="para"><span id="dev-runtime-store-fault-indexterm-1" class="indexterm"></span><span id="dev-runtime-store-fault-indexterm-2" class="indexterm"></span>Status
+        400 mit einer Meldung sagt, dass die Anfrage falsch ist und dass
+        der Client sie ändern muss. Er gilt dem, was an der Anfrage falsch ist, etwa dem, was das Lesen
+        des Inhalts ablehnt, und sonst nichts. Dass die Verbindung abgebrochen ist,
+        dass der Treiber eine Nachricht bekam, die er nicht erwartet hat,
+        oder dass eine Anweisung gescheitert ist, ist kein Fehler einer
+        Ressource, die richtig ist: Ein Client, dem 400 gemeldet wird,
+        sendet sie nicht noch einmal, und der Text des Treibers verrät
+        einem Fremden etwas über die Datenbank. Auf der Scaly-Seite treffen
+        die beiden nie zusammen, denn eine Operation des Speichers
+        antwortet mit einem Status und nicht mit einem Text:
+        <code class="constant">UNREADABLE</code> ist der des Inhalts,
+        <code class="constant">FAILED</code> und <code class="constant">BROKEN</code> sind es
+        nicht, und ein Handler, der nach einem davon fragt, fragt auch nach
+        den anderen. Für den Eintrag eines Batches gibt es kein 503:
+        <code class="function">failed_<wbr>entry</code> antwortet mit 400 und dem
+        Wortlaut des 503, der Datenspeicher sei nicht verfügbar.</p>
+<p class="para">Auf der C#-Seite sind beides Exceptions, und dort wahrt eine
+        eigene Klasse die Regel: Was einen Inhalt liest, läuft in
+        <code class="function">ContentException<wbr>.Reading</code>, und ein Handler, der
+        schreibt, antwortet mit 400 und der Meldung nur bei einer
+        <code class="classname">ContentException</code>, bei nichts anderem, was
+        das Schreiben auslöst. Ein
+        <code class="literal">catch (Exception)</code>, das mit
+        <code class="literal">ex.Message</code> antwortet, darf nicht wiederkommen;
+        alles andere geht an die Middleware weiter, die mit 503 oder 500
+        ohne den Text antwortet, und der Eintrag eines Batches antwortet
+        wie der des Scaly-Servers. Ein neuer Schritt, der einen Inhalt
+        liest, wird ebenso eingefasst, sonst wird aus seiner Ablehnung
+        Status 500. Den Wortlaut der Ablehnungen sichern die Ressourcen aus
+        <code class="filename">tools/<wbr>turns/<wbr>refused/</code>. Kein Skript lässt einen
+        Treiber scheitern; dass ein Speicher, der nicht antworten kann, 503
+        ergibt, sieht man dort, wo eine Suchtabelle fehlt, in
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>databases/<wbr>upkeep.sh</code>.</p>
+</section>
 <section id="dev-runtime-form-order" class="section">
-<h3 class="title"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</h3>
+<h3 class="title"><span class="label">7.12.14. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</h3>
 <p class="para"><span id="dev-runtime-form-order-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>format</code> ist keine Inhaltsaushandlung
         (Content Negotiation) und darf keine werden. Die Routine liest
         keine Qualitätswerte, nimmt nicht den ersten Typ der Kopfzeile,
@@ -1949,7 +1986,7 @@ Content-Length: 447
         Patient/<wbr>p1?_format=nonsense</code>.</p>
 </section>
 <section id="dev-runtime-files-reach" class="section">
-<h3 class="title"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</h3>
+<h3 class="title"><span class="label">7.12.15. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</h3>
 <p class="para"><span id="dev-runtime-files-reach-indexterm-1" class="indexterm"></span><code class="function">send_file</code> lehnt zweierlei ab, bevor es auf das
         Dateisystem zugreift: einen Namen, dessen Endung
         <code class="function">file_media_type</code> nicht kennt, und einen Pfad,

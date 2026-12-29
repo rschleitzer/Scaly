@@ -282,8 +282,9 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-store-fault"><span class="label">7.12.13. </span>Ein Fehler des Treibers ist nicht der des Clients</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.14. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.15. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
@@ -314,24 +315,25 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-interactions.html#dev-interactions-address"><span class="label">8.10.1. </span>Ein Schreibvorgang speichert die Ressource, die seine Adresse nennt</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-rollback"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unfound"><span class="label">8.10.3. </span>Ein bedingtes Aktualisieren rührt nie an, was seine Suche nicht gefunden hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.4. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.5. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.6. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.7. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.8. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.9. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.10. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.11. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.12. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.13. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.14. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.15. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.16. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.17. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.18. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.19. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.20. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.21. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
@@ -403,16 +405,17 @@
 <li class="section"><a href="dev-search.html#dev-search-groups"><span class="label">10.14.3. </span>Die Alternativen einer Bedingung werden in Gruppen geschrieben: keine Anfrage beendet den Prozess</a></li>
 <li class="section"><a href="dev-search.html#dev-search-rows-same"><span class="label">10.14.4. </span>Eine Ressource hinterlässt dieselben Zeilen wie beim C#-Server, in derselben Reihenfolge</a></li>
 <li class="section"><a href="dev-search.html#dev-search-shape-routine"><span class="label">10.14.5. </span>Jede Gestalt, die der Generator schreibt, hat ihren Fall in search_rows</a></li>
-<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.6. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</a></li>
-<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.7. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</a></li>
-<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.8. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</a></li>
-<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.9. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</a></li>
-<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.10. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</a></li>
-<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.11. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</a></li>
-<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.12. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</a></li>
-<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.13. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</a></li>
-<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.14. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</a></li>
-<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.15. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-one-or-list"><span class="label">10.14.6. </span>Ein Element auf dem Weg zu einem Wert kann eines sein oder eine Liste</a></li>
+<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.7. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.8. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</a></li>
+<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.9. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</a></li>
+<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.10. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.11. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</a></li>
+<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.12. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</a></li>
+<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.13. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.14. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.15. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.16. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>Was die Suche sichert</a></li>
