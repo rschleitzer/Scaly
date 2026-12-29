@@ -153,7 +153,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code></dt>
-<dd class="listitem"><p class="para">Der Datensatz <code class="classname">Kept</code> und
+<dd class="listitem"><p class="para">Der Record <code class="classname">Kept</code> und
           <code class="methodname">Cli.run_kept</code>: die Routine der
           Kommandozeile, ausgeführt mit dem Aufbewahrten. Von
           der Kommandozeile selbst handelt
@@ -353,7 +353,7 @@
 </section>
 <section id="dev-session-kept-record" class="section">
 <h3 class="title"><span class="label">15.2.2. </span>Der <code class="classname">Kept</code>: was ein Lauf dem nächsten übergibt</h3>
-<p class="para"><span id="dev-session-kept-record-indexterm-1" class="indexterm"></span>Alles andere ist von einem einzigen Datensatz aus zu
+<p class="para"><span id="dev-session-kept-record-indexterm-1" class="indexterm"></span>Alles andere ist von einem einzigen Record aus zu
         erreichen. <code class="function">dazzle_<wbr>prepare</code> erzeugt ihn auf
         einer eigenen Region, und die globale Variable
         <code class="property">kept</code> von
@@ -737,10 +737,10 @@
         <code class="property">paragraph_made</code> muss genau einen angeben), und
         verlangt, dass kein Text darin aus dem Dokument stammt. Keine
         Tabelle führt von einem Element zu seinem Absatz. Gefunden wird er
-        bei einem Durchgang durch den Baum ab <code class="property">root</code>,
+        bei einem Durchlauf durch den Baum ab <code class="property">root</code>,
         Knoten für Knoten bis zum letzten, denn ein zweiter Absatz des
         Elements irgendwo hinter dem ersten führt zur Ablehnung. Der erste
-        Tastendruck in einem leeren Absatz kostet also einen Durchgang
+        Tastendruck in einem leeren Absatz kostet also einen Durchlauf
         durch alle Knoten, die das Dokument ergeben hat, noch vor dem
         Umbruch. Danach legt die Routine die Zeichen ans Ende des Pools,
         erzeugt daraus einen Textknoten mit den eigenen Merkmalen des
@@ -1241,7 +1241,7 @@
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Was die Seitenfolgen dahinter vermerkt haben, wird
-            beiseitegelegt (<code class="property">part_tail</code>): die Datensätze
+            beiseitegelegt (<code class="property">part_tail</code>): die Records
             ihrer Seiten, ihre Einträge in
             <code class="property">seq_facts</code> und wo ihre Spaltensätze
             endeten.</p>
@@ -1261,10 +1261,10 @@
             Marken warten wie zuvor.</p>
 </li>
 <li class="listitem"><p class="para">Ist <code class="property">keep</code> angegeben und die Antwort wahr,
-            so sind die Datensätze der Seiten dieser Seitenfolge nun die
+            so sind die Records der Seiten dieser Seitenfolge nun die
             eben gesetzten. Jeder nennt seine Operationen mit einer Stelle
             unter null (<code class="literal"><span class="nb">-1</span> - at</code>: Sie stehen noch in
-            <code class="property">part_ops</code>), und die Datensätze der Seiten
+            <code class="property">part_ops</code>), und die Records der Seiten
             dahinter werden wieder angehängt. Andernfalls sind die Seiten,
             wie sie waren.</p>
 </li>
@@ -1332,7 +1332,7 @@
 <p class="para">Sind alle Bedingungen erfüllt, so werden die Seiten der
         Seitenfolgen mit dem verglichen, was sie waren
         (<code class="methodname">same_ops</code>, anhand einer Kopie der
-        Datensätze der Seiten in <code class="property">prev_pages</code>), und die
+        Records der Seiten in <code class="property">prev_pages</code>), und die
         veränderten kommen nach <code class="property">changed</code>.
         <code class="methodname">splice_part</code> bringt die Operationen aus
         <code class="property">part_ops</code> dorthin, wo in
@@ -1341,7 +1341,7 @@
         Seitenfolge jetzt mehr oder weniger hat. Ist eine Bedingung im
         ersten Umbruch nicht erfüllt, so werden die Seiten der Elemente
         wiederhergestellt. Ist im zweiten Umbruch eine nicht erfüllt, so werden die
-        Datensätze der Seiten wiederhergestellt, <code class="property">quick</code>
+        Records der Seiten wiederhergestellt, <code class="property">quick</code>
         wird ausgeschaltet, und der Umbruch des Dokuments, der dann folgt,
         vermerkt die Seitenfolgen neu.</p>
 <p class="para">Eine Änderung nimmt denselben Weg.
@@ -1377,7 +1377,7 @@
       (<code class="methodname">same_page</code>,
       <code class="methodname">same_ops</code>), und die sind bloße Zahlen
       (<a class="xref" href="dev-layout.html#dev-layout-tree">Abschnitt 13.1</a>): Zwei Seiten sind gleich, wenn
-      ihre Datensätze und alle Zahlen aller ihrer Operationen gleich sind.
+      ihre Records und alle Zahlen aller ihrer Operationen gleich sind.
       Davon gibt es in jeder Richtung eine Ausnahme. Eine Textoperation
       nennt ihren Text durch eine Stelle im Pool, und was der Umbruch
       selbst hinzufügt (eine Seitenzahl, Füllzeichen), legt er bei jedem
@@ -2105,7 +2105,7 @@
 <section id="dev-session-ops-order" class="section">
 <h3 class="title"><span class="label">15.13.13. </span>Die Operationen der Seiten bleiben hintereinander, in der Reihenfolge der Seiten</h3>
 <p class="para"><span id="dev-session-ops-order-indexterm-1" class="indexterm"></span><code class="property">page_ops</code> ist eine einzige Liste, und im
-        Datensatz einer Seite steht, wo darin ihre Operationen beginnen
+        Record einer Seite steht, wo darin ihre Operationen beginnen
         und wie viele Zahlen es sind. Nachdem eine Seitenfolge für sich
         allein gesetzt wurde, stehen ihre Operationen in
         <code class="property">part_ops</code>.
@@ -2121,7 +2121,7 @@
         wie das Dokument selbst hat.</p>
 <p class="para">Von zwei Einzelheiten hängt es ab, ob der Vergleich stimmt.
         <code class="methodname">quick_set</code> vergleicht die neuen Seiten
-        mit einer Kopie der Datensätze der Seiten, die es in
+        mit einer Kopie der Records der Seiten, die es in
         <code class="property">prev_pages</code> anlegt, während die alten
         Operationen noch in <code class="property">page_ops</code> stehen. Die
         Seiten dürfen also noch nicht festgehalten sein, wenn es
@@ -2134,9 +2134,9 @@
         wieder fest, wenn es bei der für sich allein gesetzten
         Seitenfolge nicht bleiben konnte. Die zweite Einzelheit: Solange
         die Operationen einer Seitenfolge beiseitegelegt sind, nennen die
-        Datensätze ihrer Seiten sie mit einer Stelle unter null. Wer
+        Records ihrer Seiten sie mit einer Stelle unter null. Wer
         zwischen <code class="methodname">lay_part</code> und
-        <code class="methodname">splice_part</code> den Datensatz einer Seite
+        <code class="methodname">splice_part</code> den Record einer Seite
         liest, muss das wissen.
         <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> gibt hundertfünfzig
         Tastendrücke in ein einziges Kapitel ein und prüft die Seiten des
@@ -2203,10 +2203,10 @@
         immer. <code class="function">run_main</code> nimmt das Angebot außerdem
         zurück, sobald das Dokument geparst ist: Ein Grove, den
         <code class="literal">sgml<span class="nb">-p</span>arse</code> während des Laufs lädt, liest seine
-        eigene Deklaration. Und der Datensatz liegt in der Region des
+        eigene Deklaration. Und der Record liegt in der Region des
         Laufs, der ihn gelesen hat. Er wird nicht kopiert, und
         <code class="function">dazzle_set</code> leert das Feld, weil mit den
-        zurückgeschriebenen Bytes auch der Datensatz verschwunden
+        zurückgeschriebenen Bytes auch der Record verschwunden
         ist.</p>
 <p class="para">Was eine Deklaration in einem
         <code class="classname">DtdKept</code> hinterlassen muss, damit der
@@ -2417,9 +2417,10 @@ node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span clas
 <dt class="term">Mehrere Ausgabetypen</dt>
 <dd class="listitem"><p class="para">Von einer Instanz werden nacheinander sieben Läufe
               verlangt, abwechselnd für <code class="literal">sgml</code>,
-              <code class="literal">canvas</code>, <code class="literal">fot</code> und
-              <code class="literal">xml</code>. Jeder Lauf schreibt, was eine
-              eigene Instanz dafür schreibt
+              <code class="literal">canvas</code>, <code class="literal">fot</code>,
+              <code class="literal">xml</code> und <code class="literal">sgml<span class="nb">-h</span>tml</code>.
+              Jeder Lauf schreibt, was eine eigene Instanz dafür
+              schreibt
               (<a class="xref" href="dev-cli.html#dev-cli-cells">Abschnitt 16.10.6</a>).</p>
 </dd>
 </div>
@@ -2469,7 +2470,7 @@ node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span clas
         die dieses Kapitel beschreibt, und wie oben gestartet, gab der
         Test eine einzige Zeile aus, deren Mitte hier fehlt:</p>
 <pre class="screen">
-dazzle (session): PASS (15 documents set 90 times, their pages apart the page descriptions, the stylesheet read 73 times; 150 keys in a document of 9 pages: 150 set from what was kept -- ... --, 2.1 pages other a key, each time the pages a whole run sets but for the string made of the title (19 keys), 0 not to be had and set whole; 40 more with released pages overwritten; 114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated, 5.2 pages said a change and 5.3 not said where elements came or went -- moved by the session, and 114 keys behind them from what was kept then; ... 6 changes in a document whose paragraphs say their numbers, each set with what was kept and the numbers those of a whole run; 7 runs of four output types in one instance, each writing what an instance of its own writes; a key and a change in a document set with an indirect sosofo answered 'whole'; 2 mistakes said by a run in pieces as a whole run says them; 150 changes beside a document type of 2000 declarations, each taking the one the run before read: 1.3 MB left behind a change where a setting takes 51, the document set whole by the session 5 times, the memory the 118 MB it was and no stylesheet read; 150 more without room for what they leave: set whole 5 times and each a new instance, never more than 107 MB)</pre>
+dazzle (session): PASS (15 documents set 90 times, their pages apart the page descriptions, the stylesheet read 73 times; 150 keys in a document of 9 pages: 150 set from what was kept -- ... --, 2.1 pages other a key, each time the pages a whole run sets but for the string made of the title (19 keys), 0 not to be had and set whole; 40 more with released pages overwritten; 114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated, 5.2 pages said a change and 5.3 not said where elements came or went -- moved by the session, and 114 keys behind them from what was kept then; ... 6 changes in a document whose paragraphs say their numbers, each set with what was kept and the numbers those of a whole run; 7 runs of five output types in one instance, each writing what an instance of its own writes; a key and a change in a document set with an indirect sosofo answered 'whole'; 2 mistakes said by a run in pieces as a whole run says them; 150 changes beside a document type of 2000 declarations, each taking the one the run before read: 1.3 MB left behind a change where a setting takes 51, the document set whole by the session 5 times, the memory the 118 MB it was and no stylesheet read; 150 more without room for what they leave: set whole 5 times and each a new instance, never more than 107 MB)</pre>
 </section>
 <section id="dev-session-tests-long" class="section">
 <h3 class="title"><span class="label">15.14.2. </span><code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>: die Arbeit für einen Tastendruck, gezählt</h3>

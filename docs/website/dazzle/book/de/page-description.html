@@ -163,7 +163,13 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o note.json -d note.dsl
 <div class="varlistentry">
 <dt class="term"><code class="literal">images</code></dt>
 <dd class="listitem"><p class="para">die Dateien der Bilder, die auf den Seiten zu sehen sind.
-            Sie werden auf dieselbe Weise genannt.</p>
+            Sie werden auf dieselbe Weise genannt. Ein Bild, das ein PDF
+            ist, hat außerdem in <code class="literal">form</code>, was man braucht,
+            um seine Seite ohne ein Leseprogramm für PDF zu zeichnen: das
+            Rechteck der Seite als <code class="literal">box</code>, ihren Inhalt
+            als <code class="literal">content</code> und, wenn die Seite gedreht
+            gezeigt wird, <code class="literal">turn</code>, die Grade im
+            Uhrzeigersinn.</p>
 </dd>
 </div>
 <div class="varlistentry">

@@ -294,7 +294,7 @@
 <section id="dev-parser-entities" class="section">
 <h2 class="title"><span class="label">5.3. </span>Entitäten, Dateien und der Text, der gerade gelesen wird</h2>
 <p class="para"><span id="dev-parser-entities-indexterm-1" class="indexterm"></span>Eine <code class="classname">Entity</code> ist eine Union aus vier
-      Datensätzen: <code class="classname">InternalEntity</code>, deren Text in der
+      Records: <code class="classname">InternalEntity</code>, deren Text in der
       Deklaration steht; <code class="classname">ExternalTextEntity</code>, eine
       Datei, die geparst wird; <code class="classname">ExternalDataEntity</code>,
       eine Datei mit einer Notation, die der Anwendung nur genannt wird; und
@@ -440,7 +440,7 @@
       Parser befindet: im Inhalt, in einem Tag, in einem Literal, in einem
       Kommentar. Der Parser baut seinen Scanner deshalb für jedes Dokument
       neu, in drei Schritten.</p>
-<p class="para">Die Deklaration wird in zwei Datensätze eingelesen. Ein
+<p class="para">Die Deklaration wird in zwei Records eingelesen. Ein
       <code class="classname">Sd</code> hält fest, was sie über das Dokument als
       Ganzes bestimmt: den Zeichensatz, die eingeschalteten
       Leistungsmerkmale (ausgelassene Tags, verkürzte Tags, Verknüpfungstypen,
@@ -633,7 +633,7 @@
       <code class="classname">CompiledModelGroup</code> in der
       <code class="classname">ElementDefinition</code> des Elementtyps. Die
       Klassenhierarchie des Originals (drei Arten von Modellgruppen, drei
-      Arten von Blättern) ist hier ein einziger Datensatz, dessen Arten sich
+      Arten von Blättern) ist hier ein einziger Record, dessen Arten sich
       durch zwei Felder unterscheiden: Das Verfahren ändert Knoten an Ort und Stelle
       und verkettet sie miteinander, und dafür eignet sich eine Union
       nicht.</p>
@@ -691,7 +691,7 @@
       <code class="classname">Event</code> an eine Warteschlange im
       <code class="classname">ParserState</code> an
       (<code class="methodname">queue_<wbr>event</code>), und wer das Dokument haben
-      will, liest die Warteschlange. Ein Ereignis ist ein Datensatz für alle
+      will, liest die Warteschlange. Ein Ereignis ist ein Record für alle
       Arten, die sich durch eine Nummer unterscheiden
       (<code class="constant">EV_START_<wbr>ELEMENT</code>,
       <code class="constant">EV_END_<wbr>ELEMENT</code>,
@@ -702,7 +702,7 @@
       einen Fundort. Was nur wenige Arten mitführen, liegt hinter einem
       einzigen Zeiger (<code class="classname">EventAux</code>), denn fast alle
       Ereignisse eines Dokuments sind Zeichendaten, und jedes davon bezahlt
-      für jedes Feld, das der Datensatz hat.</p>
+      für jedes Feld, das der Record hat.</p>
 <p class="para">Im Repository gibt es drei Leser der Warteschlange:
       <code class="classname">Esis</code> und <code class="classname">Rast</code>, die sie
       ausschreiben; <code class="methodname">GroveBuilder.feed</code>, das die
@@ -798,7 +798,7 @@
 <p class="para"><span id="dev-parser-encodings-indexterm-1" class="indexterm"></span>Innerhalb des Parsers ist ein Zeichen eine Zahl von 32 Bit
       und ein Text ein <code class="classname">StringC</code>; Bytes gibt es
       nur am Rand. Ein <code class="classname">CodingSystem</code> ist ein
-      Datensatz mit einer Art (Identität, UTF-8, die Erkennung von XML,
+      Record mit einer Art (Identität, UTF-8, die Erkennung von XML,
       zwei und vier Bytes fest, UTF-16, EUC, Shift-JIS, Big5 und eine
       Tabelle über einer dieser Arten), der eine einzige Frage
       beantwortet: welches Zeichen an einem Byte beginnt und wie viele
@@ -1277,7 +1277,7 @@
 </section>
 <section id="dev-parser-inputsource-init" class="section">
 <h3 class="title"><span class="label">5.13.13. </span>Eine <code class="classname">InputSource</code> wird mit ihren Routinen erzeugt, nicht über ihre Felder</h3>
-<p class="para">Der Datensatz <code class="classname">InputSource</code> gibt
+<p class="para">Der Record <code class="classname">InputSource</code> gibt
         seinen Feldern Vorgabewerte, und deshalb versteht die Sprache
         <code class="literal">InputSource(origin, pointer, length)</code> als
         Konstruktion nach Position: Drei Felder werden belegt, die
@@ -1293,7 +1293,7 @@
         <code class="methodname">make_stream</code> und
         <code class="methodname">make_stream_file</code> für die beiden
         anderen. Und ändern sich die Parameter eines
-        <code class="literal">init</code> irgendeines Datensatzes, der
+        <code class="literal">init</code> irgendeines Records, der
         Vorgabewerte hat, so wird jede Stelle, die einen solchen
         konstruiert, von Hand durchgesehen. Der Compiler meldet dazu
         nichts (<a class="xref" href="dev-port.html#dev-port-positional">Abschnitt 4.7.4</a>).</p>
@@ -1340,7 +1340,7 @@
         Attributdefinitionen, und eine einzige Deklaration nennt
         mehrere Elementtypen oder mehrere Notationen. Im Original sind
         beide von einer Klasse abgeleitet, und eine Liste dieser Klasse
-        nimmt sie auf. Hier haben die beiden Datensätze nichts
+        nimmt sie auf. Hier haben die beiden Records nichts
         gemeinsam, und die Liste, die
         <code class="methodname">parse_<wbr>attlist_decl</code> füllt, enthält
         <code class="classname">AttributedRef</code>, einen Zeiger, der nichts

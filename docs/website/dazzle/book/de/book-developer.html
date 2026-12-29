@@ -186,7 +186,7 @@
 </ol>
 </li>
 <li class="chapter"><a href="dev-grove.html"><span class="label">Kapitel 6. </span>Der Grove</a><ol>
-<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>Ein Datensatz für jeden Knoten</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>Ein Record für jeden Knoten</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-builder"><span class="label">6.2. </span>Der Builder</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-axes"><span class="label">6.3. </span>Zwei Wege nach oben, und die Geschwister</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-properties"><span class="label">6.4. </span>Klassen und Eigenschaften nach Namen</a></li>
@@ -297,7 +297,7 @@
 <li class="section"><a href="dev-values.html#dev-values-brackets"><span class="label">8.14.7. </span>Wer die Auswertungsregion festlegt, gibt an, wessen Memos sie hat, und wer in einer Auswertung auswertet, verschiebt die Basis der Rahmenmarke</a></li>
 <li class="section"><a href="dev-values.html#dev-values-off"><span class="label">8.14.8. </span>Ein Lauf mit ausgeschalteter Rahmenmarke ist richtig und bleibt getestet</a></li>
 <li class="section"><a href="dev-values.html#dev-values-hot"><span class="label">8.14.9. </span>Die Primitive der ersten Hälfte behalten die Nummern 0 bis 24, und kein Zweig dort belegt Speicher in einer eigenen Region</a></li>
-<li class="section"><a href="dev-values.html#dev-values-width"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Datensatz mit mehreren Feldern wird an einer einzigen Stelle gebaut</a></li>
+<li class="section"><a href="dev-values.html#dev-values-width"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Record mit mehreren Feldern wird an einer einzigen Stelle gebaut</a></li>
 <li class="section"><a href="dev-values.html#dev-values-shapes"><span class="label">8.14.11. </span>Eine Knotenliste wird über ihre Zugriffsfunktionen gelesen, und eine Liste, in der <code class="property">single</code> belegt ist, enthält sonst nichts</a></li>
 <li class="section"><a href="dev-values.html#dev-values-index"><span class="label">8.14.12. </span><code class="property">element_<wbr>index</code> ist der Platz eines Elements in der Dokumentreihenfolge, und der Nummern-Cache beruht darauf</a></li>
 <li class="section"><a href="dev-values.html#dev-values-listed"><span class="label">8.14.13. </span>Ein Name, den die Satzmaschine über die Norm hinaus bindet, steht in <code class="classname">Extensions</code></a></li>
@@ -338,7 +338,7 @@
 <li class="section"><a href="dev-rules.html#dev-rules-hold"><span class="label">9.11. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-rules.html#dev-rules-generated"><span class="label">9.11.1. </span>Nach einer Änderung an einer Datei in <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> ist der Generator fällig</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-gate"><span class="label">9.11.2. </span>Nach der Architektur wird gefragt, bevor die Ereignisse ersetzt werden, und zwar bei jedem Dokument</a></li>
-<li class="section"><a href="dev-rules.html#dev-rules-pinned"><span class="label">9.11.3. </span>Was der Durchgang vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-pinned"><span class="label">9.11.3. </span>Was der Durchlauf vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-chunks"><span class="label">9.11.4. </span>Die Tabelle der Fundorte eines Rumpfs hat einen Eintrag für jedes zusammenhängende Stück, nicht für jedes Zeichen</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-twice"><span class="label">9.11.5. </span>Ein Teil, der auf zwei Wegen erreicht wird, steht zweimal in der Liste</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-first"><span class="label">9.11.6. </span>Der erste Teil eines Dokuments ist der erste Kopf, der dafür erzeugt wurde</a></li>
@@ -386,7 +386,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-again"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-hold"><span class="label">10.10. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-processing.html#dev-processing-bracket"><span class="label">10.10.1. </span>Was die Auswertung eines Knotens belegt, vergeht mit dessen Klammer: Was sie überleben muss, wird herauskopiert oder in der Arena des Laufs erzeugt</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>Ein Datensatz, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>Ein Record, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</a></li>
@@ -395,10 +395,10 @@
 <li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-ignored"><span class="label">10.10.10. </span>Ein Merkmal der Art <code class="constant">IC_IGNORED</code> wird aufbewahrt und mitgeteilt wie jedes andere: Dass nichts daraus wird, liegt an jedem einzelnen Backend</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>Was ein Backend aus dem Datensatz eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>Was ein Backend aus dem Record eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Datensatz mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Record mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</a></li>
@@ -481,7 +481,7 @@
 <li class="section"><a href="dev-lines.html#dev-lines-weak"><span class="label">12.10.10. </span>Eine Stelle für den Notfall wird trotzdem angelegt, und deshalb wird ein Text für jede Stelle in einem eigenen Stück gesetzt</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-sign"><span class="label">12.10.11. </span>Das Zeichen am Ende einer Zeile ist kein Atom, und <code class="function">ends_in_word</code> findet seinen Text so, wie <code class="function">part_word</code> es tut</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-dry"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> ändert kein Atom, und nur <code class="function">flush_<wbr>lines</code> umbricht ein Wort</a></li>
-<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Datensatz</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Record</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-once"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> vergleicht den Text zweier Zahlen unter den Atomen, die gerade gesammelt werden</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-patterns"><span class="label">12.10.15. </span>Im Repository liegt keine Trennmusterdatei, und eine Sprache ohne eine solche Datei löst keine Meldung aus</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-asis"><span class="label">12.10.16. </span>Der Einzug hinter einer umbrochenen Zeile wird zweimal berechnet, und <code class="literal">'asis<span class="nb">-t</span>runcate</code> ist nicht gebaut</a></li>

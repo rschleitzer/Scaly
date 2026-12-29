@@ -184,7 +184,9 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles
 <p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>Die Umgebungsvariable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code> ersetzt die
         Verzeichnisse des Systems durch eine Liste anderer Verzeichnisse, die
         durch Doppelpunkte getrennt sind, etwa
-        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>. Die Satzmaschine
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>, unter Windows
+        durch Semikolons, etwa
+        <code class="literal">DAZZLE_<wbr>FONTS=C:\fonts;fonts</code>. Die Satzmaschine
         sieht dann die Schriften in diesen Verzeichnissen und darunter und
         keine anderen. So sorgen Sie dafür, dass ein Build von den Schriften
         eines Projekts abhängt und nicht von denen des Rechners, auf dem er

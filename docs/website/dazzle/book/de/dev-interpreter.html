@@ -1005,7 +1005,7 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
             einer abgesetzten Gruppe gehört auch
             <code class="literal">coalesce<span class="nb">-i</span>d:</code> dazu.</p>
 </li>
-<li class="listitem"><p class="para">Ist es ein Schlüssel aus dem Datensatz, den die Klasse
+<li class="listitem"><p class="para">Ist es ein Schlüssel aus dem Record, den die Klasse
             für ihre eigenen nicht geerbten Merkmale hat:
             <code class="methodname">Convert<wbr>.is_<wbr>table_<wbr>nic_key</code>,
             <code class="methodname">Convert<wbr>.is_<wbr>rule_<wbr>nic_key</code>,
@@ -1068,9 +1068,9 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
                 (<code class="constant">KEY_TABLE_<wbr>CONST</code>,
                 <code class="constant">KEY_NIC</code>)</td>
 <td class="entry">wird jetzt umgewandelt und kommt in einen
-                Datensatz, den die Instruktion als Prototyp mitführt
+                Record, den die Instruktion als Prototyp mitführt
                 (ein <code class="classname">DisplayNIC</code>, der eigene
-                Datensatz der Klasse, die sechs Sosofos der Kopf- und
+                Record der Klasse, die sechs Sosofos der Kopf- und
                 Fußzeilen, die Plätze des Makros)</td>
 <td class="entry">wird zu einer Kette von
                 <code class="classname">SetNicInsn</code> kompiliert, die das
@@ -1237,7 +1237,7 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
 <section id="dev-interpreter-instructions" class="section">
 <h2 class="title"><span class="label">7.4. </span>Die Instruktionen</h2>
 <p class="para"><span id="dev-interpreter-instructions-indexterm-1" class="indexterm"></span><code class="classname">Insn</code> ist eine Union mit 47 Varianten.
-      Jede Variante ist ein Datensatz mit dem, was die Instruktion
+      Jede Variante ist ein Record mit dem, was die Instruktion
       braucht – einem Offset, einem Wert, einem Fundort für ihre
       Meldung –, und mit ihren Nachfolgern.
       <code class="methodname">Insn.execute</code> führt an der virtuellen
@@ -1752,7 +1752,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Instruktion jedes Stylesheets ist eine solche Union. Die
         Variante für <code class="literal">make</code> hat sechzehn Felder.
         Deshalb ist sie als einzige Variante eine Referenz auf ihren
-        Datensatz (<code class="classname">MakeFlowObjInsn</code>, erzeugt von
+        Record (<code class="classname">MakeFlowObjInsn</code>, erzeugt von
         <code class="methodname">Insn.make_<wbr>flow_obj</code>), und ein Feld, das
         dort hinzukommt, verbreitert nichts. Die breiteste Variante, die
         in der Union selbst liegt, ist
@@ -1767,7 +1767,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Stylesheets um acht Byte verbreitern. Bevor Sie einer Variante
         ein Feld hinzufügen, sehen Sie nach, welche Variante die
         breiteste ist. Ein Feld, durch das eine neue breiteste Variante
-        entstünde, kommt in einen Datensatz hinter einer Referenz, wie
+        entstünde, kommt in einen Record hinter einer Referenz, wie
         die Felder der Variante für <code class="literal">make</code>.</p>
 <p class="para">Die Verteilung liest die Union über die Referenz, die sie
         hat (<code class="literal">choose this</code>). Wird die Referenz vorher
@@ -1849,7 +1849,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         Prüfung vergessen wurde.</p>
 <p class="para">Diese Angabe kostet nichts. Eine Referenz, die null sein
         darf, ist derselbe Zeiger wie eine, die es nicht darf, und liegt
-        an derselben Stelle ihres Datensatzes. Ein Feld, dessen
+        an derselben Stelle ihres Records. Ein Feld, dessen
         Deklaration sagt, was es wirklich ist, verbreitert
         <code class="classname">Insn</code> also nie
         (<a class="xref" href="dev-interpreter.html#dev-interpreter-width">Abschnitt 7.8.2</a>): Die Größe ist kein
@@ -2144,7 +2144,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         werden ein zweites Mal gestellt, wenn ein Wert, der keine
         Konstante war, im Flow-Objekt gespeichert wird
         (<code class="methodname">Insn.exec_<wbr>set_nic</code>, das zu demselben
-        Datensatz kommen muss, den der Compiler gewählt hat). Ein
+        Record kommen muss, den der Compiler gewählt hat). Ein
         drittes Mal stellt sie der Sprachserver, außerhalb der
         Satzmaschine: Er will angeben, welche Schlüsselwörter eine
         Klasse zulässt, bevor irgendein Stylesheet ausgeführt wird, und
@@ -2168,7 +2168,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
 </section>
 <section id="dev-interpreter-prototype" class="section">
 <h3 class="title"><span class="label">7.8.13. </span>Was beim Kompilieren umgewandelt wurde, ist ein Prototyp: Ein make kopiert ihn</h3>
-<p class="para">Die Datensätze der nicht geerbten Merkmale, die der
+<p class="para">Die Records der nicht geerbten Merkmale, die der
         Compiler aus konstanten Werten füllt, hängen an der Instruktion,
         und die Instruktion läuft einmal für jeden Knoten, auf den ihre
         Regel passt.
@@ -2177,18 +2177,18 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         (<code class="methodname">TableNIC.copy</code> und seine
         Entsprechungen, <code class="methodname">FlowObj<wbr>.macro_copy</code> für
         ein Makro), und die Werte, die später berechnet werden, werden
-        in die Kopie geschrieben. Ein Datensatz, den sich das
+        in die Kopie geschrieben. Ein Record, den sich das
         Flow-Objekt mit der Instruktion teilte, trüge den Wert, der für
         einen Knoten berechnet wurde, in den nächsten. Eine neue Art von
-        Datensatz bekommt ihre Kopie an dieser Stelle und ihren Zweig
+        Record bekommt ihre Kopie an dieser Stelle und ihren Zweig
         in <code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code>.</p>
 </section>
 <section id="dev-interpreter-marked" class="section">
 <h3 class="title"><span class="label">7.8.14. </span>Jede Variante von Expression gibt an, welche Variablen sie verwendet</h3>
 <p class="para"><span id="dev-interpreter-marked-indexterm-1" class="indexterm"></span>Eine Closure nimmt nur die Variablen mit, die ihr Rumpf
         verwendet, und ein <code class="literal">let</code> erfährt aus demselben
-        Durchgang, welche seiner Variablen eine Box brauchen. Dieser
-        Durchgang ist
+        Durchlauf, welche seiner Variablen eine Box brauchen. Dieser
+        Durchlauf ist
         <code class="methodname">Expression<wbr>.mark_<wbr>bound_vars</code>, und eine
         Variante, in die er nicht hinabsteigt, verbirgt die
         Verwendungen, die darin stehen. Fehlt dort der Zweig für
@@ -2200,7 +2200,7 @@ dazzle:early.dsl:3:28:E: call of non-function object "#f"</pre>
         gemeldet, die offensichtlich gebunden ist. Eine neue Variante
         von <code class="classname">Expression</code>, die Teile hat, geht durch
         alle diese Teile. Bindet sie Variablen, so schließt sie den
-        Durchgang durch ihren Rumpf in <code class="methodname">BoundVarList<wbr>.rebind</code>
+        Durchlauf durch ihren Rumpf in <code class="methodname">BoundVarList<wbr>.rebind</code>
         und <code class="methodname">BoundVarList<wbr>.unbind</code> ein, wie es die
         Varianten für <code class="literal">let</code> tun, damit eine innere
         Variable desselben Namens nicht die äußere markiert.</p>
@@ -2403,7 +2403,7 @@ defined all the same</pre>
         Fehlerfall schreibt, sei es ohne sie. Oder die Meldung gehört zu
         etwas, das die Satzmaschine nicht hat. Die erste Art findet, wer
         das Modul nach Funktionen ohne Aufrufer durchgeht. Aus einem
-        solchen Durchgang sind die Fälle <code class="literal">diag1</code> bis
+        solchen Durchlauf sind die Fälle <code class="literal">diag1</code> bis
         <code class="literal">diag7c</code> in der Suite der Satzmaschine
         entstanden: Bei jedem dieser Stylesheets kommt es darauf an,
         dass die Fehlerausgabe nicht leer ist. Kann eine Meldung hier

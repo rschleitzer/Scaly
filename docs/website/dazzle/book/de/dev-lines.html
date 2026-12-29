@@ -65,7 +65,7 @@
 <li class="section"><a href="dev-lines.html#dev-lines-weak"><span class="label">12.10.10. </span>Eine Stelle für den Notfall wird trotzdem angelegt, und deshalb wird ein Text für jede Stelle in einem eigenen Stück gesetzt</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-sign"><span class="label">12.10.11. </span>Das Zeichen am Ende einer Zeile ist kein Atom, und <code class="function">ends_in_word</code> findet seinen Text so, wie <code class="function">part_word</code> es tut</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-dry"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> ändert kein Atom, und nur <code class="function">flush_<wbr>lines</code> umbricht ein Wort</a></li>
-<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Datensatz</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Record</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-once"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> vergleicht den Text zweier Zahlen unter den Atomen, die gerade gesammelt werden</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-patterns"><span class="label">12.10.15. </span>Im Repository liegt keine Trennmusterdatei, und eine Sprache ohne eine solche Datei löst keine Meldung aus</a></li>
 <li class="section"><a href="dev-lines.html#dev-lines-asis"><span class="label">12.10.16. </span>Der Einzug hinter einer umbrochenen Zeile wird zweimal berechnet, und <code class="literal">'asis<span class="nb">-t</span>runcate</code> ist nicht gebaut</a></li>
@@ -170,9 +170,9 @@
         für jedes Merkmal auf, das der Stil eines Flow-Objekts angibt, und
         danach kommt der Aufruf, mit dem das Flow-Objekt beginnt
         (<a class="xref" href="dev-processing.html">Kapitel 10</a>). Der Builder führt deshalb einen
-        Datensatz mit den Merkmalen des <em class="emphasis">nächsten</em>
+        Record mit den Merkmalen des <em class="emphasis">nächsten</em>
         Flow-Objekts, das Feld <code class="property">next</code>, ein
-        <code class="classname">PdfChars</code>. Das ist ein einfacher Datensatz
+        <code class="classname">PdfChars</code>. Das ist ein einfacher Record
         aus hundertfünf Feldern, eines für jede Angabe, die der Umbruch
         liest: Schriftgröße, Schriftfamilie, Schriftstärke und Schriftlage,
         Farben, Einzüge, Zeilenabstand, Ausrichtung, Maße und Ränder der
@@ -284,7 +284,7 @@
 </table>
 </div>
 </div>
-<p class="para"><span id="dev-lines-collected-bracket-indexterm-3" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-4" class="indexterm"></span>Ein Knoten kopiert den Datensatz nicht. Er zeigt auf eine
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-3" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-4" class="indexterm"></span>Ein Knoten kopiert den Record nicht. Er zeigt auf eine
         <em class="emphasis">Momentaufnahme</em>:
         <code class="function">snapshot</code> liefert ein
         <code class="classname">PdfChars</code> auf der Speicherseite des Builders,
@@ -301,7 +301,7 @@
         <code class="property">snaps</code>. Mit dieser Nummer geben ein Atom einer
         Zeile und eine Marke an, dass „diese Merkmale“ gemeint sind, und
         <code class="function">atom_chars</code> macht aus der Nummer wieder den
-        Datensatz. Ein Absatz aus einfachem Text hat eine
+        Record. Ein Absatz aus einfachem Text hat eine
         einzige Momentaufnahme, gleich wie viele Aufrufe seinen Text
         geliefert haben.</p>
 <p class="para"><span id="dev-lines-collected-bracket-indexterm-5" class="indexterm"></span><code class="function">fo_start</code> legt die Momentaufnahme des
@@ -399,7 +399,7 @@
 </div>
 <p class="para">Ob ein Knoten zu einer Zeile gehört oder ein eigener Block ist,
         steht nicht im Baum. Das entscheidet der Umbruch bei seinem
-        Durchgang durch den Baum (<code class="function">flow_node</code>,
+        Durchlauf durch den Baum (<code class="function">flow_node</code>,
         <a class="xref" href="dev-lines.html#dev-lines-atoms">Abschnitt 12.3</a>): Was er als Teil einer Zeile
         kennt, wird zu Atomen; alles andere beendet die bis dahin
         gesammelten Zeilen und wird als Block gesetzt.</p>
@@ -976,7 +976,8 @@
       für eine Sprache und ein Land und ruft beim ersten Mal
       <code class="function">read_patterns</code> auf. Diese Prozedur geht die
       Verzeichnisse durch, die <code class="envar">DAZZLE_<wbr>HYPHENATION</code> nennt,
-      durch Doppelpunkte getrennt. Zuerst sucht sie, sofern ein Land
+      getrennt wie die in <code class="envar">DAZZLE_<wbr>FONTS</code>
+      (<a class="xref" href="dev-layout.html#dev-layout-fonts">Abschnitt 13.15</a>). Zuerst sucht sie, sofern ein Land
       angegeben ist, in allen nach
       <code class="filename made">hyph-<var class="replaceable">Sprache</var>-<wbr><var class="replaceable">Land</var><wbr>.pat.txt</code>,
       dann nach
@@ -1223,7 +1224,7 @@
         nach <code class="property">widow_<wbr>count</code> und
         <code class="property">orphan_<wbr>count</code>. Für jede Zeile, die
         <code class="function">flush_<wbr>lines</code> in einer Fläche setzt, fügt es
-        einen Datensatz aus zwölf Zahlen an <code class="property">lines</code> an
+        einen Record aus zwölf Zahlen an <code class="property">lines</code> an
         (<code class="constant">LR_SIZE</code>): das erste Atom der Zeile, wo ihre
         Operationen beginnen und wie der Fluss stand, bevor sie gesetzt
         wurde – <code class="property">y</code>, die beiden ausstehenden Abstände,
@@ -1238,9 +1239,9 @@
         weiterginge, in der Breite der nächsten Fläche
         (<code class="function">next_frame_<wbr>width</code>) genug Zeilen zählen, damit
         kein Hurenkind entsteht. Eine Zeile zurückzunehmen heißt,
-        <code class="property">ops</code> dort abzuschneiden, wo es ihr Datensatz
+        <code class="property">ops</code> dort abzuschneiden, wo es ihr Record
         angibt, ihre
-        Marken wieder warten zu lassen und den Fluss aus dem Datensatz
+        Marken wieder warten zu lassen und den Fluss aus dem Record
         wiederherzustellen; die Atome sind noch da, denn die Liste wird erst
         zurückgeschnitten, wenn der Absatz fertig ist. Dann verlässt
         <code class="function">new_page</code> die Fläche
@@ -1635,7 +1636,7 @@
         wird.) Ein neuer Aufruf, der ein Merkmal ändert und das versäumt,
         erzeugt sein Flow-Objekt mit der vorherigen Momentaufnahme, und
         das Merkmal fehlt einfach.</p>
-<p class="para">Ein Feld des Datensatzes wird außer in seinem Zweig in
+<p class="para">Ein Feld des Records wird außer in seinem Zweig in
         <code class="function">set_ic</code> an vier Stellen geschrieben: in der
         Definition, in <code class="methodname">PdfChars.init</code>, in
         <code class="methodname">PdfChars.copy</code> und in
@@ -2114,24 +2115,24 @@
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>.</p>
 </section>
 <section id="dev-lines-back" class="section">
-<h3 class="title"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Datensatz</h3>
+<h3 class="title"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Record</h3>
 <p class="para"><span id="dev-lines-back-indexterm-1" class="indexterm"></span>Solange ein Absatz nicht fertig ist, lässt sich jede seiner
         Zeilen in der Fläche, in der der Fluss gerade steht, noch
         rückgängig machen (<a class="xref" href="dev-lines.html#dev-lines-break-area">Abschnitt 12.6.3</a>). Das
-        geschieht mit dem Datensatz aus zwölf Zahlen, der vor dem Setzen
+        geschieht mit dem Record aus zwölf Zahlen, der vor dem Setzen
         der Zeile angelegt wurde, und mit nichts anderem: Die Operationen
         hinter der vermerkten Stelle werden abgeschnitten, und der Fluss
-        ist wieder so, wie es im Datensatz steht. Nur die Marken werden
+        ist wieder so, wie es im Record steht. Nur die Marken werden
         eigens zurückgeholt: Diejenigen, die mit der Zeile auf die Seite
         gekommen sind, werden aus ihren ersten Operationen gelesen und
         warten wieder.</p>
 <p class="para">Ändert <code class="function">set_line</code> oder
         <code class="function">make_room</code> künftig noch etwas, was keine
         Operation der Seite ist, gehört also eine Zahl dafür in diesen
-        Datensatz und dorthin, wo die Zeilen zurückgenommen werden, eine
+        Record und dorthin, wo die Zeilen zurückgenommen werden, eine
         Anweisung, die den Wert wiederherstellt. Sonst nimmt ein Absatz, der zwei
         Zeilen auf die nächste Seite verschoben hat, den geänderten Wert
-        mit. Die Datensätze gelten nur für eine einzige Fläche: Hat der
+        mit. Die Records gelten nur für eine einzige Fläche: Hat der
         Zähler <code class="property">areas</code> weitergezählt, werden sie
         verworfen, und eine Zeile, die allein weitergegangen ist, ist die
         erste ihrer neuen Fläche. Dasselbe gilt eine Ebene höher für einen
@@ -2228,7 +2229,7 @@
         <code class="function">flush_<wbr>lines</code> und noch einmal in
         <code class="function">lines_<wbr>ahead</code>, und ebenso der zweite Umbruch mit
         Raum für das Zeichen am Zeilenende. Ob die Zeile davor umbrochen
-        wurde, steht im Datensatz einer Zeile, damit eine zurückgenommene
+        wurde, steht im Record einer Zeile, damit eine zurückgenommene
         Zeile wieder so eingezogen wird wie zuvor.</p>
 <p class="para"><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> erreicht
         <code class="function">set_ic</code> über seinen Index und mit seinem Wert

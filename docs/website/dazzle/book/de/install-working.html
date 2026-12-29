@@ -202,7 +202,8 @@ $ <kbd class="userinput">mkdir none; SP_ENCODING=utf-8 DAZZLE_FONTS=none dazzle 
 <p class="para">Die Variable <span id="install-working-fonts-indexterm-4" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code> nennt der
       Satzmaschine, wie im Befehl oben, Verzeichnisse, in denen sie
       <em class="emphasis">anstelle</em> derer des Systems suchen soll, mehrere
-      durch Doppelpunkte getrennt (<a class="xref" href="fonts.html#fonts-directories">Abschnitt 19.2.1, „Eigene Schriften“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      durch Doppelpunkte getrennt, unter Windows durch Semikolons
+      (<a class="xref" href="fonts.html#fonts-directories">Abschnitt 19.2.1, „Eigene Schriften“ im Buch <cite>Benutzerhandbuch</cite></a>).
       So setzt man ein Dokument in Schriften, die beim Projekt aufbewahrt
       werden, und erhält auf jedem Rechner dieselben Seiten. Ein leeres
       Verzeichnis oder eine Variable mit leerem Wert ergibt die
@@ -228,7 +229,7 @@ $ <kbd class="userinput">mkdir none; SP_ENCODING=utf-8 DAZZLE_FONTS=none dazzle 
       ein Verzeichnis des Rechners.</p>
 <p class="para">Dieses Verzeichnis nennt man der Satzmaschine mit der Variablen
       <span id="install-working-hyphenation-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>HYPHENATION</code>, mehrere Verzeichnisse durch
-      Doppelpunkte getrennt:</p>
+      Doppelpunkte getrennt, unter Windows durch Semikolons:</p>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_HYPHENATION=$HOME/hyphenation dazzle -t pdf -o book.pdf -d book.dsl xml.dcl book.xml</kbd></pre>
 <p class="para">Ohne die Variable wird kein Wort nach Mustern getrennt, und

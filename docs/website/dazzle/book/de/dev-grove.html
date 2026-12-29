@@ -31,7 +31,7 @@
 <nav class="toc page-toc" aria-label="Auf dieser Seite">
 <p class="toc-title">Auf dieser Seite</p>
 <ol>
-<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>Ein Datensatz für jeden Knoten</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>Ein Record für jeden Knoten</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-builder"><span class="label">6.2. </span>Der Builder</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-axes"><span class="label">6.3. </span>Zwei Wege nach oben, und die Geschwister</a></li>
 <li class="section"><a href="dev-grove.html#dev-grove-properties"><span class="label">6.4. </span>Klassen und Eigenschaften nach Namen</a></li>
@@ -73,9 +73,9 @@
     allgemeinen Modell von Knoten, seiner Implementierung auf der
     Grundlage der Ereignisse des Parsers und einem Weg, jede Klasse und
     jede Eigenschaft zu benennen. Hier bilden sie ein einziges Modul, und
-    für alle Klassen von Knoten gibt es einen einzigen Datensatz.</p>
+    für alle Klassen von Knoten gibt es einen einzigen Record.</p>
 <section id="dev-grove-node" class="section">
-<h2 class="title"><span class="label">6.1. </span>Ein Datensatz für jeden Knoten</h2>
+<h2 class="title"><span class="label">6.1. </span>Ein Record für jeden Knoten</h2>
 <p class="para"><span id="dev-grove-node-indexterm-1" class="indexterm"></span>Ein <code class="classname">GroveNode</code> hat dreizehn Felder. Das
       erste gibt an, zu welcher Klasse der Knoten gehört
       (<code class="property">node_class</code>: <code class="constant">GN_DOCUMENT</code>,
@@ -83,7 +83,7 @@
       <code class="constant">GN_PI</code> und achtzehn weitere). Welche Felder
       etwas bedeuten, hängt von der Klasse ab. Das Original hat für jede
       Klasse von Knoten eine eigene C++-Klasse mit dem, was sie braucht,
-      und sonst nichts. Ein einziger Datensatz für alle lässt sich
+      und sonst nichts. Ein einziger Record für alle lässt sich
       einfacher in Listen halten und weiterreichen; der Preis dafür sind
       Felder, die in den meisten Knoten leer sind.</p>
 <p class="para">Es gibt zwei Arten von Knoten, und der Unterschied zwischen
@@ -133,7 +133,7 @@
             (<code class="classname">GroveDeclRef</code>): auf eine Entität, eine
             Notation, einen Elementtyp, eine Liste von
             Attributdefinitionen, einen Knoten eines Inhaltsmodells, den
-            Dokumenttyp und beim Dokumentknoten auf den Datensatz seines
+            Dokumenttyp und beim Dokumentknoten auf den Record seines
             Groves. Jeder Leser wandelt ihn nach der Klasse des Knotens in
             den passenden Typ um
             (<code class="literal">node.get_decl() as ref[Entity]?</code>), und auch
@@ -212,7 +212,7 @@
           Verarbeitungsanweisung, eine Entitätsreferenz, eine Entität, an
           deren Stelle die Vorgabe trat, das <code class="literal">APPINFO</code>
           der Deklaration: Daraus wird ein Knoten oder ein Vermerk im
-          Datensatz des Groves.</p>
+          Record des Groves.</p>
 </li>
 </ul>
 </div>
@@ -227,7 +227,7 @@
       eine Hashtabelle darüber) und alle Elemente in Dokumentreihenfolge
       (<code class="property">elem_order</code>); diese letzte Liste entsteht erst,
       wenn ein Stylesheet zum ersten Mal nach der Nummer eines Elements
-      fragt. <code class="methodname">GroveInfo.of</code> findet den Datensatz
+      fragt. <code class="methodname">GroveInfo.of</code> findet den Record
       von jedem Knoten aus, indem es bis zum Dokumentknoten hinaufgeht.
       <code class="methodname">GroveManager<wbr>.fill_<wbr>from_<wbr>parse</code> trägt ein, was
       erst nach dem Ende des Parsens bekannt ist.</p>
@@ -495,7 +495,7 @@
 <section id="dev-grove-identity" class="section">
 <h3 class="title"><span class="label">6.8.5. </span>Ob zwei Knoten ein und derselbe sind, entscheidet, wofür sie stehen</h3>
 <p class="para"><span id="dev-grove-identity-indexterm-1" class="indexterm"></span>Eine Sicht wird erzeugt, wenn nach ihr gefragt wird, und
-        zwei Sichten auf dieselbe Sache können zwei Datensätze sein. Alles,
+        zwei Sichten auf dieselbe Sache können zwei Records sein. Alles,
         was prüft, ob zwei Knoten ein und derselbe sind –
         <code class="literal">node<span class="nb">-l</span>ist=?</code>, das Entfernen von Duplikaten aus
         einer Liste, die Prüfung, ob ein Knoten in einer Liste vorkommt –,
@@ -556,7 +556,7 @@
         ein geändertes Dokument mit dem Interpreter, der schon das vorige
         verarbeitet hat, und der Grove trägt beide Male die Nummer 0. Und ein Baum, den nicht
         der Builder erzeugt hat – etwa der, den die eigenen Tests der
-        Satzmaschine von Hand anlegen –, hat keinen solchen Datensatz:
+        Satzmaschine von Hand anlegen –, hat keinen solchen Record:
         <code class="methodname">GroveInfo.of</code> liefert für seine Knoten
         null, und wer fragt, versteht das als „keine Tabelle“ und nicht als
         Fehler. Die Testvorlagen <code class="literal">parse1</code> und

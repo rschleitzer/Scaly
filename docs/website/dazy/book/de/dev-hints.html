@@ -31,7 +31,7 @@
 <nav class="toc page-toc" aria-label="Auf dieser Seite">
 <p class="toc-title">Auf dieser Seite</p>
 <ol>
-<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Datensatz</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Record</a></li>
 <li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>Was aus einer Rolle gemacht wird</a></li>
 <li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>Wie das Stylesheet erzeugt wird</a></li>
 <li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>Was gelten muss: die Hinweise</a><ol>
@@ -81,7 +81,7 @@
     den Dokumenttyp sagt, den er geöffnet hat, und beide laufen
     unverändert unter node.</p>
 <section id="dev-hints-read" class="section">
-<h2 class="title"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Datensatz</h2>
+<h2 class="title"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Record</h2>
 <p class="para"><span id="dev-hints-read-indexterm-1" class="indexterm"></span>Der Parser reicht die Verarbeitungsanweisungen des Dokumenttyps
       mit ihm weiter. <code class="methodname">Core.hints</code> liefert jene,
       deren Ziel <code class="literal">ed</code> ist oder mit
@@ -119,7 +119,7 @@
             <code class="literal">{ version, elements, attributes, roles, errors,
             warnings, passed }</code>: die Tipps nach Element (und
             nach Element in einem Kontext) und nach Attribut (und nach
-            Wert), und die Rollen als Liste von Datensätzen. Ein
+            Wert), und die Rollen als Liste von Records. Ein
             Hinweis mit einem Fehler wird weggelassen und in
             <code class="literal">errors</code> gemeldet, jeder in einer Zeile,
             in der die Anweisung, wie sie geschrieben wurde, vor dem
@@ -138,18 +138,18 @@
 </div>
 </dl>
 </div>
-<p class="para">Eine Rolle ist ein Datensatz, und alles hinter
+<p class="para">Eine Rolle ist ein Record, und alles hinter
       <code class="function">read_hints</code> arbeitet mit solchen
-      Datensätzen:</p>
+      Records:</p>
 <pre class="programlisting">
 <code class="language-javascript">{ role, element, attribute, values, context, level, src,
   columns, around, width, name, align, icon, preferred, tip }</code></pre>
 <p class="para"><code class="literal">attribute</code> ist null bei einer Rolle, die
       allein am Namen des Elements festgemacht ist; ist sie an einem
       Attribut festgemacht, werden die Hinweise zu einem Element, einem
-      Attribut und einem Kontext zu einem Datensatz zusammengelegt,
+      Attribut und einem Kontext zu einem Record zusammengelegt,
       dessen <code class="literal">values</code> wachsen. Alles andere im Modul
-      stellt einem solchen Datensatz drei Fragen und baut durchweg auf
+      stellt einem solchen Record drei Fragen und baut durchweg auf
       ihnen auf: ob die Rolle allein am Namen festgemacht ist
       (<code class="code">attribute === null</code>), ob sie überall gilt
       (<code class="code">context === null</code>) und welcher von mehreren

@@ -96,7 +96,7 @@ dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
 generated: generated: PASS (19 tables are what their scripts write)
 release-layout: release-layout: PASS (99 checks)
 release-versions: release-versions: PASS (26 checks)
-dazzle-page: page: all 19 checks PASS
+dazzle-page: page: all 23 checks PASS
 sgml: 386 of 386 models ESIS-identical
 opensp: opensp: PASS (42 passed)
 sgml-wasm: 386 of 386 models ESIS-identical
@@ -385,12 +385,12 @@ opensp: PASS (42 passed)</pre>
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
-<dd class="listitem"><p class="para">Zweiundzwanzig Dokumente, jedes als PDF und als
+<dd class="listitem"><p class="para">Dreiundzwanzig Dokumente, jedes als PDF und als
             Seitenbeschreibung gesetzt. Beide werden Byte für Byte mit
             Dateien verglichen, die beim Aufzeichnen Seite für Seite
             angesehen wurden: ein kleines Buch, gefundene und
             eingebettete Schriften, Unterschneidung, Formeln, Links,
-            Lesezeichen, Bilder in SVG und PNG, Fußnoten, Zusammenhalt,
+            Lesezeichen, Bilder in SVG, PNG und PDF, Fußnoten, Zusammenhalt,
             Kästen, Tabellen, Spalten. Die Suite weist nach, dass sich
             nichts unbemerkt ändert, nicht, dass die Seiten richtig
             sind. Eine beabsichtigte Änderung zeigt sich als Abweichung,
@@ -702,8 +702,8 @@ opensp: PASS (42 passed)</pre>
         Sie prüfen die Ausgabe der Portierung auch an der des Originals:
         Der erste Test führt das Originalprogramm aus, wenn es auf dem
         Rechner liegt; für den zweiten steht dessen Ausgabe in einer
-        Datei. Sind beide Ausgaben inzwischen gleich, so meldet es der
-        erste, und der zweite schlägt fehl. Dann ist die Abweichung
+        Datei. Sind beide Ausgaben inzwischen gleich, so schlägt der
+        Test fehl. Dann ist die Abweichung
         durch eine Änderung auf der einen oder der anderen Seite
         verschwunden, und der Test wird samt seiner Datei entfernt,
         nicht behalten. Eine neue beabsichtigte Abweichung bekommt einen

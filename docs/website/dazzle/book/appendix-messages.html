@@ -1089,6 +1089,19 @@ dazzle:E: cannot open output file "out/memo.txt" (No such file or directory)</pr
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term"><samp class="computeroutput">output file "<var class="replaceable">file</var>" not written: the document sets no page</samp></dt>
+<dd class="listitem"><p class="para">From the PDF backend: no rule made anything that stands on
+            a page, because every element that was processed came to an
+            <code class="literal">(empty-<wbr>sosofo)</code>, for example. A PDF has at
+            least one page, so no file is written, and one of that name
+            that was there before stays as it was. The status of the run
+            is 1. Where the reason is an error that was reported, a
+            document that does not exist or a cell outside a table, that
+            error alone is reported. With <code class="option"><span class="nb">-t c</span>anvas</code> the same document gives
+            a page description without pages, and no message.</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term"><samp class="computeroutput">page <var class="replaceable">n</var> of a page<span class="nb">-s</span>equence has no page model</samp></dt>
 <dd class="listitem"><p class="para">From the PDF backend: a <code class="literal">page<span class="nb">-s</span>equence</code> was
             made without page models (<a class="xref" href="pages.html#pages-models">Section 18.3</a>). Where

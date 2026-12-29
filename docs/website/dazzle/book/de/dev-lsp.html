@@ -198,7 +198,7 @@
 <div class="varlistentry">
 <dt class="term"><code class="literal">study</code></dt>
 <dd class="listitem"><p class="para">was eine Datei definiert und welche Namen sie nennt. Ein
-            einziger Durchgang durch die Tokens notiert jede Definition
+            einziger Durchlauf durch die Tokens notiert jede Definition
             der obersten Ebene (<code class="classname">Def</code>) und jeden
             Namen mit der Rolle, die er spielt
             (<code class="classname">Use</code>: eine Variable, die um ihn herum
@@ -355,7 +355,7 @@
       sechs Formen von <code class="option"><span class="nb">-2</span></code>
       (<code class="methodname">Knowledge<wbr>.extended</code>) werden ohne diese Frage
       hinzugefügt, und keiner ihrer Namen steht schon in der Tabelle. Was
-      sonst nach dem ersten Durchgang Namen in die Tabelle einträgt, fragt
+      sonst nach dem ersten Durchlauf Namen in die Tabelle einträgt, fragt
       <code class="methodname">Knowledge<wbr>.position</code>.
       <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> sichert das
       Schlüsselwort bei seiner Klasse, und das mit jedem Backend; nach der
@@ -712,8 +712,8 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         Tabelle <code class="property">known</code> wie die Klassen der Norm,
         gekennzeichnet mit <code class="constant">K_EXTENSION</code>, und als Name
         steht dort ihr öffentlicher Bezeichner. Daraus folgt zweierlei
-        für alle, die einen Durchgang durch diese Tabelle schreiben. Ein
-        Durchgang, der Klassen sucht, um sie anzubieten oder unter den
+        für alle, die einen Durchlauf durch diese Tabelle schreiben. Ein
+        Durchlauf, der Klassen sucht, um sie anzubieten oder unter den
         Namen auszugeben, übergeht einen solchen Eintrag, denn niemand
         kann einen öffentlichen Bezeichner schreiben, wo eine Klasse
         erwartet wird. Und die Frage, welche Klasse dieses
@@ -849,7 +849,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         beantwortet werden, der Server muss noch da sein, und der
         wiederhergestellte Text muss die Probleme haben, die er vorher
         hatte. Mit <code class="envar">TYPING_SEED</code> werden andere Stellen
-        gezogen. Eine neue Anfrage oder ein neuer Durchgang durch die
+        gezogen. Eine neue Anfrage oder ein neuer Durchlauf durch die
         Tokens kommt zu den Fragen hinzu, die dieser Test stellt.</p>
 </section>
 <section id="dev-lsp-file-page" class="section">
@@ -1092,7 +1092,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <code class="language-dsssl">(two <span class="n">1</span> &#60;![CDATA[ <span class="s">"&#60;b&#62;"</span> ]]&#62;)
 (<span class="k">define</span> &#60;!-- what it is --&#62; (twice n) (* <span class="n">2</span> n))</code></pre>
 <p class="para">Der Leser bildet aus dem Kommentar und aus den Begrenzern des
-        markierten Abschnitts Tokens. Ein Durchgang, der das nächste Token
+        markierten Abschnitts Tokens. Ein Durchlauf, der das nächste Token
         für den nächsten Datenwert hält, zählt deshalb in der ersten Zeile
         vier Argumente, wo die Satzmaschine zwei sieht, und findet in der
         zweiten keine Definition: <code class="literal">twice</code> ist dann
@@ -1101,12 +1101,13 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
         anderen: <code class="methodname">Study<wbr>.after</code> führt zum Datenwert
         hinter einem Datenwert, <code class="methodname">Study.into</code> zum
         ersten Datenwert einer Liste. Beide übergehen Markup, und die
-        Durchgänge der Untersuchung bewegen sich mit ihnen – durch die
+        Durchläufe der Untersuchung bewegen sich mit ihnen – durch die
         Formen, die Bindungen, die formalen Argumente, die Zweige, die
-        Schlüsselwörter eines <code class="literal">make</code> mit ihren Werten.
+        Schlüsselwörter eines <code class="literal">make</code> mit ihren Werten,
+        eine Definition innerhalb eines Rumpfs.
         Die Stelle in einem Aufruf, an der die Schreibmarke steht
         (<code class="methodname">assist<wbr>.place_in</code>), und der Text einer
-        Signatur werden in eigenen Durchgängen ermittelt, die Markup
+        Signatur werden in eigenen Durchläufen ermittelt, die Markup
         selbst übergehen, der Text der Signatur mit
         <code class="methodname">answers<wbr>.past_<wbr>markup</code>.</p>
 <p class="para">Dasselbe gilt, wenn keine Liste durchlaufen, sondern nur nach
@@ -1127,41 +1128,42 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
         Regel „element element“; ein Aufruf zeigt keine Argumente, ein
         <code class="literal">make</code> bietet keine Merkmale an, und die Datei
         wird um eine Spalte eingerückt.</p>
-<p class="para">Ein neuer Durchgang durch die Datenwerte einer Liste verwendet
+<p class="para">Ein neuer Durchlauf durch die Datenwerte einer Liste verwendet
         diese beiden Schritte, eine neue Frage zu einer Form diese beiden
         Prozeduren, nie die Nummer eines Tokens plus eins. Das sichern
-        zwei Runden von <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>. Die
-        eine gilt einem Stylesheet mit Markup zwischen den Datenwerten:
+        drei Runden von <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>.
+        Eine gilt einem Stylesheet mit Markup zwischen den Datenwerten:
         Kein Problem wird gemeldet, die Definitionen stehen in der
         Gliederung, der Aufruf einer davon zeigt ihre formalen Argumente,
         und eine Variable, die hinter einem Kommentar gebunden wird, wird
-        dort gefunden, wo sie verwendet wird. Die andere gilt einem
+        dort gefunden, wo sie verwendet wird. Eine zweite gilt einem
         Stylesheet mit einem Kommentar vor dem Kopf jeder Form und
         demselben Stylesheet ohne die Kommentare: Die Probleme, die
         Gliederung, die Argumente eines Aufrufs, das Angebot eines
         <code class="literal">make</code> und die Einrückung sind bei beiden
-        gleich.</p>
-<p class="para">Ein Durchgang der Untersuchung hält sich nicht an diese
-        Schritte. <code class="methodname">Study<wbr>.inner</code> erkennt eine
-        Definition innerhalb eines Rumpfs, die die Satzmaschine nicht
-        liest, an dem Token hinter ihrer Klammer. Steht
+        gleich. Die dritte gilt einer Definition innerhalb eines Rumpfs, mit
+        einem Kommentar vor ihrem <code class="literal">define</code>, dahinter und
+        vor dem Namen, den sie bindet.</p>
+<p class="para">Dieser letzte Fall verdient ein paar Worte, denn hier sagt der
+        Server mehr als die Satzmaschine.
+        <code class="methodname">Study<wbr>.inner</code> erkennt eine Definition
+        innerhalb eines Rumpfs, die die Satzmaschine nicht liest. Steht
         <code class="literal">(define m 2)</code> im Rumpf einer Prozedur, dann ist
         das ein einziges Problem, ein Fehler mit dem Code
-        <code class="literal">inner-<wbr>define</code>. Steht ein Kommentar vor
-        <code class="literal">define</code>, so meldet der Server stattdessen als
-        Warnungen, dass <code class="literal">define</code> und
-        <code class="literal">m</code> nirgends definierte Namen sind. Die
-        Satzmaschine liest die Form in keinem der beiden Fälle als
-        Definition, ob mit dem Kommentar oder ohne ihn. Folgt im Rumpf
+        <code class="literal">inner-<wbr>define</code>, ob mit einem Kommentar vor
+        <code class="literal">define</code> oder ohne ihn. Der Name ist für den Rest
+        des Rumpfs gebunden, wie es gemeint war, und die Korrektur, die der
+        Server anbietet, bindet ihn mit <code class="literal">let</code>
+        (<code class="methodname">assist<wbr>.inner_<wbr>define</code>) und behält die
+        Kommentare. Die Satzmaschine kennt die Form nicht als
+        Definition. Folgt im Rumpf
         noch ein Ausdruck, wie überall, wo wirklich eine innere Definition
         gemeint ist, dann meldet die Satzmaschine beim Laden, dass eine
         schließende Klammer fehlt, denn ein Rumpf ist ein einziger
         Ausdruck. Ist die Form der ganze Rumpf, dann meldet sie nichts,
         bis der Rumpf ausgewertet wird, und dann, dass
         <code class="literal">define</code> und <code class="literal">m</code> nirgends
-        definierte Variablen sind. Das Stylesheet mit einem Kommentar vor
-        jedem Kopf enthält keine Definition innerhalb eines Rumpfs, und
-        deshalb sichert kein Test diesen Fall.</p>
+        definierte Variablen sind.</p>
 </section>
 <section id="dev-lsp-indent" class="section">
 <h3 class="title"><span class="label">18.8.17. </span>Das Einrücken ändert nur den Leerraum, mit dem eine Zeile beginnt</h3>
@@ -1222,7 +1224,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <section id="dev-lsp-left" class="section">
 <h2 class="title"><span class="label">18.9. </span>Was noch offen ist</h2>
 <p class="para">Was der Server nicht tut, steht im README unter „In an editor“
-      (In einem Editor), und diese Liste ist maßgeblich. Fünf Punkte,
+      (In einem Editor), und diese Liste ist maßgeblich. Vier Punkte,
       teils daraus, teils darüber hinaus, begegnen einem Entwickler
       zuerst. Der Server weiß nicht, für welches Backend ein Stylesheet
       geschrieben ist: Was mit einem Backend eine Erweiterung ist und mit
@@ -1235,9 +1237,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
       eigene Spezifikation, wenn sie allein geöffnet ist, keine Hauptdatei
       offen ist und daneben oder darüber keine gefunden wird; für einen
       solchen Fall nennt die Einstellung <code class="literal">stylesheet</code> die
-      Hauptdatei. Und eine Definition innerhalb eines Rumpfs erkennt er
-      nicht als solche, wenn vor ihrem <code class="literal">define</code> ein
-      Kommentar steht (<a class="xref" href="dev-lsp.html#dev-lsp-markup-args">Abschnitt 18.8.16</a>).</p>
+      Hauptdatei.</p>
 </section>
 <section id="dev-lsp-tests" class="section">
 <h2 class="title"><span class="label">18.10. </span>Die Tests, die es sichern</h2>
@@ -1254,7 +1254,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
       Für dieses Kapitel ausgeführt, gab es Folgendes aus:</p>
 <pre class="screen">
 dssslls-knowledge: PASS (46 forms, 658 procedures, 46 flow object classes, 170 inherited characteristics, 118 symbols, 894 named characters read from the engine; 2990 pairs of a class and a keyword asked of the engine, 204 taken, as the server says; ...)
-dssslls-features: PASS (159 checks: ...)
+dssslls-features: PASS (165 checks: ...)
 dssslls-page: PASS (18 checks: ...)
 dssslls-names: PASS (12 checks: ...)
 dssslls-extension: PASS (22 checks: ...)

@@ -64,7 +64,7 @@
 <li class="section"><a href="dev-values.html#dev-values-brackets"><span class="label">8.14.7. </span>Wer die Auswertungsregion festlegt, gibt an, wessen Memos sie hat, und wer in einer Auswertung auswertet, verschiebt die Basis der Rahmenmarke</a></li>
 <li class="section"><a href="dev-values.html#dev-values-off"><span class="label">8.14.8. </span>Ein Lauf mit ausgeschalteter Rahmenmarke ist richtig und bleibt getestet</a></li>
 <li class="section"><a href="dev-values.html#dev-values-hot"><span class="label">8.14.9. </span>Die Primitive der ersten Hälfte behalten die Nummern 0 bis 24, und kein Zweig dort belegt Speicher in einer eigenen Region</a></li>
-<li class="section"><a href="dev-values.html#dev-values-width"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Datensatz mit mehreren Feldern wird an einer einzigen Stelle gebaut</a></li>
+<li class="section"><a href="dev-values.html#dev-values-width"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Record mit mehreren Feldern wird an einer einzigen Stelle gebaut</a></li>
 <li class="section"><a href="dev-values.html#dev-values-shapes"><span class="label">8.14.11. </span>Eine Knotenliste wird über ihre Zugriffsfunktionen gelesen, und eine Liste, in der <code class="property">single</code> belegt ist, enthält sonst nichts</a></li>
 <li class="section"><a href="dev-values.html#dev-values-index"><span class="label">8.14.12. </span><code class="property">element_<wbr>index</code> ist der Platz eines Elements in der Dokumentreihenfolge, und der Nummern-Cache beruht darauf</a></li>
 <li class="section"><a href="dev-values.html#dev-values-listed"><span class="label">8.14.13. </span>Ein Name, den die Satzmaschine über die Norm hinaus bindet, steht in <code class="classname">Extensions</code></a></li>
@@ -120,7 +120,7 @@
 <p class="para"><span id="dev-values-union-indexterm-1" class="indexterm"></span>Das Original hat für jede Art von Wert eine Klasse, etwa vierzig
       unter einer gemeinsamen Basisklasse. Hier sind sie die Varianten
       einer einzigen Union, <code class="classname">ELObj</code>, und jede
-      Variante ist ein kleiner Datensatz. Typumwandlungen gibt es nicht:
+      Variante ist ein kleiner Record. Typumwandlungen gibt es nicht:
       Eine Routine, die wissen muss, was sie vor sich hat, fragt mit
       <code class="literal">choose</code>. Aus jeder virtuellen Methode ist eine
       Funktion der Union geworden, mit einem <code class="literal">else</code> für
@@ -143,7 +143,7 @@
 <colgroup><col style="width: 19%"><col style="width: 25%"><col style="width: 56%"></colgroup>
 <thead class="thead">
 <tr class="row"><th class="entry" scope="col">Variante</th>
-<th class="entry" scope="col">Datensatz</th>
+<th class="entry" scope="col">Record</th>
 <th class="entry" scope="col">Was sie enthält</th>
 </tr>
 </thead>
@@ -174,7 +174,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="literal">LenSpec</code>, <code class="literal">DispSpace</code>, <code class="literal">InlSpace</code></td>
 <td class="entry"><code class="classname">LengthSpecObj</code>, <code class="classname">DisplaySpaceObj</code>, <code class="classname">InlineSpaceObj</code></td>
-<td class="entry">Je einen Zeiger: auf eine <code class="classname">EngLenSpec</code> (eine Länge mit den Faktoren von <code class="literal">display<span class="nb">-s</span>ize</code>, von <code class="literal">table<span class="nb">-u</span>nit</code> und der beiden Seiten einer dekorierten Fläche) oder auf den Datensatz <code class="classname">DisplaySpace</code> oder <code class="classname">InlineSpace</code> aus dem Code für die Stile.</td>
+<td class="entry">Je einen Zeiger: auf eine <code class="classname">EngLenSpec</code> (eine Länge mit den Faktoren von <code class="literal">display<span class="nb">-s</span>ize</code>, von <code class="literal">table<span class="nb">-u</span>nit</code> und der beiden Seiten einer dekorierten Fläche) oder auf den Record <code class="classname">DisplaySpace</code> oder <code class="classname">InlineSpace</code> aus dem Code für die Stile.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">Box</code></td>
 <td class="entry"><code class="classname">BoxObj</code></td>
@@ -243,9 +243,9 @@
       Modul ist manches nur deshalb so gebaut, damit es dabei bleibt: Eine
       Closure und ein Primitiv halten ihre
       <code class="classname">Signature</code> hinter einem Zeiger, eine Adresse
-      ebenso ihren Datensatz; ein Sosofo besteht aus einer Art und genau
+      ebenso ihren Record; ein Sosofo besteht aus einer Art und genau
       zwei Zeigern; und die Merkmale eines Flow-Objekts, ein Dutzend
-      Zeichenketten und mehr, liegen in einem eigenen Datensatz
+      Zeichenketten und mehr, liegen in einem eigenen Record
       (<code class="classname">FlowObj</code>), auf den eine Variante mit einem
       einzigen Zeiger verweist. Die Felder <code class="property">start</code> und
       <code class="property">named</code> einer Knotenliste sind zwei
@@ -446,7 +446,7 @@
 <h2 class="title"><span class="label">8.6. </span>Knotenlisten</h2>
 <p class="para"><span id="dev-values-nodelists-indexterm-1" class="indexterm"></span><span id="dev-values-nodelists-indexterm-2" class="indexterm"></span>Mit keinem Wert arbeitet ein Stylesheet so viel wie mit der
       Knotenliste, und keiner kostet so viel, wenn er unbedacht erzeugt
-      wird. Ein einziger Datensatz dient allen Knotenlisten:</p>
+      wird. Ein einziger Record dient allen Knotenlisten:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">define</span> NodeListObj (nodes: ref[Array[ref[GroveNode]?]]?, start: i32, named: i32,
                     prefix: ref[Array[int]]?, gen: ref[SelectGen]?, single: ref[GroveNode]?)</code></pre>
@@ -529,7 +529,7 @@
       oder der Länge einer Liste wachsen. Drei Entscheidungen dabei beruhen
       auf Messungen und sind im Code vermerkt. Erstens hält eine Auswahl
       genau dort an, bis wohin gefragt wurde, weil sie bei jedem Schritt ein
-      Muster auswertet; ein Durchgang entlang einer Achse dagegen verdoppelt, was
+      Muster auswertet; ein Durchlauf entlang einer Achse dagegen verdoppelt, was
       er hat, wenn mehr verlangt wird, damit ein Aufrufer, der eine ganze Liste
       durchgeht, nur einmal zahlt. Zweitens wird eine Verkettung von
       Verkettungen in einem einzigen Durchgang durch alle Ebenen aufgelöst
@@ -550,7 +550,7 @@
       die nach einer Knotenliste fragt, auch die zweite Variante kennen.
       Eine Liste, die aus einer benannten abgeleitet ist, ist eine
       gewöhnliche Liste.</p>
-<p class="para">Code außerhalb des Moduls sieht nicht in den Datensatz hinein. Er
+<p class="para">Code außerhalb des Moduls sieht nicht in den Record hinein. Er
       fragt <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>is_<wbr>empty</code>,
       <code class="methodname">ELObj<wbr>.node_<wbr>list_<wbr>count</code> und
       <code class="methodname">ELObj<wbr>.node_<wbr>list_node</code>, wenn er Positionen
@@ -641,8 +641,8 @@
       den Stil und die Merkmale, die nicht geerbt werden
       (<code class="property">dnic</code>, <code class="property">nic</code>,
       <code class="property">nic_code</code>). Das Ganze ist ein
-      Datensatz und keine Variante, und es dient zwei Zwecken: Derselbe
-      Datensatz ist, in einer <code class="classname">FlowObjBox</code>, auch der
+      Record und keine Variante, und es dient zwei Zwecken: Derselbe
+      Record ist, in einer <code class="classname">FlowObjBox</code>, auch der
       Wert, an den <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> einen
       Bezeichner bindet; so findet ein <code class="literal">make</code> seine
       Klasse. Welche Klasse welches Schlüsselwort nimmt und wie die
@@ -1675,8 +1675,8 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
       stehen noch die Positionen des vorigen Laufs. Deshalb wird bei den Groves selbst
       nachgesehen, ob etwas „in demselben Grove“ liegt:
       <code class="methodname">GroveInfo<wbr>.same_<wbr>grove</code> vergleicht die
-      Datensätze, unter denen die Groves der beiden Knoten bekannt sind
-      (<code class="methodname">GroveInfo.of</code>), und ein solcher Datensatz
+      Records, unter denen die Groves der beiden Knoten bekannt sind
+      (<code class="methodname">GroveInfo.of</code>), und ein solcher Record
       entsteht zusammen mit seinem Grove. Das Original fragt stattdessen nach
       dem Index des Groves, und ebenso tut es jede Stelle, die einen Index
       ausgibt (<code class="methodname">GroveInfo<wbr>.index_of</code>). Hier taugt er
@@ -1687,7 +1687,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
       ein Element, das bei einer Änderung verarbeitet wird, würde von dieser
       Position aus weitergezählt. Eine Position aus einem anderen Grove wird nicht
       verwendet, und das Zählen beginnt beim Dokumentelement. Zwei von Hand
-      erzeugte Groves, die keinen Datensatz haben, gelten als einer.</p>
+      erzeugte Groves, die keinen Record haben, gelten als einer.</p>
 <p class="para">Der Fall dazu ist ein Teil von
       <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
       (<code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>numbers.sgml</code> mit
@@ -1871,9 +1871,9 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         Stackrahmen den Text zurückgeben könnte, wenn der Puffer also in der
         Auswertungsregion selbst liegt. Einen Puffer in der Memo-Region, in
         einem eigenen Block oder im Grove übernimmt es, wie er ist. Für einen
-        neuen Datensatz, der eine Zeichenkette aufbewahrt, ist dieselbe Frage
+        neuen Record, der eine Zeichenkette aufbewahrt, ist dieselbe Frage
         zu stellen: In welcher Region liegt dieser Puffer, und überlebt diese
-        Region den Datensatz?</p>
+        Region den Record?</p>
 <p class="para">Ein Zeiger in der Gegenrichtung ist immer zulässig: Ein Wert in
         der Region einer Regel darf einen Knoten des Groves, einen
         Bezeichner, ein Symbol oder den Wert einer Definition enthalten. Ein
@@ -1907,7 +1907,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         es ebenso.</p>
 <p class="para">Leicht verletzt wird die Regel durch Caches. Eine Tabelle, die
         sich merkt, was ein Ausdruck ergeben hat, ein Feld des Interpreters,
-        das das letzte Ergebnis aufbewahrt, ein Datensatz der Verarbeitung,
+        das das letzte Ergebnis aufbewahrt, ein Record der Verarbeitung,
         der einen Wert über zwei Knoten hinweg enthält: Wurde der Wert
         während einer Regel über
         <code class="methodname">Interpreter<wbr>.get_host</code> erzeugt, so ist er
@@ -2085,7 +2085,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         Zeichenkette kopiert wird. Auch die Grenzen – 2000 Objekte, 1000
         Zeichen, 100 Teile, 64 Glieder – gehören zum Urteil: Jenseits
         davon kostet die Kopie mehr als die Spanne, die sie freigibt, und
-        der Durchgang durch das Ergebnis darf nicht selbst jede Rückkehr
+        der Durchlauf durch das Ergebnis darf nicht selbst jede Rückkehr
         verteuern.</p>
 </section>
 <section id="dev-values-declarations" class="section">
@@ -2276,7 +2276,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         virtuellen Maschine (<a class="xref" href="dev-interpreter.html">Kapitel 7</a>).</p>
 </section>
 <section id="dev-values-width" class="section">
-<h3 class="title"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Datensatz mit mehreren Feldern wird an einer einzigen Stelle gebaut</h3>
+<h3 class="title"><span class="label">8.14.10. </span>Ein Wert bleibt sechs Wörter groß: Eine neue Variante ist nicht breiter als eine Knotenliste, und ein Record mit mehreren Feldern wird an einer einzigen Stelle gebaut</h3>
 <p class="para">Jeder Wert eines Laufs ist so groß wie die breiteste Variante
         von <code class="classname">ELObj</code>, und ein Lauf erzeugt Millionen
         davon. Eine neue Variante, die mehr als fünf Wörter enthält, oder
@@ -2294,7 +2294,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         64-Bit-Rechner müssen dort fünf Wörter zu 64 Bit stehen, also
         vierzig Byte.</p>
 <p class="para">Die zweite Hälfte der Regel betrifft die Art, wie Scaly
-        konstruiert. Ein Datensatz wird nach Position konstruiert. Fehlt
+        konstruiert. Ein Record wird nach Position konstruiert. Fehlt
         dabei ein Argument, wird der Aufruf trotzdem kompiliert, und im
         letzten Feld bleibt, was gerade im Speicher stand. Deshalb hat
         <code class="classname">NodeListObj</code> einen einzigen Konstruktor, der
@@ -2303,7 +2303,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
         Feldern wird an genau einer Stelle konstruiert, in
         <code class="methodname">SelectGen.make</code>; jede Routine, die eine
         Liste erzeugt, die sich beim Abfragen füllt, ruft diese Methode auf.
-        Kommt in einem der beiden Datensätze ein Feld hinzu, wird es dort
+        Kommt in einem der beiden Records ein Feld hinzu, wird es dort
         ergänzt und in derselben Änderung bei jedem Aufruf des einen
         Konstruktors. Die Regel für die ganze Portierung steht in
         <a class="xref" href="dev-port.html">Kapitel 4</a>.</p>
@@ -2311,7 +2311,7 @@ dazzle:ask.dsl:13:12:I: debug "#f"</pre>
 <section id="dev-values-shapes" class="section">
 <h3 class="title"><span class="label">8.14.11. </span>Eine Knotenliste wird über ihre Zugriffsfunktionen gelesen, und eine Liste, in der <code class="property">single</code> belegt ist, enthält sonst nichts</h3>
 <p class="para">Die vier Gestalten aus <a class="xref" href="dev-values.html#dev-values-nodelists">Abschnitt 8.6</a>
-        teilen sich einen Datensatz, und eine Routine, die
+        teilen sich einen Record, und eine Routine, die
         <code class="property">nodes</code> unmittelbar liest, ist nur für eine
         davon richtig. Sie sieht ein leeres Array, wenn ein Generator noch
         nicht gefragt wurde, null, wenn der Knoten im Wert selbst

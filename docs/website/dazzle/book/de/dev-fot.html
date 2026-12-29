@@ -126,7 +126,7 @@
 <h2 class="title"><span class="label">11.1. </span>Die Schnittstelle: ein Baum, in Aufrufen mitgeteilt</h2>
 <p class="para"><span id="dev-fot-interface-indexterm-1" class="indexterm"></span>Der Verarbeitungskontext spricht mit einem einzigen Objekt, einer
       Senke der Klasse <code class="classname">FotSink</code>. Sie ist ein
-      Datensatz aus sieben Buildern, von denen genau einer vorhanden ist,
+      Record aus sieben Buildern, von denen genau einer vorhanden ist,
       und einer Warteschlange:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">define</span> FotSink (sgml: ref[SgmlFOTBuilder]?, rtf: ref[RtfFOTBuilder]?, tex: ref[TeXFOTBuilder]?,
@@ -201,7 +201,7 @@
       mit der Schriftgröße, <code class="methodname">FotSink<wbr>.start_<wbr>sequence</code>,
       <code class="methodname">FotSink<wbr>.start_node</code> für das erste
       <code class="tag">p</code>, <code class="methodname">FotSink<wbr>.start_<wbr>paragraph</code> mit
-      einem Datensatz, der den Abstand davor enthält,
+      einem Record, der den Abstand davor enthält,
       <code class="methodname">FotSink<wbr>.characters_<wbr>from_node</code>,
       <code class="methodname">FotSink<wbr>.end_<wbr>paragraph</code>,
       <code class="methodname">FotSink<wbr>.end_node</code> und so weiter bis zum
@@ -223,7 +223,7 @@
             sammelt Attribute in einem Puffer und schreibt sie in das
             nächste Start-Tag. Das TeX-Backend sammelt eine Folge von
             Definitionen, die es in die nächste Gruppe schreibt, das
-            HTML-Backend füllt einen Datensatz, den es auf einen Stack
+            HTML-Backend füllt einen Record, den es auf einen Stack
             legt. Was das PDF-Backend damit tut, steht in
             <a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>. Um zu erkennen, was ihm
             übergeben wurde, fragt ein Builder
@@ -235,7 +235,7 @@
 <div class="varlistentry">
 <dt class="term">Die Merkmale des Flow-Objekts selbst</dt>
 <dd class="listitem"><p class="para">Was nicht geerbt wird, kommt als Argument des Aufrufs: ein
-            Datensatz der Klasse (<code class="classname">TableNIC</code>,
+            Record der Klasse (<code class="classname">TableNIC</code>,
             <code class="classname">RuleNIC</code>,
             <code class="classname">LinkNIC</code>,
             <code class="classname">CharacterNIC</code> und die übrigen, in
@@ -245,7 +245,7 @@
             Zusammenhalt, Umbrüchen und Abständen. Eine Klasse, für die es
             beides gibt, bekommt beides
             (<code class="literal">start_<wbr>box(nic, dnic)</code>). Der
-            Verarbeitungskontext füllt die Datensätze, und sie gelten nur
+            Verarbeitungskontext füllt die Records, und sie gelten nur
             für diesen Aufruf.</p>
 </dd>
 </div>
@@ -263,7 +263,7 @@
             den Knoten, wenn Herkunftsangaben zum Text verlangt sind. Für
             ein Flow-Objekt der Klasse <code class="literal">character</code> gibt
             es <code class="methodname">FotSink<wbr>.character</code> mit dem
-            zugehörigen Datensatz.</p>
+            zugehörigen Record.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -633,15 +633,15 @@
       <code class="constant">SV_SET_IC</code> (1) bis
       <code class="constant">SV_FILE_COPY</code> (167), eine für jeden Aufruf des
       Baums, und gibt an, welche der übrigen Felder benutzt werden. Der
-      Datensatz ist nur der Vereinbarung nach eine Union: Jedes Feld hat
+      Record ist nur der Vereinbarung nach eine Union: Jedes Feld hat
       einen Wert, und die Typkennung besagt, welches zu lesen ist. Ein
-      Merkmal liegt in <code class="property">ic</code>, der Datensatz für
-      abgesetzte Flow-Objekte in <code class="property">dnic</code>, der Datensatz
+      Merkmal liegt in <code class="property">ic</code>, der Record für
+      abgesetzte Flow-Objekte in <code class="property">dnic</code>, der Record
       einer Klasse ohne seinen Typ in <code class="property">nic</code>
       (<code class="classname">NICRef</code>), eine Zahl wie der Teil einer
       Kopfzeile in <code class="property">flags</code>. Zwei Aufrufe der
       Transformation, die mehrere Zeichenketten haben, legen in
-      <code class="property">nic</code> einen eigenen kleinen Datensatz ab
+      <code class="property">nic</code> einen eigenen kleinen Record ab
       (<code class="classname">SaveElementRec</code>,
       <code class="classname">SaveDocTypeRec</code>). Die aufzeichnenden
       Prozeduren (<code class="methodname">SaveFOTBuilder<wbr>.record0</code> für
@@ -649,13 +649,13 @@
       <code class="methodname">SaveFOTBuilder<wbr>.record_dnic</code>,
       <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>flags</code>,
       <code class="methodname">SaveFOTBuilder<wbr>.record_str</code> und eine für
-      jeden Datensatz einer Klasse) kopieren, was ihnen übergeben wird,
+      jeden Record einer Klasse) kopieren, was ihnen übergeben wird,
       auf die Speicherseite der Warteschlange
-      (<a class="xref" href="dev-fot.html#dev-fot-copies">Abschnitt 11.6.5</a>) und hängen den Datensatz an eine
+      (<a class="xref" href="dev-fot.html#dev-fot-copies">Abschnitt 11.6.5</a>) und hängen den Record an eine
       Liste an, zu der ein Zeiger auf ihr Ende gehört.</p>
 <p class="para"><span id="dev-fot-save-indexterm-5" class="indexterm"></span><code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> spielt eine
       Warteschlange ab: Es durchläuft die Liste, und
-      <code class="methodname">FotSink<wbr>.emit_one</code> führt für jeden Datensatz
+      <code class="methodname">FotSink<wbr>.emit_one</code> führt für jeden Record
       den Aufruf der Senke aus, den die Typkennung nennt, mit den
       aufbewahrten Argumenten. Der Aufruf geht wieder durch die eigene
       Prozedur der Senke. Zeichnet die Senke in diesem Augenblick selbst
@@ -771,7 +771,7 @@
           Destruktor tut.</p>
 </li>
 <li class="listitem"><p class="para">Aus jeder der Klassenhierarchien, mit denen die Referenz
-          ihre Ausgabe modelliert, ist ein einziger Datensatz mit einer
+          ihre Ausgabe modelliert, ist ein einziger Record mit einer
           Typkennung geworden
           (<code class="classname">HtmlItem</code>,
           <code class="classname">TexFotEl</code>,
@@ -983,7 +983,7 @@
         <code class="methodname">HtmlFOTBuilder<wbr>.finish</code> schreibt zuerst die
         Stilvorlage, mit einer Regel für jeden Stil in der Reihenfolge, in
         der die Tabellen durchlaufen werden, und dann den Baum. Nur ein
-        Datensatz, der ein Dokument ist, öffnet eine Datei, und ein Dokument
+        Record, der ein Dokument ist, öffnet eine Datei, und ein Dokument
         entsteht aus einem Flow-Objekt <code class="literal">scroll</code>; was
         außerhalb eines Dokuments liegt, wird nirgendwohin geschrieben.
         Ein Stylesheet ohne <code class="literal">scroll</code> ergibt deshalb die
@@ -1021,7 +1021,7 @@
 <p class="para">In der Referenz ist das auf eine Dokumentklasse und den
         Builder verteilt, die durch statische Zeiger auf „die aktuelle
         Instanz“ verbunden sind; in der Portierung ist es ein einziger
-        Datensatz. Absatzformate und Schriften werden wie in RTF als
+        Record. Absatzformate und Schriften werden wie in RTF als
         Unterschiede zum Zustand um sie herum geschrieben, mit einer
         Maske, die angibt, welche Eigenschaften belegt sind. Ein
         Querverweis kann erst geschrieben werden, wenn bekannt ist, ob
@@ -1030,8 +1030,8 @@
         (<code class="classname">MifCrossRefInfo</code>), und beim Zusammenfügen
         der Datei wird entweder die Marke geschrieben oder nichts. Der Eintrag
         dieser Liste ist eine Kopie: Ein Link, der noch einmal geöffnet
-        wird, schreibt in seinen eigenen Datensatz. Stünde dieser
-        Datensatz selbst in der Liste, so würde der Link einen schon
+        wird, schreibt in seinen eigenen Record. Stünde dieser
+        Record selbst in der Liste, so würde der Link einen schon
         eingereihten Eintrag ändern.</p>
 <p class="para">Wie das TeX-Backend führt dieses die Zusicherungen der
         Referenz als <code class="function">trap</code> mit. Die Klasse, die es
@@ -1285,7 +1285,7 @@
             (<code class="methodname">FlowObj<wbr>.set_char</code>:
             <code class="literal">source:</code> liegt dort, wo ein Verzeichnis
             seinen Pfad aufbewahrt, <code class="literal">system<span class="nb">-i</span>d:</code> dort, wo
-            eine Entität den ihren aufbewahrt; der Datensatz hat also kein
+            eine Entität den ihren aufbewahrt; der Record hat also kein
             neues Feld);</p>
 </li>
 <li class="listitem"><p class="para">der Zweig des Verarbeitungskontexts, der sie auswertet und
@@ -1482,11 +1482,11 @@ status 1</pre>
             <code class="methodname">TransformFOTBuilder.make</code> behält
             seine Parameter: Die Kommandozeile und die Tests zweier
             Module rufen es auf, und keiner dieser Aufrufe ändert sich
-            wegen einer Option. Der Konstruktor eines Datensatzes nimmt
+            wegen einer Option. Der Konstruktor eines Records nimmt
             die Felder in ihrer Reihenfolge entgegen. Ein neues Feld
             bedeutet also einen Wert mehr in dem einzigen
             Konstruktoraufruf, der in <code class="function">make</code> steht;
-            am Ende des Datensatzes verschiebt es dort keinen anderen
+            am Ende des Records verschiebt es dort keinen anderen
             Wert.</p>
 </li>
 <li class="listitem"><p class="para">Das Feld wird nur dort abgefragt, wo sich die Bytes
@@ -1568,14 +1568,14 @@ status 1</pre>
             <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>flags</code>, einer
             mit einer Zeichenkette
             <code class="methodname">SaveFOTBuilder<wbr>.record_str</code> und einer
-            mit einem Datensatz für abgesetzte Flow-Objekte
+            mit einem Record für abgesetzte Flow-Objekte
             <code class="methodname">SaveFOTBuilder<wbr>.record_dnic</code>. Ein
-            Aufruf mit einem eigenen Datensatz bekommt eine Prozedur,
+            Aufruf mit einem eigenen Record bekommt eine Prozedur,
             die diesen kopiert
             (<a class="xref" href="dev-fot.html#dev-fot-copies">Abschnitt 11.6.5</a>).</p>
 </li>
 <li class="listitem"><p class="para">Die Zeile in <code class="methodname">FotSink<wbr>.emit_one</code>,
-            die den Aufruf aus dem Datensatz wiederholt.</p>
+            die den Aufruf aus dem Record wiederholt.</p>
 </li>
 </ol>
 </div>
@@ -1698,20 +1698,20 @@ status 1</pre>
         angelegt (<code class="property">host</code>). Deshalb kopiert jede
         Prozedur, die aufzeichnet, auf diese Speicherseite: ein Merkmal
         mit <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code>, den
-        Datensatz einer Klasse mit seinem <code class="literal">copy</code> und
+        Record einer Klasse mit seinem <code class="literal">copy</code> und
         dann noch einmal jedes Feld der Kopie, das eine Zeichenkette
         oder ein Symbol mit einem Namen ist
         (<code class="methodname">InheritedC<wbr>.pin_<wbr>string</code>,
         <code class="methodname">InheritedC<wbr>.pin_<wbr>fotsym</code>). Denn die Kopie
-        eines Datensatzes kopiert von einer Zeichenkette nur die Sicht
+        eines Records kopiert von einer Zeichenkette nur die Sicht
         und nicht die Zeichen. Die Zeichen von
         <code class="methodname">FotSink<wbr>.characters</code> werden einzeln
         kopiert.</p>
 <p class="para">Ein vergessenes Feld ist eine Sicht auf Speicher, der wieder
         verwendet wird. Beim Abspielen wird dann der Text von
         etwas anderem geschrieben, in der richtigen Länge und nur in
-        einem Port. Kommt der Datensatz einer Klasse hinzu oder eine
-        Zeichenkette in einem solchen Datensatz, so wird in der Prozedur
+        einem Port. Kommt der Record einer Klasse hinzu oder eine
+        Zeichenkette in einem solchen Record, so wird in der Prozedur
         nachgesehen, die ihn aufzeichnet.</p>
 <p class="para">Der Text des Dokuments ist die Ausnahme:
         <code class="methodname">SaveFOTBuilder<wbr>.record_<wbr>chars_<wbr>from_node</code>
@@ -1876,7 +1876,7 @@ status 1</pre>
         und behält diese Speicherseite als <code class="property">host</code>.
         Alles, was er von einem Aufruf bis zu einem späteren festhält –
         ein Puffer, ein Eintrag eines Stacks, der Name einer Datei oder
-        eines Verzeichnisses, eine Zeichenkette in einem Datensatz
+        eines Verzeichnisses, eine Zeichenkette in einem Record
         seines Modells –, wird dort angelegt. Ein Wert, der im
         Stackrahmen einer Prozedur gebildet und in einem Feld abgelegt
         wird, ist eine Sicht auf Speicher, den der nächste Aufruf wieder

@@ -59,7 +59,7 @@
 <li class="section"><a href="dev-rules.html#dev-rules-hold"><span class="label">9.11. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-rules.html#dev-rules-generated"><span class="label">9.11.1. </span>Nach einer Änderung an einer Datei in <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> ist der Generator fällig</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-gate"><span class="label">9.11.2. </span>Nach der Architektur wird gefragt, bevor die Ereignisse ersetzt werden, und zwar bei jedem Dokument</a></li>
-<li class="section"><a href="dev-rules.html#dev-rules-pinned"><span class="label">9.11.3. </span>Was der Durchgang vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-pinned"><span class="label">9.11.3. </span>Was der Durchlauf vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-chunks"><span class="label">9.11.4. </span>Die Tabelle der Fundorte eines Rumpfs hat einen Eintrag für jedes zusammenhängende Stück, nicht für jedes Zeichen</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-twice"><span class="label">9.11.5. </span>Ein Teil, der auf zwei Wegen erreicht wird, steht zweimal in der Liste</a></li>
 <li class="section"><a href="dev-rules.html#dev-rules-first"><span class="label">9.11.6. </span>Der erste Teil eines Dokuments ist der erste Kopf, der dafür erzeugt wurde</a></li>
@@ -364,14 +364,14 @@
       Namens kein Handler, der aufgerufen wird, während der Parser läuft.
       Die Klasse geht die Ereignisse durch, wenn das Parsen beendet ist
       (<code class="methodname">DssslSpecEventHandler.walk</code>). Was sie
-      hinterlässt, ist eine kleine Struktur aus Datensätzen. Diese liegt
+      hinterlässt, ist eine kleine Struktur aus Records. Diese liegt
       auf einer eigenen Speicherseite und zeigt nicht mehr in das Ergebnis
       des Parsens.</p>
 <section id="dev-rules-document-arch" class="section">
 <h3 class="title"><span class="label">9.3.1. </span>Die Architektur: eine Schranke, dann ein anderer Ereignisstrom</h3>
 <p class="para"><span id="dev-rules-document-arch-indexterm-1" class="indexterm"></span>Ein Stylesheet muss nicht in dem Dokumenttyp geschrieben sein, den
         die Satzmaschine mitbringt. Die Norm verlangt, dass das Dokument die
-        DSSSL-Architektur als Basisarchitektur hat, und der Durchgang muss
+        DSSSL-Architektur als Basisarchitektur hat, und der Durchlauf muss
         das Dokument dann so sehen, wie die Architektur es sieht: Ein
         Element mit beliebigem Namen, das auf
         <code class="tag">style-<wbr>specification</code> abgebildet wird, ist eine
@@ -393,8 +393,8 @@
         die Methode <code class="methodname">ArcEngine<wbr>.transform</code> auf. Sie
         ersetzt die Ereignisse, die beim Parsen entstanden sind, durch die
         des Dokuments, wie die Architektur es sieht, und diese Ereignisse
-        liest der Durchgang.</p>
-<p class="para">Der Durchgang erkennt die Elemente an den Namen der Architektur,
+        liest der Durchlauf.</p>
+<p class="para">Der Durchlauf erkennt die Elemente an den Namen der Architektur,
         und zwar in Großbuchstaben, in die der Parser sie umwandelt:
         <code class="tag">style-<wbr>specification</code>,
         <code class="tag">style-<wbr>specification<span class="nb">-b</span>ody</code>,
@@ -405,7 +405,7 @@
 </section>
 <section id="dev-rules-document-records" class="section">
 <h3 class="title"><span class="label">9.3.2. </span>Dokumente, Köpfe, Teile</h3>
-<p class="para">Die Datensätze sind die des Originals und heißen wie
+<p class="para">Die Records sind die des Originals und heißen wie
         dort:</p>
 <div class="variablelist">
 <dl>
@@ -417,7 +417,7 @@
               stehen, und ihre Köpfe in der Reihenfolge, in der sie erzeugt
               wurden. <code class="methodname">DssslSpecEventHandler<wbr>.find_doc</code>
               führt für jeden Systembezeichner genau einen solchen
-              Datensatz.</p>
+              Record.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -452,7 +452,7 @@
 <dd class="listitem"><p class="para"><span id="dev-rules-document-records-indexterm-3" class="indexterm"></span>Ein <code class="tag">style-<wbr>specification</code>: seine
               Deklarationselemente, seine Rümpfe, die Köpfe, die sein
               <code class="tag">use</code> nennt, das Dokument, zu dem
-              es gehört, und eine Markierung für den Durchgang, der
+              es gehört, und eine Markierung für den Durchlauf, der
               verfolgt, welcher Teil welchen verwendet.</p>
 </dd>
 </div>
@@ -485,11 +485,11 @@
         seinen Tags in einem einzigen Puffer gesammelt. Entitäten löst der
         Parser auf. Ein Rumpf, der nur aus einer Referenz auf eine Datei mit
         Ausdrücken besteht, kommt daher als der Text dieser Datei an. Neben
-        dem Text führt der Durchgang eine Tabelle von Datensätzen
+        dem Text führt der Durchlauf eine Tabelle von Records des Typs
         <code class="classname">TextChunk</code>. Jeder enthält den Offset im
         gesammelten Text, an dem ein zusammenhängendes Stück beginnt, und
         die Stelle im Quelltext, von der das Stück stammt. Ein neuer
-        Datensatz entsteht nur, wenn ein Stück nicht dort weitergeht, wo das
+        Record entsteht nur, wenn ein Stück nicht dort weitergeht, wo das
         vorige endete. Es geht dort weiter, wenn es denselben Ursprung hat
         und darin mit dem nächsten Index beginnt. Mit dieser Tabelle wird der Fundort einer Meldung über
         einen Ausdruck bestimmt: Der Leser bekommt den Text mit einem
@@ -514,12 +514,12 @@
         bildet dann die Liste. Die Methode fügt den Teil an, löst jeden Kopf
         seines <code class="tag">use</code> von links nach rechts auf
         und ruft sich jeweils mit dem Ergebnis selbst auf. Die Liste hat
-        deshalb die Reihenfolge eines Durchgangs, der in jede verwendete
+        deshalb die Reihenfolge eines Durchlaufs, der in jede verwendete
         Spezifikation hineingeht, bevor er zum nächsten Namen weitergeht.
-        Trifft der Durchgang auf einen Teil, mit dem er selbst noch nicht
+        Trifft der Durchlauf auf einen Teil, mit dem er selbst noch nicht
         fertig ist, so liegt eine Schleife vor: Die Meldung lautet
         „circular use of specification parts“ (Teile der Spezifikation
-        verwenden einander im Kreis), und der Durchgang geht dort nicht
+        verwenden einander im Kreis), und der Durchlauf geht dort nicht
         weiter.</p>
 <p class="para">Beim Auflösen eines Kopfs werden andere Dateien gelesen.
         <code class="methodname">PartHeader<wbr>.resolve</code> sorgt zuerst dafür, dass
@@ -540,8 +540,8 @@
         <code class="tag">use</code> genannt wird, kostet nichts.</p>
 <p class="para">Jedes Dokument wird in einer eigenen Region geparst
         (<code class="methodname">DssslSpecEventHandler<wbr>.spec_<wbr>arena</code>), die
-        nach seinem Durchgang freigegeben wird
-        (<a class="xref" href="dev-rules.html#dev-rules-pinned">Abschnitt 9.11.3</a>). Die DocBook-Stylesheets
+        freigegeben wird, wenn der Durchlauf durch seine Ereignisse
+        beendet ist (<a class="xref" href="dev-rules.html#dev-rules-pinned">Abschnitt 9.11.3</a>). Die DocBook-Stylesheets
         bestehen aus achtunddreißig Dokumenten, von denen das erste die
         anderen siebenunddreißig als externe Spezifikationen deklariert.
         Blieben die Ergebnisse des Parsens bis zum Ende des Laufs im
@@ -593,7 +593,7 @@
 </section>
 <section id="dev-rules-interpreter" class="section">
 <h2 class="title"><span class="label">9.5. </span>Die Tabellen des Interpreters</h2>
-<p class="para"><span id="dev-rules-interpreter-indexterm-1" class="indexterm"></span>Ein <code class="classname">Interpreter</code> ist ein Datensatz für einen
+<p class="para"><span id="dev-rules-interpreter-indexterm-1" class="indexterm"></span>Ein <code class="classname">Interpreter</code> ist ein Record für einen
       Lauf. Er enthält kein Dokument und wertet selbst nichts aus (das tut
       die virtuelle Maschine, eine <code class="classname">VM</code>,
       <a class="xref" href="dev-interpreter.html">Kapitel 7</a>). In ihm wird jeder Name der
@@ -655,7 +655,7 @@
         gibt es genau einen. Sie liegen in der Reihenfolge ihres
         Auftretens in einem Array (<code class="property">ident_<wbr>table</code>),
         neben dem ein Hash-Index steht (<code class="property">ident_<wbr>index</code>,
-        eine <code class="classname">NamedTable</code>). Der Datensatz ist in
+        eine <code class="classname">NamedTable</code>). Der Record ist in
         <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ELObj<wbr>.scaly</code>
         deklariert, und in ihm treffen sich die getrennten Namensräume
         der Norm: Ein Name kann mehreres zugleich sein, und für jede
@@ -695,7 +695,7 @@
         und <code class="literal">inherited-<wbr>font<span class="nb">-s</span>ize</code> ist eine Variable mit
         einem eigenen Bezeichner. <code class="literal">element</code> ist ein Wort
         der Syntax und, solange nichts es definiert, keine Variable. Im
-        Datensatz steht nicht, welche dieser Bedeutungen an einer Stelle
+        Record steht nicht, welche dieser Bedeutungen an einer Stelle
         gemeint ist: Das entscheiden der Leser und der Compiler danach, wo
         der Name steht.</p>
 <p class="para">Bei Symbolen ist es ebenso
@@ -1203,7 +1203,7 @@ doc:ok.two</pre>
 </table>
 </div>
 </div>
-<p class="para"><span id="dev-rules-modes-indexterm-3" class="indexterm"></span><span id="dev-rules-modes-indexterm-4" class="indexterm"></span>Eine Regel besteht aus zwei Datensätzen. Die
+<p class="para"><span id="dev-rules-modes-indexterm-3" class="indexterm"></span><span id="dev-rules-modes-indexterm-4" class="indexterm"></span>Eine Regel besteht aus zwei Records. Die
       <code class="classname">Action</code> ist ihr Rumpf: der Ausdruck, die
       daraus kompilierten Instruktionen, der Teil, in dem er gelesen wurde
       (<code class="property">part_index</code>), sein Fundort und die Form, als
@@ -1291,16 +1291,16 @@ doc:ok.two</pre>
 <section id="dev-rules-patterns" class="section">
 <h2 class="title"><span class="label">9.8. </span>Muster</h2>
 <p class="para"><span id="dev-rules-patterns-indexterm-1" class="indexterm"></span><span id="dev-rules-patterns-indexterm-2" class="indexterm"></span>Ein <code class="classname">Pattern</code> ist eine Kette von
-      Datensätzen der Klasse <code class="classname">Element</code>,
+      Records der Klasse <code class="classname">Element</code>,
       <code class="property">ancestors</code>: Der erste gilt für den Knoten
       selbst, der zweite für seinen Elternknoten und so weiter. Zu einem
       solchen Element gehören ein Name (leer: jeder), die Angabe, wie oft
       es in der Kette stehen darf (<code class="property">min_repeat</code>,
       <code class="property">max_repeat</code>; einmal, wenn das Muster nichts
-      anderes bestimmt), und eine Liste von Datensätzen der Klasse
+      anderes bestimmt), und eine Liste von Records der Klasse
       <code class="classname">Qualifier</code>, den Zusätzen. Für alle zehn Arten
       von Zusätzen, die das Original kennt, gibt es nur diesen einen
-      Datensatz; unterschieden werden sie an
+      Record; unterschieden werden sie an
       <code class="property">kind</code>:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -1687,7 +1687,7 @@ dazzle:char.dsl:6:60:E: invalid value for "break-after-chars" characteristic</pr
           (<code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code>,
           <a class="xref" href="dev-processing.html">Kapitel 10</a>); ein Aufruf der
           Builder-Schnittstelle mit einem Zweig für jedes Backend
-          (<a class="xref" href="dev-fot.html#dev-fot-sink">Abschnitt 11.6.1</a>) und ein Datensatz für den Fall,
+          (<a class="xref" href="dev-fot.html#dev-fot-sink">Abschnitt 11.6.1</a>) und ein Record für den Fall,
           dass er wieder abgespielt wird
           (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>).</p>
 </li>
@@ -1771,18 +1771,18 @@ dazzle:char.dsl:6:60:E: invalid value for "break-after-chars" characteristic</pr
         ohne Regeln verarbeitet.</p>
 </section>
 <section id="dev-rules-pinned" class="section">
-<h3 class="title"><span class="label">9.11.3. </span>Was der Durchgang vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</h3>
+<h3 class="title"><span class="label">9.11.3. </span>Was der Durchlauf vom Geparsten behält, wird kopiert, und ein Zeiger dorthin hält die Region fest</h3>
 <p class="para"><span id="dev-rules-pinned-indexterm-1" class="indexterm"></span>Was beim Parsen eines Dokuments einer Spezifikation entsteht,
         liegt in einer Region, die
         <code class="methodname">DssslSpecEventHandler<wbr>.release_<wbr>spec_<wbr>arena</code>
-        freigibt, wenn der Durchgang durch das Dokument beendet ist. Alles,
-        was der Durchgang behält, liegt deshalb auf der Speicherseite des
+        freigibt, wenn der Durchlauf durch das Dokument beendet ist. Alles,
+        was der Durchlauf behält, liegt deshalb auf der Speicherseite des
         Handlers und zeigt auf nichts, was beim Parsen entstanden ist: Der
         Text eines Rumpfs wird kopiert; die Zeichenkette eines Attributs,
         die der Parser nur verleiht, wird dort kopiert, wo sie abgelegt
         wird (<code class="methodname">DssslSpecEventHandler<wbr>.declaration_<wbr>start</code>);
         und jeder Fundort, der behalten wird – der erste Verweis auf einen
-        Kopf, der Fundort eines Dokuments, jeder Datensatz in der Tabelle
+        Kopf, der Fundort eines Dokuments, jeder Record in der Tabelle
         eines Rumpfs –, geht durch
         <code class="methodname">Origin<wbr>.pin_<wbr>location</code>. Diese Routine kopiert
         die Kette der Ursprünge hinter einem Fundort, jeden Ursprung
@@ -1797,7 +1797,7 @@ dazzle:char.dsl:6:60:E: invalid value for "break-after-chars" characteristic</pr
 <p class="para">Eines wird nicht kopiert: Ein Rumpf, der seinen Text mit dem
         Attribut <code class="tag">content</code> nennt, behält die
         Entität selbst, und die gehört dem Parser. Für ein solches
-        Dokument setzt der Durchgang das Flag
+        Dokument setzt der Durchlauf das Flag
         <code class="property">keeps_<wbr>parse</code>, und seine Region wird nicht
         freigegeben. Wer einen weiteren Zeiger auf etwas hinzufügt, was
         beim Parsen entstanden ist, hält es entweder fest oder setzt
@@ -1820,7 +1820,7 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
 </section>
 <section id="dev-rules-chunks" class="section">
 <h3 class="title"><span class="label">9.11.4. </span>Die Tabelle der Fundorte eines Rumpfs hat einen Eintrag für jedes zusammenhängende Stück, nicht für jedes Zeichen</h3>
-<p class="para">Der Durchgang fügt einen <code class="classname">TextChunk</code> nur
+<p class="para">Der Durchlauf fügt einen <code class="classname">TextChunk</code> nur
         dort hinzu, wo der Text nicht an den letzten anschließt: bei einem
         anderen Ursprung oder einem Index, der nicht der nächste ist. So
         prüft es auch das Textobjekt des Originals, wenn ihm Zeichen
@@ -1837,10 +1837,10 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
         Deshalb fragt der Selbsttest des Handlers nach dem Verhältnis der
         Einträge zu den Zeichen, und die oben genannte Option gibt es
         aus.</p>
-<p class="para">Der Datensatz, der hinzugefügt wird, ist eine einzige lokale
-        Variable, deren Felder neu belegt werden, und kein Datensatz, der
+<p class="para">Der Record, der hinzugefügt wird, ist eine einzige lokale
+        Variable, deren Felder neu belegt werden, und kein Record, der
         im Argument des Aufrufs erzeugt wird. Ob der Compiler einen dort
-        erzeugten Datensatz auf den Stack oder auf die Speicherseite legt,
+        erzeugten Record auf den Stack oder auf die Speicherseite legt,
         hängt vom Rest der Routine ab, und auf der Speicherseite kostet er
         bei jedem Ereignis neuen Speicher. Auf den Compiler ist hier also
         kein Verlass, wenn der Parser für jedes Zeichen ein Ereignis
@@ -1850,7 +1850,7 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
 <h3 class="title"><span class="label">9.11.5. </span>Ein Teil, der auf zwei Wegen erreicht wird, steht zweimal in der Liste</h3>
 <p class="para"><code class="methodname">DssslSpecEventHandler<wbr>.resolve_<wbr>parts</code>
         versieht einen Teil nur so lange mit einer Markierung, wie der
-        Durchgang durch das dauert, was der Teil verwendet. Die Markierung
+        Durchlauf durch das dauert, was der Teil verwendet. Die Markierung
         deckt eine Schleife auf; sie hält nicht fest, dass ein Teil schon
         gesehen wurde. Eine Spezifikation, die von zwei anderen verwendet wird,
         kommt deshalb jedes Mal in die Liste, wenn sie erreicht wird, und
@@ -1883,8 +1883,8 @@ specarena: chunks kept 6 of 255 gathered chars</pre>
         ersten Kopf in der Liste des Dokuments auf, und Köpfe werden
         erzeugt, wenn eine ID zum ersten Mal vorkommt, durch einen Verweis
         ebenso wie durch die Spezifikation selbst. Bei der Datei von
-        <code class="option"><span class="nb">-d</span></code> ist der Durchgang schon beendet, bevor jemand
-        fragt; der erste Kopf gehört dort also zur ersten Spezifikation
+        <code class="option"><span class="nb">-d</span></code> ist der Durchlauf durch die Ereignisse
+        schon beendet, bevor jemand fragt; der erste Kopf gehört dort also zur ersten Spezifikation
         im Text, es sei denn, ein Element davor verweist auf eine spätere.
         Bei einer anderen Datei gibt es die Köpfe, die aus Verweisen
         entstanden sind, schon, bevor die Datei überhaupt gelesen wird:

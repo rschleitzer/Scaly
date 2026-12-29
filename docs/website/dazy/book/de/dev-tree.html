@@ -136,7 +136,7 @@
 <td class="entry">der Behälter, in dem der Knoten liegt, sein erstes und sein letztes Kind, seine Nachbarn: Die Kinder eines Behälters bilden eine Kette in beiden Richtungen</td>
 </tr>
 <tr class="row"><td class="entry"><code class="property">name</code>, <code class="property">attributes</code></td>
-<td class="entry">bei einem Element: die Nummer seines Namens in <code class="property">names</code> und der erste Datensatz seiner Attribute</td>
+<td class="entry">bei einem Element: die Nummer seines Namens in <code class="property">names</code> und der erste Record seiner Attribute</td>
 </tr>
 <tr class="row"><td class="entry"><code class="property">text</code>, <code class="property">length</code></td>
 <td class="entry">bei einem Text: ein Puffer von Codepunkten, und wie viele davon dem Text gehören</td>
@@ -163,13 +163,13 @@
 <p class="para"><span id="dev-tree-nodes-indexterm-3" class="indexterm"></span>Namen werden interniert: <code class="methodname">Tree.intern</code>
       gibt einem Namen seine Nummer, wenn er zum ersten Mal vorkommt, und
       die Namen von Elementen und von Attributen teilen sich eine einzige
-      Liste. Ein Attribut ist ein Datensatz in drei Arrays
+      Liste. Ein Attribut ist ein Record in drei Arrays
       (<code class="property">attribute_name</code>,
       <code class="property">attribute_<wbr>value</code>,
-      <code class="property">attribute_next</code>); die Datensätze eines Elements
+      <code class="property">attribute_next</code>); die Records eines Elements
       bilden eine Kette in der Reihenfolge, in der die Attribute
       geschrieben werden. Ein Wert wird nie an dem Platz im Speicher
-      geändert, an dem sein Datensatz ihn hält: Ein neuer Wert ist eine
+      geändert, an dem sein Record ihn hält: Ein neuer Wert ist eine
       neue Zeichenkette auf der Speicherseite des Baums. Die
       Zeichenkette, die ein Schritt in seiner Antwort als den früheren
       Wert genannt hat, bleibt deshalb, was sie war.</p>
@@ -277,7 +277,7 @@
       nichts Neues erfahren. Ein Ersetzen, das die zweite Hälfte eines
       Absatzes herausnähme und einen neuen Absatz hineinlegte, hätte aus
       alledem neue Knoten gemacht.</p>
-<p class="para">Ein Schritt wird, welcher Art auch immer, als ein Datensatz
+<p class="para">Ein Schritt wird, welcher Art auch immer, als ein Record
       geschrieben, damit er aufbewahrt, weitergereicht und später mit
       <code class="methodname">Tree.apply</code><span id="dev-tree-steps-indexterm-9" class="indexterm"></span>
       ausgeführt werden kann:</p>
@@ -376,7 +376,7 @@
       (<code class="literal">inverse.to - inverse.from</code>), und ebenso das
       zweite Element, das ein Verbinden losgelöst hat. Durch einen
       Schritt, der zurückgenommen wird, wird eine Stelle auf dieselbe
-      Weise mitgeführt, mit den beiden Datensätzen in umgekehrter
+      Weise mitgeführt, mit den beiden Records in umgekehrter
       Reihenfolge.</p>
 </section>
 <section id="dev-tree-xml" class="section">
@@ -416,7 +416,7 @@
       Speicher: einer Region, die nur als Ganzes zurückgegeben wird).
       Eine lange Sitzung lässt deshalb manches zurück: das hintere Stück,
       das ein Schnitt erzeugt und ein Vernähen wieder fallen gelassen
-      hat, den Puffer, dem ein Text entwachsen ist, den Datensatz eines
+      hat, den Puffer, dem ein Text entwachsen ist, den Record eines
       Wertes, den ein Attribut hatte, den Inhalt, den ein Schritt vor
       langer Zeit herausgenommen hat und den kein Rückgängigmachen mehr
       erreicht. Nichts davon wird einzeln freigegeben.</p>

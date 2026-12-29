@@ -1213,6 +1213,23 @@ dazzle:E: cannot open output file "out/memo.txt" (No such file or directory)</pr
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term"><samp class="computeroutput">output file "<var class="replaceable">Datei</var>" not written: the document sets no page</samp>
+          (die Ausgabedatei wird nicht geschrieben: das Dokument setzt keine
+          Seite)</dt>
+<dd class="listitem"><p class="para">Vom PDF-Backend: Keine Regel hat etwas erzeugt, was auf
+            einer Seite steht, zum Beispiel weil jedes verarbeitete Element
+            ein <code class="literal">(empty-<wbr>sosofo)</code> ergab. Ein PDF hat
+            mindestens eine Seite; es wird also keine Datei geschrieben,
+            und eine ältere Datei dieses Namens bleibt, wie sie war. Der
+            Status des Laufs ist 1. Liegt es an einem Fehler, der schon
+            gemeldet wurde, einem Dokument, das es nicht gibt, oder einer
+            Zelle außerhalb einer Tabelle, dann bleibt es bei dieser Meldung. Mit
+            <code class="option"><span class="nb">-t c</span>anvas</code> ergibt
+            dasselbe Dokument eine Seitenbeschreibung ohne Seiten und keine
+            Meldung.</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term"><samp class="computeroutput">page <var class="replaceable">n</var> of a page<span class="nb">-s</span>equence has no page model</samp>
           (die Seite n einer Seitenfolge hat kein Seitenmodell)</dt>
 <dd class="listitem"><p class="para">Vom PDF-Backend: Eine <code class="literal">page<span class="nb">-s</span>equence</code> wurde

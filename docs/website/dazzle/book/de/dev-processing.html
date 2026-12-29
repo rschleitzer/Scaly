@@ -54,7 +54,7 @@
 <li class="section"><a href="dev-processing.html#dev-processing-again"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-hold"><span class="label">10.10. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-processing.html#dev-processing-bracket"><span class="label">10.10.1. </span>Was die Auswertung eines Knotens belegt, vergeht mit dessen Klammer: Was sie überleben muss, wird herauskopiert oder in der Arena des Laufs erzeugt</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>Ein Datensatz, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>Ein Record, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</a></li>
@@ -63,10 +63,10 @@
 <li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-ignored"><span class="label">10.10.10. </span>Ein Merkmal der Art <code class="constant">IC_IGNORED</code> wird aufbewahrt und mitgeteilt wie jedes andere: Dass nichts daraus wird, liegt an jedem einzelnen Backend</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>Was ein Backend aus dem Datensatz eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>Was ein Backend aus dem Record eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</a></li>
-<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Datensatz mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Record mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</a></li>
 <li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</a></li>
@@ -130,7 +130,7 @@
       <code class="methodname">ProcessContext<wbr>.sgml_sink</code>, gleich welches
       Backend dahintersteht. Die Namen stammen aus der Zeit, als nur das
       Backend für den Flow-Objekt-Baum eine solche Senke hatte.</p>
-<p class="para">Ein Kontext ist ein einziger Datensatz, und seine Felder liest
+<p class="para">Ein Kontext ist ein einziger Record, und seine Felder liest
       man am besten in Gruppen:</p>
 <div class="variablelist">
 <dl>
@@ -371,7 +371,7 @@
         Geschwister voraus
         (<code class="methodname">ProcessContext<wbr>.only_<wbr>whitespace_<wbr>follows</code>:
         ein Element beendet die Vorausschau, eine Verarbeitungsanweisung
-        nicht) und bricht den Durchgang dann ab.</p>
+        nicht) und bricht den Durchlauf dann ab.</p>
 <p class="para"><span id="dev-processing-children-indexterm-2" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>node_list</code> durchläuft
         eine Knotenliste Stück für Stück: Nennt eine Liste jedes Zeichen
         zusammenhängender Daten einzeln, so werden diese Daten einmal als
@@ -506,19 +506,19 @@
       alles, was der Compiler schon ermitteln konnte: die Klasse als Zahl
       (<code class="constant">FOC_PARAGRAPH</code> und die übrigen Konstanten mit
       diesem Präfix in <code class="classname">ELObj</code>); die nicht geerbten
-      Merkmale, deren Werte Konstanten sind, bereits in Datensätze
+      Merkmale, deren Werte Konstanten sind, bereits in Records
       umgewandelt; und die geerbten Merkmale als zwei Arrays von Angaben.
       (Welches Schlüsselwort welcher Klasse wohin gehört, wird beim
       Kompilieren entschieden: <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>.)
       Wird die Instruktion ausgeführt, so erzeugt sie ein
-      <code class="classname">FlowObj</code>. Dieser Datensatz enthält die Klasse
+      <code class="classname">FlowObj</code>. Dieser Record enthält die Klasse
       (<code class="property">foc</code>), den Stil (<code class="property">style</code>),
       die Merkmale abgesetzter Flow-Objekte (<code class="property">dnic</code>),
-      den eigenen Datensatz der Klasse (<code class="property">nic</code>), die
+      den eigenen Record der Klasse (<code class="property">nic</code>), die
       Instruktionen für die Merkmale, die keine Konstanten sind
       (<code class="property">nic_code</code>), und die sechs Sosofos für Kopf- und
       Fußzeile einer einfachen Seitenfolge (<code class="property">hf</code>). Die
-      Instruktion legt den Datensatz in ein Sosofo, neben den Inhalt. Der Inhalt
+      Instruktion legt den Record in ein Sosofo, neben den Inhalt. Der Inhalt
       besteht aus den Sosofos, die seine Ausdrücke ergeben haben, oder aus
       einem <code class="literal">(process-<wbr>children)</code>, wenn es keine solchen
       Ausdrücke gibt und die Klasse Inhalt aufnimmt. Mehr geschieht in
@@ -563,7 +563,7 @@
       Konstanten sind, werden berechnet
       (<code class="methodname">ProcessContext<wbr>.resolve_nics</code>, siehe unten).
       Das Backend wird aufgerufen, um das Flow-Objekt zu beginnen, und
-      bekommt die Datensätze mit dessen nicht geerbten Merkmalen; der
+      bekommt die Records mit dessen nicht geerbten Merkmalen; der
       Inhalt wird ausgeführt, das heißt,
       <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> wird für jeden
       Teil aufgerufen, und damit beginnt in der Regel die Rekursion in die
@@ -617,14 +617,14 @@
 <h3 class="title"><span class="label">10.4.1. </span>Die Merkmale eines einzelnen Flow-Objekts</h3>
 <p class="para"><span id="dev-processing-nics-indexterm-1" class="indexterm"></span><span id="dev-processing-nics-indexterm-2" class="indexterm"></span>Die Merkmale, die nicht geerbt werden
         (<a class="xref" href="characteristics.html#characteristics-own">Abschnitt 9.2, „Was nicht vererbt wird“ im Buch <cite>Benutzerhandbuch</cite></a>), erreichen ein Backend als
-        Datensätze. Deklariert sind die Datensätze in
+        Records. Deklariert sind die Records in
         <code class="classname">Style</code>, nach den Strukturen der
         Builder-Schnittstelle von OpenJade. <code class="classname">DisplayNIC</code>
         enthält, was für jedes abgesetzte Flow-Objekt angegeben werden
         kann: den Zusammenhalt, die Umbrüche und den Abstand davor und
         danach, jeden der beiden Abstände als
         <code class="classname">DisplaySpace</code> aus drei Längen, einer
-        Priorität und zwei Flags. Daneben gibt es zweiundzwanzig Datensätze
+        Priorität und zwei Flags. Daneben gibt es zweiundzwanzig Records
         für die Klassen, die eigene Merkmale haben:
         <code class="classname">TableNIC</code>,
         <code class="classname">TableColumnNIC</code>,
@@ -654,7 +654,7 @@
         <code class="function">copy</code>.</p>
 <p class="para">Im Original hat jede Klasse von Flow-Objekten ein Mitglied mit
         ihrem eigenen Typ. Hier gibt es für alle Klassen denselben
-        Datensatz <code class="classname">FlowObj</code>; der Datensatz der
+        Record <code class="classname">FlowObj</code>; der Record der
         einzelnen Klasse liegt deshalb hinter einem Fach, dessen Typ nicht
         mehr zu erkennen ist. <code class="property">nic</code> ist eine
         <code class="classname">NICRef</code>, ein Zeiger auf die leere Deklaration
@@ -664,12 +664,12 @@
         allein die Klassennummer <code class="property">foc</code>.
         <code class="classname">NICRef</code> ist die einzige Deklaration eines
         solchen Zeigers. Die Prozeduren von
-        <code class="classname">Convert</code>, die einen Datensatz füllen
+        <code class="classname">Convert</code>, die einen Record füllen
         (<code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code>,
         <code class="methodname">Convert<wbr>.apply_<wbr>table_nic</code>,
         <code class="methodname">Convert<wbr>.apply_<wbr>rule_nic</code>), nehmen einen
         solchen Zeiger entgegen und liefern einen; gab es noch keinen
-        Datensatz, so erzeugen sie ihn.</p>
+        Record, so erzeugen sie ihn.</p>
 <p class="para"><span id="dev-processing-nics-indexterm-3" class="indexterm"></span><span id="dev-processing-nics-indexterm-4" class="indexterm"></span>Ein Merkmal, dessen Wert eine Konstante ist, wird beim
         Kompilieren der Regel umgewandelt, und ein Fehler darin wird
         einmal gemeldet. Ein Merkmal, dessen Wert berechnet werden muss,
@@ -680,9 +680,9 @@
         Kette jedes Mal aus, wenn das Flow-Objekt ausgeführt wird, und zwar
         mit einer Kopie: Das <code class="classname">FlowObj</code> wird kopiert
         (<code class="methodname">FlowObj<wbr>.shallow_copy</code>), und seine
-        Datensätze werden kopiert
+        Records werden kopiert
         (<code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code> und das eigene
-        <code class="function">copy</code> der Datensätze). Für diese eine
+        <code class="function">copy</code> der Records). Für diese eine
         Auswertung wird eine virtuelle Maschine erzeugt. Sie bekommt den
         Knoten und die Variablen, mit denen das <code class="literal">make</code>
         ausgewertet wurde (beides ist im Stil des Flow-Objekts
@@ -730,9 +730,9 @@
 <section id="dev-processing-styles" class="section">
 <h2 class="title"><span class="label">10.5. </span>Merkmale und der Stil-Stack</h2>
 <p class="para"><span id="dev-processing-styles-indexterm-1" class="indexterm"></span>Ein geerbtes Merkmal ist überall in der Satzmaschine ein
-      <code class="classname">InheritedC</code>: ein einziger Datensatz mit einem
+      <code class="classname">InheritedC</code>: ein einziger Record mit einem
       Feld <code class="property">kind</code> für die Art, wo das Original eine
-      Klassenhierarchie hat. Derselbe Datensatz tritt in drei Rollen
+      Klassenhierarchie hat. Derselbe Record tritt in drei Rollen
       auf.</p>
 <div class="variablelist">
 <dl>
@@ -755,7 +755,7 @@
 <dd class="listitem"><p class="para">Dazu wird <code class="literal">font<span class="nb">-s</span>ize: 12pt</code>, wenn die
             Regel kompiliert wird:
             <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> nimmt den
-            Prototyp und den Wert und liefert einen neuen Datensatz, in
+            Prototyp und den Wert und liefert einen neuen Record, in
             dem der Wert in die Nutzdaten der jeweiligen Art umgewandelt
             ist (<code class="property">bval</code>, <code class="property">lval</code>,
             <code class="property">sym</code>, <code class="property">sval</code>,
@@ -781,7 +781,7 @@
 </div>
 <p class="para">Die Arten sind die Konstanten <code class="constant">IC_BOOL</code> bis
       <code class="constant">IC_OPT_CHAR</code> am Anfang von
-      <code class="classname">Style</code>. Eine Länge in einem Datensatz ist eine
+      <code class="classname">Style</code>. Eine Länge in einem Record ist eine
       ganze Zahl in der Einheit der Satzmaschine. Diese Einheit ist mit
       jedem Backend ein tausendstel Punkt, nur mit dem für RTF ein
       zwanzigstel (<a class="xref" href="dev-cli.html">Kapitel 16</a>). Eine
@@ -868,7 +868,7 @@
       (<code class="constant">CONVERT_<wbr>ALLOW_<wbr>NUMBER</code>,
       <code class="constant">CONVERT_<wbr>ALLOW_<wbr>SYMBOL</code>,
       <code class="constant">CONVERT_<wbr>ALLOW_<wbr>BOOLEAN</code>). Dieselben Prozeduren
-      wandeln auch die nicht geerbten Merkmale in ihre Datensätze
+      wandeln auch die nicht geerbten Merkmale in ihre Records
       um.</p>
 <section id="dev-processing-style-values" class="section">
 <h3 class="title"><span class="label">10.5.1. </span>Ein Stil besteht aus Angaben, den Variablen, die sie brauchen, und einem Knoten</h3>
@@ -949,9 +949,9 @@
         und zwar einmal, und der Wert in
         <code class="property">cached_<wbr>value</code> aufbewahrt; danach erzeugt
         <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> daraus einen
-        konstanten Datensatz, genau wie es der Compiler getan hätte. Das
+        konstanten Record, genau wie es der Compiler getan hätte. Das
         Ergebnis geht an <code class="methodname">FotSink<wbr>.set_ic</code>. Ein
-        Backend sieht also nie einen Ausdruck. Es bekommt Datensätze mit
+        Backend sieht also nie einen Ausdruck. Es bekommt Records mit
         umgewandelten Werten, einen Aufruf für jedes Merkmal, das ein
         Flow-Objekt angibt, und zwar vor dem Aufruf, der das Flow-Objekt
         beginnt; wenn ein Flow-Objekt endet, erfährt es über die Merkmale
@@ -964,7 +964,7 @@
         Flow-Objekt ganz ohne Stil zählt nur mit (<code class="methodname">StyleStack<wbr>.push_<wbr>empty</code>,
         <code class="methodname">StyleStack<wbr>.pop_<wbr>empty</code>), damit Ebenen und
         Flow-Objekte im Gleichschritt bleiben.</p>
-<p class="para">Der Datensatz des Stacks und sein Array werden einmal
+<p class="para">Der Record des Stacks und sein Array werden einmal
         angelegt, zusammen mit dem Kontext. Jeder Eintrag und jede
         <code class="classname">PopList</code> dagegen wird in der Region
         angelegt, die gilt, wenn der Stil auf den Stack kommt. Das ist die
@@ -1047,7 +1047,7 @@
 <p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Was diese Prozeduren liefern, ist wieder ein Wert der
         Ausdruckssprache. Bei einer berechneten Angabe ist es der Wert,
         den ihr Ausdruck ergeben hat. Bei einer konstanten muss der
-        Datensatz in einen Wert zurückverwandelt werden, und das tut
+        Record in einen Wert zurückverwandelt werden, und das tut
         <code class="methodname">VM.ic_value_of</code>, die Umkehrung von
         <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>, mit einem Zweig
         für jede Art
@@ -1097,7 +1097,7 @@
             (<code class="property">save</code>); die Etiketten, die zu seinem
             Hauptport führen
             (<code class="property">principal_<wbr>port_<wbr>labels</code>); den
-            <code class="property">flow_obj_<wbr>level</code>, auf dem der Datensatz
+            <code class="property">flow_obj_<wbr>level</code>, auf dem der Record
             angelegt wurde; und eine Kopie des Stil-Stacks, wie er damals war
             (<code class="property">style_<wbr>stack</code>).</p>
 </dd>
@@ -1162,7 +1162,7 @@ sg.end_table_part_serial()</code></pre>
       <code class="literal">multi-<wbr>modes:</code> nennt, sodass sie erst bekannt sind,
       wenn es ausgeführt wird) und <code class="literal">page<span class="nb">-s</span>equence</code>.</p>
 <p class="para">Vier Dinge machen das komplizierter, und jedes hat seinen
-      Datensatz.</p>
+      Record.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1291,7 +1291,7 @@ sg.end_table_part_serial()</code></pre>
             Zeile, füllt die Zeilen, über die sich Zellen der letzten
             Zeilen noch erstrecken
             (<code class="methodname">ProcessContext<wbr>.cover_<wbr>spanned_rows</code>),
-            und nimmt den Datensatz vom Stack.</p>
+            und nimmt den Record vom Stack.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1352,7 +1352,7 @@ sg.end_table_part_serial()</code></pre>
       <code class="literal">starts<span class="nb">-r</span>ow?:</code> und <code class="literal">ends<span class="nb">-r</span>ow?:</code> –
       auch dann nicht in der Nebenkette, wenn sie zu berechnen sind: Sie
       werden in der Hauptkette ausgewertet, zusammen mit dem
-      <code class="literal">make</code>, und stehen im Datensatz, bevor der Kontext
+      <code class="literal">make</code>, und stehen im Record, bevor der Kontext
       das Flow-Objekt sieht.</p>
 <p class="para">In <code class="methodname">ProcessContext<wbr>.end_<wbr>table_row</code> wird
       aus einer Tabelle ein Gitter. Für jede Spalte bis zur Breite der
@@ -1416,7 +1416,7 @@ sg.end_table_part_serial()</code></pre>
       kann ein Modell eine Prozedur enthalten. Sie wird hier aufgerufen
       (<code class="methodname">ProcessContext<wbr>.process_<wbr>model_<wbr>sosofo</code>), der
       aktuelle Knoten ist dabei also der Knoten der Seitenfolge
-      (<a class="xref" href="pages.html#pages-generated">Abschnitt 18.3.2, „Kopfzeilen, Fußzeilen und Dekoration“ im Buch <cite>Benutzerhandbuch</cite></a>). Derselbe Durchgang sammelt die
+      (<a class="xref" href="pages.html#pages-generated">Abschnitt 18.3.2, „Kopfzeilen, Fußzeilen und Dekoration“ im Buch <cite>Benutzerhandbuch</cite></a>). Derselbe Durchlauf sammelt die
       Ports, die die Regionen aufnehmen. Sie werden zu den Ports der
       Seitenfolge. Der Inhalt der Seitenfolge wird danach ausgeführt wie
       der jedes Flow-Objekts mit Ports, und jede Warteschlange wird als
@@ -1542,7 +1542,7 @@ sg.end_table_part_serial()</code></pre>
         Speicher in Regionen und gibt eine Region als Ganzes frei
         (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Der meiste Abfall eines Laufs
         entsteht bei der Verarbeitung: jeder Zwischenwert einer Regel, der
-        Baum des Sosofos, die Datensätze der Flow-Objekte, die Stile, die
+        Baum des Sosofos, die Records der Flow-Objekte, die Stile, die
         virtuellen Maschinen für einzelne Auswertungen, die Einträge des
         Stil-Stacks, die Warteschlangen der Ports. Nichts davon wird noch
         gebraucht, wenn der Knoten fertig ist, denn bis dahin sind Aufrufe
@@ -1609,7 +1609,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
             Ausführung einer Regel berechnet wird, die Nummer eines Ports
             eines Seitenmodells
             (<code class="methodname">Interpreter<wbr>.port_id</code>). Eine Liste, die
-            der Datensatz eines Merkmals über den Aufruf hinaus behält,
+            der Record eines Merkmals über den Aufruf hinaus behält,
             wird dort noch einmal erzeugt
             (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> bei
             Seitenmodellen und bei <code class="literal">line<span class="nb">-d</span>ash:</code>), denn die
@@ -1648,7 +1648,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         ihr traut.</p>
 </section>
 <section id="dev-processing-host" class="section">
-<h3 class="title"><span class="label">10.10.2. </span>Ein Datensatz, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></h3>
+<h3 class="title"><span class="label">10.10.2. </span>Ein Record, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></h3>
 <p class="para">Ein <code class="classname">TableRec</code>, ein
         <code class="classname">ConnectableRec</code>, ein
         <code class="classname">PortRec</code> und ein
@@ -1656,7 +1656,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         erzeugt, und aus Klammern innerhalb dieser Klammer wird in sie
         geschrieben: Eine Zelle, die drei Elemente weiter innen steht, trägt
         ein, was sie in ihrer Tabelle überdeckt, ein Etikett fügt einem Port eine
-        Warteschlange hinzu. Jeder dieser Datensätze hat ein Feld
+        Warteschlange hinzu. Jeder dieser Records hat ein Feld
         <code class="property">host</code>, die Region, die bei seiner Erzeugung die
         aktuelle war. Alles, was er später zu eigen bekommt, wird dort
         angelegt, nämlich das neue Array von Warteschlangen in
@@ -1665,7 +1665,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Spaltenstile, und nicht auf
         <code class="methodname">Interpreter<wbr>.get_host</code>, denn das ist in
         diesem Augenblick die innere Klammer. Ein Array, das in der inneren
-        Klammer erzeugt und in den äußeren Datensatz eingehängt wird, ist
+        Klammer erzeugt und in den äußeren Record eingehängt wird, ist
         genau der Zeiger von außen nach innen, den die vorige Regel
         verbietet: Er zeigt ins Leere, sobald der innere Knoten fertig ist,
         und die nächste Zelle liest ihn.</p>
@@ -1704,9 +1704,9 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code> ab. Werden
         freigegebene Speicherseiten überschrieben, so stürzt sie gar
         nicht ab, sondern verliert die Merkmale der Spalte ohne ein Wort. Alles
-        Neue, das einen Wert einer Regel in einem Datensatz des Kontexts
+        Neue, das einen Wert einer Regel in einem Record des Kontexts
         ablegt und nach dem Ende des Knotens verwendet, hat dieselbe Wahl:
-        den Wert auf dem <code class="property">host</code> des Datensatzes
+        den Wert auf dem <code class="property">host</code> des Records
         erzeugen oder die Klammer aufbewahren.
         <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>columnstyles.dsl</code> ist
         das Dokument mit solchen Spalten.</p>
@@ -2062,9 +2062,9 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         voneinander sein, und das nicht der Ordnung halber.
         <code class="methodname">VM.resolve_set</code> macht aus jedem berechneten
         Wert mit <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> einen
-        Datensatz, und schon eine so schlichte Angabe wie
+        Record, und schon eine so schlichte Angabe wie
         <code class="literal">x: (inherited<span class="nb">-x</span>)</code> übergibt dieser Prozedur, was
-        <code class="methodname">VM.ic_value_of</code> aus dem Datensatz darunter
+        <code class="methodname">VM.ic_value_of</code> aus dem Record darunter
         gebildet hat. Ändert sich der Wert auf diesem Hin- und Rückweg, so
         ändert sich ein Merkmal dadurch, dass es über einen Ausdruck geerbt
         wird. Was der erste Zweig sonst noch zu leisten hat, zeigen die
@@ -2148,10 +2148,10 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Wert enthält, mit dem es sich versuchen lässt.</p>
 </section>
 <section id="dev-processing-saved" class="section">
-<h3 class="title"><span class="label">10.10.11. </span>Was ein Backend aus dem Datensatz eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</h3>
-<p class="para"><span id="dev-processing-saved-indexterm-1" class="indexterm"></span>Ein Datensatz, der an <code class="methodname">FotSink<wbr>.set_ic</code>
+<h3 class="title"><span class="label">10.10.11. </span>Was ein Backend aus dem Record eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</h3>
+<p class="para"><span id="dev-processing-saved-indexterm-1" class="indexterm"></span>Ein Record, der an <code class="methodname">FotSink<wbr>.set_ic</code>
         übergeben wird, liegt in der Speicherklammer des Knotens.
-        Solange die Senke für einen Port aufzeichnet, muss der Datensatz
+        Solange die Senke für einen Port aufzeichnet, muss der Record
         die Klammer überleben, und
         <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> erzeugt die Kopie,
         die in die Warteschlange kommt: die skalaren Felder, wie sie sind,
@@ -2190,7 +2190,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Merkmale stehen kann. Die Module verwenden einander nur in einer
         Richtung: Die virtuelle Maschine verwendet die Instruktionen, und
         die Instruktionen verwenden <code class="classname">Style</code>. Deshalb
-        enthält <code class="classname">Style</code> die Datensätze, die
+        enthält <code class="classname">Style</code> die Records, die
         Umwandlungen und den Stack. Was dagegen Code ausführen muss – die
         fünf Prozeduren von <code class="methodname">VM.ic_value_of</code> bis
         <code class="methodname">VM.resolve_set</code> –, steht in
@@ -2247,7 +2247,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Inhalt aufnimmt. Um den Namen und die Backends, mit denen sie
         verfügbar ist, geht es in <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>, um
         ihre Schlüsselwörter in
-        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>, um ihre Datensätze in
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>, um ihre Records in
         der nächsten Regel. Der Zweig ist leicht zu vergessen, weil sich
         nichts beschwert: Eine Klasse ohne Zweig gelangt ans Ende der Kette
         und ergibt nur ihren Inhalt, wie eine Klasse, die zu einem anderen
@@ -2256,32 +2256,32 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         Backends aus, die sich unterscheiden.</p>
 </section>
 <section id="dev-processing-nic" class="section">
-<h3 class="title"><span class="label">10.10.14. </span>Ein Datensatz mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</h3>
-<p class="para">Der Datensatz einer Klasse kommt an drei Stellen vor, und an
+<h3 class="title"><span class="label">10.10.14. </span>Ein Record mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</h3>
+<p class="para">Der Record einer Klasse kommt an drei Stellen vor, und an
         keiner davon wird zweimal in ihn geschrieben. Der Compiler erzeugt
         einen in der Instruktion (<code class="property">nic</code> von
         <code class="classname">MakeFlowObjInsn</code>) mit den Konstanten darin.
         Bei einem Flow-Objekt-Makro enthält die Instruktion ein ganzes
         Flow-Objekt als Prototyp (<code class="property">macro_<wbr>proto</code>, kopiert
         mit <code class="methodname">FlowObj<wbr>.macro_copy</code>), denn die Merkmale
-        eines Makros sind Plätze des Flow-Objekts und kein Datensatz. Jede
-        Ausführung der Instruktion kopiert den Datensatz in das neue
+        eines Makros sind Plätze des Flow-Objekts und kein Record. Jede
+        Ausführung der Instruktion kopiert den Record in das neue
         <code class="classname">FlowObj</code>, weil die Instruktion allen Knoten
         gemeinsam ist, für die die Regel ausgewertet wird. Und
         <code class="methodname">ProcessContext<wbr>.resolve_nics</code> kopiert den
-        Datensatz noch einmal, bevor die Nebenkette die berechneten Werte
+        Record noch einmal, bevor die Nebenkette die berechneten Werte
         hineinschreibt. Denn ein Flow-Objekt kann mehr als einmal
         ausgeführt werden – eine Kopfzeile für vier Seitentypen, ein
         indirektes Sosofo für jede Seite, ein Sosofo, das an einen Namen
         gebunden und zweimal verwendet wird –, und die Berechnung der Werte
         liest den Stil-Stack, der nicht jedes Mal derselbe ist. Ein
-        Datensatz, in den ohne die Kopie geschrieben wird, trägt die Werte der einen Verwendung in die
+        Record, in den ohne die Kopie geschrieben wird, trägt die Werte der einen Verwendung in die
         nächste.</p>
-<p class="para">Eine Klasse mit einem neuen Datensatz braucht deshalb mehr als
-        den Datensatz:</p>
+<p class="para">Eine Klasse mit einem neuen Record braucht deshalb mehr als
+        den Record:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">den Datensatz mit <code class="function">make</code> (die Werte der
+<li class="listitem"><p class="para">den Record mit <code class="function">make</code> (die Werte der
             Klasse, wenn ein Stylesheet nichts angibt: der Kontext übergibt
             einem Backend die Vorgaben, niemals null) und
             <code class="function">copy</code> (jedes Feld; eine Zeichenkette wird
@@ -2301,7 +2301,7 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
             bis <code class="constant">FOC_COLUMN_<wbr>SET_<wbr>SEQUENCE</code> und daneben
             <code class="constant">FOC_LINE_<wbr>FIELD</code>. Eine neue Klasse bekommt
             eine Nummer hinter dem Bereich, und werden nicht beide
-            Bedingungen geändert, so wird ihr Datensatz weder erzeugt noch
+            Bedingungen geändert, so wird ihr Record weder erzeugt noch
             kopiert;</p>
 </li>
 <li class="listitem"><p class="para">die Typumwandlung in ihrem Zweig der Verteilung; nur sie

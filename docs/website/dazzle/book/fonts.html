@@ -180,7 +180,9 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles
 <p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>The environment variable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code>
         replaces the directories of the system by a list of others,
         separated by colons, as in
-        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>. With it the
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>, and on Windows
+        by semicolons, as in
+        <code class="literal">DAZZLE_<wbr>FONTS=C:\fonts;fonts</code>. With it the
         engine sees the fonts in these directories and below them and no
         others, which is how a build is made to depend on the fonts of a
         project and not on those of the machine it happens to run

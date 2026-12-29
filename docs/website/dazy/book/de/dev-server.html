@@ -31,7 +31,7 @@
 <nav class="toc page-toc" aria-label="Auf dieser Seite">
 <p class="toc-title">Auf dieser Seite</p>
 <ol>
-<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>Eine Datei, ein Datensatz, ein Router</a></li>
+<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>Eine Datei, ein Record, ein Router</a></li>
 <li class="section"><a href="dev-server.html#dev-server-routes"><span class="label">18.2. </span>Die Routen</a></li>
 <li class="section"><a href="dev-server.html#dev-server-serve-file"><span class="label">18.3. </span>Was das Paket mit einer Datei tut</a></li>
 <li class="section"><a href="dev-server.html#dev-server-directories"><span class="label">18.4. </span>Verzeichnisse und ihre Schlüssel</a></li>
@@ -83,14 +83,14 @@
     <a class="xref" href="dev-app-page.html">Kapitel 19</a>, das Bauen der beiden von
     <a class="xref" href="dev-building.html">Kapitel 2</a>.</p>
 <section id="dev-server-shape" class="section">
-<h2 class="title"><span class="label">18.1. </span>Eine Datei, ein Datensatz, ein Router</h2>
+<h2 class="title"><span class="label">18.1. </span>Eine Datei, ein Record, ein Router</h2>
 <p class="para"><span id="dev-server-shape-indexterm-1" class="indexterm"></span>Alles geschieht in <code class="function">main</code>, in dieser
       Reihenfolge: Die Argumente werden in einer eigenen Schleife
       gelesen, die Seite wird gesucht, <code class="option"><span class="nb">--v</span>ersion</code> wird
       beantwortet, ein Programm, das schon läuft, wird gebeten, das
       Verzeichnis an seiner Stelle zu öffnen, auf dem Port wird
       gelauscht, die eigenen Einstellungen des Benutzers werden gelesen,
-      die Schriften des Rechners werden aufgelistet, der Datensatz
+      die Schriften des Rechners werden aufgelistet, der Record
       <code class="classname">Desk</code> wird angelegt, das Verzeichnis kommt
       unter die zuletzt geöffneten, die Routen werden einem
       <code class="classname">Router</code> des Pakets übergeben, der Server
@@ -122,7 +122,7 @@
       Windows eine Befehlsdatei, die das Programm unter seinem Namen
       startet und ihm nichts mitgibt, weil das Programm seine Seite
       selbst findet (<a class="xref" href="dev-server.html#dev-server-beside">Abschnitt 18.10.14</a>).</p>
-<p class="para"><span id="dev-server-shape-indexterm-3" class="indexterm"></span>Womit das Programm gestartet wurde, ist ein einziger Datensatz,
+<p class="para"><span id="dev-server-shape-indexterm-3" class="indexterm"></span>Womit das Programm gestartet wurde, ist ein einziger Record,
       einmal angelegt und nie geändert:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -178,9 +178,9 @@
 </table>
 </div>
 </div>
-<p class="para">Eine Liste in diesem Datensatz ist ein Text mit einer Zeile je
+<p class="para">Eine Liste in diesem Record ist ein Text mit einer Zeile je
       Eintrag, und ein Handler geht die Zeilen durch. Das ist Absicht.
-      Der Datensatz und seine Texte werden auf einer Speicherseite
+      Der Record und seine Texte werden auf einer Speicherseite
       angelegt, die so lange lebt wie das Programm
       (<code class="literal">String^home(...)</code> in
       <code class="function">main</code>), nichts in ihnen ändert sich, sobald
@@ -197,11 +197,11 @@
       gefragt wird: seine Dateien, seine eigenen Einstellungen und die
       Liste der zuletzt geöffneten Verzeichnisse, die ein anderes
       Programm inzwischen geschrieben haben kann.</p>
-<p class="para"><span id="dev-server-shape-indexterm-4" class="indexterm"></span>An den Datensatz kommt man über <code class="function">desk</code>.
+<p class="para"><span id="dev-server-shape-indexterm-4" class="indexterm"></span>An den Record kommt man über <code class="function">desk</code>.
       Eine veränderliche globale Variable von Scaly gehört einem Thread
-      allein; eine globale Variable, die den Datensatz hielte, wäre
+      allein; eine globale Variable, die den Record hielte, wäre
       also in jedem Thread leer außer in dem, der sie gefüllt hat. Die
-      Adresse des Datensatzes steht in einer Speicherzelle, die sich die
+      Adresse des Records steht in einer Speicherzelle, die sich die
       Threads teilen, und wird dort eingetragen, bevor der Server seine
       Threads startet:</p>
 <pre class="programlisting">
@@ -773,7 +773,7 @@
       den Schriften, mit denen eine auf diesem Rechner gestartete
       Satzmaschine setzen würde (<a class="xref" href="files.html#files-fonts">Abschnitt 10.5.1, „Schriften“ im Buch <cite>Benutzerhandbuch</cite></a>). Alle
       drei werden einmal aufgelistet, in <code class="function">main</code>, und
-      die Listen sind Felder des Datensatzes.</p>
+      die Listen sind Felder des Records.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -913,7 +913,7 @@
         deshalb auch im Programm jedes anderen Systems. Was sich
         unterscheidet, wird zur Laufzeit von
         <code class="function">dazy_host_<wbr>system</code> erfragt – dem
-        <code class="property">system</code> des Datensatzes –, von der Umgebung
+        <code class="property">system</code> des Records –, von der Umgebung
         oder vom Dateisystem. Eine Änderung, die einen Aufruf braucht,
         den eine C-Bibliothek hat und eine andere nicht, deklariert
         diesen Aufruf nicht in <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>:
@@ -994,7 +994,7 @@
 </section>
 <section id="dev-server-rooted" class="section">
 <h3 class="title"><span class="label">18.10.5. </span>Ein Handler eines Verzeichnisses fragt rooted, und seine Route hat beide Formen</h3>
-<p class="para"><span id="dev-server-rooted-indexterm-1" class="indexterm"></span><code class="property">root</code> im Datensatz ist das beim Start
+<p class="para"><span id="dev-server-rooted-indexterm-1" class="indexterm"></span><code class="property">root</code> im Record ist das beim Start
         genannte Verzeichnis, und für eine Anfrage mit einem Schlüssel
         ist es das falsche. Ein Handler, der
         <code class="literal">desk().root</code> liest, funktioniert in jedem
@@ -1013,7 +1013,7 @@
 </section>
 <section id="dev-server-threads" class="section">
 <h3 class="title"><span class="label">18.10.6. </span>Die Threads, die Anfragen beantworten, teilen nichts, was sich ändert, außer den Dateien</h3>
-<p class="para"><span id="dev-server-threads-indexterm-1" class="indexterm"></span>Anfragen werden in mehreren Threads beantwortet. Der Datensatz
+<p class="para"><span id="dev-server-threads-indexterm-1" class="indexterm"></span>Anfragen werden in mehreren Threads beantwortet. Der Record
         wird geschrieben, bevor sie starten; die eine Speicherzelle, die
         sich danach ändert, <code class="varname">dialog_open</code>, ist atomar.
         Im Programm gibt es keine Sperre, und eine veränderliche globale
@@ -1188,7 +1188,7 @@
         Namen, der einer der Liste sein muss, ein Wörterbuch mit einer
         Sprache, die eine von denen sein muss, mit denen das Programm
         gestartet wurde. Jeder liefert dann den Pfad aus, den er im
-        Datensatz hat. Eine Route, die einen Namen der Anfrage an ein
+        Record hat. Eine Route, die einen Namen der Anfrage an ein
         Verzeichnis des Rechners hängte, läse, was immer dort liegt.
         Und weil eine Schrift eine Nummer ist, darf sich die Liste
         nicht ändern, solange das Programm läuft: Die Seite fragt
@@ -1253,7 +1253,7 @@
         kann erleben, dass sein eigenes Verzeichnis von ihr verdrängt
         wurde.
         <code class="function">root_of</code> beantwortet den Schlüssel des beim
-        Start genannten Verzeichnisses deshalb aus dem Datensatz, bevor
+        Start genannten Verzeichnisses deshalb aus dem Record, bevor
         es die Liste liest, und <code class="function">desk_said</code> stellt
         dieses Verzeichnis an den Anfang, wenn die Liste es verloren
         hat. Sonst würde eine Seite <span class="quote">„kein Verzeichnis“</span> für

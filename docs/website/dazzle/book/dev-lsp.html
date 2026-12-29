@@ -1003,7 +1003,8 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
         the first datum of a list. Both pass over markup, and the
         walks of the study go by them -- the forms, the bindings, the
         formal arguments, the clauses, the keywords of a
-        <code class="literal">make</code> with their values. The place the caret
+        <code class="literal">make</code> with their values, a definition inside
+        a body. The place the caret
         is at in a call (<code class="methodname">assist<wbr>.place_in</code>) and
         the label of a signature are walks of their own and pass over
         markup themselves, the label by
@@ -1027,34 +1028,37 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <p class="para">A new walk over the data of a list goes by those two
         steps, and a new question about a form by those two
         procedures, never by the number of a token plus one. Held by
-        two rounds of <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>. One
+        three rounds of <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>. One
         is over a stylesheet with markup between the data: no problem
         is said, the definitions are in the outline, a call of one
         shows its formal arguments, a variable bound behind a comment
-        is found where it is used. The other is over a stylesheet with
+        is found where it is used. One is over a stylesheet with
         a comment before the head of every form, and the same
         stylesheet without the comments: the problems, the outline,
         the arguments of a call, what a <code class="literal">make</code> offers
-        and the indentation are the same for both.</p>
-<p class="para">One walk of the study does not go by the steps.
+        and the indentation are the same for both. And one is over a
+        definition inside a body, with a comment before its
+        <code class="literal">define</code>, behind it and before the name it
+        binds.</p>
+<p class="para">That last case is worth a word, because there the server
+        says more than the engine.
         <code class="methodname">Study<wbr>.inner</code> knows a definition inside
-        a body, which the engine does not read, by the token behind
-        its parenthesis. Written
+        a body, which the engine does not read. Written
         <code class="literal">(define m 2)</code> in the body of a procedure it
         is one problem, an error with the code
-        <code class="literal">inner-<wbr>define</code>; with a comment before
-        <code class="literal">define</code> the server says instead that
-        <code class="literal">define</code> and <code class="literal">m</code> are names
-        nothing defines, as warnings. The engine reads neither as a definition, with the comment
-        or without. Where an expression follows in the body, as it
+        <code class="literal">inner-<wbr>define</code>, with a comment before
+        <code class="literal">define</code> or without; its name is bound for
+        the rest of the body, as the writer meant it, and the fix the
+        server offers binds it with <code class="literal">let</code>
+        (<code class="methodname">assist<wbr>.inner_<wbr>define</code>) and keeps the
+        comments. The engine does not know the form as a definition.
+        Where an expression follows in the body, as it
         does wherever a definition inside is meant, the engine says
         when it loads that a closing parenthesis is missing, a body
         being one expression; where the form is the whole body it
         says nothing until the body is evaluated, and then that
         <code class="literal">define</code> and <code class="literal">m</code> are
-        variables nothing defines.
-        The stylesheet with a comment before every head has no
-        definition inside a body, so no test holds it.</p>
+        variables nothing defines.</p>
 </section>
 <section id="dev-lsp-indent" class="section">
 <h3 class="title"><span class="label">18.8.17. </span>Indentation Changes Only the White Space a Line Begins With</h3>
@@ -1109,7 +1113,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
 <section id="dev-lsp-left" class="section">
 <h2 class="title"><span class="label">18.9. </span>What Is Left</h2>
 <p class="para">The README says under "In an editor" what the server does
-      not do, and that list is the record. Five things from it and
+      not do, and that list is the record. Four things from it and
       beside it that a developer meets first. The server does not know
       which backend a stylesheet is written for: what is an extension
       under one backend and not under another it says in words, as a
@@ -1120,10 +1124,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
       that another takes in, opened alone, with no main file open and
       none found beside or above it, is judged as a specification of
       its own; the setting <code class="literal">stylesheet</code> names the
-      main file for such a case. And a definition inside a body is not
-      known for one where a comment stands before its
-      <code class="literal">define</code>
-      (<a class="xref" href="dev-lsp.html#dev-lsp-markup-args">Section 18.8.16</a>).</p>
+      main file for such a case.</p>
 </section>
 <section id="dev-lsp-tests" class="section">
 <h2 class="title"><span class="label">18.10. </span>The Tests That Hold It</h2>
@@ -1139,7 +1140,7 @@ llvm-nm -u scratch/dssslls-*.o</code></pre>
       directory first. Run for this chapter, it said:</p>
 <pre class="screen">
 dssslls-knowledge: PASS (46 forms, 658 procedures, 46 flow object classes, 170 inherited characteristics, 118 symbols, 894 named characters read from the engine; 2990 pairs of a class and a keyword asked of the engine, 204 taken, as the server says; ...)
-dssslls-features: PASS (159 checks: ...)
+dssslls-features: PASS (165 checks: ...)
 dssslls-page: PASS (18 checks: ...)
 dssslls-names: PASS (12 checks: ...)
 dssslls-extension: PASS (22 checks: ...)

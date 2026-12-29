@@ -397,7 +397,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">images</code></dt>
-<dd class="listitem"><p class="para">Die Datensätze von <code class="property">images</code>, aus denen
+<dd class="listitem"><p class="para">Die Records von <code class="property">images</code>, aus denen
             ein Bild des Dokuments geworden ist, in der Reihenfolge ihrer
             Nummern: <code class="literal">{"file": path, "width": w, "height":
             h}</code>, die Größe in Pixeln. Eine Grafik, die ein PDF
@@ -409,7 +409,23 @@
             Inhaltsstrom als Zeichenkette, in der jedes Byte das Zeichen
             mit seinem Code ist (<code class="function">json_bytes</code>):
             <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> zeichnet sie ohne
-            ein Leseprogramm für PDF. Eine Zeichnung in SVG ist kein Bild:
+            ein Leseprogramm für PDF. Verlangt die Datei, dass ein
+            Leseprogramm diese Seite gedreht zeigt (mit
+            <code class="literal"><span class="nb">/R</span>otate</code>), so hat <code class="literal">form</code>
+            als letztes Mitglied <code class="literal">turn</code>, die Grade im
+            Uhrzeigersinn: 90, 180 oder 270. <code class="literal">box</code> und
+            <code class="literal">content</code> sind nicht gedreht;
+            <code class="literal">w</code> und <code class="literal">h</code> und das Rechteck
+            der Operation <code class="literal">image</code> sind dagegen die der
+            Seite, wie sie gezeigt wird. Wer die Beschreibung liest, dreht
+            den Inhalt also auf dem Weg in das Rechteck, wie es im PDF die
+            Matrix der Form tut; sonst wird eine quer liegende Seite
+            aufrecht und gestaucht gezeichnet.
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> vergleicht die
+            beiden Ausgaben von <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>placed.sgml</code>
+            miteinander, und <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code>
+            sieht nach, wo die Ecken einer solchen Seite gezeichnet
+            werden. Eine Zeichnung in SVG ist kein Bild:
             Sie besteht aus Operationen der Seite
             (<a class="xref" href="graphics.html">Kapitel 22, „Grafik und Mathematik“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
 </dd>
@@ -2141,7 +2157,7 @@ dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made i
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
-<dd class="listitem"><p class="para">Die Operationen, als Aufzeichnungen. Jedes der 22 Dokumente
+<dd class="listitem"><p class="para">Die Operationen, als Aufzeichnungen. Jedes der 23 Dokumente
             dieser Suite wird als PDF und als Beschreibung ohne
             Herkunftsangaben gesetzt, und beide werden Byte für Byte mit
             einer Referenzausgabe verglichen

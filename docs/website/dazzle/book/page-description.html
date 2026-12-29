@@ -158,7 +158,12 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o note.json -d note.dsl
 <div class="varlistentry">
 <dt class="term"><code class="literal">images</code></dt>
 <dd class="listitem"><p class="para">the files of the pictures the pages show, referred to in
-            the same way.</p>
+            the same way. A picture that is a PDF has besides, in
+            <code class="literal">form</code>, what is needed to draw its page
+            without a program that reads PDF: the <code class="literal">box</code>
+            of the page, its <code class="literal">content</code> and, where the
+            page is shown turned, <code class="literal">turn</code>, the degrees
+            clockwise.</p>
 </dd>
 </div>
 <div class="varlistentry">

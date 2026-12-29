@@ -391,7 +391,22 @@
             string in which every byte is the character of its code
             (<code class="function">json_bytes</code>):
             <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> draws it
-            without a PDF reader. A drawing in SVG is no image: it is
+            without a PDF reader. Where the file asks a reader to show
+            that page turned (its <code class="literal"><span class="nb">/R</span>otate</code>),
+            <code class="literal">form</code> has a last member
+            <code class="literal">turn</code>, the degrees clockwise: 90, 180 or
+            270. The box and the content are not turned, but
+            <code class="literal">w</code> and <code class="literal">h</code> and the
+            rectangle of the operation <code class="literal">image</code> are those
+            of the page as it is shown, so a reader of the description
+            turns the content on its way into the rectangle, as the PDF
+            does by the matrix of the form; without that, a page on its
+            side is drawn upright and squeezed.
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> holds the two
+            outputs of <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>placed.sgml</code> against each
+            other, and <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code> looks
+            where the corners of such a page come to be drawn. A drawing
+            in SVG is no image: it is
             operations of the page
             (<a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics” in <cite>User's Guide</cite></a>).</p>
 </dd>
@@ -2029,7 +2044,7 @@ dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made i
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
-<dd class="listitem"><p class="para">The operations, as recordings. Each of its 22 documents
+<dd class="listitem"><p class="para">The operations, as recordings. Each of its 23 documents
             is set to a PDF and to a description without origins, and
             both are compared byte for byte with a golden
             (<code class="literal">*.expected.pdf</code>,

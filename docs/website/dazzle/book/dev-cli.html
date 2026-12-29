@@ -730,7 +730,14 @@
             the list itself split at
             <code class="function">sp_path_<wbr>separator</code>. A new option that
             takes a file name must do the same, or it works on every
-            system but one. <code class="function">sp_crlf_<wbr>lines</code> answers
+            system but one. So must a list of directories in a new
+            variable: a split at <code class="literal">:</code> takes the name
+            <code class="literal">C:\fonts</code> apart. The backend for pages reads
+            <code class="envar">DAZZLE_<wbr>FONTS</code> and
+            <code class="envar">DAZZLE_<wbr>HYPHENATION</code> by the same rules, and
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> sets
+            a document with each list as either kind of system writes
+            it. <code class="function">sp_crlf_<wbr>lines</code> answers
             the line end of what is written and reads
             <code class="envar">SP_LINE_TERM</code>; the backends ask it, not the
             command line.</p>
@@ -802,7 +809,7 @@
       command line are declared at the head of the module as functions
       that answer a <code class="classname">MessageType</code>: 1000 to 1002
       are the original's (an unknown output type, an empty output file
-      name, an output file that cannot be opened), 1003 to 1006 are
+      name, an output file that cannot be opened), 1003 to 1007 are
       dazzle's own behind them, 1010 to 1022 the help texts and the
       names of arguments, 2000 and 2001 the version and the missing
       specification. A new one takes the next number of its group; the
@@ -1049,7 +1056,8 @@ status 1</pre>
               <code class="literal">error</code> among them; a file a backend
               could not write; something the PDF backend cannot set.
               The output is written as far as the document could be
-              read and the rules stand, and the status is 1. Here the
+              read and the rules stand -- a PDF only where a page was
+              set --, and the status is 1. Here the
               rule of <code class="literal">to</code> in
               <code class="filename made">broken.dsl</code> takes the
               first element of an empty list:</p>
@@ -1102,7 +1110,8 @@ status 0</pre>
         backends does not call <code class="function">status_of</code>; it
         answers 1 for <code class="property">errors</code> of the builder, 1
         for a file <code class="methodname">PdfFOTBuilder<wbr>.finish</code> could
-        not write, and then says the two conditions of
+        not write or, for a PDF without a page
+        (<code class="property">no_page</code>), did not, and then says the two conditions of
         <code class="function">status_of</code> by hand. Whoever changes what
         counts as an error changes it in both places.</p>
 <p class="para">Two more statuses exist. 17 is answered for

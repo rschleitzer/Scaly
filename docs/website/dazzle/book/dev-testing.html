@@ -93,7 +93,7 @@ dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
 generated: generated: PASS (19 tables are what their scripts write)
 release-layout: release-layout: PASS (99 checks)
 release-versions: release-versions: PASS (26 checks)
-dazzle-page: page: all 19 checks PASS
+dazzle-page: page: all 23 checks PASS
 sgml: 386 of 386 models ESIS-identical
 opensp: opensp: PASS (42 passed)
 sgml-wasm: 386 of 386 models ESIS-identical
@@ -372,12 +372,12 @@ opensp: PASS (42 passed)</pre>
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
-<dd class="listitem"><p class="para">Twenty-two documents, each set to a PDF and to a
+<dd class="listitem"><p class="para">Twenty-three documents, each set to a PDF and to a
             page description, both compared byte for byte with
             files that were looked at page by page when they were
             recorded: a small book, fonts found and embedded,
-            kerning, formulas, links, bookmarks, pictures in SVG
-            and PNG, footnotes, keeps, boxes, tables, columns. The
+            kerning, formulas, links, bookmarks, pictures in SVG,
+            PNG and PDF, footnotes, keeps, boxes, tables, columns. The
             suite proves that nothing changes unnoticed, not that
             the pages are right; a change that is meant shows as a
             difference, is looked at, and is then recorded with
@@ -673,9 +673,9 @@ opensp: PASS (42 passed)</pre>
         hold the port's output against the original's: the first runs
         the original's program where it is on the machine, the second
         has what it wrote in a file. If the two have become the same,
-        the first says so and the second fails: then the difference is
-        gone, by a change on either side,
-        and the test with its file is to be taken out, not kept.
+        the test fails: then the difference is gone, by a change on
+        either side, and the test with its file is to be taken out,
+        not kept.
         A new difference that is meant gets such a test, a
         paragraph in the file <code class="filename">README.md</code>, and
         nothing less; a difference without them is a defect

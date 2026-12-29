@@ -1761,9 +1761,12 @@
 <ol type="1">
 <li class="listitem"><p class="para">If no family was asked for before,
           <code class="function">scan_fonts</code> reads which font files there
-          are: in the directories <code class="envar">DAZZLE_<wbr>FONTS</code> names,
-          separated by colons -- set but empty means no files at all --,
-          else in the places the systems keep their fonts.
+          are: in the directories <code class="envar">DAZZLE_<wbr>FONTS</code> names
+          -- set but empty means no files at all --, else in the places
+          the systems keep their fonts. The list is separated and its
+          names are read as those of the parser's variables are
+          (<a class="xref" href="dev-cli.html#dev-cli-document">Section 16.6</a>): by colons, and with
+          MS-DOS file names by semicolons.
           <code class="methodname">PdfFontFiles.scan</code> takes the files
           whose names end in <code class="literal">.ttf</code> or
           <code class="literal">.otf</code> and reads of each only its name
@@ -2274,7 +2277,7 @@
       in this order.</p>
 <section id="dev-layout-measured-goldens" class="section">
 <h3 class="title"><span class="label">13.17.1. </span>The Suite's Goldens Are the Engine's Own Pages, Looked At Before They Are Frozen</h3>
-<p class="para"><span id="dev-layout-measured-goldens-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-goldens-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> sets twenty-two
+<p class="para"><span id="dev-layout-measured-goldens-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-goldens-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> sets twenty-three
         documents, each made for one part of the layout; its head
         describes every one. For each it runs the engine twice, with
         <code class="option"><span class="nb">-t p</span>df</code> and with <code class="option"><span class="nb">-t c</span>anvas</code>,

@@ -186,7 +186,8 @@ $ <kbd class="userinput">mkdir none; SP_ENCODING=utf-8 DAZZLE_FONTS=none dazzle 
 <p class="para">The variable <span id="install-working-fonts-indexterm-4" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code>, as in the
       command above, names directories for the engine to look in
       <em class="emphasis">instead of</em> the system's, several separated
-      by colons (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1, “Fonts of one's own” in <cite>User's Guide</cite></a>). It is the way to
+      by colons, on Windows by semicolons
+      (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1, “Fonts of one's own” in <cite>User's Guide</cite></a>). It is the way to
       set a document in fonts that are kept with the project, to the
       same pages on every machine; a directory that is empty, or the
       variable set to nothing, gives the standard fonts. Font
@@ -211,7 +212,7 @@ $ <kbd class="userinput">mkdir none; SP_ENCODING=utf-8 DAZZLE_FONTS=none dazzle 
       directory of the machine.</p>
 <p class="para">The engine is told of that directory by the variable
       <span id="install-working-hyphenation-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>HYPHENATION</code>, several directories
-      separated by colons:</p>
+      separated by colons, on Windows by semicolons:</p>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_HYPHENATION=$HOME/hyphenation dazzle -t pdf -o book.pdf -d book.dsl xml.dcl book.xml</kbd></pre>
 <p class="para">Without the variable no word is divided by patterns, and

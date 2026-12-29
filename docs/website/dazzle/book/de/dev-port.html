@@ -167,12 +167,12 @@
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term">Eine Hierarchie von Klassen ist ein einziger Datensatz mit einer Nummer darin</dt>
+<dt class="term">Eine Hierarchie von Klassen ist ein einziger Record mit einer Nummer darin</dt>
 <dd class="listitem"><p class="para">Wenn die Objekte einer Hierarchie miteinander verknüpft
             sind und an Ort und Stelle geändert werden – die Tokens eines
             Inhaltsmodells, die Ereignisse, die Knoten eines Groves, die
             Kodierungssysteme, die Instruktionen des Interpreters –, gibt
-            es einen einzigen Datensatz mit den Feldern aller Klassen und
+            es einen einzigen Record mit den Feldern aller Klassen und
             einem Feld, das angibt, zu welcher Klasse ein Wert gehört
             (<code class="classname">CmNode</code>,
             <code class="classname">Event</code>,
@@ -545,7 +545,7 @@ tools/dssslgen.py --check</code></pre>
         Feld, das zwischen zwei Felder desselben Typs gestellt wird,
         verschiebt an jeder Stelle, die den Typ erzeugt, alle späteren
         Argumente, und alle diese Stellen lassen sich weiterhin
-        kompilieren: In den Datensätzen dieses Codes folgen oft mehrere
+        kompilieren: In den Records dieses Codes folgen oft mehrere
         Zahlen aufeinander oder mehrere Referenzen, die null sein dürfen
         (ein <code class="classname">GroveBuildState</code> wird mit
         dreiundzwanzig Argumenten erzeugt, das Ereignis eines Start-Tags
@@ -553,15 +553,15 @@ tools/dssslgen.py --check</code></pre>
         seinen Wert in jeder Konstruktion. Man findet die Konstruktionen, indem man
         nach dem Namen des Typs vor einer runden Klammer und vor einem
         Zirkumflex sucht.</p>
-<p class="para">Zwei weitere Dinge gehören hierher. Ein Datensatz, dessen
+<p class="para">Zwei weitere Dinge gehören hierher. Ein Record, dessen
         Felder Vorgabewerte haben, lässt sich mit weniger Argumenten
         erzeugen, als er Felder hat, und dann läuft kein
         <code class="literal">init</code>: Eine so erzeugte Eingabe erscheint beim
         Lesen als leer und mit ihr jede interne Entität eines Dokuments
         (<a class="xref" href="dev-parser.html#dev-parser-inputsource-init">Abschnitt 5.13.13</a>). Und zwei Felder
-        mit Wahrheitswerten am Ende eines Datensatzes liegen in einem
+        mit Wahrheitswerten am Ende eines Records liegen in einem
         gemeinsamen Wort. Hinter einem anderen Feld belegt jedes ein
-        eigenes, und bei einem Datensatz, von dem es Millionen gibt,
+        eigenes, und bei einem Record, von dem es Millionen gibt,
         kostet das Speicher (bei <code class="classname">Event</code> steht das an
         den letzten beiden Feldern).</p>
 </section>

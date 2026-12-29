@@ -132,7 +132,7 @@
       Jeder Aufruf, mit dem ein Flow-Objekt beginnt, erzeugt einen
       <code class="classname">PdfNode</code> unter dem Behälter, der gerade offen
       ist (<code class="property">cur</code>), und ein Aufruf, mit dem eines endet,
-      kehrt zum Elternknoten zurück. Ein Knoten ist ein Datensatz aus
+      kehrt zum Elternknoten zurück. Ein Knoten ist ein Record aus
       einfachen Zahlen:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">define</span> PdfNode
@@ -1123,7 +1123,7 @@
             (<code class="literal">orphan-<wbr>count:</code>,
             <code class="literal">widow-<wbr>count:</code>):
             <code class="function">flush_<wbr>lines</code> nimmt Zeilen zurück und lässt
-            sie mitgehen. Der Datensatz jeder Zeile enthält das
+            sie mitgehen. Der Record jeder Zeile enthält das
             <code class="property">keep_at</code>, das vor ihr galt, sodass eine
             Überschrift mit den zurückgenommenen Zeilen mitgeht.</p>
 </li>
@@ -1931,9 +1931,12 @@
 <li class="listitem"><p class="para">Wurde vorher noch keine Familie verlangt, so stellt
           <code class="function">scan_fonts</code> fest, welche Schriftdateien es
           gibt: in den Verzeichnissen, die <code class="envar">DAZZLE_<wbr>FONTS</code>
-          nennt, durch Doppelpunkte getrennt (ist die Variable gesetzt,
-          aber leer, so gibt es gar keine Dateien), sonst an den Orten, an
-          denen die Systeme ihre Schriften aufbewahren.
+          nennt (ist die Variable gesetzt, aber leer, so gibt es gar keine
+          Dateien), sonst an den Orten, an denen die Systeme ihre
+          Schriften aufbewahren. Die Liste und ihre Namen werden gelesen
+          wie bei den Variablen des Parsers
+          (<a class="xref" href="dev-cli.html#dev-cli-document">Abschnitt 16.6</a>): Getrennt wird an
+          Doppelpunkten, mit Dateinamen nach MS-DOS an Semikolons.
           <code class="methodname">PdfFontFiles.scan</code> nimmt die Dateien,
           deren Name auf <code class="literal">.ttf</code> oder
           <code class="literal">.otf</code> endet, und liest von jeder nur die
@@ -2500,7 +2503,7 @@
       Änderung am Umbruch durchläuft sie in dieser Reihenfolge.</p>
 <section id="dev-layout-measured-goldens" class="section">
 <h3 class="title"><span class="label">13.17.1. </span>Die Referenzausgaben der Suite sind die eigenen Seiten der Satzmaschine, und sie werden angesehen, bevor man sie festhält</h3>
-<p class="para"><span id="dev-layout-measured-goldens-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-goldens-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> setzt zweiundzwanzig
+<p class="para"><span id="dev-layout-measured-goldens-indexterm-1" class="indexterm"></span><span id="dev-layout-measured-goldens-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> setzt dreiundzwanzig
         Dokumente, jedes für einen Teil des Umbruchs geschrieben; der Kopf
         des Skripts beschreibt jedes davon. Für jedes führt es die
         Satzmaschine zweimal aus, mit <code class="option"><span class="nb">-t p</span>df</code> und mit

@@ -765,7 +765,16 @@
             die Liste selbst wird an
             <code class="function">sp_path_<wbr>separator</code> geteilt. Eine neue
             Option, die einen Dateinamen nimmt, muss dasselbe tun, sonst
-            funktioniert sie auf allen Systemen bis auf eines.
+            funktioniert sie auf allen Systemen bis auf eines. Dasselbe
+            gilt für eine Liste von Verzeichnissen in einer neuen
+            Variablen: Wer an <code class="literal">:</code> teilt, zerlegt den Namen
+            <code class="literal">C:\fonts</code>. Das Backend für Seiten liest
+            <code class="envar">DAZZLE_<wbr>FONTS</code> und
+            <code class="envar">DAZZLE_<wbr>HYPHENATION</code> nach denselben Regeln, und
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> schreibt jede
+            der beiden Listen einmal, wie es die eine, und einmal, wie es
+            die andere Art von System tut, und setzt jedes Mal ein
+            Dokument damit.
             <code class="function">sp_crlf_<wbr>lines</code> gibt an, mit welchem
             Zeilenende geschrieben wird, und liest dazu
             <code class="envar">SP_LINE_TERM</code>; danach fragen die Backends,
@@ -842,7 +851,7 @@
       <code class="classname">MessageType</code> liefern: 1000 bis 1002 sind die
       des Originals (ein unbekannter Ausgabetyp, ein leerer Name der
       Ausgabedatei, eine Ausgabedatei, die sich nicht öffnen lässt), 1003
-      bis 1006 schließen sich als dazzles eigene an, 1010 bis 1022 sind
+      bis 1007 schließen sich als dazzles eigene an, 1010 bis 1022 sind
       die Hilfetexte und die Namen von Argumenten, 2000 und 2001 die
       Version und die fehlende Spezifikation. Eine neue Meldung bekommt
       die nächste Nummer ihrer Gruppe; diese Nummer gibt
@@ -973,7 +982,7 @@ dazzle:I: "dazzle" version "0.2.0"</pre>
       Builder erfährt davon durch eine Prozedur, nachdem er erzeugt ist, nie
       durch ein neues Argument seines Konstruktors. Was im Backend dazugehört,
       steht in <a class="xref" href="dev-fot.html#dev-fot-html-option">Abschnitt 11.5.4</a>: ein Feld im
-      Datensatz des Builders, das beim Erzeugen des Builders den Wert
+      Record des Builders, das beim Erzeugen des Builders den Wert
       „falsch“ hat und nur dort abgefragt wird, wo die Ausgabe abweicht,
       damit sich ohne die Option kein Byte des Geschriebenen ändert. Was
       die Option für einen Benutzer leistet, steht in
@@ -1102,7 +1111,8 @@ status 1</pre>
               Datei, die ein Backend nicht schreiben konnte; etwas, das
               das PDF-Backend nicht setzen kann. Die Ausgabe wird so weit
               geschrieben, wie sich das Dokument lesen ließ und die Regeln
-              fehlerfrei sind, und der Status ist 1. Hier nimmt die Regel für
+              fehlerfrei sind (ein PDF nur, wenn eine Seite gesetzt
+              wurde), und der Status ist 1. Hier nimmt die Regel für
               <code class="literal">to</code> in
               <code class="filename made">broken.dsl</code> das erste Glied
               einer leeren Liste:</p>
@@ -1156,7 +1166,8 @@ status 0</pre>
         nicht auf. Er liefert 1, wenn <code class="property">errors</code> des
         Builders etwas gezählt hat, 1 für eine Datei, die
         <code class="methodname">PdfFOTBuilder<wbr>.finish</code> nicht schreiben
-        konnte, und danach folgen, von Hand ausgeschrieben, die beiden
+        konnte oder, weil das PDF keine Seite hätte
+        (<code class="property">no_page</code>), nicht geschrieben hat, und danach folgen, von Hand ausgeschrieben, die beiden
         Bedingungen von <code class="function">status_of</code>. Wer ändert, was als
         Fehler zählt, ändert es an beiden Stellen.</p>
 <p class="para">Es gibt noch zwei weitere Statuswerte. 17 ist die Antwort auf
