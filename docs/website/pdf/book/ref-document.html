@@ -97,9 +97,10 @@
 <li class="section"><a href="ref-document.html#ref-document-image-height"><span class="label">9.7.7. </span><code class="function">image_<wbr>height</code></a></li>
 <li class="section"><a href="ref-document.html#ref-document-is-form"><span class="label">9.7.8. </span><code class="function">is_form</code></a></li>
 <li class="section"><a href="ref-document.html#ref-document-form-x"><span class="label">9.7.9. </span><code class="function">form_x</code></a></li>
-<li class="section"><a href="ref-document.html#ref-document-probe"><span class="label">9.7.10. </span><code class="function">probe</code></a></li>
-<li class="section"><a href="ref-document.html#ref-document-pdf-size"><span class="label">9.7.11. </span><code class="function">pdf_size</code></a></li>
-<li class="section"><a href="ref-document.html#ref-document-resolution"><span class="label">9.7.12. </span><code class="function">resolution</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-form-turn"><span class="label">9.7.10. </span><code class="function">form_turn</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-probe"><span class="label">9.7.11. </span><code class="function">probe</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-pdf-size"><span class="label">9.7.12. </span><code class="function">pdf_size</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-resolution"><span class="label">9.7.13. </span><code class="function">resolution</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="ref-document.html#ref-document-navigation"><span class="label">9.8. </span>Destinations, Links, the Outline, Page Labels</a><ol>
@@ -134,11 +135,14 @@
     numbers mean -- lengths, positions, colours, the numbers of fonts
     and images -- is said in <a class="xref" href="ref-units.html">Chapter 8</a> and not
     repeated at every procedure.</p>
-<p class="para">The package checks little. A procedure that is handed a number
-    it cannot use does nothing or, in a few cases named below, stops
-    the program or writes something without meaning; none reports an
-    error. What a program must look
-    at is what the procedures that take a file answer.</p>
+<p class="para"><span id="ref-document-indexterm-2" class="indexterm"></span><span id="ref-document-indexterm-3" class="indexterm"></span>No call stops the program for a number, a name or a text it is
+    handed. What cannot be taken is refused, and the refusal is an
+    answer: -1 for the bytes of a file, no bytes and false for a
+    document without a page. A call that names a font, an image or a
+    page there is not does nothing, and a question about one answers
+    0, false or nothing, or the value named at the question. None of
+    this is reported in another way, so what a program must look at is
+    what the procedures that take a file answer.</p>
 <section id="ref-document-pages" class="section">
 <h2 class="title"><span class="label">9.1. </span>A Document and Its Pages</h2>
 <p class="para"><span id="ref-document-pages-indexterm-1" class="indexterm"></span>A document is made empty and belongs to the program that made
@@ -163,9 +167,9 @@
 <p class="para"><span id="ref-document-end-page-indexterm-1" class="indexterm"></span>Notes that no page is open. It changes nothing in the file:
         a mark placed after it still goes onto the page that was open
         last, and a page ends where the next begins or the file is
-        built. A mark placed before the first
-        <code class="function">begin_page</code> is on no page and not in the
-        file.</p>
+        built. The same holds for a destination and a link. A mark
+        placed before the first <code class="function">begin_page</code> is on
+        no page and not in the file.</p>
 </section>
 <section id="ref-document-page-count" class="section">
 <h3 class="title"><span class="label">9.1.3. </span><code class="function">page_count</code></h3>
@@ -179,16 +183,17 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> clear(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
 <p class="para"><span id="ref-document-clear-indexterm-1" class="indexterm"></span>Forgets the pages with all that is on them, the images
-        taken, the destinations, the links, the page labels, which
-        glyphs of the fonts given were used, and the file if it was
-        built already. It keeps the fonts given, whose numbers stay
-        good; the title; the entries of the outline; and what
+        taken, the destinations, the links, the page labels, the
+        entries of the outline, which glyphs of the fonts given were
+        used, and the file if it was built already. It keeps what was
+        said of the document and not of its pages: the fonts given,
+        whose numbers stay good; the title; and what
         <code class="function">set_outline_open</code> said. It is for a
         program that sets its pages twice
-        (<a class="xref" href="twice.html">Chapter 7</a>). Since the outline stays, pages set
-        a second time with the same calls of
-        <code class="function">add_outline</code> have every entry twice: such
-        a program adds the outline once.</p>
+        (<a class="xref" href="twice.html">Chapter 7</a>): the second round makes the same
+        calls as the first, those of
+        <code class="function">add_outline</code> among them, and the numbers
+        of images and of entries begin at 0 again.</p>
 </section>
 <section id="ref-document-set-title" class="section">
 <h3 class="title"><span class="label">9.1.5. </span><code class="function">set_title</code></h3>
@@ -215,13 +220,10 @@
 <code class="language-scaly"><span class="k">procedure</span> text(<span class="k">mutable</span> <span class="n">this</span>, font: int, size: int, x: int, y: int, text: Slice[u8])</code></pre>
 <p class="para"><span id="ref-document-text-indexterm-1" class="indexterm"></span>Sets a run of text with its baseline at y, beginning at x.
         In a font given the pairs of characters kern as the font says
-        (<a class="xref" href="ref-fonts.html">Chapter 12</a>). An empty text sets nothing. A
-        font number from 12 on that no font given has sets nothing. A
-        negative font number -- the -1 that a refused
-        <code class="function">add_font</code> answered -- is not caught: the
-        page then names a font the file does not have, and a reader
-        shows nothing for the run and may complain about the
-        file.</p>
+        (<a class="xref" href="ref-fonts.html">Chapter 12</a>). An empty text sets nothing, and
+        neither does a number that is no font: one from 12 on that no
+        font given has, or one below 0, such as the -1 of a refused
+        <code class="function">add_font</code>.</p>
 <p class="para">In a standard font a character it does not have is set as
         a question mark, a tab and a line end among them. In a font
         given such a character is set as the glyph the font has for
@@ -260,7 +262,8 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> set_color(<span class="k">mutable</span> <span class="n">this</span>, red: int, green: int, blue: int)</code></pre>
 <p class="para"><span id="ref-document-set-color-indexterm-1" class="indexterm"></span>Sets the current colour: red, green and blue, each from 0
-        to 255. It is the colour of the text set after it and of what
+        to 255; a number below counts as 0 and one above as 255. It is
+        the colour of the text set after it and of what
         <code class="function">line</code>, <code class="function">dashed_line</code> and
         <code class="function">circle</code> draw after it, on the open page;
         every page begins in black. The shapes that are filled and the
@@ -268,15 +271,18 @@
         call with the colour that is current writes nothing into the
         file. After a <code class="function">restore</code> the colour of the
         page is the one of before the <code class="function">save</code>,
-        whatever was set in between.</p>
+        whatever was set in between, and after an
+        <code class="function">end_path</code> it is the one of before the
+        <code class="function">begin_path</code>.</p>
 </section>
 </section>
 <section id="ref-document-fonts" class="section">
 <h2 class="title"><span class="label">9.3. </span>Fonts Given, and Measuring</h2>
 <p class="para">The functions of this section take a font number. Unless
       something else is said, they take the number of a standard font
-      or of a font given, and for a number from 12 on that no font
-      given has they answer as noted at each. Only
+      or of a font given. A number below 0, and one from 12 on that no
+      font given has, is no font; what they answer for it is noted at
+      each. Only
       <code class="function">add_font</code> changes the document.</p>
 <section id="ref-document-add-font" class="section">
 <h3 class="title"><span class="label">9.3.1. </span><code class="function">add_font</code></h3>
@@ -290,10 +296,9 @@
 <p class="para">It answers -1 for bytes that are no font the package can
         use (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Section 12.3</a>). Such a file gets
         no number, and the next font given gets the next number as if
-        it had not been tried. The -1 must not be used as a font:
-        <code class="function">text</code> writes a page that is wrong with it,
-        and <code class="function">text_width</code> answers a number without
-        meaning.</p>
+        it had not been tried. The -1 is no font: a program that goes
+        on with it sets no text, and every width it measures is
+        0.</p>
 </section>
 <section id="ref-document-text-width" class="section">
 <h3 class="title"><span class="label">9.3.2. </span><code class="function">text_width</code></h3>
@@ -304,7 +309,7 @@
         it, the kerning of a font given included. In a standard font a
         character it lacks counts as the question mark that is set for
         it; in a font given as the glyph for what the font lacks. 0
-        for a font number from 12 on that no font given has.</p>
+        for a number that is no font.</p>
 </section>
 <section id="ref-document-unkerned-width" class="section">
 <h3 class="title"><span class="label">9.3.3. </span><code class="function">unkerned_<wbr>width</code></h3>
@@ -313,7 +318,8 @@
 <p class="para"><span id="ref-document-unkerned-width-indexterm-1" class="indexterm"></span>The width of a run without kerning: the sum of its
         characters' advances, as <code class="function">unkerned_text</code>
         sets it. For a standard font it is
-        <code class="function">text_width</code>.</p>
+        <code class="function">text_width</code>. 0 for a number that is no
+        font.</p>
 </section>
 <section id="ref-document-kern" class="section">
 <h3 class="title"><span class="label">9.3.4. </span><code class="function">kern</code></h3>
@@ -333,7 +339,7 @@
         units: what a text moves on by after it. For a character a
         standard font lacks it is the advance of the question mark;
         for one a font given lacks, that of its glyph for what it
-        lacks. 0 for a number from 12 on that is no font.</p>
+        lacks. 0 for a number that is no font.</p>
 </section>
 <section id="ref-document-units" class="section">
 <h3 class="title"><span class="label">9.3.6. </span><code class="function">units</code></h3>
@@ -363,16 +369,17 @@
         baseline at a size, as a positive length in the unit of the
         size. For a standard font it comes from the font's metrics:
         0.207 of the size for Helvetica, 0.217 for Times, 0.157 for
-        Courier. A fifth of the size for a number from 12 on that is
-        no font.</p>
+        Courier. A fifth of the size for a number that is no
+        font.</p>
 </section>
 <section id="ref-document-underline" class="section">
 <h3 class="title"><span class="label">9.3.9. </span><code class="function">underline</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> underline(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-underline-indexterm-1" class="indexterm"></span>Answers how far below the baseline an underline lies,
-        at a size and in its unit, as the font states it. A tenth of the size where the font does not say, and for a
-        standard font.</p>
+        at a size and in its unit, as the font states it. A tenth of
+        the size where the font does not say, for a standard font and
+        for a number that is no font.</p>
 </section>
 <section id="ref-document-score-thickness" class="section">
 <h3 class="title"><span class="label">9.3.10. </span><code class="function">score_<wbr>thickness</code></h3>
@@ -380,7 +387,8 @@
 <code class="language-scaly"><span class="k">function</span> score_thickness(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-score-thickness-indexterm-1" class="indexterm"></span>Answers how thick an underline or a line through the text
         is, as the font states it; a twentieth of the size where it
-        does not, and for a standard font.</p>
+        does not, for a standard font and for a number that is no
+        font.</p>
 </section>
 <section id="ref-document-strike" class="section">
 <h3 class="title"><span class="label">9.3.11. </span><code class="function">strike</code></h3>
@@ -388,15 +396,16 @@
 <code class="language-scaly"><span class="k">function</span> strike(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-strike-indexterm-1" class="indexterm"></span>Answers how far above the baseline a line through the text
         lies, as the font states it; three tenths of the size where it
-        does not, and for a standard font.</p>
+        does not, for a standard font and for a number that is no
+        font.</p>
 </section>
 <section id="ref-document-cap-height" class="section">
 <h3 class="title"><span class="label">9.3.12. </span><code class="function">cap_height</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> cap_height(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-cap-height-indexterm-1" class="indexterm"></span>Answers the height of the capital letters, as the font
-        states it; seven tenths of the size where it does not, and for
-        a standard font.</p>
+        states it; seven tenths of the size where it does not, for a
+        standard font and for a number that is no font.</p>
 </section>
 <section id="ref-document-has-character" class="section">
 <h3 class="title"><span class="label">9.3.13. </span><code class="function">has_character</code></h3>
@@ -405,18 +414,16 @@
 <p class="para"><span id="ref-document-has-character-indexterm-1" class="indexterm"></span>Answers whether a font has a character: for a standard font
         whether the character is one of those it can set
         (<a class="xref" href="ref-font.html#ref-font-characters">Section 10.3</a>), for a font given
-        whether its character map leads to a glyph. False for a number
-        from 12 on that is no font.</p>
+        whether its character map leads to a glyph that is in the
+        font. False for a number that is no font.</p>
 </section>
 <section id="ref-document-has-math" class="section">
 <h3 class="title"><span class="label">9.3.14. </span><code class="function">has_math</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> has_math(<span class="n">this</span>, font: int) <span class="k">returns</span> bool</code></pre>
 <p class="para"><span id="ref-document-has-math-indexterm-1" class="indexterm"></span>Answers whether a font given is made for formulas: whether
-        it has a table named MATH. False for a standard font. Unlike
-        the functions above it does not look whether the number is a
-        font given: called with a number from 12 on that no font has,
-        it stops the program.</p>
+        it has a table named MATH. False for a standard font and for a
+        number that is no font.</p>
 </section>
 <section id="ref-document-math-value" class="section">
 <h3 class="title"><span class="label">9.3.15. </span><code class="function">math_value</code></h3>
@@ -425,9 +432,8 @@
 <p class="para"><span id="ref-document-math-value-indexterm-1" class="indexterm"></span>Answers one of the constants of a font's MATH table, in the
         font's own units; which one <code class="literal">k</code> names is said
         in <a class="xref" href="ref-fonts.html#ref-fonts-math">Section 12.8</a>. 0 for a font without the
-        table and for a standard font. It stops the program for a
-        number from 12 on that is no font, as
-        <code class="function">has_math</code> does.</p>
+        table, for a standard font, for a number that is no font and
+        for a <code class="literal">k</code> that names no constant.</p>
 </section>
 </section>
 <section id="ref-document-shapes" class="section">
@@ -458,7 +464,8 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> fill_rectangle(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, width: int, height: int, red: int, green: int, blue: int)</code></pre>
 <p class="para"><span id="ref-document-fill-rectangle-indexterm-1" class="indexterm"></span>Fills the rectangle whose top left corner is (x, y), in the
-        colour given with it: red, green and blue from 0 to 255. The
+        colour given with it: red, green and blue, as
+        <code class="function">set_color</code> takes them. The
         current colour stays what it was. A rectangle has no line
         around it; one is drawn with four calls of
         <code class="function">line</code> or as a path.</p>
@@ -484,10 +491,20 @@
 <h2 class="title"><span class="label">9.5. </span>Paths</h2>
 <p class="para"><span id="ref-document-paths-indexterm-1" class="indexterm"></span>A path is begun, given its points and painted, in that
       order, and nothing else is placed in between: no text, no other
-      shape. What <code class="function">begin_path</code> opens,
-      <code class="function">end_path</code> must close; an
-      <code class="function">end_path</code> without a path begun leaves the
-      page in a state a reader complains about.</p>
+      shape. A path is open from <code class="function">begin_path</code> to
+      <code class="function">end_path</code>. Where none is open, the points
+      and <code class="function">end_path</code> do nothing. A path must be
+      ended on its page: one that is open when the next page is begun
+      or the file is built is not painted, and leaves the content of
+      its page unfinished.</p>
+<p class="para">What a path is painted in is said by
+      <code class="function">begin_path</code>. A
+      <code class="function">set_color</code> while the path is open takes the
+      place of both its colours, that of the filling and that of the
+      line, and ends with the path: the colour is afterwards what it
+      was before. It belongs before the first
+      <code class="function">move_to</code>, since a PDF allows no change of
+      colour between the points of a path.</p>
 <section id="ref-document-begin-path" class="section">
 <h3 class="title"><span class="label">9.5.1. </span><code class="function">begin_path</code></h3>
 <pre class="programlisting source">
@@ -495,7 +512,8 @@
 <p class="para"><span id="ref-document-begin-path-indexterm-1" class="indexterm"></span>Begins a path and says how it is painted.
         <code class="literal">fill</code> and <code class="literal">stroke</code> are the
         colour it is filled with and the colour of its line, each as
-        <code class="literal">0xRRGGBB</code> or -1 for none.
+        <code class="literal">0xRRGGBB</code> or -1 for none. While a path is
+        open the call does nothing, and the open path goes on.
         <code class="literal">thickness</code> is that of the line.
         <code class="literal">cap</code> says how the ends of the line are made:
         0 cut off straight at the last point, 1 round, 2 square and
@@ -553,7 +571,9 @@
         line colour, also has no thickness, ends and corners of its
         own: it is as thick as the last line or circle of the page
         was, one point if there was none. The current colour is
-        afterwards what it was before the path.</p>
+        afterwards what it was before the path, whatever was set while
+        it was open. Without an open path the call does
+        nothing.</p>
 </section>
 </section>
 <section id="ref-document-state" class="section">
@@ -578,7 +598,10 @@
         <code class="function">save</code> before: the clipping, the turning,
         and the colour and the spacing of characters as well. The
         package therefore writes the colour and the spacing again when
-        they are next set, whatever they are.</p>
+        they are next set, whatever they are. It does not count the
+        saves: a <code class="function">restore</code> without a
+        <code class="function">save</code> before it goes into the page, and a
+        reader may complain about the file.</p>
 </section>
 <section id="ref-document-clip" class="section">
 <h3 class="title"><span class="label">9.6.3. </span><code class="function">clip</code></h3>
@@ -621,8 +644,14 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> add_jpeg(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-add-jpeg-indexterm-1" class="indexterm"></span>Takes a JPEG file and answers the number of the image, or
-        -1 for bytes that are no JPEG with one, three or four colour
-        components. The bytes are copied.</p>
+        -1 for what is no JPEG a PDF reader decodes: it has one, three
+        or four colour components of eight bits each and is of the
+        baseline, the extended sequential or the progressive kind. A
+        file that is cut off before its end mark is refused too, and
+        one that has no scan, the coded picture itself. The
+        picture is not decoded, so damage within its data is not
+        noticed (<a class="xref" href="ref-images.html#ref-images-refused">Section 13.2</a>). The bytes are
+        copied.</p>
 </section>
 <section id="ref-document-add-png" class="section">
 <h3 class="title"><span class="label">9.7.2. </span><code class="function">add_png</code></h3>
@@ -630,9 +659,11 @@
 <code class="language-scaly"><span class="k">procedure</span> add_png(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-add-png-indexterm-1" class="indexterm"></span>Takes a PNG file and answers the number of the image, or
         -1 for what is no PNG, an interlaced one, one of sixteen bits
-        with an alpha channel, and a file that is cut off inside a
-        chunk. A file that ends between two chunks, or whose rows are
-        damaged, is taken (<a class="xref" href="ref-images.html#ref-images-kinds">Section 13.1</a>).</p>
+        with an alpha channel, and a file that does not go on to its
+        end chunk. With an alpha channel it also refuses a file whose
+        head states more pixels than its compressed bytes can hold. A
+        file whose rows are damaged is taken
+        (<a class="xref" href="ref-images.html#ref-images-refused">Section 13.2</a>).</p>
 </section>
 <section id="ref-document-add-pdf" class="section">
 <h3 class="title"><span class="label">9.7.3. </span><code class="function">add_pdf</code></h3>
@@ -640,7 +671,18 @@
 <code class="language-scaly"><span class="k">procedure</span> add_pdf(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-add-pdf-indexterm-1" class="indexterm"></span>Takes the first page of a PDF file as an image and answers
         its number, or -1 for what is no PDF or one the package does
-        not read (<a class="xref" href="ref-images.html#ref-images-pdf">Section 13.3</a>).</p>
+        not read (<a class="xref" href="ref-images.html#ref-images-pdf">Section 13.4</a>). A file whose page
+        has arrays and dictionaries more than 256 deep in one another
+        is refused too, by <code class="function">pdf_size</code> and
+        <code class="function">probe</code> as well. For what the page needs
+        beside its instructions, its resources,
+        <code class="function">add_pdf</code> alone draws the line at 32, each
+        reference it follows counted as one more, and refuses a page
+        whose resources, written out with all they refer to, would be
+        more than 256 times as long as the file.</p>
+<p class="para"><span id="ref-document-add-pdf-indexterm-2" class="indexterm"></span><span id="ref-document-add-pdf-indexterm-3" class="indexterm"></span>What is taken is what a reader shows of the page: its
+        MediaBox, cut down to its CropBox where it has one, and turned
+        as the page says.</p>
 </section>
 <section id="ref-document-image" class="section">
 <h3 class="title"><span class="label">9.7.4. </span><code class="function">image</code></h3>
@@ -648,8 +690,9 @@
 <code class="language-scaly"><span class="k">procedure</span> image(<span class="k">mutable</span> <span class="n">this</span>, number: int, x: int, y: int, width: int, height: int)</code></pre>
 <p class="para"><span id="ref-document-image-indexterm-1" class="indexterm"></span>Places image <code class="literal">number</code> on the open page,
         stretched into the rectangle whose top left corner is (x, y).
-        A number that is no image of the document places
-        nothing.</p>
+        The page of a PDF stands in it turned as
+        <code class="function">form_turn</code> answers. A number that is no
+        image of the document places nothing.</p>
 </section>
 <section id="ref-document-image-count" class="section">
 <h3 class="title"><span class="label">9.7.5. </span><code class="function">image_<wbr>count</code></h3>
@@ -663,18 +706,17 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> image_width(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-document-image-width-indexterm-1" class="indexterm"></span>Answers the width of an image in its own pixels. For an
-        image that is the page of a PDF it is the width of that page
-        in thousandths of a point. The number must be one an
-        <code class="literal">add_</code> procedure answered: for any other,
-        the -1 of a refused file too, the program stops with a
-        message that an index is out of bounds.</p>
+        image that is the page of a PDF it is the width of that page's
+        box in thousandths of a point, before any turning: where
+        <code class="function">form_turn</code> answers 90 or 270, this is the
+        height of the page as it is shown. 0 for a number that is no
+        image, the -1 of a refused file among them.</p>
 </section>
 <section id="ref-document-image-height" class="section">
 <h3 class="title"><span class="label">9.7.7. </span><code class="function">image_<wbr>height</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> image_height(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
-<p class="para"><span id="ref-document-image-height-indexterm-1" class="indexterm"></span>The height, in the same way and under the same
-        condition.</p>
+<p class="para"><span id="ref-document-image-height-indexterm-1" class="indexterm"></span>The height, in the same way.</p>
 </section>
 <section id="ref-document-is-form" class="section">
 <h3 class="title"><span class="label">9.7.8. </span><code class="function">is_form</code></h3>
@@ -692,20 +734,41 @@
         <code class="function">form_x</code> and <code class="function">form_y</code>
         answer the lower left corner of the page's box in thousandths
         of a point, and <code class="function">form_content</code> the drawing
-        instructions of the page, decoded. They are for a program that
-        draws such a page itself where no PDF reader is. They are
-        asked only of a number for which <code class="function">is_form</code>
-        is true: for another image they answer something else, and for
-        a number that is no image the program stops. The slice
+        instructions of the page, decoded. The box is the part of the
+        page that is taken, in the page's own coordinates, as the
+        instructions are; its size is what
+        <code class="function">image_<wbr>width</code> and
+        <code class="function">image_<wbr>height</code> answer. They are for a
+        program that draws such a page itself where no PDF reader is.
+        For a number for which <code class="function">is_form</code> is false
+        the corner is 0 and the instructions are empty. The slice
         <code class="function">form_content</code> answers lies in the
         document's own buffer of images: it is good until the next
-        image is taken or the document is cleared.</p>
+        image is handed over, the file is built or the document is
+        cleared.</p>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> form_y(<span class="n">this</span>, number: int) <span class="k">returns</span> int
 <span class="k">function</span> form_content(<span class="n">this</span>, number: int) <span class="k">returns</span> Slice[u8]</code></pre>
 </section>
+<section id="ref-document-form-turn" class="section">
+<h3 class="title"><span class="label">9.7.10. </span><code class="function">form_turn</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> form_turn(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-form-turn-indexterm-1" class="indexterm"></span><span id="ref-document-form-turn-indexterm-2" class="indexterm"></span>For an image that is the page of a PDF: by how many degrees
+        clockwise the page is shown turned, 0, 90, 180 or 270, as its
+        file says under the name Rotate. A file that says something
+        else than a multiple of 90 is shown unturned, and the answer
+        is 0; so it is for a number for which
+        <code class="function">is_form</code> is false.
+        <code class="function">image</code> turns the page by itself. A program
+        needs the answer when it draws the page from
+        <code class="function">form_content</code>, and when it chooses a
+        rectangle that keeps the proportions: with 90 and 270 the page
+        is as wide as <code class="function">image_<wbr>height</code> answers and as
+        high as <code class="function">image_<wbr>width</code>.</p>
+</section>
 <section id="ref-document-probe" class="section">
-<h3 class="title"><span class="label">9.7.10. </span><code class="function">probe</code></h3>
+<h3 class="title"><span class="label">9.7.11. </span><code class="function">probe</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> probe(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool</code></pre>
 <p class="para"><span id="ref-document-probe-indexterm-1" class="indexterm"></span>Called on the type,
@@ -714,21 +777,29 @@
         <code class="literal">width</code> and <code class="literal">height</code>, which
         are handed over with <code class="literal">&#38;</code>, and answers
         whether it could: the pixels of a JPEG or a PNG, and for a PDF
-        the size of its first page in whole points, rounded. Nothing
-        is taken; an interlaced PNG, which
-        <code class="function">add_png</code> refuses, is probed all the
-        same.</p>
+        the size of its first page as <code class="function">pdf_size</code>
+        answers it, in whole points, rounded. Nothing is taken, and of
+        a JPEG or a PNG nothing behind its size is looked at: a file
+        that <code class="function">add_jpeg</code> or
+        <code class="function">add_png</code> refuses, an interlaced or a cut
+        off one, may be probed all the same.</p>
 </section>
 <section id="ref-document-pdf-size" class="section">
-<h3 class="title"><span class="label">9.7.11. </span><code class="function">pdf_size</code></h3>
+<h3 class="title"><span class="label">9.7.12. </span><code class="function">pdf_size</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> pdf_size(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool</code></pre>
 <p class="para"><span id="ref-document-pdf-size-indexterm-1" class="indexterm"></span>Called on the type. Reads the size of the first page of a
         PDF in thousandths of a point and answers whether it could;
-        false for what is no PDF the package reads.</p>
+        false for what is no PDF the package reads. It is the size of
+        the page as a reader shows it: of its MediaBox, cut down to
+        its CropBox, and with width and height exchanged where the
+        page is turned by 90 or 270 degrees. The instructions of the
+        page and what they need are not looked at, so a page that
+        <code class="function">add_pdf</code> refuses for them has a size all
+        the same.</p>
 </section>
 <section id="ref-document-resolution" class="section">
-<h3 class="title"><span class="label">9.7.12. </span><code class="function">resolution</code></h3>
+<h3 class="title"><span class="label">9.7.13. </span><code class="function">resolution</code></h3>
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> resolution(data: Slice[u8], <span class="k">mutable</span> across: ref[int], <span class="k">mutable</span> down: ref[int])</code></pre>
 <p class="para"><span id="ref-document-resolution-indexterm-1" class="indexterm"></span>Called on the type. Reads the resolution an image file
@@ -749,10 +820,9 @@
 <p class="para"><span id="ref-document-add-destination-indexterm-1" class="indexterm"></span>Gives the height <code class="literal">y</code> of the open page a
         name, for links, for entries of the outline and for a reader's
         own <span class="quote">“go to”</span>. A name that is taken keeps its first
-        place, and the call does nothing. A page must have been begun:
-        a destination added before the first
-        <code class="function">begin_page</code> stops the program when the
-        file is built.</p>
+        place, and the call does nothing. Before the first
+        <code class="function">begin_page</code> there is no page to be on, and
+        nothing is added.</p>
 </section>
 <section id="ref-document-destination-page" class="section">
 <h3 class="title"><span class="label">9.8.2. </span><code class="function">destination_page</code></h3>
@@ -768,8 +838,8 @@
 <p class="para"><span id="ref-document-add-link-indexterm-1" class="indexterm"></span>Makes the rectangle whose top left corner is (x, y) on the
         open page a link that opens <code class="literal">uri</code>, an address
         such as <code class="literal">https:<span class="nb">//</span><wbr>scaly.io/</code>. A link draws
-        nothing and has no border. A page must have been begun, as for
-        a destination.</p>
+        nothing and has no border. Before the first
+        <code class="function">begin_page</code> nothing is added.</p>
 </section>
 <section id="ref-document-add-goto" class="section">
 <h3 class="title"><span class="label">9.8.4. </span><code class="function">add_goto</code></h3>
@@ -778,7 +848,8 @@
 <p class="para"><span id="ref-document-add-goto-indexterm-1" class="indexterm"></span>Makes such a rectangle a link that goes to the named
         destination <code class="literal">name</code>, on whatever page it is,
         set before or after. A name nobody sets leaves a link that
-        does nothing.</p>
+        does nothing. Before the first
+        <code class="function">begin_page</code> nothing is added.</p>
 </section>
 <section id="ref-document-add-outline" class="section">
 <h3 class="title"><span class="label">9.8.5. </span><code class="function">add_outline</code></h3>
@@ -812,11 +883,16 @@
         letter: D (<code class="literal">0x44</code>) decimal, r
         (<code class="literal">0x72</code>) and R (<code class="literal">0x52</code>)
         roman numbers small and capital, a (<code class="literal">0x61</code>)
-        and A (<code class="literal">0x41</code>) letters. The labels are added
-        in the order of their pages, the first for page 0, which is
-        what a PDF wants: the package writes them as they come, looks
-        neither at their order nor at the style, and adds none for
-        page 0 by itself. It needs no open page.</p>
+        and A (<code class="literal">0x41</code>) letters. Any other style, and
+        a page below 0, adds nothing. A page given twice keeps its
+        first label.</p>
+<p class="para">The labels may be added in any order: the file has them in
+        the order of their pages, as a PDF wants. Where there are
+        labels and none for page 0, the file gets one for it, decimal
+        from 1, which is how a reader numbers pages without labels.
+        <code class="literal">first</code> is written as it is given, and a PDF
+        wants 1 or more there; a page the document does not have is
+        not looked at either. The call needs no open page.</p>
 </section>
 </section>
 <section id="ref-document-file" class="section">
@@ -831,9 +907,11 @@
         same bytes, and pages begun after the first are counted by
         <code class="function">page_count</code> and are in no file. Only
         <code class="function">clear</code> lets a document be built
-        again. A document on which no page was begun is built all the
-        same, as a file with a page count of 0, which readers
-        refuse.</p>
+        again.</p>
+<p class="para"><span id="ref-document-finish-indexterm-2" class="indexterm"></span>A document on which no page was begun is no file a reader
+        takes: the answer is no bytes, a slice of the length 0.
+        Nothing is built then, and pages can still be begun and the
+        file asked for again.</p>
 </section>
 <section id="ref-document-write" class="section">
 <h3 class="title"><span class="label">9.9.2. </span><code class="function">write</code></h3>
@@ -842,7 +920,10 @@
 <p class="para"><span id="ref-document-write-indexterm-1" class="indexterm"></span>Builds the file as <code class="function">finish</code> does and
         writes it to <code class="literal">path</code>. It answers true when all
         of it was written, false where the file cannot be made. A
-        file that is there is written over.</p>
+        file that is there is written over. For a document without a
+        page it answers false and makes no file;
+        <code class="function">page_count</code> tells the one from the
+        other.</p>
 </section>
 </section>
 <section id="ref-document-others" class="section">
@@ -851,8 +932,8 @@
       itself. Scaly does not hide them, and a program leaves them
       alone. They are the spellers of values (the procedures whose
       names begin with <code class="literal">put</code>, and
-      <code class="function">hex_digit</code> and
-      <code class="function">color_<wbr>operands</code>), the writers of objects
+      <code class="function">hex_digit</code>, <code class="function">component</code>
+      and <code class="function">color_<wbr>operands</code>), the writers of objects
       (<code class="function">begin_<wbr>object</code>,
       <code class="function">write_font</code>,
       <code class="function">write_<wbr>image</code>,

@@ -42,12 +42,15 @@
 <li class="section"><a href="dev-file.html#dev-file-height"><span class="label">2.7.4. </span>A Position Is Turned Round With the Height of Its Own Page</a></li>
 <li class="section"><a href="dev-file.html#dev-file-integers"><span class="label">2.7.5. </span>Lengths Are Whole Numbers Until They Are Spelled</a></li>
 <li class="section"><a href="dev-file.html#dev-file-restore"><span class="label">2.7.6. </span>What the Document Remembers of the State Is Forgotten at a Restore</a></li>
-<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</a></li>
-<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+<li class="section"><a href="dev-file.html#dev-file-path-colour"><span class="label">2.7.7. </span>Where the File Takes a Colour Back, the Document Does</a></li>
+<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.8. </span>A String and a Name Are Escaped Where They Are Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.9. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+<li class="section"><a href="dev-file.html#dev-file-no-page"><span class="label">2.7.10. </span>A Document Without a Page Is No File</a></li>
+<li class="section"><a href="dev-file.html#dev-file-labels"><span class="label">2.7.11. </span>Page Labels Are Kept in the Order of Their Pages, and the First Page Has One</a></li>
+<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.7.12. </span>No Call Stops the Program for What It Is Handed</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.8. </span>Edges the Code Does Not Guard</a></li>
-<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.9. </span>The Tests That Hold It</a></li>
+<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.8. </span>The Tests That Hold It</a></li>
 </ol>
 </nav>
 <p class="para"><span id="dev-file-indexterm-1" class="indexterm"></span>All of the file is written by one module,
@@ -283,18 +286,29 @@ startxref
       colour of a page is written whatever it is, and the spacing to
       0, which is what a page of a PDF begins with. The field
       <code class="property">open</code> is set and never asked.</p>
-<p class="para">The colours of <code class="function">fill_rectangle</code>,
-      <code class="function">fill_circle</code> and of a path are written
-      between <code class="literal">q</code> and <code class="literal">Q</code>, so the
+<p class="para">The colours of <code class="function">fill_rectangle</code> and
+      <code class="function">fill_circle</code> are written between
+      <code class="literal">q</code> and <code class="literal">Q</code> in one call, so the
       state of the page is afterwards what it was, and
       <code class="property">cur_color</code> stays true without being
-      touched. For a path that holds only as long as no colour is set
-      and no spaced text is placed between
-      <code class="function">begin_path</code> and
-      <code class="function">end_path</code>: the <code class="literal">Q</code> of
-      <code class="function">end_path</code> takes such a colour back in the
-      file, and unlike <code class="function">restore</code> it resets nothing
-      the document remembers.</p>
+      touched.</p>
+<p class="para"><span id="dev-file-state-indexterm-4" class="indexterm"></span><span id="dev-file-state-indexterm-5" class="indexterm"></span>Two more fields follow a path.
+      <code class="property">in_path</code> is true from
+      <code class="function">begin_path</code> to
+      <code class="function">end_path</code>. The points of a path and its end
+      write nothing where it is false, so that no point stands in the
+      content without a path and no <code class="literal">Q</code> without its
+      <code class="literal">q</code>; and a second
+      <code class="function">begin_path</code> writes nothing where it is true:
+      the open path goes on.
+      <code class="property">path_color</code> is the colour the document knew
+      when the path began. While the path is open
+      <code class="property">cur_color</code> is <span class="quote">“not known”</span>, and
+      when it ends it is that colour again
+      (<a class="xref" href="dev-file.html#dev-file-path-colour">Section 2.7.7</a>).
+      <code class="function">begin_page</code> and <code class="function">clear</code>
+      set <code class="property">in_path</code> to false and write
+      nothing.</p>
 </section>
 <section id="dev-file-values" class="section">
 <h2 class="title"><span class="label">2.4. </span>How Values Are Spelled</h2>
@@ -331,7 +345,11 @@ startxref
 <dt class="term"><code class="function">color_<wbr>operands</code></dt>
 <dd class="listitem"><p class="para"><span id="dev-file-values-indexterm-6" class="indexterm"></span>three parts of a colour, each from 0 to 255, as numbers
             from 0 to 1: the part times 1000 divided by 255, spelled
-            as a length is.</p>
+            as a length is. <code class="function">component</code> takes a
+            part into that range first, one below 0 to 0 and one above
+            255 to 255; <code class="function">set_color</code> asks it too,
+            for the number it remembers, so that two colours the file
+            writes alike are one colour to the document.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -370,7 +388,8 @@ startxref
 <section id="dev-file-finish" class="section">
 <h2 class="title"><span class="label">2.5. </span>Finishing: Numbers First, Then the Objects</h2>
 <p class="para"><span id="dev-file-finish-indexterm-1" class="indexterm"></span><span id="dev-file-finish-indexterm-2" class="indexterm"></span><code class="function">finish</code> answers the file it built before,
-      if there is one. Otherwise it first has the images decoded that
+      if there is one, and no bytes for a document without a page
+      (<a class="xref" href="dev-file.html#dev-file-no-page">Section 2.7.10</a>). Otherwise it first has the images decoded that
       wait for it (<a class="xref" href="dev-images.html">Chapter 4</a>) and then counts
       through what the document holds to give every object its number,
       in the order the objects will be written:</p>
@@ -442,7 +461,8 @@ startxref
             (<code class="literal"><span class="nb">/O</span>utlines</code>, with
             <code class="literal"><span class="nb">/P</span>ageMode <span class="nb">/U</span>seOutlines</code>, which makes a
             reader show it) and, written out in place, the page labels
-            (<code class="literal"><span class="nb">/P</span>ageLabels</code>).</p>
+            (<code class="literal"><span class="nb">/P</span>ageLabels</code>;
+            <a class="xref" href="dev-file.html#dev-file-labels">Section 2.7.11</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -521,7 +541,9 @@ startxref
 </div>
 <p class="para"><span id="dev-file-finish-indexterm-8" class="indexterm"></span><code class="function">write</code> is <code class="function">finish</code> and
       the bytes handed to the C library: <code class="literal">fopen</code>,
-      <code class="literal">fwrite</code>, <code class="literal">fclose</code>.</p>
+      <code class="literal">fwrite</code>, <code class="literal">fclose</code>. Where
+      <code class="function">finish</code> answers no bytes, it answers false
+      before it opens anything.</p>
 </section>
 <section id="dev-file-outline" class="section">
 <h2 class="title"><span class="label">2.6. </span>The Outline and Its Counts</h2>
@@ -576,8 +598,8 @@ startxref
         a change to them is a change of the package's behaviour that
         must be meant, said in the commit and, by the rules of
         <a class="xref" href="dev-change.html">Chapter 6</a>, counted in the version. It is
-        held by the tests themselves: nine of the twelve print the
-        length of the file they built and the sum of its bytes, and
+        held by the tests themselves: sixteen of the twenty print the
+        length of a file they built and the sum of its bytes, and
         one more the length (<a class="xref" href="dev-testing.html#dev-testing-bytes">Section 5.5.1</a>). A
         change that moves a byte fails them, and the number in the
         test is changed in the same commit, on purpose.</p>
@@ -662,11 +684,44 @@ startxref
         <code class="filename">tests/<wbr>states<wbr>.scaly</code> sets a colour after a
         save and the same colour again after the restore, and counts
         that it is written both times. The <code class="literal">Q</code> that
-        <code class="function">end_path</code> writes is the one that does
-        not follow this rule (<a class="xref" href="dev-file.html#dev-file-edges">Section 2.8</a>).</p>
+        <code class="function">end_path</code> writes is met in another way,
+        since there the document knows what the file is back
+        at.</p>
+</section>
+<section id="dev-file-path-colour" class="section">
+<h3 class="title"><span class="label">2.7.7. </span>Where the File Takes a Colour Back, the Document Does</h3>
+<p class="para"><span id="dev-file-path-colour-indexterm-1" class="indexterm"></span>A path lies between a <code class="literal">q</code> and a
+        <code class="literal">Q</code>, and a colour set between
+        <code class="function">begin_path</code> and
+        <code class="function">end_path</code> is gone in the file when the
+        path ends. So <code class="function">begin_path</code> keeps
+        <code class="property">cur_color</code> in
+        <code class="property">path_color</code>, and
+        <code class="function">end_path</code> puts it back. In between
+        <code class="property">cur_color</code> is -1: a path has two colours
+        of its own, one to fill with and one to draw with, so the file
+        is at none the document could name, and whatever colour is set
+        while the path is open is written. At the end the document
+        could
+        forget the colour, as <code class="function">restore</code> does; but
+        it knows the colour of before the path, and with it a colour
+        that was set before the path and is set again after it is not
+        written twice.</p>
+<p class="para">Without this the document believes in a colour the file
+        no longer has: a caller that sets blue inside the path and
+        blue again after it gets the second call swallowed, and text
+        in the colour of before; and one that sets, inside the path,
+        the colour of before it finds that call swallowed and the path
+        in its own. A procedure that comes to write a
+        <code class="literal">q</code> in one call and its <code class="literal">Q</code>
+        in another keeps and gives back what the document remembers in
+        the same way. <code class="filename">tests/<wbr>colours<wbr>.scaly</code> holds
+        it: blue set in a path and after it is in the content both
+        times, and of red set before a path, in it and after it only
+        the last is left out.</p>
 </section>
 <section id="dev-file-escaped" class="section">
-<h3 class="title"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</h3>
+<h3 class="title"><span class="label">2.7.8. </span>A String and a Name Are Escaped Where They Are Written</h3>
 <p class="para">A text a caller hands over may hold any byte: a
         parenthesis in a run of text or in an address, a blank in the
         name of a destination. Written as it is, it would end its
@@ -675,17 +730,18 @@ startxref
         <code class="function">put</code>, which is for the fixed words of the
         format alone: it goes through
         <code class="function">put_string</code>, <code class="function">put_name</code>
-        or <code class="function">put_text</code>. The code has one exception
-        today: the style of a page label is one byte, written as it
-        was given (<a class="xref" href="dev-file.html#dev-file-edges">Section 2.8</a>). A line of text of
+        or <code class="function">put_text</code>. The style of a page label
+        is a byte of the caller's that is written as it is, and may
+        be, because only five letters come so far
+        (<a class="xref" href="dev-file.html#dev-file-labels">Section 2.7.11</a>). A line of text of
         <code class="filename">tests/<wbr>hello<wbr>.scaly</code> has parentheses and a
         backslash, and <code class="filename">tests/<wbr>links<wbr>.scaly</code> an
         address with parentheses, which it looks for escaped in the
         file.</p>
 </section>
 <section id="dev-file-once" class="section">
-<h3 class="title"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</h3>
-<p class="para"><code class="function">finish</code> keeps the file in the field
+<h3 class="title"><span class="label">2.7.9. </span>A File Is Built Once, and Only Clearing Throws It Away</h3>
+<p class="para"><span id="dev-file-once-indexterm-1" class="indexterm"></span><code class="function">finish</code> keeps the file in the field
         <code class="property">out</code> and answers it again when asked
         again. Building is not free of effects: it decodes images and
         marks, in the fonts given, the parts of composed glyphs as
@@ -694,69 +750,167 @@ startxref
         and <code class="property">offsets</code> with the pages. A caller that
         adds pages after <code class="function">finish</code> without clearing
         gets the old bytes.</p>
+<p class="para">What <code class="function">clear</code> takes away is everything
+        that was said with the pages: their content, the images, the
+        destinations, the links, the page labels, the entries of the
+        outline, and which glyphs were used. What it leaves is what
+        was said of the document: the fonts given with their numbers,
+        the title, and how many levels of the outline show opened. The
+        line between the two is the caller that sets its pages twice,
+        the first time to measure: it makes the same calls for its
+        pages again, so whatever those calls added must be gone, or
+        the file has it twice. A new list that is filled while pages
+        are set is emptied in <code class="function">clear</code>.
+        <code class="filename">tests/<wbr>twice<wbr>.scaly</code> sets a page with a
+        destination, a link, a label and two entries of the outline,
+        clears, sets it again, and holds that the file has each once
+        and the title still; <code class="filename">tests/<wbr>fonts<wbr>.scaly</code>
+        holds that the fonts stay.</p>
 </section>
+<section id="dev-file-no-page" class="section">
+<h3 class="title"><span class="label">2.7.10. </span>A Document Without a Page Is No File</h3>
+<p class="para"><span id="dev-file-no-page-indexterm-1" class="indexterm"></span>A PDF has at least one page; readers refuse one whose page
+        tree is empty. So <code class="function">finish</code> answers no bytes
+        for a document without a page, and it finishes nothing: pages
+        can still be added, and the next call builds the file.
+        <code class="function">write</code> answers false and makes no file,
+        not even an empty one, which would stand where a caller looks
+        for its result. A caller tells this case from a file that
+        could not be written by <code class="function">page_count</code>.
+        <code class="filename">tests/<wbr>nothing<wbr>.scaly</code> asks both of a
+        document before its first page and goes on to a file with a
+        page; <code class="filename">tests/<wbr>twice<wbr>.scaly</code> asks a document
+        that was cleared.</p>
+</section>
+<section id="dev-file-labels" class="section">
+<h3 class="title"><span class="label">2.7.11. </span>Page Labels Are Kept in the Order of Their Pages, and the First Page Has One</h3>
+<p class="para"><span id="dev-file-labels-indexterm-1" class="indexterm"></span><span id="dev-file-labels-indexterm-2" class="indexterm"></span>The labels of a file are a list a reader searches by the
+        number of the page, and the format asks three things of it:
+        the pages ascend, none is there twice, and page 0 is among
+        them. A caller gives labels in the order it comes to them.
+        So <code class="function">add_page_<wbr>label</code> puts a label at its
+        place in <code class="property">labels</code>, before the first of a
+        later page, and a page that has a label keeps it, as a name
+        keeps its first destination. And where there are labels and
+        none is for page 0, <code class="function">finish</code> writes one for
+        it, decimal numbers from 1, which is what a reader shows of
+        pages without labels.</p>
+<p class="para">A page below 0 adds nothing, and neither does a style that
+        is none of the five letters <code class="literal">D</code>,
+        <code class="literal">r</code>, <code class="literal">R</code>,
+        <code class="literal">a</code> and <code class="literal">A</code>: the style is
+        written into the catalog as the byte it is, and a parenthesis
+        there would open a string that never ends, in the object a
+        reader begins with. A list out of order is worse to find: the
+        file opens, and some pages have the wrong numbers in some
+        readers. <code class="filename">tests/<wbr>labels<wbr>.scaly</code> gives labels
+        out of order, one page twice, a style that is a parenthesis
+        and a page -1, and holds the list as the file has it.</p>
 </section>
 <section id="dev-file-edges" class="section">
-<h2 class="title"><span class="label">2.8. </span>Edges the Code Does Not Guard</h2>
-<p class="para"><span id="dev-file-edges-indexterm-1" class="indexterm"></span>The package checks what it reads from a file and little of
-      what a caller hands it. Whoever changes the module should know
-      where it stands today; the reference of the
-      <cite class="citetitle">User's Guide</cite> tells callers the same
-      (<a class="xref" href="ref-document.html">Chapter 9, “PdfDocument” in <cite>User's Guide</cite></a>).</p>
+<h3 class="title"><span class="label">2.7.12. </span>No Call Stops the Program for What It Is Handed</h3>
+<p class="para"><span id="dev-file-edges-indexterm-1" class="indexterm"></span><span id="dev-file-edges-indexterm-2" class="indexterm"></span>A program that sets pages has its numbers and its files
+        from somewhere: an image a person chose, a font that was not
+        found, the -1 of a file that was refused and never looked at.
+        What a procedure does with one it cannot use is always one of
+        three things:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">A destination or a link added before the first page has
-          the page -1 in its record.
-          <code class="function">destination_page</code> then answers -1 for
-          its name as for an unknown one, and
-          <code class="function">finish</code> stops the program when it asks
-          for the height of that page.</p>
+<li class="listitem"><p class="para">What cannot be taken is refused, with an answer the
+            caller can ask for: -1 for the bytes of a font, an image
+            or a PDF, no bytes and false for a document without a
+            page.</p>
 </li>
-<li class="listitem"><p class="para">A font number is tested against
-          <code class="constant">PDF_FONT_<wbr>COUNT</code> to tell a standard font
-          from a font given, and a font given against the length of
-          the records. A negative number passes as a standard font:
-          <code class="function">show_text</code> writes
-          <code class="literal"><span class="nb">/F</span>0</code>, and the width table is read outside
-          its rows. <code class="function">has_math</code> and
-          <code class="function">math_value</code> leave out the test against
-          the records, and stop the program for a number beyond the
-          fonts given.</p>
+<li class="listitem"><p class="para">A call that names a font, an image or a page there is
+            not does nothing. <code class="function">show_text</code> sets
+            nothing in a font below 0 or beyond the fonts given,
+            <code class="function">image</code> draws nothing for a number
+            without a record, and a destination or a link before the
+            first page is not added, since there is no page for it to
+            be on.</p>
 </li>
-<li class="listitem"><p class="para"><code class="function">image</code> tests the number of an image;
-          <code class="function">image_<wbr>width</code>,
-          <code class="function">image_<wbr>height</code>, <code class="function">form_x</code>,
-          <code class="function">form_y</code> and
-          <code class="function">form_content</code> index the records with it
-          as it is.</p>
-</li>
-<li class="listitem"><p class="para"><code class="function">clear</code> empties the lists of the
-          pages, images, destinations, links and labels, and leaves
-          <code class="property">outlines</code>,
-          <code class="property">outline_<wbr>texts</code>,
-          <code class="property">outline_open</code> and
-          <code class="property">title</code> as they are.</p>
-</li>
-<li class="listitem"><p class="para">Colours, the style of a page label, the degrees of
-          <code class="function">turn</code> and the order of the calls of a
-          path are not looked at. A style that is no letter is written
-          into the catalog as the byte it is, and a parenthesis there
-          leaves a file a reader cannot read.</p>
-</li>
-<li class="listitem"><p class="para">A colour set between <code class="function">begin_path</code> and
-          <code class="function">end_path</code> is taken back in the file by
-          the path's <code class="literal">Q</code> and stays in
-          <code class="property">cur_color</code>: the same colour set again
-          after the path is not written.</p>
+<li class="listitem"><p class="para">A question about one answers 0, false or nothing:
+            <code class="function">image_<wbr>width</code>,
+            <code class="function">form_content</code>,
+            <code class="function">has_math</code>,
+            <code class="function">text_width</code>. A few answer what a
+            caller can go on with: <code class="function">descent</code> and
+            <code class="function">line_height</code> a share of the size,
+            <code class="function">units</code> 1000.</p>
 </li>
 </ul>
 </div>
-<p class="para">Guarding one of these changes no byte of a file that was
-      right before, and is a change like any other
-      (<a class="xref" href="dev-change.html">Chapter 6</a>).</p>
+<p class="para">Everything is a record in a list here
+        (<a class="xref" href="dev-overview.html#dev-overview-data">Section 1.3</a>), so a number that is not
+        looked at is a place in a list that is not there, and that
+        stops the program with an index out of bounds -- with it the
+        whole document, for one picture. Worse is the record that is
+        taken with a wrong number in it: the call that brought it is
+        long past when <code class="function">finish</code> stops at it, and
+        nothing says which it was. And a place outside one table may
+        lie in another, which stops nothing and gives a wrong
+        file.</p>
+<p class="para">So a procedure that is handed a number asks before it
+        indexes: an image against <code class="function">image_<wbr>count</code>, a
+        form with <code class="function">is_form</code>, a font first against
+        0, then against <code class="constant">PDF_FONT_<wbr>COUNT</code>, then its
+        record against the length of
+        <code class="property">font_records</code>. The test against 0 is one
+        of its own: a negative number is less than
+        <code class="constant">PDF_FONT_<wbr>COUNT</code> and passes for a standard
+        font without it; only a function that answers the same for
+        both, as <code class="function">kern</code> and
+        <code class="function">has_math</code> do, leaves it out. What is read from a file has its own rules
+        (<a class="xref" href="dev-fonts.html#dev-fonts-tables-whole">Section 3.11.6</a>,
+        <a class="xref" href="dev-fonts.html#dev-fonts-cost">Section 3.11.7</a>,
+        <a class="xref" href="dev-images.html#dev-images-ends-anywhere">Section 4.9.12</a>,
+        <a class="xref" href="dev-images.html#dev-images-bounded">Section 4.9.8</a>).
+        <code class="filename">tests/<wbr>nothing<wbr>.scaly</code> asks for images and
+        fonts there are not and marks a page there is not;
+        <code class="filename">tests/<wbr>colours<wbr>.scaly</code> gives colours beyond
+        their range and the points of a path that is not open;
+        <code class="filename">tests/<wbr>labels<wbr>.scaly</code> and
+        <code class="filename">tests/<wbr>twice<wbr>.scaly</code> hold the labels and the
+        cleared document.</p>
+<p class="para">That a call stops nothing does not mean that all it writes
+        is right. Among what is not looked at, and is written as it
+        comes:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the degrees of <code class="function">turn</code>: 90, 180 and
+            270 turn, any other number scales and does not
+            turn;</p>
+</li>
+<li class="listitem"><p class="para">of a page label, the first number, which the format
+            wants to be 1 or more, and whether the document has the
+            page;</p>
+</li>
+<li class="listitem"><p class="para">whether <code class="function">save</code> and
+            <code class="function">restore</code> pair, and whether a path is
+            ended before its page is: what is left open lacks its
+            <code class="literal">Q</code>, and a <code class="function">restore</code>
+            too many has one without its <code class="literal">q</code>;</p>
+</li>
+<li class="listitem"><p class="para">text and other marks inside a path, where the format
+            allows the points of the path alone. The spacing of such a
+            text stays in <code class="property">cur_spacing</code> although
+            the path's <code class="literal">Q</code> takes it back in the
+            file;</p>
+</li>
+<li class="listitem"><p class="para">the name a link or an entry of the outline goes to: a
+            name no destination has is written like any other, since
+            the destination may come later, and leads nowhere if it
+            does not.</p>
+</li>
+</ul>
+</div>
+<p class="para">Looking at one of these changes no byte of a file that was
+        right before, and is a change like any other
+        (<a class="xref" href="dev-change.html">Chapter 6</a>).</p>
+</section>
 </section>
 <section id="dev-file-tests" class="section">
-<h2 class="title"><span class="label">2.9. </span>The Tests That Hold It</h2>
+<h2 class="title"><span class="label">2.8. </span>The Tests That Hold It</h2>
 <p class="para">Every test that builds a file holds this chapter's subject
       as a whole, by the bytes. In particular:
       <code class="filename">tests/<wbr>hello<wbr>.scaly</code> the smallest file, with
@@ -769,7 +923,15 @@ startxref
       <code class="filename">tests/<wbr>links<wbr>.scaly</code> links to an address and to
       a destination set later, on two pages;
       <code class="filename">tests/<wbr>outline<wbr>.scaly</code> the outline with its
-      counts and a title in UTF-16. How they are run is in
+      counts and a title in UTF-16;
+      <code class="filename">tests/<wbr>colours<wbr>.scaly</code> the colour after a path,
+      the range of a colour, and that every <code class="literal">q</code> has
+      its <code class="literal">Q</code>;
+      <code class="filename">tests/<wbr>labels<wbr>.scaly</code> the list of the page
+      labels; <code class="filename">tests/<wbr>twice<wbr>.scaly</code> what
+      <code class="function">clear</code> forgets and what it keeps;
+      <code class="filename">tests/<wbr>nothing<wbr>.scaly</code> calls for what there is
+      not, and the document without a page. How they are run is in
       <a class="xref" href="dev-testing.html">Chapter 5</a>.</p>
 </section>
 </section>

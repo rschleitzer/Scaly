@@ -30,10 +30,11 @@
 <p class="toc-title">On this page</p>
 <ol>
 <li class="section"><a href="ref-images.html#ref-images-kinds"><span class="label">13.1. </span>Which Files Are Taken, and How They Go In</a></li>
-<li class="section"><a href="ref-images.html#ref-images-alpha"><span class="label">13.2. </span>Transparency</a></li>
-<li class="section"><a href="ref-images.html#ref-images-pdf"><span class="label">13.3. </span>A PDF as an Image</a></li>
-<li class="section"><a href="ref-images.html#ref-images-size"><span class="label">13.4. </span>The Size an Image Appears At</a></li>
-<li class="section"><a href="ref-images.html#ref-images-once"><span class="label">13.5. </span>An Image Is in the File Once, and Always</a></li>
+<li class="section"><a href="ref-images.html#ref-images-refused"><span class="label">13.2. </span>Which Files Are Refused</a></li>
+<li class="section"><a href="ref-images.html#ref-images-alpha"><span class="label">13.3. </span>Transparency</a></li>
+<li class="section"><a href="ref-images.html#ref-images-pdf"><span class="label">13.4. </span>A PDF as an Image</a></li>
+<li class="section"><a href="ref-images.html#ref-images-size"><span class="label">13.5. </span>The Size an Image Appears At</a></li>
+<li class="section"><a href="ref-images.html#ref-images-once"><span class="label">13.6. </span>An Image Is in the File Once, and Always</a></li>
 </ol>
 </nav>
 <p class="para">This chapter says which image files a document takes, what of
@@ -56,8 +57,8 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry">a JPEG in grey, in colour or with four
-              components</td>
+<tr class="row"><td class="entry">a JPEG of eight bits a component, in grey, in
+              colour or with four components</td>
 <td class="entry"><code class="function">add_jpeg</code></td>
 <td class="entry">the file as it is</td>
 </tr>
@@ -86,24 +87,14 @@
 </table>
 </div>
 </div>
-<p class="para"><span id="ref-images-kinds-indexterm-2" class="indexterm"></span>Refused, with the answer -1, are: an interlaced PNG; a PNG
-      of sixteen bits with an alpha channel; a PNG that is cut off
-      inside a chunk; a file that is not what the procedure takes; a JPEG with two components
-      or more than four. There is no other kind of picture: no GIF, no
-      TIFF, no WebP.</p>
-<p class="para"><span id="ref-images-kinds-indexterm-3" class="indexterm"></span>Of a JPEG the package reads the head alone: its pixels and
-      the number of its colour components. It does not ask which kind
-      of JPEG the file is, and does not read to its end. The baseline
-      and the progressive kind that cameras and programs write are
-      what a PDF takes; a lossless or arithmetically coded JPEG, or
-      one of twelve bits, is written into the file just so, and a
-      reader need not show it. In the same way a PNG without an
-      alpha channel is not looked into: one that ends between two
-      chunks with rows missing, or whose rows are damaged, is taken,
-      and it is the reader that finds the damage. A JPEG
-      with four components is written as an image in cyan, magenta,
-      yellow and black with its values inverted, which is how such
-      files usually store them.</p>
+<p class="para">There is no other kind of picture: no GIF, no TIFF, no
+      WebP.</p>
+<p class="para"><span id="ref-images-kinds-indexterm-2" class="indexterm"></span><span id="ref-images-kinds-indexterm-3" class="indexterm"></span>A JPEG with four components is written as an image in cyan,
+      magenta, yellow and black. Adobe's programs store the four
+      inverted and mark their files with a segment of their own, which
+      begins with the word <code class="literal">Adobe</code>: where a file has
+      that segment, the PDF tells the reader to invert the values back.
+      Without it they are shown as the file has them.</p>
 <p class="para"><span id="ref-images-kinds-indexterm-4" class="indexterm"></span>The PDF says of an image its pixels and whether they are
       grey, red, green and blue, or the four printing colours, and
       nothing else. A colour profile and a gamma value a file carries
@@ -112,8 +103,58 @@
       resolution, which <code class="function">resolution</code> reads for the
       program to use.</p>
 </section>
+<section id="ref-images-refused" class="section">
+<h2 class="title"><span class="label">13.2. </span>Which Files Are Refused</h2>
+<p class="para"><span id="ref-images-refused-indexterm-1" class="indexterm"></span>A file that is refused is answered with -1, and nothing of it
+      goes into the document. A file that is not of the kind a
+      procedure takes is refused by it, and so are the files said here;
+      those <code class="function">add_pdf</code> refuses are named in
+      <a class="xref" href="ref-images.html#ref-images-pdf">Section 13.4</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">JPEG</dt>
+<dd class="listitem"><p class="para"><span id="ref-images-refused-indexterm-2" class="indexterm"></span><span id="ref-images-refused-indexterm-3" class="indexterm"></span><code class="function">add_jpeg</code> follows the segments of the
+            file through its scans to the mark that ends the image,
+            without decoding a pixel. It takes a file with one frame
+            and at least one scan, the frame
+            baseline, extended sequential or progressive, with
+            eight bits a component and one, three or four components:
+            what a reader of PDF files decodes, and what cameras and
+            programs write. Refused are a lossless, a hierarchical and
+            an arithmetically coded JPEG; one of twelve bits; one with
+            another number of components; one whose width or height is
+            0; and a file that ends anywhere before its end mark, or
+            that has a segment reaching beyond its end.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PNG</dt>
+<dd class="listitem"><p class="para"><span id="ref-images-refused-indexterm-4" class="indexterm"></span><span id="ref-images-refused-indexterm-5" class="indexterm"></span><code class="function">add_png</code> reads the file chunk by chunk
+            to the one that ends it, <code class="literal">IEND</code>. Refused
+            are an interlaced PNG; one with an alpha channel that has
+            sixteen bits; one whose width or height is 0; one without
+            rows, or with colours of a palette and no palette; a file
+            that ends before its end chunk; and a PNG with an alpha
+            channel whose head says more rows than its data can hold
+            (<a class="xref" href="ref-images.html#ref-images-alpha">Section 13.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="ref-images-refused-indexterm-6" class="indexterm"></span>Damage inside the compressed data is not noticed when an
+      image is taken, since nothing is decoded there: a JPEG or a PNG
+      without an alpha channel goes into the file with it, and it is the
+      reader that finds it. What stands behind the end of an image in
+      its file is not looked at.</p>
+<p class="para"><code class="function">probe</code> and
+      <code class="function">resolution</code> read only the head of a JPEG or a
+      PNG, and <code class="function">pdf_size</code> only what a PDF says of the
+      size of its page. That they answer does not mean that the file
+      will be taken.</p>
+</section>
 <section id="ref-images-alpha" class="section">
-<h2 class="title"><span class="label">13.2. </span>Transparency</h2>
+<h2 class="title"><span class="label">13.3. </span>Transparency</h2>
 <p class="para"><span id="ref-images-alpha-indexterm-1" class="indexterm"></span><span id="ref-images-alpha-indexterm-2" class="indexterm"></span><span id="ref-images-alpha-indexterm-3" class="indexterm"></span>In a PDF the transparency of an image is an image of its
       own, a soft mask, while a PNG has it pixel by pixel beside the
       colours. So a PNG with an alpha channel is the one kind of image
@@ -126,26 +167,46 @@
       image is taken: <code class="function">add_png</code> only keeps the
       rows. A document that is laid out and cleared before it is
       written decodes nothing in that round.</p>
+<p class="para"><span id="ref-images-alpha-indexterm-4" class="indexterm"></span>What the decoding costs is bounded by the size of the file and
+      not by what its head says. The compression of a PNG makes at most
+      1032 bytes of one, so an image whose rows, as its head counts
+      them, are more than 1032 times its compressed data is refused by
+      <code class="function">add_png</code>: a small file that calls itself huge
+      takes no memory. For an image that is taken the decoded rows
+      need at most that many bytes, and the colours and the
+      transparency taken apart about as many again.</p>
 <p class="para">An image that is opaque in every pixel gets no soft mask. An
       image whose rows turn out to be damaged when they are decoded
       does not stop the file: it is written as an image that is
       transparent throughout, and shows nothing.</p>
-<p class="para"><span id="ref-images-alpha-indexterm-4" class="indexterm"></span>The transparency a PNG with a palette may give to single
+<p class="para"><span id="ref-images-alpha-indexterm-5" class="indexterm"></span>The transparency a PNG with a palette may give to single
       colours of the palette is not read: such an image is taken, and
       all its colours are solid.</p>
 </section>
 <section id="ref-images-pdf" class="section">
-<h2 class="title"><span class="label">13.3. </span>A PDF as an Image</h2>
+<h2 class="title"><span class="label">13.4. </span>A PDF as an Image</h2>
 <p class="para"><span id="ref-images-pdf-indexterm-1" class="indexterm"></span>Drawings often come as PDF files: a diagram, a logo, a shape
       a word processor made. <code class="function">add_pdf</code> takes the
       first page of such a file and places it like an image; it stays
-      a drawing, sharp at every size. The page's box becomes the
-      image's rectangle: <code class="function">image</code> stretches the
-      whole page into the rectangle it is given. The box is the one
-      named MediaBox; a crop box and a rotation the page states are
-      not read. Of a file that was changed by appending to it, as
-      some programs save, the page is taken as it was before the
-      change.</p>
+      a drawing, sharp at every size. What a reader shows of the page
+      becomes the image's rectangle: <code class="function">image</code>
+      stretches it into the rectangle it is given.</p>
+<p class="para"><span id="ref-images-pdf-indexterm-2" class="indexterm"></span>What a reader shows is the page's MediaBox or, where the page
+      has a CropBox, the part of the MediaBox that lies in it; a CropBox
+      that has nothing in common with the MediaBox is ignored. Either
+      box may name its two corners in any order. The
+      drawing instructions are taken whole, and what they draw outside
+      that box is not seen.</p>
+<p class="para"><span id="ref-images-pdf-indexterm-3" class="indexterm"></span>A page that says it is to be shown turned, by its entry
+      Rotate, is placed turned, as a reader shows it: by a quarter turn
+      or several, clockwise. A rotation that is no multiple of 90
+      degrees counts as none.
+      <code class="function">form_turn</code> answers the degrees
+      (<a class="xref" href="ref-document.html#ref-document-form-turn">Section 9.7.10</a>).</p>
+<p class="para"><span id="ref-images-pdf-indexterm-4" class="indexterm"></span>Some programs save a change by appending to the file: an
+      object is written again at its end, under the same number. The
+      last object of a number is the one that counts, so the page is
+      taken as it is after the change.</p>
 <p class="para">The package reads PDF files only as far as this takes, and
       not every file:</p>
 <div class="itemizedlist">
@@ -153,19 +214,39 @@
 <li class="listitem"><p class="para">The file must be of the plain kind, whose objects stand
           in the file one after the other. A file whose objects are
           packed into object streams, as many newer programs write
-          them, is refused.</p>
+          them, is refused. So is one without a MediaBox for its first
+          page, and one in which a dictionary that is read -- the
+          trailer's, the page's, that of a stream of the drawing
+          instructions -- holds
+          arrays or dictionaries nested more than 256 deep, or whose
+          resources, written out, would be nested more than 32 deep
+          or more than 256 times as long as the file, as only a file
+          made to do harm has them.</p>
 </li>
-<li class="listitem"><p class="para">The drawing instructions of the page must be
+<li class="listitem"><p class="para"><span id="ref-images-pdf-indexterm-5" class="indexterm"></span>The file must go on as far as it is read. A file that ends
+          before its trailer has named the root of the document, inside
+          the dictionary of the page or inside the drawing instructions
+          is refused, and never taken as an empty page. A file mostly
+          has its trailer at its end, so one that was cut off is
+          refused as a rule. What stands behind the trailer -- the
+          place of the table of objects and the mark that ends the
+          file -- is not read and may be missing.</p>
+</li>
+<li class="listitem"><p class="para"><span id="ref-images-pdf-indexterm-6" class="indexterm"></span>The drawing instructions of the page must be
           uncompressed or compressed in the usual way, with the filter
-          named FlateDecode -- named directly, not as a list of one
-          filter.</p>
+          named FlateDecode, by itself or as a list of that one filter.
+          Another filter, several of them one after the other, and a
+          predictor stated for the filter are refused, and so is
+          compressed data that is damaged.</p>
 </li>
 <li class="listitem"><p class="para">What the page needs beside its instructions -- its
           resources -- must be things that can be written down in
           place: graphics states, colour spaces given by name, a font
           that is only named. A page that needs an image of its own or
           a font that is embedded in its file is refused, since those
-          are streams. A drawing made of lines, curves and filled
+          are streams. An object they name and the file does not have
+          counts as nothing, and is no reason to refuse the page. A
+          drawing made of lines, curves and filled
           areas is what is taken; text in it only where its font is
           one a reader has.</p>
 </li>
@@ -175,13 +256,15 @@
       is no way to ask for another.</p>
 </section>
 <section id="ref-images-size" class="section">
-<h2 class="title"><span class="label">13.4. </span>The Size an Image Appears At</h2>
+<h2 class="title"><span class="label">13.5. </span>The Size an Image Appears At</h2>
 <p class="para"><span id="ref-images-size-indexterm-1" class="indexterm"></span>An image has the size of the rectangle
       <code class="function">image</code> is given, always: it is stretched
       across and down to fill it. Keeping its proportions is
       arithmetic for the program. With the width chosen, the height is
       the width times <code class="function">image_<wbr>height</code> divided by
-      <code class="function">image_<wbr>width</code>.</p>
+      <code class="function">image_<wbr>width</code>. Of a page of a PDF that is
+      shown turned by 90 or 270 degrees it is the other way round, as
+      those two do not count the turning.</p>
 <p class="para"><span id="ref-images-size-indexterm-2" class="indexterm"></span>The size an image file states for itself comes from its
       pixels and its resolution. <code class="function">resolution</code>
       answers thousandths of a pixel to the inch, and an inch is 72000
@@ -202,15 +285,17 @@
 <p class="para">A file that states no resolution is taken at 72 pixels to
       the inch, a pixel a point. For the page of a PDF,
       <code class="function">image_<wbr>width</code> and
-      <code class="function">image_<wbr>height</code> answer its size in thousandths
-      of a point outright, as <code class="function">pdf_size</code> does
-      without a document. The program <code class="literal">images<span class="nb">-s</span>ize</code>
+      <code class="function">image_<wbr>height</code> answer the size of its box in
+      thousandths of a point outright.
+      <code class="function">pdf_size</code> does so without a document, and
+      answers the size as the page is shown: for a page turned by 90 or
+      270 degrees across and down are exchanged. The program <code class="literal">images<span class="nb">-s</span>ize</code>
       of <a class="xref" href="images.html">Chapter 5</a> does all of this.</p>
 </section>
 <section id="ref-images-once" class="section">
-<h2 class="title"><span class="label">13.5. </span>An Image Is in the File Once, and Always</h2>
-<p class="para"><span id="ref-images-once-indexterm-1" class="indexterm"></span>An image taken is in the file once -- one object, two for a
-      PNG with an alpha channel --, however often it
+<h2 class="title"><span class="label">13.6. </span>An Image Is in the File Once, and Always</h2>
+<p class="para"><span id="ref-images-once-indexterm-1" class="indexterm"></span>An image taken is in the file once -- one object, two for one
+      with a soft mask --, however often it
       is placed and on however many pages: a logo on every page costs
       its bytes once. The other side of it is that every image taken
       is written, whether a page places it or not. A program that

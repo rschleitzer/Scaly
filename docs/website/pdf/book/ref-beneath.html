@@ -61,7 +61,11 @@
       zlib head, if it has one -- and appends what it holds to
       <code class="literal">out</code>. It answers false for a stream that is
       damaged or ends early; what was decoded up to there stays in
-      <code class="literal">out</code>. <code class="function">run_lengths</code>, called
+      <code class="literal">out</code>. The compression refers back to what was
+      decoded before, and a stream sees only what it wrote itself:
+      where <code class="literal">out</code> held bytes already, a reference that
+      reaches back to them makes the stream a damaged one.
+      <code class="function">run_lengths</code>, called
       on the type, appends <code class="literal">data</code> coded as a PDF
       reader's RunLengthDecode filter reads it. There is no procedure
       that compresses with DEFLATE.</p>
@@ -82,17 +86,30 @@
 <span class="k">function</span> glyph(data: Slice[u8], records: ref[Array[int]], r: size_t, ch: u32) <span class="k">returns</span> int
 <span class="k">function</span> advance(data: Slice[u8], records: ref[Array[int]], r: size_t, glyph: int) <span class="k">returns</span> int
 <span class="k">function</span> kern(data: Slice[u8], records: ref[Array[int]], r: size_t, first: int, second: int) <span class="k">returns</span> int
+<span class="k">procedure</span> name_as(data: Slice[u8], table: size_t, which: int, all: bool, <span class="k">mutable</span> to: ref[Array[u8]])
 <span class="k">procedure</span> subset(data: Slice[u8], records: ref[Array[int]], r: size_t, <span class="k">mutable</span> used: ref[Array[u8]], used_at: size_t, <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
 <p class="para"><code class="function">parse</code> reads the font file that begins
       at <code class="literal">file</code> in <code class="literal">data</code> and appends
       its record to <code class="literal">records</code> and its PostScript name
-      to <code class="literal">names</code>; false for what is no font the
-      package uses. <code class="function">glyph</code> answers the number of
-      the glyph of a character, 0 for none;
+      to <code class="literal">names</code>; it answers false, and appends
+      nothing, for what is no font the package uses
+      (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Section 12.3</a>).
+      <code class="function">glyph</code> answers the number of
+      the glyph of a character, 0 for none and for one beyond the
+      glyphs the font counts;
       <code class="function">advance</code> the width of a glyph and
       <code class="function">kern</code> the kerning of two glyphs, in the
-      font's units; <code class="function">subset</code> writes the font again
-      with the outlines of only the glyphs marked as used. The fields
+      font's units; <code class="function">name_as</code> appends one of a
+      font's names -- <code class="literal">which</code> is 1 for the family, 6
+      for the PostScript name -- from the table of names that begins at
+      <code class="literal">table</code>, as UTF-8 where <code class="literal">all</code> is
+      true, and otherwise in ASCII with a question mark for any other
+      character; <code class="function">subset</code> writes the font again
+      with the outlines of only the glyphs marked as used, and
+      <code class="function">single</code> the font file of one with PostScript
+      outlines: the bytes it was given as, or of a collection the
+      first font's tables as a file of their own. All of them read a
+      font only as far as its own file goes. The fields
       of a record are named by constants that begin with
       <code class="literal">PTT_</code>; <code class="constant">PTT_SIZE</code> is how
       many numbers a record has.</p>
@@ -107,6 +124,7 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">procedure</span> first_page(data: Slice[u8]) <span class="k">returns</span> size_t
 <span class="k">procedure</span> media_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> page_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int], <span class="k">mutable</span> turn: ref[int]) <span class="k">returns</span> bool
 <span class="k">procedure</span> lookup(data: Slice[u8], dict: size_t, key: Slice[u8]) <span class="k">returns</span> size_t
 <span class="k">procedure</span> resolve(data: Slice[u8], from: size_t) <span class="k">returns</span> size_t
 <span class="k">procedure</span> stream_data(data: Slice[u8], dict: size_t, <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
@@ -117,9 +135,25 @@
       the first page begins, <code class="function">lookup</code> where the
       value of a key begins in the dictionary at a place, and
       <code class="function">resolve</code> the place of a value with any
-      reference followed; 0 is <span class="quote">“not found”</span> throughout.
-      <code class="function">media_box</code> answers the box of the first page
-      in thousandths of a point.</p>
+      reference followed; 0 is <span class="quote">“not found”</span> throughout. A
+      page whose dictionary does not end in the file is not found.
+      Of a number the file has several objects of, the last is the one
+      that is found. A value is passed over only as deep as
+      <code class="constant">PDF_NESTED_MOST</code>, 256 arrays and dictionaries
+      one inside the other: one that goes deeper counts as reaching to
+      the end of the file, so that nothing behind it is found. A value
+      is copied with what it refers to only 32 levels deep and up to
+      <code class="constant">PDF_COPIED_MOST</code>, 256, times the length of
+      the file.
+      <code class="function">media_box</code> answers the MediaBox of the first
+      page in thousandths of a point, and
+      <code class="function">page_box</code> what a reader shows of the page:
+      that box cut down to the CropBox, its lower left corner and its
+      size before any turning, and in <code class="literal">turn</code> the
+      degrees clockwise by which the page is shown turned.
+      <code class="function">stream_data</code> decodes a stream without a filter
+      or with FlateDecode alone and no predictor, and answers false for
+      any other.</p>
 </section>
 </section>
 </main>

@@ -93,7 +93,8 @@ the photograph: 40 by 20 pixels</pre>
             <code class="literal">File.read_<wbr>to_<wbr>string</code> of the standard
             library reads any file, text or not. Each of the two
             procedures takes its own kind of file only, and answers -1
-            for anything else.</p>
+            for anything else and for a file that was cut
+            off.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -192,7 +193,9 @@ refused: -1 -1 -1</pre>
 <dd class="listitem"><p class="para"><span id="images-size-indexterm-3" class="indexterm"></span>reads the pixels of a JPEG or a PNG from the head of the
             file into the two variables handed to it, and answers
             whether it could. A program can so plan a page before it
-            takes any image.</p>
+            takes any image; whether the image is taken only
+            <code class="function">add_jpeg</code> or
+            <code class="function">add_png</code> says.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -206,7 +209,7 @@ refused: -1 -1 -1</pre>
 <div class="varlistentry">
 <dt class="term"><code class="function">PdfDocument<wbr>.pdf_size</code></dt>
 <dd class="listitem"><p class="para"><span id="images-size-indexterm-5" class="indexterm"></span>reads the size of the first page of a PDF, in thousandths
-            of a point.</p>
+            of a point, as a reader shows the page.</p>
 </dd>
 </div>
 </dl>
@@ -231,9 +234,8 @@ form in object 3: box 0 0 20 14, 71 bytes of content</pre>
       <code class="function">add_jpeg</code> is no JPEG. Each answers -1. A
       program looks at the number before it goes on:
       <code class="function">image</code> places nothing for a number that is no
-      image, but <code class="function">image_<wbr>width</code> and
-      <code class="function">image_<wbr>height</code> must not be asked about
-      one.</p>
+      image, and <code class="function">image_<wbr>width</code> and
+      <code class="function">image_<wbr>height</code> answer 0 for it.</p>
 </section>
 </section>
 </main>

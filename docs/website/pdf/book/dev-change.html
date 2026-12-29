@@ -252,7 +252,11 @@
           unless another is named, what is published there and says whether a published
           directory or a line of the record is not what it was, and
           whether the number of the new version understates what its
-          declarations changed.</p>
+          declarations changed. Either finding fails the tests
+          (<a class="xref" href="dev-testing.html#dev-testing-skip">Section 5.5.5</a>); where the tests print
+          a line that begins with <code class="literal">SKIP publish
+          <span class="nb">--c</span>heck</code>, the check did not run, and is run before
+          publishing where it can ask.</p>
 </li>
 <li class="listitem"><p class="para">The <code class="filename">README.md</code> and the books say
           what the version has. The books name the version they are

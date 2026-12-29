@@ -81,7 +81,7 @@ print <span class="s">"`files.count()` font files; regular: `regular_path`, bold
 <span class="k">if</span> italic_path.get_length() = <span class="n">0</span>
     print <span class="s">"the family has no italic"</span></code></pre>
 <p class="para">The name of the family must be the whole name the font gives
-      itself, in any case of its letters; the style is bold or not,
+      itself, with the letters A to Z in any case; the style is bold or not,
       italic or not, exactly. The family Tiny has a regular and a bold
       font and no italic one, so the third question is answered with
       an empty path. A program looks at that before it reads the
@@ -92,9 +92,10 @@ print <span class="s">"`files.count()` font files; regular: `regular_path`, bold
 <p class="para"><span id="fonts-giving-indexterm-1" class="indexterm"></span><code class="function">add_font</code> takes the bytes of a font file
       and answers the number of the font, to be used wherever the
       number of a standard font is. The first font given is 12, the
-      next 13. What is no font the package can use answers -1 -- and
-      that number must not be used as a font. The rest of the
-      program:</p>
+      next 13. What is no font the package can use answers -1, and so
+      does a file cut off within the tables it needs. That number is no font, and text in
+      it sets nothing: a program looks at the answer before it goes on.
+      The rest of the program:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="c">; a font is given as the bytes of its file and answers its number</span>
 <span class="k">var</span> doc PdfDocument()

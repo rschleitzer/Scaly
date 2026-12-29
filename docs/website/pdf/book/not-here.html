@@ -83,6 +83,11 @@
 <li class="listitem"><p class="para">No subset of a font with PostScript outlines: it is
           embedded whole.</p>
 </li>
+<li class="listitem"><p class="para">No CIDs read from a font with PostScript outlines that
+          is keyed by them: the numbers of its glyphs are written,
+          which shows the right glyphs only where the font's CIDs are
+          those numbers (<a class="xref" href="ref-fonts.html#ref-fonts-text">Section 12.4</a>).</p>
+</li>
 <li class="listitem"><p class="para">No fallback from one font to another for a character a
           font lacks: <code class="function">has_character</code> answers, and
           the program chooses.</p>
@@ -120,14 +125,16 @@
 <ul>
 <li class="listitem"><p class="para">No GIF, TIFF, WebP, BMP or SVG. No interlaced PNG, no
           PNG of sixteen bits with an alpha channel, no transparency
-          of a palette's colours.</p>
+          of a palette's colours. No lossless, hierarchical or
+          arithmetically coded JPEG, and none of twelve bits
+          (<a class="xref" href="ref-images.html#ref-images-refused">Section 13.2</a>).</p>
 </li>
 <li class="listitem"><p class="para">No change to an image: it is not scaled down, not
           compressed again, not cropped other than by
           <code class="function">clip</code>.</p>
 </li>
 <li class="listitem"><p class="para">Of a PDF only its first page, and only of a file the
-          package reads (<a class="xref" href="ref-images.html#ref-images-pdf">Section 13.3</a>).</p>
+          package reads (<a class="xref" href="ref-images.html#ref-images-pdf">Section 13.4</a>).</p>
 </li>
 </ul>
 </div>
@@ -137,7 +144,8 @@
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><span id="not-here-file-indexterm-1" class="indexterm"></span>No compression: the pages and the fonts are in the file as
-          they are, and an image as its own file compressed it; only
+          they are, the page of a PDF taken as an image is decoded, and
+          any other image is as its own file compressed it; only
           the two images made of a PNG with an alpha channel are
           packed by the package, by run lengths. A file
           with much text is several times larger than a program that
@@ -176,17 +184,24 @@
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><span id="not-here-checks-indexterm-1" class="indexterm"></span>No error reports. A procedure that takes a file answers -1
-          for one it cannot use; nearly everything else is taken as
-          given. Colours outside their range, a page label in a style
-          that is none, a path ended that was not begun are written
-          into the file as they come, and it is a reader that
+          for one it cannot use, and does not say why. A call that
+          names a font, an image or a page there is not does nothing,
+          and a question about one answers 0, false or nothing; so does
+          a destination or a link before the first page, or a step of a
+          path that was not begun. None of it stops the program, and
+          none of it is reported (<a class="xref" href="ref-document.html">Chapter 9</a> names
+          each case).</p>
+</li>
+<li class="listitem"><p class="para">No watch over what a page is left with: a
+          <code class="function">save</code> without its
+          <code class="function">restore</code>, a path that is not ended before
+          its page, a page label for a page the document does not have
+          are written as they come, and it is a reader that
           complains.</p>
 </li>
-<li class="listitem"><p class="para">No watch over the order of calls: a destination or a
-          link before the first page, and a question about an image or
-          about a font's formula table with a number that is none,
-          stop the program (<a class="xref" href="ref-document.html">Chapter 9</a> names each
-          case).</p>
+<li class="listitem"><p class="para">No look inside what is embedded: the pixels of a JPEG, the
+          rows of a PNG without an alpha channel and the outlines of a
+          font go into the file undecoded, damaged or not.</p>
 </li>
 </ul>
 </div>

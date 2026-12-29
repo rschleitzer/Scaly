@@ -51,7 +51,7 @@
       <code class="filename">tests/</code>, two tools in
       <code class="filename">tools/</code> and these books in
       <code class="filename">book/</code>. The package itself is some
-      five thousand lines.</p>
+      five and a half thousand lines.</p>
 </section>
 <section id="install-tests-run" class="section">
 <h2 class="title"><span class="label">3.2. </span>Running the Tests</h2>
@@ -61,20 +61,22 @@
 <p class="para">It needs the tool <b class="command">scaly</b> on the
       <code class="envar system">PATH</code> -- or named as its argument, or
       in the variable <code class="envar">SCALY</code> --, a shell, and python3 for
-      one of its checks. It builds the twelve test programs, runs each
+      one of its checks. It builds the twenty test programs, runs each
       and compares the one line it prints with the line the program
       expects, then checks that the width table of the standard fonts
-      is what its generator writes, and that no published version of
-      the package was changed. That takes a few seconds. One line
+      is what its generator writes, that no published version of
+      the package was changed, and that this last check says what is
+      so, which it tries in scratch repositories of its own. That takes a few seconds. One line
       counts what passed and what failed:
       <code class="literal">pdf:</code>, a number and <code class="literal">PASS</code>, a
       number and <code class="literal">FAIL</code>; with no failure it is the
       last line and the status is 0.</p>
-<p class="para"><span id="install-tests-run-indexterm-3" class="indexterm"></span>The last of the checks asks the repository on the network
+<p class="para"><span id="install-tests-run-indexterm-3" class="indexterm"></span>The check of the published versions asks the repository on the network
       what is published. Where it cannot -- no network, or a copy of
       the files that is no git repository -- the script prints a line
       that begins with <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> and
-      says why, and counts one check less. That is no failure.</p>
+      says why, and counts one check less: 22 where it is skipped, 23
+      where it asked. That is no failure.</p>
 <p class="para">A test that fails is named under the count with what it
       printed in place of what was expected. Most of the tests print,
       among other things, the length of the PDF they built and the

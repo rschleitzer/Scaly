@@ -200,10 +200,11 @@
 <p class="para">The file has a colour as three numbers from 0 to 1 with three
       decimals; a part of 200 is written as
       <code class="literal">0.784</code>. Each of the 256 values comes out as a
-      number of its own. The package does not look at the numbers it
-      is given: one outside 0 to 255 is written as it computes, and a
-      reader makes of it what it will. Marks are in the colour space
-      of screens, DeviceRGB; there is no other.</p>
+      number of its own. A part below 0 counts as 0 and one above 255
+      as 255. Of the one number <code class="function">begin_path</code> takes,
+      the three lowest bytes count, and any negative number is no
+      colour. Marks are in the colour space of screens, DeviceRGB;
+      there is no other.</p>
 </section>
 <section id="ref-units-numbers" class="section">
 <h2 class="title"><span class="label">8.5. </span>The Numbers a Document Hands Out</h2>
@@ -228,7 +229,8 @@
 </div>
 <div class="varlistentry">
 <dt class="term">An entry of the outline</dt>
-<dd class="listitem"><p class="para">0, 1 and so on, in the order they were added.</p>
+<dd class="listitem"><p class="para">0, 1 and so on, in the order they were added.
+            <code class="function">clear</code> forgets them as well.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -243,10 +245,13 @@
 </div>
 <p class="para"><span id="ref-units-numbers-indexterm-3" class="indexterm"></span>-1 is the answer for what could not be taken or is not
       there: a file that is no font or no image, a name no destination
-      has. It is an answer to look at, never a number to hand on: see
-      <a class="xref" href="ref-document.html#ref-document-add-font">Section 9.3.1</a> and
-      <a class="xref" href="ref-document.html#ref-document-image-width">Section 9.7.6</a> for what happens
-      otherwise.</p>
+      has. It is an answer to look at. Handed on, it stops nothing and
+      is reported by nothing: a call that names a font, an image or a
+      page there is not does nothing, and a question about one answers
+      0, false or nothing, or the value its section in
+      <a class="xref" href="ref-document.html">Chapter 9</a> names. So a program that does not
+      look has pages without their text or their images and no word
+      about it.</p>
 </section>
 <section id="ref-units-text" class="section">
 <h2 class="title"><span class="label">8.6. </span>Text, Bytes and Paths</h2>

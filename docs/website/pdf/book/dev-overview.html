@@ -77,8 +77,9 @@
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="filename">tests/</code></dt>
-<dd class="listitem"><p class="para">twelve test programs, the script that runs them,
-            <code class="filename">tests/<wbr>run.sh</code>, and in
+<dd class="listitem"><p class="para">twenty test programs, the script that runs them,
+            <code class="filename">tests/<wbr>run.sh</code>, two scripts about the
+            versions that are published, and in
             <code class="filename">tests<span class="nb">/d</span>ata/</code> the fonts, images and PDF
             files they read (<a class="xref" href="dev-testing.html">Chapter 5</a>).</p>
 </dd>
@@ -164,11 +165,11 @@
 </table>
 </div>
 </div>
-<p class="para">The document is the largest by far, some 2450 lines of the
-      6400 the repository has in Scaly and Python, tests and tools
+<p class="para">The document is the largest by far, some 2700 lines of the
+      8000 the repository has in Scaly and Python, tests and tools
       included and the books' own scripts aside; the font module
-      is about 1070, the module that reads PDF objects and the decoder about
-      500 and 430, and the rest are small.</p>
+      is about 1150, the module that reads PDF objects and the decoder about
+      700 and 440, and the rest are small.</p>
 <p class="para"><span id="dev-overview-modules-indexterm-3" class="indexterm"></span>The six types are of two kinds.
       <code class="classname">PdfDocument</code>,
       <code class="classname">PdfFontFiles</code> and
@@ -259,10 +260,10 @@
       <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> and
       at the head of
       <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code>,
-      say what each number of a record is; the one over
-      <code class="property">links</code> leaves out its eighth, which says
-      whether the link goes to an address or to a destination and is
-      explained at <code class="function">add_link_of</code>.</p>
+      say what each number of a record is. Where a kind of image has
+      no use for a field, the field may hold something else for it,
+      and the comments say that too
+      (<a class="xref" href="dev-images.html#dev-images-kind-first">Section 4.9.6</a>).</p>
 <p class="para">This costs some reading -- a field is
       <code class="literal">images[rec + 3]</code>, not a name -- and buys three
       things. A document is a handful of arrays, all made in the
@@ -290,7 +291,8 @@
       each glyph in <code class="property">glyphs_used</code>. Then it
       returns. Nothing else happens until the program asks for the
       file.</p>
-<p class="para">Then <code class="function">finish</code> decodes the images that
+<p class="para">Then <code class="function">finish</code>, if the document has a page,
+      decodes the images that
       waited for it, gives every object of the file its number, and
       writes them: the standard fonts by name, each font given through
       <code class="function">write_font</code>, which calls
@@ -319,7 +321,7 @@
 <p class="para">It is also why it has the shape it has. An image goes in
         as its file holds it, because that needs no decoder; the one
         kind that cannot, a PNG with an alpha channel, got a decoder
-        of 430 lines of its own; nothing is deflated, because that
+        of some 440 lines of its own; nothing is deflated, because that
         would need the other half of zlib. A change that would be
         short with a library is a change of this decision, not a
         detail. <code class="filename">tests/<wbr>run.sh</code> builds every test
@@ -368,8 +370,9 @@
         writes an image's bytes. Two slices are handed to the caller
         and are good only for a while, which their descriptions say:
         that of <code class="function">form_content</code> until the next
-        image is taken, that of <code class="function">finish</code> until the
-        document is cleared.</p>
+        image is taken, the file is built or the document is cleared,
+        that of <code class="function">finish</code> until the document is
+        cleared.</p>
 </section>
 <section id="dev-overview-utf8" class="section">
 <h3 class="title"><span class="label">1.5.5. </span>Text Is UTF-8, and One Decoder Reads It</h3>
@@ -377,7 +380,9 @@
         measure, a title -- it is UTF-8, and it is read character by
         character with <code class="function">PdfFont<wbr>.decode</code> and
         <code class="function">PdfFont<wbr>.decoded</code>. No procedure reads the
-        characters of a text in another way. The two answer U+FFFD and one byte for
+        characters of a text in another way. (The names of font
+        families are UTF-8 as well, and are compared byte for byte, the letters A
+        to Z in either case: <a class="xref" href="dev-fonts.html#dev-fonts-family-utf8">Section 3.11.9</a>.) The two answer U+FFFD and one byte for
         a byte that begins no character and for a sequence that is
         cut short, so no text, however damaged, makes a
         loop stand still or read past its end. A new procedure that

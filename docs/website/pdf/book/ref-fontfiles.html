@@ -62,8 +62,10 @@
       -- usually has a family name of its own there, and is found
       under that name. Where a file has the name in several languages
       and forms, a Windows name in English is taken before any other.
-      A character of the name outside ASCII is kept as a question
-      mark.</p>
+      The name is kept as UTF-8, with every character a Windows name
+      has. A name for the Macintosh, which is taken where a font has no
+      Windows name, is kept with a question mark for each of its bytes
+      outside ASCII, since those are of another encoding.</p>
 <p class="para">The style is two bits of the file's head, which say whether
       the font is bold and whether it is italic. The words in a file's
       name -- <code class="filename made">Regular</code>,
@@ -90,7 +92,10 @@
         not there.</p>
 <p class="para">Of each file only its head, the list of its tables and
         its table of names are read, a small part of the file, so
-        that the fonts of a whole system are scanned quickly.</p>
+        that the fonts of a whole system are scanned quickly. Whether
+        the rest of the file is whole shows when it is handed to
+        <code class="function">add_font</code>, which may refuse a font that is
+        listed here (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Section 12.3</a>).</p>
 <p class="para">Several directories are taken by several calls. A
         directory scanned twice has its files in the list twice,
         which <code class="function">count</code> shows and
@@ -117,12 +122,13 @@
 <p class="para"><span id="ref-fontfiles-find-indexterm-1" class="indexterm"></span>Answers the path of the file of a family in a style, as
         <code class="function">scan</code> built it from the directory it was
         given, or an empty <code class="literal">String</code> when there is
-        none. The family must be the whole name, with the ASCII
-        letters in any case: <span class="quote">“tiny”</span> finds the family
-        Tiny, and <span class="quote">“Tin”</span> finds nothing. A family's
-        name is kept in ASCII, with a question mark for every letter
-        outside it: such a family is found only when it is asked for
-        with the question mark in that letter's place. The style must be
+        none. The family is given in UTF-8 and must be the whole
+        name, with the letters A to Z in any case:
+        <span class="quote">“tiny”</span> finds the family Tiny, and
+        <span class="quote">“Tin”</span> finds nothing. Any other letter must be
+        written as the font writes it: a family Größe is found as
+        <span class="quote">“größe”</span> and as <span class="quote">“GRößE”</span>, and not with a
+        capital Ö. The style must be
         the font's own: asked for a bold italic of a family that has
         only a regular and a bold font, <code class="function">find</code>
         answers the empty path and not the nearest font. Where

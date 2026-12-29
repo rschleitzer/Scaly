@@ -112,7 +112,9 @@ tides is on page 1, counted from 0</pre>
       with some room over it.</p>
 <p class="para">A name is good in the whole document, on whatever page it
       is set. A name given a second time keeps its first place: the
-      second call does nothing. <code class="function">destination_page</code>
+      second call does nothing. A call before the first page, where
+      there is no place to name yet, does nothing either.
+      <code class="function">destination_page</code>
       answers the page a name lies on, counted from 0, or -1 for a name
       nobody gave.</p>
 </section>
@@ -122,7 +124,8 @@ tides is on page 1, counted from 0</pre>
       where it is clicked. <code class="function">add_goto</code> goes to a
       named destination, <code class="function">add_link</code> opens an
       address, a URI. Both take the rectangle as its top left corner,
-      its width and its height.</p>
+      its width and its height. Before the first page is begun both do
+      nothing.</p>
 <p class="para">The rectangle is not the text. A link draws nothing, and the
       text under it does not know that it is one: the program places
       the text, measures it, and lays the rectangle over it. Here the
@@ -167,6 +170,9 @@ tides is on page 1, counted from 0</pre>
       <code class="literal">0x72</code> and <code class="literal">0x52</code>, r and R, for
       small and capital roman numbers, <code class="literal">0x61</code> and
       <code class="literal">0x41</code>, a and A, for letters.</p>
+<p class="para">The numberings may be given in any order. Pages before the
+      first one named are numbered 1, 2, 3 as without labels, so a
+      program names only the pages where something changes.</p>
 <p class="para">In the program the first page is i and the two chapters are
       1 and 2. The labels are for a reader's page field, where a reader
       that knows them shows them in place of the plain count; they are not

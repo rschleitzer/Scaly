@@ -81,12 +81,15 @@
 <li class="section"><a href="dev-file.html#dev-file-height"><span class="label">2.7.4. </span>A Position Is Turned Round With the Height of Its Own Page</a></li>
 <li class="section"><a href="dev-file.html#dev-file-integers"><span class="label">2.7.5. </span>Lengths Are Whole Numbers Until They Are Spelled</a></li>
 <li class="section"><a href="dev-file.html#dev-file-restore"><span class="label">2.7.6. </span>What the Document Remembers of the State Is Forgotten at a Restore</a></li>
-<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.7. </span>A String and a Name Are Escaped Where They Are Written</a></li>
-<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.8. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+<li class="section"><a href="dev-file.html#dev-file-path-colour"><span class="label">2.7.7. </span>Where the File Takes a Colour Back, the Document Does</a></li>
+<li class="section"><a href="dev-file.html#dev-file-escaped"><span class="label">2.7.8. </span>A String and a Name Are Escaped Where They Are Written</a></li>
+<li class="section"><a href="dev-file.html#dev-file-once"><span class="label">2.7.9. </span>A File Is Built Once, and Only Clearing Throws It Away</a></li>
+<li class="section"><a href="dev-file.html#dev-file-no-page"><span class="label">2.7.10. </span>A Document Without a Page Is No File</a></li>
+<li class="section"><a href="dev-file.html#dev-file-labels"><span class="label">2.7.11. </span>Page Labels Are Kept in the Order of Their Pages, and the First Page Has One</a></li>
+<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.7.12. </span>No Call Stops the Program for What It Is Handed</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-file.html#dev-file-edges"><span class="label">2.8. </span>Edges the Code Does Not Guard</a></li>
-<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.9. </span>The Tests That Hold It</a></li>
+<li class="section"><a href="dev-file.html#dev-file-tests"><span class="label">2.8. </span>The Tests That Hold It</a></li>
 </ol>
 </li>
 <li class="chapter"><a href="dev-fonts.html"><span class="label">Chapter 3. </span>Fonts</a><ol>
@@ -116,11 +119,15 @@
 <li class="section"><a href="dev-fonts.html#dev-fonts-numbers"><span class="label">3.11.3. </span>A Subset Keeps Every Glyph's Number</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-record-whole"><span class="label">3.11.4. </span>A Font Is a Whole Record or No Record</a></li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-reads"><span class="label">3.11.5. </span>A Font's Bytes Are Read Through Functions That Answer 0 Beyond the End</a></li>
-<li class="section"><a href="dev-fonts.html#dev-fonts-buffer"><span class="label">3.11.6. </span>The Bytes of a Font Given Are Never Moved</a></li>
-<li class="section"><a href="dev-fonts.html#dev-fonts-bit-entry"><span class="label">3.11.7. </span>A Glyph's Bit and Its Entry in the List Go Together</a></li>
-<li class="section"><a href="dev-fonts.html#dev-fonts-gpos-alone"><span class="label">3.11.8. </span>A Font With the Feature Is Kerned by It Alone</a></li>
-<li class="section"><a href="dev-fonts.html#dev-fonts-subset-order"><span class="label">3.11.9. </span>A Table of the Subset Is Counted and Stands in the Order of the Names</a></li>
-<li class="section"><a href="dev-fonts.html#dev-fonts-tiny"><span class="label">3.11.10. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tables-whole"><span class="label">3.11.6. </span>A Font Is Taken Only With Every Table It Is Read From</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-cost"><span class="label">3.11.7. </span>What a Font Costs Goes by Its Bytes, Not by What Its Entries Name</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-glyph-count"><span class="label">3.11.8. </span>A Glyph Beyond the Font's Count Is the Glyph 0</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-family-utf8"><span class="label">3.11.9. </span>A Family Is Kept and Compared With All Its Letters</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-buffer"><span class="label">3.11.10. </span>The Bytes of a Font Given Are Never Moved</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-bit-entry"><span class="label">3.11.11. </span>A Glyph's Bit and Its Entry in the List Go Together</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-gpos-alone"><span class="label">3.11.12. </span>A Font With the Feature Is Kerned by It Alone</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset-order"><span class="label">3.11.13. </span>A Table of the Subset Is Counted and Stands in the Order of the Names</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tiny"><span class="label">3.11.14. </span>The Fonts of the Tests Are Written by a Script and Belong to Nobody Else</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-fonts.html#dev-fonts-tests"><span class="label">3.12. </span>The Tests That Hold the Fonts</a></li>
@@ -128,7 +135,7 @@
 </li>
 <li class="chapter"><a href="dev-images.html"><span class="label">Chapter 4. </span>Images and Forms</a><ol>
 <li class="section"><a href="dev-images.html#dev-images-record"><span class="label">4.1. </span>The Record of an Image</a></li>
-<li class="section"><a href="dev-images.html#dev-images-jpeg"><span class="label">4.2. </span>A JPEG: Only Its Head Is Read</a></li>
+<li class="section"><a href="dev-images.html#dev-images-jpeg"><span class="label">4.2. </span>A JPEG: Its Segments Are Followed, Its Picture Is Not Decoded</a></li>
 <li class="section"><a href="dev-images.html#dev-images-png"><span class="label">4.3. </span>A PNG Without an Alpha Channel: Its Rows as They Are</a></li>
 <li class="section"><a href="dev-images.html#dev-images-alpha"><span class="label">4.4. </span>A PNG With an Alpha Channel: Decoded, Taken Apart, Coded Again</a></li>
 <li class="section"><a href="dev-images.html#dev-images-inflate"><span class="label">4.5. </span>The Decoder</a></li>
@@ -149,7 +156,13 @@
 <li class="section"><a href="dev-images.html#dev-images-refused"><span class="label">4.9.5. </span>A Refused Image Leaves No Record</a></li>
 <li class="section"><a href="dev-images.html#dev-images-kind-first"><span class="label">4.9.6. </span>Whoever Reads a Record Asks Its Kind First</a></li>
 <li class="section"><a href="dev-images.html#dev-images-direct"><span class="label">4.9.7. </span>A Form Is One Object, and Its Resources Are Written Out in It</a></li>
-<li class="section"><a href="dev-images.html#dev-images-bounded"><span class="label">4.9.8. </span>The Reader of PDF Objects Follows a Chain 32 Deep and No Further</a></li>
+<li class="section"><a href="dev-images.html#dev-images-bounded"><span class="label">4.9.8. </span>The Reader of PDF Objects Goes So Deep and No Further</a></li>
+<li class="section"><a href="dev-images.html#dev-images-whole-file"><span class="label">4.9.9. </span>A File Is Taken Whole or Refused</a></li>
+<li class="section"><a href="dev-images.html#dev-images-cost"><span class="label">4.9.10. </span>What an Image Costs Goes by Its Bytes, Not by Its Head</a></li>
+<li class="section"><a href="dev-images.html#dev-images-window"><span class="label">4.9.11. </span>A Compressed Stream Sees Only What It Wrote Itself</a></li>
+<li class="section"><a href="dev-images.html#dev-images-ends-anywhere"><span class="label">4.9.12. </span>A PDF May End Anywhere, So Every Place Is Asked for Before It Is Read</a></li>
+<li class="section"><a href="dev-images.html#dev-images-last-object"><span class="label">4.9.13. </span>Of Two Objects With One Number the Last Counts</a></li>
+<li class="section"><a href="dev-images.html#dev-images-shown"><span class="label">4.9.14. </span>A Page Is Taken as a Reader Shows It</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-images.html#dev-images-tests"><span class="label">4.10. </span>The Tests That Hold the Images</a></li>

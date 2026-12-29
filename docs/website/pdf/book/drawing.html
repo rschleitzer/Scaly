@@ -106,7 +106,8 @@ doc.write(String(<span class="s">"drawing.pdf"</span>))</code></pre>
 <dt class="term"><code class="function">fill_rectangle</code></dt>
 <dd class="listitem"><p class="para"><span id="drawing-chart-indexterm-1" class="indexterm"></span>fills a rectangle given by its top left corner, its width
             and its height, in a colour of its own: red, green and blue
-            follow as the last three numbers. The colour set with
+            follow as the last three numbers, each from 0 to 255; one
+            beyond counts as the nearer end. The colour set with
             <code class="function">set_color</code> is not touched by it.</p>
 </dd>
 </div>
@@ -241,7 +242,13 @@ doc.write(String(<span class="s">"drawing-paths.pdf"</span>))</code></pre>
 </dl>
 </div>
 <p class="para">A path is painted in colours of its own and leaves the
-      current colour as it was, as the filled shapes do.</p>
+      current colour as it was, as the filled shapes do. A colour set
+      with <code class="function">set_color</code> between
+      <code class="function">begin_path</code> and the first point takes the
+      place of both colours of the path, and ends with it as well: the
+      program sets it again for what comes after. The points and
+      <code class="function">end_path</code> belong to a path that was begun;
+      without one they do nothing.</p>
 </section>
 <section id="drawing-clip" class="section">
 <h2 class="title"><span class="label">4.4. </span>Drawing Inside a Rectangle Only</h2>

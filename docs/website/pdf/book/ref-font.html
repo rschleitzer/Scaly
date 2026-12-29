@@ -173,8 +173,8 @@
 <pre class="programlisting source">
 <code class="language-scaly"><span class="k">function</span> base_name(font: int) <span class="k">returns</span> Slice[u8]</code></pre>
 <p class="para"><span id="ref-font-base-name-indexterm-1" class="indexterm"></span>Answers the name a font goes by in a PDF file, as the table
-        above has it. A number from 11 on answers the name of font
-        11.</p>
+        above has it. A number that is none of the twelve answers the
+        name of font 11.</p>
 </section>
 </section>
 <section id="ref-font-characters" class="section">
@@ -232,8 +232,9 @@
 <code class="language-scaly"><span class="k">function</span> text_width(font: int, size: int, text: Slice[u8]) <span class="k">returns</span> int</code></pre>
 <p class="para"><span id="ref-font-text-width-indexterm-1" class="indexterm"></span>Answers the width of a run of text in a standard font at a
         size, in the unit of the size. A character the fonts do not
-        have is as wide as the question mark set for it. The font must
-        be a number from 0 to 11.</p>
+        have is as wide as the question mark set for it. The font
+        is a number from 0 to 11: for a negative number the answer is
+        0, and a number above 11 is measured as Courier.</p>
 </section>
 <section id="ref-font-width" class="section">
 <h3 class="title"><span class="label">10.4.2. </span><code class="function">width</code></h3>
@@ -243,7 +244,9 @@
         <code class="function">encode</code> answered, not a character -- in
         thousandths of the font size. Every code of the four Courier
         fonts is 600. In the other fonts a code below 32 and a code
-        the encoding leaves undefined are 0.</p>
+        the encoding leaves undefined are 0. For a negative font number
+        every code is 0; a number above 11 answers as Courier
+        does.</p>
 </section>
 <section id="ref-font-ascender" class="section">
 <h3 class="title"><span class="label">10.4.3. </span><code class="function">ascender</code></h3>
