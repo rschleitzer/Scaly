@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Der Editor für eine eigene Seite – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-keeping.html" title="Kapitel 4. Ein neueres Release, und dazy wieder entfernen">
+<link rel="next" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-web.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 5. Der Editor für eine eigene Seite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-keeping.html" title="Kapitel 4. Ein neueres Release, und dazy wieder entfernen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-web.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-web" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Der Editor für eine eigene Seite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-web.html#install-web-holds"><span class="label">5.1. </span>Was das Archiv enthält</a></li>
+<li class="section"><a href="install-web.html#install-web-unpack"><span class="label">5.2. </span>Holen, Prüfen, Auspacken</a></li>
+<li class="section"><a href="install-web.html#install-web-serve"><span class="label">5.3. </span>Die Dateien ausliefern</a></li>
+<li class="section"><a href="install-web.html#install-web-newer"><span class="label">5.4. </span>Ein neueres Release</a></li>
+<li class="section"><a href="install-web.html#install-web-on"><span class="label">5.5. </span>Wie es weitergeht</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-web-indexterm-1" class="indexterm"></span><span id="install-web-indexterm-2" class="indexterm"></span>Die Anwendung ist eine Seite, die den Editor verwendet. Wer eine
+    andere baut, eine eigene Anwendung, in der ein Dokument auf seinen
+    Seiten bearbeitet wird, nimmt den Editor als Dateien: Jedes Release
+    hat sie in einem einzigen Archiv, gebaut und zum Ausliefern bereit.
+    Dieses Kapitel sagt, was das Archiv enthält, wie es geholt,
+    ausgepackt und ausgeliefert wird, und wo es im
+    <cite class="citetitle">Benutzerhandbuch</cite> von dort aus
+    weitergeht.</p>
+<section id="install-web-holds" class="section">
+<h2 class="title"><span class="label">5.1. </span>Was das Archiv enthält</h2>
+<p class="para">Das Archiv ist
+      <code class="filename">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>web.zip</code>,
+      mit seiner Prüfsumme daneben. Es ist für jedes System dieselbe
+      Datei: Sie enthält WebAssembly und JavaScript, und beides läuft im
+      Browser dessen, der Ihre Seite öffnet. Aus den Quellen, mit denen
+      dieses Buch entstanden ist, packt das Skript des Repositorys
+      Folgendes hinein:</p>
+<pre class="screen">
+the libraries (4):
+    core.wasm dazzle.wasm engine.wasm dssslls.wasm
+what holds the engine and the language server for a page, from dazzle (6):
+    wasi.mjs library.mjs engine.mjs run.mjs pages.mjs dssslls.mjs
+the modules of dazy (23):
+    bar.mjs blocks.mjs clipboard.mjs code.mjs core.mjs editor.mjs
+    elements.mjs filing.mjs find.mjs geometry.mjs hints.mjs icons.mjs
+    index.mjs path.mjs plain.mjs sheet-server.mjs sheet-worker.mjs sheet.mjs
+    sheets.mjs terms.mjs tree.mjs view.mjs words.mjs
+the licences (4):
+    LICENSE-dazy.txt LICENSE-dazzle.txt LICENSE-pdf.txt LICENSE-scaly.txt
+and VERSION
+in all 38 files, none in a directory</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Bibliotheken</dt>
+<dd class="listitem"><p class="para"><code class="filename">core.wasm</code> hält ein Dokument;
+            <code class="filename">engine.wasm</code> setzt dessen Seiten und ist
+            dazzle, als Bibliothek gebaut;
+            <code class="filename">dssslls.wasm</code> ist der Sprachserver für
+            DSSSL, für eine Seite, die ein Stylesheet neben seinen
+            Seiten zeigt; <code class="filename">dazzle.wasm</code> ist die
+            Satzmaschine als ganzes Programm, und
+            <code class="filename">run.mjs</code> startet es von einer
+            Kommandozeile aus, unter node.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Module</dt>
+<dd class="listitem"><p class="para">JavaScript-Module, die von nichts abhängen als
+            voneinander. Eine Seite importiert die, die sie verwendet;
+            <a class="xref" href="pieces.html#pieces-overview">Abschnitt 22.1, „Zwei Bibliotheken und einige Module“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, was jedes bietet und
+            was es braucht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">VERSION</code></dt>
+<dd class="listitem"><p class="para">Woraus die Dateien gebaut wurden: die Commits von dazy,
+            von dazzle und vom Paket, das das PDF schreibt, die
+            Versionen der Werkzeuge und die Version der Ausstattung für
+            DocBook vom Tag des Release.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Zwei Dinge sind nicht darin. Die Seite der Anwendung gehört zur
+      Anwendung und kommt mit ihr (<a class="xref" href="install-application.html">Kapitel 2</a>). Und die Ausstattung für DocBook
+      ist nicht im Archiv: Eine Seite, die DocBook bearbeitet, übergibt
+      dem Editor den Dokumenttyp und die Stylesheets als Teil der Dateien
+      ihrer Dokumente, und das Skript der Quellen legt beides in ein
+      Verzeichnis (<a class="xref" href="outfit.html#outfit-copy-script">Abschnitt 13.2.1, „Mit dem Skript“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-web-unpack" class="section">
+<h2 class="title"><span class="label">5.2. </span>Holen, Prüfen, Auspacken</h2>
+<p class="para"><span id="install-web-unpack-indexterm-1" class="indexterm"></span>Holen Sie das Archiv und die Datei, die auf
+      <code class="filename">.sha256</code> endet, vom Release
+      (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazy/<wbr>releases</code>) und
+      vergleichen Sie beide. Unter macOS und Linux, wenn beide Dateien in einem
+      Verzeichnis liegen:</p>
+<pre class="programlisting">
+<code class="language-sh">shasum -a <span class="n">256</span> -c dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-web.zip.sha256</code></pre>
+<p class="para">(<b class="command">sha256su<span class="nb">m -c</span></b>, wenn das System diesen Befehl
+      hat; in der PowerShell gibt <b class="command">Get<span class="nb">-F</span>ileHash</b> die
+      Prüfsumme aus, die mit der aus der Datei zu vergleichen ist.) Das
+      Archiv enthält seine Dateien ohne ein Verzeichnis um sie herum;
+      packen Sie es also in ein eigenes Verzeichnis aus:</p>
+<pre class="programlisting">
+<code class="language-sh">unzip dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-web.zip -d editor</code></pre>
+<p class="para">Lassen Sie die Dateien beisammen und unter ihren Namen. Die
+      Module importieren einander mit ihren Namen aus dem Verzeichnis, in
+      dem sie liegen, und eine Seite holt die Bibliotheken unter ihren
+      Namen.</p>
+</section>
+<section id="install-web-serve" class="section">
+<h2 class="title"><span class="label">5.3. </span>Die Dateien ausliefern</h2>
+<p class="para"><span id="install-web-serve-indexterm-1" class="indexterm"></span>Eine Seite muss über HTTP kommen: Aus einer Datei lädt ein
+      Browser kein Modul. Jeder Server für statische Dateien genügt,
+      solange er <code class="filename">.wasm</code>-Dateien als
+      <code class="literal">application<span class="nb">/w</span>asm</code> sendet. Keine der Dateien
+      fragt bei einem anderen Rechner etwas an; was eine Seite liest und
+      wohin sie speichert, ist Sache der Seite.</p>
+<p class="para">Um die Dateien bei der Arbeit zu sehen, bevor es eine eigene
+      Anwendung gibt, legen Sie eine Seite daneben. <a class="xref" href="pieces.html#pieces-page">Abschnitt 22.4, „Die kleinste Seite“ im Buch <cite>Benutzerhandbuch</cite></a> enthält die kleinste Seite, auf der
+      bearbeitet wird: eine HTML-Seite, ein Modul von etwa vierzig Zeilen
+      und ein kleines Dokument mit seinem Dokumenttyp und seinem
+      Stylesheet.</p>
+</section>
+<section id="install-web-newer" class="section">
+<h2 class="title"><span class="label">5.4. </span>Ein neueres Release</h2>
+<p class="para">Der Kern, die Module und die Satzmaschine eines Archivs wurden
+      füreinander gebaut, und <code class="filename">VERSION</code> sagt,
+      woraus. Nehmen Sie ein neueres Release als Ganzes: Legen Sie alle
+      seine Dateien an die Stelle aller alten und mischen Sie keine
+      Module zweier Releases. Die Module haben keine eigene Version, und
+      eine Zusage der Kompatibilität ist nirgends niedergeschrieben;
+      worauf sich eine Seite von einem Release zum nächsten verlassen
+      kann, steht in <a class="xref" href="pieces.html#pieces-stable">Abschnitt 22.8, „Worauf Sie sich verlassen können“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="install-web-on" class="section">
+<h2 class="title"><span class="label">5.5. </span>Wie es weitergeht</h2>
+<p class="para">Der vierte Teil des <cite class="citetitle">Benutzerhandbuchs</cite>
+      ist für alle, die eine solche Seite bauen. <a class="xref" href="pieces.html">Kapitel 22, „Die Bausteine“ im Buch <cite>Benutzerhandbuch</cite></a>
+      führt von den Dateien dieses Archivs zu einer Seite, auf der
+      bearbeitet wird; <a class="xref" href="editor-api.html">Kapitel 23, „Der Editor ohne Bildschirm“ im Buch <cite>Benutzerhandbuch</cite></a> führt die Befehle des
+      Editors ohne Bildschirm auf und <a class="xref" href="view-api.html">Kapitel 24, „Die Ansicht und ihre Bedienfelder“ im Buch <cite>Benutzerhandbuch</cite></a> die
+      Ansicht und das, worauf eine Seite lauscht; in <a class="xref" href="host.html">Kapitel 25, „Dokumente, Regeln und Dateien eines Hosts“ im Buch <cite>Benutzerhandbuch</cite></a>
+      geht es um Regeln, Felder und Dateien einer Anwendung um den Editor
+      herum. Dieselben Dateien baut ein einziges Skript aus den Quellen
+      (<a class="xref" href="pieces.html#pieces-build">Abschnitt 22.2, „Die Bausteine beschaffen“ im Buch <cite>Benutzerhandbuch</cite></a>), mit den Werkzeugen, die <a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a> nennt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-keeping.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Ein neueres Release, und dazy wieder entfernen</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

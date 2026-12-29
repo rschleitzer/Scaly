@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Der Editor in einer Seite – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-spelling.html" title="Kapitel 8. Rechtschreibung">
+<link rel="next" href="dev-core.html" title="Kapitel 9. Der Kern in einer Seite">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-page.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil III. Der Editor in einer Seite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-spelling.html" title="Kapitel 8. Rechtschreibung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-core.html" title="Kapitel 9. Der Kern in einer Seite"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-page.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-page" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Der Editor in einer Seite</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-core.html"><span class="label">Kapitel 9. </span>Der Kern in einer Seite</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-library"><span class="label">9.1. </span>Eine Bibliothek, kein Programm</a></li>
+<li class="section"><a href="dev-core.html#dev-core-class"><span class="label">9.2. </span>Die Klasse <code class="classname">Core</code></a></li>
+<li class="section"><a href="dev-core.html#dev-core-hold"><span class="label">9.3. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-core.html#dev-core-tests"><span class="label">9.4. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-engine.html"><span class="label">Kapitel 10. </span>Die Satzmaschine</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pieces"><span class="label">10.1. </span>Was dazy von dazzle nimmt</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-description"><span class="label">10.2. </span>Die Seitenbeschreibung, Feld für Feld</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-keeps"><span class="label">10.3. </span>Eine Satzmaschine, die aufbewahrt</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-hold"><span class="label">10.4. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-tests"><span class="label">10.5. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-geometry.html"><span class="label">Kapitel 11. </span>Die Geometrie der Seiten</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-data"><span class="label">11.1. </span>Zeilen, Textläufe, Kanten</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-making"><span class="label">11.2. </span>Wie eine Geometrie entsteht</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-hold"><span class="label">11.3. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-tests"><span class="label">11.4. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editor.html"><span class="label">Kapitel 12. </span>Der Editor ohne Bildschirm</a><ol>
+<li class="section"><a href="dev-editor.html#dev-editor-state"><span class="label">12.1. </span>Was ein Editor aufbewahrt</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-command"><span class="label">12.2. </span>Ein Befehl, vom Kern zu neuen Seiten</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-caret"><span class="label">12.3. </span>Von einer Stelle zur Schreibmarke</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-switches"><span class="label">12.4. </span>Die Schalter der Anwendung</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold"><span class="label">12.5. </span>Was gelten muss: Befehle und Seiten</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold-caret"><span class="label">12.6. </span>Was gelten muss: Stellen und die Schreibmarke</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-clipboard"><span class="label">12.7. </span>Die Zwischenablage</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-tests"><span class="label">12.8. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-view.html"><span class="label">Kapitel 13. </span>Die Ansicht</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-makes"><span class="label">13.1. </span>Was eine Ansicht erzeugt</a></li>
+<li class="section"><a href="dev-view.html#dev-view-run"><span class="label">13.2. </span>Der Zug: <code class="methodname">View.run</code> und <code class="methodname">View.refresh</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-input"><span class="label">13.3. </span>Das Textfeld</a></li>
+<li class="section"><a href="dev-view.html#dev-view-given"><span class="label">13.4. </span>Was eine Ansicht nur auf Verlangen tut</a></li>
+<li class="section"><a href="dev-view.html#dev-view-hold"><span class="label">13.5. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-view.html#dev-view-tests"><span class="label">13.6. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-panels.html"><span class="label">Kapitel 14. </span>Die Bedienfelder</a><ol>
+<li class="section"><a href="dev-panels.html#dev-panels-shape"><span class="label">14.1. </span>Was jedes Bedienfeld ist</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-bars"><span class="label">14.2. </span>Die beiden Leisten</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-path"><span class="label">14.3. </span>Der Pfad, seine Karten und der Katalog</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tree"><span class="label">14.4. </span>Die Struktur</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>Das Menü eines Wortes, Suchen und Ersetzen, die Symbole</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-hold"><span class="label">14.6. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tests"><span class="label">14.7. </span>Die Tests, die die Bedienfelder sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-hints.html"><span class="label">Kapitel 15. </span>Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Datensatz</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>Was aus einer Rolle gemacht wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>Wie das Stylesheet erzeugt wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>Was gelten muss: die Hinweise</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-hold"><span class="label">15.5. </span>Was gelten muss: das erzeugte Stylesheet</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-tests"><span class="label">15.6. </span>Die Tests, die die beiden Module sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-index.html"><span class="label">Kapitel 16. </span>Das Stichwortverzeichnis eines Buches</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-parts"><span class="label">16.1. </span>Drei Module, ein Skript und die Stylesheets</a></li>
+<li class="section"><a href="dev-index.html#dev-index-data"><span class="label">16.2. </span>Ein Stichwort, ein Teil, eine Zeile</a></li>
+<li class="section"><a href="dev-index.html#dev-index-terms"><span class="label">16.3. </span>Stichwörter, gelesen, angelegt und geändert</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk"><span class="label">16.4. </span>Wo es sonst noch steht</a></li>
+<li class="section"><a href="dev-index.html#dev-index-panel"><span class="label">16.5. </span>Das Bedienfeld und die Karte</a></li>
+<li class="section"><a href="dev-index.html#dev-index-hold"><span class="label">16.6. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-index.html#dev-index-tests"><span class="label">16.7. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-sheet.html"><span class="label">Kapitel 17. </span>Das Stylesheet neben seinen Seiten</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-modules"><span class="label">17.1. </span>Fünf Module und ein Server</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface"><span class="label">17.2. </span>Die Textfläche: ein Textfeld über seinen Farben</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-folds"><span class="label">17.3. </span>Eingeklappte Zeilen</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-texts"><span class="label">17.4. </span>Die Texte, und was der Server über sie sagt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-coupled"><span class="label">17.5. </span><code class="classname">Coupled</code>: die Texte und das Dokument</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-panel"><span class="label">17.6. </span>Das Bedienfeld</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-key"><span class="label">17.7. </span>Ein Tastendruck im Stylesheet, bis zu neuen Seiten</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold"><span class="label">17.8. </span>Was gelten muss: die Textfläche</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold-texts"><span class="label">17.9. </span>Was gelten muss: die Texte und das Dokument</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-tests"><span class="label">17.10. </span>Die Tests</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-browser"><span class="label">17.11. </span>In einem Browser ausprobieren</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-spelling.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Rechtschreibung</span></a><a rel="next" class="next" href="dev-core.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Der Kern in einer Seite</span></a></nav>
+</footer>
+</body>
+</html>

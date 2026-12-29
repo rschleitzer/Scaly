@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 17. Dasselbe Buch in HTML – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="prev" href="adapting.html" title="Kapitel 16. Ein eigenes Stylesheet">
+<link rel="next" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../html.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-docbook.html">Teil II. DocBook setzen</a></li><li><span aria-current="page">Kapitel 17. Dasselbe Buch in HTML</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="adapting.html" title="Kapitel 16. Ein eigenes Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../html.html">English</a></nav>
+</header>
+<main id="text">
+<section id="html" class="chapter">
+<h1 class="title"><span class="label">Kapitel 17. </span>Dasselbe Buch in HTML</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="html.html#html-command"><span class="label">17.1. </span>Ein einziger Befehl</a></li>
+<li class="section"><a href="html.html#html-pages"><span class="label">17.2. </span>Was eine Seite ist</a><ol>
+<li class="section"><a href="html.html#html-where"><span class="label">17.2.1. </span>Wohin die Seiten kommen und wo die Bilder liegen</a></li>
+<li class="section"><a href="html.html#html-names"><span class="label">17.2.2. </span>Wie die Seiten heißen</a></li>
+<li class="section"><a href="html.html#html-set"><span class="label">17.2.3. </span>Eine Reihe von Büchern</a></li>
+<li class="section"><a href="html.html#html-two"><span class="label">17.2.4. </span>Zwei Bücher in einem Verzeichnis</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-around"><span class="label">17.3. </span>Was um den Text herum steht</a></li>
+<li class="section"><a href="html.html#html-elements"><span class="label">17.4. </span>Was aus einem Element wird</a><ol>
+<li class="section"><a href="html.html#html-long-names"><span class="label">17.4.1. </span>Wo ein langer Name seine Zeile beendet</a></li>
+<li class="section"><a href="html.html#html-colours"><span class="label">17.4.2. </span>Die Wörter eines Listings in Farben</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-look"><span class="label">17.5. </span>Das Aussehen, hell und dunkel</a></li>
+<li class="section"><a href="html.html#html-index"><span class="label">17.6. </span>Das Stichwortverzeichnis und die Suche</a><ol>
+<li class="section"><a href="html.html#html-search"><span class="label">17.6.1. </span>Das Feld auf jeder Seite</a></li>
+<li class="section"><a href="html.html#html-search-set"><span class="label">17.6.2. </span>Die Suche in einer Reihe von Büchern</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-own"><span class="label">17.7. </span>Ein eigenes Stylesheet und eine eigene Stilvorlage</a><ol>
+<li class="section"><a href="html.html#html-places"><span class="label">17.7.1. </span>Stellen für Eigenes</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-param"><span class="label">17.8. </span>Die Parameter von HTML</a><ol>
+<li class="section"><a href="html.html#html-param-pages"><span class="label">17.8.1. </span>Seiten</a></li>
+<li class="section"><a href="html.html#html-param-what-a-page-has-around-its-text"><span class="label">17.8.2. </span>Was eine Seite um ihren Text herum hat</a></li>
+<li class="section"><a href="html.html#html-param-the-same-pages-in-other-languages"><span class="label">17.8.3. </span>Dieselben Seiten in anderen Sprachen</a></li>
+<li class="section"><a href="html.html#html-param-places-for-what-is-one-s-own"><span class="label">17.8.4. </span>Stellen für Eigenes</a></li>
+<li class="section"><a href="html.html#html-param-the-look"><span class="label">17.8.5. </span>Das Aussehen</a></li>
+<li class="section"><a href="html.html#html-param-the-index-and-the-search"><span class="label">17.8.6. </span>Das Stichwortverzeichnis und die Suche</a></li>
+<li class="section"><a href="html.html#html-param-mathematics"><span class="label">17.8.7. </span>Mathematik</a></li>
+<li class="section"><a href="html.html#html-read"><span class="label">17.8.8. </span>Was HTML von den anderen Parametern liest</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-not"><span class="label">17.9. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para"><span id="html-indexterm-1" class="indexterm"></span><span id="html-indexterm-2" class="indexterm"></span>Die Stylesheets der Ausstattung machen aus einem DocBook-Dokument
+    zweierlei. <code class="filename">dazy.dsl</code> erzeugt die Seiten, von
+    denen dieses Buch bisher gehandelt hat: die, die bearbeitet und
+    gedruckt werden. <code class="filename">html.dsl</code>, daneben in derselben
+    Kopie, erzeugt HTML-Seiten: eine Website desselben Buchs, die in
+    einem Browser gelesen wird, von einer Platte oder von einem Server.
+    Dieses Kapitel sagt, wie aus einem Buch mit einem einzigen Befehl
+    eine solche Website wird, was die Seiten sind und wie sie heißen,
+    wohin die Bilder kommen, was um ihren Text herum steht, wie ein
+    langer Name und ein Listing dort gesetzt werden, wie die Seiten
+    aussehen und wie sich das Aussehen ändern lässt, und was aus dem
+    Stichwortverzeichnis wird: eine Seite und auf jeder Seite ein Feld,
+    das dessen Einträge findet, sobald ihre ersten Buchstaben getippt
+    werden. Aus einer Reihe von Büchern wird eine einzige Website, jedes
+    Buch in einem eigenen Verzeichnis, mit einer Suche über alle.</p>
+<p class="para">Die beiden Stylesheets bilden zusammen einen einzigen Bestand. Die
+    Nummern von Kapiteln und Abbildungen, die Beschriftungen, was ein
+    Verweis sagt, was auf einer Titelseite steht, und die Ordnung des
+    Stichwortverzeichnisses werden für beide von denselben Dateien
+    ermittelt, und die Parameter, die dasselbe bedeuten, heißen gleich
+    (<a class="xref" href="html.html#html-read">Abschnitt 17.8.8</a>). Ein Buch, das für den Druck gesetzt
+    und zu einer Website gemacht wird, sagt in beiden Fassungen
+    <span class="quote">„Abbildung 3.2“</span>.</p>
+<p class="para">HTML wird nicht bearbeitet. Die Seite im Editor ist die gedruckte
+    Seite, und die Anwendung hat keine Schaltfläche für eine Website: Die
+    HTML-Seiten werden in einem Terminal von der Satzmaschine erzeugt. Die
+    Ausgaben in diesem Kapitel sind das, was die Beispiele unter
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>16<span class="nb">-h</span>tml</code> bei ihrem letzten Lauf
+    ausgegeben haben. Sie starten die Satzmaschine so, wie eine
+    Kommandozeile es tut, und lesen die Dateien, die sie geschrieben hat;
+    ein Browser ist nicht beteiligt. Eine Zeile, die länger ist, als die
+    Seite breit ist, wird in der nächsten fortgesetzt, weiter
+    eingerückt.</p>
+<section id="html-command" class="section">
+<h2 class="title"><span class="label">17.1. </span>Ein einziger Befehl</h2>
+<p class="para"><span id="html-command-indexterm-1" class="indexterm"></span><span id="html-command-indexterm-2" class="indexterm"></span>Das Buch ist hier das der Gezeitentafeln mit fertigem
+      Stichwortverzeichnis (<a class="xref" href="indexing.html">Kapitel 11</a>); daneben liegt
+      eine Kopie der Ausstattung in <code class="filename">docbook/</code>. Im
+      Verzeichnis des Buchs erzeugt ein einziger Befehl die Website:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  (status 0; the engine said nothing, and wrote nothing to the standard
+      output)
+written: site/dazy-index.js site/dazy-search.js site/dazy.css site/index.html
+    site/reading.html site/tables-chapter-2.html site/tables-index-1.html</pre>
+<p class="para">Auf Ihrer eigenen Kommandozeile teilen Sie der Satzmaschine mit,
+      wie die Dateien kodiert sind, genauso wie für ein PDF:</p>
+<pre class="programlisting">
+<code class="language-sh">SP_ENCODING=utf-<span class="n">8</span> dazzle -t sgml-html -V <span class="s">'(define %html-dir% "site")'</span> \
+    -d docbook/dsssl/html.dsl docbook/xml.dcl tides.xml</code></pre>
+<p class="para">Auf die Standardausgabe wird nichts geschrieben, und eine
+      Satzmaschine, die nichts meldet, hat die Website erzeugt: hier vier
+      Seiten, die Stilvorlage, die ihnen ihr Aussehen gibt, und zwei
+      Skripte für die Suche. Öffnen Sie
+      <code class="filename">site<span class="nb">/i</span>ndex.html</code> in einem Browser. Mehr braucht
+      es nicht, keinen Server und kein Netz.</p>
+<p class="para">Der Befehl nennt mit <code class="option"><span class="nb">-V</span></code> ein Verzeichnis für die
+      Seiten, so wie ein Parameter für einen Lauf der gedruckten Seiten
+      angegeben wird (<a class="xref" href="parameters.html#parameters-once">Abschnitt 15.2.1</a>). Die Satzmaschine legt dieses
+      Verzeichnis unter demjenigen an, in dem sie gestartet wird. Ein
+      Buch, aus dem mehr als einmal eine Website gemacht wird, nennt sein
+      Verzeichnis stattdessen in einem eigenen Stylesheet (<a class="xref" href="html.html#html-own">Abschnitt 17.7</a>).</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Die Ausgabe wird mit <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> verlangt;
+        diese Option kennt ein dazzle vom 25. Dezember 2026 oder ein
+        neueres. Eine ältere Satzmaschine hat keine solche Ausgabe. Ihr
+        <code class="option"><span class="nb">-t s</span>gml</code> schreibt dieselben Seiten mit einem
+        Fehler: Jeder Absatz, der in der Datei auf einer eigenen Zeile
+        beginnt, bekommt an seinem Anfang ein Zeichen, das dort nicht
+        hingehört.</p>
+</aside>
+</section>
+<section id="html-pages" class="section">
+<h2 class="title"><span class="label">17.2. </span>Was eine Seite ist</h2>
+<p class="para"><span id="html-pages-indexterm-1" class="indexterm"></span>Ein Buch besteht aus seiner ersten Seite – mit dem Titel, dem, was auf
+      der Rückseite einer gedruckten Titelseite steht, und dem
+      Inhaltsverzeichnis – und dann aus je einer Seite für jeden Teil,
+      jedes Kapitel, jeden Anhang, jedes Vorwort, Glossar,
+      Literaturverzeichnis und Stichwortverzeichnis. Ein Artikel ist eine
+      einzige Seite. Eine Reihe von Büchern besteht aus einer ersten
+      Seite, die ihre Bücher nennt, und aus den Seiten der Bücher
+      (<a class="xref" href="html.html#html-set">Abschnitt 17.2.3</a>). Die Seiten eines Buchs
+      liegen in einem Verzeichnis.</p>
+<p class="para">Parameter teilen ein Dokument anders auf und benennen seine
+      Seiten anders. Jeder wird hier für einen Lauf angegeben, hinter
+      dem Parameter, der das Verzeichnis nennt:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-one-page% #t)' -d docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-section-page-depth% 1)' -d docbook/dsssl/html.dsl docbook/xml.dcl
+    tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/low.html site/reading-section-2.html
+      site/reading.html site/tables-chapter-2.html site/tables-index-1.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-root-name% "contents")' -V '(define %html-ext% ".htm")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/contents.htm site/dazy-index.js site/dazy-search.js
+      site/dazy.css site/reading.htm site/tables-chapter-2.htm
+      site/tables-index-1.htm
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-search% #f)' -d docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/dazy.css site/index.html site/reading.html
+      site/tables-chapter-2.html site/tables-index-1.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-css-file% #f)' -V '(define %html-search% #f)' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/index.html site/reading.html site/tables-chapter-2.html
+      site/tables-index-1.html</pre>
+<p class="para"><code class="code">%html<span class="nb">-o</span>ne<span class="nb">-p</span>age%</code> macht aus dem Dokument, was immer
+      es ist, eine einzige Seite. <code class="code">%html<span class="nb">-s</span>ection-<wbr>page-<wbr>depth%</code>
+      gibt Abschnitten eigene Seiten: 1 für die Abschnitte eines
+      Kapitels, 2 auch für deren Abschnitte.
+      <code class="code">%html<span class="nb">-r</span>oot<span class="nb">-n</span>ame%</code> und <code class="code">%html<span class="nb">-e</span>xt%</code> benennen
+      die erste Seite und legen fest, worauf der Name einer Datei endet.
+      Die letzten beiden Läufe lassen die Suche weg und dann auch die
+      Stilvorlage: Übrig bleibt der Text und sonst nichts.</p>
+<p class="para">Ein Kapitel, dessen Abschnitte eigene Seiten haben, besteht aus
+      einer Überschrift und einer Liste seiner Abschnitte, und ein Leser, der
+      wegen des Kapitels gekommen ist, muss weitergehen, bevor er etwas
+      zu lesen bekommt. <code class="code">%html<span class="nb">-f</span>irst-<wbr>section-<wbr>stays%</code> lässt den
+      ersten Abschnitt eines Kapitels auf der Seite des Kapitels. Und
+      <code class="code">%html<span class="nb">-s</span>mall-<wbr>names%</code> schreibt die Namen der Dateien in
+      Kleinbuchstaben, wie auch immer die IDs geschrieben sind, aus denen
+      sie gebildet werden: Manche Server unterscheiden
+      <code class="filename">Start.html</code> von
+      <code class="filename">start.html</code>, und manche Dateisysteme tun es
+      nicht. Die Stellen in einer Seite heißen weiterhin wie die IDs, so
+      wie diese geschrieben sind.</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-section-page-depth% 1)' -V '(define %html-first-section-stays% #t)'
+    -d docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/reading-section-2.html site/reading.html
+      site/tables-chapter-2.html site/tables-index-1.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-root-name% "Start")' -V '(define %html-small-names% #t)' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/reading.html site/start.html site/tables-chapter-2.html
+      site/tables-index-1.html</pre>
+<section id="html-where" class="section">
+<h3 class="title"><span class="label">17.2.1. </span>Wohin die Seiten kommen und wo die Bilder liegen</h3>
+<p class="para">Ohne <code class="code">%html<span class="nb">-d</span>ir%</code> werden die Seiten dorthin
+        geschrieben, wo die Satzmaschine gestartet wird: neben das Buch
+        oder in ein Verzeichnis, das Sie angelegt haben und in das Sie
+        gewechselt sind.</p>
+<pre class="screen">
+$ dazzle -t sgml-html -d docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: dazy-index.js dazy-search.js dazy.css index.html reading.html
+      tables-chapter-2.html tables-index-1.html
+$ mkdir pages &#38;&#38; cd pages
+$ dazzle -t sgml-html -d ../docbook/dsssl/html.dsl ../docbook/xml.dcl
+    ../tides.xml
+  written: pages/dazy-index.js pages/dazy-search.js pages/dazy.css
+      pages/index.html pages/reading.html pages/tables-chapter-2.html
+      pages/tables-index-1.html</pre>
+<p class="para"><span id="html-where-indexterm-1" class="indexterm"></span>Das Verzeichnis der Seiten enthält alles, was ein Leser braucht.
+        Die Bilder, die Filme und die Töne, die die Seiten zeigen, werden
+        Byte für Byte hineinkopiert, unter den Pfaden, unter denen das
+        Dokument sie nennt: Verweist eine Abbildung auf
+        <code class="filename">fig<span class="nb">/p</span>lan.svg</code>, liegt die Datei dann als
+        <code class="filename">site<span class="nb">/f</span>ig/<wbr>plan.svg</code> da. So lässt sich das
+        Verzeichnis verschieben, packen und verschicken, wie es ist, und
+        nichts darin führt aus ihm hinaus. Der Hafenführer hat eine
+        Abbildung, die das neben ihm liegende
+        <code class="filename">plan.svg</code> nennt (<a class="xref" href="parameters.html#parameters-guide">Abschnitt 15.1</a>):</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl guide.xml
+  the engine said nothing
+  site/tides.html names the picture "plan.svg": that is site/plan.svg of the
+      book's directory
+  written there, 340 bytes, the bytes of plan.svg
+  in the directory of the pages: dazy-index.js dazy-search.js dazy.css
+      index.html plan.svg tides.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-media-dir% "media")' -d docbook/dsssl/html.dsl docbook/xml.dcl
+    guide.xml
+  the engine said nothing
+  site/tides.html names the picture "media/plan.svg": that is
+      site/media/plan.svg of the book's directory
+  written there, 340 bytes, the bytes of plan.svg
+  in the directory of the pages: dazy-index.js dazy-search.js dazy.css
+      index.html media/plan.svg tides.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-copy-media% #f)' -d docbook/dsssl/html.dsl docbook/xml.dcl guide.xml
+  the engine said nothing
+  site/tides.html names the picture "../plan.svg": that is plan.svg of the
+      book's directory
+  where the picture lies; nothing was copied
+  in the directory of the pages: dazy-index.js dazy-search.js dazy.css
+      index.html tides.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl guide.xml
+  the engine said: dazzle:E: cannot copy file "plan.svg" (No such file or
+      directory)
+  site/tides.html names the picture "plan.svg": that is site/plan.svg of the
+      book's directory
+  where nothing lies
+  in the directory of the pages: dazy-index.js dazy-search.js dazy.css
+      index.html tides.html</pre>
+<p class="para">Der zweite Lauf gibt dem, was kopiert wird, ein eigenes
+        Verzeichnis unter dem der Seiten
+        (<code class="code">%html<span class="nb">-m</span>edia<span class="nb">-d</span>ir%</code>). Der dritte kopiert nichts
+        (<code class="code">%html<span class="nb">-c</span>opy-<wbr>media%</code> <code class="code">#f</code>): Eine Seite
+        verweist für ein Bild dann dorthin, wo das Dokument es hat, und
+        die Stylesheets stellen den Weg zurück aus dem Verzeichnis der
+        Seiten vor die Adresse des Bildes. Der letzte Lauf setzt das Buch
+        ohne sein Bild.
+        Die Satzmaschine meldet die Datei, die sie nicht kopieren konnte,
+        und schreibt die Seiten trotzdem.</p>
+<p class="para">Ein Bild wird von dort gelesen, wo das
+        <em class="emphasis">Dokument</em> liegt. Starten Sie die Satzmaschine
+        also dort und nennen Sie das Verzeichnis der Seiten mit
+        <code class="code">%html<span class="nb">-d</span>ir%</code>, wie es jeder Befehl dieses Kapitels tut.
+        Eine Website, deren Bilder ganz woanders liegen, auf einem
+        anderen Server, gibt mit <code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code> an, wo
+        sie zu finden sind; dann wird nichts kopiert. Ein Bild, das
+        das Dokument mit einer eigenen Adresse nennt
+        (<code class="literal">https:</code>), bleibt, wo es ist. Der Text
+        des <code class="code">textobject</code> eines Bildes oder sein
+        <code class="code">alt</code> wird in der Seite zum <code class="code">alt</code> des
+        Bildes.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Die Stylesheets verlangen von der Satzmaschine eine Kopie,
+          und ein dazzle, das neben die Seiten, die es schreibt, eine
+          Datei legen kann, legt diese Kopie an. Mit einer älteren
+          Satzmaschine wird nichts kopiert und nichts gemeldet: Die
+          Seiten verweisen für ein Bild dorthin, wo das Dokument es hat,
+          wie im dritten Lauf.</p>
+</aside>
+</section>
+<section id="html-names" class="section">
+<h3 class="title"><span class="label">17.2.2. </span>Wie die Seiten heißen</h3>
+<p class="para">Eine Seite heißt nach der <code class="code">xml:id</code> ihres Elements:
+        Das Kapitel <code class="code">reading</code> ist
+        <code class="filename">reading.html</code>. Ein Element ohne ID heißt nach
+        dem nächsten Element um es herum, das eine hat, und nach seiner
+        Stelle darunter: Das zweite Kapitel des Buchs
+        <code class="code">tables</code> hat keine ID, und seine Seite heißt
+        <code class="filename">tables-<wbr>chapter-<wbr>2.html</code>, und der zweite
+        Abschnitt von <code class="code">reading</code> ist auf seiner Seite die
+        Stelle <code class="literal">reading-<wbr>section<span class="nb">-2</span></code>:</p>
+<pre class="screen">
+the heading of the chapter:
+  &#60;h1 class="title"&#62;&#60;span class="label"&#62;Chapter 1. &#60;/span&#62;Reading a Table&#60;/h1&#62;
+a section without an ID:
+  &#60;section id="reading-section-2" class="section"&#62;
+  &#60;h2 class="title"&#62;&#60;span class="label"&#62;1.2. &#60;/span&#62;Other Ports&#60;/h2&#62;</pre>
+<p class="para">Ein solcher Name bleibt, wie er ist, während sich der Text
+        anderswo ändert. Nur was <em class="emphasis">innerhalb desselben
+        Elements</em> davor hinzukommt oder wegfällt, ändert ihn:
+        Ein drittes Kapitel, das vor das zweite gestellt wird, macht
+        das zweite zu <code class="filename">tables-<wbr>chapter-<wbr>3.html</code>, und ein
+        Link auf dieses Kapitel, den jemand aufbewahrt hat, führt zu
+        einem anderen. Geben Sie deshalb jedem Kapitel und jedem Anhang
+        eines Buchs, das Sie veröffentlichen, eine ID und ebenso jedem
+        Abschnitt, auf den andere verlinken werden. Die Namen der Seiten
+        sind dann Ihre und bleiben.</p>
+<p class="para">Die erste Seite ist <code class="filename">index.html</code>
+        (<code class="code">%html<span class="nb">-r</span>oot<span class="nb">-n</span>ame%</code>, <code class="code">%html<span class="nb">-e</span>xt%</code>; soll ihr
+        Name anders enden als die Namen der Seiten neben ihr:
+        <code class="code">%html<span class="nb">-r</span>oot<span class="nb">-e</span>xt%</code>). Hat ein Element genau diesen Namen
+        als ID, wie das Stichwortverzeichnis dieses Buchs, wird sein
+        eigener Name dahintergestellt:
+        <code class="filename">index-<wbr>index.html</code>. Stichwörter und Fußnoten
+        werden im ganzen Element mit der ID fortlaufend gezählt:
+        <code class="literal">reading-<wbr>indexterm<span class="nb">-4</span></code>. Jede Adresse, die eine
+        Seite nennt, ist von dort aus angegeben, wo die Seite liegt, nie
+        von der Wurzel eines Servers aus; so lässt sich das Verzeichnis
+        von einer Platte lesen und unter jedem Pfad eines Servers:</p>
+<pre class="screen">
+addresses the pages say: 75, all of them from where the page lies; that lead
+    nowhere: none</pre>
+</section>
+<section id="html-set" class="section">
+<h3 class="title"><span class="label">17.2.3. </span>Eine Reihe von Büchern</h3>
+<p class="para"><span id="html-set-indexterm-1" class="indexterm"></span>Eine Reihe von Büchern ist eine einzige Website. Jedes Buch hat
+        ein eigenes Verzeichnis unter dem der Reihe, benannt, wie seine
+        erste Seite heißen würde; darin liegt die erste Seite des Buchs
+        als <code class="filename">index.html</code> und daneben seine Kapitel.
+        Die erste Seite der Reihe, die Stilvorlage, die Skripte und die
+        Bilder liegen über den Büchern, ein einziges Mal. Jede Adresse
+        enthält den Weg dazwischen: Eine Seite eines Buchs nennt die
+        Stilvorlage ein Verzeichnis höher, und ein Link in ein anderes
+        Buch geht hinauf und wieder hinunter. Dies ist eine Reihe aus
+        zwei kleinen Büchern, <cite class="citetitle">Tide Tables</cite> und
+        <cite class="citetitle">Lights and Marks</cite>:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl coast.xml
+written: site/dazy-index.js site/dazy-search.js site/dazy.css site/index.html
+    site/lights/index.html site/lights/leading.html
+    site/lights/lights-chapter-2.html site/tides/index.html
+    site/tides/reading.html
+site/tides/reading.html:
+  it stands in: The Coast &#62; Tide Tables &#62; Chapter 1. Reading a Table
+  the style sheet ../dazy.css | the script ../dazy-search.js | the file of the
+      search ../dazy-index.js | its book: number 0 of the set
+  before it index.html | above it index.html | behind it ../lights/index.html
+      | the first ../index.html
+  olink: "Chapter 1, “Leading Lights” in Lights and Marks" -&#62;
+      ../lights/leading.html
+  olink: "the other book" -&#62; ../lights/index.html
+  xref: "Chapter 1, “Leading Lights” in Lights and Marks" -&#62;
+      ../lights/leading.html
+  olink: "charts: leading", no link</pre>
+<p class="para"><span id="html-set-indexterm-2" class="indexterm"></span>Die letzten vier Zeilen sind die Verweise eines einzigen
+        Absatzes. Ein <code class="code">olink</code> führt in ein anderes Buch
+        derselben Reihe: Sein <code class="code">targetdoc</code> ist die ID des Buchs
+        und sein <code class="code">targetptr</code> die ID der Stelle darin. Es sagt
+        seinen eigenen Text oder, wenn es keinen hat, was ein Verweis auf
+        die Stelle sagt; mit <code class="code">targetdoc</code> allein führt es zum
+        Buch. Ein <code class="code">xref</code> über die Bücher hinweg tut dasselbe,
+        denn die Reihe ist ein Dokument. <span id="html-set-indexterm-3" class="indexterm"></span>Der Text eines solchen Verweises nennt
+        das Buch: Hinter der Nummer der Stelle steht ihr Titel und hinter
+        beiden der Titel des Buchs, denn jedes Buch einer Reihe hat sein
+        Kapitel 1, und eine Nummer allein würde in dem Buch
+        nachgeschlagen, das gerade gelesen wird
+        (<code class="code">%xref<span class="nb">-o</span>ther<span class="nb">-b</span>ook%</code>). Nennt ein <code class="code">olink</code> ein
+        Dokument, das kein Buch dieser Reihe ist, so steht im Text, was es
+        nennt, und ein Link ist es nicht: Es gibt keine Liste anderer
+        Dokumente, in der das genannte nachgeschlagen werden könnte. Die
+        gedruckten Seiten
+        halten es mit alldem genauso. Dort kann ein Buch einer Reihe auch
+        für sich gesetzt werden, in eine eigene Datei, und ein Verweis in
+        ein anderes Buch ist dann Text und kein Link (<a class="xref" href="parameters.html#param-a-set-of-books">Abschnitt 15.3.6</a>).</p>
+<p class="para">Mit <code class="code">%html<span class="nb">-b</span>ook<span class="nb">-d</span>irs%</code> <code class="code">#f</code> liegen die
+        Seiten aller Bücher in einem einzigen Verzeichnis, wie früher,
+        als es die Verzeichnisse noch nicht gab:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-book-dirs% #f)' -d docbook/dsssl/html.dsl docbook/xml.dcl coast.xml
+written: site/dazy-index.js site/dazy-search.js site/dazy.css site/index.html
+    site/leading.html site/lights-chapter-2.html site/lights.html
+    site/reading.html site/tides.html</pre>
+<p class="para">Die Teile eines Buchs werden innerhalb ihres Buchs gezählt,
+        wie seine Kapitel: In einer Reihe beginnt jedes Buch bei
+        Teil I.</p>
+</section>
+<section id="html-two" class="section">
+<h3 class="title"><span class="label">17.2.4. </span>Zwei Bücher in einem Verzeichnis</h3>
+<p class="para"><span id="html-two-indexterm-1" class="indexterm"></span>Ein Buch in zwei Sprachen sind zwei Dokumente, und ihre Seiten
+        dürfen nebeneinanderliegen. <code class="code">%html<span class="nb">-n</span>ame-<wbr>suffix%</code> stellt
+        etwas vor die Endung jedes Namens, den ein Lauf schreibt: bei den
+        Seiten, bei der Seite mit dem Stichwortverzeichnis und bei der
+        Datei, die die Suche liest. Das zweite Buch hat dann seine eigenen
+        Seiten, sein eigenes Stichwortverzeichnis und seine eigene Suche neben
+        denen des ersten, und beide teilen sich die Stilvorlage und das
+        Skript. Hier wird das Buch der Gezeitentafeln zweimal in ein
+        Verzeichnis gesetzt, beim zweiten Mal als deutsch
+        ausgewiesen:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/reading.html site/tables-chapter-2.html
+      site/tables-index-1.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-name-suffix% ".de")' -d docbook/dsssl/html.dsl docbook/xml.dcl
+    gezeiten.xml
+  written: site/dazy-index.de.js site/dazy-search.js site/dazy.css
+      site/index.de.html site/reading.de.html site/tables-chapter-2.de.html
+      site/tables-index-1.de.html
+in the directory after both: 12 files; written by both runs, and the same:
+    dazy.css dazy-search.js
+reading.html: "Chapter 1. Reading a Table", lang en
+  before it index.html | behind it tables-chapter-2.html | the first
+      index.html | the index tables-index-1.html
+  the style sheet dazy.css | the script dazy-search.js | the file of the
+      search dazy-index.js
+reading.de.html: "Kapitel 1. Reading a Table", lang de
+  before it index.de.html | behind it tables-chapter-2.de.html | the first
+      index.de.html | the index tables-index-1.de.html
+  the style sheet dazy.css | the script dazy-search.js | the file of the
+      search dazy-index.de.js
+the places in dazy-index.de.js lead to: reading.de.html
+    tables-chapter-2.de.html tables-index-1.de.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define %html-ext%
+    ".htm")' -V '(define %html-root-ext% ".html")' -d docbook/dsssl/html.dsl
+    docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/reading.htm site/tables-chapter-2.htm
+      site/tables-index-1.htm</pre>
+<p class="para">Der letzte Lauf zeigt, was man von einem Namen sonst noch
+        wollen kann: eine erste Seite, die auf
+        <code class="filename">.html</code> endet, wie Server sie suchen, neben
+        Seiten, die anders enden.</p>
+</section>
+</section>
+<section id="html-around" class="section">
+<h2 class="title"><span class="label">17.3. </span>Was um den Text herum steht</h2>
+<p class="para"><span id="html-around-indexterm-1" class="indexterm"></span>Wer ein gedrucktes Buch liest, hat den Kolumnentitel, die
+      Seitenzahl und in der anderen Hand die Dicke der Seiten. Eine Seite
+      einer Website sagt dasselbe auf andere Weise. Über ihrem Text hat
+      jede Seite</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Seiten, in denen sie steht, von der ersten bis hinunter
+          zu ihr selbst, jede ein Link (<code class="code">%html<span class="nb">-t</span>rail%</code>);</p>
+</li>
+<li class="listitem"><p class="para">das Suchfeld (<a class="xref" href="html.html#html-index">Abschnitt 17.6</a>);</p>
+</li>
+<li class="listitem"><p class="para">den Weg zur Seite vor ihr, zu der über ihr und zur
+          nächsten;</p>
+</li>
+<li class="listitem"><p class="para">den Sprachwechsel zur selben Seite in einer anderen Sprache,
+          wenn es das Dokument in einer solchen gibt
+          (<code class="code">%html<span class="nb">-a</span>lternates%</code>);</p>
+</li>
+<li class="listitem"><p class="para">unter ihrer Überschrift das Inhaltsverzeichnis ihrer eigenen
+          Abschnitte (<code class="code">%html<span class="nb">-p</span>age-<wbr>toc-<wbr>depth%</code>), das neben dem
+          Text steht, wenn das Fenster breit ist.</p>
+</li>
+</ul>
+</div>
+<p class="para">Am Fuß jeder Seite stehen die Seiten davor und dahinter noch
+      einmal, mit ihren Titeln (<code class="code">%html<span class="nb">-f</span>oot-<wbr>steps%</code>), und eine
+      eigene Zeile, wenn Sie eine angeben
+      (<code class="code">%html<span class="nb">-f</span>oot<span class="nb">-t</span>ext%</code>). Ein Link ganz oben, auf den nur
+      stößt, wer mit den Tasten durch die Seite geht, überspringt all das
+      und führt zum Text. Die vier Wege stehen auch im Kopf einer Seite,
+      für einen Browser, der sie von sich aus anbietet. Dies ist die
+      Website des Beispiels, Seite für Seite, in der Reihenfolge, in der
+      ein Leser sie durchgeht:</p>
+<pre class="screen">
+the pages, from the first by its "next": 4 of 4
+index.html: "Tide Tables"
+  it stands in: Tide Tables
+  before it - | above it - | behind it reading.html | the first - | the index
+      tables-index-1.html
+  its contents: Chapter 1. Reading a Table -&#62; reading.html | 1.1. Low Water -&#62;
+      reading.html#low | 1.2. Other Ports -&#62; reading.html#reading-section-2 |
+      Chapter 2. The Program -&#62; tables-chapter-2.html | Index -&#62;
+      tables-index-1.html
+reading.html: "Chapter 1. Reading a Table – Tide Tables"
+  it stands in: Tide Tables &#62; Chapter 1. Reading a Table
+  before it index.html | above it index.html | behind it tables-chapter-2.html
+      | the first index.html | the index tables-index-1.html
+  on this page: 1.1. Low Water -&#62; reading.html#low | 1.2. Other Ports -&#62;
+      reading.html#reading-section-2
+tables-chapter-2.html: "Chapter 2. The Program – Tide Tables"
+  it stands in: Tide Tables &#62; Chapter 2. The Program
+  before it reading.html | above it index.html | behind it tables-index-1.html
+      | the first index.html | the index tables-index-1.html
+tables-index-1.html: "Index – Tide Tables"
+  it stands in: Tide Tables &#62; Index
+  before it tables-chapter-2.html | above it index.html | behind it - | the
+      first index.html | the index -</pre>
+<p class="para"><span id="html-around-indexterm-2" class="indexterm"></span>Ein Buch, das es in zwei Sprachen gibt, hat in beiden dieselben
+      IDs; also hat eine Seite in beiden denselben Namen, und jede Seite
+      kann zu sich selbst in der anderen Sprache führen. Sie geben an, wo
+      die andere Sprache liegt: für jede Sprache, was dort vor dem Namen
+      einer Seite steht und welche Seiten es dort gibt –
+      <code class="code">(list (list "de" "de<span class="nb">/"</span> #t))</code>, wenn es dort alle gibt.
+      Der Sprachwechsel steht hinter dem Weg zu den Seiten ringsum und
+      nennt die Sprache bei ihrem eigenen Namen,
+      <span class="quote">„Deutsch“</span> auf einer englischen Seite; eine Seite, die
+      es in der anderen Sprache nicht gibt, hat keinen. Welche Seiten ein
+      Dokument hat, gibt das Dokument selbst an, in einem Lauf, der sonst
+      nichts schreibt (<code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>).</p>
+</section>
+<section id="html-elements" class="section">
+<h2 class="title"><span class="label">17.4. </span>Was aus einem Element wird</h2>
+<p class="para">Aus einem Element des Dokuments wird das HTML-Element, das
+      dasselbe bedeutet: aus einem Abschnitt ein <code class="code">section</code>,
+      aus einer Abbildung ein <code class="code">figure</code> mit seinem
+      <code class="code">figcaption</code>, aus einer Anmerkung ein
+      <code class="code">aside</code>, aus einem Listing <code class="code">pre</code> und
+      <code class="code">code</code>, aus einer Liste <code class="code">ul</code>,
+      <code class="code">ol</code> oder <code class="code">dl</code>, aus einer Tabelle ein
+      <code class="code">table</code> mit <code class="code">caption</code>, <code class="code">thead</code> und
+      <code class="code">tbody</code>; in der Zeile <code class="code">em</code>,
+      <code class="code">strong</code>, <code class="code">code</code>, <code class="code">kbd</code>,
+      <code class="code">var</code>, <code class="code">cite</code>, <code class="code">a</code>. Jedes trägt
+      den Namen seines DocBook-Elements als <code class="code">class</code>, daneben
+      dessen <code class="code">role</code>, und <code class="code">xml:lang</code> als
+      <code class="code">lang</code>. Keine Tabelle dient der Anordnung, und kein
+      Element sagt, wie es aussieht; ausgenommen ist, was das Dokument
+      selbst angibt: die Breite einer Spalte oder eines Bildes, die Ausrichtung
+      einer Zelle, das Zeichen oder die erste Nummer einer Liste. Das
+      Aussehen ist Sache der Stilvorlage (<a class="xref" href="html.html#html-look">Abschnitt 17.5</a>).</p>
+<p class="para">Manches hat eine Seite aus Papier und eine HTML-Seite nicht, und
+      das wird anders gelöst:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Fußnoten</dt>
+<dd class="listitem"><p class="para"><span id="html-elements-indexterm-1" class="indexterm"></span>Eine Fußnote wird mit ihrer Nummer aufgerufen und steht am
+            Ende ihrer Seite, und Aufruf und Fußnote führen zueinander.
+            Die Fußnote einer Tabelle steht unter der Tabelle.</p>
+<pre class="screen">
+the footnote, where it is called:
+  &#60;sup class="footnote-call"&#62;&#60;a id="reading-footnote-1-call"
+      href="reading.html#reading-footnote-1" role="doc-noteref"&#62;1&#60;/a&#62;&#60;/sup&#62;
+and at the end of the page, with a link back to #reading-footnote-1-call:
+  &#60;li id="reading-footnote-1" class="footnote" value="1"&#62;&#60;p
+      class="para"&#62;Heights are measured from chart datum, the level the</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Verweise</dt>
+<dd class="listitem"><p class="para">Ein Verweis sagt, was er im Druck sagt, die Beschriftung
+            und den Titel, und ist ein Link. Eine Seitenzahl nennt er
+            nicht: Verlangt eine eigene Vorlage eine Seitenzahl, bleibt
+            deren Stelle leer. Ein <code class="code">nonterminal</code> einer
+            Grammatik führt zu der Produktion, die sein
+            <code class="code">def</code> nennt, auch im Druck.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Listings und Tabellen</dt>
+<dd class="listitem"><p class="para">Ein Listing mit nummerierten Zeilen oder mit den Marken
+            von Callouts hat die Nummern oder Marken in einer Spalte
+            neben sich, außerhalb dessen, was ausgewählt und kopiert
+            wird. Eine zu lange Zeile
+            wird nicht umbrochen: Das Listing scrollt in einem eigenen
+            Kasten, und ebenso eine Tabelle, die breiter ist als der
+            Text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Mathematik</dt>
+<dd class="listitem"><p class="para">MathML wird als MathML in die Seite geschrieben, und
+            Browser setzen es (<code class="code">%html<span class="nb">-m</span>athml%</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Schalter für das, was ein Dokument für die enthält, die es
+      schreiben – <code class="code">%show<span class="nb">-c</span>omments%</code>,
+      <code class="code">%show<span class="nb">-a</span>nnotations%</code> und
+      <code class="code">%show<span class="nb">-i</span>ndexterms%</code> –, bedeuten in HTML dasselbe wie auf
+      Papier (<a class="xref" href="parameters.html#parameters-shown">Abschnitt 15.4</a>).</p>
+<section id="html-long-names" class="section">
+<h3 class="title"><span class="label">17.4.1. </span>Wo ein langer Name seine Zeile beendet</h3>
+<p class="para"><span id="html-long-names-indexterm-1" class="indexterm"></span>Auf der gedruckten Seite beendet ein langer Name seine Zeile an
+        einer seiner natürlichen Stellen: hinter einem Bindestrich, einem
+        Unterstrich, einem Schrägstrich oder einem Doppelpunkt und vor
+        einem Punkt, mit je fünf Buchstaben davor und dahinter (<a class="xref" href="parameters.html#param-type">Abschnitt 15.3.2</a>). Ein Browser macht es anders. Er beendet
+        eine Zeile hinter jedem Bindestrich und sonst nirgends in einem
+        Namen; so wird <code class="literal">line<span class="nb">-h</span>eight</code> umbrochen und ein
+        Pfad aus vier Verzeichnissen nicht. Die Seiten geben die Stellen
+        deshalb selbst an, nach denselben Parametern wie die gedruckte
+        Seite: Wo eine Zeile enden darf, steht ein <code class="code">wbr</code>, und
+        ein Bindestrich oder ein Schrägstrich, der keine solche Stelle
+        ist, wird mit dem Buchstaben dahinter zusammengehalten. Im
+        Beispiel markiert ein senkrechter Strich eine Stelle, und eckige
+        Klammern zeigen, was zusammengehalten wird:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl names.xml
+    docbook/|dsssl/|html-|verbatim.dsl
+    %html[-s]earch-|titles-|shown%
+    attribute-|string
+    line[-h]eight
+    book.xml
+    [-t]
+    [--f]onts
+    0.2.38
+    https:[//]|example|.org/|books/|tides
+    [-t p]df
+    dazzl[e -t s]gml[-h]tml
+  what a reader copies of each is the name: true
+  the listing has nothing put in: true</pre>
+<p class="para">Ein kurzer Name bleibt ganz, und ebenso eine Option: Die
+        beiden Bindestriche von <code class="option"><span class="nb">--f</span>onts</code> werden mit dem
+        ersten Buchstaben zusammengehalten. Eine Option bleibt mit ihrem
+        Argument in einer Zeile, denn am Leerzeichen zwischen beiden darf
+        keine Zeile enden (<code class="code">%name<span class="nb">-k</span>eep-<wbr>blanks%</code>), und ein
+        Befehl behält seine erste Option bei sich. In einen Namen wird
+        nichts eingeschoben. Was ein Leser auf einer Seite auswählt und
+        kopiert, ist der Name, Zeichen für Zeichen, und ein Listing hat
+        überhaupt keine solchen Stellen.</p>
+<p class="para">Die Parameter bedeuten dasselbe wie im Druck. Je drei
+        Buchstaben davor und dahinter ergeben mehr Stellen; ist kein
+        Zeichen angegeben, vor dem eine Zeile enden darf, fallen die
+        Stellen an den Punkten weg; und ohne <code class="code">%name<span class="nb">-w</span>rap%</code>
+        bleibt ein Name dem Browser überlassen:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %name-wrap-min% 3)' -d docbook/dsssl/html.dsl docbook/xml.dcl names.xml
+    docbook/|dsssl/|html-|verbatim|.dsl
+    %html-|search-|titles-|shown%
+    attribute-|string
+    line-|height
+    book|.xml
+    [-t]
+    [--f]onts
+    0.2.38
+    https:[//]|example|.org/|books/|tides
+    [-t p]df
+    dazzl[e -t s]gml-|html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %name-wrap-before% "")' -d docbook/dsssl/html.dsl docbook/xml.dcl
+    names.xml
+    docbook/|dsssl/|html-|verbatim.dsl
+    %html[-s]earch-|titles-|shown%
+    attribute-|string
+    line[-h]eight
+    book.xml
+    [-t]
+    [--f]onts
+    0.2.38
+    https:[//]|example.org/|books/|tides
+    [-t p]df
+    dazzl[e -t s]gml[-h]tml
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define %name-wrap%
+    #f)' -V '(define %name-keep-blanks% #f)' -d docbook/dsssl/html.dsl
+    docbook/xml.dcl names.xml
+    docbook/dsssl/html-verbatim.dsl
+    %html-search-titles-shown%
+    attribute-string
+    line-height
+    book.xml
+    -t
+    --fonts
+    0.2.38
+    https://example.org/books/tides
+    -t pdf
+    dazzle -t sgml-html</pre>
+<p class="para">Die Titel, die Zeilen des Inhaltsverzeichnisses und des
+        Stichwortverzeichnisses und das, was das Suchfeld zeigt, haben
+        dieselben Stellen. Zweierlei lässt sich einem Browser nicht
+        sagen. Ein Name, der immer noch breiter ist als seine Zeile, in
+        einer schmalen Zelle einer Tabelle, wird dort umbrochen, wo die
+        Zeile endet, ohne das Zeichen, das die gedruckte Seite dort
+        setzt. Und für den Browser sind alle Stellen gleich: Er versucht
+        nicht zuerst die mit mehr Buchstaben.</p>
+</section>
+<section id="html-colours" class="section">
+<h3 class="title"><span class="label">17.4.2. </span>Die Wörter eines Listings in Farben</h3>
+<p class="para"><span id="html-colours-indexterm-1" class="indexterm"></span>Ein Listing, das seine Sprache nennt, hat seine Wörter in
+        Farben: Kommentare, Zeichenketten, Schlüsselwörter, Zahlen und in
+        einer Markup-Sprache Tags, Attribute und Referenzen, dazu das, was
+        eine Deklaration oder eine Verarbeitungsanweisung eröffnet, und
+        das, was darin steht: die Pseudoattribute einer Anweisung, die
+        Zeichenketten einer Deklaration. Die Sprache ist das Attribut
+        <code class="code">language</code> des Listings. Jedes Listing dieses Buchs
+        nennt seine Sprache; als Website gesetzt, zeigt das Buch sie
+        deshalb alle:
+        das DSSSL der Stylesheets, Dokumente und Dokumenttypen, die
+        Hinweise, JavaScript, JSON.
+        Die Stylesheets kennen DSSSL und seine Verwandten, XML und seine
+        Verwandten, die Shell, Python, JavaScript, JSON, C und die
+        Sprachen, die wie C geschrieben werden, Scaly, SQL, CSS und TeX.
+        Jedes Stück ist ein <code class="code">span</code> mit einer Klasse aus einem
+        Buchstaben, und <code class="filename">dazy.css</code> hat für jede eine
+        Farbe, einmal für hell und einmal für dunkel:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl listings.xml
+  &#60;code class="language-dsssl"&#62;: 9 pieces in colours:
+      comment ;; A paragraph, in the size of the text. | keyword element |
+          keyword make | attribute font-size:
+      attribute space-before: | number 6pt | keyword if | string "role"
+      string "* "
+  &#60;code class="language-xml"&#62;: 12 pieces in colours:
+      tag tide | attribute port | string "Norddeich" | attribute high
+      string "08:14" | comment &#60;!-- today --&#62; | tag height | attribute unit
+      string "m" | tag height | reference &#38;amp; | tag tide
+  &#60;code&#62;: 0 pieces in colours
+  &#60;code class="language-cobol"&#62;: 0 pieces in colours
+  the text of each listing is the document's, character for character: true
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-code-colors% #f)' -d docbook/dsssl/html.dsl docbook/xml.dcl
+    listings.xml
+  &#60;code class="language-dsssl"&#62;: 0 pieces in colours
+  &#60;code class="language-xml"&#62;: 0 pieces in colours
+  &#60;code&#62;: 0 pieces in colours
+  &#60;code class="language-cobol"&#62;: 0 pieces in colours
+  the text of each listing is the document's, character for character: true</pre>
+<p class="para">Ein Listing ohne Sprache oder in einer, die die Stylesheets
+        nicht kennen, wird gesetzt, wie es ist, und ebenso jedes Listing
+        mit <code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code> <code class="code">#f</code>. Der Text
+        eines Listings wird nie geändert: Ohne die span-Elemente ist er
+        der Text des Dokuments, Zeichen für Zeichen. Gefärbt werden die
+        Wörter für jede Art von Sprache von einer kurzen Leseroutine,
+        die weiß, wo ein Kommentar und eine Zeichenkette enden und
+        welches die Schlüsselwörter sind. Sie ist keine Grammatik der
+        Sprache, und was nur eine Grammatik weiß, hat keine Farbe: der
+        Name einer Funktion dort, wo sie definiert wird, ein Typ.</p>
+<p class="para">Die gedruckte Seite hat keine solchen Farben. Dort bleibt der
+        Text eines Listings der des Dokuments, damit er auf der Seite
+        bearbeitet werden kann, und ein Stylesheet kann keinen Text
+        färben, den es nicht schreibt.</p>
+</section>
+</section>
+<section id="html-look" class="section">
+<h2 class="title"><span class="label">17.5. </span>Das Aussehen, hell und dunkel</h2>
+<p class="para"><span id="html-look-indexterm-1" class="indexterm"></span><span id="html-look-indexterm-2" class="indexterm"></span><span id="html-look-indexterm-3" class="indexterm"></span>Das Aussehen der Seiten steckt in einer einzigen Stilvorlage,
+      <code class="filename">dazy.css</code>, die die Stylesheets neben die Seiten
+      schreiben. (Dieses Kapitel sagt <em class="emphasis">Stylesheet</em> für
+      das DSSSL, das die Seiten erzeugt, und
+      <em class="emphasis">Stilvorlage</em>, mit einem deutschen Wort, für das
+      CSS, das ihnen ihr Aussehen gibt.) Sie setzt eine Textspalte in gut
+      lesbarer Satzbreite, in den Schriften, die das System des Lesers
+      hat. Sie ist hell oder dunkel, je nachdem, wie das System des Lesers
+      eingestellt ist, ohne einen Schalter auf der Seite. Das
+      Inhaltsverzeichnis einer Seite steht neben dem Text, wenn das
+      Fenster breit ist, und sonst unter der Überschrift; auf einem
+      schmalen Bildschirm gibt es eine einzige Spalte. Die Stelle, zu der
+      ein Link geführt hat, ist markiert. Und die Stilvorlage hat Regeln
+      für Papier: Eine aus dem Browser gedruckte Seite hat
+      ihren Text und nicht die Leisten um ihn herum, und die Adresse
+      eines Links ins Web steht hinter dem Link.</p>
+<p class="para">Nichts wird von irgendwoher geholt: keine Schrift, kein Skript
+      einer anderen Website. Eine so erzeugte Website besteht aus den
+      Dateien in ihrem Verzeichnis und liest sich auf einem Rechner ohne
+      Netz genauso.</p>
+<p class="para">Die Farben, die Satzbreite und die Schriften sind Variablen am
+      Anfang von <code class="filename">dazy.css</code>, einmal für hell und
+      einmal für dunkel. Um das Aussehen zu ändern, ändern Sie nicht
+      diese Datei, die der nächste Lauf neu schreibt. Schreiben Sie eine
+      eigene Stilvorlage, die einige der Variablen anders festlegt, und
+      nennen Sie diese Stilvorlage mit <code class="code">%html<span class="nb">-c</span>ss<span class="nb">-m</span>ore%</code>
+      (<a class="xref" href="html.html#html-own">Abschnitt 17.7</a>).</p>
+</section>
+<section id="html-index" class="section">
+<h2 class="title"><span class="label">17.6. </span>Das Stichwortverzeichnis und die Suche</h2>
+<p class="para"><span id="html-index-indexterm-1" class="indexterm"></span>Ein Dokument mit einem <code class="code">index</code> bekommt dafür eine Seite.
+      Sie wird aus den Stichwörtern des Dokuments erzeugt und ist genauso
+      eingeordnet wie das gedruckte Stichwortverzeichnis (<a class="xref" href="indexing.html#indexing-printed">Abschnitt 11.7</a>): eine Zeile von Buchstaben an ihrem
+      Kopf, die Einträge unter ihren Buchstaben und für jede Stelle eines
+      Stichworts der Titel des Abschnitts oder Kapitels, in dem es steht,
+      als Link zum Stichwort selbst. Die Stelle, an der das Stichwort
+      definiert wird, steht zuerst und ist stark hervorgehoben. Ein
+      Bereich führt zu seinem Anfang. Ein <span class="quote">„siehe“</span> führt zu
+      dem Eintrag, den es nennt. Ein Name, den sein Stichwort auszeichnet,
+      wird zu demselben HTML-Element wie im Text. Dies ist das
+      Stichwortverzeichnis der Gezeitentafeln, Zeile für Zeile, mit dem
+      Ziel, zu dem jede Stelle führt:</p>
+<pre class="screen">
+tables-index-1.html, the letters at its head: E H L P T W
+  ebb   [see low water -&#62; #tables-index-1-entry-3]
+  harbour office   [Reading a Table -&#62; reading.html#reading-indexterm-2]
+  low water   [Low Water -&#62; reading.html#ix.low-water]
+  &#60;code class="option"&#62;&#60;span class="nb"&#62;--p&#60;/span&#62;ort&#60;/code&#62; (option)   [The
+      Program -&#62; tables-chapter-2.html#tables-indexterm-12]
+  tide tables   [strong: Reading a Table -&#62; reading.html#reading-indexterm-1 |
+      Other Ports -&#62; reading.html#reading-indexterm-9 | The Program -&#62;
+      tables-chapter-2.html#tables-indexterm-10]
+  tides
+      neap   [Reading a Table -&#62; reading.html#reading-indexterm-4]
+      spring   [Reading a Table -&#62; reading.html#reading-indexterm-3]
+  &#60;code class="command"&#62;tides&#60;/code&#62; (command)   [The Program -&#62;
+      tables-chapter-2.html#tables-indexterm-11]
+  west port   [Other Ports -&#62; reading.html#reading-indexterm-8]
+where the first of them leads, in reading.html:
+  &#60;span id="reading-indexterm-2" class="indexterm"&#62;&#60;/span&#62;harbour office
+prints one for each port. ...</pre>
+<p class="para">Ein Dokument, das Stichwörter, aber kein
+      <code class="code">index</code>-Element hat, hat keine Seite mit einem
+      Stichwortverzeichnis, so wie es kein gedrucktes
+      Stichwortverzeichnis hat. Ein Parameter erzeugt trotzdem eine:
+      <code class="code">%html<span class="nb">-g</span>enerated-<wbr>index%</code> ist der Name der Seite. Sie ist
+      die letzte Seite, jede Seite nennt sie als das
+      Stichwortverzeichnis, und wenn Skripte ausgeschaltet sind, führt das
+      Suchfeld dorthin. Dies ist das Buch der Gezeitentafeln ohne sein
+      <code class="code">index</code>-Element:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+    docbook/dsssl/html.dsl docbook/xml.dcl tides.xml
+written: site/dazy-index.js site/dazy-search.js site/dazy.css site/index.html
+    site/reading.html site/tables-chapter-2.html
+  tables-chapter-2.html: behind it - | the index - | the box without scripts
+      leads to index.html
+$ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define
+    %html-generated-index% "genindex")' -d docbook/dsssl/html.dsl
+    docbook/xml.dcl tides.xml
+written: site/dazy-index.js site/dazy-search.js site/dazy.css
+    site/genindex.html site/index.html site/reading.html
+    site/tables-chapter-2.html
+  tables-chapter-2.html: behind it genindex.html | the index genindex.html |
+      the box without scripts leads to genindex.html
+  genindex.html: "Index – Tide Tables", it stands in: Tide Tables &#62; Index;
+      before it tables-chapter-2.html
+  its letters: E H L P T W; 8 entries, the first: ebb; see low water
+  the file of the search names it:
+      ["genindex.html","genindex.html#genindex-entry-"]</pre>
+<section id="html-search" class="section">
+<h3 class="title"><span class="label">17.6.1. </span>Das Feld auf jeder Seite</h3>
+<p class="para"><span id="html-search-indexterm-1" class="indexterm"></span>Jede Seite hat ein Feld, das dieses Stichwortverzeichnis
+        durchsucht. Die ersten getippten Buchstaben zeigen sofort die
+        passenden Einträge, mit den Zeilen darunter und ihren Stellen.
+        Ein Eintrag, der mit dem Getippten
+        <em class="emphasis">beginnt</em>, kommt zuerst, dann einer, in dem
+        ein Wort damit beginnt, in seinem eigenen Text oder in einer
+        Zeile darunter, dann einer, der es irgendwo enthält; innerhalb
+        jeder dieser Gruppen gilt die Ordnung des
+        Stichwortverzeichnisses. Unter den Einträgen stehen die passenden
+        Titel von Kapiteln und Abschnitten, mit ihren Nummern. Das
+        Beispiel fragt das Skript, was das Feld zeigen würde:</p>
+<pre class="screen">
+dazy-index.js: 8 entries of the index, 4 titles; the script: some five hundred
+    lines, and it asks for no other file: true
+"ti": 4 of the index, 0 of the titles
+    tide tables  (begins with it)   [first: Reading a Table -&#62;
+        reading.html#reading-indexterm-1 | Other Ports -&#62;
+        reading.html#reading-indexterm-9 | The Program -&#62;
+        tables-chapter-2.html#tables-indexterm-10]
+    tides  (begins with it)
+        neap   [Reading a Table -&#62; reading.html#reading-indexterm-4]
+        spring   [Reading a Table -&#62; reading.html#reading-indexterm-3]
+    `tides` (command)  (begins with it)   [The Program -&#62;
+        tables-chapter-2.html#tables-indexterm-11]
+    `--port` (option)  (holds it)   [The Program -&#62;
+        tables-chapter-2.html#tables-indexterm-12]
+"TI": what "ti" finds: true
+"neap": 1 of the index, 0 of the titles
+    tides  (a word begins with it)
+        neap   [Reading a Table -&#62; reading.html#reading-indexterm-4]
+        spring   [Reading a Table -&#62; reading.html#reading-indexterm-3]
+"port": 2 of the index, 1 of the titles
+    `--port` (option)  (begins with it)   [The Program -&#62;
+        tables-chapter-2.html#tables-indexterm-12]
+    west port  (a word begins with it)   [Other Ports -&#62;
+        reading.html#reading-indexterm-8]
+    in titles: 1.2. Other Ports -&#62; reading.html#reading-section-2
+"--p": 1 of the index, 0 of the titles
+    `--port` (option)  (begins with it)   [The Program -&#62;
+        tables-chapter-2.html#tables-indexterm-12]
+"low": 1 of the index, 1 of the titles
+    low water  (begins with it)   [Low Water -&#62; reading.html#ix.low-water]
+    in titles: 1.1. Low Water -&#62; reading.html#low
+"ebb": 1 of the index, 0 of the titles
+    ebb  (begins with it)   [see low water: Low Water -&#62;
+        reading.html#ix.low-water]
+"xyz": 0 of the index, 0 of the titles</pre>
+<p class="para">Das Getippte wird nach denselben Regeln verglichen, nach denen
+        das Stichwortverzeichnis eingeordnet ist. Groß- und Kleinbuchstaben
+        werden nicht unterschieden, ein Buchstabe mit einem diakritischen
+        Zeichen gilt als der einfache Buchstabe, und die Sonderzeichen
+        vor einem Stichwort werden übergangen; so findet
+        <span class="quote">„port“</span> die Option <code class="option"><span class="nb">--p</span>ort</code> als
+        Eintrag, der damit beginnt. Ein Sonderzeichen, das getippt wird,
+        zählt: <span class="quote">„--p“</span> findet die Option und nicht jedes Wort
+        mit einem p. Auch die Wörter neben einem Namen werden durchsucht.
+        Ein Eintrag, der auf einen anderen verweist, zeigt dessen
+        Stellen.</p>
+<p class="para">Die Tasten: <kbd class="keycap">/</kbd> führt von überall auf einer
+        Seite zum Feld, <kbd class="keycap">Pfeil unten</kbd> und
+        <kbd class="keycap">Pfeil oben</kbd> gehen durch das Gezeigte,
+        <kbd class="keycap">Eingabe</kbd> geht zur Stelle, und
+        <kbd class="keycap">Esc</kbd> schließt. Für einen Screenreader ist das
+        Feld eine Liste, aus der gewählt wird, und es sagt, wie viel
+        gefunden wurde.</p>
+<p class="para">Die Einträge stehen in einer Datei, die die Stylesheets neben
+        die Seiten schreiben, <code class="filename">dazy<span class="nb">-i</span>ndex.js</code>; diese
+        Datei wird gelesen, wenn das Feld zum ersten Mal benutzt wird, und
+        nicht vorher. Sie ist ein Skript, das eine einzige Variable belegt; so
+        funktioniert die Suche auch von einer Platte, wo eine Seite ein
+        Skript laden, aber nichts holen darf. Das Skript des Feldes
+        selbst ist <code class="filename">dazy<span class="nb">-s</span>earch.js</code>, rund fünfhundert
+        Zeilen ohne eine Bibliothek. Sind Skripte ausgeschaltet, ist
+        das Feld ein Link zur Seite mit dem Stichwortverzeichnis. Ein
+        Dokument ohne Stichwörter hat das Feld allein für seine Titel.
+        <code class="code">%html<span class="nb">-s</span>earch%</code> und
+        <code class="code">%html<span class="nb">-s</span>earch-<wbr>titles%</code> schalten das Feld und die Titel
+        aus.</p>
+</section>
+<section id="html-search-set" class="section">
+<h3 class="title"><span class="label">17.6.2. </span>Die Suche in einer Reihe von Büchern</h3>
+<p class="para"><span id="html-search-set-indexterm-1" class="indexterm"></span>Eine Reihe hat eine einzige Datei mit Einträgen für alle ihre
+        Bücher, und das Feld auf jeder Seite liest sie. Was es zeigt, ist
+        danach geordnet, wo der Leser ist. Zuerst kommt, wie bei einem
+        einzelnen Buch, was in dem Buch gefunden wurde, das gerade gelesen
+        wird. Dahinter steht unter dem Titel jedes anderen Buchs, was
+        dieses Buch hat: einige Einträge und einige Titel
+        (<code class="code">%html<span class="nb">-s</span>earch-<wbr>other-<wbr>books%</code>, je drei) und eine Zeile,
+        die sagt, wie viele weitere sein Stichwortverzeichnis hat. Der
+        Titel eines Buchs in der Liste führt zum Buch. Auf der ersten
+        Seite der Reihe wird kein Buch gelesen, und alle stehen unter
+        ihren Titeln. Dies ist die Reihe aus zwei Büchern von oben (<a class="xref" href="html.html#html-set">Abschnitt 17.2.3</a>); auf drei Seiten wurde <span class="quote">„high“</span>
+        getippt:</p>
+<pre class="screen">
+dazy-index.js: one file for the set, 4 entries, 5 titles, the books ["Tide
+    Tables","Lights and Marks"] at ["tides/index.html","lights/index.html"];
+    of another book 3 entries and 3 titles at most
+"high" typed on a page of Tide Tables:
+  the book that is read:
+      high water   [Reading a Table -&#62; tides/reading.html#reading-indexterm-1]
+  under "Lights and Marks":
+      high water
+          entering at   [Leading Lights -&#62;
+              lights/leading.html#leading-indexterm-2]
+      in titles: Chapter 2. High Marks -&#62; lights/lights-chapter-2.html
+"high" typed on a page of Lights and Marks:
+  the book that is read:
+      high water
+          entering at   [Leading Lights -&#62;
+              lights/leading.html#leading-indexterm-2]
+      in titles: Chapter 2. High Marks -&#62; lights/lights-chapter-2.html
+  under "Tide Tables":
+      high water   [Reading a Table -&#62; tides/reading.html#reading-indexterm-1]
+"high" typed on the first page of the set:
+  under "Tide Tables":
+      high water   [Reading a Table -&#62; tides/reading.html#reading-indexterm-1]
+  under "Lights and Marks":
+      high water
+          entering at   [Leading Lights -&#62;
+              lights/leading.html#leading-indexterm-2]
+      in titles: Chapter 2. High Marks -&#62; lights/lights-chapter-2.html</pre>
+<p class="para">Ein Eintrag, den beide Bücher haben, wird in jedem mit den
+        Stellen gezeigt, die er dort hat: <span class="quote">„high water“</span> hat
+        in dem einen Buch eine eigene Stelle und im anderen nur eine
+        Zeile unter sich.</p>
+<p class="para"><span id="html-search-set-indexterm-2" class="indexterm"></span>Das Stichwortverzeichnis, zu dem eine Seite führt, ist das
+        ihres eigenen Buchs. Hat ein Buch einer Reihe ein
+        <code class="tag">index</code>, nennt der Kopf jeder seiner Seiten dieses
+        Stichwortverzeichnis (<code class="code">link rel="index"</code>), das Feld
+        ist ohne Skripte ein Link dorthin, und solange nichts getippt ist,
+        bietet es dieses Stichwortverzeichnis an. Ein Buch ohne eigenes
+        Stichwortverzeichnis führt zum <code class="tag">setindex</code> der Reihe und,
+        wenn die Reihe keines hat, zu gar keinem: Das Feld ist dann ein
+        Link zur ersten Seite. Die erste Seite einer Reihe
+        ohne <code class="tag">setindex</code> nennt in ihrem Kopf das
+        Stichwortverzeichnis jedes Buchs, jedes mit dem Titel seines
+        Buchs. Die Bücher von dazy sind so gesetzt: Auf
+        ihren Seiten führt ein Kapitel dieses Handbuchs zum
+        Stichwortverzeichnis dieses Handbuchs.</p>
+</section>
+</section>
+<section id="html-own" class="section">
+<h2 class="title"><span class="label">17.7. </span>Ein eigenes Stylesheet und eine eigene Stilvorlage</h2>
+<p class="para"><span id="html-own-indexterm-1" class="indexterm"></span><span id="html-own-indexterm-2" class="indexterm"></span>Was eine Website auf Dauer anders haben will, steht in einem
+      eigenen Stylesheet über <code class="filename">html.dsl</code>. Es wird
+      geschrieben wie eines über <code class="filename">dazy.dsl</code> (<a class="xref" href="parameters.html#parameters-where">Abschnitt 15.2</a>), mit <code class="literal">html</code> an den
+      drei Stellen, an denen dort <code class="literal">dazy</code> steht. Dies
+      ist <code class="filename">site.dsl</code>, neben dem Buch der
+      Gezeitentafeln:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY html.dsl SYSTEM <span class="s">"docbook/dsssl/html.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use=<span class="s">"html"</span>&#62;
+&#60;style-specification-body&#62;
+
+<span class="c">;; The pages go into site/, and every section has a page of its own.</span>
+(<span class="k">define</span> %html-dir% <span class="s">"site"</span>)
+(<span class="k">define</span> %html-section-page-depth% <span class="n">1</span>)
+
+<span class="c">;; The harbour's colours over the look the pages come with, and a line</span>
+<span class="c">;; at the foot of every page.</span>
+(<span class="k">define</span> %html-css-more% '(<span class="s">"../harbour.css"</span>))
+(<span class="k">define</span> %html-foot-text% <span class="s">"Printed by the harbour office."</span>)
+
+<span class="c">;; Sections without numbers, as in the printed tables.</span>
+(<span class="k">define</span> %section-autolabel% <span class="n">#f</span>)
+
+<span class="c">;; The name of a command as code, not heavy.</span>
+(<span class="k">element</span> command
+  (el <span class="s">"code"</span> (process-children)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id=<span class="s">"html"</span> document=<span class="s">"html.dsl"</span>&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">Es definiert vier Parameter von HTML und einen, den Druck und
+      HTML beide lesen, und es hat eine Regel. Eine Regel für HTML
+      erzeugt HTML-Elemente. Die Stylesheets haben dafür einige
+      Prozeduren, und mit <code class="code">el</code> werden die meisten Regeln
+      geschrieben: Diese Prozedur erzeugt für das Element des Dokuments,
+      das gerade verarbeitet wird, das HTML-Element des angegebenen
+      Namens, mit dem DocBook-Namen des Elements als Klasse und seiner ID
+      als Name einer Stelle. Was hier über
+      <code class="code">command</code> gesagt wird, ersetzt, was
+      <code class="filename">html.dsl</code> darüber sagt.</p>
+<p class="para">Und dies ist <code class="filename">harbour.css</code>, die Stilvorlage,
+      die das Stylesheet nennt:</p>
+<pre class="programlisting">
+<code class="language-css"><span class="c">/* harbour.css: what the pages of the harbour office want otherwise.
+   It is named behind dazy.css by every page, so what it says counts. */</span>
+:root { --link: #<span class="n">0b5a6b</span>; }
+h1, h2, h3 { font-family: Georgia, serif; }
+.page-foot .foot-text { font-style: italic; }</code></pre>
+<p class="para">Das Stylesheet nennt das Verzeichnis der Seiten selbst, der
+      Befehl ist also entsprechend kürzer:</p>
+<pre class="screen">
+$ dazzle -t sgml-html -d site.dsl docbook/xml.dcl tides.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/low.html site/reading-section-2.html
+      site/reading.html site/tables-chapter-2.html site/tables-index-1.html
+the style sheets a page names, in their order: dazy.css, ../harbour.css
+the heading of the section "Low Water":
+  with html.dsl: &#60;h2 class="title"&#62;&#60;span class="label"&#62;1.1. &#60;/span&#62;Low
+      Water&#60;/h2&#62; in reading.html
+  with site.dsl: &#60;h1 class="title"&#62;Low Water&#60;/h1&#62; in low.html
+the contents of the first page: Chapter 1. Reading a Table -&#62; reading.html |
+    Low Water -&#62; low.html | Other Ports -&#62; reading-section-2.html | Chapter 2.
+    The Program -&#62; tables-chapter-2.html | Index -&#62; tables-index-1.html
+the name of the command:
+  with html.dsl: &#60;b class="command"&#62;tides&#60;/b&#62;
+  with site.dsl: &#60;code class="command"&#62;tides&#60;/code&#62;
+at the foot of every page: &#60;p class="foot-text"&#62;Printed by the harbour
+    office.&#60;/p&#62;</pre>
+<p class="para">Jede Seite nennt <code class="filename">harbour.css</code> hinter
+      <code class="filename">dazy.css</code>, sodass gilt, was die eigene
+      Stilvorlage sagt. Deren Adresse wird so geschrieben, wie eine Seite
+      sie nennt: Die Seiten liegen in <code class="filename">site/</code> und
+      die Stilvorlage neben dem Buch, ein Verzeichnis höher. Legen Sie sie in
+      <code class="filename">site/</code> und nennen Sie sie ohne die beiden
+      Punkte, wenn das Verzeichnis der Seiten in sich vollständig sein
+      soll. Mit <code class="code">%html<span class="nb">-c</span>ss<span class="nb">-f</span>ile%</code>
+      <code class="code">#f</code> wird <code class="filename">dazy.css</code> weder
+      geschrieben noch genannt, und die Stilvorlagen von
+      <code class="code">%html<span class="nb">-c</span>ss<span class="nb">-m</span>ore%</code> sind die einzigen.
+      <code class="code">%html<span class="nb">-s</span>cript<span class="nb">-m</span>ore%</code> nennt eigene Skripte auf dieselbe
+      Weise. In einer Reihe von Büchern gilt eine dort angegebene Adresse
+      vom Verzeichnis der Reihe aus, und eine Seite eines Buchs
+      stellt den Weg nach oben davor.</p>
+<p class="para">Was um den Text einer Seite herum steht, hat eigene Klassen, die
+      kein Element des Dokuments bekommt: Der Kopf einer Seite ist
+      <code class="code">header<wbr>.page<span class="nb">-t</span>op</code>, der Weg zu den Seiten um sie herum
+      <code class="code">nav.page-<wbr>steps</code>, die Zeile der Seiten, in denen sie
+      steht, <code class="code">nav.trail</code>, der Sprachwechsel
+      <code class="code">nav.languages</code>. Die Liste der Schritte einer
+      Schrittfolge ist <code class="code">ol.steps</code>. Eine Stilvorlage, die für
+      Version 9 der Ausstattung geschrieben wurde, in der der Weg zu den
+      Seiten ringsum <code class="code">nav.steps</code> war, muss den neuen Namen
+      nennen.</p>
+<p class="para">Ein Stylesheet über <code class="filename">html.dsl</code> lässt sich
+      neben den gedruckten Seiten ebenso wenig lesen und ändern wie jede
+      andere Datei: Das Bedienfeld aus <a class="xref" href="adapting.html#adapting-pages">Abschnitt 16.4</a> zeigt
+      das Stylesheet, das die Seiten des Editors setzt.</p>
+<section id="html-places" class="section">
+<h3 class="title"><span class="label">17.7.1. </span>Stellen für Eigenes</h3>
+<p class="para"><span id="html-places-indexterm-1" class="indexterm"></span>Eine neu definierte Regel ersetzt die Regel der Ausstattung, und
+        was eine spätere Version der Ausstattung an dieser Regel ändert,
+        erreicht die Seiten nicht mehr. Für drei Dinge, die ein Buch oft
+        haben will, muss keine Regel neu definiert werden. Die
+        Stylesheets rufen dort, wo das Ding stehen würde, eine Prozedur
+        auf, und ein eigenes Stylesheet definiert die Prozedur:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">($html<span class="nb">-u</span>nder-<wbr>title$ nd)</code></dt>
+<dd class="listitem"><p class="para">Was auf der ersten Seite einer Reihe, eines Buchs oder
+              eines Artikels unter dem Titel steht, über dem
+              Inhaltsverzeichnis: eine Zeile, die zum Buch als PDF
+              führt. Von Haus aus: nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">($html<span class="nb">-p</span>age<span class="nb">-t</span>op$ nd)</code></dt>
+<dd class="listitem"><p class="para">Was am Kopf jeder Seite steht, hinter dem Weg zu den
+              Seiten um sie herum: ein Link, eine Schaltfläche eines
+              eigenen Skripts. Der Prozedur wird das Element der Seite
+              übergeben. Von Haus aus: nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">($html<span class="nb">-p</span>icture$ nd address alt sizes)</code></dt>
+<dd class="listitem"><p class="para">Was aus einem Bild in einer Seite wird. Der Prozedur werden
+              das <code class="code">imagedata</code> übergeben, die Adresse der Datei
+              von der Seite aus, der Text, der für das Bild steht, und
+              die Breite und Höhe, die das Dokument angibt, als Wert
+              eines <code class="code">style</code>. Von Haus aus: ein
+              <code class="code">img</code>. Eine Zeichnung, die eine eigene Schrift
+              lädt, muss ein <code class="code">object</code> sein.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Dies ist <code class="filename">places.dsl</code>, neben dem
+        Hafenführer. <code class="code">h</code> schreibt ein HTML-Element mit den
+        angegebenen Attributen, und <code class="code">shared-<wbr>address</code> liefert
+        die Adresse einer Datei im Verzeichnis der Seiten, wie die Seite
+        eines Elements sie nennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY html.dsl SYSTEM <span class="s">"docbook/dsssl/html.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use=<span class="s">"html"</span>&#62;
+&#60;style-specification-body&#62;
+
+(<span class="k">define</span> %html-dir% <span class="s">"site"</span>)
+
+<span class="c">;; Under the title of the first page: where the printed guide is.</span>
+(<span class="k">define</span> ($html-under-title$ nd)
+  (h <span class="s">"p"</span> '((<span class="s">"class"</span> <span class="s">"also"</span>))
+    (h <span class="s">"a"</span> (list (list <span class="s">"href"</span> (shared-address <span class="s">"guide.pdf"</span> nd)))
+      (literal <span class="s">"The guide as a PDF"</span>))))
+
+<span class="c">;; At the head of every page: the same, short.</span>
+(<span class="k">define</span> ($html-page-top$ nd)
+  (h <span class="s">"a"</span> (list (list <span class="s">"class"</span> <span class="s">"as-pdf"</span>)
+               (list <span class="s">"href"</span> (shared-address <span class="s">"guide.pdf"</span> nd)))
+    (literal <span class="s">"PDF"</span>)))
+
+<span class="c">;; A drawing is an object, so that it may load what it needs itself.</span>
+(<span class="k">define</span> ($html-picture$ nd address alt sizes)
+  (h <span class="s">"object"</span> (list (list <span class="s">"data"</span> address)
+                    (list <span class="s">"type"</span> <span class="s">"image/svg+xml"</span>)
+                    (list <span class="s">"style"</span> sizes))
+    (literal alt)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id=<span class="s">"html"</span> document=<span class="s">"html.dsl"</span>&#62;
+&#60;/style-sheet&#62;</code></pre>
+<pre class="screen">
+$ dazzle -t sgml-html -d places.dsl docbook/xml.dcl guide.xml
+  written: site/dazy-index.js site/dazy-search.js site/dazy.css
+      site/index.html site/plan.svg site/tides.html
+under the title of the first page:
+  with html.dsl:   nothing
+  with places.dsl: &#60;p class="also"&#62;&#60;a href="guide.pdf"&#62;The guide as a
+      PDF&#60;/a&#62;&#60;/p&#62;
+at the head of a page:
+  with html.dsl:   nothing
+  with places.dsl: &#60;a class="as-pdf" href="guide.pdf"&#62;PDF&#60;/a&#62;
+the picture:
+  with html.dsl:   &#60;img src="plan.svg" alt=""&#62;
+  with places.dsl: &#60;object data="plan.svg" type="image/svg+xml"&#62;&#60;/object&#62;
+at the head of every page: true</pre>
+<p class="para">Einige weitere Prozeduren werden von Stylesheets, die in
+        Gebrauch sind, neu definiert und nehmen deshalb unverändert
+        dasselbe entgegen: <code class="code">label<span class="nb">-o</span>f</code> liefert die Beschriftung
+        eines Elements, <code class="code">page?</code> sagt, ob ein Element eine
+        eigene Seite hat, <code class="code">page<span class="nb">-f</span>ile</code> liefert den Namen der
+        Datei einer Seite, und <code class="code">page<span class="nb">-t</span>op</code> erzeugt den Kopf
+        einer Seite.</p>
+</section>
+</section>
+<section id="html-param" class="section">
+<h2 class="title"><span class="label">17.8. </span>Die Parameter von HTML</h2>
+<p class="para"><span id="ix.htmlparam" class="indexterm"></span><span id="html-param-indexterm-2" class="indexterm"></span>Was nur HTML hat, steht in einer eigenen Datei,
+      <code class="filename">html<span class="nb">-p</span>aram.dsl</code>. Im Folgenden steht diese Datei,
+      Gruppe für Gruppe, so wie die Liste in <a class="xref" href="parameters.html#parameters-list">Abschnitt 15.3</a> die Datei
+      <code class="filename">param.dsl</code> wiedergibt: der Name eines Parameters, was
+      die Datei über ihn sagt, und die Zeile, die ihn definiert, mit
+      seiner Vorgabe. Ein Beispiel prüft die Liste an der
+      Datei:</p>
+<pre class="screen">
+html-param.dsl defines 37 parameters in 7 groups; the chapter lists 37 in 7
+    sections
+defined and not in the chapter: none
+in the chapter and not defined: none
+in the chapter without an index term of its name: none
+defined twice: none
+definitions the chapter does not print as the file has them: none</pre>
+<section id="html-param-pages" class="section">
+<h3 class="title"><span class="label">17.8.1. </span>Seiten</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-o</span>ne<span class="nb">-p</span>age%</code><span id="html-param-pages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ist das ganze Dokument EINE Seite? <code class="code">#f</code>:
+            Eine Reihe oder ein Buch wird nach seinen
+            Bestandteilen in Seiten geteilt
+            (<code class="code">%html<span class="nb">-p</span>age-<wbr>elements%</code>,
+            <code class="code">%html<span class="nb">-s</span>ection-<wbr>page-<wbr>depth%</code>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-one-page% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-p</span>age-<wbr>elements%</code><span id="html-param-pages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Elemente, die eine eigene Seite haben, wenn sie
+            in einer Reihe, einem Buch, einem Teil oder einer
+            Referenz mit eigener Seite stehen. (Ein Artikel, der
+            selbst das Dokument ist, bildet mit allem, was darin
+            steht, eine einzige Seite.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-page-elements%
+  '(<span class="s">"book"</span> <span class="s">"part"</span> <span class="s">"reference"</span> <span class="s">"preface"</span> <span class="s">"chapter"</span> <span class="s">"appendix"</span> <span class="s">"article"</span>
+    <span class="s">"topic"</span> <span class="s">"glossary"</span> <span class="s">"bibliography"</span> <span class="s">"index"</span> <span class="s">"setindex"</span> <span class="s">"colophon"</span>
+    <span class="s">"dedication"</span> <span class="s">"acknowledgements"</span> <span class="s">"refentry"</span>))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>ection-<wbr>page-<wbr>depth%</code><span id="html-param-pages-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Bis zu welcher Tiefe Abschnitte eine eigene Seite
+            haben, wenn das, worin sie stehen, selbst eine hat:
+            0 für keine, 1 für die Abschnitte eines Kapitels
+            oder eines Artikels, 2 auch für deren Abschnitte.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-section-page-depth% <span class="n">0</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-b</span>ook<span class="nb">-d</span>irs%</code><span id="html-param-pages-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Hat jedes Buch einer Reihe ein eigenes Verzeichnis,
+            benannt nach dem Buch (nach seiner xml:id, sonst
+            nach seiner Stelle: "book-2"), mit der ersten Seite
+            des Buchs als erster Seite dort? Die Seiten der
+            Reihe selbst, die Stilvorlage, die Skripte und die
+            Bilder liegen darüber, und jede Adresse enthält den
+            Weg dazwischen. <code class="code">#f</code>: alle Seiten einer
+            Reihe in einem Verzeichnis.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-book-dirs% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-f</span>irst-<wbr>section-<wbr>stays%</code><span id="html-param-pages-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wenn Abschnitte eigene Seiten haben: Bleibt der
+            ERSTE Abschnitt eines Kapitels auf der Seite des
+            Kapitels – damit die Seite eines Kapitels nicht nur
+            aus seiner Überschrift und einer Liste seiner
+            Abschnitte besteht und ein Leser dort zu lesen
+            beginnt, wo das Kapitel beginnt? <code class="code">#f</code>:
+            Jeder Abschnitt bis zu dieser Tiefe hat seine Seite.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-first-section-stays% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>mall-<wbr>names%</code><span id="html-param-pages-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Stehen die Namen der Dateien und der Verzeichnisse
+            der Bücher einer Reihe in Kleinbuchstaben, wie auch
+            immer die IDs geschrieben sind, aus denen sie
+            gebildet werden ("Tides" -&#62; tides.html)? Manche
+            Server unterscheiden Groß- und Kleinbuchstaben,
+            manche Dateisysteme nicht; Kleinbuchstaben sind
+            überall dieselben. Die Namen der Stellen IN einer
+            Seite bleiben unverändert die IDs. <code class="code">#f</code>:
+            so, wie die IDs geschrieben sind.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-small-names% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-r</span>oot<span class="nb">-n</span>ame%</code><span id="html-param-pages-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name der ersten Seite, ohne die Endung ihres
+            Dateinamens. (Jede andere Seite ist nach der xml:id
+            ihres Elements benannt oder nach ihrer Stelle unter
+            dem nächstgelegenen Element, das eine xml:id hat.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-root-name% <span class="s">"index"</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-e</span>xt%</code><span id="html-param-pages-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Worauf der Name der Datei einer Seite endet.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-ext% <span class="s">".html"</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-r</span>oot<span class="nb">-e</span>xt%</code><span id="html-param-pages-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Worauf der Name der Datei der ERSTEN Seite endet,
+            wenn er eine andere Endung hat (".html" für
+            index.html neben Seiten, die auf ".htm" enden).
+            <code class="code">#f</code>: wie <code class="code">%html<span class="nb">-e</span>xt%</code>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-root-ext% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-n</span>ame-<wbr>suffix%</code><span id="html-param-pages-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Was im Namen jeder Seite, der erzeugten Seite mit
+            dem Stichwortverzeichnis und der Datei der Suche vor
+            der Endung steht (".de": why.de.html, index.de.html,
+            dazy-index.de.js) – damit zwei Bücher, dasselbe Buch
+            in zwei Sprachen, in EINEM Verzeichnis liegen, jedes
+            mit seinen Seiten, seinem Stichwortverzeichnis und
+            seiner Suche, und sich die Stilvorlage und das
+            Skript teilen. "": nichts.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-name-suffix% <span class="s">""</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-d</span>ir%</code><span id="html-param-pages-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Verzeichnis, in das die Seiten geschrieben
+            werden; es wird dort angelegt, wo die Satzmaschine
+            gestartet wird: "site", "out/html". Wird die
+            Satzmaschine neben dem Dokument gestartet, werden
+            die Bilder, die das Dokument von seinem Ort aus
+            nennt, von den Seiten aus gefunden. Ein Pfad, der
+            mit einem Schrägstrich beginnt, geht von der Wurzel
+            des Dateisystems aus und wird genommen, wie er
+            dasteht ("/srv/www/book"): Die Seiten nennen dann
+            <code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code>. <code class="code">#f</code>:
+            dort, wo die Satzmaschine gestartet wird.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-dir% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-c</span>opy-<wbr>media%</code><span id="html-param-pages-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Werden die Bilder, Filme und Töne, die das Dokument
+            von seinem Ort aus nennt, neben die Seiten kopiert,
+            jedes unter dem Pfad, den das Dokument nennt
+            ("fig/plan.svg" im Verzeichnis der Seiten), sodass
+            das Verzeichnis verschoben oder verschickt werden
+            kann, wie es ist? Die Satzmaschine liest sie von
+            dort, wo sie gestartet wird – neben dem Dokument –
+            und meldet eines, das nicht da ist. Dazu braucht es
+            eine Satzmaschine, die eine Datei neben das legen
+            kann, was sie schreibt (ein dazzle vom 2026-12-25
+            oder neuer; die Stylesheets fragen danach): Mit
+            einer anderen, und mit <code class="code">#f</code>, wird nichts
+            kopiert, und ein Bild wird dort adressiert, wo es
+            liegt (<code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-copy-media% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-m</span>edia<span class="nb">-d</span>ir%</code><span id="html-param-pages-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Verzeichnis unter dem der Seiten für alles, was
+            kopiert wird ("media": "media/fig/plan.svg").
+            <code class="code">#f</code>: keines – ein Bild liegt unter den
+            Seiten, wie es unter dem Dokument liegt. Ein Bild,
+            das das Dokument von außerhalb seines Verzeichnisses
+            nennt ("../shared/logo.png"), wird unter seinem Pfad
+            ohne die Schritte nach oben kopiert
+            ("shared/logo.png").</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-media-dir% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code><span id="html-param-pages-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Für Bilder, die NICHT kopiert werden: was der
+            Adresse eines Bildes vorangestellt wird, wenn sie
+            vom Ort des Dokuments aus angegeben ist
+            ("fig/plan.svg"), nämlich der Weg von den Seiten zum
+            Verzeichnis des Dokuments, mit einem Schrägstrich am
+            Ende ("../", "https://a.example/b/"). Ist dieser Weg
+            angegeben, wird nichts kopiert. <code class="code">#f</code>:
+            wenn Bilder kopiert werden, nichts; sonst der Weg
+            von <code class="code">%html<span class="nb">-d</span>ir%</code> zurück nach oben –
+            richtig, wenn die Satzmaschine neben dem Dokument
+            gestartet wird. Wird sie woanders gestartet (im
+            Verzeichnis der Seiten, das Dokument eine Ebene
+            darüber), können die Stylesheets den Weg nicht
+            kennen, und es kann nichts kopiert werden: Geben Sie
+            ihn an.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-media-base% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-what-a-page-has-around-its-text" class="section">
+<h3 class="title"><span class="label">17.8.2. </span>Was eine Seite um ihren Text herum hat</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-p</span>age-<wbr>toc-<wbr>depth%</code><span id="html-param-what-a-page-has-around-its-text-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Bis zu welcher Tiefe das Inhaltsverzeichnis einer
+            Seite Abschnitte nennt: die Abschnitte des Elements,
+            dem die Seite gehört, von diesem aus gezählt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-page-toc-depth% <span class="n">2</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-t</span>rail%</code><span id="html-param-what-a-page-has-around-its-text-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Hat eine Seite an ihrem Kopf eine Zeile mit den
+            Seiten, in denen sie steht, von der ersten Seite bis
+            hinunter zu ihr selbst?</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-trail% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-f</span>oot-<wbr>steps%</code><span id="html-param-what-a-page-has-around-its-text-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Hat eine Seite an ihrem Fuß die Links zur Seite vor
+            ihr und zur Seite hinter ihr, mit deren Titeln? (Die
+            an ihrem Kopf hat sie immer.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-foot-steps% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-f</span>oot<span class="nb">-t</span>ext%</code><span id="html-param-what-a-page-has-around-its-text-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Zeile am Fuß jeder Seite, als Text;
+            <code class="code">#f</code> für keine.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-foot-text% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-the-same-pages-in-other-languages" class="section">
+<h3 class="title"><span class="label">17.8.3. </span>Dieselben Seiten in anderen Sprachen</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-a</span>lternates%</code><span id="html-param-the-same-pages-in-other-languages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Dasselbe Dokument in anderen Sprachen, für den
+            Sprachwechsel von jeder Seite zur selben Seite in
+            jeder dieser Sprachen: eine Liste mit einem Eintrag
+            für jede solche Sprache, der drei Dinge angibt –</p>
+<p class="para">(define <code class="code">%html<span class="nb">-a</span>lternates%</code> (list (list
+            "de" "de/" <code class="code">#t</code>)))</p>
+<p class="para">– die Sprache, wie eine Seite sie nennt ("de",
+            "pt-BR"); was dort vor der Datei einer Seite steht,
+            vom Verzeichnis DIESER Seiten aus angegeben und mit
+            einem Schrägstrich am Ende ("de/", "../", eine
+            Adresse auf einem Server); und die Seiten, die es
+            dort gibt: <code class="code">#t</code>, wenn es jede Seite
+            dieses Dokuments auch dort gibt, sonst eine Liste
+            der Dateien der Seiten, die es dort gibt, jede so,
+            wie sie vom Verzeichnis der Seiten aus heißt
+            ("index.html", "moon.html", "tides/moon.html" für
+            eine Seite im Verzeichnis eines Buchs). Die beiden
+            Dokumente haben dieselben IDs, also hat eine Seite
+            in beiden denselben Namen; zu einer Seite, die die
+            andere Sprache nicht hat, gibt es keinen
+            Sprachwechsel, und ein Dokument gibt mit
+            <code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code> an, welche Seiten es
+            hat. Ein Viertes kommt hinzu, wenn die Seiten dort
+            ein anderes <code class="code">%html<span class="nb">-n</span>ame-<wbr>suffix%</code> haben
+            als diese – dasselbe Buch in zwei Sprachen in EINEM
+            Verzeichnis: (list "de" "" <code class="code">#t</code> ".de").
+            Der Sprachwechsel steht am Kopf der Seite, hinter
+            dem Weg zu den Seiten um sie herum, und nennt die
+            Sprache bei ihrem eigenen Namen („Deutsch“: das Wort
+            "language-name" unter ihren Wörtern; fehlt es den
+            Stylesheets, steht dort die Sprache, wie sie hier
+            geschrieben ist); der HTML-Kopf der Seite nennt
+            dieselbe Adresse als Link der Art alternate. '():
+            Keine Seite hat einen Sprachwechsel, und keine Seite
+            sagt etwas von einer anderen Sprache.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-alternates% '())</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code><span id="html-param-the-same-pages-in-other-languages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wird nur die Liste der Seiten geschrieben, die das
+            Dokument hat? Der Wert ist der Name der Datei in
+            <code class="code">%html<span class="nb">-d</span>ir%</code>, in die sie geschrieben
+            wird. Die Liste nennt die Datei jeder Seite, wie sie
+            vom Verzeichnis der Seiten aus heißt, je eine Zeile,
+            in der Reihenfolge, in der ein Leser die Seiten
+            durchgeht. Sie ist das, was
+            <code class="code">%html<span class="nb">-a</span>lternates%</code> desselben Dokuments
+            in einer anderen Sprache nennt, und wird von einem
+            Lauf vor dem der Seiten erzeugt. <code class="code">#f</code>:
+            Die Seiten werden geschrieben.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-pages-list% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-places-for-what-is-one-s-own" class="section">
+<h3 class="title"><span class="label">17.8.4. </span>Stellen für Eigenes</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">$html<span class="nb">-u</span>nder-<wbr>title$</code><span id="html-param-places-for-what-is-one-s-own-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Was auf der ersten Seite einer Reihe, eines Buchs
+            oder eines Artikels unter den Titelangaben steht,
+            über dem Inhaltsverzeichnis: eine Prozedur des
+            Elements, die liefert, was dort geschrieben wird –
+            zum Beispiel eine Zeile, die zum PDF des Buchs
+            führt:</p>
+<p class="para">(define ($html-under-title$ nd) (h "p" '(("class"
+            "also")) (h "a" (list (list "href" (shared-address
+            "tides.pdf" nd))) (literal "This book as a PDF"))))</p>
+<p class="para">(h schreibt ein HTML-Element, shared-address die
+            Adresse einer Datei im Verzeichnis der Seiten, von
+            der Seite eines Elements aus: html-lib.dsl.) Von
+            Haus aus: nichts.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> ($html-under-title$ nd) (empty-sosofo))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">$html<span class="nb">-p</span>age<span class="nb">-t</span>op$</code><span id="html-param-places-for-what-is-one-s-own-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Was am Kopf JEDER Seite steht, hinter dem Weg zu den
+            Seiten um sie herum: eine Prozedur des Elements der
+            Seite – ein Link, eine Schaltfläche, ein Schalter
+            eines eigenen Skripts. Die Stilvorlage ordnet den
+            Kopf als Reihe an. Von Haus aus: nichts.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> ($html-page-top$ nd) (empty-sosofo))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">$html<span class="nb">-p</span>icture$</code><span id="html-param-places-for-what-is-one-s-own-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Bild, wie eine Seite es hat: eine Prozedur des
+            imagedata, der Adresse seiner Datei von der Seite
+            aus, des Textes, der für das Bild steht, und der
+            Breite und Höhe, die das Dokument angibt, als Wert
+            eines style-Attributs (<code class="code">#f</code> für keinen).
+            Von Haus aus: ein img. Neu definiert schreibt sie
+            ein anderes Element – ein object für eine Zeichnung,
+            die eine eigene Schrift lädt:</p>
+<p class="para">(define ($html-picture$ nd address alt sizes) (h
+            "object" (list (list "data" address) (list "type"
+            "image/svg+xml") (list "style" sizes)) (literal
+            alt)))</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> ($html-picture$ nd address alt sizes)
+  (void <span class="s">"img"</span> (list (list <span class="s">"id"</span> (attr-text <span class="s">"xml:id"</span> nd))
+                    (list <span class="s">"src"</span> address)
+                    (list <span class="s">"alt"</span> alt)
+                    (list <span class="s">"style"</span> sizes))))</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-the-look" class="section">
+<h3 class="title"><span class="label">17.8.5. </span>Das Aussehen</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-c</span>ss<span class="nb">-f</span>ile%</code><span id="html-param-the-look-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name der Stilvorlage, die die Stylesheets neben
+            die Seiten schreiben und die jede Seite nennt.
+            <code class="code">#f</code>: Es wird keine geschrieben und keine
+            genannt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-css-file% <span class="s">"dazy.css"</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-c</span>ss<span class="nb">-m</span>ore%</code><span id="html-param-the-look-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Adressen eigener Stilvorlagen, eine Liste von
+            Zeichenketten: Eine Adresse mit einem Schema oder
+            von der Wurzel eines Servers aus bleibt, wie sie
+            dasteht, jede andere gilt vom Verzeichnis der Seiten
+            aus (eine Seite im Verzeichnis eines Buchs stellt
+            den Weg nach oben davor). Jede Seite nennt die
+            eigenen Stilvorlagen hinter der, die die Stylesheets
+            schreiben, sodass gilt, was die eigenen sagen; mit
+            <code class="code">%html<span class="nb">-c</span>ss<span class="nb">-f</span>ile%</code> <code class="code">#f</code> sind
+            sie die einzigen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-css-more% '())</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>cript<span class="nb">-m</span>ore%</code><span id="html-param-the-look-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Adressen eigener Skripte, angegeben wie die der
+            Stilvorlagen, eine Liste von Zeichenketten: Jede
+            Seite nennt die Skripte, und sie werden ausgeführt,
+            wenn die Seite gelesen ist.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-script-more% '())</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code><span id="html-param-the-look-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Sind die Wörter eines Listings farbig – Kommentare,
+            Zeichenketten, Schlüsselwörter, Zahlen, die Tags und
+            Attribute von Markup –, wenn das Listing seine
+            Sprache nennt (language="dsssl") und die Stylesheets
+            wissen, wie sie gelesen wird
+            (<code class="code">%html<span class="nb">-c</span>ode-<wbr>languages%</code>, html-code.dsl)?
+            Jedes dieser Wörter ist ein span mit einer Klasse,
+            und die Stilvorlage legt die Farben fest, hell und
+            dunkel. <code class="code">#f</code>: Ein Listing ist sein Text,
+            mit der Klasse language-... an seinem code für ein
+            eigenes Skript.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-code-colors% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-the-index-and-the-search" class="section">
+<h3 class="title"><span class="label">17.8.6. </span>Das Stichwortverzeichnis und die Suche</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch%</code><span id="html-param-the-index-and-the-search-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Hat jede Seite ein Feld, mit dem das
+            Stichwortverzeichnis durchsucht wird – was getippt
+            wird, wird unter den Stichwörtern gesucht, und die
+            Einträge werden sofort gezeigt? <code class="code">#f</code>:
+            kein Feld, kein Skript, keine Daten. (Ohne Skripte
+            im Browser ist das Feld ein Link zum
+            Stichwortverzeichnis.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch-<wbr>titles%</code><span id="html-param-the-index-and-the-search-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Werden auch die Titel von Kapiteln und Abschnitten
+            durchsucht und unter den Einträgen des
+            Stichwortverzeichnisses gezeigt? In einem Dokument
+            ohne Stichwörter sind sie alles, was das Feld
+            findet.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-titles% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch-<wbr>script%</code><span id="html-param-the-index-and-the-search-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name des Skripts, das die Stylesheets für das
+            Feld neben die Seiten schreiben.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-script% <span class="s">"dazy-search.js"</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch<span class="nb">-d</span>ata%</code><span id="html-param-the-index-and-the-search-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name der Datei, in die die Stylesheets für
+            dieses Skript die Einträge des
+            Stichwortverzeichnisses und die Titel schreiben. Die
+            Datei ist selbst ein Skript und wird gelesen, wenn
+            das Feld zum ersten Mal benutzt wird.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-data% <span class="s">"dazy-index.js"</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-g</span>enerated-<wbr>index%</code><span id="html-param-the-index-and-the-search-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name einer Seite mit einem Stichwortverzeichnis,
+            die für ein Dokument ERZEUGT wird, das Stichwörter
+            und kein eigenes index (oder setindex) hat – ohne
+            die Endung eines Dateinamens: "genindex". Jedes
+            Stichwort des Dokuments wird auf ihr eingeordnet wie
+            auf der Seite eines index-Elements; sie ist die
+            letzte Seite, in einem Dokument aus einer einzigen
+            Seite der letzte Abschnitt. <code class="code">#f</code>: keine
+            solche Seite – so wie die gedruckten Seiten kein
+            Stichwortverzeichnis haben, wenn das Dokument keines
+            hat; das Feld durchsucht die Stichwörter trotzdem.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-generated-index% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch-<wbr>entries%</code><span id="html-param-the-index-and-the-search-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viele Einträge des Stichwortverzeichnisses das
+            Feld höchstens zeigt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-entries% <span class="n">12</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch-<wbr>titles-<wbr>shown%</code><span id="html-param-the-index-and-the-search-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viele Titel das Feld höchstens zeigt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-titles-shown% <span class="n">8</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-s</span>earch-<wbr>other-<wbr>books%</code><span id="html-param-the-index-and-the-search-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">In einer Reihe von Büchern zeigt das Feld zuerst,
+            was es in dem Buch gefunden hat, das gerade gelesen
+            wird, und dann unter dem Titel jedes anderen Buchs,
+            was es dort gefunden hat: von jedem höchstens so
+            viele Einträge und so viele Titel.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-search-other-books% <span class="n">3</span>)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-i</span>ndex-<wbr>places%</code><span id="html-param-the-index-and-the-search-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Elemente, nach deren Titeln eine Stelle im
+            Stichwortverzeichnis benannt wird: Es gilt das
+            nächstgelegene von ihnen, in dem das Stichwort
+            steht.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-index-places%
+  '(<span class="s">"section"</span> <span class="s">"sect1"</span> <span class="s">"sect2"</span> <span class="s">"sect3"</span> <span class="s">"sect4"</span> <span class="s">"sect5"</span> <span class="s">"simplesect"</span>
+    <span class="s">"refsection"</span> <span class="s">"refsect1"</span> <span class="s">"refsect2"</span> <span class="s">"refsect3"</span> <span class="s">"refentry"</span> <span class="s">"preface"</span>
+    <span class="s">"chapter"</span> <span class="s">"appendix"</span> <span class="s">"article"</span> <span class="s">"topic"</span> <span class="s">"glossary"</span> <span class="s">"bibliography"</span>
+    <span class="s">"colophon"</span> <span class="s">"dedication"</span> <span class="s">"acknowledgements"</span> <span class="s">"part"</span> <span class="s">"reference"</span> <span class="s">"book"</span>))</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-param-mathematics" class="section">
+<h3 class="title"><span class="label">17.8.7. </span>Mathematik</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-m</span>athml%</code><span id="html-param-mathematics-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wird MathML als MathML in die Seite geschrieben,
+            damit der Browser es setzt? <code class="code">#f</code>: nur der
+            Text einer Formel.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-mathml% <span class="n">#t</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="html-read" class="section">
+<h3 class="title"><span class="label">17.8.8. </span>Was HTML von den anderen Parametern liest</h3>
+<p class="para"><span id="html-read-indexterm-1" class="indexterm"></span>Von <code class="filename">param.dsl</code> (<a class="xref" href="parameters.html#parameters-list">Abschnitt 15.3</a>) liest HTML, was dort dasselbe
+        bedeutet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Nummerierung und die Beschriftungen von Kapiteln,
+            Abschnitten und formalen Objekten;</p>
+</li>
+<li class="listitem"><p class="para">was eine Titelseite hat und in welcher Reihenfolge
+            (<code class="code">%generate-<wbr>book-<wbr>titlepage%</code> und die beiden
+            Listen);</p>
+</li>
+<li class="listitem"><p class="para">das Inhaltsverzeichnis und die Verzeichnisse der Titel
+            (<code class="code">%generate-<wbr>book<span class="nb">-t</span>oc%</code>,
+            <code class="code">%toc<span class="nb">-s</span>ection-<wbr>depth%</code>,
+            <code class="code">%generate-<wbr>book-<wbr>lot<span class="nb">-l</span>ist%</code>);</p>
+</li>
+<li class="listitem"><p class="para">wo ein Titel steht, über oder unter seinem Objekt
+            (<code class="code">%figure-<wbr>title-<wbr>after%</code> und
+            seinesgleichen);</p>
+</li>
+<li class="listitem"><p class="para">die Nummern der Zeilen eines Listings
+            (<code class="code">%linenumber<span class="nb">-m</span>od%</code>,
+            <code class="code">%linenumber-<wbr>length%</code>);</p>
+</li>
+<li class="listitem"><p class="para">wie das Stichwortverzeichnis eingeordnet wird
+            (<code class="code">%index-<wbr>file-<wbr>by-<wbr>letters%</code>);</p>
+</li>
+<li class="listitem"><p class="para">die Schalter für das, was in einem Dokument für alle
+            steht, die es schreiben, und
+            <code class="code">%default-<wbr>language%</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Rand, eine Schrift, eine Größe, eine Farbe, was auf einer
+        Seite zusammenbleibt: Das gehört zu den gedruckten Seiten, und in
+        HTML legt die Stilvorlage es fest. Ein Stylesheet über
+        <code class="filename">html.dsl</code>, das eines davon definiert, ist
+        nicht falsch; diese Definition wird nur nirgends gelesen.</p>
+</section>
+</section>
+<section id="html-not" class="section">
+<h2 class="title"><span class="label">17.9. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Feld durchsucht das Stichwortverzeichnis und die Titel,
+          nicht den ganzen Text. Ein Buch mit einem dünnen
+          Stichwortverzeichnis hat eine dünne Suche.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="code">olink</code> führt in ein Buch derselben Reihe
+          und nirgendwohin sonst. Es gibt keine Liste anderer Dokumente
+          und ihrer Stellen.</p>
+</li>
+<li class="listitem"><p class="para">Die Wörter eines Listings werden nach dem gefärbt, was eine
+          kurze Leseroutine für jede Art von Sprache erkennen kann, nicht
+          nach einer Grammatik, und nur in den oben genannten Sprachen.
+          Die gedruckte Seite hat in einem Listing keine Farben.</p>
+</li>
+<li class="listitem"><p class="para">Ein Name, dem keine der Stellen für ein Zeilenende hilft,
+          wird dort umbrochen, wo seine Zeile endet, ohne ein
+          Zeichen dafür, dass er weitergeht.</p>
+</li>
+<li class="listitem"><p class="para">Die Seite mit dem Stichwortverzeichnis, die für ein
+          Dokument ohne <code class="code">index</code>-Element erzeugt wird, hat
+          keine Zeile im Inhaltsverzeichnis.</p>
+</li>
+<li class="listitem"><p class="para">Ein Verweis nennt keine Seitenzahl.</p>
+</li>
+<li class="listitem"><p class="para">Die Seiten heißen nicht so wie die der DocBook DSSSL
+          Stylesheets 1.79, und keiner der Parameter von deren
+          HTML-Teil wird übernommen.</p>
+</li>
+<li class="listitem"><p class="para">Die Anwendung erzeugt und zeigt diese Seiten nicht. Sie
+          werden von der Satzmaschine in einem Terminal erzeugt.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="adapting.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 16. Ein eigenes Stylesheet</span></a><a rel="next" class="next" href="part-setup.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil III. Einen Dokumenttyp einrichten</span></a></nav>
+</footer>
+</body>
+</html>

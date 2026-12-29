@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil IV. Die Anwendung – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-sheet.html" title="Kapitel 17. Das Stylesheet neben seinen Seiten">
+<link rel="next" href="dev-server.html" title="Kapitel 18. Das Programm">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-app.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil IV. Die Anwendung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-sheet.html" title="Kapitel 17. Das Stylesheet neben seinen Seiten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-server.html" title="Kapitel 18. Das Programm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-app.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-app" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil IV. </span>Die Anwendung</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-server.html"><span class="label">Kapitel 18. </span>Das Programm</a><ol>
+<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>Eine Datei, ein Datensatz, ein Router</a></li>
+<li class="section"><a href="dev-server.html#dev-server-routes"><span class="label">18.2. </span>Die Routen</a></li>
+<li class="section"><a href="dev-server.html#dev-server-serve-file"><span class="label">18.3. </span>Was das Paket mit einer Datei tut</a></li>
+<li class="section"><a href="dev-server.html#dev-server-directories"><span class="label">18.4. </span>Verzeichnisse und ihre Schlüssel</a></li>
+<li class="section"><a href="dev-server.html#dev-server-kept"><span class="label">18.5. </span>Was für den Benutzer aufbewahrt wird</a></li>
+<li class="section"><a href="dev-server.html#dev-server-who"><span class="label">18.6. </span>Wer eine Antwort bekommt</a></li>
+<li class="section"><a href="dev-server.html#dev-server-files"><span class="label">18.7. </span>Die Dateien eines Verzeichnisses</a></li>
+<li class="section"><a href="dev-server.html#dev-server-machine"><span class="label">18.8. </span>Schriften, Trennmuster und Wörterbücher</a></li>
+<li class="section"><a href="dev-server.html#dev-server-systems"><span class="label">18.9. </span>Ein Quelltext für drei Systeme</a></li>
+<li class="section"><a href="dev-server.html#dev-server-must"><span class="label">18.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-server.html#dev-server-tests"><span class="label">18.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-app-page.html"><span class="label">Kapitel 19. </span>Die Seite der Anwendung</a><ol>
+<li class="section"><a href="dev-app-page.html#dev-app-page-files"><span class="label">19.1. </span>Acht Dateien</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-begin"><span class="label">19.2. </span>Wie die Seite beginnt</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-states"><span class="label">19.3. </span>Vier Zustände, und drei davon enden früh</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-desk"><span class="label">19.4. </span>Der Schreibtisch</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-texts"><span class="label">19.5. </span>Die Dateien des Dokuments, wie sie daliegen</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-watch"><span class="label">19.6. </span>Eine Datei, die sich unter der Seite geändert hat</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-engine"><span class="label">19.7. </span>Die Satzmaschine in einem Worker, mit den Schriften des Rechners</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-change"><span class="label">19.8. </span>Nach jedem Befehl</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-refused"><span class="label">19.9. </span>Was zu einem Befehl gesagt wird, der nicht ausgeführt wurde</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-made"><span class="label">19.10. </span>Ein Stylesheet, das erzeugt wird</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-outfit"><span class="label">19.11. </span>Die Ausstattung in der Seite</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-panels"><span class="label">19.12. </span>Das Bedienfeld des Stylesheets, das Stichwortverzeichnis, das PDF</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-window-keys"><span class="label">19.13. </span>Die Tasten, die die Seite selbst entgegennimmt</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-parts"><span class="label">19.14. </span>Die Teile neben den Seiten, und woran zu erkennen ist, was gezeigt wird</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help"><span class="label">19.15. </span>Die Handbücher neben der Seite</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-memory"><span class="label">19.16. </span>Was sich der Browser merkt</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-must"><span class="label">19.17. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-sheet.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 17. Das Stylesheet neben seinen Seiten</span></a><a rel="next" class="next" href="dev-server.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 18. Das Programm</span></a></nav>
+</footer>
+</body>
+</html>

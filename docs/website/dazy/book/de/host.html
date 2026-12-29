@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 25. Dokumente, Regeln und Dateien eines Hosts – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite">
+<link rel="prev" href="view-api.html" title="Kapitel 24. Die Ansicht und ihre Bedienfelder">
+<link rel="next" href="keys.html" title="Anhang A. Tasten">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../host.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-embedding.html">Teil IV. Der Editor in einer eigenen Seite</a></li><li><span aria-current="page">Kapitel 25. Dokumente, Regeln und Dateien eines Hosts</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="view-api.html" title="Kapitel 24. Die Ansicht und ihre Bedienfelder"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="keys.html" title="Anhang A. Tasten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../host.html">English</a></nav>
+</header>
+<main id="text">
+<section id="host" class="chapter">
+<h1 class="title"><span class="label">Kapitel 25. </span>Dokumente, Regeln und Dateien eines Hosts</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="host.html#host-example"><span class="label">25.1. </span>Eine Mitteilung mit Feldern</a></li>
+<li class="section"><a href="host.html#host-rules"><span class="label">25.2. </span>Regeln: gesperrt und als Ganzes</a></li>
+<li class="section"><a href="host.html#host-fields"><span class="label">25.3. </span>Felder</a></li>
+<li class="section"><a href="host.html#host-islands"><span class="label">25.4. </span>Inseln</a></li>
+<li class="section"><a href="host.html#host-prolog"><span class="label">25.5. </span>Was vor dem Dokumentelement steht</a></li>
+<li class="section"><a href="host.html#host-files"><span class="label">25.6. </span>Die Dateien</a><ol>
+<li class="section"><a href="host.html#host-files-not"><span class="label">25.6.1. </span>Dateien, die sich nicht erhalten lassen</a></li>
+<li class="section"><a href="host.html#host-files-parts"><span class="label">25.6.2. </span>Teile als eigene Dateien</a></li>
+<li class="section"><a href="host.html#host-files-changed"><span class="label">25.6.3. </span>Eine Datei, die von außen geändert wurde</a></li>
+</ol>
+</li>
+<li class="section"><a href="host.html#host-long"><span class="label">25.7. </span>Lange Sitzungen</a></li>
+<li class="section"><a href="host.html#host-stable"><span class="label">25.8. </span>Worauf sich ein Host verlassen kann</a></li>
+</ol>
+</nav>
+<p class="para"><span id="host-indexterm-1" class="indexterm"></span><span id="host-indexterm-2" class="indexterm"></span>Ein <dfn class="firstterm">Host</dfn> ist in diesem Buch jede Seite, die
+    den Editor einbettet. Einer solchen Seite gehört meist das Dokument:
+    Sie entscheidet, welche Teile der Benutzer ändern darf, füllt Felder
+    mit eigenen Werten und legt das Ergebnis ab, wo sie es für richtig
+    hält. Dieses Kapitel beschreibt, was der Editor einem Host dafür
+    bietet, mit einer kleinen Mitteilung als Beispiel, und endet mit dem,
+    worauf sich ein Host verlassen kann.</p>
+<section id="host-example" class="section">
+<h2 class="title"><span class="label">25.1. </span>Eine Mitteilung mit Feldern</h2>
+<p class="para">Der Dokumenttyp des Beispiels:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ELEMENT</span> notice (head, body, foot)&#62;
+<span class="d">&#60;!ELEMENT</span> head (<span class="k">#PCDATA|field)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> body (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> foot (<span class="k">#PCDATA|field)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA|field|br)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> p fixed (yes) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> field (<span class="k">#PCDATA|br)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> field name CDATA <span class="k">#REQUIRED</span>
+                state (open|filled) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> br EMPTY&#62;</code></pre>
+<p class="para">und eine Mitteilung in zwei Dateien:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="c">&#60;!-- written by the tenancy desk --&#62;</span>
+<span class="d">&#60;!DOCTYPE</span> notice SYSTEM <span class="s">"notice.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> terms SYSTEM <span class="s">"terms.xml"</span>&#62;
+]&#62;
+&#60;<span class="t">notice</span>&#62;
+  &#60;<span class="t">head</span>&#62;Notice to &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"tenant"</span>&#62;the tenant&#60;/<span class="t">field</span>&#62;&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">body</span>&#62;
+    <span class="e">&#38;terms;</span>
+    &#60;<span class="t">p</span>&#62;The heating is off on &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"day"</span>&#62;a day to be named&#60;/<span class="t">field</span>&#62;. We are sorry.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">body</span>&#62;
+  &#60;<span class="t">foot</span>&#62;Sent by &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"sender"</span>&#62;the office&#60;/<span class="t">field</span>&#62;&#60;/<span class="t">foot</span>&#62;
+&#60;/<span class="t">notice</span>&#62;</code></pre>
+<p class="para">wobei <code class="filename">terms.xml</code> den einen Absatz
+      enthält</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">p</span> <span class="a">fixed</span>=<span class="s">"yes"</span>&#62;This notice is given under section 4 of the agreement.&#60;/<span class="t">p</span>&#62;</code></pre>
+<p class="para"><span id="host-example-indexterm-1" class="indexterm"></span>Der Host will Folgendes: Kopf und Fuß darf der Benutzer nicht
+      ändern, ebenso wenig einen Absatz, der als <code class="literal">fixed</code>
+      gekennzeichnet ist; ein <code class="code">field</code> ist ein Ganzes und wird
+      nie Buchstabe für Buchstabe bearbeitet; der Host füllt Felder, auch
+      im Kopf; und der Benutzer schreibt den Rumpf als eigenen Text. Der
+      Host erzeugt seinen Editor mit</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">new</span> Editor({ core, engine, prolog, stylesheet: <span class="s">'notice.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>,
+  paragraph: <span class="s">'p'</span>, line_break: <span class="s">'br'</span>, islands: [<span class="s">'body'</span>], dissolving: [<span class="s">'field'</span>] })</code></pre>
+</section>
+<section id="host-rules" class="section">
+<h2 class="title"><span class="label">25.2. </span>Regeln: gesperrt und als Ganzes</h2>
+<p class="para"><span id="host-rules-indexterm-1" class="indexterm"></span><span id="host-rules-indexterm-2" class="indexterm"></span>Der Kern bekommt die Regeln, nachdem das Dokument geöffnet ist,
+      und erneut, sooft es neu geöffnet wird:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">import</span> { LOCKED, ATOMIC } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+
+<span class="k">await</span> core.protect(LOCKED, <span class="s">'head'</span>);
+<span class="k">await</span> core.protect(LOCKED, <span class="s">'foot'</span>);
+<span class="k">await</span> core.protect(LOCKED, <span class="s">'p'</span>, <span class="s">'fixed'</span>, <span class="s">'yes'</span>);
+<span class="k">await</span> core.protect(ATOMIC, <span class="s">'field'</span>);</code></pre>
+<p class="para"><span id="host-rules-indexterm-3" class="indexterm"></span><code class="code">protect(kind, name, attribute, value)</code> erzeugt eine
+      Regel für die Elemente eines Namens oder, bei leerem Namen, für
+      beliebige Elemente. Sie gilt für diejenigen von ihnen, bei denen das
+      Attribut den Wert hat, oder, wenn kein Attribut genannt ist, für
+      alle.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">LOCKED</code></dt>
+<dd class="listitem"><p class="para"><span id="host-rules-indexterm-4" class="indexterm"></span>Nichts in einem solchen Element ändert sich durch einen
+            Befehl des Benutzers. Tippen im Kopf der Mitteilung wird
+            mit false beantwortet, und der Grund ist
+            <code class="literal">REFUSED<wbr>.PROTECTED</code>. Die Schreibmarke geht
+            dorthin, Text wird dort ausgewählt und kopiert; der Inhalt
+            ist zum Lesen da.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">ATOMIC</code></dt>
+<dd class="listitem"><p class="para"><span id="host-rules-indexterm-5" class="indexterm"></span>Ein solches Element kommt und geht als Ganzes. Ein Schritt
+            der Schreibmarke überquert es, ein Klick auf seinen Text
+            wählt es aus, und für einen Doppelklick ist es ein eigenes
+            Wort. Was darüber getippt wird, tritt an seine Stelle; die
+            <kbd class="keycap">Rücktaste</kbd> hinter ihm nimmt es weg; wird über
+            das Element hinweg kopiert, enthält die Kopie seinen Text.
+            Weder seinen Inhalt noch seine Attribute darf der Benutzer ändern.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="code">core.locked(node)</code> und <code class="code">core.atom(node)</code>
+      antworten für einen Knoten, ob er in etwas Gesperrtem liegt und
+      welches Element um ihn herum als Ganzes geht (−1 für keines). Die
+      Griffdatei der Anwendung hat zwei Einträge, die nichts anderes tun,
+      als solche Regeln nach Namen zu erzeugen (<a class="xref" href="handles.html#handles-whole">Abschnitt 20.5</a>).</p>
+<p class="para"><span id="host-rules-indexterm-6" class="indexterm"></span>Eine Regel kann von den Seiten abhängen. Ein Element, das ein
+      Stylesheet dort auslässt, wo es steht – ein Stichwort –, ist am
+      besten ein Ganzes; zeigt ein Schalter des Stylesheets dasselbe
+      Element dort, ist es Text, in den getippt wird.
+      <code class="code">editor<wbr>.shows(name)</code><span id="host-rules-indexterm-7" class="indexterm"></span>
+      antwortet, ob die Seiten ein Element dieses Namens dort zeigen, wo
+      es steht, und
+      <code class="code">editor<wbr>.whole_<wbr>unless_<wbr>shown(names)</code><span id="host-rules-indexterm-8" class="indexterm"></span>
+      macht jeden der Namen zu einem Ganzen oder nimmt diese Regel weg,
+      je nachdem, was die Seiten jetzt sagen, und antwortet mit den
+      Namen, die ein Ganzes sind. Rufen Sie diese Methode nach einem Setzen
+      auf; die Anwendung tut das (<a class="xref" href="parameters.html#parameters-hidden">Abschnitt 15.4.1</a>).</p>
+<p class="para">Regeln binden den Benutzer, nicht den Host. Jeder Schritt des
+      Kerns hat ein letztes Argument, das sagt, wer fragt, und der
+      Editor hat Befehle, die als Host fragen:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">await</span> core.replace_text(head, <span class="n">0</span>, <span class="n">6</span>, <span class="s">'Word'</span>);         <span class="c">// false: the user may not</span>
+<span class="k">await</span> core.replace_text(head, <span class="n">0</span>, <span class="n">6</span>, <span class="s">'Word'</span>, <span class="n">true</span>);   <span class="c">// true: the host may</span>
+<span class="k">await</span> editor.set();                                  <span class="c">// a step given to the core directly is set by hand</span></code></pre>
+<p class="para">Der Dokumenttyp bindet beide. Ein Schritt des Hosts, nach dem
+      das Dokument ungültig wäre, wird abgelehnt wie jeder
+      andere.</p>
+</section>
+<section id="host-fields" class="section">
+<h2 class="title"><span class="label">25.3. </span>Felder</h2>
+<p class="para"><span id="host-fields-indexterm-1" class="indexterm"></span>Ein Feld ist ein Element, das als Ganzes kommt und geht und über
+      dessen Inhalt der Host entscheidet.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Klick auf eines</dt>
+<dd class="listitem"><p class="para"><span id="host-fields-indexterm-2" class="indexterm"></span>Die Ansicht benachrichtigt eine Seite, die darauf lauscht:
+            <code class="code">on_atom({ node, x, y, keyboard })</code>, bei einem
+            einfachen Klick auf das Feld und bei <kbd class="keycap">F2</kbd> oder
+            <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Eingabe</kbd>, wenn die
+            Schreibmarke an ihm steht. Das Feld ist dann ausgewählt, und
+            <code class="code">editor.copy()</code> liefert seinen Text. Hier öffnet
+            ein Host, was zu dem Feld gehört: eine Zeile zum Tippen, eine
+            Datumsauswahl, eine Liste, aus der gewählt wird.
+            <code class="code">editor<wbr>.atom_<wbr>at(page, x, y)</code> fragt dasselbe für
+            einen Punkt, und <code class="code">editor<wbr>.standing()</code> liefert das
+            Feld an der Schreibmarke mit seinen Attributen:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ node: <span class="n">11</span>, name: <span class="s">"field"</span>, text: <span class="s">"a day to be named"</span>, attributes: { name: <span class="s">"day"</span> }, selected: <span class="n">true</span> }</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor<wbr>.fill(node, text, attributes)</code><span id="host-fields-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Inhalt eines Elements wird zu einem Text, mit einem
+            Zeilenumbruch, wo der Text einen Zeilenvorschub hat, und
+            zugleich werden Attribute gesetzt (ein Wert) oder entfernt
+            (null). Das Ganze wird als eines zurückgenommen und ist ein
+            Schritt des Hosts: Er wird auch dort angenommen, wo der
+            Benutzer nichts ändern darf. In der Mitteilung ergeben</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">await</span> editor.fill(day, <span class="s">'Monday,\n3 March'</span>, { state: <span class="s">'filled'</span> });
+<span class="k">await</span> editor.fill(tenant, <span class="s">'Ada Lovelace'</span>);           <span class="c">// in the locked head</span></code></pre>
+<p class="para"><code class="literal">&#60;field name="day" state="filled"&#62;Monday,&#60;br<span class="nb">/&#62;</span>3 March&#60;<span class="nb">/f</span>ield&#62;</code>
+            und <code class="literal">&#60;field name="tenant"&#62;Ada Lovelace&#60;<span class="nb">/f</span>ield&#62;</code>.
+            Der Befehl antwortet mit false, wenn das Dokument den Text
+            oder ein Attribut nicht zulässt, und wenn sich nichts ändern
+            würde; wird das Feld mit dem leeren Text gefüllt, bleibt es
+            ohne Inhalt stehen. Weil der Befehl als Host fragt, entscheidet
+            der Host, was gefüllt werden darf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor<wbr>.place(name, text, attributes)</code><span id="host-fields-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Element kommt unter seinem Namen an der Schreibmarke
+            herein, anstelle dessen, was ausgewählt ist, mit einem Text
+            und mit Attributen; die Schreibmarke steht dahinter. Das ist
+            ein Befehl des <em class="emphasis">Benutzers</em>: Er antwortet mit
+            false, wenn das Dokument kein solches Element zulässt, wie in
+            einem gesperrten Teil.</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">await</span> editor.place(<span class="s">'field'</span>, <span class="s">'the office'</span>, { name: <span class="s">'contact'</span> });</code></pre>
+<p class="para">Das Element kommt leer herein und bekommt seine Attribute
+            erst danach; ein Element, das ohne ein Attribut nicht gültig
+            ist, lässt sich deshalb auf diese Weise nicht
+            hereinholen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor<wbr>.dissolve(node)</code><span id="host-fields-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Feld weicht dem, was es sagt: Sein Text tritt an
+            seine Stelle, mit seinen Zeilenumbrüchen, und die
+            Schreibmarke steht dahinter. Auch das ist ein Befehl des
+            Benutzers: In einem gesperrten Teil antwortet er mit false.
+            Steht der Name des Feldes in der Option
+            <code class="code">dissolving</code>, löst die <kbd class="keycap">Rücktaste</kbd>
+            hinter einem solchen Feld das Feld auf, statt es zu entfernen,
+            und nimmt beim nächsten Tastendruck ein Zeichen weg.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Beispielseite zeigt den ganzen Kreislauf in dreißig Zeilen:
+      einen Listener für <code class="code">on_atom</code>, der an dem Punkt eine
+      Eingabezeile öffnet, und <code class="code">editor.fill</code> bei
+      <kbd class="keycap">Eingabe</kbd>.</p>
+</section>
+<section id="host-islands" class="section">
+<h2 class="title"><span class="label">25.4. </span>Inseln</h2>
+<p class="para"><span id="host-islands-indexterm-1" class="indexterm"></span>Eine Insel ist ein Teil des Dokuments, der als eigener Text
+      geschrieben wird. Steht die Schreibmarke in einer Insel, beziehen
+      sich <span class="quote">„der Anfang des Dokuments“</span>, <span class="quote">„das
+      Ende“</span> und <span class="quote">„alles auswählen“</span> auf die Insel. Die
+      Option <code class="code">islands</code> nennt die Elemente. In der Mitteilung ist
+      der Rumpf eine Insel: Wählen Sie alles aus, während die Schreibmarke
+      darin steht, werden seine zwei Absätze ohne Kopf und Fuß kopiert.
+      Außerhalb einer Insel beziehen sich die drei auf das
+      Dokument.</p>
+</section>
+<section id="host-prolog" class="section">
+<h2 class="title"><span class="label">25.5. </span>Was vor dem Dokumentelement steht</h2>
+<p class="para"><span id="host-prolog-indexterm-1" class="indexterm"></span>Der Kern hält das Dokumentelement und was darin ist. Die
+      XML-Deklaration, die Dokumenttypdeklaration mit ihrer internen
+      Teilmenge und Kommentare vor dem Dokumentelement werden auf zwei
+      Arten aufbewahrt. Zum Setzen bekommt der Editor sie als Text
+      (<code class="code">prolog</code>) und übergibt sie der Satzmaschine bei jedem
+      Setzen. Zum Schreiben sind sie Teil der ersten Datei, wie sie
+      gelesen wurde, und werden mit ihr unangetastet zurückgeschrieben
+      (nächster Abschnitt). Ein Host, der Dokumente aus eigenen Teilen
+      zusammensetzt und deshalb keine Datei hat, die erhalten bleiben
+      soll, schreibt seinen Prolog selbst vor <code class="code">core.xml()</code>.</p>
+</section>
+<section id="host-files" class="section">
+<h2 class="title"><span class="label">25.6. </span>Die Dateien</h2>
+<p class="para"><span id="host-files-indexterm-1" class="indexterm"></span><span id="host-files-indexterm-2" class="indexterm"></span>Ein Dokument wird als die Dateien geschrieben, aus denen es
+      gelesen wurde. Der Kern merkt sich für jeden Knoten, was in dessen
+      Datei stand. Ein Dokument, das nicht geändert wurde, wird deshalb
+      mit jeder seiner Dateien Byte für Byte so geschrieben, wie es
+      gelesen wurde, und eines, das geändert wurde, unterscheidet sich
+      dort, wo es geändert wurde: Zeilen, Einrückung, Kommentare,
+      Entitätsreferenzen und die Dokumenttypdeklaration bleiben. Das
+      Schreiben ist Sache des Hosts; der Kern sagt, was zu schreiben
+      ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Methode des Kerns</th>
+<th class="entry" scope="col">Was sie antwortet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">source()</code><span id="host-files-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="literal">{ held: true, why: 0 }</code>, wenn die Dateien erhalten werden; sonst <code class="literal">{ held: false, why, file, at }</code>: warum nicht, und wo eine Datei und das Dokument auseinandergingen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_count()</code><span id="host-files-indexterm-4" class="indexterm"></span></td>
+<td class="entry">Aus wie vielen Dateien das Dokument gelesen wurde: aus seiner eigenen, der Datei 0, und aus denen seiner externen Entitäten. 0, wenn sie nicht erhalten werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_path(file)</code><span id="host-files-indexterm-5" class="indexterm"></span>, <code class="code">file_name(file)</code><span id="host-files-indexterm-6" class="indexterm"></span></td>
+<td class="entry">Der Pfad, von dem eine Datei gelesen wurde, wie der Parser ihn aufgelöst hat; und ihr Name von dort aus, wo das Dokument liegt. Vergleichen Sie Namen, nicht Pfade.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_changed(file)</code><span id="host-files-indexterm-7" class="indexterm"></span></td>
+<td class="entry">Ob eine Datei zu schreiben ist, das heißt, ob sie sich von dem unterscheidet, was gelesen wurde.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">touched(file)</code><span id="host-files-indexterm-8" class="indexterm"></span></td>
+<td class="entry">Eine Zahl, die sich geändert hat, wenn die Datei womöglich anders geschrieben wird als bei der letzten Frage; wird keine Datei angegeben, wenn das für irgendeine Datei gilt. Die Zahl meldet eher zu viele Änderungen, nie zu wenige: Eine Seite, die sich die Zahl jeder Datei merkt, fragt <code class="code">file_changed</code> und <code class="code">file_bytes</code> nur für eine Datei, in die ein Schritt geschrieben wurde.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_written(file)</code><span id="host-files-indexterm-9" class="indexterm"></span></td>
+<td class="entry">Die Datei, wie sie zu schreiben ist, und die Angabe, ob sie zum Dokument gehört, wie es dasteht, beides aus einem einzigen Schreibvorgang: <code class="code">{ bytes, live }</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_bytes(file)</code><span id="host-files-indexterm-10" class="indexterm"></span>, <code class="code">file(file)</code><span id="host-files-indexterm-11" class="indexterm"></span></td>
+<td class="entry">Eine Datei, wie sie für das Dokument, wie es dasteht, zu schreiben ist: als Bytes und als Text. Schreiben Sie die Bytes; in einem Text, der aus ihnen erzeugt wurde, ist eine Bytereihenfolge-Markierung verloren gegangen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_live(file)</code><span id="host-files-indexterm-12" class="indexterm"></span></td>
+<td class="entry">Ob eine Datei noch zum Dokument gehört: Eine Datei, deren Element samt der Referenz auf sie herausgenommen wurde, gehört nicht mehr dazu und ist nicht zu schreiben.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="host-files-indexterm-13" class="indexterm"></span>Gespeichert wird dann so:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">await</span> editor.rest();
+<span class="k">if</span> ((<span class="k">await</span> core.source()).held) {
+  <span class="k">for</span> (<span class="k">let</span> file = <span class="n">0</span>, count = <span class="k">await</span> core.file_count(); file &#60; count; file++)
+    <span class="k">if</span> (<span class="k">await</span> core.file_live(file) &#38;&#38; <span class="k">await</span> core.file_changed(file))
+      <span class="k">await</span> store(<span class="k">await</span> core.file_name(file), <span class="k">await</span> core.file_bytes(file));
+} <span class="k">else</span> <span class="k">await</span> store(name, prolog + <span class="k">await</span> core.xml() + <span class="s">'\n'</span>);</code></pre>
+<p class="para">Dabei steht <code class="code">store</code> für das, womit der Host ablegt.
+      Nach den Änderungen der letzten Abschnitte hat die Mitteilung zwei
+      Dateien, von denen sich nur die erste geändert hat; diese wird
+      geschrieben als</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="c">&#60;!-- written by the tenancy desk --&#62;</span>
+<span class="d">&#60;!DOCTYPE</span> notice SYSTEM <span class="s">"notice.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> terms SYSTEM <span class="s">"terms.xml"</span>&#62;
+]&#62;
+&#60;<span class="t">notice</span>&#62;
+  &#60;<span class="t">head</span>&#62;Word to &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"tenant"</span>&#62;Ada Lovelace&#60;/<span class="t">field</span>&#62;&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">body</span>&#62;
+    <span class="e">&#38;terms;</span>
+    &#60;<span class="t">p</span>&#62;The heating is off on Monday,&#60;<span class="t">br</span>/&#62;3 March. We are sorrythe office.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">body</span>&#62;
+  &#60;<span class="t">foot</span>&#62;Sent by &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"sender"</span>&#62;the office&#60;/<span class="t">field</span>&#62;&#60;/<span class="t">foot</span>&#62;
+&#60;/<span class="t">notice</span>&#62;</code></pre>
+<p class="para">mit dem Kommentar, der Teilmenge, der Referenz auf die andere
+      Datei und der Einrückung, wie sie waren.</p>
+<section id="host-files-not" class="section">
+<h3 class="title"><span class="label">25.6.1. </span>Dateien, die sich nicht erhalten lassen</h3>
+<p class="para"><span id="host-files-not-indexterm-1" class="indexterm"></span>Die Dateien werden erhalten, wenn sie XML in UTF-8 sind, dessen
+        Entitäten kein Markup enthalten (eine Entität, die Text oder eine
+        Datei ist, wird erhalten), und wenn keine Datei zweimal gelesen
+        wird. Für jedes andere Dokument nennt <code class="code">source()</code> den
+        Grund und die Stelle, und geschrieben wird allein der Baum:
+        <code class="code">core.xml()</code>, in einer Zeile, hinter dem Prolog,
+        den der Host aufbewahrt hat. Die Gründe, wie die Anwendung sie
+        formuliert: 1 eine Datei wird nicht gelesen, 2 Markup endet
+        nicht, 3 ein Tag, wo das Dokument kein solches Element hat, 4
+        Zeichen, die das Dokument nicht hat, 5 eine Entität, die nicht
+        bekannt ist oder Markup enthält, 6 die Dateien enden und das
+        Dokument nicht, 7 eine Datei wird zweimal gelesen.</p>
+</section>
+<section id="host-files-parts" class="section">
+<h3 class="title"><span class="label">25.6.2. </span>Teile als eigene Dateien</h3>
+<p class="para"><span id="host-files-parts-indexterm-1" class="indexterm"></span><span id="host-files-parts-indexterm-2" class="indexterm"></span><span id="host-files-parts-indexterm-3" class="indexterm"></span><span id="host-files-parts-indexterm-4" class="indexterm"></span><code class="code">editor<wbr>.file_<wbr>split(node, name)</code> macht ein Element zu
+        einer eigenen Datei, deren Name von dort aus angegeben wird, wo
+        das Dokument liegt;
+        <code class="code">editor<wbr>.file_<wbr>join(node)</code> hebt das wieder auf;
+        <code class="code">editor<wbr>.file_<wbr>rename(node, name)</code> benennt die Datei
+        um; <code class="code">editor<wbr>.file_<wbr>proposed(node)</code> schlägt einen Namen
+        vor. Jeder dieser Befehle antwortet mit 0 oder mit einem Grund,
+        den <code class="code">FILE_WHY</code> in Worte fasst. Keiner von ihnen ist
+        ein Schritt des Dokuments: Das Rückgängigmachen nimmt sie nicht
+        zurück, das tut nur der entgegengesetzte Befehl. Nach jedem
+        werden die Dateien neu gezählt, und <code class="code">editor<wbr>.on_<wbr>files</code>
+        wird aufgerufen, wenn der Host diese Eigenschaft belegt hat;
+        alles, was der Host unter der Nummer einer Datei aufbewahrt, zählt
+        er dort neu. Was unter einem alten Namen liegt, zu verschieben
+        oder zu entfernen, ist Sache des Hosts.</p>
+<p class="para"><span id="host-files-parts-indexterm-5" class="indexterm"></span><code class="code">core.file_<wbr>include(holder, at, name)</code> bereitet das
+        Gegenteil einer Aufteilung vor: Eine Datei, die schon daliegt,
+        wird zu einem Teil des Dokuments. Der Kern hat diese Datei nicht
+        gelesen; er nennt deshalb nur die Dateien, wie sie wären,
+        <code class="literal">{ why: 0, files }</code>, damit der Host sie den
+        Bibliotheken vorlegt und das Dokument neu öffnet; dann sagt der
+        Parser, ob das Dokument zulässt, was die Datei enthält.</p>
+</section>
+<section id="host-files-changed" class="section">
+<h3 class="title"><span class="label">25.6.3. </span>Eine Datei, die von außen geändert wurde</h3>
+<p class="para"><span id="host-files-changed-indexterm-1" class="indexterm"></span>Der Editor überwacht nichts. Ein Host, der erfährt, dass sich
+        eine Datei geändert hat, schreibt die neuen Bytes in die Dateien
+        beider Bibliotheken (<code class="code">core.files<wbr>.write(path, bytes)</code>,
+        <code class="code">engine<wbr>.files<wbr>.write(path, bytes)</code>) und ruft dann
+        entweder <code class="code">editor<wbr>.restyle()</code> auf, wenn es eine Datei
+        des Stylesheets war, oder belegt <code class="code">editor<wbr>.prolog</code> neu
+        und öffnet das Dokument mit <code class="code">editor<wbr>.open(name)</code> noch
+        einmal; danach übergibt er seine Regeln erneut. Beim erneuten
+        Öffnen gehen der Verlauf und die Schreibmarke verloren. Was zu
+        tun ist, wenn der Benutzer eigene Änderungen in einer Datei hat, die von außen
+        geändert wurde, entscheidet der Host; die Anwendung führt die
+        beiden Texte mit einem eigenen Modul Zeile für Zeile zusammen
+        und übernimmt, was nicht kollidiert.</p>
+</section>
+</section>
+<section id="host-long" class="section">
+<h2 class="title"><span class="label">25.7. </span>Lange Sitzungen</h2>
+<p class="para"><span id="host-long-indexterm-1" class="indexterm"></span><span id="host-long-indexterm-2" class="indexterm"></span>Der Kern bewahrt jeden Schritt für das Rückgängigmachen auf, und
+      was ein Schritt ersetzt hat, bleibt in seinem Speicher.
+      <code class="code">core.compact(keep)</code> zieht das Dokument auf frischen
+      Speicher um, mit den letzten <code class="code">keep</code> Gruppen, die sich
+      zurücknehmen lassen (100 ohne Angabe), und
+      verwirft den Rest; <code class="code">core.memory_<wbr>bytes()</code> sagt, wie viel
+      Speicher die Bibliothek belegt. Ein Host, dessen Benutzer ein
+      Dokument einen Tag lang offen halten, stößt den Umzug hin und wieder
+      an, in einem Augenblick, in dem vom Editor nichts verlangt
+      wird.</p>
+<p class="para">Ein Aufruf, der eine Bibliothek beendet – ein Trap im
+      WebAssembly –, wirft einen Fehler. Die Instanz ist dann weg und
+      mit ihr das Dokument des Kerns; die Satzmaschine erzeugt für ihren
+      nächsten Lauf eine neue Instanz. Ein Host, der es sich nicht
+      leisten kann, Getipptes zu verlieren, legt die Dateien oft
+      ab.</p>
+</section>
+<section id="host-stable" class="section">
+<h2 class="title"><span class="label">25.8. </span>Worauf sich ein Host verlassen kann</h2>
+<p class="para"><span id="host-stable-indexterm-1" class="indexterm"></span>Nichts in den Quellen verspricht Kompatibilität, und dieser
+      Abschnitt kann es auch nicht. Er sagt, was die Quellen und ihre
+      Tests heute darüber zeigen, auf welche Teile eine Seite bauen kann,
+      die den Editor einbettet, und welche für die Anwendung entstanden
+      sind und sich mit ihr noch ändern können.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was eine Änderung nicht beschädigen darf</dt>
+<dd class="listitem"><p class="para">Die Beispielseite ist der Maßstab für eine Seite, die den
+            Editor einbettet: <code class="code">Core</code> mit seinen Schritten, Regeln und
+            Dateien, die einfache <code class="code">Engine</code>,
+            <code class="code">Editor</code> mit den Griffen eines kleinen
+            Dokumenttyps, <code class="code">View</code> mit <code class="code">on_change</code>
+            und <code class="code">on_atom</code>, <code class="code">bar</code>,
+            <code class="code">path_bar</code> mit <code class="code">asked</code>,
+            <code class="code">tree_panel</code>, <code class="code">finder</code> und
+            <code class="code">words</code>. Die Tests steuern Kern, Editor und
+            Ansicht unter node, mit und ohne die Schalter der Anwendung,
+            und die öffentliche Aufstellung sagt von der Leiste aus den
+            Griffen, dass sich an ihr nichts änderte, als die Anwendung
+            eine andere bekam. Die Bedienfelder selbst werden ohne
+            Browser nicht getestet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ausgeschaltet, solange Sie es nicht verlangen</dt>
+<dd class="listitem"><p class="para">Was für die Anwendung hinzukam, ist eine Option, die
+            ohne Angabe ausgeschaltet ist, ein Listener, den niemand
+            belegen muss, eine neue Methode oder
+            ein neues Modul: <code class="code">stops</code>, <code class="code">exact</code> und
+            <code class="code">written</code> des Editors; <code class="code">links</code>,
+            <code class="code">on_unset</code>, <code class="code">on_context</code> und
+            <code class="code">on_address</code> der Ansicht; <code class="code">used</code>,
+            <code class="code">selected</code>, <code class="code">over</code> und
+            <code class="code">tips</code> des Pfads; <code class="code">mark_element</code>,
+            <code class="code">marks_<wbr>named</code>, <code class="code">used</code>,
+            <code class="code">values_used</code>, <code class="code">revoke</code>;
+            <code class="filename">elements.mjs</code>,
+            <code class="filename">hints.mjs</code>,
+            <code class="filename">icons.mjs</code>. Eine Seite, die nichts davon
+            verwendet, hat eine Schreibmarke, die so tippt, wie das Zeichen
+            vor ihr ist, und deren Schritte von Absatz zu Absatz führen;
+            ein Klick ist dort einfach ein Klick.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Jünger und noch in Bewegung</dt>
+<dd class="listitem"><p class="para">Dieselbe Liste, andersherum gelesen. Die exakte
+            Schreibmarke mit den Plätzen, die sie für das anlegt, was als
+            Nächstes getippt wird, die Karten des Pfads, das Vokabular
+            der Hinweise (Version 1) und die Symbole wurden noch
+            geändert, als dies geschrieben wurde. Nehmen Sie sie, wenn
+            Sie wollen, was die Anwendung hat, und rechnen Sie damit, ihr
+            folgen zu müssen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Überhaupt keine Schnittstelle</dt>
+<dd class="listitem"><p class="para">Alles, worauf eine Seite zugreift, indem sie die Methoden
+            umgeht: die Felder eines Editors, die in <a class="xref" href="editor-api.html">Kapitel 23</a> nicht genannt sind, die Objekte einer
+            <code class="code">Geometry</code>, die Elemente, die die Ansicht im
+            Rahmen einer Seite erzeugt, abgesehen von ihren Klassennamen,
+            die Nummern der Knoten über ein erneutes Öffnen des Dokuments
+            hinweg. All das sind einfache Eigenschaften in JavaScript und
+            lassen sich lesen; nichts sichert, dass sie bleiben, wo sie
+            sind.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="host-stable-indexterm-2" class="indexterm"></span>Zwei Regeln für den Gebrauch gehören hierher, weil es wie ein
+      Fehler des Editors aussieht, wenn sie verletzt werden. Geben Sie
+      jeden Befehl über <code class="code">view.run</code> (<a class="xref" href="editor-api.html#editor-api-order">Abschnitt 23.12</a>). Und rufen Sie
+      <code class="code">editor.rest()</code> auf, bevor Sie das Dokument irgendwohin
+      schreiben, damit ein Platz, der für das angelegt wurde, was als
+      Nächstes getippt wird, nicht mitgeschrieben wird.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="view-api.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 24. Die Ansicht und ihre Bedienfelder</span></a><a rel="next" class="next" href="keys.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang A. Tasten</span></a></nav>
+</footer>
+</body>
+</html>

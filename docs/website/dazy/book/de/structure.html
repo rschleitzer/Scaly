@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="elements.html" title="Kapitel 5. Der Pfad, die Karten und der Katalog">
+<link rel="next" href="blocks.html" title="Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../structure.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="elements.html" title="Kapitel 5. Der Pfad, die Karten und der Katalog"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="blocks.html" title="Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../structure.html">English</a></nav>
+</header>
+<main id="text">
+<section id="structure" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Die Struktur: zwischen den Elementen, und der Baum</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="structure.html#structure-places"><span class="label">6.1. </span>Stellen zwischen Elementen</a></li>
+<li class="section"><a href="structure.html#structure-there"><span class="label">6.2. </span>Dorthin gelangen</a></li>
+<li class="section"><a href="structure.html#structure-shown"><span class="label">6.3. </span>Was die Seite dort zeigt</a></li>
+<li class="section"><a href="structure.html#structure-steps"><span class="label">6.4. </span>Sich zwischen Elementen bewegen</a></li>
+<li class="section"><a href="structure.html#structure-insert"><span class="label">6.5. </span>Ein Element hereinholen</a></li>
+<li class="section"><a href="structure.html#structure-erase"><span class="label">6.6. </span>Ein Element entfernen</a></li>
+<li class="section"><a href="structure.html#structure-select"><span class="label">6.7. </span>Ganze Elemente auswählen</a></li>
+<li class="section"><a href="structure.html#structure-wrap"><span class="label">6.8. </span>Umschließen und Auflösen</a></li>
+<li class="section"><a href="structure.html#structure-tree"><span class="label">6.9. </span>Der Baum</a><ol>
+<li class="section"><a href="structure.html#structure-tree-rows"><span class="label">6.9.1. </span>Zeilen</a></li>
+<li class="section"><a href="structure.html#structure-tree-gaps"><span class="label">6.9.2. </span>Zwischen den Zeilen</a></li>
+<li class="section"><a href="structure.html#structure-tree-menu"><span class="label">6.9.3. </span>Das Menü einer Zeile</a></li>
+<li class="section"><a href="structure.html#structure-tree-follows"><span class="label">6.9.4. </span>Der Baum folgt der Schreibmarke</a></li>
+</ol>
+</li>
+<li class="section"><a href="structure.html#structure-not"><span class="label">6.10. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para">Text wird in den Zeilen der Seite bearbeitet. Die Struktur
+    wird im Weißraum zwischen den Zeilen bearbeitet: an den Stellen, an
+    denen ein Tag stünde, wenn die Seite Tags zeigte. Dieses Kapitel
+    zeigt, wie die Schreibmarke an eine solche Stelle gelangt, was sich
+    dort tun lässt, wie ganze Elemente ausgewählt, umschlossen
+    und entfernt werden und wie
+    der Baum neben den Seiten all das auf einmal zeigt.</p>
+<section id="structure-places" class="section">
+<h2 class="title"><span class="label">6.1. </span>Stellen zwischen Elementen</h2>
+<p class="para">Sehen Sie sich ein Stück eines Dokuments als XML an:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">section</span>&#62;
+  &#60;<span class="t">title</span>&#62;Installing&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">itemizedlist</span>&#62;
+    &#60;<span class="t">listitem</span>&#62;
+      &#60;<span class="t">para</span>&#62;An item.&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">listitem</span>&#62;
+  &#60;/<span class="t">itemizedlist</span>&#62;
+&#60;/<span class="t">section</span>&#62;</code></pre>
+<p class="para"><span id="structure-places-indexterm-1" class="indexterm"></span><span id="structure-places-indexterm-2" class="indexterm"></span>Ein <code class="code">section</code> nimmt keinen eigenen Text auf. Es
+      enthält Elemente: einen Titel, einen Absatz, eine Liste. Zwischen
+      diesen Elementen liegen Stellen, an denen nichts getippt werden
+      kann, an denen aber ein weiteres Element stehen könnte: zwischen dem
+      Titel und dem Absatz, zwischen dem Absatz und der Liste, hinter der
+      Liste. Auch die Liste hat solche Stellen, vor ihrem Listenpunkt und
+      hinter ihm, und der Listenpunkt ebenso.</p>
+<p class="para">Kein Zeichen auf der Seite zeigt eine solche Stelle, und in
+      einem gewöhnlichen Editor könnten Sie nicht dorthin gehen. In dazy
+      kann die Schreibmarke dort stehen, und so sagen Sie genau, wo etwas
+      Neues hereinkommen soll: Hinter der Liste, aber noch im Abschnitt,
+      und hinter dem Abschnitt – das sind für einen Absatz zwei
+      verschiedene Stellen, obwohl sie im selben Weißraum der Seite
+      liegen.</p>
+</section>
+<section id="structure-there" class="section">
+<h2 class="title"><span class="label">6.2. </span>Dorthin gelangen</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Schritt für Schritt</dt>
+<dd class="listitem"><p class="para"><span id="structure-there-indexterm-1" class="indexterm"></span>Mit den Pfeiltasten allein ruht die Schreibmarke auf dem Weg
+            aus einem Absatz hinaus zwischen Elementen.
+            <kbd class="keycap">Pfeil rechts</kbd> am Ende eines Absatzes,
+            <kbd class="keycap">Pfeil links</kbd> an seinem
+            Anfang, <kbd class="keycap">Pfeil unten</kbd> in seiner letzten Zeile
+            und <kbd class="keycap">Pfeil oben</kbd> in seiner ersten führen
+            sie nicht sofort in den benachbarten Absatz, sondern an die
+            Stelle hinter dem Absatz, in dem sie steht, oder vor
+            ihm.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Durch Hinausgehen</dt>
+<dd class="listitem"><p class="para"><kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil unten</kbd> führt
+            die Schreibmarke aus dem heraus, worin sie steht, an die
+            Stelle dahinter; <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil
+            oben</kbd> an die Stelle davor. Steht sie in Text, führt
+            das aus dem Absatz heraus, beim nächsten Tastendruck aus dem
+            Element um den Absatz, und so weiter nach außen. Auf einem Mac
+            sind es die Tasten
+            <kbd class="keycap">Wahl</kbd>+<kbd class="keycap">Befehl</kbd> mit
+            <kbd class="keycap">Pfeil unten</kbd> oder <kbd class="keycap">Pfeil
+            oben</kbd>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Über den Baum</dt>
+<dd class="listitem"><p class="para">Klicken Sie zwischen zwei Zeilen des Baums (<a class="xref" href="structure.html#structure-tree">Abschnitt 6.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Klick auf die Seite stellt die Schreibmarke immer in Text,
+      nie zwischen Elemente.</p>
+</section>
+<section id="structure-shown" class="section">
+<h2 class="title"><span class="label">6.3. </span>Was die Seite dort zeigt</h2>
+<p class="para"><span id="structure-shown-indexterm-1" class="indexterm"></span><span id="structure-shown-indexterm-2" class="indexterm"></span><span id="structure-shown-indexterm-3" class="indexterm"></span>Zwischen Elementen ist die Schreibmarke eine rote Linie quer
+      über die Seite, im Weißraum zwischen dem, was vor ihr steht, und
+      dem, was hinter ihr steht, so breit wie das Element, in dem sie
+      steht. Vor die Linie schreibt die Seite die beiden Tags, zwischen
+      denen die Schreibmarke steht. Es sind die einzigen Tags, die die
+      Seite je zeigt, und sie nehmen keinen Raum ein.</p>
+<p class="para">Der Pfad unter der Leiste endet mit denselben beiden Tags, und
+      der Baum markiert die Stelle zwischen seinen Zeilen.</p>
+<p class="para">Oft teilen sich mehrere Stellen einen Weißraum. Hinter dem
+      letzten Listenpunkt einer Liste, die einen Abschnitt beendet, liegen
+      das Ende des Absatzes des Listenpunkts, das Ende des Listenpunkts,
+      das Ende der Liste und das Ende des Abschnitts. Die Seite zeigt jede
+      dieser Stellen auf ihrer eigenen Höhe in diesem Weißraum, in der
+      Reihenfolge des Dokuments, und die Breite der Linie sagt Ihnen, wie
+      weit außen Sie sind: Die Linie einer Stelle im Listenpunkt ist so
+      breit wie der Listenpunkt, die Linie einer Stelle im Abschnitt so
+      breit wie der Abschnitt.</p>
+</section>
+<section id="structure-steps" class="section">
+<h2 class="title"><span class="label">6.4. </span>Sich zwischen Elementen bewegen</h2>
+<p class="para"><span id="structure-steps-indexterm-1" class="indexterm"></span>Zwischen Elementen führt eine Pfeiltaste mit jedem Schritt über
+      <em class="emphasis">ein Tag</em>: in das Element hinein, das dort
+      beginnt, oder aus dem Element heraus, das dort endet. Beginnen Sie
+      im Beispiel oben am Ende von <span class="quote">„Unpack the archive.“</span> und
+      drücken Sie viermal <kbd class="keycap">Pfeil rechts</kbd>. Der Pfad endet
+      nacheinander mit:</p>
+<pre class="screen">
+&#60;/para&#62;‸&#60;itemizedlist&#62;      between the paragraph and the list
+&#60;itemizedlist&#62;‸&#60;listitem&#62;   in the list, before its item
+&#60;listitem&#62;‸&#60;para&#62;          in the item, before its paragraph
+para                         in the text, before "An item."</pre>
+<p class="para"><kbd class="keycap">Pfeil oben</kbd> und <kbd class="keycap">Pfeil unten</kbd>
+      gehen auf dieselbe Weise über ein Tag. Führen sie in einen Absatz
+      hinein, so kommt die Schreibmarke in seine erste oder seine letzte
+      Zeile, in dem Abstand von der linken Kante, den eine Folge solcher
+      Schritte beibehält.</p>
+<p class="para">Zusammen mit der Taste des größeren Schritts
+      (<kbd class="keycap">Strg</kbd>; auf einem Mac <kbd class="keycap">Wahl</kbd>) gehen
+      <kbd class="keycap">Pfeil oben</kbd> und <kbd class="keycap">Pfeil unten</kbd> über
+      ein ganzes Element: von der Stelle vor der Liste an die
+      Stelle hinter der Liste, ohne hineinzugehen.</p>
+</section>
+<section id="structure-insert" class="section">
+<h2 class="title"><span class="label">6.5. </span>Ein Element hereinholen</h2>
+<p class="para"><span id="structure-insert-indexterm-1" class="indexterm"></span><span id="structure-insert-indexterm-2" class="indexterm"></span>Solange die Schreibmarke zwischen Elementen steht, zeigt eine
+      Karte unter ihr den Katalog dieser Stelle: was das Dokument genau
+      dort zulässt. Sie erscheint von selbst und verschwindet, wenn die
+      Schreibmarke die Stelle verlässt. Ihre Überschrift sagt, wo
+      Sie sind, zum Beispiel
+      <span class="guilabel">between para and itemizedlist</span> (zwischen para
+      und itemizedlist) oder <span class="guilabel">behind para, in listitem</span>
+      (hinter para, in listitem).</p>
+<p class="para">Die Karte zieht die Tastatur nicht schon dadurch an sich, dass
+      sie erscheint. Die Pfeiltasten bewegen weiter die Schreibmarke, und die
+      Karte folgt. Es gibt drei Wege, aus ihr zu wählen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Tippen Sie den Namen.</em> Text, der
+          zwischen Elementen getippt wird, wird nie Text des Dokuments; er
+          geht in das Feld der Karte und engt die Liste ein. Tippen Sie
+          <kbd class="userinput">para</kbd> und drücken Sie
+          <kbd class="keycap">Eingabe</kbd>: Ein Absatz kommt herein, und die
+          Schreibmarke steht in ihm.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Drücken Sie zuerst
+          <kbd class="keycap">Eingabe</kbd>.</em> Die Tastatur gehört nun dem
+          Feld der Karte. Engen Sie die Liste durch Tippen ein, markieren
+          Sie mit <kbd class="keycap">Pfeil unten</kbd> und <kbd class="keycap">Pfeil
+          oben</kbd> einen anderen Namen und drücken Sie noch einmal
+          <kbd class="keycap">Eingabe</kbd>, um den markierten zu
+          übernehmen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Klicken Sie auf einen Namen.</em></p>
+</li>
+</ul>
+</div>
+<p class="para"><kbd class="keycap">Esc</kbd> schickt die Karte weg, bis die Schreibmarke
+      an einer anderen Stelle steht.</p>
+<p class="para">Alles, was hier gewählt wird, kommt als Ganzes herein (<a class="xref" href="elements.html#elements-catalogue-whole">Abschnitt 5.4.2</a>), auch ein Element, das Text
+      aufnimmt: Zwischen Elementen gibt es keinen Text, über den es gelegt
+      werden könnte.</p>
+</section>
+<section id="structure-erase" class="section">
+<h2 class="title"><span class="label">6.6. </span>Ein Element entfernen</h2>
+<p class="para"><span id="structure-erase-indexterm-1" class="indexterm"></span><span id="structure-erase-indexterm-2" class="indexterm"></span>Zwischen Elementen wirkt die <kbd class="keycap">Rücktaste</kbd> auf das
+      Element vor der Schreibmarke und <kbd class="keycap">Entf</kbd> auf das
+      dahinter, in zwei Schritten. Der erste Tastendruck wählt das Element
+      aus, sodass Sie sehen, was verschwinden wird. Der zweite entfernt es
+      mit allem, was darin ist. An einem Element, in dem kein Zeichen
+      steht, lässt sich keine Auswahl zeigen; es verschwindet beim ersten
+      Tastendruck.</p>
+<p class="para">Auch hier entscheidet der Dokumenttyp. Ein Element, das im
+      Dokument nicht fehlen darf, bleibt, und die Seite sagt, warum. So
+      bleiben der einzige Absatz einer Anmerkung, die etwas enthalten
+      muss, und ein Abschnitt, auf den etwas verweist.</p>
+<p class="para">Wird ein Element auf diese Weise entfernt, so wird das als
+      eines rückgängig gemacht.</p>
+</section>
+<section id="structure-select" class="section">
+<h2 class="title"><span class="label">6.7. </span>Ganze Elemente auswählen</h2>
+<p class="para"><span id="structure-select-indexterm-1" class="indexterm"></span>Text auszuwählen und Elemente auszuwählen sind verschiedene
+      Dinge. Eine Auswahl vom ersten bis zum letzten Zeichen eines
+      Absatzes ist sein Text; das Absatzelement gehört nicht dazu. Um
+      Elemente als Ganzes auszuwählen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">halten Sie zwischen Elementen <kbd class="keycap">Umschalt</kbd>
+          gedrückt und drücken Sie <kbd class="keycap">Pfeil unten</kbd> oder
+          <kbd class="keycap">Pfeil oben</kbd>: Jeder Tastendruck nimmt ein weiteres
+          Element hinzu, eines nach dem anderen;</p>
+</li>
+<li class="listitem"><p class="para">oder doppelklicken Sie im Baum auf die Zeile eines
+          Elements.</p>
+</li>
+</ul>
+</div>
+<p class="para">So ausgewählte Elemente können entfernt werden, und sie können
+      in ein neues Element gelegt werden.</p>
+</section>
+<section id="structure-wrap" class="section">
+<h2 class="title"><span class="label">6.8. </span>Umschließen und Auflösen</h2>
+<p class="para"><span id="structure-wrap-indexterm-1" class="indexterm"></span><span id="structure-wrap-indexterm-2" class="indexterm"></span><dfn class="firstterm">Umschließen</dfn> heißt, ein neues Element um
+      Elemente zu legen, die schon da sind: ein <code class="code">note</code> um
+      einen Absatz, einen Abschnitt um einen Absatz und die Liste
+      dahinter.</p>
+<p class="para">Wählen Sie die Elemente als Ganzes aus. Die Karte unter der
+      Schreibmarke zeigt nun anstelle des Katalogs, was um die Auswahl
+      gelegt werden kann. Ihre Überschrift lautet <span class="guilabel">around
+      para</span> (um para) oder <span class="guilabel">around 2 elements, para to
+      itemizedlist</span> (um 2 Elemente, para bis itemizedlist). Auch
+      diese Liste kommt aus dem Dokumenttyp: Sie enthält jedes Element,
+      das das Dokument an dieser Stelle zulässt und dessen eigener Inhalt
+      zulässt, was Sie ausgewählt haben. Muss das neue Element vor Ihren
+      Elementen etwas enthalten, ist das am Namen zu sehen:
+      <span class="guilabel">sect2 + title</span> ist ein Abschnitt, der mit einem
+      Titel hereinkommt.</p>
+<p class="para">Wählen Sie einen Namen wie in jedem Katalog. Das Umschließen
+      wird als eines rückgängig gemacht. Nach dem Umschließen steht die
+      Schreibmarke an der ersten Stelle für Text in dem, was mit dem
+      umschließenden Element hereinkam (im Beispiel im neuen Titel); kam
+      nichts mit ihm herein, ist das neue Element ausgewählt.</p>
+<p class="para"><dfn class="firstterm">Auflösen</dfn> ist das Umgekehrte: Die Tags
+      eines Elements verschwinden, und was es enthielt, steht nun
+      ausgewählt an seiner Stelle. Das Dokument muss diesen
+      Inhalt an dieser Stelle zulassen. Die Tags eines
+      <code class="code">note</code> können verschwinden und
+      seine Absätze zurücklassen; die Tags eines Abschnitts mit einem
+      Titel können es nicht, weil der Titel dann zwischen Absätzen
+      stünde.</p>
+<p class="para">Beide Befehle stehen auch in der Karte eines Elements –
+      <span class="guibutton">wrap in …</span> (umschließen mit …) und
+      <span class="guibutton">unwrap</span> (auflösen), siehe
+      <a class="xref" href="elements.html#elements-card">Abschnitt 5.3</a> – und im Menü einer Zeile des
+      Baums, wo sie auf dieses eine Element wirken.</p>
+<p class="para">Das Umschließen bietet jeweils ein Element an. Was zwei braucht
+      (eine Liste um Absätze besteht aus der Liste und einem Listenpunkt
+      für jeden Absatz), steht nicht in dieser Karte; für Listen
+      nehmen Sie die Listenschaltfläche der Leiste (<a class="xref" href="blocks.html#blocks-lists">Abschnitt 7.3</a>).</p>
+</section>
+<section id="structure-tree" class="section">
+<h2 class="title"><span class="label">6.9. </span>Der Baum</h2>
+<p class="para"><span id="structure-tree-indexterm-1" class="indexterm"></span><span id="structure-tree-indexterm-2" class="indexterm"></span>Die Schaltfläche <span class="guibutton">structure</span> (Struktur)
+      zeigt und verbirgt ein Bedienfeld links von den Seiten: das Dokument
+      als Baum. (Ein Buch mit Stichwörtern kann an dieser Stelle
+      stattdessen sein Stichwortverzeichnis haben; eines der beiden ist zu
+      sehen: <a class="xref" href="indexing.html#indexing-panel">Abschnitt 11.5</a>.)</p>
+<section id="structure-tree-rows" class="section">
+<h3 class="title"><span class="label">6.9.1. </span>Zeilen</h3>
+<p class="para">Eine Zeile steht für ein Element: Sie zeigt seinen Namen und,
+        in Grau, wie es beginnt. Bei einem Abschnitt ist das seine
+        Überschrift, bei einer Liste ihr erster Listenpunkt, sodass
+        sich der Baum eines Buchs wie
+        sein Inhaltsverzeichnis liest. Das kleine Dreieck vor einem Namen
+        öffnet die Zeile und zeigt die Elemente, die das Element enthält,
+        jeweils eine Ebene. Ein Buch von einem Megabyte besteht im Baum
+        aus einem Dutzend Zeilen, bis Sie eine öffnen.</p>
+<p class="para">Ein Element, das eine eigene Datei ist, etwa ein Kapitel, das
+        in seiner eigenen Datei liegt, zeigt den Namen der Datei am Ende
+        seiner Zeile (<a class="xref" href="files.html#files-modules">Abschnitt 10.3</a>).</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Zeiger über einer Zeile:</em> Der Rahmen
+            des Elements erscheint auf den Seiten, wie bei einem Namen im
+            Pfad.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Klick:</em> Die Schreibmarke geht in das
+            Element.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Doppelklick:</em> Das Element wird als
+            Ganzes ausgewählt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die andere Taste:</em> ein Menü für das
+            Element.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="structure-tree-gaps" class="section">
+<h3 class="title"><span class="label">6.9.2. </span>Zwischen den Zeilen</h3>
+<p class="para"><span id="structure-tree-gaps-indexterm-1" class="indexterm"></span><span id="structure-tree-gaps-indexterm-2" class="indexterm"></span>Zwischen den Zeilen eines Elements, das keinen Text aufnimmt,
+        liegen die Stellen zwischen Elementen: vor seinem ersten Element,
+        zwischen zweien, hinter seinem letzten. Bewegen Sie den Zeiger
+        zwischen zwei Zeilen, und eine Linie erscheint; klicken Sie, und
+        die Schreibmarke steht an dieser Stelle. Das ist der direkteste
+        Weg zu sagen: <span class="quote">„hier, zwischen diesen beiden“</span>, und die
+        Seite zeigt dann die Stelle und ihren Katalog wie oben
+        beschrieben.</p>
+</section>
+<section id="structure-tree-menu" class="section">
+<h3 class="title"><span class="label">6.9.3. </span>Das Menü einer Zeile</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">select</span> (auswählen)</dt>
+<dd class="listitem"><p class="para"><span id="structure-tree-menu-indexterm-1" class="indexterm"></span>Wählt das Element als Ganzes aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">wrap in …</span></dt>
+<dd class="listitem"><p class="para">Wählt das Element aus und zeigt unter der Schreibmarke
+              auf der Seite, was darum gelegt werden kann.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">unwrap</span></dt>
+<dd class="listitem"><p class="para">Nimmt seine Tags weg; was es enthält, bleibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">delete</span> (löschen)</dt>
+<dd class="listitem"><p class="para">Nimmt das Element mit allem, was darin ist, aus dem
+              Dokument. Das wird als eines rückgängig gemacht. Was im
+              Dokument nicht fehlen darf, bleibt, und die Seite sagt,
+              warum.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Darunter hat das Menü die Befehle für Dateien: ein Element
+        wird zu einer eigenen Datei, eine Datei wird in die Datei um sie
+        herum zurückgenommen, eine Datei wird umbenannt, und eine Datei
+        des Verzeichnisses wird in das Dokument geholt. <a class="xref" href="files.html#files-modules">Abschnitt 10.3</a> erklärt sie.</p>
+</section>
+<section id="structure-tree-follows" class="section">
+<h3 class="title"><span class="label">6.9.4. </span>Der Baum folgt der Schreibmarke</h3>
+<p class="para">Wohin die Schreibmarke auch geht, der Baum öffnet die
+        Elemente, in denen sie liegt, und markiert das, in dem sie steht,
+        oder die Stelle zwischen zwei Zeilen, wenn sie zwischen Elementen
+        steht. Was der Baum geöffnet hat, um der Schreibmarke zu folgen,
+        schließt er wieder, wenn die Schreibmarke es verlassen hat; was
+        Sie selbst geöffnet haben, bleibt offen.</p>
+<p class="para">Der Baum nimmt keine Tasten an. Die Tastatur bleibt im Text,
+        und Sie müssen nie in die Seite zurückklicken, nachdem Sie den
+        Baum benutzt haben.</p>
+</section>
+</section>
+<section id="structure-not" class="section">
+<h2 class="title"><span class="label">6.10. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Klick auf die Seite stellt die Schreibmarke nicht
+          zwischen Elemente. Nehmen Sie die Tasten oder den Baum.</p>
+</li>
+<li class="listitem"><p class="para">Die Karte unter der Schreibmarke liegt über dem, was die
+          Seite dort zeigt (über den Zeilen oberhalb der Schreibmarke, wenn
+          unter ihr im Fenster kein Platz ist). <kbd class="keycap">Esc</kbd>
+          schickt sie weg.</p>
+</li>
+<li class="listitem"><p class="para">Absätze ohne Inhalt nehmen auf der Seite keinen Raum ein,
+          sodass mehrere von ihnen und die Stellen zwischen ihnen auf
+          einer Höhe erscheinen. Der Pfad und der Baum unterscheiden
+          sie.</p>
+</li>
+<li class="listitem"><p class="para">Von Elementen, die als Ganzes ausgewählt sind, wird der Text
+          kopiert, und kein Befehl fügt ein Element mit seinen Tags ein.
+          Um einen Abschnitt zu verschieben, gibt es noch kein
+          Ausschneiden und Einfügen von Elementen.</p>
+</li>
+<li class="listitem"><p class="para">Der Baum zeigt nicht, was ausgewählt ist.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="elements.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Der Pfad, die Karten und der Katalog</span></a><a rel="next" class="next" href="blocks.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang B. Die Hinweise: eine Referenz – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="keys.html" title="Anhang A. Tasten">
+<link rel="next" href="program.html" title="Anhang C. Das lokale Programm">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../hints-reference.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang B. Die Hinweise: eine Referenz</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="keys.html" title="Anhang A. Tasten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="program.html" title="Anhang C. Das lokale Programm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../hints-reference.html">English</a></nav>
+</header>
+<main id="text">
+<section id="hints-reference" class="appendix">
+<h1 class="title"><span class="label">Anhang B. </span>Die Hinweise: eine Referenz</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="hints-reference.html#hr-form"><span class="label">B.1. </span>Die Form eines Hinweises</a><ol>
+<li class="section"><a href="hints-reference.html#hr-where"><span class="label">B.1.1. </span>Wo Hinweise stehen</a></li>
+<li class="section"><a href="hints-reference.html#hr-version"><span class="label">B.1.2. </span>Die Version</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-about"><span class="label">B.2. </span>Wovon ein Hinweis handelt</a></li>
+<li class="section"><a href="hints-reference.html#hr-names"><span class="label">B.3. </span>Die Pseudoattribute</a></li>
+<li class="section"><a href="hints-reference.html#hr-tips"><span class="label">B.4. </span>Tipps</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles"><span class="label">B.5. </span>Rollen</a><ol>
+<li class="section"><a href="hints-reference.html#hr-roles-inline"><span class="label">B.5.1. </span>Rollen in der Zeile</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-block"><span class="label">B.5.2. </span>Rollen der Absätze und dessen, was um sie herum liegt</a></li>
+<li class="section"><a href="hints-reference.html#hr-preferred"><span class="label">B.5.3. </span>Mehr als ein Element für eine Rolle</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-page"><span class="label">B.5.4. </span>Was ein aus dem Dokumenttyp erzeugtes Stylesheet setzt</a></li>
+<li class="section"><a href="hints-reference.html#hr-icons"><span class="label">B.5.5. </span>Symbole</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-checks"><span class="label">B.6. </span>Prüfungen</a><ol>
+<li class="section"><a href="hints-reference.html#hr-errors"><span class="label">B.6.1. </span>Fehler</a></li>
+<li class="section"><a href="hints-reference.html#hr-warnings"><span class="label">B.6.2. </span>Warnungen</a></li>
+<li class="section"><a href="hints-reference.html#hr-left"><span class="label">B.6.3. </span>Was übrig bleibt</a></li>
+<li class="section"><a href="hints-reference.html#hr-reported"><span class="label">B.6.4. </span>Wo die Anwendung meldet</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-under"><span class="label">B.7. </span>Einem Dokumenttyp untergelegte Hinweise</a></li>
+<li class="section"><a href="hints-reference.html#hr-handles"><span class="label">B.8. </span>Hinweise und Griffe zusammen</a></li>
+<li class="section"><a href="hints-reference.html#hr-example"><span class="label">B.9. </span>Ein vollständiges Beispiel</a></li>
+<li class="section"><a href="hints-reference.html#hr-not"><span class="label">B.10. </span>Was die Hinweise nicht haben</a></li>
+</ol>
+</nav>
+<p class="para">Dieser Anhang ist das vollständige Vokabular der Hinweise in der
+    Version 1: wie ein Hinweis geschrieben wird, jedes Pseudoattribut, jede
+    Rolle und was der Editor aus ihr macht, jede Prüfung und jede Meldung.
+    Wie man Hinweise schreibt, lernt man in <a class="xref" href="hints.html">Kapitel 19</a>.</p>
+<section id="hr-form" class="section">
+<h2 class="title"><span class="label">B.1. </span>Die Form eines Hinweises</h2>
+<p class="para"><span id="hr-form-indexterm-1" class="indexterm"></span>Ein Hinweis ist eine Verarbeitungsanweisung mit dem Ziel
+      <code class="literal">ed</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"A remark, set apart from the text"</span>?&#62;</code></pre>
+<p class="para">Auf das Ziel folgen Pseudoattribute, geschrieben wie die der
+      XML-Deklaration: ein Name, ein
+      Gleichheitszeichen und ein Wert zwischen zwei doppelten oder zwei
+      einfachen Anführungszeichen. Um das Gleichheitszeichen darf
+      Leerraum stehen, und ein Hinweis darf über mehrere Zeilen gehen.
+      Ein Wert wird genau so übernommen, wie er geschrieben ist: In einer
+      Verarbeitungsanweisung wird keine Entitäts- und keine
+      Zeichenreferenz aufgelöst. Ein Wert zwischen einfachen
+      Anführungszeichen darf doppelte enthalten und umgekehrt.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span>
+     <span class="a">value</span>=<span class="s">"justify"</span> <span class="a">tip</span>=<span class="s">"Both edges straight"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">'i'</span> <span class="a">tip</span>=<span class="s">'Slanted: a title, a word of another language -- "so"'</span>?&#62;</code></pre>
+<section id="hr-where" class="section">
+<h3 class="title"><span class="label">B.1.1. </span>Wo Hinweise stehen</h3>
+<p class="para"><span id="hr-where-indexterm-1" class="indexterm"></span>Hinweise stehen zwischen den Deklarationen des Dokumenttyps. Der
+        Parser liest sie mit dem Dokumenttyp, wo immer dessen
+        Deklarationen stehen: in der DTD selbst oder in einer Datei, die
+        die DTD hereinholt. Eine Datei darf Hinweise und nichts sonst
+        enthalten und als Parameterentität hereingeholt werden:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ENTITY</span> % ed SYSTEM <span class="s">"docbook.ed"</span>&#62; <span class="e">%ed;</span></code></pre>
+<p class="para">Ein Hinweis hängt nie davon ab, wo er steht. Er nennt immer
+        selbst, wovon er handelt. Die Hinweise eines
+        Dokumenttyps können deshalb beisammenstehen, sortiert, wie ihr
+        Autor es mag, oder verteilt auf die Deklarationen, zu denen sie
+        gehören.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Verarbeitungsanweisung <code class="literal">ed</code>, die in
+            einem <em class="emphasis">Dokument</em> steht, mitten in dessen
+            Text, ist kein Hinweis und wird nicht als einer
+            gelesen.</p>
+</li>
+<li class="listitem"><p class="para">Ein Hinweis in einem Kommentar wird nicht gelesen.
+            Kein Parser reicht Kommentare weiter; aus diesem Grund sind
+            Hinweise Verarbeitungsanweisungen.</p>
+</li>
+<li class="listitem"><p class="para">Verarbeitungsanweisungen mit anderen Zielen (etwa
+            <code class="literal">&#60;?xml<span class="nb">-s</span>tylesheet …?&#62;</code>) haben mit den
+            Hinweisen nichts zu tun und werden übergangen. Ein Ziel, das
+            mit <code class="literal">ed-</code> beginnt und nicht
+            <code class="literal">ed<span class="nb">-v</span>ersion</code> heißt, wird als Fehler
+            gemeldet.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die interne Teilmenge der Dokumenttypdeklaration eines
+        Dokuments gehört zu seinem Dokumenttyp: Ein Hinweis, der dort
+        steht, wird wie die anderen gelesen und gilt für dieses
+        Dokument.</p>
+</section>
+<section id="hr-version" class="section">
+<h3 class="title"><span class="label">B.1.2. </span>Die Version</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;</code></pre>
+<p class="para"><span id="hr-version-indexterm-1" class="indexterm"></span>gibt an, in welcher Version dieses Vokabulars die Hinweise
+        geschrieben sind. Die hier beschriebene Version, und die einzige,
+        die der Editor liest, ist 1. Eine andere Zahl wird als Fehler
+        gemeldet; die Hinweise werden dann trotzdem gelesen, so weit es
+        geht.</p>
+</section>
+</section>
+<section id="hr-about" class="section">
+<h2 class="title"><span class="label">B.2. </span>Wovon ein Hinweis handelt</h2>
+<p class="para">Ein Hinweis handelt von einem Element oder von einem Attribut,
+      nie von beidem. Welches von beiden es ist, sagt er mit einem von
+      zwei Pseudoattributen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Geschrieben</th>
+<th class="entry" scope="col">Der Hinweis handelt von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">element="E"</code></td>
+<td class="entry">dem Element E, wo immer es steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">element="E" context="P"</code></td>
+<td class="entry">dem Element E, wenn es direkt im Element P steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">element="E" attr="A" value="V"</code></td>
+<td class="entry">dem Element E, wenn sein Attribut A den Wert V hat (nur für eine Rolle)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">attlist="E" attr="A"</code></td>
+<td class="entry">dem Attribut A des Elements E</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">attlist="E" attr="A" value="V"</code></td>
+<td class="entry">dem Wert V dieses Attributs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Mehrere Hinweise dürfen von demselben Element oder Attribut
+      handeln. Sie werden zusammengelegt.</p>
+</section>
+<section id="hr-names" class="section">
+<h2 class="title"><span class="label">B.3. </span>Die Pseudoattribute</h2>
+<p class="para">Dies sind die Namen des Vokabulars. Jeder andere Name macht den
+      Hinweis fehlerhaft, ebenso ein Name, der in einem Hinweis zweimal
+      steht.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">element</code><span id="hr-names-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name des Elements, von dem der Hinweis handelt. Es
+            muss deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">attlist</code><span id="hr-names-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name des Elements, von dessen Attribut der Hinweis
+            handelt. Das Element muss deklariert sein, und
+            <code class="code">attr</code> muss folgen. Ein Hinweis hat entweder
+            <code class="code">element</code> oder <code class="code">attlist</code>; beide
+            zugleich darf er nicht haben, und eines von beiden muss er
+            haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">attr</code><span id="hr-names-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name eines Attributs. Mit <code class="code">attlist</code>: das
+            Attribut, von dem der Hinweis handelt. Mit
+            <code class="code">element</code> und <code class="code">role</code>: das Attribut, an
+            dessen Wert die Rolle festgemacht ist. Es muss für das
+            Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">value</code><span id="hr-names-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Wert des in <code class="code">attr</code> genannten Attributs.
+            Ist das Attribut so deklariert, dass es einen Namen aus einer
+            Gruppe annimmt, muss der Wert einer dieser Namen sein; ein
+            Wert jeder anderen Art von Attribut wird übernommen, wie er
+            geschrieben ist, und nicht geprüft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">context</code><span id="hr-names-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Name eines Elements, in dem das Element des Hinweises
+            direkt steht: sein Elternelement. Dieses Elternelement muss
+            deklariert sein, und sein Inhaltsmodell muss das Element des
+            Hinweises zulassen. Nur mit <code class="code">element</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">tip</code><span id="hr-names-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Zeile für alle, die zwischen Elementen, Attributen oder
+            Werten wählen (<a class="xref" href="hints-reference.html#hr-tips">Abschnitt B.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">role</code><span id="hr-names-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie ein Autor das Element nennt: eine der Rollen aus
+            <a class="xref" href="hints-reference.html#hr-roles">Abschnitt B.5</a>. Nur mit
+            <code class="code">element</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">level</code><span id="hr-names-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Ebene einer Überschrift: eine Zahl ab 1 oder das Wort
+            <code class="literal">depth</code> für die Überschrift eines Elements,
+            das in sich selbst verschachtelt ist; dort ist die Ebene so
+            tief wie die Verschachtelung. Nur mit
+            <code class="code">role="heading"</code>; <code class="literal">depth</code>
+            braucht ein <code class="code">context</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">src</code><span id="hr-names-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut eines Bilds, das dessen Datei nennt. Nur mit
+            <code class="code">role="image"</code>; dieses Attribut muss für das
+            Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">columns</code><span id="hr-names-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut einer Tabelle, das ihre Spalten zählt. Nur
+            mit <code class="code">role="table"</code>; dieses Attribut muss für das
+            Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">around</code><span id="hr-names-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Element, mit dem zusammen eine Tabelle hereinkommt,
+            wenn sie in einem solchen Element steht. Nur mit
+            <code class="code">role="table"</code>; das Element muss deklariert sein,
+            und sein Inhaltsmodell muss die Tabelle zulassen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">width</code><span id="hr-names-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut einer Spalte, das sagt, wie breit sie ist.
+            Nur mit <code class="code">role="column"</code>; dieses Attribut muss für
+            das Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">name</code><span id="hr-names-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut einer Spalte, das sie benennt. Nur mit
+            <code class="code">role="column"</code>; dieses Attribut muss für das
+            Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">align</code><span id="hr-names-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut einer Spalte oder einer Zelle, das sagt, wo
+            der Text steht: <code class="literal">left</code>,
+            <code class="literal">center</code>, <code class="literal">right</code> oder
+            <code class="literal">justify</code>. Nur mit
+            <code class="code">role="column"</code> oder <code class="code">role="cell"</code>;
+            dieses Attribut muss für das Element deklariert sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">icon</code><span id="hr-names-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein anderes Symbol als das eigene der Rolle: der Name
+            einer anderen Rolle, deren Symbol stattdessen gezeigt wird.
+            Nur mit <code class="code">role</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">preferred</code><span id="hr-names-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="literal">yes</code> oder <code class="literal">no</code>. Haben
+            in demselben Kontext mehrere Elemente dieselbe Rolle, sagt
+            <code class="code">preferred="yes"</code>, welches von ihnen der Editor
+            für die Rolle nimmt. Nur mit <code class="code">role</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Hinweis muss etwas sagen: Einer, der von einem Attribut
+      handelt, braucht ein <code class="code">tip</code>, einer, der von einem Element
+      handelt, ein <code class="code">tip</code> oder ein
+      <code class="code">role</code>.</p>
+</section>
+<section id="hr-tips" class="section">
+<h2 class="title"><span class="label">B.4. </span>Tipps</h2>
+<p class="para"><span id="hr-tips-indexterm-1" class="indexterm"></span>Ein Tipp ist eine Zeile. Ein guter Tipp beschreibt das Element
+      nicht; er sagt, <em class="emphasis">wann</em> man dieses Element wählt
+      und nicht das daneben.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"Something beside the matter that the reader may pass over; what he must not miss is important, what may do harm warning"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">tip</span>=<span class="s">"The heading of what it is the first element of"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"figure"</span> <span class="a">tip</span>=<span class="s">"The caption of the figure"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"orderedlist"</span> <span class="a">attr</span>=<span class="s">"numeration"</span> <span class="a">tip</span>=<span class="s">"What the items are counted with"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"orderedlist"</span> <span class="a">attr</span>=<span class="s">"numeration"</span> <span class="a">value</span>=<span class="s">"loweralpha"</span> <span class="a">tip</span>=<span class="s">"a, b, c"</span>?&#62;</code></pre>
+<p class="para">Es gibt vier Arten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">den Tipp eines Elements;</p>
+</li>
+<li class="listitem"><p class="para">den Tipp eines Elements in einem Kontext. Wird ein Element
+          in diesem Elternelement gezeigt, geht dieser Tipp dem
+          allgemeinen vor;</p>
+</li>
+<li class="listitem"><p class="para">den Tipp eines Attributs;</p>
+</li>
+<li class="listitem"><p class="para">den Tipp eines einzelnen Werts eines Attributs.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Hinweis, der eine Rolle gibt, darf in derselben Zeile einen
+      Tipp geben. Ist die Rolle allein am Element festgemacht, gilt
+      dieser Tipp als Tipp des Elements (in seinem Kontext, wenn der
+      Hinweis einen hat), es sei denn, das Element hat schon einen Tipp.
+      Ist die Rolle an einem Wert eines Attributs festgemacht, gehört der
+      Tipp zur Rolle und wird an ihrem Symbol gezeigt.</p>
+<p class="para">Ein zweiter Tipp für dieselbe Sache führt zu einer Warnung; der
+      erste bleibt.</p>
+<p class="para">Die Anwendung zeigt Tipps an den Schaltflächen ihrer Leiste und
+      an den Namen des Pfads, wenn der Zeiger auf ihnen ruht. Unter den
+      Namen eines Katalogs zeigt sie den Tipp zu dem Namen, der markiert
+      ist oder auf den der Zeiger zeigt. Tipps stehen außerdem neben den
+      Namen in der Liste des Felds für andere Elemente, unter dem Namen
+      in der Karte eines Elements und neben einem Attribut und jedem
+      Wert, den es laut seiner Deklaration annimmt.</p>
+</section>
+<section id="hr-roles" class="section">
+<h2 class="title"><span class="label">B.5. </span>Rollen</h2>
+<p class="para">Eine Rolle sagt, wie ein Autor ein Element nennt, in Wörtern,
+      die allen Editoren gemeinsam sind. Das Vokabular hat Rollen für
+      Elemente in einer Textzeile und Rollen für Absätze und das, was um
+      sie herum liegt. Aus den Rollen erzeugt der Editor seine
+      <dfn class="firstterm">Griffe</dfn> (<a class="xref" href="handles.html">Kapitel 20</a>): was
+      eine Taste für Dokumente dieses Typs bedeutet. Und ein aus dem
+      Dokumenttyp erzeugtes Stylesheet setzt ein Element nach seiner
+      Rolle (<a class="xref" href="hints-reference.html#hr-roles-page">Abschnitt B.5.4</a>); manche Rollen werden nur
+      dafür angegeben.</p>
+<p class="para">Eine Rolle wird auf eine von zwei Arten festgemacht:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"b"</span> <span class="a">role</span>=<span class="s">"bold"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">attr</span>=<span class="s">"kind"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span>?&#62;</code></pre>
+<p class="para">allein am Element oder an einem Wert eines seiner Attribute.
+      Dieselbe Rolle darf an mehreren Werten festgemacht sein; jeder Wert
+      bekommt einen eigenen Hinweis, und der Editor schreibt den ersten
+      dieser Werte, wenn er ein solches Element erzeugt:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"emphasis"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"emphasis"</span> <span class="a">attr</span>=<span class="s">"role"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"emphasis"</span> <span class="a">attr</span>=<span class="s">"role"</span> <span class="a">value</span>=<span class="s">"bold"</span> <span class="a">role</span>=<span class="s">"bold"</span>?&#62;</code></pre>
+<p class="para">Hier ist ein <code class="code">emphasis</code> kursiv, und fett, wenn sein
+      <code class="code">role</code> <code class="literal">strong</code> oder
+      <code class="literal">bold</code> ist; neuer fetter Text wird mit
+      <code class="literal">strong</code> geschrieben.</p>
+<section id="hr-roles-inline" class="section">
+<h3 class="title"><span class="label">B.5.1. </span>Rollen in der Zeile</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Rolle</th>
+<th class="entry" scope="col">Ihr Symbol</th>
+<th class="entry" scope="col">Was der Editor daraus macht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">bold</code><span id="hr-roles-inline-indexterm-1" class="indexterm"></span></td>
+<td class="entry"><span id="hr-roles-inline-indexterm-2" class="indexterm"></span>ein kräftiges B</td>
+<td class="entry">die Auszeichnung <span class="quote">„bold“</span>: <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd>, und was als fett eingefügt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">italic</code><span id="hr-roles-inline-indexterm-3" class="indexterm"></span></td>
+<td class="entry">ein geneigtes I</td>
+<td class="entry">die Auszeichnung <span class="quote">„italic“</span>: <kbd class="keycap">Strg</kbd>+<kbd class="keycap">I</kbd>, und was als kursiv eingefügt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">underline</code><span id="hr-roles-inline-indexterm-4" class="indexterm"></span></td>
+<td class="entry">ein U mit einer Linie darunter</td>
+<td class="entry">die Auszeichnung <span class="quote">„underline“</span>: <kbd class="keycap">Strg</kbd>+<kbd class="keycap">U</kbd>, und was als unterstrichen eingefügt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">strike</code><span id="hr-roles-inline-indexterm-5" class="indexterm"></span></td>
+<td class="entry">ein S, durch das eine Linie geht</td>
+<td class="entry">die Auszeichnung <span class="quote">„strike“</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sub</code><span id="hr-roles-inline-indexterm-6" class="indexterm"></span></td>
+<td class="entry">ein x mit einer kleinen 2 darunter</td>
+<td class="entry">die Auszeichnung <span class="quote">„sub“</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sup</code><span id="hr-roles-inline-indexterm-7" class="indexterm"></span></td>
+<td class="entry">ein x mit einer kleinen 2 darüber</td>
+<td class="entry">die Auszeichnung <span class="quote">„sup“</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">code</code><span id="hr-roles-inline-indexterm-8" class="indexterm"></span></td>
+<td class="entry">zwei spitze Klammern mit einem Schrägstrich dazwischen</td>
+<td class="entry">die Auszeichnung <span class="quote">„code“</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code><span id="hr-roles-inline-indexterm-9" class="indexterm"></span></td>
+<td class="entry">zwei Glieder einer Kette</td>
+<td class="entry">die Auszeichnung <span class="quote">„link“</span>; nach den Attributen, die das Element haben muss, wird gefragt, bevor es hereinkommt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code><span id="hr-roles-inline-indexterm-10" class="indexterm"></span></td>
+<td class="entry">ein Pfeil nach unten und zurück nach links</td>
+<td class="entry">keine Auszeichnung: das Element, das in einem Absatz eine Zeile beendet, erzeugt mit <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Eingabe</kbd></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote</code><span id="hr-roles-inline-indexterm-11" class="indexterm"></span></td>
+<td class="entry">zwei Linien mit einer kleinen 1 daneben, über einer kurzen Linie</td>
+<td class="entry">keine Auszeichnung und kein Griff: Eine Fußnote wird aus dem Katalog gewählt, mit dem, was sie enthalten muss</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code><span id="hr-roles-inline-indexterm-12" class="indexterm"></span></td>
+<td class="entry">ein Pfeil nach rechts oben, über einer Linie</td>
+<td class="entry">keine Auszeichnung: das Element, das auf ein anderes verweist, mit dem Attribut, das die ID enthält; es kommt und geht als Ganzes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein <code class="literal">break</code> ist ein Element, das nichts
+        enthält; die Rolle wird allein an seinem Namen festgemacht:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"br"</span> <span class="a">role</span>=<span class="s">"break"</span>?&#62;</code></pre>
+<p class="para">Daraus entsteht der Griff <code class="literal">line_break</code>
+        (<a class="xref" href="handles.html#handles-paragraphs">Abschnitt 20.2</a>), und ein aus dem
+        Dokumenttyp erzeugtes Stylesheet beendet dort die Zeile (<a class="xref" href="hints.html#hints-plain">Abschnitt 19.6</a>).</p>
+<p class="para">Ein <code class="literal">footnote</code> ist ein Element, das Text
+        oder Elemente enthält; die Rolle wird allein an seinem Namen
+        festgemacht. Daraus entsteht kein Griff.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"fn"</span> <span class="a">role</span>=<span class="s">"footnote"</span>?&#62;</code></pre>
+<p class="para">Ein <code class="literal">reference</code> ist ein Element, das nichts
+        enthält und ein Attribut hat, das laut seiner Deklaration auf ein
+        anderes Element verweist (<code class="literal">IDREF</code>); die Rolle
+        wird allein an seinem Namen festgemacht. Der Hinweis nennt das
+        Attribut nicht:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"see"</span> <span class="a">role</span>=<span class="s">"reference"</span>?&#62;</code></pre>
+<p class="para">Daraus entsteht der Griff <code class="literal">references</code> mit
+        dem Element und diesem Attribut, und jedes Element mit dieser
+        Rolle wird in <code class="literal">atomic</code> genannt (<a class="xref" href="handles.html#handles-whole">Abschnitt 20.5</a>).</p>
+<p class="para">Jede der Rollen von <code class="literal">bold</code> bis
+        <code class="literal">link</code> wird zu einer Auszeichnung des Editors
+        unter dem Namen der Rolle. In der Leiste der Anwendung hat eine
+        Auszeichnung, die eine Rolle ist, eine Schaltfläche mit dem
+        Symbol der Rolle; sie steht vor den Schaltflächen der Elemente,
+        die deren Namen tragen. Ein Element, das allein durch seinen
+        Namen eine solche Auszeichnung ist, bekommt keine zweite
+        Schaltfläche. Ist nichts ausgewählt, legt die Schaltfläche das
+        Element leer an die Schreibmarke, und die Schreibmarke hat sofort
+        dessen Form.</p>
+</section>
+<section id="hr-roles-block" class="section">
+<h3 class="title"><span class="label">B.5.2. </span>Rollen der Absätze und dessen, was um sie herum liegt</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Rolle</th>
+<th class="entry" scope="col">Ihr Symbol</th>
+<th class="entry" scope="col">Was der Editor daraus macht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">paragraph</code><span id="hr-roles-block-indexterm-1" class="indexterm"></span></td>
+<td class="entry"><span id="hr-roles-block-indexterm-2" class="indexterm"></span>ein Absatzzeichen</td>
+<td class="entry">der einfache Absatz dieser Dokumente: was <kbd class="keycap">Eingabe</kbd> erzeugt, was aus einem Listenpunkt wird, wenn er seine Liste verlässt, was der Katalog nimmt, wenn ein Inhaltsmodell die Wahl lässt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code><span id="hr-roles-block-indexterm-3" class="indexterm"></span></td>
+<td class="entry">ein H</td>
+<td class="entry">mit einem <code class="code">context</code>: die Überschrift eines Abschnitts, und damit die Abschnitte mit ihren Ebenen. In jedem Fall: eine Überschrift für ein Programm, das den Bildschirm vorliest</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code><span id="hr-roles-block-indexterm-4" class="indexterm"></span></td>
+<td class="entry">ein Rahmen mit einer kräftigen Linie darunter</td>
+<td class="entry">der Titel dessen, was kein Abschnitt ist: ein Absatz, was immer die Seiten sagen, und <kbd class="keycap">Eingabe</kbd> darin erzeugt einen Absatz dahinter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-u</span>nordered</code><span id="hr-roles-block-indexterm-5" class="indexterm"></span></td>
+<td class="entry">drei Punkte vor drei Linien</td>
+<td class="entry">die Liste <span class="quote">„bullets“</span> mit ihrem Listenpunkt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-o</span>rdered</code><span id="hr-roles-block-indexterm-6" class="indexterm"></span></td>
+<td class="entry">1 2 3 vor drei Linien</td>
+<td class="entry">die Liste <span class="quote">„numbers“</span> mit ihrem Listenpunkt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-i</span>tem</code><span id="hr-roles-block-indexterm-7" class="indexterm"></span></td>
+<td class="entry">ein Punkt vor einer Linie</td>
+<td class="entry">der Listenpunkt einer Liste</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-t</span>erms</code><span id="hr-roles-block-indexterm-8" class="indexterm"></span></td>
+<td class="entry">zwei kurze Linien, unter jeder eine längere, eingezogen</td>
+<td class="entry">die Liste von Begriffen, mit dem Eintrag um einen Begriff und das, was zu ihm gesagt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">term</code><span id="hr-roles-block-indexterm-9" class="indexterm"></span></td>
+<td class="entry">eine kurze kräftige Linie über einer längeren, eingezogenen</td>
+<td class="entry">der Begriff einer solchen Liste: ein Absatz, was immer die Seiten sagen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">definition</code><span id="hr-roles-block-indexterm-10" class="indexterm"></span></td>
+<td class="entry">eine kurze Linie über einer längeren kräftigen, eingezogenen</td>
+<td class="entry">was zu einem Begriff gesagt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code><span id="hr-roles-block-indexterm-11" class="indexterm"></span></td>
+<td class="entry">Anführungszeichen</td>
+<td class="entry">noch nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">note</code><span id="hr-roles-block-indexterm-12" class="indexterm"></span></td>
+<td class="entry">ein Rahmen mit einem i darin</td>
+<td class="entry">kein Griff: eine vom Text abgesetzte Bemerkung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">codeblock</code><span id="hr-roles-block-indexterm-13" class="indexterm"></span></td>
+<td class="entry">spitze Klammern in einem Rahmen</td>
+<td class="entry">Text, der seine Zeilen behält: <kbd class="keycap">Eingabe</kbd> beendet dort eine Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code><span id="hr-roles-block-indexterm-14" class="indexterm"></span></td>
+<td class="entry">ein Gitter</td>
+<td class="entry">die Tabelle mit ihrer Tabellenzeile und ihrer Zelle, dem Element, in dem ihre Tabellenzeilen stehen, dem Element um sie herum und dem Attribut, das ihre Spalten zählt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-h</span>ead</code><span id="hr-roles-block-indexterm-15" class="indexterm"></span></td>
+<td class="entry">ein Gitter mit einer kräftigen Linie in seiner ersten Reihe</td>
+<td class="entry">was die Tabellenzeilen des Kopfs einer Tabelle enthält: nicht ihr Tabellenkörper</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-f</span>oot</code><span id="hr-roles-block-indexterm-16" class="indexterm"></span></td>
+<td class="entry">ein Gitter mit einer kräftigen Linie in seiner letzten Reihe</td>
+<td class="entry">was die Tabellenzeilen des Fußes einer Tabelle enthält: nicht ihr Tabellenkörper</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">row</code><span id="hr-roles-block-indexterm-17" class="indexterm"></span></td>
+<td class="entry">eine Reihe eines Gitters</td>
+<td class="entry">die Tabellenzeile einer Tabelle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell</code><span id="hr-roles-block-indexterm-18" class="indexterm"></span></td>
+<td class="entry">eine Zelle</td>
+<td class="entry">die Zelle einer Tabellenzeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column</code><span id="hr-roles-block-indexterm-19" class="indexterm"></span></td>
+<td class="entry">eine Spalte eines Gitters</td>
+<td class="entry">das Element, das eine Spalte der Tabelle beschreibt, und das Attribut, das sie benennt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">image</code><span id="hr-roles-block-indexterm-20" class="indexterm"></span></td>
+<td class="entry">ein gerahmtes Bild</td>
+<td class="entry">noch nichts; <code class="code">src</code> wird behalten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">figure</code><span id="hr-roles-block-indexterm-21" class="indexterm"></span></td>
+<td class="entry">ein Bild mit einer Linie darunter</td>
+<td class="entry">noch nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code><span id="hr-roles-block-indexterm-22" class="indexterm"></span></td>
+<td class="entry">ein Etikett</td>
+<td class="entry">über das Dokument gesagt, kein Teil seines Texts. Kann das Element in einer Zeile stehen, kommt und geht es als Ganzes, solange die Seiten nichts von ihm zeigen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">title<span class="nb">-p</span>age</code><span id="hr-roles-block-indexterm-23" class="indexterm"></span></td>
+<td class="entry">ein Blatt mit einer kräftigen und einer kurzen Linie darauf</td>
+<td class="entry">kein Griff: was vor dem Text auf einer eigenen Seite steht</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Einzelheiten, Rolle für Rolle:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Absatz</dt>
+<dd class="listitem"><p class="para">Genau ein Element ist der Absatz. Diese Rolle muss
+              allein am Element festgemacht sein; ein Absatz, der an
+              einem Wert eines Attributs festgemacht ist, wird gelesen
+              und bleibt übrig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Listen und Listenpunkte</dt>
+<dd class="listitem"><p class="para">Eine Liste braucht einen Listenpunkt: ein Element mit
+              der Rolle <code class="literal">list<span class="nb">-i</span>tem</code>, das im
+              Inhaltsmodell der Liste zugelassen ist. Ein Listenpunkt, dessen
+              Hinweis die Liste als <code class="code">context</code> hat, geht einem
+              Listenpunkt vor, dessen Hinweis keinen Kontext hat. Ob ein
+              Listenpunkt ein Absatz <em class="emphasis">ist</em> oder
+              Absätze <em class="emphasis">enthält</em>, steht in keinem
+              Hinweis: Der Editor liest es aus der Deklaration des
+              Listenpunkts. Ein Listenpunkt, dessen Inhalt nur aus
+              Elementen besteht, enthält Absätze, und
+              <kbd class="keycap">Eingabe</kbd>, <kbd class="keycap">Tab</kbd> und die
+              Listenbefehle arbeiten entsprechend.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"itemizedlist"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"orderedlist"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"listitem"</span> <span class="a">role</span>=<span class="s">"list-item"</span>?&#62;</code></pre>
+<p class="para">Eine Liste, die am Wert eines Attributs festgemacht ist
+              (ein Element für beide Arten, mit einem <code class="code">type</code>),
+              wird gelesen und geprüft und bleibt übrig: Der Editor
+              hat noch keinen Befehl dafür.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Überschriften und Abschnitte</dt>
+<dd class="listitem"><p class="para">Eine Überschrift mit einem <code class="code">context</code> ist die
+              Überschrift dieses Elements, und das macht das Element zu
+              einem Abschnitt. Die Ebenen werden auf eine von zwei Arten
+              angegeben. Abschnitte, die ihre Tiefe im Namen tragen,
+              bekommen jeder eine Zahl:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"sect1"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"sect2"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"2"</span>?&#62;</code></pre>
+<p class="para">Ein Abschnitt, der in Abschnitten seines eigenen Namens
+              steht, bekommt <code class="literal">depth</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;</code></pre>
+<p class="para">Ein Dokumenttyp darf beides haben, wie DocBook; der
+              Editor arbeitet dann mit der Art von Abschnitten, in der
+              die Schreibmarke steht. Alle Abschnitte teilen sich ein
+              Element für die Überschrift: das Element des ersten solchen
+              Hinweises. Eine Überschrift von Abschnitten, deren Element
+              anders heißt, wird gelesen und bleibt übrig.</p>
+<p class="para">Gibt es eine Rolle für den Absatz, erfährt der Editor
+              auch, was <kbd class="keycap">Eingabe</kbd> in einer Überschrift
+              erzeugt: den Absatz darunter.</p>
+<p class="para">Eine Überschrift ohne Kontext ist eine Überschrift für
+              sich, zum Beispiel die Überschrift über einem Brief. Für
+              die Tasten entsteht daraus nichts, aber wie jede
+              Überschrift wird sie einem Programm, das den Bildschirm
+              vorliest, als Überschrift genannt, mit ihrer Ebene: der
+              Ebene des Hinweises oder, wenn der Hinweis keine Zahl
+              gibt, 1 ohne Kontext und 2 mit einem. Ein Element, das auf
+              mehreren Ebenen Überschrift ist, wird mit der kleinsten
+              von ihnen genannt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text, der seine Zeilen behält</dt>
+<dd class="listitem"><p class="para">Jedes Element mit der Rolle
+              <code class="literal">codeblock</code> behält seine Zeilen. Es darf
+              mehrere geben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beschriftungen</dt>
+<dd class="listitem"><p class="para">Ein <code class="literal">caption</code> ist ein Element, das
+              Text enthält: der Titel einer Abbildung, einer Tabelle,
+              einer Liste, einer Bemerkung. Es darf mehrere geben, und
+              dasselbe Element darf in einem Kontext eine Beschriftung
+              und in einem anderen die Überschrift eines Abschnitts
+              sein:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"figure"</span> <span class="a">role</span>=<span class="s">"caption"</span>?&#62;</code></pre>
+<p class="para">Jede Beschriftung, die an ihrem Element festgemacht
+              ist, wird im Griff <code class="literal">blocks</code> genannt. Gibt
+              es eine Rolle für den Absatz, sagt
+              <code class="literal">enter</code>, dass <kbd class="keycap">Eingabe</kbd> in
+              der Beschriftung den Absatz erzeugt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Listen von Begriffen</dt>
+<dd class="listitem"><p class="para">Eine Liste von Begriffen braucht einen Begriff: ein
+              Element mit der Rolle <code class="literal">term</code>, das Text
+              enthält und in der Liste oder in einem ihrer Elemente
+              steht. Der Griff <code class="literal">entries</code> entsteht, wenn
+              ein Element der Liste nur Elemente enthält und sowohl
+              einen Begriff als auch ein Element mit der Rolle
+              <code class="literal">definition</code> zulässt: Dieses Element ist
+              der Eintrag. Eine Liste, deren Begriffe Kinder der Liste
+              selbst sind, wird gelesen und geprüft und bleibt
+              übrig. Ein Begriff wird in <code class="literal">blocks</code>
+              genannt. Eine Definition darf Absätze oder Text
+              enthalten.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"variablelist"</span> <span class="a">role</span>=<span class="s">"list-terms"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"term"</span> <span class="a">role</span>=<span class="s">"term"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"listitem"</span> <span class="a">context</span>=<span class="s">"varlistentry"</span> <span class="a">role</span>=<span class="s">"definition"</span>?&#62;</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Bemerkungen</dt>
+<dd class="listitem"><p class="para">Jedes Element mit der Rolle <code class="literal">note</code>
+              ist eine abgesetzte Bemerkung; es enthält Text oder
+              Elemente. Es darf mehrere geben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tabellen</dt>
+<dd class="listitem"><p class="para">Eine Tabelle braucht eine Tabellenzeile, und eine
+              Tabellenzeile braucht eine Zelle. Die Tabellenzeilen sind
+              die Kinder der Tabelle, oder sie sind die Kinder eines
+              Elements der Tabelle, das nur Elemente enthält; dieses ist
+              ihr <em class="emphasis">Tabellenkörper</em>. Enthalten mehrere
+              Elemente der Tabelle Tabellenzeilen, sagen die Rollen
+              <code class="literal">table<span class="nb">-h</span>ead</code> und
+              <code class="literal">table<span class="nb">-f</span>oot</code>, welche davon nicht der
+              Tabellenkörper sind; von den übrigen wird das letzte als
+              Tabellenkörper genommen. Ein Kopf und ein Fuß werden an
+              ihren Namen festgemacht und müssen eine Tabellenzeile
+              zulassen.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"tgroup"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">columns</span>=<span class="s">"cols"</span> <span class="a">around</span>=<span class="s">"informaltable"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"thead"</span> <span class="a">role</span>=<span class="s">"table-head"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"tfoot"</span> <span class="a">role</span>=<span class="s">"table-foot"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"entry"</span> <span class="a">role</span>=<span class="s">"cell"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"colspec"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">width</span>=<span class="s">"colwidth"</span> <span class="a">name</span>=<span class="s">"colname"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;</code></pre>
+<p class="para"><code class="code">columns</code> und <code class="code">around</code> werden
+              zur Tabelle angegeben: das Attribut, das ihre Spalten
+              zählt, und das Element, mit dem eine neue Tabelle
+              hereinkommt. Ein <code class="literal">column</code> ist ein
+              Element, das nichts enthält, an seinem Namen festgemacht
+              ist und von der Tabelle zugelassen wird; sein
+              <code class="code">name</code> geht in den Griff ein, damit eine
+              Spalte, die hereinkommt, das gleiche Element bekommt wie
+              ihre Nachbarin, nur ohne den Namen. <code class="code">width</code> und
+              <code class="code">align</code> einer Spalte und <code class="code">align</code>
+              einer Zelle sind für ein aus dem Dokumenttyp erzeugtes
+              Stylesheet da. Lässt eine Zelle den Absatz des
+              Dokumenttyps zu, sagt der Griff das, und
+              <kbd class="keycap">Eingabe</kbd> in einer Zelle erzeugt Absätze.
+              All das ist der Griff <code class="literal">table</code> (<a class="xref" href="handles.html#handles-structure">Abschnitt 20.4</a>).</p>
+<p class="para">Eine Tabelle, deren Tabellenzeilen tiefer stehen als in
+              einem Element der Tabelle oder von der ein Teil am Wert eines
+              Attributs festgemacht ist, wird gelesen und geprüft und
+              bleibt übrig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was über das Dokument gesagt wird</dt>
+<dd class="listitem"><p class="para">Ein Element mit der Rolle <code class="literal">meta</code> ist
+              kein Teil des Texts. Ist es allein an seinem Namen
+              festgemacht, ohne Kontext, und lässt der Dokumenttyp es in
+              einem Element zu, das Text enthält, wird es in den Griffen
+              <code class="literal">atomic</code> und
+              <code class="literal">unless_<wbr>shown</code> genannt (<a class="xref" href="handles.html#handles-whole">Abschnitt 20.5</a>). Zeigt ein Stylesheet den Text
+              des Elements in der Zeile, ist er Text wie jeder
+              andere.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Titelseite</dt>
+<dd class="listitem"><p class="para">Ein Element mit der Rolle
+              <code class="literal">title<span class="nb">-p</span>age</code> hat einen Inhalt; die Rolle
+              wird an seinem Namen festgemacht, überall oder in einem
+              Kontext:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"info"</span> <span class="a">context</span>=<span class="s">"book"</span> <span class="a">role</span>=<span class="s">"title-page"</span>?&#62;</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Links</dt>
+<dd class="listitem"><p class="para">Für das Element mit der Rolle <code class="literal">link</code>
+              merkt sich der Editor jedes Attribut, das die Deklaration
+              des Elements verlangt, außer dem, an dem die Rolle
+              festgemacht ist. Die Anwendung fragt nach diesen
+              Attributen, bevor das Element hereinkommt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zitat, Bild, Abbildung</dt>
+<dd class="listitem"><p class="para">Für diese drei hat der Editor noch keinen Befehl. Sie
+              werden gelesen, geprüft und behalten, ein Bild mit seinem
+              <code class="code">src</code>, und als übrig gemeldet; ein aus dem
+              Dokumenttyp erzeugtes Stylesheet setzt sie.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="hr-preferred" class="section">
+<h3 class="title"><span class="label">B.5.3. </span>Mehr als ein Element für eine Rolle</h3>
+<p class="para"><span id="hr-preferred-indexterm-1" class="indexterm"></span>Haben zwei Elemente in demselben Kontext dieselbe Rolle, nimmt
+        der Editor das mit <code class="code">preferred="yes"</code> markierte. Ist
+        keines markiert, nimmt er das erste und gibt eine Warnung
+        aus:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"literal"</span> <span class="a">role</span>=<span class="s">"code"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">preferred</span>=<span class="s">"yes"</span>?&#62;</code></pre>
+<p class="para">Das bevorzugte Element steht überall für die Rolle; eine Rolle
+        kann nicht davon abhängen, wo die Schreibmarke steht. Keine Warnung
+        gibt es für Rollen, von denen ein Dokumenttyp naturgemäß mehrere
+        hat: <code class="literal">heading</code>, <code class="literal">caption</code>,
+        <code class="literal">list<span class="nb">-i</span>tem</code>, <code class="literal">term</code>,
+        <code class="literal">definition</code>, <code class="literal">quote</code>,
+        <code class="literal">note</code>, <code class="literal">codeblock</code>,
+        <code class="literal">table<span class="nb">-h</span>ead</code>, <code class="literal">table<span class="nb">-f</span>oot</code>,
+        <code class="literal">row</code>, <code class="literal">cell</code>,
+        <code class="literal">column</code>, <code class="literal">image</code>,
+        <code class="literal">figure</code>, <code class="literal">meta</code> und
+        <code class="literal">title<span class="nb">-p</span>age</code>.</p>
+</section>
+<section id="hr-roles-page" class="section">
+<h3 class="title"><span class="label">B.5.4. </span>Was ein aus dem Dokumenttyp erzeugtes Stylesheet setzt</h3>
+<p class="para"><span id="hr-roles-page-indexterm-1" class="indexterm"></span>Hat ein Verzeichnis kein Stylesheet, erzeugt die Anwendung eines
+        aus dem Dokumenttyp (<a class="xref" href="stylesheet.html#stylesheet-kept">Abschnitt 21.1</a>), und
+        dort wird ein Element nach seiner Rolle gesetzt. Ein Element
+        ohne Rolle wird nach dem gesetzt, was es enthält.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Rolle</th>
+<th class="entry" scope="col">Was gesetzt wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">bold</code>, <code class="literal">italic</code>, <code class="literal">underline</code>, <code class="literal">strike</code>, <code class="literal">sub</code>, <code class="literal">sup</code>, <code class="literal">code</code>, <code class="literal">link</code></td>
+<td class="entry">der Text kräftig, geneigt, mit einer Linie darunter oder mittendurch, klein und tief, klein und hoch, in der Schreibmaschinenschrift, in der Farbe eines Links</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code></td>
+<td class="entry">die Zeile endet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote</code></td>
+<td class="entry">ihre Nummer an der Stelle, an der sie steht, klein und hoch; was sie enthält, am Fuß der Seite, die Nummer davor</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code></td>
+<td class="entry">wie sein Ziel heißt, als Link: dessen Überschrift oder Titel, mit dessen Nummer, wenn es eine hat; der Text des Ziels, wenn es Text enthält; sonst dessen ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry">ein Absatz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code></td>
+<td class="entry">eine Überschrift nach ihrer Ebene, in Stufen; die Überschrift eines Abschnitts mit der Nummer des Abschnitts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code></td>
+<td class="entry">der Titel dessen, worin es steht, kräftig und etwas kleiner als der Text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-o</span>rdered</code>, <code class="literal">list<span class="nb">-u</span>nordered</code>, <code class="literal">list<span class="nb">-i</span>tem</code></td>
+<td class="entry">die Listenpunkte eingezogen, vor der ersten Zeile eines jeden hängt seine Nummer oder ein Aufzählungszeichen; in einer Liste innerhalb einer Liste ein Strich</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-t</span>erms</code>, <code class="literal">term</code>, <code class="literal">definition</code></td>
+<td class="entry">ein Begriff kräftig in einer eigenen Zeile, was zu ihm gesagt wird, eingezogen darunter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code></td>
+<td class="entry">von beiden Seiten eingezogen; in der Zeile zwischen Anführungszeichen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">note</code></td>
+<td class="entry">von beiden Seiten eingezogen zwischen zwei Linien; über einer Bemerkung, die nicht mit einem Titel beginnt, der Name ihres Elements mit großem Anfangsbuchstaben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">codeblock</code></td>
+<td class="entry">die Schreibmaschinenschrift, seine Zeilen und seine Leerzeichen bleiben erhalten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code>, <code class="literal">row</code>, <code class="literal">cell</code></td>
+<td class="entry">eine Tabelle mit Linien um ihre Zellen; was die Tabelle außer ihren Tabellenzeilen enthält, vor und hinter ihr; der Text einer Zelle dort, wo die Zelle es sagt. Ein Element, das eine Tabelle ist und ein anderes Element enthält, das auch eine Tabelle ist, gilt als das, was es enthält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-h</span>ead</code>, <code class="literal">table<span class="nb">-f</span>oot</code></td>
+<td class="entry">ihre Tabellenzeilen kräftig; der Kopf noch einmal, wenn die Tabelle auf der nächsten Seite weitergeht, der Fuß an ihrem Ende</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column</code></td>
+<td class="entry">selbst nichts: Die Spalten seiner Tabelle sind so breit, wie sein <code class="code">width</code> sagt (ein Anteil am Rest wie <code class="literal">2*</code> oder <code class="literal">30%</code>, eine Länge wie <code class="literal">3cm</code>), und der Text ihrer Zellen steht dort, wo sein <code class="code">align</code> sagt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">image</code></td>
+<td class="entry">das Bild, das sein <code class="code">src</code> nennt, so groß, wie es ist, und höchstens so breit wie der Text; in der Zeile so hoch wie die Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">figure</code></td>
+<td class="entry">was es enthält, mit Abstand davor und dahinter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code></td>
+<td class="entry">nichts, es sei denn, <code class="code">%show<span class="nb">-m</span>eta%</code> des Stylesheets ist eingeschaltet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">title<span class="nb">-p</span>age</code></td>
+<td class="entry">bei einem Element, das nur Elemente enthält: seine Zeilen in der Mitte, der Titel des Dokuments groß; was darauf folgt, beginnt auf einer neuen Seite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Überschrift mit einem <code class="code">context</code> leistet dort
+        mehr: Sie sagt, was die Abschnitte des Dokuments sind, und daraus
+        ergeben sich die Nummern, das Inhaltsverzeichnis, die Titel in
+        den Kopfzeilen der Seiten und die Kapitel (<a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2</a>).</p>
+</section>
+<section id="hr-icons" class="section">
+<h3 class="title"><span class="label">B.5.5. </span>Symbole</h3>
+<p class="para"><span id="hr-icons-indexterm-1" class="indexterm"></span>Jede Rolle hat ein Symbol von sechzehn mal sechzehn Punkten,
+        gezeichnet in der Farbe des Texts, der es umgibt. Ein Hinweis
+        darf das Symbol einer anderen Rolle verlangen:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"b"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">icon</span>=<span class="s">"heading"</span>?&#62;</code></pre>
+<p class="para">Ein Name, der zu keiner Rolle gehört, wird nicht gemeldet;
+        dann wird das eigene Symbol der Rolle gezeigt.</p>
+<p class="para">In der Leiste der Anwendung erscheinen die Symbole auf den
+        Auszeichnungen, die Rollen sind, und auf der Schaltfläche einer
+        Liste. Eine Rolle, die weder Auszeichnung noch Liste ist (die
+        Überschrift, die Tabelle), hat in der Leiste noch kein
+        Symbol.</p>
+</section>
+</section>
+<section id="hr-checks" class="section">
+<h2 class="title"><span class="label">B.6. </span>Prüfungen</h2>
+<p class="para"><span id="ix.hintchecks" class="indexterm"></span>Jeder Hinweis wird an dem Dokumenttyp geprüft, mit dem er gelesen
+      wurde. Ein Hinweis, der eine Prüfung nicht besteht, wird
+      weggelassen, als wäre er nicht geschrieben worden, und mit dem
+      Grund gemeldet. Die anderen Hinweise sind davon nicht
+      betroffen.</p>
+<section id="hr-errors" class="section">
+<h3 class="title"><span class="label">B.6.1. </span>Fehler</h3>
+<p class="para">Die Meldung eines Fehlers besteht aus dem Hinweis, einem
+        Doppelpunkt und dem Grund. In der folgenden Liste stehen E, A, V,
+        C, R und N für die Namen im Hinweis.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Meldung</th>
+<th class="entry" scope="col">Ursache</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><samp class="computeroutput">a version is a number</samp></td>
+<td class="entry">auf <code class="literal">ed<span class="nb">-v</span>ersion</code> folgt etwas anderes</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">version N of the hints is not read here (1 is)</samp></td>
+<td class="entry">eine andere Version des Vokabulars</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"ed<span class="nb">-N</span>" is no target of the hints</samp></td>
+<td class="entry">ein Ziel, das mit <code class="literal">ed-</code> beginnt und nicht <code class="literal">ed<span class="nb">-v</span>ersion</code> ist</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">not read from "…": name="value" is expected</samp></td>
+<td class="entry">der Hinweis ist nicht als Pseudoattribute geschrieben, zum Beispiel ein Wert ohne Anführungszeichen</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is no name this vocabulary has</samp></td>
+<td class="entry">ein Pseudoattribut, das das Vokabular nicht hat</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said twice</samp></td>
+<td class="entry">ein Pseudoattribut, das in einem Hinweis zweimal angegeben ist</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a hint is about an element OR about an attribute of one (element=, or attlist= with attr=)</samp></td>
+<td class="entry">sowohl <code class="code">element</code> als auch <code class="code">attlist</code>, oder keines von beiden</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">no element "E" is declared</samp></td>
+<td class="entry">das Element, der Kontext oder das Element, das <code class="code">around</code> nennt, ist nicht im Dokumenttyp</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"E" has no attribute "A"</samp></td>
+<td class="entry">das Attribut, das <code class="code">attr</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">width</code>, <code class="code">name</code> oder <code class="code">align</code> nennt, ist für das Element nicht deklariert</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a value is a value of an attribute (attr=)</samp></td>
+<td class="entry"><code class="code">value</code> ohne <code class="code">attr</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"V" is no value "A" of "E" is declared to take</samp></td>
+<td class="entry">das Attribut nimmt einen Namen aus einer Gruppe an, und V ist keiner dieser Namen</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">attlist= names the element; attr= says which attribute</samp></td>
+<td class="entry"><code class="code">attlist</code> ohne <code class="code">attr</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said of an element, not of an attribute</samp></td>
+<td class="entry"><code class="code">context</code>, <code class="code">role</code>, <code class="code">level</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>, <code class="code">name</code>, <code class="code">align</code>, <code class="code">icon</code> oder <code class="code">preferred</code> in einem Hinweis mit <code class="code">attlist</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">it says nothing (tip=)</samp>, <samp class="computeroutput">it says nothing (tip= or role=)</samp></td>
+<td class="entry">ein Hinweis, der von einem Attribut handelt, ohne Tipp; ein Hinweis, der von einem Element handelt, ohne Tipp und ohne Rolle</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"C" does not take "E"</samp></td>
+<td class="entry">das Inhaltsmodell des Kontexts oder des Elements, das <code class="code">around</code> nennt, lässt das Element nicht zu</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said of a role (role=)</samp></td>
+<td class="entry"><code class="code">attr</code>, <code class="code">level</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>, <code class="code">name</code>, <code class="code">align</code>, <code class="code">icon</code> oder <code class="code">preferred</code> in einem Hinweis, der von einem Element handelt und keine Rolle gibt</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"R" is no role (…)</samp></td>
+<td class="entry">eine Rolle, die das Vokabular nicht hat; die Meldung zählt die auf, die es hat</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a break is an element that holds nothing (EMPTY), told by its name</samp></td>
+<td class="entry">die Rolle <code class="literal">break</code> für ein Element, das nicht als <code class="literal">EMPTY</code> deklariert ist, oder an einem Attribut festgemacht</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a role told by an attribute is told by a value of it (value=)</samp></td>
+<td class="entry"><code class="code">role</code> und <code class="code">attr</code> ohne <code class="code">value</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a level is a heading's</samp></td>
+<td class="entry"><code class="code">level</code> mit einer anderen Rolle als <code class="literal">heading</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a level is a number, or "depth"</samp></td>
+<td class="entry">jeder andere Wert von <code class="code">level</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"depth" is how deep the context is nested (context=)</samp></td>
+<td class="entry"><code class="code">level="depth"</code> ohne <code class="code">context</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">src= is an image's</samp></td>
+<td class="entry"><code class="code">src</code> mit einer anderen Rolle als <code class="literal">image</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">preferred= is "yes" or "no"</samp></td>
+<td class="entry">jeder andere Wert von <code class="code">preferred</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">columns= is said of a table</samp>, <samp class="computeroutput">around= is said of a table</samp>, <samp class="computeroutput">width= is said of a column</samp>, <samp class="computeroutput">name= is said of a column</samp>, <samp class="computeroutput">align= is said of a column or a cell</samp></td>
+<td class="entry">eines der fünf mit einer anderen Rolle</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a column is an element that holds nothing (EMPTY), told by its name: what it says is in its attributes</samp></td>
+<td class="entry">die Rolle <code class="literal">column</code> für ein Element, das nicht als <code class="literal">EMPTY</code> deklariert ist, oder an einem Attribut festgemacht</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a reference is an element that holds nothing (EMPTY) and has an attribute that refers to another element (IDREF), told by its name</samp></td>
+<td class="entry">die Rolle <code class="literal">reference</code> für ein Element, das nicht als <code class="literal">EMPTY</code> deklariert ist oder kein als <code class="literal">IDREF</code> deklariertes Attribut hat; ebenso diese Rolle, an einem Attribut festgemacht</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a caption is an element that holds text</samp>, <samp class="computeroutput">a term is an element that holds text</samp></td>
+<td class="entry">die Rolle für ein Element, das nur Elemente enthält oder nichts</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"E" holds nothing (EMPTY), and a R holds text or elements</samp></td>
+<td class="entry">die Rolle <code class="literal">footnote</code>, <code class="literal">note</code>, <code class="literal">definition</code> oder <code class="literal">title<span class="nb">-p</span>age</code> für ein als <code class="literal">EMPTY</code> deklariertes Element</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a R is told by its name</samp></td>
+<td class="entry">die Rolle <code class="literal">footnote</code>, <code class="literal">list<span class="nb">-t</span>erms</code>, <code class="literal">title<span class="nb">-p</span>age</code>, <code class="literal">table<span class="nb">-h</span>ead</code> oder <code class="literal">table<span class="nb">-f</span>oot</code>, an einem Wert eines Attributs festgemacht</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Weitere Fehler betreffen das, was die Rollen voneinander
+        brauchen. Sie nennen keinen einzelnen Hinweis:</p>
+<pre class="screen">
+the list "L" takes no element that is a list-item
+the table "T" takes no element that is a row
+the row "R" takes no element that is a cell
+the table-head "H" takes no element that is a row
+the table-foot "F" takes no element that is a row
+the list of terms "L" takes no element that is a term, nor one that holds one</pre>
+<p class="para">Aus einer Liste in einem solchen Zustand entstehen keine
+        Listenbefehle, aus einer Tabelle keine Tabellenbefehle. Bei einer
+        Tabelle wird die Tabellenzeile in der Tabelle gesucht und in
+        jedem Element der Tabelle, das nur Elemente enthält, gleich wie
+        tief es liegt; bei einer Liste von Begriffen wird der Begriff
+        ebenso gesucht.</p>
+</section>
+<section id="hr-warnings" class="section">
+<h3 class="title"><span class="label">B.6.2. </span>Warnungen</h3>
+<p class="para">Eine Warnung meldet einen Hinweis, der gelesen wurde, aber
+        nichts geändert hat, oder eine Wahl, die der Editor treffen
+        musste:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><samp class="computeroutput">a second tip for …; the first
+            stays</samp> (ein zweiter Tipp für …; der erste
+            bleibt): für ein Element, ein Element in einem Kontext, ein
+            Attribut oder einen Wert;</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">said before</samp> (schon
+            gesagt): dieselbe Rolle für dasselbe Element, dasselbe
+            Attribut, denselben Wert und denselben Kontext ein zweites
+            Mal;</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">"literal" and "code" are both "code":
+            preferred="yes" says which; the first is
+            taken</samp> („literal“ und „code“ sind beide
+            „code“: preferred="yes" sagt, welches; das erste wird
+            genommen).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="hr-left" class="section">
+<h3 class="title"><span class="label">B.6.3. </span>Was übrig bleibt</h3>
+<p class="para">Eine Rolle, die richtig ist, aus der der Editor aber noch
+        nichts machen kann, ist weder ein Fehler noch eine Warnung. Sie
+        wird als übrig gemeldet, mit dem Grund. Das betrifft: einen
+        Absatz oder eine Liste, an einem Attribut festgemacht; eine
+        Tabelle, deren Tabellenzeilen weder Kinder der Tabelle noch
+        Kinder eines ihrer Elemente sind oder von der ein Teil an einem
+        Attribut festgemacht ist; eine Liste von Begriffen, in der kein
+        Element einen Begriff und seine Definition enthält; ein zweites
+        Element für die Überschrift von Abschnitten; und jedes <code class="literal">quote</code>,
+        <code class="literal">image</code> und
+        <code class="literal">figure</code>.</p>
+<pre class="screen">
+list-terms: "L" -- no element of it holds a term and its definition (the editor's list of terms has an entry around the two)
+table: "T" -- its rows are neither its children nor those of an element of it, or a part of it is told by an attribute</pre>
+</section>
+<section id="hr-reported" class="section">
+<h3 class="title"><span class="label">B.6.4. </span>Wo die Anwendung meldet</h3>
+<p class="para"><span id="hr-reported-indexterm-1" class="indexterm"></span>Die Anwendung schreibt Fehler, Warnungen und das, was
+        übrig bleibt, in die Konsole des Browsers, jede Meldung in eine
+        eigene Zeile, die mit <samp class="computeroutput">hint:</samp>
+        beginnt. Die Zeile unter ihrer Leiste sagt, wessen Hinweise die
+        Anwendung liest und, wenn es Fehler oder Warnungen gibt, wie
+        viele es sind:</p>
+<pre class="screen">
+… ; the document type's hints (3 of them to look at: the console)</pre>
+</section>
+</section>
+<section id="hr-under" class="section">
+<h2 class="title"><span class="label">B.7. </span>Einem Dokumenttyp untergelegte Hinweise</h2>
+<p class="para"><span id="hr-under-indexterm-1" class="indexterm"></span><span id="hr-under-indexterm-2" class="indexterm"></span><span id="hr-under-indexterm-3" class="indexterm"></span>Einem Dokumenttyp, der selbst nichts sagt, können Hinweise aus
+      einer Datei untergelegt werden. Die Anwendung tut das für DocBook:
+      Jedes DocBook-Dokument, dessen Dokumenttyp keine eigenen Hinweise
+      hat, bekommt die Hinweise, die die Anwendung mitbringt: eine Datei
+      mit Verarbeitungsanweisungen und nichts sonst. In ihr steht keine
+      Deklaration von DocBook, und keine wird geändert.</p>
+<p class="para">Untergelegte Hinweise werden wie alle anderen am Dokumenttyp
+      geprüft, mit einem Unterschied: Sie werden
+      <em class="emphasis">nachsichtig</em> gelesen. Ein Hinweis, der von
+      einem Element, einem Attribut oder einem Kontext handelt, die es in
+      diesem Dokumenttyp nicht gibt, wird stillschweigend übergangen,
+      denn die Datei wurde nicht allein für diese Version des
+      Dokumenttyps geschrieben. Ebenso wird übergangen, was eine Rolle
+      mit <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>,
+      <code class="code">name</code> oder <code class="code">align</code> nennt, wenn dieser
+      Dokumenttyp es nicht hat: Die Rolle bleibt, nur ohne diese Angabe.
+      Jeder andere Fehler wird gemeldet.</p>
+<p class="para">Die Hinweise für DocBook geben Tipps für etwa hundert seiner
+      Elemente und für die Attribute, die ein Autor angibt. Und sie
+      geben die Rollen: kursiv und fett (<code class="code">emphasis</code>, fett mit
+      seinem <code class="code">role</code>), tiefgestellt, hochgestellt und Code; den
+      Absatz, die Listen und ihren Listenpunkt, die Schrittfolge und
+      ihre Schritte; die Überschriften von <code class="code">sect1</code> bis
+      <code class="code">sect5</code> und von <code class="code">section</code>, und
+      <code class="code">bridgehead</code>; die Elemente, die ihre Zeilen behalten;
+      die Liste von Begriffen; die Tabelle in ihren beiden Formen, mit
+      Kopf, Fuß und Spalten; das Bild und die Abbildung; die Titel einer
+      Abbildung, einer Tabelle und eines Beispiels, und
+      <code class="code">caption</code>; die Fußnote; den Verweis <code class="code">xref</code>;
+      die Merkkästen und <code class="code">sidebar</code> als Bemerkungen;
+      <code class="code">blockquote</code>; <code class="code">info</code> als Titelseite eines
+      Buchs, eines Artikels und einer Reihe; und
+      <code class="code">indexterm</code>, <code class="code">titleabbrev</code>,
+      <code class="code">keywordset</code> und <code class="code">subjectset</code> als das, was
+      über das Dokument gesagt wird.</p>
+<p class="para">Einem Dokumenttyp, der auch nur einen eigenen Hinweis hat, wird
+      keiner untergelegt.</p>
+</section>
+<section id="hr-handles" class="section">
+<h2 class="title"><span class="label">B.8. </span>Hinweise und Griffe zusammen</h2>
+<p class="para"><span id="hr-handles-indexterm-1" class="indexterm"></span>In der Anwendung liegen die Griffe, die aus den Rollen entstehen,
+      <em class="emphasis">unter</em> den von Hand geschriebenen Griffen
+      (einer Datei <code class="filename">dazy.json</code> neben dem Dokument oder
+      den eigenen der Anwendung für DocBook), Name für Name. Bei den
+      Auszeichnungen, den Listen, den Überschriften für Programme, die
+      den Bildschirm vorlesen, den Attributen, nach denen gefragt wird,
+      und dem, was <kbd class="keycap">Eingabe</kbd> erzeugt, werden die Griffe
+      beider Herkunft Eintrag für Eintrag zusammengelegt, und ein von
+      Hand geschriebener Eintrag gewinnt. Bei allem anderen (dem Absatz, den Abschnitten,
+      der Tabelle, der Liste von Begriffen, dem Text, der seine Zeilen
+      behält, dem Verweis, dem, was als Ganzes kommt und geht) ersetzt
+      ein von Hand geschriebener Griff den, der aus den Hinweisen
+      entstanden ist. Sind überhaupt keine Griffe von Hand geschrieben,
+      nimmt die Anwendung zu dem, was als Ganzes kommt und geht, jedes
+      Element hinzu, das der Dokumenttyp als <code class="literal">EMPTY</code>
+      deklariert, außer dem Element, das die Hinweise als Zeilenumbruch
+      bezeichnen.</p>
+</section>
+<section id="hr-example" class="section">
+<h2 class="title"><span class="label">B.9. </span>Ein vollständiges Beispiel</h2>
+<p class="para">Dies sind die Hinweise eines kleinen Dokumenttyps für Briefe,
+      mit einer Überschrift, Absätzen, fett und kursiv, zwei Arten von
+      Listen und einer einfachen Tabelle:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"head"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span> <span class="a">tip</span>=<span class="s">"What the letter is about"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span> <span class="a">tip</span>=<span class="s">"A paragraph of the letter"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"b"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">tip</span>=<span class="s">"Heavy: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"i"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">'i'</span> <span class="a">tip</span>=<span class="s">'Slanted: a title, a word of another language -- "so"'</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span> <span class="a">tip</span>=<span class="s">"A list whose items have no order"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"li"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"li"</span> <span class="a">context</span>=<span class="s">"ol"</span> <span class="a">tip</span>=<span class="s">"An item with its number"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"table"</span> <span class="a">role</span>=<span class="s">"table"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"cell"</span> <span class="a">role</span>=<span class="s">"cell"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"role"</span> <span class="a">value</span>=<span class="s">"motto"</span> <span class="a">role</span>=<span class="s">"quote"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span> <span class="a">tip</span>=<span class="s">"Where the lines of the paragraph stand"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"p"</span> <span class="a">attr</span>=<span class="s">"align"</span>
+     <span class="a">value</span>=<span class="s">"justify"</span> <span class="a">tip</span>=<span class="s">"Both edges straight"</span>?&#62;</code></pre>
+<p class="para">Aus diesen sechzehn Zeilen erzeugt der Editor, ohne eine
+      Griffdatei: die Auszeichnungen fett (<code class="code">b</code>) und kursiv
+      (<code class="code">i</code>) mit ihren Tasten; den Absatz <code class="code">p</code>; die
+      Listen <span class="quote">„bullets“</span> (<code class="code">ul</code>) und
+      <span class="quote">„numbers“</span> (<code class="code">ol</code>), jede mit dem Listenpunkt
+      <code class="code">li</code>; die Tabelle aus <code class="code">table</code>,
+      <code class="code">row</code> und <code class="code">cell</code>; und die Überschrift
+      <code class="code">head</code> der Ebene 1 für ein Programm, das den Bildschirm
+      vorliest. Das Zitat wird als übrig gemeldet. Ein Listenpunkt
+      zeigt in einem <code class="code">ol</code> <span class="quote">„An item with its
+      number“</span> und sonst <span class="quote">„An item of a
+      list“</span>.</p>
+</section>
+<section id="hr-not" class="section">
+<h2 class="title"><span class="label">B.10. </span>Was die Hinweise nicht haben</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Rolle, die davon abhängt, wo die Schreibmarke steht.
+          Von mehreren Kandidaten steht der bevorzugte überall für die
+          Rolle.</p>
+</li>
+<li class="listitem"><p class="para">Befehle für eine Liste, die am Wert eines Attributs
+          festgemacht ist, für eine Tabelle, deren Tabellenzeilen tiefer
+          stehen als in einem Element der Tabelle, für eine Liste von
+          Begriffen, deren Begriffe Kinder der Liste selbst sind, und für
+          die Rollen <code class="literal">quote</code>, <code class="literal">image</code> und
+          <code class="literal">figure</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Wort für eine Zelle, die über mehrere Tabellenzeilen
+          oder Spalten reicht, für eine Bezeichnung vor einer Nummer oder
+          für alles andere, was ein aus dem Dokumenttyp erzeugtes
+          Stylesheet nicht leistet (<a class="xref" href="stylesheet.html#stylesheet-made-not">Abschnitt 21.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Prüfung eines Werts an einem Attribut, das nicht als
+          Gruppe von Namen deklariert ist.</p>
+</li>
+<li class="listitem"><p class="para">Eine längere Hilfe als eine Zeile.</p>
+</li>
+<li class="listitem"><p class="para">Ein Symbol in der Leiste für eine Rolle, die weder
+          Auszeichnung noch Liste ist.</p>
+</li>
+</ul>
+</div>
+<p class="para">Hinweise, die in der SGML-Syntax für Verarbeitungsanweisungen
+      geschrieben sind, werden ebenfalls gelesen, aber das ist noch an
+      keinem Dokumenttyp erprobt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="keys.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang A. Tasten</span></a><a rel="next" class="next" href="program.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang C. Das lokale Programm</span></a></nav>
+</footer>
+</body>
+</html>

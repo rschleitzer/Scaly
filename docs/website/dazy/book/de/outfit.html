@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 13. Die Ausstattung für DocBook – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="prev" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="next" href="pages.html" title="Kapitel 14. Wie eine Seite entsteht">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../outfit.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-docbook.html">Teil II. DocBook setzen</a></li><li><span aria-current="page">Kapitel 13. Die Ausstattung für DocBook</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="pages.html" title="Kapitel 14. Wie eine Seite entsteht"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../outfit.html">English</a></nav>
+</header>
+<main id="text">
+<section id="outfit" class="chapter">
+<h1 class="title"><span class="label">Kapitel 13. </span>Die Ausstattung für DocBook</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="outfit.html#outfit-what"><span class="label">13.1. </span>Was sie enthält</a></li>
+<li class="section"><a href="outfit.html#outfit-copy"><span class="label">13.2. </span>Wie ein Verzeichnis zu seiner Kopie kommt</a><ol>
+<li class="section"><a href="outfit.html#outfit-copy-script"><span class="label">13.2.1. </span>Mit dem Skript</a></li>
+<li class="section"><a href="outfit.html#outfit-copy-application"><span class="label">13.2.2. </span>In der Anwendung</a></li>
+<li class="section"><a href="outfit.html#outfit-copy-used"><span class="label">13.2.3. </span>Wie die Kopie gefunden und verwendet wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="outfit.html#outfit-stamp"><span class="label">13.3. </span>Der Stempel</a></li>
+<li class="section"><a href="outfit.html#outfit-changed"><span class="label">13.4. </span>Eine Kopie wird nicht geändert</a></li>
+<li class="section"><a href="outfit.html#outfit-newer"><span class="label">13.5. </span>Eine neuere Ausstattung übernehmen</a><ol>
+<li class="section"><a href="outfit.html#outfit-newer-script"><span class="label">13.5.1. </span>Mit dem Skript</a></li>
+<li class="section"><a href="outfit.html#outfit-newer-application"><span class="label">13.5.2. </span>In der Anwendung</a></li>
+</ol>
+</li>
+<li class="section"><a href="outfit.html#outfit-book"><span class="label">13.6. </span>Dieses Buch als Beispiel</a></li>
+<li class="section"><a href="outfit.html#outfit-not"><span class="label">13.7. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para"><span id="outfit-indexterm-1" class="indexterm"></span><span id="outfit-indexterm-2" class="indexterm"></span><span id="outfit-indexterm-3" class="indexterm"></span>Ein DocBook-Dokument braucht dreierlei, bevor der Editor eine
+    Seite davon zeigen kann: einen Dokumenttyp, Hinweise, die dem Editor
+    sagen, wozu die Elemente da sind, und Stylesheets, aus denen die
+    Seiten entstehen. dazy fasst die drei als
+    <dfn class="firstterm">Ausstattung</dfn> für DocBook zusammen, und ein Buch
+    bewahrt eine <em class="emphasis">Kopie</em> davon in seinem eigenen
+    Verzeichnis auf. Mit dieser Kopie und mit nichts anderem wird das
+    Buch gelesen, gesetzt und bearbeitet, in der Anwendung wie in einem
+    Terminal. Die Seite, die bearbeitet wurde, bleibt deshalb die Seite,
+    die gedruckt wird, was auch immer inzwischen aus dem Editor geworden
+    ist; eine neuere Ausstattung kommt in das Verzeichnis, wenn Sie sie
+    übernehmen, und nicht vorher.</p>
+<p class="para">Dieses Kapitel sagt, was die Ausstattung enthält, wie ein
+    Verzeichnis zu seiner Kopie kommt, woran eine Kopie erkannt wird und
+    wie sie erhalten bleibt, und wie eine neuere Ausstattung übernommen
+    wird. Was ihr Skript meldet, ist so abgedruckt, wie die Beispiele
+    unter <code class="filename">book<span class="nb">/e</span>xamples/<wbr>12-<wbr>outfit</code> es ausgegeben
+    haben; herausgenommen sind drei Dinge, die bei einer anderen
+    Ausstattung anders lauten: Die Version der Ausstattung steht als
+    <code class="literal">N</code> da, das Datum als <code class="literal">DATE</code> und
+    die Zahl ihrer Dateien als <code class="literal">F</code>. Eine Zeile, die
+    länger ist, als die Seite breit ist, wird in der nächsten
+    fortgesetzt, weiter eingerückt.</p>
+<section id="outfit-what" class="section">
+<h2 class="title"><span class="label">13.1. </span>Was sie enthält</h2>
+<p class="para"><span id="outfit-what-indexterm-1" class="indexterm"></span>Eine Kopie ist ein einziges Verzeichnis, üblicherweise
+      <code class="filename">docbook/</code> neben dem Dokument. Auf seiner
+      obersten Ebene liegen</p>
+<pre class="screen">
+at its top: LICENSE catalog dazy.dtd dazy.outfit docbook.ed dsssl/ xml.dcl</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">dazy.dtd</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-2" class="indexterm"></span><span id="outfit-what-indexterm-3" class="indexterm"></span>Der Dokumenttyp: DocBook 5.2.1, als DTD geschrieben. DocBook
+            selbst definiert diese Version durch ein Schema anderer
+            Art,<sup class="footnote-call"><a id="outfit-what-footnote-1-call" href="outfit.html#outfit-what-footnote-1" role="doc-noteref">1</a></sup> das der Parser der Satzmaschine nicht liest; diese
+            DTD ist eine Variante mit dem Namen dazy, die jedes gültige
+            DocBook-5.2.1-Dokument annimmt, das eine DTD annehmen kann,
+            und über ein solches Dokument sagt, was eine DTD sagen kann.
+            Je genauer der Dokumenttyp, desto genauer der Editor: Was
+            einen Titel haben muss, kommt mit einem Titel herein, und was
+            der Dokumenttyp nicht zulässt, wird nicht angeboten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">xml.dcl</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-4" class="indexterm"></span><span id="outfit-what-indexterm-5" class="indexterm"></span>Die SGML-Deklaration für XML, eine Datei, die der Parser vor
+            dem Dokument liest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">catalog</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-6" class="indexterm"></span>Die Katalogdatei, die den Dokumenttyp nennt, damit ein
+            Dokument ihn allein mit dem öffentlichen Bezeichner nennen
+            kann. Sie nennt keine SGML-Deklaration, und das aus gutem
+            Grund: Eine Deklaration, die in einem Katalog genannt ist,
+            gilt für jede Datei, die neben diesem Katalog gelesen wird
+            (<a class="xref" href="adapting.html#adapting-book">Abschnitt 16.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">dsssl/</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-7" class="indexterm"></span>Die dazy-Stylesheets für DocBook. Zu ihnen gehören zwei
+            Hauptdateien: <code class="filename">dazy.dsl</code> für die Seiten,
+            die bearbeitet und gedruckt werden, und
+            <code class="filename">html.dsl</code> für HTML-Seiten. Daneben liegen
+            die Dateien, aus denen die beiden bestehen (viele davon
+            werden von beiden gelesen); die Stilvorlage und das Skript,
+            die <code class="filename">html.dsl</code> neben seine Seiten
+            schreibt, <code class="filename">dazy.css</code> und
+            <code class="filename">dazy<span class="nb">-s</span>earch.js</code>; zwei Stylesheets, die
+            über <code class="filename">dazy.dsl</code> gelegt sind und als
+            Beispiele dienen; und die <code class="filename">README.md</code> der
+            Stylesheets. <a class="xref" href="pages.html">Kapitel 14</a>, <a class="xref" href="parameters.html">Kapitel 15</a> und <a class="xref" href="adapting.html">Kapitel 16</a> handeln von den gedruckten Seiten, <a class="xref" href="html.html">Kapitel 17</a> von denen in HTML.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook.ed</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-8" class="indexterm"></span><span id="outfit-what-indexterm-9" class="indexterm"></span>Die Hinweise für das Bearbeiten: wie ein Autor die
+            Elemente von DocBook nennt, und für viele von ihnen eine
+            Zeile Hilfe (<a class="xref" href="hints.html">Kapitel 19</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">dazy.outfit</code></dt>
+<dd class="listitem"><p class="para"><span id="outfit-what-indexterm-10" class="indexterm"></span>Der Stempel: welche Ausstattung diese Kopie ist (<a class="xref" href="outfit.html#outfit-stamp">Abschnitt 13.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">LICENSE</code></dt>
+<dd class="listitem"><p class="para">Die Lizenz dieser Dateien, die MIT-Lizenz: Eine Kopie im
+            Verzeichnis eines Buchs darf mit dem Buch aufbewahrt,
+            geändert und weitergegeben werden.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Keine dieser Dateien gehört zum Editor. Ein Buch mit seiner
+      Kopie lässt sich allein mit der Satzmaschine drucken und zu einer
+      Website machen, auf einem Rechner, der dazy nie gesehen
+      hat.</p>
+</section>
+<section id="outfit-copy" class="section">
+<h2 class="title"><span class="label">13.2. </span>Wie ein Verzeichnis zu seiner Kopie kommt</h2>
+<p class="para"><span id="outfit-copy-indexterm-1" class="indexterm"></span>Es gibt zwei Wege, und beide schreiben dieselben Dateien.</p>
+<section id="outfit-copy-script" class="section">
+<h3 class="title"><span class="label">13.2.1. </span>Mit dem Skript</h3>
+<p class="para"><span id="outfit-copy-script-indexterm-1" class="indexterm"></span>Das Repository von dazy hat ein Skript, das python3 braucht
+        und sonst nichts: <code class="filename">docbook/<wbr>outfit.py</code>. Geben
+        Sie ihm das Verzeichnis an, in dem die Kopie liegen soll.
+        So sieht das im Verzeichnis des Hafenführers aus (<a class="xref" href="parameters.html#parameters-guide">Abschnitt 15.1</a>); der Pfad des Skripts ist hier
+        gekürzt:</p>
+<pre class="screen">
+$ python3 outfit.py docbook
+  written: the outfit for DocBook, version N of DATE, into docbook (F files
+      and its stamp, dazy.outfit)
+  A document is set with it by dazzle:
+      SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl
+          docbook/xml.dcl book.xml
+  or made pages of HTML, in a directory of their own beside the document:
+      SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+          docbook/dsssl/html.dsl docbook/xml.dcl book.xml
+  It names its document type so:
+      &#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy
+          V1.0//EN" "docbook/dazy.dtd"&#62;
+  What a book wants otherwise: a stylesheet of its own over
+      docbook/dsssl/dazy.dsl (docbook/dsssl/README.md).
+  It lies beside the document, is named with -d in place of dazy.dsl, and
+      names the outfit's so:
+      &#60;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+  Nothing is laid into docbook itself. And a file named catalog beside a
+      stylesheet must name no
+  SGML declaration (SGMLDECL): it would be the stylesheet's too, which is no
+      XML.
+  (status 0)</pre>
+<p class="para">Das Skript meldet, was es geschrieben hat, wie ein Dokument
+        mit der Kopie in einem Terminal gesetzt wird und wie daraus HTML-Seiten
+        werden (<a class="xref" href="html.html#html-where">Abschnitt 17.2.1</a> nennt ein Wort, das bei
+        einem Buch mit Bildern an diese Zeile anzufügen ist), wie ein
+        Dokument dort seinen Dokumenttyp nennt und wie ein Buch um seine
+        Kopie herum angeordnet ist: das Dokument, daneben ein eigenes
+        Stylesheet, wenn das Buch eines will, die Kopie ein Verzeichnis
+        tiefer, und in der Kopie nichts, was dem Buch gehört. Im
+        Verzeichnis des Hafenführers liegt dann</p>
+<pre class="screen">
+guide.xml
+plan.svg
+docbook/
+  LICENSE
+  catalog
+  dazy.dtd
+  dazy.outfit
+  docbook.ed
+  xml.dcl
+  dsssl/
+    dazy.dsl
+    ...</pre>
+<p class="para">und der Hafenführer, der mit den beiden Zeilen beginnt, die
+        das Skript ausgegeben hat, wird mit der Kopie gesetzt und vom
+        Editor geöffnet. Auch ein Dokument, das seinen Dokumenttyp allein mit
+        dem öffentlichen Bezeichner nennt, wird gesetzt, über den Katalog
+        der Kopie:</p>
+<pre class="screen">
+the guide set by docbook/dsssl/dazy.dsl of the copy: status 0, the engine said
+    nothing, 3 pages
+opened by the editor: status 0; "Tide Tables" found in book &#62; chapter &#62;
+    section &#62; title
+the document type named by its public identifier alone: status 0, the engine
+    said nothing</pre>
+</section>
+<section id="outfit-copy-application" class="section">
+<h3 class="title"><span class="label">13.2.2. </span>In der Anwendung</h3>
+<p class="para">Eine Anwendung, die aus dem Repository gebaut wurde, hat die
+        Ausstattung bei sich und schreibt sie, wenn Sie es verlangen.
+        Enthält ein Verzeichnis ein DocBook-Dokument und weder ein
+        Stylesheet noch eine Kopie der Ausstattung, bietet die Seite
+        eine Schaltfläche an, deren Beschriftung mit <span class="guibutton">lay the
+        outfit for DocBook here</span> (die Ausstattung für DocBook
+        hierher legen) beginnt und die Version nennt, die sie schreiben
+        wird; sie legt die Kopie in
+        <code class="filename">docbook/</code>.</p>
+<p class="para"><span id="outfit-copy-application-indexterm-1" class="indexterm"></span>Öffnen Sie ein Verzeichnis, in dem nichts liegt, so meldet die
+        Seite, dass das Verzeichnis kein Dokument hat, und bietet
+        <span class="guibutton">begin a book here</span> (hier ein Buch beginnen)
+        an; dabei nennt sie <code class="filename">book.xml</code> und die
+        Ausstattung. Die Schaltfläche legt die Kopie in
+        <code class="filename">docbook/</code> und erzeugt
+        <code class="filename">book.xml</code>: ein Buch aus einem Kapitel mit
+        einem Absatz, alle drei noch leer. Als Dokumenttyp nennt das Buch
+        den in der Kopie. Die Seite öffnet es mit der Schreibmarke im Titel
+        des Buchs, den die Stylesheets allein auf eine erste Seite
+        setzen: ein weißes Blatt, solange der Titel leer ist. Von diesem
+        Augenblick an gehen die Tasten in den Text: Tippen Sie den Titel.
+        Ein Buch lässt hinter seinem Titel keinen Absatz zu;
+        <kbd class="keycap">Eingabe</kbd> erzeugt dort also nichts und führt weiter
+        zur nächsten Stelle für Text, der Überschrift des Kapitels. Dort
+        führt <kbd class="keycap">Eingabe</kbd> in den Absatz und von Absatz zu
+        Absatz. Ein erstes Buch, entstanden in einem Browser ohne Fenster
+        durch einen Klick auf die Schaltfläche, durch Tastendrücke und
+        durch einen Doppelklick auf ein Wort:</p>
+<pre class="screen">
+an empty directory: The directory has no document: no XML file of it begins
+    with the declaration of a document type. begin a book here: book.xml, and
+    the outfit for DocBook (version N) in docbook/
+the button pressed, the book opened: true
+in the directory: book.xml, docbook | in docbook/: dazy.dtd, xml.dcl, dsssl
+the path: book &#62; title | pages: 3
+nothing clicked: the keys are the text's: true
+typed: &#60;title&#62;Tide Tables&#60;/title&#62; | changed
+Enter in the title of the book: book &#62; chapter &#62; title
+a heading typed, Enter: book &#62; chapter &#62; para
+two paragraphs: &#60;chapter&#62;&#60;title&#62;Reading a Table&#60;/title&#62;&#60;para&#62;A table is read
+    from the left.&#60;/para&#62;&#60;para&#62;High water comes twice a day.&#60;/para&#62;&#60;/chapter&#62;
+a double click on "twice", the key of bold: comes &#60;emphasis
+    role="strong"&#62;twice&#60;/emphasis&#62; a day.&#60;/para&#62;&#60;/chap
+the key of saving: saved book.xml</pre>
+<p class="para">Und die Datei, die der letzte Tastendruck geschrieben hat
+        (eine Zeile, die länger ist, als diese Seite breit ist, wird in
+        der nächsten fortgesetzt, weiter eingerückt):</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy
+    V1.0//EN"</span> <span class="s">"docbook/dazy.dtd"</span>&#62;
+&#60;<span class="t">book</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span> <span class="a">version</span>=<span class="s">"5.2"</span>&#62;
+  &#60;<span class="t">title</span>&#62;Tide Tables&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">chapter</span>&#62;
+    &#60;<span class="t">title</span>&#62;Reading a Table&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">para</span>&#62;A table is read from the left.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">para</span>&#62;High water comes &#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;twice&#60;/<span class="t">emphasis</span>&#62; a
+        day.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">chapter</span>&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
+<p class="para">Liegt schon eine Datei eines solchen Namens da, schreibt keine
+        der beiden Schaltflächen etwas.</p>
+</section>
+<section id="outfit-copy-used" class="section">
+<h3 class="title"><span class="label">13.2.3. </span>Wie die Kopie gefunden und verwendet wird</h3>
+<p class="para"><span id="outfit-copy-used-indexterm-1" class="indexterm"></span>Für ein Buch mit einer Kopie braucht die Anwendung keine
+        Einstellung (<a class="xref" href="start.html#start-settings">Abschnitt 2.8</a>). Ist kein
+        Stylesheet genannt und hat das Verzeichnis außerhalb der Kopie
+        keines, setzt die <code class="filename">dsssl/<wbr>dazy.dsl</code> der Kopie
+        das Dokument; ist keine Deklaration genannt, wird die
+        <code class="filename">xml.dcl</code> der Kopie vor dem Dokument gelesen;
+        und einem DocBook-Dokument werden die Hinweise der Kopie
+        untergelegt. Die Kopie, die zählt, wird daran erkannt, wo sie liegt:
+        neben dem Dokument oder neben einem Verzeichnis, in dem das
+        Dokument liegt; von mehreren die nächstgelegene. Die Zeile unter
+        der Leiste nennt sie an ihrem Ende:</p>
+<pre class="screen">
+… hints: the outfit's; the outfit for DocBook: version N of DATE in docbook/</pre>
+<p class="para">Ein eigenes Stylesheet über dem der Kopie wird wie bisher als
+        Stylesheet des Verzeichnisses genannt (<a class="xref" href="parameters.html#parameters-where">Abschnitt 15.2</a>). Die Dateien, aus denen das
+        Stylesheet der Kopie besteht, werden nicht angeboten, wo die
+        Seite Stylesheets zur Wahl aufführt.</p>
+</section>
+</section>
+<section id="outfit-stamp" class="section">
+<h2 class="title"><span class="label">13.3. </span>Der Stempel</h2>
+<p class="para"><span id="outfit-stamp-indexterm-1" class="indexterm"></span><code class="filename">dazy.outfit</code> ist eine kleine Textdatei, die
+      mit der Ausstattung kopiert wird. Sie sagt, welche Ausstattung eine
+      Kopie ist, und an ihr wird erkannt, dass eine Kopie unverändert
+      ist:</p>
+<pre class="screen">
+the stamp begins:
+  dazy outfit: DocBook
+  version: N
+  date: DATE
+  from: &#60;the repository of dazy&#62; (docbook/outfit.py)
+and has a line for every file, as:
+  &#60;sha-256&#62;  dsssl/dazy.dsl</pre>
+<p class="para">Die Version ist eine Zahl, die hochzählt: um eins für jede
+      Ausstattung, die sich von der vorigen unterscheidet. Darunter steht
+      jede Datei der Ausstattung mit einer Prüfsumme ihres Textes. Ein
+      Zeilenende zählt gleich, ob es aus einem Zeichen besteht oder aus
+      zweien; eine Arbeitskopie, die Zeilenenden umwandelt, hat deshalb
+      nichts geändert. Das Skript liest den Stempel, wenn es gefragt wird, was in
+      einem Verzeichnis liegt:</p>
+<pre class="screen">
+$ python3 outfit.py --check docbook
+  docbook: the outfit for DocBook, version N of DATE
+  unchanged: F files as they were written
+  (status 0)
+written again: docbook has the outfit for DocBook, version N of DATE: nothing
+    to write (status 0)</pre>
+</section>
+<section id="outfit-changed" class="section">
+<h2 class="title"><span class="label">13.4. </span>Eine Kopie wird nicht geändert</h2>
+<p class="para"><span id="outfit-changed-indexterm-1" class="indexterm"></span>Die Dateien einer Kopie gehören der Ausstattung, nicht dem
+      Buch. Was ein Buch anders will, sagt es in einem eigenen
+      Stylesheet, das neben der Kopie liegt und über sie gelegt wird
+      (<a class="xref" href="parameters.html#parameters-where">Abschnitt 15.2</a>, <a class="xref" href="adapting.html">Kapitel 16</a>);
+      den Dokumenttyp und die Hinweise lässt es, wie sie sind. Eine
+      Kopie, die trotzdem geändert wurde, ist jemandes Arbeit, und nichts
+      überschreibt sie. Hier wurde einer Datei der Kopie eine Zeile
+      hinzugefügt und das Skript noch einmal ausgeführt:</p>
+<pre class="screen">
+$ python3 outfit.py docbook
+  NOT written: the copy in docbook (version N) was CHANGED -- dsssl/param.dsl.
+  It stays as it is. What a book wants otherwise stands in a stylesheet of its
+      own over
+  dsssl/dazy.dsl; to take the outfit as it is, take the copy away and write it
+      anew.
+  (status 1)
+the line is still there: true
+$ python3 outfit.py --check docbook
+  docbook: the outfit for DocBook, version N of DATE
+  CHANGED there: dsssl/param.dsl
+  (status 1)</pre>
+<p class="para">Das Skript nennt die Datei und schreibt nichts, und ebenso die
+      Anwendung: Sie meldet am Ende der Zeile unter der Leiste
+      <samp class="computeroutput">CHANGED there</samp> (dort GEÄNDERT) mit
+      den Namen der Dateien. So fällt dieselbe Prüfung aus für eine Datei,
+      deren Zeilenenden zu zwei Zeichen wurden, für eine Datei, die entfernt
+      wurde, und für ein Verzeichnis, das eine Datei eines solchen Namens
+      und keinen Stempel hat:</p>
+<pre class="screen">
+a file with line ends of two characters (longer by its lines): unchanged: F
+    files as they were written (status 0)
+a file taken away: CHANGED there: dsssl/scaly.dsl (gone) (status 1)
+$ python3 outfit.py other
+  NOT written: other has no stamp (dazy.outfit) and files of these names that
+      are others: dazy.dtd
+  (status 1)
+written there: nothing | its file: "another document type\n"</pre>
+<p class="para">Um die Ausstattung wieder unverändert zu haben, verlegen Sie,
+      was Sie geändert haben, in ein eigenes Stylesheet, entfernen Sie
+      die Kopie und schreiben Sie sie neu.</p>
+</section>
+<section id="outfit-newer" class="section">
+<h2 class="title"><span class="label">13.5. </span>Eine neuere Ausstattung übernehmen</h2>
+<p class="para"><span id="outfit-newer-indexterm-1" class="indexterm"></span>An den Stylesheets und am Dokumenttyp wird weitergearbeitet,
+      und jede Ausstattung, die sich von der vorigen unterscheidet, hat
+      die nächste Version. Ein Buch folgt nicht von selbst. Es wird mit seiner Kopie
+      gesetzt, bis Sie die neuere übernehmen, zu einem Zeitpunkt Ihrer
+      Wahl: nicht in der Woche, bevor das Buch in Druck geht.</p>
+<section id="outfit-newer-script" class="section">
+<h3 class="title"><span class="label">13.5.1. </span>Mit dem Skript</h3>
+<p class="para">Führen Sie das Skript des neueren dazy für dasselbe
+        Verzeichnis aus. Es schreibt die neuere Ausstattung an die Stelle
+        einer älteren Kopie, die unverändert ist, und meldet, was sich
+        geändert hat, was neu ist und was weggefallen ist; das
+        Weggefallene entfernt es. Das Beispiel erzeugt neben der
+        Ausstattung des Repositorys eine neuere (eine Datei geändert,
+        eine mehr, eine weniger), stempelt sie und legt sie über die
+        Kopie eines Buchs:</p>
+<pre class="screen">
+$ python3 outfit.py --stamp
+  stamped: version N+1 (F files)
+  (status 0)
+$ python3 outfit.py docbook
+  taken: the outfit for DocBook in docbook was version N and is version N+1 of
+      DATE
+    changed: dsssl/param.dsl
+    new: dsssl/more.dsl
+    gone: dsssl/standard.dsl
+  A document is set with it by dazzle:
+      SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl
+          docbook/xml.dcl book.xml
+  or made pages of HTML, in a directory of their own beside the document:
+      SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+          docbook/dsssl/html.dsl docbook/xml.dcl book.xml
+  It names its document type so:
+      &#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy
+          V1.0//EN" "docbook/dazy.dtd"&#62;
+  What a book wants otherwise: a stylesheet of its own over
+      docbook/dsssl/dazy.dsl (docbook/dsssl/README.md).
+  It lies beside the document, is named with -d in place of dazy.dsl, and
+      names the outfit's so:
+      &#60;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+  Nothing is laid into docbook itself. And a file named catalog beside a
+      stylesheet must name no
+  SGML declaration (SGMLDECL): it would be the stylesheet's too, which is no
+      XML.
+  (status 0)
+in the copy: the changed file is the newer one true | the new one is there
+    true | the one that went is gone true</pre>
+<p class="para">Eine ältere Ausstattung überschreibt keine neuere
+        Kopie:</p>
+<pre class="screen">
+$ python3 outfit.py docbook
+  NOT written: docbook has version N+1, newer than this outfit (N)
+  (status 1)</pre>
+<p class="para">Ein Buch in einem eigenen Repository übernimmt eine neuere
+        Ausstattung als einen einzigen Commit: den Stempel und die
+        Dateien, die sich unterscheiden.</p>
+</section>
+<section id="outfit-newer-application" class="section">
+<h3 class="title"><span class="label">13.5.2. </span>In der Anwendung</h3>
+<p class="para">Die Anwendung prüft die Kopien des Verzeichnisses, das Sie
+        öffnen, an der Ausstattung, mit der sie gebaut wurde. Die Seiten
+        sind in jedem Fall die der Kopie. Hat die Anwendung eine
+        neuere Ausstattung, meldet sie das in einer eigenen Zeile
+        unter der Leiste, mit zwei Schaltflächen:</p>
+<pre class="screen">
+dazy has a newer outfit for DocBook, version N+1 of DATE; these pages are
+    set with the copy in docbook/, version N   [take version N+1] [not now]</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">take version …</span> (Version …
+            übernehmen)</dt>
+<dd class="listitem"><p class="para">schreibt die neuere Ausstattung an die Stelle der Kopie
+              und öffnet das Dokument neu, das nun mit der neueren
+              Ausstattung gesetzt ist. Ein Dokument
+              oder ein Stylesheet mit Änderungen, die nicht gespeichert
+              sind, ist zuerst zu speichern; die Seite meldet das und
+              schreibt nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">not now</span> (nicht jetzt)</dt>
+<dd class="listitem"><p class="para">räumt die Zeile bis zur nächsten Ausstattung weg. Die
+              Zeile unter der Leiste sagt weiterhin, welche Version die
+              Kopie ist und welche dazy hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Bei einer Kopie, die geändert wurde, gibt es keine
+        Schaltfläche, die etwas übernimmt: Die Dateien, die sich
+        unterscheiden, werden genannt, und sie bleiben. Eine Kopie, die
+        neuer ist als die Ausstattung der Anwendung, weil ein Kollege
+        sie mit einem neueren dazy übernommen hat, wird gemeldet und
+        nicht angetastet.</p>
+</section>
+</section>
+<section id="outfit-book" class="section">
+<h2 class="title"><span class="label">13.6. </span>Dieses Buch als Beispiel</h2>
+<p class="para"><span id="outfit-book-indexterm-1" class="indexterm"></span>Dieses Buch wird so gesetzt und bearbeitet, wie dieses Kapitel
+      es sagt, und mit ihm die beiden Bücher neben ihm: Die drei sind ein
+      Dokument, eine Buchreihe. Sein Verzeichnis,
+      <code class="filename">book/</code> im Repository von dazy, enthält</p>
+<pre class="screen">
+book/
+  dazy-book.xml
+  chapters/
+    intro.xml
+    ...
+  style/
+    dazy-book.dsl
+  docbook/
+    dazy.outfit
+    dazy.dtd
+    ...</pre>
+<p class="para">Die Hauptdatei nennt ihren Dokumenttyp, wie es jedes Dokument
+      eines Verzeichnisses mit einer Kopie tut:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> set PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span> [</code></pre>
+<p class="para">und <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> ist ein eigenes
+      Stylesheet des Buchs über dem der Kopie; warum es in einem eigenen
+      Verzeichnis liegt und nicht neben der Hauptdatei, wie das Skript es
+      empfiehlt, steht dort, wo es gezeigt wird (<a class="xref" href="adapting.html#adapting-book">Abschnitt 16.6</a>). Eines ist anders als bei Ihrem eigenen
+      Buch: Die Kopie wird nicht mit dem Buch aufbewahrt. Das Buch liegt
+      im selben Repository wie die Ausstattung, und ein zweites
+      Exemplar derselben Dateien würde dort nur darauf warten, vom ersten
+      abzuweichen. Deshalb ist <code class="filename">book<span class="nb">/d</span>ocbook/</code> vom
+      Repository ausgenommen, und wer das Buch lesen, setzen oder
+      bearbeiten will, legt die Kopie zuerst dorthin:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 docbook/outfit.py book/docbook</kbd></pre>
+<p class="para">Alles, was die Kapitel erzeugt oder die Beispiele des Buchs
+      ausführt, tut dasselbe, wenn die Kopie nicht da ist. Das
+      Stichwortverzeichnis am Ende des Buchs, seine Titelseite und die
+      Fußnoten am Fuß mancher seiner Seiten sind das Werk der
+      Ausstattung; wie das Stichwortverzeichnis entstanden ist, erzählt
+      <a class="xref" href="indexing.html#indexing-rule">Abschnitt 11.2</a>. Mit demselben Verzeichnis werden die
+      drei Bücher zu einer Website: mit dem Befehl aus <a class="xref" href="html.html#html-command">Abschnitt 17.1</a>, mit <code class="filename">dazy<span class="nb">-b</span>ook.xml</code>
+      anstelle des Dokuments und mit einem Stylesheet von wenigen
+      Zeilen über dem der Ausstattung, das die Seiten aller drei in ein
+      Verzeichnis legt (<code class="filename">style/<wbr>dazy-<wbr>book-<wbr>html.dsl</code>).
+      <a class="xref" href="dev-books.html">Kapitel 25, „Wie diese Bücher entstehen“ im Buch <cite>Entwicklerhandbuch</cite></a> sagt, wie diese Bücher entstehen, für
+      alle, die an ihnen schreiben.</p>
+</section>
+<section id="outfit-not" class="section">
+<h2 class="title"><span class="label">13.7. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Anwendung entfernt keine Datei. Übernimmt die
+          Schaltfläche die neuere Ausstattung, bleibt eine Datei, die es
+          darin nicht mehr gibt, im Verzeichnis; sie wird genannt und
+          gehört nicht mehr zur Kopie. Das Skript entfernt sie.</p>
+</li>
+<li class="listitem"><p class="para">Auch auf Verlangen überschreibt nichts eine geänderte Kopie.
+          Sie wird von Hand entfernt.</p>
+</li>
+<li class="listitem"><p class="para">Das Skript ist im Repository und nicht in dem, was der
+          Build der Anwendung schreibt. Wer die Anwendung ohne das
+          Repository hat, übernimmt eine neuere Ausstattung mit ihrer
+          Schaltfläche.</p>
+</li>
+<li class="listitem"><p class="para">Eine Ausstattung gibt es für DocBook und für keinen anderen
+          Dokumenttyp. Für einen eigenen Dokumenttyp werden die Dateien,
+          die ein Verzeichnis braucht, von Hand dorthin gelegt (<a class="xref" href="setup.html">Kapitel 18</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="outfit-not-indexterm-1" class="indexterm"></span>Die Griffe für DocBook gehören zur Anwendung und nicht zur
+          Kopie (<a class="xref" href="setup.html#setup-application">Abschnitt 18.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Was die Anwendung beginnt, ist immer ein Buch mit dem Namen
+          <code class="filename">book.xml</code>: kein Artikel und kein Buch unter
+          einem anderen Namen.</p>
+</li>
+<li class="listitem"><p class="para">Ein Dokument in einem Verzeichnis unterhalb des geöffneten,
+          das seinen Dokumenttyp mit einem Pfad nennt, der von seinem
+          eigenen Verzeichnis ausgeht, wird vom Editor nicht gesetzt: Ein
+          Dokument liegt auf der obersten Ebene des Verzeichnisses, das
+          geöffnet wird.</p>
+</li>
+<li class="listitem"><p class="para">Die Regeln, die DocBook über den Dokumenttyp hinaus hat,
+          jene, die sein Schema als Zusicherungen schreibt, werden
+          nirgends geprüft.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="outfit-what-footnote-1" class="footnote" value="1"><p class="para">Ein RELAX-NG-Schema, daneben Regeln in
+            Schematron.</p>
+<a class="footnote-back" href="#outfit-what-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-docbook.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil II. DocBook setzen</span></a><a rel="next" class="next" href="pages.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 14. Wie eine Seite entsteht</span></a></nav>
+</footer>
+</body>
+</html>

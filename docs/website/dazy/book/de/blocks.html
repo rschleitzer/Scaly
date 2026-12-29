@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="structure.html" title="Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum">
+<link rel="next" href="links.html" title="Kapitel 8. Verweise und Links">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../blocks.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="structure.html" title="Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="links.html" title="Kapitel 8. Verweise und Links"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../blocks.html">English</a></nav>
+</header>
+<main id="text">
+<section id="blocks" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>Absätze, Listen, Abschnitte, Begriffe und Tabellen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="blocks.html#blocks-row"><span class="label">7.1. </span>Die zweite Reihe der Leiste</a></li>
+<li class="section"><a href="blocks.html#blocks-para"><span class="label">7.2. </span>Absätze und die Eingabetaste</a></li>
+<li class="section"><a href="blocks.html#blocks-lists"><span class="label">7.3. </span>Listen</a><ol>
+<li class="section"><a href="blocks.html#blocks-lists-keys"><span class="label">7.3.1. </span>Die Tasten in einer Liste</a></li>
+<li class="section"><a href="blocks.html#blocks-lists-more"><span class="label">7.3.2. </span>Mehr als ein Absatz in einem Listenpunkt</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-sections"><span class="label">7.4. </span>Abschnitte</a><ol>
+<li class="section"><a href="blocks.html#blocks-sections-levels"><span class="label">7.4.1. </span>Tiefer und weniger tief</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-undo"><span class="label">7.4.2. </span>Eine Überschrift wird wieder ein Absatz</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-names"><span class="label">7.4.3. </span><code class="code">section</code> oder <code class="code">sect1</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-terms"><span class="label">7.5. </span>Begriffe und ihre Erklärungen</a></li>
+<li class="section"><a href="blocks.html#blocks-tables"><span class="label">7.6. </span>Tabellen</a><ol>
+<li class="section"><a href="blocks.html#blocks-tables-keys"><span class="label">7.6.1. </span>Bewegen und Tippen in einer Tabelle</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-shape"><span class="label">7.6.2. </span>Zeilen und Spalten</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-not"><span class="label">7.6.3. </span>Was Tabellen noch nicht haben</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-verbatim"><span class="label">7.7. </span>Text, der seine Zeilen behält</a></li>
+<li class="section"><a href="blocks.html#blocks-footnotes"><span class="label">7.8. </span>Fußnoten</a></li>
+<li class="section"><a href="blocks.html#blocks-other"><span class="label">7.9. </span>Alles andere</a></li>
+</ol>
+</nav>
+<p class="para">Manche Dinge, die ein Autor den ganzen Tag tut, betreffen mehr als
+    ein Element auf einmal: Absätze zu einer Liste machen, einen Abschnitt
+    beginnen, eine Tabelle um eine Zeile erweitern. Der Katalog könnte
+    sie Stück für Stück erledigen; die zweite Reihe der Leiste und ein
+    paar Tasten tun sie in einem Schritt. Dieses Kapitel geht sie durch und
+    endet mit Text, der seine Zeilen behält.</p>
+<section id="blocks-row" class="section">
+<h2 class="title"><span class="label">7.1. </span>Die zweite Reihe der Leiste</h2>
+<p class="para"><span id="blocks-row-indexterm-1" class="indexterm"></span>In der zweiten Reihe stehen die Befehle für Absätze und für das,
+      was um sie herum liegt. Jede Schaltfläche trägt den Namen des
+      Elements, das hereinkommt; bei DocBook lesen Sie also von links nach
+      rechts:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Schaltfläche</th>
+<th class="entry" scope="col">Was sie tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span class="guibutton">section</span> oder <span class="guibutton">sect1 …</span></td>
+<td class="entry">beginnt einen Abschnitt beim Absatz der Schreibmarke</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">→</span>, <span class="guibutton">←</span></td>
+<td class="entry">legen den Abschnitt der Schreibmarke eine Ebene tiefer, eine Ebene nach außen (werden in einem Abschnitt gezeigt)</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">varlistentry</span></td>
+<td class="entry">macht den Absatz zu einem Begriff mit seiner Erklärung</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">×</span></td>
+<td class="entry">macht den Eintrag der Schreibmarke wieder zu einem Absatz (wird in einem Eintrag gezeigt)</td>
+</tr>
+<tr class="row"><td class="entry">die beiden Listensymbole</td>
+<td class="entry"><code class="code">itemizedlist</code> und <code class="code">orderedlist</code>: die ausgewählten Absätze werden Listenpunkte oder wieder Absätze</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">listitem →</span>, <span class="guibutton">listitem ←</span></td>
+<td class="entry">rücken den Listenpunkt der Schreibmarke in eine eigene Liste im Listenpunkt davor ein und wieder aus (werden in einem Listenpunkt gezeigt)</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">informaltable 2×3</span></td>
+<td class="entry">eine Tabelle mit zwei Zeilen und drei Spalten</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">row ↑</span>, <span class="guibutton">row ↓</span>, <span class="guibutton">column ←</span> (Spalte), <span class="guibutton">column →</span>, <span class="guibutton">row ×</span>, <span class="guibutton">column ×</span></td>
+<td class="entry">fügen Tabellenzeilen und Spalten hinzu und entfernen sie (werden in einer Tabelle gezeigt)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Schaltflächen, die nur an bestimmten Stellen sinnvoll sind,
+      erscheinen nur dort. Die Listensymbole und
+      <span class="guibutton">varlistentry</span> werden gedrückt gezeigt, wenn die
+      Schreibmarke in dem steht, was sie erzeugen.</p>
+<p class="para">Welche Elemente hinter diesen Befehlen stehen, weiß der Editor
+      nicht von selbst. Ihm wird für einen Dokumenttyp gesagt, welches
+      Element der Absatz ist, welche Elemente die Listen und ihre
+      Listenpunkte sind und wie die Abschnitte heißen; für DocBook bringt
+      die Anwendung diese Angaben mit.
+      Über jedes Ergebnis entscheidet nach wie vor der Dokumenttyp.</p>
+</section>
+<section id="blocks-para" class="section">
+<h2 class="title"><span class="label">7.2. </span>Absätze und die Eingabetaste</h2>
+<p class="para"><span id="blocks-para-indexterm-1" class="indexterm"></span><span id="blocks-para-indexterm-2" class="indexterm"></span><kbd class="keycap">Eingabe</kbd> teilt einen Absatz an der Schreibmarke in
+      zwei Absätze. Die Schreibmarke steht dann am Anfang des zweiten. Die
+      <kbd class="keycap">Rücktaste</kbd> dort verbindet die beiden
+      wieder.</p>
+<p class="para">Was <kbd class="keycap">Eingabe</kbd> anderswo tut, ergibt sich daraus,
+      was das Dokument zulässt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Schreibmarke steht</th>
+<th class="entry" scope="col"><kbd class="keycap">Eingabe</kbd></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">in einem Absatz</td>
+<td class="entry">macht zwei Absätze daraus</td>
+</tr>
+<tr class="row"><td class="entry">in einer Überschrift (<code class="code">title</code>)</td>
+<td class="entry">macht das, was hinter der Schreibmarke steht, zum ersten Absatz unter der Überschrift; ein Abschnitt hat keinen zweiten Titel</td>
+</tr>
+<tr class="row"><td class="entry">in einem Listenpunkt</td>
+<td class="entry">macht zwei Listenpunkte daraus; beendet in einem leeren Listenpunkt die Liste</td>
+</tr>
+<tr class="row"><td class="entry">in einem Begriff eines <code class="code">variablelist</code></td>
+<td class="entry">geht weiter zu dem, was über den Begriff gesagt wird</td>
+</tr>
+<tr class="row"><td class="entry">in einer Tabellenzelle</td>
+<td class="entry">macht zwei Absätze in der Zelle; die Zelle bleibt eine Zelle</td>
+</tr>
+<tr class="row"><td class="entry">in einem <code class="code">programlisting</code> oder anderem Text, der seine Zeilen behält</td>
+<td class="entry">beendet die Zeile</td>
+</tr>
+<tr class="row"><td class="entry">zwischen Elementen</td>
+<td class="entry">gibt die Tastatur an den Katalog der Stelle (<a class="xref" href="structure.html#structure-insert">Abschnitt 6.5</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="blocks-para-indexterm-3" class="indexterm"></span>Ein Absatz, der noch keinen Inhalt hat, nimmt auf einer Seite, die
+      die DocBook-Stylesheets setzen, keinen eigenen Raum ein. Die
+      Schreibmarke steht trotzdem darin, und der Pfad zeigt ihn.</p>
+<p class="para"><span id="blocks-para-indexterm-4" class="indexterm"></span>DocBook hat kein Element, das innerhalb eines Absatzes eine Zeile
+      umbricht. <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Eingabe</kbd>
+      erzeugt einen solchen Umbruch in Dokumenttypen, die ein Element
+      dafür haben; in einem DocBook-Dokument bewirken diese Tasten deshalb
+      nichts.</p>
+</section>
+<section id="blocks-lists" class="section">
+<h2 class="title"><span class="label">7.3. </span>Listen</h2>
+<p class="para"><span id="blocks-lists-indexterm-1" class="indexterm"></span>Stellen Sie die Schreibmarke in einen Absatz oder wählen Sie
+      mehrere Absätze aus, und drücken Sie das Symbol mit den drei Punkten
+      und Strichen. Jeder Absatz, den die Auswahl berührt, wird ein
+      Listenpunkt eines <code class="code">itemizedlist</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;Run the installer.&#60;/<span class="t">para</span>&#62;</code></pre>
+<p class="para">wird zu</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">itemizedlist</span>&#62;
+  &#60;<span class="t">listitem</span>&#62;
+    &#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">listitem</span>&#62;
+  &#60;<span class="t">listitem</span>&#62;
+    &#60;<span class="t">para</span>&#62;Run the installer.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">listitem</span>&#62;
+&#60;/<span class="t">itemizedlist</span>&#62;</code></pre>
+<p class="para">Die Absätze behalten ihren Namen; um jeden kommt ein Listenpunkt
+      und um alle die Liste. Sie werden <em class="emphasis">eine</em> Liste,
+      auch zusammen mit einer Liste derselben Art, die unmittelbar vor
+      oder hinter ihnen steht. Das Symbol mit 1 2 3 tut dasselbe für ein
+      <code class="code">orderedlist</code>. Drücken Sie ein Listensymbol in einer
+      Liste der anderen Art, macht es die Listenpunkte zu Listenpunkten
+      seiner Art.</p>
+<p class="para">Drücken Sie das Symbol noch einmal, und die Listenpunkte werden
+      einfache Absätze. Standen sie mitten in einer Liste, wird die Liste
+      um sie herum geteilt: eine Liste davor, die Absätze, eine Liste
+      dahinter.</p>
+<section id="blocks-lists-keys" class="section">
+<h3 class="title"><span class="label">7.3.1. </span>Die Tasten in einer Liste</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Eingabe</kbd></dt>
+<dd class="listitem"><p class="para"><span id="blocks-lists-keys-indexterm-1" class="indexterm"></span>Erzeugt einen neuen Listenpunkt: Aus dem Absatz werden
+              zwei Absätze und mit ihnen aus dem Listenpunkt zwei
+              Listenpunkte. In einem
+              Listenpunkt, dessen einziger Absatz leer ist, beendet
+              <kbd class="keycap">Eingabe</kbd> die Liste: Der leere Listenpunkt
+              wird ein einfacher Absatz. So tippen Sie eine Liste wie
+              überall sonst: Listenpunkt, <kbd class="keycap">Eingabe</kbd>,
+              Listenpunkt, <kbd class="keycap">Eingabe</kbd>,
+              <kbd class="keycap">Eingabe</kbd>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Rücktaste</kbd> am Anfang eines
+            Listenpunkts</dt>
+<dd class="listitem"><p class="para">Macht den Listenpunkt wieder zu einem einfachen Absatz,
+              an der Stelle seiner Liste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Tab</kbd></dt>
+<dd class="listitem"><p class="para">Rückt den Listenpunkt eine Ebene ein: Er wird
+              Listenpunkt einer Liste im Listenpunkt davor. Endet der
+              Listenpunkt davor schon mit einer Liste, kommt der
+              eingerückte zu dieser Liste hinzu. Die
+              Schaltfläche <span class="guibutton">listitem →</span> tut
+              dasselbe.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Tab</kbd></dt>
+<dd class="listitem"><p class="para">Rückt den Listenpunkt eine Ebene aus: Er wird ein
+              Listenpunkt der umgebenden Liste, hinter dem Listenpunkt, in
+              dem seine Liste stand. Was in der inneren Liste hinter ihm
+              stand (die Listenpunkte nach ihm und alles, was im äußeren
+              Listenpunkt auf diese Liste folgte), geht als sein eigener
+              Inhalt mit, sodass nichts seine Stelle im Text wechselt. Die
+              Schaltfläche <span class="guibutton">listitem ←</span> tut
+              dasselbe.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="blocks-lists-more" class="section">
+<h3 class="title"><span class="label">7.3.2. </span>Mehr als ein Absatz in einem Listenpunkt</h3>
+<p class="para"><span id="blocks-lists-more-indexterm-1" class="indexterm"></span>Da <kbd class="keycap">Eingabe</kbd> in einem Listenpunkt einen neuen
+        Listenpunkt erzeugt, wird ein zweiter Absatz innerhalb eines
+        Listenpunkts über die Stelle hereingeholt, an der er stehen soll.
+        Verlassen Sie den
+        Absatz mit <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil unten</kbd>; die
+        Schreibmarke steht hinter dem Absatz, noch im Listenpunkt. Tippen
+        Sie <kbd class="userinput">para</kbd> und drücken Sie
+        <kbd class="keycap">Eingabe</kbd>. Ein <code class="code">programlisting</code> oder
+        ein <code class="code">note</code> in einem Listenpunkt kommt auf dieselbe
+        Weise herein.</p>
+</section>
+</section>
+<section id="blocks-sections" class="section">
+<h2 class="title"><span class="label">7.4. </span>Abschnitte</h2>
+<p class="para"><span id="blocks-sections-indexterm-1" class="indexterm"></span>Ein Abschnitt ist ein Titel und das, was ihm folgt. Sie machen
+      einen aus dem Absatz, der seine Überschrift werden soll.</p>
+<p class="para">Tippen Sie die Überschrift als eigenen Absatz, lassen Sie die
+      Schreibmarke darin, und drücken Sie die Schaltfläche für den
+      Abschnitt. Drei Dinge geschehen als ein einziger Befehl:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">der Abschnitt, in dem die Schreibmarke stand, endet vor
+          diesem Absatz;</p>
+</li>
+<li class="listitem"><p class="para">der Absatz wird zum <code class="code">title</code> eines neuen
+          Abschnitts auf derselben Ebene;</p>
+</li>
+<li class="listitem"><p class="para">alles, was im alten Abschnitt auf den Absatz folgte, gehört
+          nun zum neuen. Folgte nichts, bekommt der neue Abschnitt einen
+          leeren Absatz unter seiner Überschrift.</p>
+</li>
+</ul>
+</div>
+<p class="para">Es gibt eine Ausnahme. Bliebe dem Abschnitt, in dem die
+      Schreibmarke steht, nichts als seine Überschrift, entsteht der neue
+      Abschnitt <em class="emphasis">in</em> ihm, eine Ebene tiefer. Dasselbe
+      geschieht, wenn die Schreibmarke in gar keinem Abschnitt steht, zum
+      Beispiel in den Absätzen am Anfang eines Kapitels.</p>
+<section id="blocks-sections-levels" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>Tiefer und weniger tief</h3>
+<p class="para"><span id="blocks-sections-levels-indexterm-1" class="indexterm"></span>In einem Abschnitt zeigt die Leiste zwei Pfeile neben der
+        Schaltfläche für den Abschnitt.</p>
+<p class="para"><span class="guibutton">→</span> legt den Abschnitt der Schreibmarke
+        eine Ebene tiefer: Er wird der letzte Abschnitt im Abschnitt
+        davor, und die Abschnitte, die er enthält, gehen mit ihm
+        tiefer.</p>
+<p class="para"><span class="guibutton">←</span> legt ihn eine Ebene nach außen: Er
+        kommt hinter den Abschnitt zu stehen, in dem er war, und die
+        Abschnitte, die dort hinter ihm standen, werden seine eigenen. Wie
+        bei Listenpunkten wechselt dadurch kein Text seine Stelle auf der
+        Seite; nur die Ebenen der Überschriften ändern sich.</p>
+<p class="para">Ein Abschnitt behält bei alledem seine Attribute, vor allem
+        seine <code class="code">xml:id</code>.</p>
+</section>
+<section id="blocks-sections-undo" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>Eine Überschrift wird wieder ein Absatz</h3>
+<p class="para"><span id="blocks-sections-undo-indexterm-1" class="indexterm"></span>Die <kbd class="keycap">Rücktaste</kbd> am Anfang einer Überschrift macht
+        die Überschrift zu einem Absatz und löst ihren Abschnitt auf: Was
+        der Abschnitt enthielt, folgt nun auf das, was vor ihm stand.
+        Verweist etwas auf den Abschnitt, wird er nicht aufgelöst, und die
+        Seite meldet, dass etwas auf das verweist, was verschwände.</p>
+</section>
+<section id="blocks-sections-names" class="section">
+<h3 class="title"><span class="label">7.4.3. </span><code class="code">section</code> oder <code class="code">sect1</code></h3>
+<p class="para"><span id="blocks-sections-names-indexterm-1" class="indexterm"></span>DocBook hat zwei Familien von Abschnitten: <code class="code">section</code>,
+        das sich beliebig tief in sich selbst schachteln lässt, und
+        <code class="code">sect1</code> bis <code class="code">sect5</code>, die ihre Ebene im Namen
+        tragen. Der Editor arbeitet mit der Familie, in der die
+        Schreibmarke steht, und die Schaltfläche zeigt sie:
+        <span class="guibutton">section</span> im ersten Fall,
+        <span class="guibutton">sect1 …</span> im zweiten. In einem Kapitel, das
+        noch keinen Abschnitt hat, nimmt er die Familie, die das Dokument
+        anderswo verwendet. Bei der nummerierten Familie werden ein
+        Abschnitt, der tiefer gelegt wird, und die Abschnitte darin
+        umbenannt, <code class="code">sect2</code> in <code class="code">sect3</code> und so
+        weiter.</p>
+</section>
+</section>
+<section id="blocks-terms" class="section">
+<h2 class="title"><span class="label">7.5. </span>Begriffe und ihre Erklärungen</h2>
+<p class="para"><span id="blocks-terms-indexterm-1" class="indexterm"></span>Ein <code class="code">variablelist</code> ist eine Liste von Begriffen
+      mit dem, was über jeden von ihnen gesagt wird. Dieses Buch verwendet
+      viele solcher Listen.</p>
+<p class="para">Tippen Sie den Begriff als Absatz und drücken Sie
+      <span class="guibutton">varlistentry</span>. Der Absatz wird zum
+      <code class="code">term</code> eines Eintrags, und darunter kommt ein leerer
+      Absatz für die Erklärung herein:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">variablelist</span>&#62;
+  &#60;<span class="t">varlistentry</span>&#62;
+    &#60;<span class="t">term</span>&#62;port&#60;/<span class="t">term</span>&#62;
+    &#60;<span class="t">listitem</span>&#62;
+      &#60;<span class="t">para</span>&#62;&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">listitem</span>&#62;
+  &#60;/<span class="t">varlistentry</span>&#62;
+&#60;/<span class="t">variablelist</span>&#62;</code></pre>
+<p class="para">Drücken Sie im Begriff <kbd class="keycap">Eingabe</kbd>, um zur
+      Erklärung weiterzugehen, und tippen Sie sie. Für den nächsten
+      Begriff drücken Sie wieder <span class="guibutton">varlistentry</span>:
+      Steht die Schreibmarke in einem Eintrag, erzeugt die Schaltfläche
+      einen neuen Eintrag dahinter und stellt die Schreibmarke in dessen
+      Begriff.</p>
+<p class="para">Die <kbd class="keycap">Rücktaste</kbd> am Anfang eines Begriffs oder
+      die Schaltfläche <span class="guibutton">×</span> macht den Begriff wieder
+      zu einem Absatz; was über ihn gesagt war, folgt als Absätze.</p>
+</section>
+<section id="blocks-tables" class="section">
+<h2 class="title"><span class="label">7.6. </span>Tabellen</h2>
+<p class="para"><span id="blocks-tables-indexterm-1" class="indexterm"></span><span class="guibutton">informaltable 2×3</span> holt hinter dem Absatz
+      der Schreibmarke eine Tabelle mit zwei Zeilen und drei Spalten
+      herein, mit leeren Zellen und der Schreibmarke in der ersten. Es ist
+      eine CALS-Tabelle,<sup class="footnote-call"><a id="blocks-tables-footnote-1-call" href="blocks.html#blocks-tables-footnote-1" role="doc-noteref">1</a></sup> wie DocBook sie hat, mit allem, was eine solche Tabelle braucht:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">informaltable</span>&#62;
+  &#60;<span class="t">tgroup</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;
+    &#60;<span class="t">tbody</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">tbody</span>&#62;
+  &#60;/<span class="t">tgroup</span>&#62;
+&#60;/<span class="t">informaltable</span>&#62;</code></pre>
+<p class="para">Lässt das Dokument dort, wo der Absatz steht, keine Tabelle zu
+      (der Absatz steht an einer Stelle, die nur Absätze zulässt), kommt
+      die Tabelle hinter dem herein, was den Absatz enthält. Folgt nichts
+      auf die Tabelle, wird hinter ihr ein einfacher Absatz angefügt,
+      damit Sie weiterschreiben können.</p>
+<section id="blocks-tables-keys" class="section">
+<h3 class="title"><span class="label">7.6.1. </span>Bewegen und Tippen in einer Tabelle</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="blocks-tables-keys-indexterm-1" class="indexterm"></span><kbd class="keycap">Tab</kbd> geht zur nächsten Zelle und wählt aus,
+            was darin steht, sodass Sie es durch Tippen ersetzen.
+            <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Tab</kbd> geht zurück.
+            Hinter der letzten Zelle der Tabelle erzeugt
+            <kbd class="keycap">Tab</kbd> eine neue Tabellenzeile und geht hinein.
+            Um eine Tabelle zu füllen, tippen Sie und drücken
+            <kbd class="keycap">Tab</kbd>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Klick trifft die Zelle, in deren Spalte er liegt, und
+            <kbd class="keycap">Pfeil oben</kbd> und <kbd class="keycap">Pfeil unten</kbd>
+            bleiben in der Spalte.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Eingabe</kbd> in einer Zelle erzeugt einen
+            zweiten Absatz in dieser Zelle.</p>
+</li>
+<li class="listitem"><p class="para"><span id="blocks-tables-keys-indexterm-2" class="indexterm"></span>Mit einer Auswahl lässt sich nicht über Zellen hinweg löschen: Was
+            von einer Zelle bis in eine andere ausgewählt ist, wird weder
+            entfernt noch überschrieben.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="blocks-tables-shape" class="section">
+<h3 class="title"><span class="label">7.6.2. </span>Zeilen und Spalten</h3>
+<p class="para"><span id="blocks-tables-shape-indexterm-1" class="indexterm"></span>Steht die Schreibmarke in einer Tabelle, zeigt die Leiste sechs
+        weitere Schaltflächen. <span class="guibutton">row ↑</span> und
+        <span class="guibutton">row ↓</span> fügen eine Tabellenzeile über oder
+        unter der Tabellenzeile der Schreibmarke hinzu.
+        <span class="guibutton">column ←</span> und <span class="guibutton">column
+        →</span> fügen links oder rechts von ihrer Spalte eine Spalte
+        hinzu, in jeder Tabellenzeile, im Tabellenkopf wie im
+        Tabellenkörper. <span class="guibutton">row ×</span> und
+        <span class="guibutton">column ×</span> entfernen die Tabellenzeile oder
+        die Spalte der Schreibmarke; mit der letzten Tabellenzeile oder
+        Spalte verschwindet die Tabelle.</p>
+<p class="para">Der Editor hält dabei die Buchführung einer CALS-Tabelle in
+        Ordnung: Die Zahl in <code class="code">cols</code> folgt den Spalten, und wenn
+        die Tabelle ihre Spalten mit <code class="code">colspec</code>-Elementen
+        beschreibt, kommt und geht mit jeder Spalte eines davon. Die einzige
+        Tabellenzeile eines Tabellenkopfs verschwindet zusammen mit dem
+        Kopf.</p>
+</section>
+<section id="blocks-tables-not" class="section">
+<h3 class="title"><span class="label">7.6.3. </span>Was Tabellen noch nicht haben</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="blocks-tables-not-indexterm-1" class="indexterm"></span>Zellen, die über mehrere Tabellenzeilen oder Spalten
+            reichen;</p>
+</li>
+<li class="listitem"><p class="para">Spaltenbreiten;</p>
+</li>
+<li class="listitem"><p class="para">einen Befehl für eine Tabelle mit Titel oder für eine
+            Zeile im Tabellenkopf;</p>
+</li>
+<li class="listitem"><p class="para">eine Auswahl über Zellen hinweg, die in jeder dieser Zellen
+            entfernt wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Noch etwas ist gut zu wissen, wenn ein Buch mit den DocBook
+        DSSSL Stylesheets 1.79 gesetzt wird und nicht mit den
+        dazy-Stylesheets: Dort hat eine leere Zelle hinter der ersten
+        Zelle einer Tabellenzeile keine Stelle auf der Seite, bis etwas
+        hineingetippt wird. Sie können nicht hineinklicken, aber
+        <kbd class="keycap">Tab</kbd> geht trotzdem dorthin (<a class="xref" href="pages.html#pages-others">Abschnitt 14.9</a>).</p>
+<p class="para">Für eine Zeile im Tabellenkopf gibt es keinen Befehl, aber der
+        Katalog hat sie. Führen Sie die Schreibmarke aus der Zelle heraus,
+        bis sie vor dem <code class="code">tbody</code> steht (dreimal
+        <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil oben</kbd> oder ein Klick
+        auf diese Stelle im Baum), und wählen Sie <code class="code">thead</code>. Der
+        Kopf kommt so herein, wie der Dokumenttyp ihn mindestens verlangt:
+        eine Tabellenzeile mit einer Zelle. Die Schreibmarke steht in
+        dieser Zelle; über den Katalog der Stelle hinter der Zelle kommen
+        die weiteren Zellen der Tabellenzeile herein.</p>
+</section>
+</section>
+<section id="blocks-verbatim" class="section">
+<h2 class="title"><span class="label">7.7. </span>Text, der seine Zeilen behält</h2>
+<p class="para"><span id="blocks-verbatim-indexterm-1" class="indexterm"></span><span id="blocks-verbatim-indexterm-2" class="indexterm"></span>In einem <code class="code">programlisting</code>, einem <code class="code">screen</code>,
+      einem <code class="code">literallayout</code> und einem <code class="code">synopsis</code>
+      gehören die Zeilen dem Autor, nicht dem Stylesheet. Dort beendet
+      <kbd class="keycap">Eingabe</kbd> eine Zeile wie in einer Datei und beginnt
+      kein neues Element. Jedes Leerzeichen zählt und ist ein Schritt der
+      Schreibmarke.</p>
+<p class="para">Ein solches Element wird über den Katalog hereingeholt. Steht
+      die Schreibmarke in einem Absatz, klicken Sie auf
+      <span class="guibutton">insert …</span> (einfügen …), tippen Sie
+      <kbd class="userinput">prog</kbd> und wählen Sie
+      <code class="code">programlisting</code> unter <span class="guilabel">behind
+      para</span> (hinter para); oder gehen Sie an die Stelle zwischen
+      zwei Elementen und tippen Sie den Namen dort. Die Schreibmarke steht
+      dann im leeren Listing.</p>
+<p class="para">Um ein Listing zu verlassen, gehen Sie mit
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Pfeil unten</kbd> hinaus und holen
+      den nächsten Absatz herein, indem Sie <kbd class="userinput">para</kbd>
+      tippen und <kbd class="keycap">Eingabe</kbd> drücken.</p>
+<p class="para">Die Wörter eines <code class="code">programlisting</code>, eines
+      <code class="code">screen</code> und eines <code class="code">synopsis</code> werden nicht auf
+      Rechtschreibung geprüft.</p>
+</section>
+<section id="blocks-footnotes" class="section">
+<h2 class="title"><span class="label">7.8. </span>Fußnoten</h2>
+<p class="para"><span id="blocks-footnotes-indexterm-1" class="indexterm"></span>Eine Fußnote ist etwas Merkwürdiges in einem Dokument: ein
+      Element mitten in einer Zeile, das ganze Absätze enthält. Auf der
+      Seite besteht sie aus zwei Dingen an zwei Stellen: einer kleinen
+      Zahl in der Zeile, dem <dfn class="firstterm">Aufruf</dfn>, und ihrem Text
+      am Fuß derselben Seite, unter einer kurzen Linie.<sup class="footnote-call"><a id="blocks-footnotes-footnote-1-call" href="blocks.html#blocks-footnotes-footnote-1" role="doc-noteref">2</a></sup> Sie bearbeiten eine Fußnote dort, wo Sie
+      sie lesen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">In einer Fußnote tippen</dt>
+<dd class="listitem"><p class="para">Klicken Sie in den Text am Fuß der Seite. Die Schreibmarke
+            steht im Absatz der Fußnote, der Pfad endet mit
+            <samp class="computeroutput">footnote › para</samp>, und alles
+            geht wie in jedem Absatz: <kbd class="keycap">Eingabe</kbd> erzeugt
+            einen zweiten Absatz in der Fußnote, und Auszeichnungen und
+            Elemente in der Zeile legen Sie an wie anderswo.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Pfeiltasten</dt>
+<dd class="listitem"><p class="para">Die Pfeiltasten richten sich nach dem Dokument, nicht
+            nach der Seite.
+            <kbd class="keycap">Pfeil rechts</kbd> am Aufruf verlässt die Zeile,
+            geht hinunter in die Fußnote, durch ihren Text und von ihrem
+            Ende wieder hinauf in die Zeile hinter dem Aufruf.
+            <kbd class="keycap">Pfeil links</kbd> tut dasselbe in der anderen
+            Richtung. So springt die Schreibmarke auf der Seite, während
+            sie im Text einen Schritt geht. Unterwegs ruht sie einmal vor
+            dem Absatz der Fußnote und einmal dahinter, wie zwischen zwei
+            beliebigen Elementen. <kbd class="keycap">Pfeil oben</kbd> und
+            <kbd class="keycap">Pfeil unten</kbd> gehen nicht aus dem Text in die
+            Fußnoten darunter: Von der letzten Zeile des Texts einer Seite
+            geht es eine Zeile abwärts in die erste Zeile des Texts der
+            nächsten Seite. Aus einer Fußnote heraus gehen sie, wie das
+            Dokument weitergeht: von der ersten Zeile der Fußnote hinauf
+            zu der Zeile, die sie aufruft, von ihrer letzten Zeile
+            hinunter zu der Zeile unter der aufrufenden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Hinter dem Aufruf</dt>
+<dd class="listitem"><p class="para">Was Sie unmittelbar hinter der kleinen Zahl tippen, ist
+            Text der Zeile, nicht der Fußnote. Um eine Fußnote zu
+            ergänzen, gehen Sie in sie hinein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine neue Fußnote</dt>
+<dd class="listitem"><p class="para">Stellen Sie die Schreibmarke dorthin, wo der Aufruf stehen
+            soll, klicken Sie auf <span class="guibutton">insert …</span> und
+            wählen Sie <code class="code">footnote</code>. Die Fußnote kommt mit ihrem
+            Absatz herein, die Zahl erscheint in der Zeile, und die
+            Schreibmarke steht am Fuß der Seite, bereit für den Text. Die
+            Zahlen der Fußnoten dahinter ziehen nach, wenn Ihre Hand ruht
+            (<a class="xref" href="pages.html#pages-pause">Abschnitt 14.5</a>). Wird die Fußnote
+            zurückgenommen und dann wiederhergestellt, ist sie mit ihrem
+            Text wieder da, und die Schreibmarke bleibt in der Zeile, die
+            die Fußnote aufruft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Auswählen, kopieren, entfernen</dt>
+<dd class="listitem"><p class="para">Eine Auswahl, die über einen Aufruf läuft, nimmt die
+            Fußnote mit, und die Fußnote wird dann am Fuß ihrer Seite als
+            ausgewählt gezeigt; beim Kopieren oder Ausschneiden geht sie
+            mit. Um eine Fußnote allein zu entfernen, wählen Sie sie als
+            Element aus und drücken die <kbd class="keycap">Rücktaste</kbd>: Öffnen
+            Sie im Baum die Zeile des Absatzes, der sie aufruft, und
+            doppelklicken Sie auf die Zeile der Fußnote, oder wählen Sie
+            <span class="guimenuitem">delete</span> (löschen) aus dem Menü
+            dieser Zeile.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Fußnote, die für den Fuß ihrer Seite zu lang ist, geht am
+      Fuß der nächsten weiter, und ihr Rahmen wird auf beiden gezeichnet.
+      Eine Zeile, die auf die nächste Seite rückt, nimmt ihre Fußnote
+      mit.</p>
+<p class="para">All das gilt, wenn das Stylesheet Fußnoten an den Fuß der Seite
+      setzt, wie es die dazy-Stylesheets für DocBook tun. Ein Stylesheet
+      kann sie anderswo setzen, zum Beispiel hinter dem Kapitel
+      (<a class="xref" href="parameters.html#parameters-footnotes">Abschnitt 15.10</a>); dann werden sie
+      bearbeitet, wo sie stehen. Setzt ein Stylesheet für eine Fußnote gar
+      keinen Text, steht der Text im Dokument und nicht auf der
+      Seite; der Baum zeigt ihn, und die Pfeiltasten gehen durch ihn
+      hindurch, ohne dass es zu sehen ist (<a class="xref" href="pages.html#pages-others">Abschnitt 14.9</a>).</p>
+</section>
+<section id="blocks-other" class="section">
+<h2 class="title"><span class="label">7.9. </span>Alles andere</h2>
+<p class="para"><span id="blocks-other-indexterm-1" class="indexterm"></span><span id="blocks-other-indexterm-2" class="indexterm"></span>Anmerkungen und Warnungen, Beispiele, Blockzitate,
+      Schrittfolgen: DocBook hat viele weitere Elemente, die zwischen
+      Absätzen stehen, und die Leiste hat keine Schaltfläche für sie. Sie
+      kommen über den Katalog herein (<a class="xref" href="elements.html#elements-catalogue">Abschnitt 5.4</a> und <a class="xref" href="structure.html#structure-insert">Abschnitt 6.5</a>), oder sie werden um Absätze gelegt,
+      die schon da sind (<a class="xref" href="structure.html#structure-wrap">Abschnitt 6.8</a>). Soll ein
+      Absatz, den Sie geschrieben haben, nun ein <code class="code">note</code> sein,
+      wählen Sie ihn als Element aus und wählen Sie dann
+      <code class="code">note</code> in der Karte unter der Schreibmarke.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="blocks-tables-footnote-1" class="footnote" value="1"><p class="para">Das Tabellenmodell, das DocBook
+      von der CALS-Initiative der 1980er Jahre übernommen hat: Eine
+      Tabelle enthält ein <code class="code">tgroup</code>, das die Zahl ihrer
+      Spalten angibt und die Tabellenzeilen
+      enthält.</p>
+<a class="footnote-back" href="#blocks-tables-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+<li id="blocks-footnotes-footnote-1" class="footnote" value="2"><p class="para">Wie
+      diese hier. Klicken Sie hinein, und Sie bearbeiten sie dort, wo sie
+      steht.</p>
+<a class="footnote-back" href="#blocks-footnotes-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="structure.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum</span></a><a rel="next" class="next" href="links.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 8. Verweise und Links</span></a></nav>
+</footer>
+</body>
+</html>

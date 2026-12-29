@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-server.html" title="Chapter 18. The Program">
 <link rel="next" href="part-dev-docbook.html" title="Part V. DocBook">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-app-page.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-app.html">Part IV. The Application</a></li><li><span aria-current="page">Chapter 19. The Application's Page</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-server.html" title="Chapter 18. The Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-app.html" title="Part IV. The Application"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-app-page.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-app-page" class="chapter">
@@ -75,8 +77,9 @@
 <li class="section"><a href="dev-app-page.html#dev-app-page-index-html"><span class="label">19.17.27. </span>The page's elements and its script line are also the site's</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-keys-stay"><span class="label">19.17.28. </span>The keys stay in the text where a click takes nothing</a></li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.30. </span>The entry for the handbooks is shown only where the build has them</a></li>
-<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.31. </span>What every state of the page has is wired before the branches</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-language"><span class="label">19.17.30. </span>The handbooks open in the browser's language, and never at a page that is not there</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.31. </span>The entry for the handbooks is shown only where the build has them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.32. </span>What every state of the page has is wired before the branches</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>The Tests That Hold It</a></li>
@@ -358,7 +361,7 @@
       chain begins, by the step that looks for a document; the branch
       itself only names the page.</p>
 <p class="para">What follows from this for a change is a rule of its own
-      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Section 19.17.31</a>): the names a
+      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Section 19.17.32</a>): the names a
       reader meets most in the file -- <code class="function">tell</code>,
       <code class="varname">view</code>, <code class="varname">editor</code>,
       <code class="varname">core</code> -- are constants of the last branch and
@@ -850,7 +853,7 @@
               <code class="function">help_here</code> says; the key is
               prevented and stopped</td>
 <td class="entry">in every state, once the handbooks are known to be
-              there (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.30</a>)</td>
+              there (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.31</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>, on a Mac
               <kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd></td>
@@ -1025,7 +1028,10 @@
             <code class="function">language_of</code><span id="dev-app-page-help-indexterm-4" class="indexterm"></span>: the first of those the
             browser asks for that the build has. English is taken
             where it is asked for before another, and where none of
-            those asked for is there.</p>
+            those asked for is there. For another language than
+            English it then asks once for each page the table names,
+            and keeps those that language has not
+            (<code class="varname">lacking</code>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1050,7 +1056,8 @@
 <div class="varlistentry">
 <dt class="term"><code class="methodname">Help.address</code></dt>
 <dd class="listitem"><p class="para">The address of the page for a place, in the language
-            chosen; the first page for a place the table has
+            chosen, and in English where that language has no such
+            page; the first page for a place the table has
             not.</p>
 </dd>
 </div>
@@ -1662,11 +1669,14 @@
 <p class="para">So the table is held twice by
         <code class="filename">tests/<wbr>help.mjs</code>, which
         <code class="filename">tests/<wbr>app.sh</code> runs. Against the books as
-        they lie in the tree: the ID before the <code class="literal">#</code> is
+        they lie in the tree, the English set and every set in
+        another language: the ID before the <code class="literal">#</code> is
         that of a book, a part, a chapter or an appendix, the elements
         the stylesheets write a page for, and the ID behind it is in
         that chapter's file. And against the pages the build laid:
-        the page is there in every language, and the section is on it.
+        the page is there in every language whose set names the
+        chapter (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Section 19.17.30</a>), and
+        the section is on it.
         The first needs no build and no engine, so it fails on every
         machine that runs the suite; the second holds what a user
         gets.</p>
@@ -1679,8 +1689,63 @@
         no file name, no address --, so that a second language needs
         no second table (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 25.10.1</a>).</p>
 </section>
+<section id="dev-app-page-help-language" class="section">
+<h3 class="title"><span class="label">19.17.30. </span>The handbooks open in the browser's language, and never at a page that is not there</h3>
+<p class="para"><span id="dev-app-page-help-language-indexterm-1" class="indexterm"></span><span id="dev-app-page-help-language-indexterm-2" class="indexterm"></span>Which language the handbooks open in is the browser's to
+        say, not a setting of the application.
+        <code class="methodname">Help.begin</code> takes
+        <code class="code">navigator<wbr>.languages</code>, and
+        <code class="function">language_of</code> chooses the first of them
+        the build has a set in; English where English comes before
+        it, and where none of them is there. The page has no switch
+        of its own and keeps nothing: the pages of the books lead
+        from each to the same page of the other language
+        (<a class="xref" href="dev-books.html#dev-books-languages-switch">Section 25.10.2</a>), and whoever changes
+        there stays there, since a page leads on by addresses said
+        from itself. A switch in the bar would be a second place that
+        says what the pages say already.</p>
+<p class="para">A set in another language may be laid with fewer books
+        than the English one: a book is in it whole or not at all.
+        Its directory then lacks the pages of a book, and a line of
+        <code class="constant">PLACES</code> would lead a reader of that
+        language to an address nobody answers. So
+        <code class="methodname">Help.begin</code> asks for the head of each
+        page the table names in the language it chose, and
+        <code class="methodname">Help.address</code> gives the English page
+        for a place whose page is not there. It is asked when the
+        page begins and not at the click, because the click cannot
+        wait: the address is written into the entry while the browser
+        follows it, and a tab that a key opens after an answer was
+        awaited is one a browser may hold back. A browser that reads
+        English asks nothing more than before, and a page that is not
+        there is a line in the browser's console, once, when the page
+        begins.
+        <code class="filename made">help.json</code> says the languages
+        and nothing else; which pages there are is asked of the pages,
+        so no list can say otherwise than they do.</p>
+<p class="para">Until it is clicked the entry leads to the first page in
+        the language chosen:
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> writes that address
+        into it when it shows it. What a browser opens by its own
+        means -- from the menu of a link -- asks for no click, and
+        would open the English first page for a reader of German
+        otherwise.</p>
+<p class="para"><code class="filename">tests/<wbr>help.mjs</code> holds the choice of
+        the language case by case, and then two programs. One has a
+        page made up for the test, in two languages, the second laid
+        without one page the table names: asked for in the second
+        language every place leads into its directory, that one
+        place to the English page, and read in English again all
+        lead to the English pages. The other is the build itself:
+        for every language it has beside English, a browser that
+        asks for it first is led to that language's page under the
+        same name, and every such address is answered with that
+        page. That a browser's languages reach the module, and what
+        the key and the entry then open, is seen in a browser
+        (<a class="xref" href="dev-testing.html#dev-testing-node-not-page">Section 3.12.1</a>).</p>
+</section>
 <section id="dev-app-page-help-there" class="section">
-<h3 class="title"><span class="label">19.17.30. </span>The entry for the handbooks is shown only where the build has them</h3>
+<h3 class="title"><span class="label">19.17.31. </span>The entry for the handbooks is shown only where the build has them</h3>
 <p class="para">The element <code class="literal">#help</code> is written hidden in
         <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>, and
         <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> shows it, and listens
@@ -1706,7 +1771,7 @@
         the entry then stays hidden is seen in a browser.</p>
 </section>
 <section id="dev-app-page-every-state" class="section">
-<h3 class="title"><span class="label">19.17.31. </span>What every state of the page has is wired before the branches</h3>
+<h3 class="title"><span class="label">19.17.32. </span>What every state of the page has is wired before the branches</h3>
 <p class="para"><code class="function">tell</code>, <code class="varname">view</code>,
         <code class="varname">editor</code>, <code class="varname">core</code>,
         <code class="varname">sheet</code> and the functions around them are

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 20. Griffe – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten">
+<link rel="prev" href="hints.html" title="Kapitel 19. Hinweise: Tipps, Rollen und Symbole">
+<link rel="next" href="stylesheet.html" title="Kapitel 21. Was ein Stylesheet leisten muss">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../handles.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-setup.html">Teil III. Einen Dokumenttyp einrichten</a></li><li><span aria-current="page">Kapitel 20. Griffe</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="hints.html" title="Kapitel 19. Hinweise: Tipps, Rollen und Symbole"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="stylesheet.html" title="Kapitel 21. Was ein Stylesheet leisten muss"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../handles.html">English</a></nav>
+</header>
+<main id="text">
+<section id="handles" class="chapter">
+<h1 class="title"><span class="label">Kapitel 20. </span>Griffe</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="handles.html#handles-file"><span class="label">20.1. </span>Die Datei</a></li>
+<li class="section"><a href="handles.html#handles-paragraphs"><span class="label">20.2. </span>Absätze und die Eingabetaste</a></li>
+<li class="section"><a href="handles.html#handles-marks"><span class="label">20.3. </span>Auszeichnungen</a></li>
+<li class="section"><a href="handles.html#handles-structure"><span class="label">20.4. </span>Listen, Abschnitte, Begriffe, Tabellen</a></li>
+<li class="section"><a href="handles.html#handles-whole"><span class="label">20.5. </span>Verweise, und was als Ganzes kommt und geht</a></li>
+<li class="section"><a href="handles.html#handles-spelling"><span class="label">20.6. </span>Rechtschreibung</a></li>
+<li class="section"><a href="handles.html#handles-screen"><span class="label">20.7. </span>Für alle, denen der Bildschirm vorgelesen wird</a></li>
+<li class="section"><a href="handles.html#handles-bar"><span class="label">20.8. </span>Die Leiste, und zwei weitere Einträge</a></li>
+<li class="section"><a href="handles.html#handles-host"><span class="label">20.9. </span>Einträge für eine eigene Seite</a></li>
+</ol>
+</nav>
+<p class="para"><span id="handles-indexterm-1" class="indexterm"></span>Die Griffe sagen dem Editor, welche Antworten des Dokumenttyps eine
+    Taste oder ein Befehl meint: welches Element <kbd class="keycap">Eingabe</kbd>
+    erzeugt, was eine Liste und ihr Listenpunkt sind, wie Abschnitte
+    heißen, welche Elemente als Ganzes kommen und gehen. Die meisten
+    ergeben sich aus den Rollen der Hinweise. Dieses Kapitel handelt vom
+    Rest: von der Datei, in der sie von Hand geschrieben stehen, und von
+    jedem Eintrag, den eine solche Datei haben kann.</p>
+<section id="handles-file" class="section">
+<h2 class="title"><span class="label">20.1. </span>Die Datei</h2>
+<p class="para"><span id="handles-file-indexterm-1" class="indexterm"></span><span id="handles-file-indexterm-2" class="indexterm"></span>Griffe werden als JSON-Objekt geschrieben. Für die Anwendung ist
+      das Objekt eine Datei namens <code class="filename">dazy.json</code> im
+      Verzeichnis des Dokuments; eine Seite, die den Editor einbettet,
+      übergibt dieselben Einträge als Optionen, wenn sie ihren Editor
+      erzeugt (<a class="xref" href="editor-api.html#editor-api-make">Abschnitt 23.2</a>).</p>
+<p class="para">Das Memo der letzten beiden Kapitel hat Hinweise; seine
+      <code class="filename">dazy.json</code> braucht also nur, was seine Hinweise
+      nicht sagen:</p>
+<pre class="programlisting">
+<code class="language-json">{
+  <span class="s">"bar"</span>: <span class="s">"elements"</span>,
+  <span class="s">"enter"</span>: { <span class="s">"subject"</span>: <span class="s">"p"</span> },
+  <span class="s">"references"</span>: { <span class="s">"element"</span>: <span class="s">"see"</span>, <span class="s">"attribute"</span>: <span class="s">"to"</span> },
+  <span class="s">"atomic"</span>: [<span class="s">"see"</span>],
+  <span class="s">"locked"</span>: [<span class="s">"subject"</span>],
+  <span class="s">"spelling"</span>: { <span class="s">"language"</span>: [<span class="s">"xml:lang"</span>], <span class="s">"skip"</span>: [<span class="s">"code"</span>, <span class="s">"pre"</span>], <span class="s">"ignore"</span>: [<span class="s">"capitals"</span>] }
+}</code></pre>
+<p class="para"><span id="handles-file-indexterm-3" class="indexterm"></span>Die Anwendung legt die Griffe, die sich aus den Hinweisen ergeben,
+      <em class="emphasis">unter</em> diese Datei. Fünf Einträge werden Name
+      für Name zusammengelegt: <code class="literal">marks</code>,
+      <code class="literal">lists</code>, <code class="literal">roles</code>,
+      <code class="literal">asked</code> und <code class="literal">enter</code>. Dabei geht ein
+      Eintrag der Datei einem der Hinweise vor. Das
+      <code class="literal">enter</code> des Memos lautet damit
+      <code class="literal">{ "title": "p", "subject": "p" }</code>: Die erste Hälfte
+      stammt aus den Hinweisen, die zweite aus der Datei. Jeder andere
+      Eintrag der Datei ersetzt den gleichnamigen Eintrag der Hinweise als
+      Ganzes.</p>
+<p class="para">Mit dieser Datei:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><kbd class="keycap">Eingabe</kbd> im Betreff beginnt den ersten
+          Absatz: Hinter <span class="quote">„Moving the“</span> gedrückt, ergibt die Taste
+          <code class="literal">&#60;subject&#62;Moving the&#60;<span class="nb">/s</span>ubject&#62;&#60;p&#62; archive&#60;<span class="nb">/p</span>&#62;</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Leiste hat eine Liste der IDs des Dokuments,
+          <samp class="computeroutput">before (section)</samp> und
+          <samp class="computeroutput">after (section)</samp>. Wählen Sie die
+          zweite hinter <span class="quote">„once.“</span>, kommt
+          <code class="literal">&#60;see to="after"<span class="nb">/&#62;</span></code> herein.</p>
+</li>
+<li class="listitem"><p class="para">Tippen im Betreff wird abgelehnt: <span class="quote">„this is not to
+          be changed“</span> (das darf nicht geändert werden).</p>
+</li>
+<li class="listitem"><p class="para">Ist ein Wörterbuch geladen, wird das Wort <code class="code">sync</code>
+          im <code class="code">code</code>-Element des Memos nicht markiert,
+          gleichgültig, was das Wörterbuch kennt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Zwei Einträge dieser Datei könnten ebenso gut Hinweise sein.
+      Eine Zeile mit der Rolle <code class="literal">reference</code> für das
+      <code class="code">see</code> ergibt <code class="literal">references</code> und nennt das
+      Element in <code class="literal">atomic</code>, wie es die Hinweise des
+      Handbuchs tun (<a class="xref" href="hints.html#hints-handbook-line">Abschnitt 19.7.1</a>). Die anderen
+      lassen sich durch keinen Hinweis ausdrücken.</p>
+<p class="para">Ein Dokumenttyp ohne Hinweise kann alle seine Griffe in der
+      Datei haben; der Editor verlangt keine Hinweise. Und eine Datei kann
+      für die Dokumente eines Verzeichnisses das Gegenteil eines Hinweises
+      sagen.</p>
+</section>
+<section id="handles-paragraphs" class="section">
+<h2 class="title"><span class="label">20.2. </span>Absätze und die Eingabetaste</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"paragraph": "p"</code><span id="handles-paragraphs-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der einfache Absatz. Ohne diesen Eintrag gibt es keine
+            Befehle für Listen, Tabellen oder Begriffe, und
+            <kbd class="keycap">Eingabe</kbd> zwischen Elementen holt nichts
+            herein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"enter": { "title": "p" }</code><span id="handles-paragraphs-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Was <kbd class="keycap">Eingabe</kbd> in einem Element erzeugt, von
+            dem das Dokument kein zweites zulässt: Was hinter der
+            Schreibmarke steht, wird zu einem Element mit dem anderen
+            Namen, das auf das erste folgt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"verbatim": ["pre"]</code><span id="handles-paragraphs-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elemente, deren Text seine Zeilen behält.
+            <kbd class="keycap">Eingabe</kbd> in einem solchen Element beendet eine
+            Zeile, und Leerraum in diesen Elementen wird nicht als das
+            eine Leerzeichen behandelt, das eine Seite daraus macht. Im Memo
+            ergeben <kbd class="keycap">Eingabe</kbd> und
+            <kbd class="userinput">$ </kbd>, hinter
+            <span class="quote">„ready“</span> getippt, drei Zeilen:
+            <code class="literal">&#60;pre&#62;$ archive open</code>,
+            <code class="literal">ready</code> und
+            <code class="literal">$ &#60;<span class="nb">/p</span>re&#62;</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"line_break": "br"</code><span id="handles-paragraphs-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Element, das innerhalb eines Absatzes eine Zeile
+            umbricht, für
+            <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Eingabe</kbd>. Ein
+            Stylesheet sagt nicht, welches Element das ist; es muss dem
+            Editor also gesagt werden, hier oder durch einen Hinweis mit
+            der Rolle <code class="literal">break</code>, sonst hat er keine solche
+            Taste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"blocks": ["title", "term", "entry"]</code><span id="handles-paragraphs-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elemente, die Absätze sind, gleichgültig, was die Seiten
+            sagen. Was ein Absatz ist, erfährt der Editor normalerweise
+            von der Satzmaschine, die zu jeder Zeile das Element nennt,
+            für das der Absatz dieser Zeile erzeugt wurde. Erzeugt ein
+            Stylesheet den Absatz eines Elements in der Regel eines
+            anderen (ein Begriff, den die Regel seines Eintrags setzt, eine Zelle, die die Regel
+            ihrer Tabellenzeile setzt), so sagt dieser Eintrag
+            ausdrücklich, was ein Absatz ist. Das Beispiel stammt aus den
+            Griffen für DocBook. Ein Hinweis mit der Rolle
+            <code class="literal">caption</code> oder <code class="literal">term</code> nennt sein Element hier.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-marks" class="section">
+<h2 class="title"><span class="label">20.3. </span>Auszeichnungen</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"marks": { "bold": "b", "italic": "i" }</code><span id="handles-marks-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-marks-indexterm-2" class="indexterm"></span>Wie ein Autor eine Auszeichnung nennt, und das Element, aus
+            dem sie besteht. Die Namen wählen Sie selbst; drei haben Tasten:
+            <code class="literal">bold</code>
+            (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd>),
+            <code class="literal">italic</code>
+            (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">I</kbd>) und
+            <code class="literal">underline</code>
+            (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">U</kbd>); diese drei
+            sind es auch, die die Zwischenablage herein- und
+            hinausträgt.</p>
+<p class="para"><span id="handles-marks-indexterm-3" class="indexterm"></span>Eine Auszeichnung kann an einem Wert eines Attributs festgemacht
+            werden:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"marks"</span>: {
+  <span class="s">"italic"</span>: <span class="s">"em"</span>,
+  <span class="s">"bold"</span>: { <span class="s">"element"</span>: <span class="s">"em"</span>, <span class="s">"attribute"</span>: <span class="s">"kind"</span>, <span class="s">"values"</span>: [<span class="s">"strong"</span>] }
+}</code></pre>
+<p class="para">Der erste Wert ist der, der geschrieben wird; erkannt
+            werden alle. Die Auszeichnung, die aus dem Element allein
+            besteht, ist dann das Element <em class="emphasis">ohne</em> dieses
+            Attribut. Ein Text kann beide Auszeichnungen haben; dann steht
+            ein Element im anderen, das einfache außen, und jede
+            Auszeichnung wird für sich geschaltet. Lässt der Dokumenttyp
+            das Element nicht in sich selbst zu, hat ein Text nur eine der
+            beiden; wird die eine gelegt, tritt sie an die Stelle der
+            anderen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"inline": { "filename": "filename", "command": "command" }</code><span id="handles-marks-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Weitere Auszeichnungen derselben Art, für die vielen
+            Elemente der Zeile, die keine Schaltfläche verdienen. Für den
+            Editor sind sie Auszeichnungen wie die anderen; die Leiste
+            aus den Griffen zeigt sie als eine Liste zur Wahl (<a class="xref" href="handles.html#handles-bar">Abschnitt 20.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"values"</code><span id="handles-marks-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Auszeichnungen, die mehr sagen, als dass sie da sind: eine
+            Größe, eine Farbe. Jede besteht aus einem Element und den
+            Attributen, die ihren Wert angeben.</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"values"</span>: {
+  <span class="s">"size"</span>: { <span class="s">"element"</span>: <span class="s">"span"</span>, <span class="s">"attributes"</span>: [<span class="s">"size"</span>] },
+  <span class="s">"colour"</span>: { <span class="s">"element"</span>: <span class="s">"span"</span>, <span class="s">"attributes"</span>: [<span class="s">"red"</span>, <span class="s">"green"</span>, <span class="s">"blue"</span>] }
+}</code></pre>
+<p class="para">Die Größe 14 über dem Wort <span class="quote">„two“</span> von
+            <code class="literal">&#60;p&#62;one two three&#60;<span class="nb">/p</span>&#62;</code> ergibt
+            <code class="literal">&#60;span size="14"&#62;two&#60;<span class="nb">/s</span>pan&#62;</code>; die
+            Farbe 1, 0, 0 über demselben Wort fügt demselben Element ihre
+            drei Attribute hinzu; wird die Größe weggenommen, bleibt das
+            Element mit der Farbe, und wird auch die Farbe weggenommen,
+            verschwindet das Element. Auszeichnungen, für die dasselbe
+            Element genannt ist, sind Attribute derselben
+            Elemente.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"attributes"</code><span id="handles-marks-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-marks-indexterm-7" class="indexterm"></span>Attribute eines Absatzes, die ein Autor setzt, jedes unter
+            dem Namen, den er ihm gibt. Mit <code class="literal">values</code> hat
+            die Leiste eine Schaltfläche für jeden Wert; mit
+            <code class="literal">steps</code> hat sie zwei: eine weiter hinein und
+            eine weiter hinaus.</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"attributes"</span>: {
+  <span class="s">"align"</span>: { <span class="s">"attribute"</span>: <span class="s">"align"</span>, <span class="s">"values"</span>: [<span class="s">"left"</span>, <span class="s">"center"</span>, <span class="s">"right"</span>] },
+  <span class="s">"indent"</span>: { <span class="s">"attribute"</span>: <span class="s">"indent"</span>, <span class="s">"steps"</span>: [<span class="s">"1"</span>, <span class="s">"2"</span>, <span class="s">"3"</span>] }
+}</code></pre>
+<p class="para">Das Attribut wird an jedem Absatz gesetzt, den die Auswahl
+            berührt. Ein Schritt zurück vom ersten Wert nimmt das Attribut
+            weg. Was es auf der Seite bewirkt, ist Sache des Stylesheets;
+            was es sein darf, ist Sache der DTD, und ein Wert, den die
+            Deklaration nicht hat, wird abgelehnt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-structure" class="section">
+<h2 class="title"><span class="label">20.4. </span>Listen, Abschnitte, Begriffe, Tabellen</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"lists"</code><span id="handles-structure-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Listen, jede mit dem Element, das die Liste ist, und
+            dem Element, das ihr Listenpunkt ist, unter den Namen
+            <code class="literal">bullets</code> und <code class="literal">numbers</code>
+            (den Namen, die die Zwischenablage kennt) oder jedem
+            anderen.</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"lists"</span>: {
+  <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"li"</span> },
+  <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"li"</span> }
+}</code></pre>
+<p class="para">Hier <em class="emphasis">ist</em> ein Listenpunkt ein Absatz
+            mit anderem Namen: Der Absatz <code class="literal">&#60;p&#62;…&#60;<span class="nb">/p</span>&#62;</code>
+            wird zu <code class="literal">&#60;ul&#62;&#60;li&#62;…&#60;<span class="nb">/l</span>i&#62;&#60;<span class="nb">/u</span>l&#62;</code>.
+            <em class="emphasis">Enthält</em> ein Listenpunkt Absätze, sagen
+            Sie es:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"lists"</span>: {
+  <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> },
+  <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> }
+}</code></pre>
+<p class="para">Dann behält der Absatz seinen Namen, und der Listenpunkt
+            wird um ihn gelegt; <kbd class="keycap">Tab</kbd> und
+            <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Tab</kbd> rücken einen
+            Listenpunkt ein und aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"sections"</code><span id="handles-structure-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Element, das die Überschrift eines Abschnitts ist, und
+            die Namen der Abschnitte von außen nach innen. Für Abschnitte,
+            die in Abschnitten ihres eigenen Namens stehen, genügt ein
+            einziger Name; beide Arten zusammen werden als zwei Listen
+            angegeben.</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [<span class="s">"section"</span>] }
+<span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [[<span class="s">"sect1"</span>, <span class="s">"sect2"</span>, <span class="s">"sect3"</span>, <span class="s">"sect4"</span>, <span class="s">"sect5"</span>], [<span class="s">"section"</span>]] }</code></pre>
+<p class="para">Der Abschnittsbefehl macht den Absatz der Schreibmarke zur
+            Überschrift eines neuen Abschnitts auf der Ebene des
+            Abschnitts, in dem die Schreibmarke steht: Der bisherige
+            Abschnitt endet vor dem Absatz, und was auf den Absatz folgte,
+            gehört zum neuen Abschnitt. Bliebe der Abschnitt, in dem die
+            Schreibmarke steht, mit seiner Überschrift allein zurück, oder
+            steht die Schreibmarke in keinem, wird der neue Abschnitt in ihm
+            angelegt. Der Editor prüft das selbst und überlässt es nicht
+            dem Dokumenttyp: Die Abschnitte des Memos dürfen aus einem
+            Titel allein bestehen, und dennoch wird der erste Absatz des
+            Abschnitts <span class="quote">„Before the move“</span> zu einem Abschnitt
+            in diesem Abschnitt. Ein Absatz, der etwas enthält, was in
+            einer Überschrift nicht zugelassen ist, kann keine werden: Der
+            Absatz mit dem <code class="code">see</code> im Memo wird abgelehnt, da ein
+            <code class="code">title</code> nur <code class="code">em</code>, <code class="code">code</code> und
+            Text zulässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"entries"</code><span id="handles-structure-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Liste von Begriffen: die Liste, ihr Eintrag, der
+            Begriff und das Element, das enthält, was über den Begriff
+            gesagt wird.</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"entries"</span>: { <span class="s">"list"</span>: <span class="s">"variablelist"</span>, <span class="s">"entry"</span>: <span class="s">"varlistentry"</span>, <span class="s">"term"</span>: <span class="s">"term"</span>, <span class="s">"item"</span>: <span class="s">"listitem"</span> }</code></pre>
+<p class="para">Die Rollen <code class="literal">list<span class="nb">-t</span>erms</code>,
+            <code class="literal">term</code> und <code class="literal">definition</code>
+            ergeben diesen Eintrag; das Element um einen Begriff und
+            seine Definition findet der Editor selbst (<a class="xref" href="hints.html#hints-handbook-terms">Abschnitt 19.7.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"table"</code><span id="handles-structure-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Elemente, die die Tabelle, ihre Tabellenzeile und ihre
+            Zelle sind, und wahlweise das Attribut, das ihre Linien
+            schaltet:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"table"</span>: { <span class="s">"table"</span>: <span class="s">"table"</span>, <span class="s">"row"</span>: <span class="s">"row"</span>, <span class="s">"cell"</span>: <span class="s">"cell"</span>,
+           <span class="s">"border"</span>: { <span class="s">"attribute"</span>: <span class="s">"border"</span>, <span class="s">"on"</span>: <span class="s">"yes"</span> } }</code></pre>
+<p class="para">Für eine Tabelle, wie CALS sie hat, gilt dasselbe, mit
+            mehr darum herum:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"table"</span>: {
+  <span class="s">"table"</span>: <span class="s">"tgroup"</span>, <span class="s">"row"</span>: <span class="s">"row"</span>, <span class="s">"cell"</span>: <span class="s">"entry"</span>,
+  <span class="s">"around"</span>: <span class="s">"informaltable"</span>, <span class="s">"body"</span>: <span class="s">"tbody"</span>,
+  <span class="s">"columns"</span>: <span class="s">"cols"</span>, <span class="s">"column"</span>: <span class="s">"colspec"</span>, <span class="s">"column_name"</span>: <span class="s">"colname"</span>,
+  <span class="s">"paragraphs"</span>: <span class="n">true</span>
+}</code></pre>
+<p class="para"><code class="literal">around</code> ist das Element, in dem die
+            Tabelle steht, <code class="literal">body</code> das Element, in dem
+            ihre Tabellenzeilen stehen, <code class="literal">columns</code> das
+            Attribut, das die Spalten zählt, <code class="literal">column</code>
+            das Element, das eine Spalte beschreibt, und
+            <code class="literal">column_name</code> das Attribut dieses Elements,
+            das die Spalte benennt. <code class="literal">paragraphs</code> sagt,
+            dass eine Zelle Absätze enthalten darf, die
+            <kbd class="keycap">Eingabe</kbd> dann erzeugt. Eine neue Tabelle mit zwei Tabellenzeilen und drei
+            Spalten kommt so herein (in der Datei auf einer
+            Zeile):</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">informaltable</span>&#62;&#60;<span class="t">tgroup</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;&#60;<span class="t">tbody</span>&#62;
+&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+&#60;/<span class="t">tbody</span>&#62;&#60;/<span class="t">tgroup</span>&#62;&#60;/<span class="t">informaltable</span>&#62;</code></pre>
+<p class="para">Wird eine Spalte hinzugefügt, wird <code class="literal">cols</code>
+            auf 4 hochgezählt. All das lässt sich durch Hinweise sagen: die
+            Rollen einer Tabelle und ihrer Teile, mit <code class="code">columns</code>
+            und <code class="code">around</code> für die Tabelle und <code class="code">name</code>
+            für eine Spalte (<a class="xref" href="hints.html#hints-handbook-table">Abschnitt 19.7.5</a>). Nur
+            <code class="literal">border</code> hat keinen Hinweis.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-whole" class="section">
+<h2 class="title"><span class="label">20.5. </span>Verweise, und was als Ganzes kommt und geht</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"references": { "element": "see", "attribute": "to" }</code><span id="handles-whole-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Element, das auf ein anderes über dessen ID verweist,
+            und das Attribut, das die ID enthält. Die Leiste bekommt ihre
+            Liste der IDs des Dokuments, und ein dort gewählter Verweis
+            kommt mit diesem Attribut herein. Ein Hinweis mit der Rolle
+            <code class="literal">reference</code> ergibt diesen Eintrag, wobei er
+            das Attribut der Deklaration entnimmt, und nennt das Element
+            in <code class="literal">atomic</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"asked": { "link": ["linkend"] }</code><span id="handles-whole-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Attribute, nach denen bei einem Element gefragt wird,
+            bevor es hereinkommt, obwohl seine Deklaration sie nicht
+            verlangt. Gedacht ist das für ein Element, bei dem das
+            Stylesheet das Setzen ablehnt, wenn diese Attribute fehlen
+            (<a class="xref" href="stylesheet.html#stylesheet-refuses">Abschnitt 21.13</a>). Die Anwendung fragt in
+            einer kleinen Karte nach ihnen und legt das Element samt den
+            Attributen in einem Schritt. Ein Hinweis mit der Rolle
+            <code class="literal">link</code> füllt diesen Eintrag mit den
+            Attributen, die die Deklaration verlangt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"atomic": ["see", "equation"]</code><span id="handles-whole-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-4" class="indexterm"></span><span id="handles-whole-indexterm-5" class="indexterm"></span>Elemente, die als Ganzes kommen und gehen. Der Benutzer kann
+            weder ändern, was in einem solchen Element steht, noch seine
+            Attribute; ein Schritt der Schreibmarke überquert es, ein
+            Klick auf seinen Text wählt es aus, die
+            <kbd class="keycap">Rücktaste</kbd> hinter ihm nimmt es weg. Gedacht ist
+            das für alles, was kein Text zum Hineintippen ist: ein Verweis,
+            eine Gleichung, ein Bild, ein Feld, das ein Programm
+            füllt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"locked": ["subject"]</code><span id="handles-whole-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-7" class="indexterm"></span>Elemente, in denen der Benutzer nichts ändert. Ein Befehl,
+            der dort etwas ändern würde, wird abgelehnt, weil das Element
+            geschützt ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"unless_<wbr>shown": ["indexterm"]</code><span id="handles-whole-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-9" class="indexterm"></span>Namen aus <code class="literal">atomic</code>, deren Elemente nur so
+            lange ein Ganzes sind, wie die Seiten dort, wo diese Elemente
+            stehen, nichts von ihnen zeigen. Ein Stylesheet kann ein
+            Element dort auslassen, so wie ein Stichwort im Text
+            ausgelassen und im
+            Stichwortverzeichnis gesetzt wird, und kann es mit einem
+            Schalter zeigen. Die Anwendung fragt die Seiten nach jedem
+            Setzen: Wird das Element gezeigt, hat jeder seiner Teile
+            seine Stelle, und man tippt hinein; wird es nicht
+            gezeigt, kommt und geht das Element als Ganzes (<a class="xref" href="parameters.html#parameters-hidden">Abschnitt 15.4.1</a>). Text, der nur in einem Modus
+            gesetzt wird, wie ein Stichwortverzeichnis seine Stichwörter
+            setzt, gilt dort, wo das Element steht, nicht als gezeigt.
+            Eine eigene Seite fragt dasselbe mit
+            <code class="code">whole_<wbr>unless_<wbr>shown(names)</code> des Editors; für eine
+            Seite, die nicht fragt, gelten die Regeln, die ihr gegeben
+            wurden. Ein
+            Hinweis mit der Rolle <code class="literal">meta</code> für ein Element,
+            das in einer Textzeile stehen kann, nennt es hier und in
+            <code class="literal">atomic</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Diese beiden Einträge sind Regeln des Dokuments, die die Seite
+      beim Öffnen nach den Namen der Elemente anwendet. Eine eigene
+      Seite kann solche Regeln auch nach dem Wert eines Attributs bilden,
+      und sie kann weiterhin ändern, was der Benutzer nicht ändern kann
+      (<a class="xref" href="host.html#host-rules">Abschnitt 25.2</a>).</p>
+</section>
+<section id="handles-spelling" class="section">
+<h2 class="title"><span class="label">20.6. </span>Rechtschreibung</h2>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"spelling"</span>: {
+  <span class="s">"language"</span>: [<span class="s">"xml:lang"</span>],
+  <span class="s">"skip"</span>: [<span class="s">"code"</span>, <span class="s">"pre"</span>],
+  <span class="s">"ignore"</span>: [<span class="s">"capitals"</span>, <span class="s">"mixed"</span>]
+}</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">language</code></dt>
+<dd class="listitem"><p class="para"><span id="handles-spelling-indexterm-1" class="indexterm"></span>Die Attribute, die sagen, in welcher Sprache ein Teil des
+            Dokuments steht. Für ein Wort gilt das nächstgelegene Attribut
+            an den Elementen, die es umgeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">skip</code></dt>
+<dd class="listitem"><p class="para">Elemente, deren Text in keiner menschlichen Sprache steht
+            und nicht geprüft wird: Code, der Name einer Datei, ein
+            Listing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ignore</code></dt>
+<dd class="listitem"><p class="para">Was seiner Schreibung nach kein Wort ist:
+            <code class="literal">capitals</code> für Wörter ganz in Großbuchstaben,
+            <code class="literal">mixed</code> für Wörter mit einem Großbuchstaben
+            hinter einem Kleinbuchstaben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">rest</code></dt>
+<dd class="listitem"><p class="para">Die Sprache für alles, was keine nennt. Ohne diesen
+            Eintrag ist das die Sprache des ersten Wörterbuchs.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-screen" class="section">
+<h2 class="title"><span class="label">20.7. </span>Für alle, denen der Bildschirm vorgelesen wird</h2>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"roles"</span>: { <span class="s">"subject"</span>: { <span class="s">"heading"</span>: <span class="n">1</span> }, <span class="s">"title"</span>: { <span class="s">"heading"</span>: <span class="n">2</span> } }</code></pre>
+<p class="para"><span id="handles-screen-indexterm-1" class="indexterm"></span>Was Elemente sind, soweit die Seiten es nicht von sich aus sagen. Der
+      Editor schreibt den Text jeder Seite als Absätze, Listen und
+      Tabellen neben ihr Bild, für Programme, die ihrem Benutzer den
+      Bildschirm vorlesen; dieser Eintrag sagt ihm, welche Elemente
+      Überschriften sind und auf welcher Ebene. Die Listenpunkte der
+      Listen und die Zellen der Tabelle, die in den Griffen genannt sind, sind auch ohne ihn
+      bekannt. Zwei weitere Werte gibt es für Elemente, die Listenpunkte
+      oder Zellen sind, ohne in <code class="literal">lists</code> oder
+      <code class="literal">table</code> zu stehen: <code class="literal">"item"</code> und
+      <code class="literal">"cell"</code>.</p>
+</section>
+<section id="handles-bar" class="section">
+<h2 class="title"><span class="label">20.8. </span>Die Leiste, und zwei weitere Einträge</h2>
+<p class="para"><span id="handles-bar-indexterm-1" class="indexterm"></span>Die Anwendung hat zwei Leisten und zeigt eine davon.</p>
+<p class="para">Die Leiste aus dem <em class="emphasis">Dokumenttyp</em> ist die, die
+      der erste Teil dieses Buchs beschreibt: Elemente mit ihren Namen,
+      Symbole für die Rollen. Ein Dokument hat sie, solange nichts anderes
+      gesagt ist.</p>
+<p class="para">Die Leiste aus den <em class="emphasis">Griffen</em> nennt nichts vom
+      Dokumenttyp. Ihre Schaltflächen tragen die Namen der Griffe: eine
+      Schaltfläche für jede Auszeichnung, eine Liste <span class="guilabel">mark
+      …</span> (Auszeichnung …) für die von
+      <code class="literal">inline</code>, die Liste der Verweise,
+      <span class="guibutton">section</span> (Abschnitt) mit seinen beiden
+      Pfeilen, <span class="guibutton">term</span> (Begriff), eine Schaltfläche
+      für jede Liste, eine Schaltfläche für jeden Wert eines Attributs von
+      Absätzen und zwei für ein Attribut mit Schritten, und
+      <span class="guibutton">table 2×3</span> (Tabelle 2×3) mit den Werkzeugen
+      einer Tabelle. Sie ist die Leiste für Autoren, die den Dokumenttyp
+      nicht zu kennen brauchen, und die Leiste einer Seite, die den Editor
+      einbettet.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"bar": "handles"</code> oder <code class="literal">"bar": "elements"</code><span id="handles-bar-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Welche Leiste die Anwendung zeigt. Ohne den Eintrag
+            bekommt ein Dokument, neben dem eine
+            <code class="filename">dazy.json</code> liegt, die Leiste aus den Griffen
+            und jedes andere Dokument die Leiste des Dokumenttyps. Die
+            Datei des Memos sagt <code class="literal">"elements"</code>, um die
+            letztere zu behalten. <code class="literal">?bar=</code> in der Adresse
+            der Seite geht beidem vor.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"stops": false</code>, <code class="literal">"exact": false</code><span id="handles-bar-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-bar-indexterm-4" class="indexterm"></span>Die Anwendung erzeugt ihren Editor so, dass beide Schalter
+            eingeschaltet sind: Die Pfeiltasten ruhen auf ihrem Weg aus einem
+            Absatz hinaus zwischen Elementen, und jede Stelle in einer
+            Zeile ist eine eigene (<a class="xref" href="caret.html#caret-places">Abschnitt 3.3</a>). Eine
+            Griffdatei kann jeden der beiden für ihre Dokumente
+            ausschalten; das ergibt die Schreibmarke einer gewöhnlichen
+            Textverarbeitung: Sie tippt so, wie das Zeichen vor ihr ist,
+            und geht von Absatz zu Absatz.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-host" class="section">
+<h2 class="title"><span class="label">20.9. </span>Einträge für eine eigene Seite</h2>
+<p class="para">Zwei Einträge sind Optionen des Editors, die die Griffe der
+      Anwendung für DocBook nicht verwenden. Erklärt werden sie zusammen
+      mit der Seite, für die sie gedacht sind, in <a class="xref" href="host.html">Kapitel 25</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"islands": ["list", "head"]</code><span id="handles-host-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elemente, die als eigene Texte geschrieben werden. Steht
+            die Schreibmarke in einem solchen Element, beziehen sich der
+            Anfang und das Ende des Dokuments und <span class="quote">„alles
+            auswählen“</span> auf die Insel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"dissolving": ["field"]</code><span id="handles-host-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elemente, die als Ganzes kommen und gehen. Die
+            <kbd class="keycap">Rücktaste</kbd> hinter einem solchen Element
+            entfernt es nicht, sondern löst es auf: Sein Text bleibt als
+            Text stehen.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 19. Hinweise: Tipps, Rollen und Symbole</span></a><a rel="next" class="next" href="stylesheet.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 21. Was ein Stylesheet leisten muss</span></a></nav>
+</footer>
+</body>
+</html>

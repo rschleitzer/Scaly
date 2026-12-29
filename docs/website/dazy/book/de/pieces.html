@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 22. Die Bausteine – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite">
+<link rel="prev" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite">
+<link rel="next" href="editor-api.html" title="Kapitel 23. Der Editor ohne Bildschirm">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../pieces.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-embedding.html">Teil IV. Der Editor in einer eigenen Seite</a></li><li><span aria-current="page">Kapitel 22. Die Bausteine</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="editor-api.html" title="Kapitel 23. Der Editor ohne Bildschirm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../pieces.html">English</a></nav>
+</header>
+<main id="text">
+<section id="pieces" class="chapter">
+<h1 class="title"><span class="label">Kapitel 22. </span>Die Bausteine</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="pieces.html#pieces-overview"><span class="label">22.1. </span>Zwei Bibliotheken und einige Module</a></li>
+<li class="section"><a href="pieces.html#pieces-build"><span class="label">22.2. </span>Die Bausteine beschaffen</a></li>
+<li class="section"><a href="pieces.html#pieces-files"><span class="label">22.3. </span>Die Dateien eines Dokuments</a></li>
+<li class="section"><a href="pieces.html#pieces-page"><span class="label">22.4. </span>Die kleinste Seite</a></li>
+<li class="section"><a href="pieces.html#pieces-engines"><span class="label">22.5. </span>Eine Satzmaschine, die ihre Seiten aufbewahrt</a></li>
+<li class="section"><a href="pieces.html#pieces-second"><span class="label">22.6. </span>Eine zweite Seite: Hinweise, eine Leiste, der Pfad</a></li>
+<li class="section"><a href="pieces.html#pieces-larger"><span class="label">22.7. </span>Zwei größere Beispiele</a></li>
+<li class="section"><a href="pieces.html#pieces-stable"><span class="label">22.8. </span>Worauf Sie sich verlassen können</a></li>
+</ol>
+</nav>
+<p class="para">Der Editor, den die Anwendung zeigt, besteht aus Modulen, die jede
+    Webseite anders zusammensetzen kann. Dieses Kapitel stellt sie vor und
+    baut die kleinste Seite, die ein Dokument bearbeitet, danach eine
+    zweite mit einer Leiste und dem Pfad, damit die folgenden Kapitel
+    etwas haben, das sie erweitern können. Beide Seiten liefen in einem
+    Browser, so wie sie hier abgedruckt sind.</p>
+<section id="pieces-overview" class="section">
+<h2 class="title"><span class="label">22.1. </span>Zwei Bibliotheken und einige Module</h2>
+<p class="para"><span id="pieces-overview-indexterm-1" class="indexterm"></span>Zwei Bausteine sind WebAssembly, aus anderen Sprachen gebaut; der
+      Rest sind JavaScript-Module ohne Abhängigkeiten.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Kern, <code class="filename">core.wasm</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-overview-indexterm-2" class="indexterm"></span>Hält das Dokument. Er parst die Datei mit ihrer DTD, hält den
+            Baum und nimmt jede Änderung als einen Schritt entgegen, den
+            die DTD annimmt oder ablehnt. Er merkt sich den Verlauf für
+            das Rückgängigmachen, die Schreibmarke und die Auswahl als
+            Stellen, die mit dem Text wandern, die falsch geschriebenen
+            Wörter und die Dateien, aus denen das Dokument gelesen wurde,
+            damit er sie zurückschreiben kann.
+            <code class="filename">core.mjs</code> stellt ihn einer Seite als
+            Klasse <code class="code">Core</code> bereit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Satzmaschine, <code class="filename">engine.wasm</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-overview-indexterm-3" class="indexterm"></span>Setzt die Seiten: dazzle, dasselbe Programm, das das PDF
+            schreibt, als Bibliothek gebaut.
+            <code class="filename">engine.mjs</code> stellt sie bereit: als
+            <code class="code">Engine</code>, die jedes Mal das ganze Dokument setzt,
+            oder als <code class="code">Session</code>, die aufbewahrt, was sie erzeugt
+            hat (<a class="xref" href="pieces.html#pieces-engines">Abschnitt 22.5</a>).
+            <code class="filename">pages.mjs</code> zeichnet eine Seite, die die
+            Satzmaschine beschrieben hat, auf ein Canvas.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die beiden kennen einander nicht. Zwischen ihnen steht der
+      Editor: Er holt das Dokument als XML aus dem Kern, übergibt es der
+      Satzmaschine und liest deren Beschreibung der Seiten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Modul</th>
+<th class="entry" scope="col">Was es bietet</th>
+<th class="entry" scope="col">Was es braucht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">editor.mjs</code>, mit <code class="filename">geometry.mjs</code> und <code class="filename">clipboard.mjs</code></td>
+<td class="entry"><code class="code">Editor</code>: jeder Befehl unter seinem Namen, kein Bildschirm. Läuft auch unter node.</td>
+<td class="entry">ein Kern, eine Satzmaschine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">view.mjs</code>, mit <code class="filename">blocks.mjs</code> und <code class="filename">pages.mjs</code></td>
+<td class="entry"><code class="code">View</code>: die Seiten auf Canvas-Elementen, die Schreibmarke, Tasten und Zeiger</td>
+<td class="entry">ein Editor, ein Element der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">hints.mjs</code>, <code class="filename">icons.mjs</code></td>
+<td class="entry">die gelesenen Hinweise eines Dokumenttyps und die Griffe, Tipps und Symbole, die daraus entstehen</td>
+<td class="entry">ein Kern, in dem das Dokument geöffnet ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">bar.mjs</code></td>
+<td class="entry"><code class="code">bar</code>: Schaltflächen, aus den Griffen erzeugt</td>
+<td class="entry">Editor, Ansicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">elements.mjs</code></td>
+<td class="entry"><code class="code">element_bar</code>: Schaltflächen, aus dem Dokumenttyp erzeugt</td>
+<td class="entry">Editor, Ansicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">path.mjs</code></td>
+<td class="entry"><code class="code">path_bar</code>: die Reihe der Elemente, in denen die Schreibmarke steht, ihre Karten, der Katalog</td>
+<td class="entry">Editor, Ansicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tree.mjs</code></td>
+<td class="entry"><code class="code">tree_panel</code>: die Struktur, Ebene für Ebene</td>
+<td class="entry">Editor, Ansicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">words.mjs</code>, <code class="filename">find.mjs</code></td>
+<td class="entry"><code class="code">words</code>: das Menü eines falsch geschriebenen Wortes; <code class="code">finder</code>: die Leiste zum Suchen und Ersetzen</td>
+<td class="entry">Editor, Ansicht</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Seite nimmt den Editor und die Ansicht und von den
+      Bedienfeldern die, die sie haben will. Jedes Bedienfeld ist eine
+      Funktion, die ein Element Ihrer Seite bekommt und es füllt; keines
+      braucht ein anderes, nur verwendet der Pfad die Ansicht, um Rahmen
+      zu zeichnen, und die Leiste aus dem Dokumenttyp kann für ihre Karten
+      einen Pfad verwenden.</p>
+</section>
+<section id="pieces-build" class="section">
+<h2 class="title"><span class="label">22.2. </span>Die Bausteine beschaffen</h2>
+<p class="para"><span id="pieces-build-indexterm-1" class="indexterm"></span>Jedes Release hat die Bausteine fertig gebaut, in einem einzigen
+      Archiv, das ausgepackt und so ausgeliefert wird, wie es ist (<a class="xref" href="install-web.html">Kapitel 5, „Der Editor für eine eigene Seite“ im Buch <cite>Installation</cite></a>). Aus den Quellen von dazy werden sie mit
+      den Werkzeugen gebaut, die <a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>
+      nennt:</p>
+<pre class="screen">
+<kbd class="userinput">web/build.sh <var class="replaceable">directory</var></kbd></pre>
+<p class="para">schreibt <code class="filename">core.wasm</code> und daneben
+      <code class="filename">core.mjs</code>, <code class="filename">library.mjs</code>,
+      <code class="filename">wasi.mjs</code>, <code class="filename">editor.mjs</code>,
+      <code class="filename">geometry.mjs</code>,
+      <code class="filename">clipboard.mjs</code>,
+      <code class="filename">blocks.mjs</code>, <code class="filename">hints.mjs</code> und
+      <code class="filename">icons.mjs</code>: alles, was ein Editor ohne
+      Bildschirm braucht, außer der Satzmaschine. Die Satzmaschine kommt
+      aus den Quellen von dazzle:</p>
+<pre class="screen">
+<kbd class="userinput">web/build.sh dazzle <var class="replaceable">directory</var></kbd></pre>
+<p class="para">schreibt <code class="filename">engine.wasm</code> und
+      <code class="filename">engine.mjs</code>; <code class="filename">pages.mjs</code>
+      liegt bei dazzle in <code class="filename">web<span class="nb">/d</span>azzle</code>. Die Ansicht und
+      die Bedienfelder sind einfache Dateien in <code class="filename">web</code>
+      von dazy und werden kopiert, wie sie sind.</p>
+<p class="para">Ein Skript erledigt das alles und legt eine Beispielseite
+      dazu:</p>
+<pre class="screen">
+<kbd class="userinput">web/app/build.sh <var class="replaceable">directory</var></kbd>
+<kbd class="userinput">python3 -m http.server -d <var class="replaceable">directory</var></kbd></pre>
+<p class="para">Eine Seite muss über HTTP kommen; aus einer Datei lädt ein
+      Browser kein Modul. Jeder Server für statische Dateien genügt,
+      solange er <code class="filename">.wasm</code>-Dateien als
+      <code class="literal">application<span class="nb">/w</span>asm</code> sendet.</p>
+</section>
+<section id="pieces-files" class="section">
+<h2 class="title"><span class="label">22.3. </span>Die Dateien eines Dokuments</h2>
+<p class="para"><span id="pieces-files-indexterm-1" class="indexterm"></span>Keine der beiden Bibliotheken liest von einem Server oder von
+      einer Platte. Jede bekommt ein Dateisystem im Speicher, ein
+      <code class="code">MemoryFiles</code> aus <code class="filename">wasi.mjs</code>, das aus
+      einem Objekt mit Pfaden und Bytes entsteht, und liest, was dort
+      liegt. Die Seite holt die Dateien oder nimmt sie von dort, wo sie
+      Dokumente aufbewahrt, und legt sie in beide Dateisysteme. Ein
+      Dokument braucht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">das Dokument selbst und jede Datei, auf die es als externe
+          Entität verweist;</p>
+</li>
+<li class="listitem"><p class="para">seine DTD mit jeder Datei, auf die die DTD verweist;</p>
+</li>
+<li class="listitem"><p class="para"><span id="pieces-files-indexterm-2" class="indexterm"></span>für XML die SGML-Deklaration für XML,
+          <code class="filename">xml.dcl</code>: Der Parser beider Bibliotheken ist
+          ein SGML-Parser, und diese Datei sagt ihm, wie XML geschrieben
+          wird;</p>
+</li>
+<li class="listitem"><p class="para">für die Satzmaschine das Stylesheet und das, worauf es
+          verweist, und die Dateien der Schriften und Bilder, die es
+          nennt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Beispiele legen alles in ein einziges Verzeichnis
+      <code class="filename"><span class="nb">/w</span>ork</code> und machen es zum Arbeitsverzeichnis
+      beider Bibliotheken, damit Namen aufgelöst werden wie auf einer
+      Platte. Der Editor schreibt das Dokument, das er gesetzt haben will,
+      unter dem Namen <code class="filename">dazy<span class="nb">-d</span>ocument.xml</code> in dieses
+      Verzeichnis, und die Satzmaschine schreibt ihre Antwort daneben;
+      wählen Sie mit der Option <code class="code">work</code> ein anderes Verzeichnis,
+      wenn Ihnen das im Weg ist.</p>
+</section>
+<section id="pieces-page" class="section">
+<h2 class="title"><span class="label">22.4. </span>Die kleinste Seite</h2>
+<p class="para"><span id="pieces-page-indexterm-1" class="indexterm"></span>Eine Seite für das Memo aus <a class="xref" href="setup.html#setup-example">Abschnitt 18.1</a>. Das
+      HTML gibt der Ansicht ein Element zum Füllen, und die Stilvorlage
+      sagt, wie das Wenige aussieht, das die Ansicht erzeugt:</p>
+<pre class="programlisting">
+<code class="language-html"><span class="d">&#60;!doctype</span> html&#62;
+&#60;<span class="t">html</span> <span class="a">lang</span>=<span class="s">"en"</span>&#62;
+&#60;<span class="t">head</span>&#62;
+&#60;<span class="t">meta</span> <span class="a">charset</span>=<span class="s">"utf-8"</span>&#62;
+&#60;<span class="t">title</span>&#62;A memo&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">style</span>&#62;
+  body { margin: 0; background: #e9e9ec; font: 14px system-ui, sans-serif; }
+  #said { padding: 8px 16px; min-height: 1.2em; }
+  #pages { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }
+  .dazy-page { position: relative; background: #fff; cursor: text; line-height: 0; }
+  .dazy-caret { position: absolute; width: 1.5px; margin-left: -0.75px; background: #000; pointer-events: none; visibility: hidden; }
+  .dazy-focused .dazy-caret { visibility: visible; }
+  .dazy-selection { position: absolute; background: rgba(50, 110, 240, .28); pointer-events: none; }
+  .dazy-input { position: absolute; width: 1px; padding: 0; border: 0; margin: 0; opacity: 0; resize: none; overflow: hidden; pointer-events: none; }
+&#60;/<span class="t">style</span>&#62;
+&#60;/<span class="t">head</span>&#62;
+&#60;<span class="t">body</span>&#62;
+&#60;<span class="t">div</span> <span class="a">id</span>=<span class="s">"said"</span>&#62;loading&#60;/<span class="t">div</span>&#62;
+&#60;<span class="t">div</span> <span class="a">id</span>=<span class="s">"pages"</span>&#62;&#60;/<span class="t">div</span>&#62;
+&#60;<span class="t">script</span> <span class="a">type</span>=<span class="s">"module"</span> <span class="a">src</span>=<span class="s">"page.mjs"</span>&#62;&#60;/<span class="t">script</span>&#62;
+&#60;/<span class="t">body</span>&#62;
+&#60;/<span class="t">html</span>&#62;</code></pre>
+<p class="para">Das Modul:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">import</span> { MemoryFiles } <span class="k">from</span> <span class="s">'./wasi.mjs'</span>;
+<span class="k">import</span> { Core } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+<span class="k">import</span> { Engine } <span class="k">from</span> <span class="s">'./engine.mjs'</span>;
+<span class="k">import</span> { Editor, prolog_of } <span class="k">from</span> <span class="s">'./editor.mjs'</span>;
+<span class="k">import</span> { View } <span class="k">from</span> <span class="s">'./view.mjs'</span>;
+
+<span class="k">const</span> said = document.getElementById(<span class="s">'said'</span>);
+
+<span class="c">// the files of the document, in memory: what the two libraries read</span>
+<span class="k">const</span> files = {};
+<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> [<span class="s">'xml.dcl'</span>, <span class="s">'memo.dtd'</span>, <span class="s">'memo.xml'</span>, <span class="s">'memo.dsl'</span>]) {
+  <span class="k">const</span> answer = <span class="k">await</span> fetch(<span class="s">'memo/'</span> + name);
+  <span class="k">if</span> (!answer.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${name}: ${answer.status}`</span>);
+  files[<span class="s">'/work/'</span> + name] = <span class="k">new</span> Uint8Array(<span class="k">await</span> answer.arrayBuffer());
+}
+
+<span class="c">// the core holds the document, the engine sets it</span>
+<span class="k">const</span> core = <span class="k">new</span> Core(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'core.wasm'</span>)),
+  { cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="k">const</span> engine = <span class="k">new</span> Engine(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'engine.wasm'</span>)),
+  { env: { DAZZLE_FONTS: <span class="s">''</span>, SP_CHARSET_FIXED: <span class="s">'YES'</span>, SP_ENCODING: <span class="s">'XML'</span> }, cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+
+<span class="c">// the editor: the two, the stylesheet, and what a key means</span>
+<span class="k">const</span> text = <span class="k">new</span> TextDecoder().decode(files[<span class="s">'/work/memo.xml'</span>]);
+<span class="k">const</span> editor = <span class="k">new</span> Editor({
+  core, engine, prolog: prolog_of(text), stylesheet: <span class="s">'memo.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>,
+  paragraph: <span class="s">'p'</span>,
+  marks: { italic: <span class="s">'em'</span>, bold: { element: <span class="s">'em'</span>, attribute: <span class="s">'kind'</span>, values: [<span class="s">'strong'</span>] } },
+});
+<span class="k">const</span> opened = <span class="k">await</span> editor.open(<span class="s">'memo.xml'</span>);
+<span class="k">if</span> (opened.status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`memo.xml is not opened (${opened.status})\n${opened.messages}`</span>);
+
+<span class="c">// the view: pages, caret, keys and pointer</span>
+<span class="k">const</span> view = <span class="k">new</span> View(editor, document.getElementById(<span class="s">'pages'</span>), { label: <span class="s">'Memo'</span> });
+<span class="k">await</span> view.refresh();
+view.on_change = <span class="k">async</span> () =&#62; {
+  said.textContent = (<span class="k">await</span> editor.path()).map(step =&#62; step.name).join(<span class="s">' &#62; '</span>);
+};
+view.on_refused = () =&#62; { said.textContent = <span class="s">'the document type does not take that here'</span>; };
+<span class="k">await</span> view.on_change();
+
+<span class="c">// for a look from the console</span>
+globalThis.dazy = { core, engine, editor, view };</code></pre>
+<p class="para">Das ist ein vollständiger Editor für Memos. Wird die Seite
+      ausgeliefert und geöffnet, zeigt sie das Memo so, wie sein
+      Stylesheet es setzt.
+      Ein Klick stellt die Schreibmarke in den Text, und die Zeile ganz
+      oben sagt <samp class="computeroutput">memo &#62; p</samp>. Tippen
+      ändert das Dokument und die Seite. Ein Doppelklick wählt ein Wort
+      aus, und <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd> (auf einem Mac die
+      Befehlstaste) macht daraus
+      <code class="literal">&#60;em kind="strong"&#62;</code>;
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">Z</kbd> nimmt das zurück.
+      <kbd class="keycap">Eingabe</kbd> teilt einen Absatz. Kopieren, Einfügen, die
+      Pfeiltasten, Tottasten und Eingabemethoden funktionieren, weil die
+      Ansicht alle Tasten über ein Textfeld entgegennimmt, das niemand
+      sieht.</p>
+<p class="para">Wozu die einzelnen Teile des Moduls da sind:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Umgebung der Satzmaschine</dt>
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-2" class="indexterm"></span><span id="pieces-page-indexterm-3" class="indexterm"></span><code class="literal">SP_ENCODING: 'XML'</code> und
+            <code class="literal">SP_CHARSET_<wbr>FIXED: 'YES'</code> sagen dem Parser
+            in der Satzmaschine, dass die Zeichen eines Dokuments Unicode
+            sind und dass eine Datei so kodiert ist, wie XML es vorgibt.
+            <code class="literal">DAZZLE_<wbr>FONTS: ''</code> sagt, dass es keine
+            Verzeichnisse mit Schriftdateien gibt; die Satzmaschine setzt
+            also mit den Standardschriften (Helvetica, Times, Courier),
+            die keine Datei haben, und das Canvas zeichnet mit dem, was
+            der Browser unter diesen Namen hat. Eine Seite, die eigene
+            Schriften will, legt deren Dateien in ein Verzeichnis im
+            Dateisystem der Satzmaschine und nennt dieses Verzeichnis
+            hier.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">prolog_of</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-4" class="indexterm"></span><span id="pieces-page-indexterm-5" class="indexterm"></span>Der Kern hält das Dokumentelement. Was in der Datei davor
+            steht (die XML-Deklaration, die Dokumenttypdeklaration,
+            Kommentare), muss der Editor bei jedem Setzen an die
+            Satzmaschine übergeben, und <code class="code">prolog_of</code> schneidet
+            es aus dem Text der Datei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Stilvorlage der Seite</dt>
+<dd class="listitem"><p class="para">Die Ansicht erzeugt Elemente mit Klassen und überlässt
+            Ihnen deren Aussehen. <code class="literal">dazy<span class="nb">-p</span>age</code> ist der
+            Rahmen einer Seite, der positioniert sein muss, weil
+            Schreibmarke und Auswahl darin platziert werden;
+            <code class="literal">dazy<span class="nb">-c</span>aret</code> die Schreibmarke, die im
+            Beispiel nur zu sehen ist, solange der Container die Klasse
+            <code class="literal">dazy<span class="nb">-f</span>ocused</code> hat;
+            <code class="literal">dazy<span class="nb">-s</span>election</code> ein Rechteck der Auswahl;
+            <code class="literal">dazy<span class="nb">-i</span>nput</code> das Textfeld, das in der Seite
+            und außer Sicht bleiben muss. Weitere Klassen erscheinen
+            mit dem, wofür sie gebraucht werden: <code class="literal">dazy<span class="nb">-g</span>ap</code>,
+            <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-l</span>ine</code> und
+            <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-t</span>ags</code> für die Schreibmarke zwischen
+            Elementen, <code class="literal">dazy<span class="nb">-m</span>isspelled</code> unter einem
+            Wort, <code class="literal">dazy<span class="nb">-e</span>xtent</code> um ein Element, auf das
+            gezeigt wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">on_change</code></dt>
+<dd class="listitem"><p class="para">Wird nach jedem Befehl aufgerufen, wenn der Bildschirm
+            auf dem neuesten Stand ist. Hier zeigt diese Funktion den
+            Pfad; eine Leiste zeigt dabei, was die Auswahl hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="pieces-engines" class="section">
+<h2 class="title"><span class="label">22.5. </span>Eine Satzmaschine, die ihre Seiten aufbewahrt</h2>
+<p class="para"><span id="pieces-engines-indexterm-1" class="indexterm"></span><span id="pieces-engines-indexterm-2" class="indexterm"></span><code class="code">Engine</code> setzt bei jedem Tastendruck das ganze Dokument.
+      Für ein Memo ist das das Einfachste und schnell genug: ein paar
+      Millisekunden je Tastendruck bei einigen Seiten. Für ein Buch gilt
+      das nicht, und <code class="filename">engine.mjs</code> hat eine zweite
+      Klasse mit demselben Konstruktor, <code class="code">Session</code>, die
+      aufbewahrt, was sie erzeugt hat. Der Editor merkt es von selbst:
+      Bekommt er eine Satzmaschine, die <code class="code">set</code> und
+      <code class="code">type</code> hat, liest er nur die Seiten, die sich
+      unterscheiden. Einen Tastendruck lässt er aus den aufbewahrten
+      Seiten setzen, eine Änderung, die mehr als Text betrifft, mit dem,
+      was die Satzmaschine aufbewahrt hat (<a class="xref" href="stylesheet.html#stylesheet-keys">Abschnitt 21.14</a>).</p>
+<p class="para"><span id="pieces-engines-indexterm-3" class="indexterm"></span><span id="pieces-engines-indexterm-4" class="indexterm"></span>Der Preis ist eine Pflicht. Nach Tastendrücken, die aus den
+      aufbewahrten Seiten gesetzt wurden, ist auf den Seiten womöglich
+      noch nicht auf dem neuesten Stand, was das Stylesheet anderswo aus
+      dem neuen Text erzeugt, und der Editor sagt das in
+      <code class="code">editor<wbr>.loose</code>. Die Seite entscheidet, wann die Hand ruht, und ruft dann
+      <code class="code">editor<wbr>.settle()</code> auf, das das ganze Dokument setzt, wenn
+      die Seiten vorläufig sind. Die zweite Seite weiter unten wartet sieben
+      Zehntelsekunden; die Anwendung wartet bei einem langen Buch länger,
+      je nachdem, was es kostet, das Buch zu setzen.</p>
+<p class="para">Ein langes Buch zu setzen dauert den größten Teil einer Sekunde,
+      und eine Seite, die die Satzmaschine selbst laufen lässt, antwortet
+      in dieser Zeit nicht. Die Anwendung lässt ihre Satzmaschine deshalb
+      in einem Worker laufen, hinter einem eigenen Objekt, das die
+      Methoden einer <code class="code">Session</code> hat (<code class="filename">beside.mjs</code>
+      und <code class="filename">engine-<wbr>worker.mjs</code> in ihrer Seite). Sie
+      gehören zur Anwendung, nicht zu den Modulen in
+      <code class="filename">web</code>, zeigen aber vollständig, was der Editor
+      von einer Satzmaschine verlangt: <code class="code">files</code> mit
+      <code class="code">write</code>, <code class="code">read</code> und <code class="code">text</code>,
+      <code class="code">run</code>, <code class="code">set</code>, <code class="code">type</code> und wahlweise
+      <code class="code">change</code> und <code class="code">renew</code>.</p>
+</section>
+<section id="pieces-second" class="section">
+<h2 class="title"><span class="label">22.6. </span>Eine zweite Seite: Hinweise, eine Leiste, der Pfad</h2>
+<p class="para"><span id="pieces-second-indexterm-1" class="indexterm"></span>Der Dokumenttyp des Memos hat Hinweise (<a class="xref" href="hints.html">Kapitel 19</a>).
+      Eine Seite kann aus ihnen die Griffe entstehen lassen und eine
+      Leiste und den Pfad hinzunehmen. Das HTML bekommt vor den Seiten
+      zwei weitere Elemente, <code class="literal">bar</code> und
+      <code class="literal">path</code>; aus dem Modul wird:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">import</span> { MemoryFiles } <span class="k">from</span> <span class="s">'./wasi.mjs'</span>;
+<span class="k">import</span> { Core, ATOMIC } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+<span class="k">import</span> { Session } <span class="k">from</span> <span class="s">'./engine.mjs'</span>;
+<span class="k">import</span> { Editor, prolog_of } <span class="k">from</span> <span class="s">'./editor.mjs'</span>;
+<span class="k">import</span> { View } <span class="k">from</span> <span class="s">'./view.mjs'</span>;
+<span class="k">import</span> { hints_of } <span class="k">from</span> <span class="s">'./hints.mjs'</span>;
+<span class="k">import</span> { bar } <span class="k">from</span> <span class="s">'./bar.mjs'</span>;
+<span class="k">import</span> { path_bar } <span class="k">from</span> <span class="s">'./path.mjs'</span>;
+
+<span class="k">const</span> said = document.getElementById(<span class="s">'said'</span>);
+<span class="k">const</span> files = {};
+<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> [<span class="s">'xml.dcl'</span>, <span class="s">'memo.dtd'</span>, <span class="s">'memo.ed'</span>, <span class="s">'memo.xml'</span>, <span class="s">'memo.dsl'</span>]) {
+  <span class="k">const</span> answer = <span class="k">await</span> fetch(<span class="s">'hinted/'</span> + name);
+  <span class="k">if</span> (!answer.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${name}: ${answer.status}`</span>);
+  files[<span class="s">'/work/'</span> + name] = <span class="k">new</span> Uint8Array(<span class="k">await</span> answer.arrayBuffer());
+}
+<span class="k">const</span> core = <span class="k">new</span> Core(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'core.wasm'</span>)),
+  { cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="c">// an engine that keeps what it made: a key is set from its pages</span>
+<span class="k">const</span> engine = <span class="k">new</span> Session(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'engine.wasm'</span>)),
+  { env: { DAZZLE_FONTS: <span class="s">''</span>, SP_CHARSET_FIXED: <span class="s">'YES'</span>, SP_ENCODING: <span class="s">'XML'</span> }, cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+
+<span class="c">// the hints of the document type are known after a parse: the document</span>
+<span class="c">// is opened once for them, and the editor opens it again</span>
+<span class="k">if</span> ((<span class="k">await</span> core.open(<span class="s">'memo.xml'</span>, { declaration: <span class="s">'xml.dcl'</span> })).status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'memo.xml is not opened'</span>);
+<span class="k">const</span> hints = <span class="k">await</span> hints_of(core);
+<span class="k">for</span> (<span class="k">const</span> line <span class="k">of</span> [...hints.errors, ...hints.warnings]) console.warn(<span class="s">'hint: '</span> + line);
+<span class="k">const</span> handles = { ...hints.handles, references: { element: <span class="s">'see'</span>, attribute: <span class="s">'to'</span> } };
+
+<span class="k">const</span> text = <span class="k">new</span> TextDecoder().decode(files[<span class="s">'/work/memo.xml'</span>]);
+<span class="k">const</span> editor = <span class="k">new</span> Editor({ core, engine, prolog: prolog_of(text), stylesheet: <span class="s">'memo.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>, ...handles });
+<span class="k">const</span> opened = <span class="k">await</span> editor.open(<span class="s">'memo.xml'</span>);
+<span class="k">if</span> (opened.status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`memo.xml is not opened (${opened.status})\n${opened.messages}`</span>);
+<span class="c">// a reference comes and goes as a whole</span>
+<span class="k">await</span> core.protect(ATOMIC, <span class="s">'see'</span>);
+
+<span class="k">const</span> view = <span class="k">new</span> View(editor, document.getElementById(<span class="s">'pages'</span>), { label: <span class="s">'Memo'</span>, roles: handles.roles });
+<span class="k">await</span> view.refresh();
+
+<span class="c">// whoever shows what the selection has is told after every command</span>
+<span class="k">const</span> told = [];
+<span class="k">let</span> why = <span class="s">''</span>, resting = <span class="n">0</span>;
+view.on_change = <span class="k">async</span> () =&#62; {
+  <span class="k">for</span> (<span class="k">const</span> tell <span class="k">of</span> told) <span class="k">await</span> tell();
+  said.textContent = why;
+  why = <span class="s">''</span>;
+  <span class="c">// when the hand rests, the whole document is set</span>
+  clearTimeout(resting);
+  <span class="k">if</span> (editor.loose) resting = setTimeout(() =&#62; { <span class="k">if</span> (editor.loose &#38;&#38; view.waiting === <span class="n">0</span>) view.run(() =&#62; editor.settle()); }, <span class="n">700</span>);
+};
+view.on_refused = ({ missed }) =&#62; {
+  why = missed &#38;&#38; missed.how === <span class="s">'element'</span> ? <span class="s">`not done: no ${missed.name} there`</span> : <span class="s">'not done'</span>;
+};
+view.on_unset = ({ messages }) =&#62; { why = <span class="s">'not done: the stylesheet does not set that -- '</span> + messages.split(<span class="s">'\n'</span>)[<span class="n">0</span>]; };
+view.links = <span class="n">true</span>;
+
+bar(document.getElementById(<span class="s">'bar'</span>), editor, view, handles, told);
+path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, told);
+<span class="k">await</span> view.on_change();
+
+globalThis.dazy = { core, engine, editor, view };</code></pre>
+<p class="para">Die Leiste hat jetzt die Schaltflächen
+      <span class="guibutton">undo</span> (rückgängig),
+      <span class="guibutton">redo</span> (wiederherstellen),
+      <span class="guibutton">bold</span> (fett), <span class="guibutton">italic</span>
+      (kursiv), <span class="guibutton">code</span> (Code), eine Liste
+      <span class="guilabel">see →</span> (siehe) der IDs, auf die sich verweisen
+      lässt, <span class="guibutton">section</span> (Abschnitt) mit den zwei
+      zugehörigen Pfeilen, <span class="guibutton">bullets</span> (Aufzählung),
+      <span class="guibutton">numbers</span> (nummerierte Liste) und die zwei
+      Pfeile eines Listenpunkts: für jeden Griff eine Schaltfläche.
+      Darunter nennt
+      der Pfad die Elemente, in denen die Schreibmarke steht, mit
+      <span class="guibutton">insert …</span> (einfügen …) für den Katalog. Eine
+      Schaltfläche ist als gedrückt markiert
+      (<code class="literal">aria<span class="nb">-p</span>ressed</code>, für Ihre Stilvorlage), wenn die
+      Auswahl ihre Auszeichnung hat, und gibt die Tasten an den Text
+      zurück.</p>
+<p class="para">Einige Punkte dieses Moduls kehren in den nächsten Kapiteln
+      wieder:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Hinweise sind erst nach dem Parsen bekannt, und ein
+          Editor übernimmt seine Griffe, wenn er erzeugt wird. Deshalb
+          wird das Dokument im Kern einmal für die Hinweise geöffnet, und
+          der Editor öffnet es noch einmal.</p>
+</li>
+<li class="listitem"><p class="para">Die Bedienfelder werden nach jedem Befehl über eine einzige
+          Liste benachrichtigt, <code class="code">told</code>: Jedes hängt eine
+          Funktion an sie an, und das <code class="code">on_change</code> der Seite
+          ruft diese Funktionen auf.</p>
+</li>
+<li class="listitem"><p class="para">Bei einer Ablehnung ruft die Ansicht
+          <code class="code">on_refused</code> auf, <em class="emphasis">bevor</em>
+          <code class="code">on_change</code> läuft; eine Seite, die beides an einem
+          Ort zeigt, merkt sich deshalb für diesen einen Zug den Grund
+          der Ablehnung, wie hier.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">view.links = true</code> bewirkt, dass ein Klick mit
+          der Befehlstaste auf den Verweis des Memos die Schreibmarke zu
+          dem Abschnitt bringt, den er nennt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="pieces-larger" class="section">
+<h2 class="title"><span class="label">22.7. </span>Zwei größere Beispiele</h2>
+<p class="para">In den Quellen stehen zwei Seiten, die Sie nach diesen lesen
+      können.</p>
+<p class="para">Die Beispielseite, <code class="filename">web<span class="nb">/a</span>pp</code>, ist die, die
+      <b class="command">web<span class="nb">/a</span>pp/<wbr>build.sh</b> bereitstellt: ein Brief mit
+      einem kleinen eigenen Dokumenttyp, die Leiste aus den Griffen, der Pfad,
+      der Baum, ein Bedienfeld für Attribute, der Quelltext, in dem das
+      Element der Schreibmarke markiert ist, das Suchen, das Menü eines
+      Wortes und Felder, die über eine Eingabezeile gefüllt werden. Sie
+      hat etwa zweihundert Zeilen und verwendet nur, was auch eine eigene
+      Seite verwenden würde.</p>
+<p class="para"><span id="pieces-larger-indexterm-1" class="indexterm"></span>Die Seite der Anwendung, <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>,
+      ist der Editor aus dem ersten Teil dieses Buchs: dieselben Module,
+      mit der Satzmaschine in einem Worker, den Schriften des Rechners,
+      den Dateien eines Verzeichnisses, die über das lokale Programm der
+      Anwendung gelesen und geschrieben werden, und allem, was in diesem
+      Teil als Ergänzung für die Anwendung gekennzeichnet ist.</p>
+</section>
+<section id="pieces-stable" class="section">
+<h2 class="title"><span class="label">22.8. </span>Worauf Sie sich verlassen können</h2>
+<p class="para"><span id="pieces-stable-indexterm-1" class="indexterm"></span>Die Module haben keine eigene Version, und Kompatibilität ist
+      nirgends schriftlich zugesagt; sie sind auf dem Stand des Programms.
+      Die Quellen zeigen aber, wie hinzukam, was die Anwendung brauchte:
+      als Optionen, die ohne Angabe ausgeschaltet sind, als Listener, die
+      niemand belegen muss, und als neue Module neben den alten, sodass
+      eine Seite, die für den einfachen Editor und die einfache
+      Ansicht geschrieben war, sich weiter verhielt wie zuvor.
+      <a class="xref" href="host.html#host-stable">Abschnitt 25.8</a> führt auf, was wozu gehört. Kurz: Die
+      Befehle des Editors, eine Ansicht mit <code class="code">on_change</code> und
+      die Leiste aus den Griffen sind das Fundament; die exakte
+      Schreibmarke, das Ruhen zwischen Elementen, die Leiste aus dem
+      Dokumenttyp, Links, Hinweise und Symbole sind die Ergänzungen
+      der Anwendung.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-embedding.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil IV. Der Editor in einer eigenen Seite</span></a><a rel="next" class="next" href="editor-api.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 23. Der Editor ohne Bildschirm</span></a></nav>
+</footer>
+</body>
+</html>

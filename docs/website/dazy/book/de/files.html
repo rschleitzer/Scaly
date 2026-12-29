@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 10. Dateien: Speichern, Module, Änderungen von außen, das PDF – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="find-spell.html" title="Kapitel 9. Suchen, Ersetzen und Rechtschreibung">
+<link rel="next" href="indexing.html" title="Kapitel 11. Das Stichwortverzeichnis anlegen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../files.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 10. Dateien: Speichern, Module, Änderungen von außen, das PDF</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="find-spell.html" title="Kapitel 9. Suchen, Ersetzen und Rechtschreibung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="indexing.html" title="Kapitel 11. Das Stichwortverzeichnis anlegen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../files.html">English</a></nav>
+</header>
+<main id="text">
+<section id="files" class="chapter">
+<h1 class="title"><span class="label">Kapitel 10. </span>Dateien: Speichern, Module, Änderungen von außen, das PDF</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="files.html#files-saving"><span class="label">10.1. </span>Speichern</a></li>
+<li class="section"><a href="files.html#files-diff"><span class="label">10.2. </span>Dateien, wie sie waren</a><ol>
+<li class="section"><a href="files.html#files-held"><span class="label">10.2.1. </span>Wenn sich die Dateien nicht erhalten lassen</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-modules"><span class="label">10.3. </span>Ein Buch aus vielen Dateien</a><ol>
+<li class="section"><a href="files.html#files-split"><span class="label">10.3.1. </span>Ein Element wird zu einer eigenen Datei</a></li>
+<li class="section"><a href="files.html#files-join"><span class="label">10.3.2. </span>Eine Datei hört auf, eine zu sein</a></li>
+<li class="section"><a href="files.html#files-rename"><span class="label">10.3.3. </span>Eine Datei bekommt einen anderen Namen</a></li>
+<li class="section"><a href="files.html#files-include"><span class="label">10.3.4. </span>Eine Datei des Verzeichnisses kommt in das Dokument</a></li>
+<li class="section"><a href="files.html#files-modules-more"><span class="label">10.3.5. </span>Was sonst noch zu wissen ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-outside"><span class="label">10.4. </span>Eine Datei ändert sich unter dem Editor</a></li>
+<li class="section"><a href="files.html#files-pdf"><span class="label">10.5. </span>Das PDF</a><ol>
+<li class="section"><a href="files.html#files-fonts"><span class="label">10.5.1. </span>Schriften</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Ein Dokument besteht aus Dateien in einem Verzeichnis. Sie stehen
+    meist unter Versionsverwaltung, und oft arbeitet mehr als ein Werkzeug
+    an ihnen. Dieses Kapitel sagt, was das Speichern schreibt, warum ein
+    Vergleich von Versionen nur Ihre Änderungen zeigt, wie ein Buch in
+    Dateien aufgeteilt und wieder zusammengesetzt wird, was geschieht,
+    wenn sich eine Datei ändert, während Sie arbeiten, und wie das PDF
+    geschrieben wird.</p>
+<section id="files-saving" class="section">
+<h2 class="title"><span class="label">10.1. </span>Speichern</h2>
+<p class="para"><span id="files-saving-indexterm-1" class="indexterm"></span><span class="guibutton">save</span> (speichern) oder
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">S</kbd>
+      (auf einem Mac <kbd class="keycap">Befehl</kbd>+<kbd class="keycap">S</kbd>) schreibt
+      jede Datei des Dokuments, die sich geändert hat, dorthin zurück,
+      woher sie gelesen wurde, und meldet, welche:</p>
+<pre class="screen">
+saved chapters/install.xml</pre>
+<p class="para">Solange es etwas zu speichern gibt, steht in der Leiste
+      <samp class="computeroutput">changed</samp> (geändert), und die
+      Schaltfläche lässt sich drücken.</p>
+<p class="para">Das Speichern überschreibt nie, was jemand anderes geschrieben
+      hat. Wurde eine Datei auf der Platte geändert, seit die Seite sie
+      gelesen hat, und ist diese Änderung noch nicht übernommen (<a class="xref" href="files.html#files-outside">Abschnitt 10.4</a>), bleibt die Datei, wie sie liegt, und die
+      Seite meldet das:</p>
+<pre class="screen">
+NOT saved, changed in the directory since it was read: chapters/install.xml</pre>
+</section>
+<section id="files-diff" class="section">
+<h2 class="title"><span class="label">10.2. </span>Dateien, wie sie waren</h2>
+<p class="para"><span id="files-diff-indexterm-1" class="indexterm"></span><span id="files-diff-indexterm-2" class="indexterm"></span>Die meisten Werkzeuge, die XML bearbeiten, lesen ein Dokument in
+      einen Baum und schreiben den Baum wieder hinaus, auf ihre eigene
+      Art: andere Zeilenumbrüche, andere Einrückung, Entitätsreferenzen
+      aufgelöst, Attribute umgestellt. Nach einer einzigen kleinen
+      Korrektur ist jede Zeile der Datei anders, und die
+      Versionsverwaltung nützt nichts mehr.</p>
+<p class="para">Bei dazy bleiben die Dateien erhalten. Es merkt sich für jedes
+      Element und jedes Textstück, aus welchen Bytes welcher Datei es
+      gelesen wurde, und schreibt ein Dokument als eben diese Dateien; sie
+      sind nur dort anders, wo es geändert wurde. Korrigieren Sie ein
+      Wort und vergleichen Sie:</p>
+<pre class="screen">
+$ <kbd class="userinput">git diff</kbd>
+--- a/chapters/install.xml
++++ b/chapters/install.xml
+@@ -12,7 +12,7 @@
+     &#60;para&#62;Unpack the archive into a directory of your choice and
+-      run the instaler from there. It asks for nothing and
++      run the installer from there. It asks for nothing and
+       needs no rights of an administrator.&#60;/para&#62;</pre>
+<p class="para">Im Einzelnen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Dokument, das nicht geändert wurde, wird in jeder seiner
+          Dateien Byte für Byte so geschrieben, wie es gelesen wurde. Das
+          gilt für ein Buch in einer einzigen Datei von einem Megabyte
+          ebenso wie für eines in sechsundzwanzig Dateien.</p>
+</li>
+<li class="listitem"><p class="para">Ein Zeichen, das Sie tippen, steht als eben dieses Zeichen
+          in seiner Datei, in der Zeile, in die es gehört. Die
+          Zeilen werden nicht neu umbrochen.</p>
+</li>
+<li class="listitem"><p class="para">Was ein Baum nicht hat, bleibt erhalten: Kommentare, die
+          Dokumenttypdeklaration mit ihrer internen Teilmenge, Zeichen,
+          die als Referenzen (<code class="literal">&#38;#8212;</code>) oder in
+          einem <code class="literal">CDATA</code>-Abschnitt geschrieben sind. In
+          einem Text, der sich geändert hat, behalten die Zeichen, die
+          noch da sind, die Bytes, die sie hatten.</p>
+</li>
+<li class="listitem"><p class="para">Ein Attribut, das Sie ändern, wird innerhalb seines
+          Start-Tags geändert: Der neue Wert steht zwischen den
+          Anführungszeichen, die der alte hatte, ein neues Attribut hinter
+          den anderen, und ein entferntes verschwindet mit dem Leerraum
+          davor. Der Rest des Tags bleibt, über wie viele Zeilen es auch
+          geschrieben war.</p>
+</li>
+<li class="listitem"><p class="para">Ein Element, das entfernt wird, nimmt den Leerraum vor sich
+          mit; ein Kommentar vor ihm bleibt. Ein Element, das hereinkommt,
+          beginnt eine Zeile, wie seine Nachbarn es tun.</p>
+</li>
+<li class="listitem"><p class="para">Ein Element, das an eine andere Stelle gekommen ist (ein Absatz,
+          der in zwei geteilt wurde, Text, der in ein
+          <code class="code">emphasis</code> gelegt wurde, ein Absatz, der zum
+          Listenpunkt wurde), besteht auch dort, wo es jetzt steht, aus
+          den Bytes, aus denen es gelesen wurde. Ein Absatz, der in
+          eine Liste geht und wieder herauskommt, hinterlässt die Datei,
+          wie sie war.</p>
+</li>
+<li class="listitem"><p class="para">Ein neues Element, das nur Elemente enthält, etwa eine
+          Liste, ein Abschnitt oder eine Tabelle, wird so geschrieben, wie
+          die Datei geschrieben ist: alles, was es enthält, jeweils in
+          einer eigenen Zeile, eine Stufe weiter eingerückt; und wie weit
+          eine Stufe reicht, entnimmt der Editor der Datei.</p>
+</li>
+</ul>
+</div>
+<p class="para">Zwei Dinge sind noch nicht so ordentlich. Ein neues Element, das
+      Text enthält, wird in eine einzige Zeile geschrieben, wie lang sie
+      auch wird. Und was gelesen wurde, behält die Einrückung, die es
+      hatte, auch wenn es jetzt tiefer oder weniger tief steht als
+      zuvor.</p>
+<section id="files-held" class="section">
+<h3 class="title"><span class="label">10.2.1. </span>Wenn sich die Dateien nicht erhalten lassen</h3>
+<p class="para"><span id="files-held-indexterm-1" class="indexterm"></span>Der Editor erhält die Dateien eines XML-Dokuments in
+        UTF-8, dessen Entitäten entweder reiner Text oder Dateien sind.
+        Das trifft auf jedes Dokument zu, das wie das Handbuch aus <a class="xref" href="start.html#start-directory">Abschnitt 2.1</a> gebaut ist. Er kann die Dateien eines
+        Dokuments nicht erhalten, wenn darin eine Entität, die mit ihrem
+        Text deklariert ist, Markup enthält oder wenn das Dokument dieselbe
+        Datei zweimal liest.</p>
+<p class="para">Für ein solches Dokument meldet die Zeile unter der Leiste,
+        wenn es geöffnet wird,</p>
+<pre class="screen">
+NOT SAVED IN PLACE: the files are not held -- an entity that is not known or holds markup (chapters/install.xml, byte 1204)</pre>
+<p class="para">mit dem Grund, der Datei und der Stelle. Das Dokument lässt
+        sich lesen, zum Ausprobieren bearbeiten und als PDF schreiben,
+        aber <span class="guibutton">save</span> bleibt grau: Nichts wird
+        zurückgeschrieben. Ändern Sie die Dateien mit einem Texteditor so,
+        dass der genannte Grund nicht mehr zutrifft, und laden Sie die
+        Seite neu.</p>
+</section>
+</section>
+<section id="files-modules" class="section">
+<h2 class="title"><span class="label">10.3. </span>Ein Buch aus vielen Dateien</h2>
+<p class="para"><span id="files-modules-indexterm-1" class="indexterm"></span><span id="files-modules-indexterm-2" class="indexterm"></span><span id="files-modules-indexterm-3" class="indexterm"></span>Ein Buch wird meist als eine Hauptdatei und eine Datei für
+      jedes Kapitel geführt, wie in <a class="xref" href="start.html#start-directory">Abschnitt 2.1</a>. Im
+      Editor ist es ein einziges Buch: Sie scrollen von Kapitel zu
+      Kapitel, Verweise reichen von einem ins andere, und das Speichern
+      schreibt jede Änderung in die Datei, in die sie gehört.</p>
+<p class="para">Besteht eine Datei aus genau einem Element und steht daneben
+      nichts als Leerraum und Kommentare, ist sie für den Editor
+      <em class="emphasis">die Datei dieses Elements</em>. Der Baum zeigt den Namen
+      der Datei am Ende der Zeile des Elements, und die Karte des Elements zeigt ihn
+      ebenfalls. Eine solche Datei geht, wohin ihr Element geht:
+      Umschließen Sie drei Kapitel mit einem <code class="code">part</code>, und der
+      Teil enthält die drei Referenzen; die Kapiteldateien bleiben
+      unangetastet. Ein Kapitel, das hinter einem dieser Kapitel
+      hereingeholt wird, kommt in die Hauptdatei, hinter die Referenz,
+      nicht in die Datei des Nachbarn.</p>
+<p class="para">Die Befehle für Dateien stehen im Menü einer Zeile des Baums
+      (die andere Taste des Zeigers) und in der Karte eines
+      Elements.</p>
+<section id="files-split" class="section">
+<h3 class="title"><span class="label">10.3.1. </span>Ein Element wird zu einer eigenen Datei</h3>
+<p class="para"><span id="files-split-indexterm-1" class="indexterm"></span>Ein Kapitel ist in der Hauptdatei gewachsen und soll eine
+        eigene Datei bekommen. Klicken Sie im Baum die Zeile des Kapitels mit
+        der anderen Taste an und wählen Sie <span class="guimenuitem">a file of its own
+        …</span> (eine eigene Datei …). Das Menü fragt nach dem
+        Namen, einem Pfad von dort aus, wo das Dokument liegt, und schlägt
+        einen neben den Dateien der benachbarten Kapitel vor. Ändern Sie
+        ihn, wenn Sie mögen, und drücken Sie
+        <kbd class="keycap">Eingabe</kbd>.</p>
+<p class="para">Drei Dinge ändern sich, und sonst nichts:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">in der Hauptdatei steht eine Referenz
+            (<code class="literal">&#38;usage;</code>), wo das Kapitel
+            stand;</p>
+</li>
+<li class="listitem"><p class="para">die Dokumenttypdeklaration der Hauptdatei deklariert die
+            Entität, hinter den anderen und eingerückt wie sie. Ein
+            Dokument, das keine interne Teilmenge hatte, bekommt
+            eine;</p>
+</li>
+<li class="listitem"><p class="para">das Kapitel mit allem, was darin ist, bildet die neue
+            Datei, Byte für Byte so, wie es an seiner alten Stelle
+            stand.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die neue Datei wird geschrieben, wenn Sie speichern: zuerst
+        die neue Datei, dann die Datei, die auf sie verweist. Die neue
+        Datei wird nie über eine Datei geschrieben, die dort schon unter
+        diesem Namen liegt.</p>
+<p class="para">Jedes Element, das zwischen Elementen steht, kann eine Datei
+        werden: ein Kapitel, ein Abschnitt, ein Anhang. Das
+        Dokumentelement kann es nicht (es ist die Hauptdatei), und ebenso
+        wenig ein Element, das in einer Textzeile steht.</p>
+</section>
+<section id="files-join" class="section">
+<h3 class="title"><span class="label">10.3.2. </span>Eine Datei hört auf, eine zu sein</h3>
+<p class="para"><span id="files-join-indexterm-1" class="indexterm"></span><span class="guimenuitem">no file of its own</span> (keine eigene
+        Datei) ist der Weg zurück. Was die Datei enthielt, steht dann
+        dort, wo die Referenz stand, und die Deklaration der Entität
+        verschwindet. Ein Kapitel, das zu einer Datei gemacht und dann
+        wieder in die Hauptdatei zurückgenommen wurde,
+        hinterlässt die Hauptdatei genau so, wie sie gelesen wurde.</p>
+<p class="para">Die Datei selbst bleibt auf der Platte. Der Editor löscht nie
+        eine Datei; entfernen Sie sie selbst, wenn Sie sicher sind.</p>
+</section>
+<section id="files-rename" class="section">
+<h3 class="title"><span class="label">10.3.3. </span>Eine Datei bekommt einen anderen Namen</h3>
+<p class="para"><span id="files-rename-indexterm-1" class="indexterm"></span><span class="guimenuitem">name its file anew …</span> (seine Datei
+        neu benennen …) fragt nach dem neuen Pfad. Die Deklaration nennt
+        dann den neuen Pfad, und die Referenz bleibt, wie sie ist. Die
+        Datei wird verschoben, wenn das Dokument gespeichert wird, und nie
+        an die Stelle einer Datei, die dort liegt. In der Karte eines
+        Elements erreichen Sie dasselbe, indem Sie den Namen der
+        Datei überschreiben und <kbd class="keycap">Eingabe</kbd> drücken.</p>
+</section>
+<section id="files-include" class="section">
+<h3 class="title"><span class="label">10.3.4. </span>Eine Datei des Verzeichnisses kommt in das Dokument</h3>
+<p class="para"><span id="files-include-indexterm-1" class="indexterm"></span>Ein Kollege schickt ein Kapitel als Datei. Legen Sie sie in das
+        Verzeichnis neben die anderen, klicken Sie mit der anderen Taste
+        auf die Zeile des Kapitels, dem sie folgen soll, und wählen Sie
+        <span class="guimenuitem">a file behind it …</span> (eine Datei dahinter
+        …). Das Menü fragt in einem Feld nach der Datei, als Pfad von dort
+        aus, wo das Dokument liegt. Die Liste des Feldes bietet die
+        XML-Dateien des Verzeichnisses an, die noch nicht Teil des
+        Dokuments sind, und gibt es nur eine, steht sie schon im Feld.
+        Drücken Sie <kbd class="keycap">Eingabe</kbd>: Eine Referenz auf die Datei
+        kommt hinter dem Element herein, deklariert in der Hauptdatei, und
+        die Schreibmarke geht an den Anfang dessen, was hereingekommen
+        ist.</p>
+<p class="para">Die Datei wird abgelehnt, wenn es keine solche Datei gibt,
+        wenn sie schon Teil des Dokuments ist oder wenn das Dokument an
+        dieser Stelle nicht zulässt, was die Datei enthält; das Menü meldet
+        unter dem Feld, welcher Grund zutrifft.</p>
+<p class="para">Wird eine Datei hereingeholt, wird das Dokument neu geöffnet,
+        und die Seite meldet das: Was Sie vorher getan haben, lässt sich
+        nicht mehr rückgängig machen.</p>
+</section>
+<section id="files-modules-more" class="section">
+<h3 class="title"><span class="label">10.3.5. </span>Was sonst noch zu wissen ist</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="files-modules-more-indexterm-1" class="indexterm"></span>Diese vier Befehle ändern, welche Datei was enthält, nicht
+            das Dokument. Die Seiten bleiben, wie sie sind, und
+            <span class="guibutton">undo</span> (rückgängig) nimmt die Befehle
+            nicht zurück. Der Befehl, der ein Element zu einer Datei
+            macht, und der, der eine solche Datei wieder zurücknimmt, sind
+            jeweils der Weg zurück vom anderen.</p>
+</li>
+<li class="listitem"><p class="para">Wenn Sie ein Element entfernen, das eine Datei ist,
+            verschwindet seine Referenz mit ihm. Die Datei ist dann kein
+            Teil des Dokuments mehr, wird nicht mehr geschrieben und
+            liegt, wo sie lag. Machen Sie das Entfernen rückgängig, gehört
+            sie wieder zum Dokument.</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei, die mehr als ein Element enthält oder Text
+            zwischen Elementen, gehört zu keinem Element. Der Baum zeigt
+            ihren Namen, mit Auslassungspunkten dahinter, an dem Element,
+            mit dem sie beginnt. Sie wird geschrieben, wie sie gelesen
+            wurde, und ein Element aus ihr, das anderswohin wandert, wird
+            in die umgebende Datei geschrieben.</p>
+</li>
+<li class="listitem"><p class="para">Ein Element behält in seiner neuen Datei die Einrückung,
+            die es dort hatte, wo es stand.</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei, die hereingeholt wird, wird unter ihrem
+            Dateinamen deklariert.</p>
+</li>
+</ul>
+</div>
+<p class="para">Wenn ein Dateibefehl nicht ausgeführt werden kann, meldet das
+        Menü oder die Karte, warum, zum Beispiel <samp class="computeroutput">there is
+        a file of that name</samp> (es gibt eine Datei dieses
+        Namens) oder <samp class="computeroutput">no name of a file where the document
+        lies: a path below it, without "..", quotes or
+        &#38;</samp> (kein Name einer Datei dort, wo das
+        Dokument liegt: ein Pfad darunter, ohne „..“, Anführungszeichen
+        oder &#38;).</p>
+</section>
+</section>
+<section id="files-outside" class="section">
+<h2 class="title"><span class="label">10.4. </span>Eine Datei ändert sich unter dem Editor</h2>
+<p class="para"><span id="files-outside-indexterm-1" class="indexterm"></span><span id="files-outside-indexterm-2" class="indexterm"></span>Sie haben das Buch geöffnet und holen in einem Terminal die
+      Änderungen Ihres Kollegen; oder ein Skript erzeugt ein Kapitel neu;
+      oder Sie bessern schnell etwas in einem Texteditor aus. Die
+      Anwendung bemerkt es. Sie sieht sich die Größen und die Zeiten der
+      Dateien des Verzeichnisses an, sooft ihr Fenster die Tastatur wieder
+      bekommt, und alle zwei Sekunden, solange das Fenster sichtbar ist,
+      und sie übernimmt, was sich geändert hat.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Datei, die Sie im Editor nicht geändert haben</dt>
+<dd class="listitem"><p class="para">Sie wird übernommen, wie sie jetzt auf der Platte liegt.
+            Die Seiten zeigen sie einen Augenblick später, und die Seite
+            meldet <samp class="computeroutput">taken in from the
+            directory</samp> (aus dem Verzeichnis übernommen)
+            mit den Namen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Datei, die auch Sie im Editor geändert haben</dt>
+<dd class="listitem"><p class="para">Sie wird Zeile für Zeile zusammengeführt: das, was im
+            Editor, und das, was auf der Platte aus dem gemeinsamen
+            Ausgangstext geworden ist. Was Sie getippt haben, bleibt, die
+            anderen Änderungen kommen herein, die Schreibmarke bleibt in
+            ihrem Element, und das Dokument gilt als geändert und ist zu
+            speichern.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Dieselben Zeilen wurden im Editor und auf der Platte geändert</dt>
+<dd class="listitem"><p class="para">Hier muss jemand nachgeben, und das ist der Editor: Diese
+            Zeilen sind dann so, wie sie im Verzeichnis liegen, und was Sie
+            <em class="emphasis">in diesen Zeilen</em> getippt haben, ist
+            verloren. Alles andere, was Sie getippt haben, bleibt. Die
+            Leiste nennt die Datei, und die Meldung bleibt bis zu Ihrem
+            nächsten Tastendruck stehen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beides zusammen ergibt kein gültiges Dokument</dt>
+<dd class="listitem"><p class="para">Dann wird diese Datei als Ganzes übernommen, wie sie auf
+            der Platte liegt, und die Seite meldet, dass verloren ist, was
+            im Editor an dieser Datei geändert wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was auf der Platte liegt, ist selbst kein Dokument, das sich öffnen lässt</dt>
+<dd class="listitem"><p class="para">Jemand hat eine halb fertige Datei gespeichert. Sie wird
+            nicht übernommen, die Seite meldet das, und Sie arbeiten mit dem
+            weiter, was Sie haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Datei des Dokuments ist aus dem Verzeichnis verschwunden</dt>
+<dd class="listitem"><p class="para">Die Seite meldet das. Das Dokument hat die Datei noch, und
+            das Speichern schreibt sie wieder.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Stylesheet oder ein Bild hat sich geändert</dt>
+<dd class="listitem"><p class="para"><span id="files-outside-indexterm-3" class="indexterm"></span>Es wird übernommen, wie es liegt, und die Seiten werden neu
+            gesetzt, ohne dass das Dokument neu geöffnet wird. So lässt
+            sich an einem Stylesheet arbeiten: in einem Texteditor neben
+            der Anwendung, und die Seiten folgen; die Anwendung zeigt auch
+            das Stylesheet selbst neben den Seiten, und Sie können es dort
+            ändern (<a class="xref" href="adapting.html#adapting-pages">Abschnitt 16.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Zwei Dinge sollten Sie wissen, bevor Sie sich darauf
+      verlassen.</p>
+<p class="para">Erstens: Wurden dieselben Zeilen im Editor und auf der Platte
+      geändert, gibt es hinterher kein <span class="quote">„meines“</span>, das sich
+      wählen ließe; was Sie in diese Zeilen getippt haben, wird
+      nirgends aufbewahrt. Wenn Sie mit einem solchen
+      Zusammenstoß rechnen, speichern Sie und legen Sie einen Commit an, bevor Sie die Änderungen holen.</p>
+<p class="para"><span id="files-outside-indexterm-4" class="indexterm"></span>Zweitens: Wenn eine Datei des Dokuments übernommen wird, wird
+      das Dokument neu geöffnet, und was Sie vorher getan haben, lässt
+      sich nicht mehr rückgängig machen.</p>
+</section>
+<section id="files-pdf" class="section">
+<h2 class="title"><span class="label">10.5. </span>Das PDF</h2>
+<p class="para"><span id="files-pdf-indexterm-1" class="indexterm"></span><span class="guibutton">PDF</span> schreibt das Dokument als PDF neben
+      seine Datei und unter seinem Namen: <code class="filename">manual.pdf</code>
+      für <code class="filename">manual.xml</code>. Die Schaltfläche schreibt das
+      Dokument, wie es im Editor steht, ob gespeichert oder nicht, und
+      meldet, was sie getan hat:</p>
+<pre class="screen">
+manual.pdf written: 42 pages, 1.9 MB, in 410 ms -- the document as it stands (it is not saved)</pre>
+<p class="para">Das PDF wird von der Satzmaschine geschrieben, die die Seiten
+      gesetzt hat, die Sie sehen, aus demselben Text mit demselben
+      Stylesheet. Die Seiten des PDF sind eben die, die Sie sehen. Es
+      enthält auch die Links, die das Stylesheet erzeugt hat: Das
+      Inhaltsverzeichnis, die Verweise und die Seitenzahlen eines
+      Stichwortverzeichnisses führen an die Stelle, die sie nennen.</p>
+<p class="para">Ein Schalter der Anwendung ändert die Seiten auf dem Bildschirm
+      und nicht das PDF: <span class="guibutton">terms</span> (Stichwörter), der
+      die Stichwörter dort zeigt, wo sie stehen (<a class="xref" href="indexing.html#indexing-shown">Abschnitt 11.3</a>). Ein PDF, das geschrieben wird, während
+      er eingeschaltet ist, sieht so aus, wie das Stylesheet es vorgibt,
+      ohne die gezeigten Stichwörter, und die Zeile, die die Seite dazu
+      meldet, endet mit <samp class="computeroutput">index terms are in it only where the stylesheet
+      shows them, not as on these pages</samp> (Stichwörter
+      sind darin nur, wo das Stylesheet sie zeigt, nicht wie auf diesen
+      Seiten).</p>
+<section id="files-fonts" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>Schriften</h3>
+<p class="para"><span id="files-fonts-indexterm-1" class="indexterm"></span>Die Seiten werden mit den Schriften Ihres Rechners gesetzt. Das
+        Programm listet die Schriftdateien auf, die dort liegen, wo das
+        System seine Schriften aufbewahrt. Die Seite nimmt davon die
+        Dateien der Schriftfamilien, die in den Stylesheets des
+        Verzeichnisses genannt sind, zusammen mit den Schriftschnitten,
+        auf die die Satzmaschine ausweicht, wenn eine Familie fehlt oder
+        ihr ein Zeichen fehlt. Die Zeichenfläche (Canvas) zeichnet mit diesen Dateien, und das PDF
+        bettet sie ein. Die Zeile unter der Leiste nennt die Familien, die
+        genommen wurden.</p>
+<p class="para">Hat der Rechner keine der Familien, werden die Seiten mit den
+        Standardschriften gesetzt, die keine Datei haben, und die Zeile
+        meldet <samp class="computeroutput">the standard fonts</samp> (die
+        Standardschriften). Die Seiten sind dann nicht dieselben wie auf
+        einem Rechner, der die Schriften hat.</p>
+<p class="para">Die Option <code class="option"><span class="nb">--f</span>onts</code> mit einem Verzeichnis
+        weist das Programm an, die Schriftdateien dieses Verzeichnisses
+        anstelle der des Systems zu nehmen; <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code>
+        weist es an, keine zu nehmen.</p>
+<p class="para">Grenzen: Eine Familie wird über ihren Namen gefunden, der in
+        einem Stylesheet zwischen Anführungszeichen steht, und über den
+        Namen ihrer Datei. Ein Name, den ein Stylesheet aus Teilen
+        zusammensetzt, oder eine Schriftdatei, die anders heißt als ihre
+        Familie, wird nicht gefunden. Schriftdateien von mehr als
+        12 MB werden ausgelassen. Und eine Schrift, die installiert wird,
+        während die Seite geöffnet ist, wird erst bemerkt, wenn die Seite
+        neu geladen wird.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="find-spell.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 9. Suchen, Ersetzen und Rechtschreibung</span></a><a rel="next" class="next" href="indexing.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 11. Das Stichwortverzeichnis anlegen</span></a></nav>
+</footer>
+</body>
+</html>

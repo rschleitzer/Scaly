@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 11. Das Stichwortverzeichnis anlegen – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="files.html" title="Kapitel 10. Dateien: Speichern, Module, Änderungen von außen, das PDF">
+<link rel="next" href="limits.html" title="Kapitel 12. Was es nicht gibt">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../indexing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 11. Das Stichwortverzeichnis anlegen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="files.html" title="Kapitel 10. Dateien: Speichern, Module, Änderungen von außen, das PDF"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="limits.html" title="Kapitel 12. Was es nicht gibt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../indexing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="indexing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 11. </span>Das Stichwortverzeichnis anlegen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="indexing.html#indexing-book"><span class="label">11.1. </span>Ein Buch, das ein Stichwortverzeichnis bekommt</a></li>
+<li class="section"><a href="indexing.html#indexing-rule"><span class="label">11.2. </span>Die Regel, nach der ein Stichwortverzeichnis angelegt wird</a><ol>
+<li class="section"><a href="indexing.html#indexing-rule-what"><span class="label">11.2.1. </span>Was einen Eintrag bekommt</a></li>
+<li class="section"><a href="indexing.html#indexing-rule-shape"><span class="label">11.2.2. </span>Wie ein Eintrag aufgebaut ist</a></li>
+<li class="section"><a href="indexing.html#indexing-rule-much"><span class="label">11.2.3. </span>Wie viel, und wie man vorgeht</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-shown"><span class="label">11.3. </span>Die Stichwörter sehen</a></li>
+<li class="section"><a href="indexing.html#indexing-this"><span class="label">11.4. </span>Ein Wort als Stichwort aufnehmen</a><ol>
+<li class="section"><a href="indexing.html#indexing-this-offers"><span class="label">11.4.1. </span>Die Einträge, die das Buch schon hat</a></li>
+<li class="section"><a href="indexing.html#indexing-this-range"><span class="label">11.4.2. </span>Ein Bereich</a></li>
+<li class="section"><a href="indexing.html#indexing-this-name"><span class="label">11.4.3. </span>Ein Name, aus dem Text mitgenommen</a></li>
+<li class="section"><a href="indexing.html#indexing-this-there"><span class="label">11.4.4. </span>Ein Stichwort, das schon da ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-panel"><span class="label">11.5. </span>Das Stichwortverzeichnis neben den Seiten</a><ol>
+<li class="section"><a href="indexing.html#indexing-panel-box"><span class="label">11.5.1. </span>Das Feld, und zu einer Stelle gehen</a></li>
+<li class="section"><a href="indexing.html#indexing-panel-commands"><span class="label">11.5.2. </span>Was sich mit einer Zeile tun lässt</a></li>
+<li class="section"><a href="indexing.html#indexing-panel-look"><span class="label">11.5.3. </span>Was anzusehen ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-terminal"><span class="label">11.6. </span>Dieselben Kennzahlen in einem Terminal</a></li>
+<li class="section"><a href="indexing.html#indexing-printed"><span class="label">11.7. </span>Das gedruckte Stichwortverzeichnis</a><ol>
+<li class="section"><a href="indexing.html#indexing-printed-click"><span class="label">11.7.1. </span>Von einer Seitenzahl zu ihrer Stelle</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-html"><span class="label">11.8. </span>Das Stichwortverzeichnis in HTML</a></li>
+<li class="section"><a href="indexing.html#indexing-not"><span class="label">11.9. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para"><span id="indexing-indexterm-1" class="indexterm"></span>Ein Stichwortverzeichnis wird von jemandem gelesen, der ein Wort im
+    Kopf hat und die Stelle sucht, an der das Buch dazu weiterhilft. Es ist der eine Teil
+    eines Buchs, der zuletzt entsteht und den kein Programm anlegen kann:
+    Ein Programm kann einordnen, was Sie markiert haben, kann zählen und
+    zeigen; nach welchen Wörtern ein Leser suchen wird und zu welchen
+    Stellen es sich lohnt, ihn zu schicken, entscheiden Sie. Dieses
+    Kapitel handelt von beiden Hälften. Es beginnt mit der Regel, nach
+    der ein Stichwortverzeichnis angelegt wird – nach ihr wurde auch das
+    Stichwortverzeichnis dieses Buchs angelegt –, und geht dann zu dem
+    über, was die Anwendung für alle tut, die nach dieser Regel arbeiten:
+    Sie zeigt die Stichwörter dort, wo sie stehen; sie legt mit zwei
+    Tastendrücken ein Stichwort an einem Wort an; sie zeigt neben den
+    Seiten das Stichwortverzeichnis, wie es eingeordnet sein wird, mit
+    dem, was an ihm als Stichwortverzeichnis nicht stimmt. Dieselben
+    Kennzahlen gibt es auch in einem Terminal. Das Kapitel endet mit dem
+    Stichwortverzeichnis, wie es gedruckt wird und wie es in HTML aussieht.</p>
+<p class="para">All das gibt es für einen Dokumenttyp, der Stichwörter hat, wie
+    DocBook sie hat: ein <code class="code">indexterm</code> mit einem
+    <code class="code">primary</code>. Bei einem anderen Dokumenttyp stehen die drei
+    Schaltflächen, die dieses Kapitel nennt, nicht in der Reihe. Die hier
+    abgedruckten Ausgaben sind das, was die Beispiele unter
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>11-<wbr>index</code> bei ihrem letzten Lauf
+    ergaben: Die Anwendung wurde mit einem kleinen Buch gestartet, in
+    einem Browser ohne Fenster, und mit den Tasten und dem Zeiger so
+    bedient, wie Sie es tun würden. Eine Zeile, die länger ist, als die
+    Seite breit ist, wird in der nächsten Zeile fortgesetzt, weiter
+    eingerückt.</p>
+<section id="indexing-book" class="section">
+<h2 class="title"><span class="label">11.1. </span>Ein Buch, das ein Stichwortverzeichnis bekommt</h2>
+<p class="para"><span id="indexing-book-indexterm-1" class="indexterm"></span>Die Beispiele legen das Stichwortverzeichnis eines kleinen Buchs
+      an: Gezeitentafeln für einen Hafen, in zwei Kapiteln, mit einer
+      Fußnote, einem Befehl und seinen Optionen. Jemand hat sein
+      Stichwortverzeichnis begonnen und liegen lassen. Es hat vier
+      Stichwörter und an seinem Ende ein <code class="code">index</code> ohne
+      Einträge, das die Stylesheets füllen:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span>&#62;
+&#60;<span class="t">book</span> <span class="a">xml:id</span>=<span class="s">"tables"</span> <span class="a">xml:lang</span>=<span class="s">"en"</span>&#62;
+&#60;<span class="t">title</span>&#62;Tide Tables&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"reading"</span>&#62;
+&#60;<span class="t">title</span>&#62;Reading a Table&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span> <span class="a">significance</span>=<span class="s">"preferred"</span>&#62;&#60;<span class="t">primary</span>&#62;tide tables&#60;/<span class="t">primary</span>&#62;
+&#60;/<span class="t">indexterm</span>&#62;A tide table says for every day of a year when the water in a
+port is highest and when it is lowest, and how high it stands
+then.&#60;<span class="t">footnote</span>&#62;&#60;<span class="t">para</span>&#62;Heights are measured from chart datum, the level the
+depths of a chart are measured from.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">footnote</span>&#62; The harbour office
+prints one for each port.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;tides&#60;/<span class="t">primary</span>&#62;&#60;<span class="t">secondary</span>&#62;spring&#60;/<span class="t">secondary</span>&#62;
+&#60;/<span class="t">indexterm</span>&#62;Twice a month, near full moon and new moon, the tide rises
+higher and falls lower than on other days: that is a spring tide.
+&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;neap tides&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;Between two of them it
+rises and falls least, at a neap tide.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"low"</span>&#62;
+&#60;<span class="t">title</span>&#62;Low Water&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The inner basin falls dry at low water. A boat that draws more than a
+metre leaves it two hours before.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;The time of low water is later every day, by fifty minutes or
+so.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;<span class="t">section</span>&#62;
+&#60;<span class="t">title</span>&#62;Other Ports&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;west port&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;For the west port
+add twenty minutes to every time of the table.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">chapter</span>&#62;
+&#60;<span class="t">title</span>&#62;The Program&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The table of a port is printed by &#60;<span class="t">command</span>&#62;tides&#60;/<span class="t">command</span>&#62;. Its option
+&#60;<span class="t">option</span>&#62;--port&#60;/<span class="t">option</span>&#62; names the port, and &#60;<span class="t">option</span>&#62;--year&#60;/<span class="t">option</span>&#62; the
+year.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">screen</span>&#62;tides --port west --year 2027&#60;/<span class="t">screen</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">index</span>/&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
+<p class="para"><span id="indexing-book-indexterm-2" class="indexterm"></span>Ein Stichwort steht im Text an der Stelle, zu der das
+      Stichwortverzeichnis führen soll, und sagt, worunter es eingeordnet
+      wird: ein <code class="code">primary</code> (der Haupteintrag), das Wort der
+      Zeile; darunter, wenn der Haupteintrag mehrere Gegenstände hat, ein
+      <code class="code">secondary</code> (der Untereintrag) und unter diesem ein
+      <code class="code">tertiary</code> (der Unteruntereintrag). Anstelle einer Seite
+      kann es mit <code class="code">see</code> einen anderen Eintrag nennen, und mit
+      <code class="code">seealso</code> nennt es einen anderen Eintrag zusätzlich zu
+      seinen Seiten. Zwei Stichwörter
+      bilden einen Bereich von Seiten: eines mit
+      <code class="code">class="startofrange"</code> und einem Namen und eines mit
+      <code class="code">class="endofrange"</code>, das auf diesen Namen verweist.
+      <code class="code">significance="preferred"</code> sagt, dass dies die Stelle
+      ist, die man zuerst lesen sollte. Nichts davon erscheint auf der
+      Seite, auf der es steht; aus alledem entsteht das
+      Stichwortverzeichnis hinten im Buch (<a class="xref" href="indexing.html#indexing-printed">Abschnitt 11.7</a>).</p>
+</section>
+<section id="indexing-rule" class="section">
+<h2 class="title"><span class="label">11.2. </span>Die Regel, nach der ein Stichwortverzeichnis angelegt wird</h2>
+<p class="para"><span id="ix.indexrule" class="indexterm"></span>Die Regel ist kurz, und jeder ihrer Teile ergibt sich aus dem Leser,
+      der ein Wort im Kopf hat. Sie steht hier so, wie sie auf dieses Buch
+      angewandt wurde; sein Stichwortverzeichnis (<a class="xref" href="index-index.html"></a>) ist durchweg das Beispiel.</p>
+<section id="indexing-rule-what" class="section">
+<h3 class="title"><span class="label">11.2.1. </span>Was einen Eintrag bekommt</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Stelle, an der das Buch etwas sagt</dt>
+<dd class="listitem"><p class="para">Eine Stelle wird aufgenommen, wenn das Buch dort etwas
+              <em class="emphasis">über</em> die Sache sagt: wenn es sie
+              definiert, wenn es erklärt, wie es gemacht wird, oder wenn
+              es ihre Regel, ihre Falle, ihr Beispiel nennt. Eine
+              beiläufige Erwähnung ist keine Stelle. Der Prüfstein ist
+              der Leser, der dorthin geschickt wird: Ist er froh, oder
+              blättert er zurück?</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Wort des Lesers</dt>
+<dd class="listitem"><p class="para">Der Haupteintrag ist das Wort, das der Leser im Kopf
+              hat, nicht die Formulierung des Buchs: ein Substantiv, das
+              tragende Wort zuerst. <span class="quote">„Seitenzahlen“</span>, nicht
+              <span class="quote">„Nummerierung der Seiten“</span>;
+              <span class="quote">„Fußnoten“</span>, nicht <span class="quote">„Anmerkungen am
+              Seitenfuß“</span>. Was gezählt wird, steht im Plural
+              (Fußnoten, Tabellen, Parameter), ein Begriff und das, wovon
+              es nur eines gibt, im Singular (Schreibmarke,
+              Zwischenablage, Silbentrennung). Kleinschreibung, außer bei
+              Substantiven und Namen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Begriff, ein Haupteintrag</dt>
+<dd class="listitem"><p class="para">Benennen zwei Wörter dieselbe Sache, hat eines von
+              ihnen die Stellen, und das andere verweist darauf: Dieses
+              Buch hat seine Stellen unter <span class="quote">„Papierformat und
+              Ränder“</span>, und <span class="quote">„Ränder“</span> sagt <span class="quote">„siehe
+              Papierformat und Ränder“</span>. Nie Stellen unter beiden.
+              Hätte das andere Wort nur eine oder zwei Stellen, darf es
+              diese Seiten selbst haben; das erspart dem Leser einen
+              Schritt. Ein <code class="code">see</code> lohnt sich, wenn der Eintrag,
+              zu dem es führt, Zeilen unter sich hat oder drei und mehr
+              Stellen. Ein <code class="code">seealso</code> steht nur dort, wo ein
+              Leser des einen Eintrags den anderen wirklich haben
+              möchte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Jeder Name, für den das Buch das Nachschlagewerk ist</dt>
+<dd class="listitem"><p class="para"><span id="indexing-rule-what-indexterm-1" class="indexterm"></span>In einem Buch über ein Programm schlägt man Namen nach:
+              hier jede Taste, jeden Parameter, jede Rolle, jeden
+              Hinweis, jeden Griff, jede Option und jeden Befehl des
+              Editors. Jeder Name hat eine Zeile mit der Stelle, die ihn
+              definiert oder erklärt, und darüber hinaus nur Stellen,
+              die mehr über ihn sagen, nie die Stellen, die ihn bloß
+              verwenden. Ein Name ist auf einen Blick von einem Begriff
+              zu unterscheiden, auf zweierlei Weise. Der Name wird so
+              gesetzt, wie der Text ihn setzt, die meisten in
+              Schreibmaschinenschrift, eine Taste als Taste; und ein Name,
+              der zugleich ein gewöhnliches Wort ist, sagt neben dem Namen, von welcher
+              Art er ist: <span class="quote">„bold (Rolle)“</span>, <span class="quote">„table
+              (Griff)“</span>, <span class="quote">„--port (Option)“</span>. Der
+              Begriff desselben Wortes hat eine eigene Zeile, mit den
+              Stellen, die den Begriff erklären: <span class="quote">„PDF“</span> und
+              <span class="quote">„pdf()“</span> sind in diesem Stichwortverzeichnis
+              zwei Zeilen.</p>
+<p class="para">Die Schreibmaschinenschrift wird im
+              Stichwortverzeichnis nicht eigens verlangt. Ein Stichwort
+              zeichnet den Namen aus, wie der Text ihn auszeichnet, und
+              was die Art sagt, steht hinter dem Markup, außerhalb
+              davon:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;&#60;<span class="t">option</span>&#62;--port&#60;/<span class="t">option</span>&#62; (option)&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;</code></pre>
+<p class="para">Stichwörter werden allein nach ihrem Text eingeordnet
+              und zu einer Zeile vereint; das Markup ändert also nichts
+              als den Schriftschnitt. Alle Stichwörter einer Zeile tragen
+              dasselbe Markup.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was keinen Eintrag bekommt</dt>
+<dd class="listitem"><p class="para">Die Titel der Kapitel als solche, die das
+              Inhaltsverzeichnis aufführt; was in jedem Kapitel
+              vorkommt, wie der Name des Programms als bloßes Wort;
+              Wörter eines Satzes, die kein Begriff sind; die Namen, die
+              sich ein Beispiel selbst ausdenkt. Die Dokumente, die
+              dieses Buch als Beispiele verwendet, haben zusammen einen
+              Eintrag, <span class="quote">„Beispiele dieses Buchs“</span>, mit einer
+              Zeile für jedes.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="indexing-rule-shape" class="section">
+<h3 class="title"><span class="label">11.2.2. </span>Wie ein Eintrag aufgebaut ist</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Vier Stellen je Zeile, höchstens sechs</dt>
+<dd class="listitem"><p class="para">Eine Zeile mit einer Kette von zehn Seitenzahlen
+              schickt niemanden irgendwohin. Wächst eine Zeile über vier
+              Stellen hinaus, trifft eines von dreien zu. Die
+              Stellen handeln von verschiedenen Gegenständen: Dann sagen
+              Zeilen unter dem Haupteintrag, von welchen. Die meisten
+              sind beiläufig: Dann entfallen sie. Oder ein Abschnitt
+              behandelt die Sache: Dann steht ein Bereich über diesen
+              Abschnitt anstelle eines Stichworts in jedem seiner
+              Absätze.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zwei bis fünf Untereinträge, höchstens sieben</dt>
+<dd class="listitem"><p class="para">Jeder nennt einen Gegenstand, den ein Leser von den
+              anderen unterscheidet, in wenigen Wörtern, das tragende zuerst,
+              ohne <span class="quote">„von“</span> oder <span class="quote">„der“</span> davor:
+              <span class="quote">„Stylesheet“</span> hat in diesem
+              Stichwortverzeichnis <span class="quote">„geändert, während ein Dokument
+              geöffnet ist“</span>, <span class="quote">„für ein Verzeichnis
+              gewählt“</span>, <span class="quote">„lehnt ein Dokument ab“</span> und
+              <span class="quote">„was der Editor von ihm verlangt“</span>. Ein
+              Untereintrag steht nie allein unter seinem Haupteintrag:
+              Stünde er dort allein, wäre er ein eigener Haupteintrag
+              oder einfach eine Stelle des Haupteintrags. Und ein
+              Haupteintrag mit Zeilen unter sich hat neben ihnen keine
+              eigenen Stellen außer einer: der Stelle, die den Begriff
+              definiert, markiert als diejenige, die man zuerst lesen sollte.
+              Eine dritte Ebene ist für die seltene Zeile da, die sonst zu viele Stellen
+              hätte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Bereiche</dt>
+<dd class="listitem"><p class="para">Wovon ein ganzer Abschnitt handelt, das bekommt einen
+              Bereich über den Abschnitt oder ein einziges Stichwort am
+              Anfang seines ersten Absatzes; eine Liste, die über mehrere
+              Seiten geht, bekommt einen Bereich, nicht eine Stelle für
+              jeden ihrer Listenpunkte. Die Liste der Parameter in diesem
+              Buch steht unter <span class="quote">„Parameter, Liste“</span> als ein
+              einziger Bereich, und jede
+              ihrer Gruppen ist auch unter ihrem eigenen Begriff zu
+              finden, <span class="quote">„Schriften, Parameter“</span>: Ein solches
+              Stichwort nennt in seinem <code class="code">zone</code> den Abschnitt,
+              zu dem es führt, und steht einmal, am Anfang der
+              Liste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Unter zwei Wörtern, sparsam</dt>
+<dd class="listitem"><p class="para">Kann ein Leser ebenso gut unter dem einen wie unter dem
+              anderen von zwei Wörtern nachsehen, wird die Sache unter
+              beiden eingetragen: Die Spalten eines
+              Stichwortverzeichnisses stehen in dem dieses Buchs unter
+              <span class="quote">„Spalten“</span> und unter
+              <span class="quote">„Stichwortverzeichnis“</span>. Das gilt für ein
+              Dutzend Dinge in einem Buch, nicht für jedes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Anders eingeordnet als geschrieben</dt>
+<dd class="listitem"><p class="para"><code class="code">sortas</code> an einem Teil eines Stichworts
+              sagt, wonach er eingeordnet wird, wenn sein Text falsch
+              eingeordnet würde: eine als Wort geschriebene Zahl, ein
+              Sonderzeichen, das die Einordnung nicht übergeht. Die
+              Stylesheets ordnen nach Buchstaben und Ziffern ein, gleich
+              welche Sonderzeichen davor stehen; so steht
+              <code class="code">%bf<span class="nb">-s</span>ize%</code> auch ohne diese Angabe unter B und
+              <code class="option"><span class="nb">--p</span>ort</code> unter P.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wo das Stichwort im Text steht</dt>
+<dd class="listitem"><p class="para"><span id="indexing-rule-shape-indexterm-1" class="indexterm"></span>Unmittelbar vor dem Wort oder dem Satz, um den es geht,
+              innerhalb des Absatzes. Nicht zwischen zwei Absätzen und
+              nie in einem Titel, wo es im Inhaltsverzeichnis und in der
+              Kopfzeile der Seiten noch einmal gezeigt würde, und auch
+              nicht in einem Listing. Ein Abschnitt, der mit einem
+              Listing oder einer Tabelle beginnt, hat sein Stichwort im
+              ersten Absatz dahinter.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="indexing-rule-much" class="section">
+<h3 class="title"><span class="label">11.2.3. </span>Wie viel, und wie man vorgeht</h3>
+<p class="para">Der Maßstab ist das gedruckte Stichwortverzeichnis: zwei bis
+        vier Seiten auf hundert Seiten des Buchs, in zwei Spalten. Dieses
+        Buch hatte 230 Seiten und neun Seiten Stichwortverzeichnis, als
+        die Regel darauf angewandt wurde. Und die meisten Haupteinträge,
+        die Begriffe sind, haben zwei Stellen oder mehr oder Zeilen unter
+        sich: Ein Stichwortverzeichnis, in dem neun von zehn
+        Haupteinträgen eine einzige Stelle haben, ist eine Wortliste.
+        Solche Haupteinträge werden unter dem Begriff gesammelt, zu dem
+        sie gehören, oder entfallen. Die Namen sind die Ausnahme;
+        ein Name soll eine Zeile mit einer Stelle haben.</p>
+<p class="para">Die Arbeit verläuft in zwei Durchgängen. Im ersten lesen Sie
+        ein Kapitel als sein Leser und notieren, <em class="emphasis">wovon</em>
+        es handelt, und Sie legen das Vokabular des ganzen Buchs fest:
+        die Haupteinträge und was unter ihnen steht. Im zweiten bringen
+        Sie die Stichwörter an. Dabei arbeiten Sie stets vom ganzen
+        Stichwortverzeichnis aus und nicht vom Kapitel, denn ein
+        Stichwortverzeichnis wird als Ganzes bearbeitet: Den Eintrag, den
+        Sie gerade anlegen wollen, gibt es vielleicht schon, in anderen
+        Worten. Dafür sind die Karte und das Bedienfeld der nächsten
+        Abschnitte da. Am Ende lesen Sie das Stichwortverzeichnis einmal
+        von A bis Z, wie ein Fremder es täte, und fragen sich bei jeder
+        Zeile, ob Sie wissen, was Sie dort fänden. Benachbarte Zeilen,
+        die denselben Begriff meinen – ein Singular und sein Plural, ein
+        Verb und sein Substantiv –, werden zu einer vereint.</p>
+<p class="para">Dann müssen die Kennzahlen sauber sein. Dieses Buch hält sich
+        selbst daran: Ein Beispiel befragt das Werkzeug aus <a class="xref" href="indexing.html#indexing-terminal">Abschnitt 11.6</a> zu den eigenen englischen Kapiteln
+        des Buchs, wann immer die Beispiele laufen.</p>
+<pre class="screen">
+$ python3 tools/index.py --wrong --book book-user book/dazy-book.xml
+  the kinds it says: alike
+  lines of another kind than "alike": none
+  of the lines that are alike, two notions beside each other: none -- every
+      one is a notion beside a name of that word, or two names:
+      caret: caret()
+      Ctrl+S: Ctrl+. | Ctrl+/
+      Enter: enter()
+      headings: %headings%
+      PDF: pdf()
+  the index has more than a thousand terms: true; more than six hundred
+      primaries: true</pre>
+<p class="para">Was das Werkzeug noch meldet, sind Zeilen, die sich nur in
+        einem Sonderzeichen oder einer Endung unterscheiden, und jedes Mal
+        sind es mit Absicht zwei verschiedene Dinge: ein Begriff neben
+        einer Methode oder einem Parameter seines Namens, eine Taste neben
+        einer Methode, Tasten, die sich in ihrem letzten Zeichen
+        unterscheiden. Eine Kennzahl zählt; ob zwei Zeilen denselben
+        Begriff meinen, entscheiden Sie.<span id="indexing-rule-much-indexterm-1" class="indexterm"></span></p>
+</section>
+</section>
+<section id="indexing-shown" class="section">
+<h2 class="title"><span class="label">11.3. </span>Die Stichwörter sehen</h2>
+<p class="para"><span id="indexing-shown-indexterm-1" class="indexterm"></span>Die Stylesheets lassen ein Stichwort im Text weg; eine Seite zeigt
+      also nicht, wo die Stichwörter eines Buchs stehen.
+      <span class="guibutton">terms</span> (Stichwörter) in der ersten Reihe
+      zeigt sie und verbirgt sie wieder; die Tasten sind
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">I</kbd>,
+      auf einem Mac
+      <kbd class="keycap">Wahl</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">I</kbd>.
+      Ein Stichwort wird dann dort gesetzt, wo es steht: klein, in einer
+      anderen Farbe und zwischen Winkelzeichen, seine Teile durch Kommas
+      getrennt:</p>
+<pre class="screen">
+the buttons of the index: index | index this | terms
+lines that show an index term: 0
+Alt+Shift+I: index terms are shown where they stand (4): on these pages only
+    -- the stylesheet is not written, and the PDF is as it says
+    ‹tide tables›A tide table says for every day of a year when  ...
+    ‹tides, spring›Twice a month, near full moon and new moon, t ...
+    days: that is a spring tide. ‹neap tides›Between two of them ...
+    ‹west port›For the west port add twenty minutes to every tim ...
+    handed to the engine beside the stylesheet: -V (define %show-indexterms%
+        #t)
+Alt+Shift+I again: index terms are left out of the text again, as the
+    stylesheet says
+lines that show an index term: 0 | the document changed: false</pre>
+<p class="para">Der Schalter ändert diese Seiten und sonst nichts. Die
+      Stylesheets haben dafür einen Parameter,
+      <code class="code">%show<span class="nb">-i</span>ndexterms%</code> (<a class="xref" href="parameters.html#parameters-shown">Abschnitt 15.4</a>), und der Schalter definiert ihn für
+      die Satzmaschine <em class="emphasis">neben</em> dem Stylesheet, wie
+      <code class="option"><span class="nb">-V</span></code> es auf einer Kommandozeile tut (<a class="xref" href="parameters.html#parameters-once">Abschnitt 15.2.1</a>). Es wird also keine Datei geschrieben,
+      das Dokument wird nicht geändert, mit einem eigenen Stylesheet über
+      dem der Ausstattung wird auf dieselbe Weise gesetzt, und das PDF
+      ist so, wie das Stylesheet es sagt: Wird es geschrieben, während
+      auf dem Bildschirm Stichwörter gezeigt werden, hat es dieselben
+      Seiten wie ohne sie, und die Seite der Anwendung sagt das. Der
+      Browser merkt sich den Schalter für das Verzeichnis; anfangs
+      ist er ausgeschaltet. Ein Stylesheet, das keinen solchen
+      Parameter kennt, zeigt nichts, und auch das sagt die Seite.</p>
+<p class="para"><span id="indexing-shown-indexterm-2" class="indexterm"></span>Solange die Stichwörter weggelassen werden, ist ein Stichwort für
+      die Tasten ein Ganzes: Die Pfeiltasten überqueren es in
+      einem Schritt, und was immer die Schreibmarke zu ihm schickt, stellt
+      sie dahinter (<a class="xref" href="parameters.html#parameters-hidden">Abschnitt 15.4.1</a>). Wird es
+      gezeigt, ist es Text wie jeder andere. Ein Klick stellt die
+      Schreibmarke in einen seiner Teile, was Sie tippen, steht dort, und
+      das Stichwortverzeichnis hinten im Buch folgt.</p>
+</section>
+<section id="indexing-this" class="section">
+<h2 class="title"><span class="label">11.4. </span>Ein Wort als Stichwort aufnehmen</h2>
+<p class="para"><span id="indexing-this-indexterm-1" class="indexterm"></span><span class="guibutton">index this</span> (dies als Stichwort aufnehmen)
+      legt ein Stichwort an dem Wort an, in dem die Schreibmarke steht.
+      Die Tasten dafür sind
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">X</kbd>,
+      die Tasten, mit denen eine Textverarbeitung einen Eintrag markiert;
+      auf einem Mac
+      <kbd class="keycap">Wahl</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">X</kbd>.
+      An der Schreibmarke öffnet sich eine Karte mit dem Wort als
+      Haupteintrag; es ist bereits ausgewählt, und was Sie tippen,
+      ersetzt es. <kbd class="keycap">Eingabe</kbd> legt das Stichwort unmittelbar
+      vor das Wort, innerhalb des Absatzes, und die Karte ist
+      verschwunden:</p>
+<pre class="screen">
+the caret in "harbour", Alt+Shift+X: the card "a new index term, before the
+    word", its primary "harbour"
+"harbour office" typed over it, Enter: indexed under harbour office
+    The &#60;indexterm&#62;&#60;primary&#62;harbour office&#60;/primary&#62;&#60;/indexterm&#62;harbour office
+        prints one for each port.</pre>
+<p class="para">Ist Text ausgewählt, ist dieser Text der Haupteintrag. Die
+      Karte hat</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">je ein Feld für <span class="guilabel">primary</span>
+          (Haupteintrag), <span class="guilabel">secondary</span> (Untereintrag)
+          und <span class="guilabel">tertiary</span> (Unteruntereintrag) und neben
+          jedem ein kleines dafür, als was der Teil eingeordnet wird,
+          <span class="guilabel">sorted as</span> (eingeordnet als);</p>
+</li>
+<li class="listitem"><p class="para"><span class="guilabel">see</span> (siehe) und <span class="guilabel">see
+          also</span> (siehe auch) für ein Stichwort, das auf andere
+          Einträge verweist; mehrere werden mit einem Semikolon
+          dazwischen geschrieben;</p>
+</li>
+<li class="listitem"><p class="para">ein Kästchen zum Ankreuzen, <span class="guilabel">the place that
+          defines it</span> (die Stelle, die es definiert), das ist
+          <code class="code">significance="preferred"</code>: Die Zahl dieser Seite
+          ist im Stichwortverzeichnis hervorgehoben;</p>
+</li>
+<li class="listitem"><p class="para"><span class="guilabel">stands for</span> (steht für):
+          <span class="guimenuitem">this place</span> (diese Stelle), bei einer
+          Auswahl <span class="guimenuitem">what is selected, as a
+          range</span> (das Ausgewählte, als Bereich), oder der
+          ganze Abschnitt, in dem die Schreibmarke steht, als
+          Bereich;</p>
+</li>
+<li class="listitem"><p class="para">die Schaltflächen <span class="guibutton">index it</span>
+          (aufnehmen), das ist <kbd class="keycap">Eingabe</kbd>, und
+          <span class="guibutton">close</span> (schließen), das ist
+          <kbd class="keycap">Esc</kbd>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was der Dokumenttyp nicht zulässt, einen Unteruntereintrag ohne
+      Untereintrag, meldet die Karte, und es bleibt nichts davon
+      zurück.</p>
+<section id="indexing-this-offers" class="section">
+<h3 class="title"><span class="label">11.4.1. </span>Die Einträge, die das Buch schon hat</h3>
+<p class="para">Mit der Karte bleibt das Stichwortverzeichnis bei einem
+        einzigen Vokabular. Während Sie einen Teil tippen, bietet sie
+        die Einträge an, die das Buch hat: zuerst die, die mit dem
+        Getippten beginnen, dann die, in denen ein Wort damit beginnt,
+        dann die, die es enthalten, jeden mit der Zahl seiner Stellen. Für einen Untereintrag bietet sie die Zeilen unter dem
+        Haupteintrag an, der im Feld darüber steht.
+        <kbd class="keycap">Pfeil unten</kbd> markiert einen, und
+        <kbd class="keycap">Eingabe</kbd> übernimmt ihn: So steht derselbe Wortlaut
+        noch einmal da, geschrieben, wie dieser Eintrag ihn schreibt, und
+        nicht eine dritte Schreibweise desselben Begriffs. Hier steht die
+        Schreibmarke im Wort <span class="quote">„table“</span>, und zwei Buchstaben
+        finden den Eintrag, unter den dieses Wort gehört:</p>
+<pre class="screen">
+the caret in "table" at the end of "Other Ports", Alt+Shift+X: its primary
+    "table"
+"ti" typed: the card offers tide tables (1 place) | tides (1 place) | neap
+    tides (1 place)
+arrow down: [tide tables (1 place)] | tides (1 place) | neap tides (1 place)
+Enter: the primary is "tide tables"
+Enter again: indexed under tide tables
+    every time of the &#60;indexterm&#62;&#60;primary&#62;tide
+        tables&#60;/primary&#62;&#60;/indexterm&#62;table.&#60;/para&#62;</pre>
+<p class="para">Die erste <kbd class="keycap">Eingabe</kbd> übernahm den Eintrag, die
+        zweite legte das Stichwort an. In einem so angelegten
+        Stichwortverzeichnis muss niemand hinterher nach Dubletten
+        suchen.</p>
+</section>
+<section id="indexing-this-range" class="section">
+<h3 class="title"><span class="label">11.4.2. </span>Ein Bereich</h3>
+<p class="para">Wählen Sie aus, was der Bereich umfassen soll, und nehmen
+        Sie es als Stichwort auf. Die Karte bietet dann <span class="guimenuitem">what is
+        selected, as a range</span> an. Sie schlägt weiterhin
+        <span class="guimenuitem">this place</span> vor, und den Bereich wählen
+        Sie selbst; nur wenn mehr als ein Absatz ausgewählt ist, schlägt
+        sie den Bereich vor und überlässt Ihnen den Haupteintrag, denn
+        zwei Absätze sind kein Wortlaut. Ohne Auswahl gibt es diese Wahl
+        nicht: Das Wort, in dem die Schreibmarke steht, wird als Wortlaut
+        genommen und ist kein Bereich. Für einen Abschnitt ist es noch
+        weniger Arbeit: Steht die Schreibmarke irgendwo in ihm, wählen
+        Sie <span class="guimenuitem">this whole section, as a range</span>
+        (dieser ganze Abschnitt, als Bereich). Steht die Schreibmarke im
+        Titel des Abschnitts, beginnt der Bereich hinter dem Titel.</p>
+<pre class="screen">
+the two paragraphs under "Low Water" selected, Alt+Shift+X: its primary "", it
+    stands for "what is selected, as a range"
+"low water" typed, Enter: indexed under low water -- a range, from here to the
+    end of what was selected
+    &#60;section xml:id="low"&#62;&#60;title&#62;Low Water&#60;/title&#62;&#60;para&#62;&#60;indexterm
+        xml:id="ix.low-water" class="startofrange"&#62;&#60;primary&#62;low
+        water&#60;/primary&#62;&#60;/indexterm&#62;The inner basin falls dry at low water. A
+        boat that draws more than a metre leaves it two hours
+        before.&#60;/para&#62;&#60;para&#62;The time of low water is later every day, by fifty
+        minutes or so.&#60;indexterm startref="ix.low-water"
+        class="endofrange"/&#62;&#60;/para&#62;&#60;/section&#62;
+one step: the document has 8 index terms; taken back with one undo, 6; taken
+    again, 8</pre>
+<p class="para">Ein Bereich besteht aus zwei Stichwörtern. Das erste bekommt
+        einen Namen, den kein Element des Dokuments hat,
+        <code class="literal">ix.</code> und seinen Wortlaut, und das zweite
+        verweist darauf. Beide entstehen in einem Schritt, und einmal
+        Rückgängig nimmt beide wieder weg.</p>
+</section>
+<section id="indexing-this-name" class="section">
+<h3 class="title"><span class="label">11.4.3. </span>Ein Name, aus dem Text mitgenommen</h3>
+<p class="para">Steht die Schreibmarke in einem Element, das einen Namen
+        auszeichnet – einem <code class="code">command</code>, einem
+        <code class="code">option</code>, einem <code class="code">function</code>, einem
+        <code class="code">filename</code>, einer Taste in <code class="code">keycap</code> –, nimmt
+        die Karte den ganzen Namen als Haupteintrag, mit seinem Element,
+        und das Stichwort wird vor dieses Element gelegt. Neben dem Feld
+        steht das Element, mit dem der Name ausgezeichnet ist. Was Sie
+        hinter dem Namen in Klammern tippen, bleibt außerhalb des
+        Markups:</p>
+<pre class="screen">
+the caret in the name of the command, Alt+Shift+X: its primary "tides", marked
+    up as "command"
+" (command)" typed behind it, Enter: indexed under tides (command)
+    printed by &#60;indexterm&#62;&#60;primary&#62;&#60;command&#62;tides&#60;/command&#62;
+        (command)&#60;/primary&#62;&#60;/indexterm&#62;&#60;command&#62;tides&#60;/command&#62;.</pre>
+<p class="para">Die Liste neben einem Teil enthält die Elemente, die der
+        Dokumenttyp dort zulässt, bei DocBook sechsundzwanzig, von
+        <code class="code">function</code> bis <code class="code">guimenuitem</code>, und
+        <span class="guimenuitem">plain</span> (einfach) für einen Begriff.
+        Ein Eintrag, der angeboten und übernommen wird, bringt sein
+        Markup mit. Ist ein Teil anders geschrieben – zwei Tasten mit
+        einem Pluszeichen dazwischen oder ein Name innerhalb einer
+        Wendung –, steht dort <span class="guimenuitem">as written</span> (wie
+        geschrieben), und der Teil bleibt so.</p>
+</section>
+<section id="indexing-this-there" class="section">
+<h3 class="title"><span class="label">11.4.4. </span>Ein Stichwort, das schon da ist</h3>
+<p class="para">Dieselben Tasten öffnen ein Stichwort, das schon da ist, wenn
+        die Schreibmarke an einem steht und nichts ausgewählt ist: im
+        Stichwort, unmittelbar dahinter, in dem Wort, vor dem es steht,
+        oder am Anfang eines Absatzes, vor dem es steht.</p>
+<pre class="screen">
+Alt+Shift+X where the caret stands now, behind that term: "the index term
+    here", with the buttons change | take away | another term here | close</pre>
+<p class="para">Die Karte ist dann die dieses Stichworts.
+        <span class="guibutton">change</span> (ändern) schreibt, was die Felder
+        sagen, <span class="guibutton">take away</span> (entfernen) entfernt das
+        Stichwort, bei einem Bereich auch dessen anderes Ende, und
+        <span class="guibutton">another term here</span> (ein weiteres Stichwort
+        hier) legt ein zweites an dieselbe Stelle, für eine Sache, die
+        unter zwei Wörtern eingeordnet wird. Jeder dieser Befehle ist ein
+        Schritt des Verlaufs. Weitere Wege führen zur Karte: die andere
+        Taste des Zeigers auf einem Stichwort, das die Seiten zeigen;
+        <kbd class="keycap">F2</kbd>, wenn die Schreibmarke an einem Stichwort
+        steht, das die Seiten weglassen; ein Klick auf
+        <code class="code">indexterm</code> im Pfad unter der Leiste, während die
+        Schreibmarke in einem Stichwort steht; und
+        <span class="guimenuitem">its index term …</span> (sein Stichwort …) am
+        Ende des Menüs, das die Zeile eines Stichworts in der Struktur
+        hat.</p>
+<p class="para">Die vier Stichwörter dieses Abschnitts, gespeichert:</p>
+<pre class="screen">
+saved: the file has 9 index terms for 4, and without them it is the file it
+    was: true</pre>
+</section>
+</section>
+<section id="indexing-panel" class="section">
+<h2 class="title"><span class="label">11.5. </span>Das Stichwortverzeichnis neben den Seiten</h2>
+<p class="para"><span id="indexing-panel-indexterm-1" class="indexterm"></span><span class="guibutton">index</span> (Stichwortverzeichnis) zeigt das
+      Stichwortverzeichnis links von den Seiten, anstelle der
+      Struktur; zu sehen ist immer nur eines von beiden. Gezeigt wird das
+      Stichwortverzeichnis, wie es eingeordnet sein wird, aus den
+      Stichwörtern erzeugt, ohne dass eine Seite gesetzt wird: die
+      Haupteinträge unter ihren Buchstaben, die Zeilen unter ihnen,
+      worauf eine Zeile verweist, und rechts in jeder Zeile die Zahl
+      ihrer Stellen, mit einem Doppelpfeil, wenn ein Bereich dabei
+      ist. Ein Name wird in Schreibmaschinenschrift gesetzt, wenn seine
+      Stichwörter ihn auszeichnen, und eine Taste als Taste. Die Ordnung
+      ist die des gedruckten Stichwortverzeichnisses.</p>
+<p class="para">Das Beispiel öffnet das Buch nach einem ersten Durchgang: die
+      vier Stichwörter des letzten Abschnitts und ein weiteres, das eine
+      zweite Hand geschrieben hat, mit einem Großbuchstaben. Über der
+      Liste stehen die Zahlen und eine Schaltfläche:</p>
+<pre class="screen">
+"index": over the list "10 terms, 9 lines, 9 places" and the button "3 to look
+    at"
+    H
+    harbour office  1
+    L
+    low water  1↔
+    N
+    neap tides  1
+    T
+    tide tables  2  !
+    Tide tables  1  !
+    tides
+      spring  1  !
+    `tides` (command)  1
+    W
+    west port  1</pre>
+<p class="para">(Das Beispiel gibt, was ein Stichwort auszeichnet, zwischen
+      zwei Akzenten aus.) Das Bedienfeld liest die Stichwörter einen
+      Augenblick, nachdem Ihre Hand zur Ruhe gekommen ist, und nur,
+      solange es zu sehen ist; bei einem Tastendruck wird nichts davon
+      abgefragt.</p>
+<section id="indexing-panel-box" class="section">
+<h3 class="title"><span class="label">11.5.1. </span>Das Feld, und zu einer Stelle gehen</h3>
+<p class="para">Was Sie in das Feld über der Liste tippen, wird sofort
+        gesucht und so verglichen, wie das Stichwortverzeichnis
+        eingeordnet wird: Großbuchstaben, diakritische Zeichen und
+        Sonderzeichen vor einem Wort zählen nicht.
+        <kbd class="keycap">Pfeil unten</kbd> und <kbd class="keycap">Pfeil oben</kbd>
+        markieren eine Zeile, <kbd class="keycap">Eingabe</kbd> geht zu ihrer
+        Stelle im Text, und noch einmal <kbd class="keycap">Eingabe</kbd> geht zur
+        nächsten ihrer Stellen. <kbd class="keycap">Esc</kbd> leert das Feld; ist
+        es schon leer, gehen die Tasten an den Text zurück.</p>
+<pre class="screen">
+"ti" typed into the box: tide tables  3 | tides | `tides` (command)  1
+Enter: tide tables: place 1 of 3, on page 3 -- the place to read first  [open]
+    -- the caret in book &#62; chapter &#62; para
+Enter: tide tables: place 2 of 3, on page 3  [open] -- the caret in book &#62;
+    chapter &#62; section &#62; para
+Enter: tide tables: place 3 of 3, on page 4  [open] -- the caret in book &#62;
+    chapter &#62; para
+arrow down
+Enter: tides: place 1 of 2, on page 3  [open] -- the caret in book &#62; chapter &#62;
+    para
+Escape: the list has 8 lines again; Escape again: the keys are in the text</pre>
+<p class="para">Ein Klick auf eine Zeile tut, was <kbd class="keycap">Eingabe</kbd>
+        tut: Die Schreibmarke wird dorthin gestellt, wo das Stichwort
+        steht, vor das Wort, für das es da ist, und diese Seite wird ins
+        Fenster geholt; ein weiterer Klick geht zur nächsten Stelle. Die
+        Zeile unter der Liste sagt, die wievielte Stelle von wie vielen
+        es ist und auf welcher Seite, gezählt von der ersten Seite des
+        Dokuments an, und bei einem Bereich, wo er endet. Die
+        Schaltfläche <span class="guibutton">open</span> (öffnen) in dieser Zeile
+        öffnet das Stichwort in seiner Karte, <span class="guibutton">its
+        end</span> (sein Ende) geht zum Ende eines Bereichs:</p>
+<pre class="screen">
+a click on "low water": low water: its place, on page 3 -- a range, to page 3
+    [its end] [open]</pre>
+</section>
+<section id="indexing-panel-commands" class="section">
+<h3 class="title"><span class="label">11.5.2. </span>Was sich mit einer Zeile tun lässt</h3>
+<p class="para">Am Ende der Zeile, auf der der Zeiger steht, ist eine
+        Schaltfläche mit drei Punkten. Sie öffnet, was sich mit der Zeile tun
+        lässt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">open its term</span> (ihr Stichwort
+            öffnen)</dt>
+<dd class="listitem"><p class="para">Die Karte des Stichworts, wie oben; bei mehreren
+              Stellen die Karte zu der Stelle, die zuletzt aufgesucht
+              wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">another wording everywhere …</span>
+            (überall ein anderer Wortlaut …)</dt>
+<dd class="listitem"><p class="para">Jedes Stichwort, das unter der Zeile oder einer der
+              Zeilen darunter eingeordnet ist, bekommt den neuen Wortlaut.
+              Ein Wortlaut, den das Stichwortverzeichnis schon hat,
+              macht aus den beiden Einträgen einen. Neben dem Wortlaut
+              steht das Element, mit dem ein Name ausgezeichnet ist, und
+              was dort gewählt wird, wird in jedes Stichwort der Zeile
+              geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">make one with …</span> (vereinen mit
+            …)</dt>
+<dd class="listitem"><p class="para">Die Stichwörter dieser Zeile werden von nun an unter
+              einer anderen Zeile eingeordnet, die Sie unter denen wählen,
+              die die Karte anbietet. Sie werden so geschrieben wie die
+              Zeile, die bleibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">under another entry …</span> (unter
+            einen anderen Eintrag …)</dt>
+<dd class="listitem"><p class="para">Für einen Haupteintrag: Seine Stellen werden zu einem
+              Untereintrag eines anderen Haupteintrags, und die
+              Untereinträge, die er hatte, werden dort zu
+              Unteruntereinträgen. Das
+              wird abgelehnt, wenn eines seiner Stichwörter schon einen
+              Unteruntereintrag hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">where else it stands</span> (wo es
+            sonst noch steht)</dt>
+<dd class="listitem"><p class="para">Für jede Zeile des Stichwortverzeichnisses: die
+              Stellen, an denen die Wörter des Eintrags im Text stehen
+              und keines seiner Stichwörter im selben Absatz steht. Sie
+              werden anstelle des Stichwortverzeichnisses
+              aufgeführt, in der Reihenfolge des Buchs, unter den
+              Überschriften ihrer Abschnitte: eine Zeile für jeden
+              solchen Absatz, mit dem Satz, in dem die Wörter stehen, und
+              <code class="literal">+n</code>, wenn der Absatz sie mehr als einmal
+              enthält. Die Stelle, bei der die Liste gerade steht, wird auf
+              der Seite ausgewählt und ins Fenster geholt, und die Tasten
+              bleiben in der Liste:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><kbd class="keycap">Eingabe</kbd> oder <kbd class="keycap">i</kbd>,
+                  oder <span class="guibutton">index here</span> (hier
+                  aufnehmen), legt ein Stichwort des Eintrags vor die
+                  Wörter, geschrieben, wie das Stichwortverzeichnis den
+                  Eintrag schreibt, in einem Schritt, und geht weiter zur
+                  nächsten Stelle. <span class="guibutton">+</span> an einer
+                  Zeile tut dasselbe für diese Zeile.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Pfeil unten</kbd>,
+                  <kbd class="keycap">Pfeil rechts</kbd>, die Leertaste oder
+                  <kbd class="keycap">n</kbd>, oder <span class="guibutton">pass</span>
+                  (übergehen), geht weiter; <kbd class="keycap">Pfeil oben</kbd>,
+                  <kbd class="keycap">Pfeil links</kbd> oder <kbd class="keycap">p</kbd>
+                  geht zurück.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Esc</kbd> oder
+                  <span class="guibutton">done</span> (fertig) beendet den Gang
+                  durch die Liste.</p>
+</li>
+</ul>
+</div>
+<p class="para">Über der Liste steht, die wievielte der verbliebenen
+              Stellen es ist, wie viele verblieben sind und wie viele
+              aufgenommen wurden. Die Liste wird neu gelesen, wann immer
+              sich das Dokument ändert: Wird ein Stichwort zurückgenommen, ist
+              seine Zeile wieder da.</p>
+<p class="para">Wonach gesucht wird, wird aus dem Eintrag gebildet,
+              nach einer Regel und ohne Wörterbuch. Ein Begriff, also ein
+              Teil ohne Markup, wird Wort für Wort gesucht, in ganzen
+              Wörtern, klein oder groß geschrieben, und jedes Wort in den
+              Formen, die die Regel aus ihm bildet. Im Englischen sind
+              das der Plural, bei einem Eintrag im Plural der Singular,
+              die Formen auf <code class="literal"><span class="nb">-e</span>d</code> und
+              <code class="literal"><span class="nb">-i</span>ng</code> und <code class="literal">'s</code>. In einem
+              Dokument, dessen erstes Element sagt, dass es deutsch ist,
+              sind es das Wort ohne eine von acht Endungen und das Wort
+              mit jeder von ihnen; und ein Wort, das der Eintrag groß
+              schreibt, wird nur groß geschrieben gesucht. So findet
+              <span class="quote">„index“</span> auch <span class="quote">„indexed“</span>, aber nicht
+              <span class="quote">„indices“</span>. Ein Name, also ein Teil, den sein
+              Stichwort auszeichnet, wird genau so gesucht, wie er geschrieben
+              ist, und nur innerhalb eines Elements, das wie dieses
+              Markup heißt: Die Funktion <code class="code">element</code> ist nicht
+              das Wort Element. Und ein Begriff wird nicht innerhalb des
+              Markups eines Namens gesucht. Eine Zeile unter einem
+              Haupteintrag steht überall dort im Text, wo der Haupteintrag
+              steht und dazu im selben Satz, in beliebiger Reihenfolge,
+              jedes Wort aus dem eigenen Wortlaut der Zeile, das etwas
+              sagt. Ein Absatz, der
+              in einem Bereich des Eintrags liegt oder in einem Element,
+              das eines seiner Stichwörter nennt, gilt als aufgenommen.
+              Überschriften, Listings und was über das Dokument gesagt
+              wird, werden nicht durchsucht.</p>
+<p class="para">Diese Suche findet die Stellen, die ein erster Durchgang
+              übersehen hat. Sie kennt kein Synonym, und sie urteilt nicht:
+              Ein Wort, das irgendwo steht, ist noch keine Stelle, zu der
+              ein Leser geschickt werden sollte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">take its term away</span> (ihr
+            Stichwort entfernen)</dt>
+<dd class="listitem"><p class="para">Jedes Stichwort, das unter der Zeile eingeordnet ist,
+              verschwindet, ein Bereich mit seinem Ende.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Jeder dieser Befehle ist ein Schritt des Verlaufs, wie viele
+        Stichwörter er auch ändert, und einmal Rückgängig nimmt ihn
+        zurück. Das Beispiel bringt das Stichwortverzeichnis des ersten
+        Durchgangs mit zweien davon in Ordnung, gibt dann einem Eintrag
+        aus drei Stichwörtern einen anderen Wortlaut und nimmt das
+        zurück:</p>
+<pre class="screen">
+the three dots at "Tide tables": open its term | another wording everywhere …
+    | make one with … | under another entry … | where else it stands | take
+    its term away
+"make one with …": the card "“Tide tables” made one with"; "tide" typed, it
+    offers tide tables (2 places) | tides (no place) | tides (command) (1
+    place) | neap tides (1 place)
+arrow down, Enter, Enter: Tide tables is one with tide tables now: 1 term --
+    one step to take back
+
+the three dots at "neap tides", "under another entry …": the card "“neap
+    tides” under another entry" -- What it has as secondaries become its
+    tertiaries.
+primary "tides", secondary "neap", Enter: neap tides stands under tides now,
+    as neap: 1 term -- one step to take back
+over the list: "10 terms, 8 lines, 9 places"
+    H
+    harbour office  1
+    L
+    low water  1↔
+    T
+    tide tables  3
+    tides
+      neap  1
+      spring  1
+    `tides` (command)  1
+    W
+    west port  1
+
+the three dots at "tide tables", "another wording everywhere …": the card
+    "another wording for “tide tables”, in 3 terms"
+"tables of the tides" typed, Enter: tide tables is tables of the tides now, in
+    3 terms -- one step to take back
+    in the list: tables of the tides  3
+one undo: taken back in the document, on page 5
+    in the list: tide tables  3</pre>
+</section>
+<section id="indexing-panel-look" class="section">
+<h3 class="title"><span class="label">11.5.3. </span>Was anzusehen ist</h3>
+<p class="para"><span id="indexing-panel-look-indexterm-1" class="indexterm"></span>Das Bedienfeld misst das Stichwortverzeichnis an der Regel dieses
+        Kapitels. Eine Zeile, die eine Kennzahl verfehlt, hat rechts
+        eine Markierung, und die Zahl solcher Zeilen steht als
+        Schaltfläche über der Liste. Ein Druck auf die Schaltfläche zeigt
+        nur diese Zeilen, jede mit dem, was über sie gesagt wird, ein
+        zweiter wieder alle Zeilen:</p>
+<pre class="screen">
+"3 to look at": those lines alone, each with what is said of it
+    tide tables  2  !
+          -- differs from the line beside it only in capitals, signs or an
+              ending (Tide tables)
+    Tide tables  1  !
+          -- differs from the line beside it only in capitals, signs or an
+              ending (tide tables)
+    tides, spring  1  !
+          -- a secondary alone under its primary: a primary of its own, or a
+              place of the primary</pre>
+<p class="para">Das Bedienfeld meldet neun Dinge, und zu jedem gibt es etwas zu
+        tun:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Mehr als sechs Stellen</dt>
+<dd class="listitem"><p class="para">Ein Leser gibt auf. Geben Sie den Stellen
+              Untereinträge, die sagen, von welchem Gegenstand jede
+              handelt, legen Sie einen Bereich über den Abschnitt, der
+              die Sache behandelt, oder behalten Sie nur die Stellen, auf
+              die es ankommt, und entfernen Sie die beiläufigen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Mehr als sieben Untereinträge unter einem Haupteintrag</dt>
+<dd class="listitem"><p class="para">Der Haupteintrag umfasst zwei Begriffe, oder seine Zeilen
+              sind zu fein unterteilt. Machen Sie aus einigen von ihnen
+              einen eigenen Haupteintrag, oder vereinen Sie zwei Zeilen
+              zu einer.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Untereintrag allein unter seinem Haupteintrag</dt>
+<dd class="listitem"><p class="para">Öffnen Sie sein Stichwort und machen Sie ihn zu einem
+              eigenen Haupteintrag, oder nehmen Sie den Untereintrag
+              heraus, sodass die Stelle dem Haupteintrag gehört. Oder die
+              Zeile, die neben ihn gehört, steht im Stichwortverzeichnis
+              unter einem eigenen Wort: Das Beispiel hatte <span class="quote">„tides,
+              spring“</span> und <span class="quote">„neap tides“</span>, und
+              <span class="guimenuitem">under another entry …</span> brachte
+              den zweiten dorthin, wo der erste war.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eigene Stellen neben seinen Untereinträgen</dt>
+<dd class="listitem"><p class="para">Nur die eine Stelle, die den Begriff definiert, steht
+              neben den Zeilen unter ihm. Kreuzen Sie in der Karte dieses
+              Stichworts <span class="guilabel">the place that defines it</span>
+              an, und geben Sie jeder anderen Stelle ihren
+              Untereintrag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Verweist auf einen anderen Eintrag und hat eigene
+            Stellen</dt>
+<dd class="listitem"><p class="para">Eines der beiden Wörter hat die Stellen. Ordnen Sie
+              diese Stellen unter dem Eintrag ein, auf den die Zeile
+              verweist, oder entfernen Sie den Verweis und lassen Sie dem
+              Wort seine Seiten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Unterscheidet sich von der Zeile daneben nur in
+            Großbuchstaben, Sonderzeichen oder einer Endung</dt>
+<dd class="listitem"><p class="para">Meist ein Begriff, zweimal geschrieben, ein Singular
+              und sein Plural oder ein Großbuchstabe am Satzanfang:
+              <span class="guimenuitem">make one with …</span>. Sind es
+              wirklich zwei verschiedene, ein Begriff und ein Name
+              desselben Wortes, bleiben beide Zeilen, und die Markierung
+              bleibt auch; sagen Sie beim Namen, von welcher Art er ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Verweist auf einen Eintrag, den das Stichwortverzeichnis
+            nicht hat</dt>
+<dd class="listitem"><p class="para">Der Eintrag bekam einen anderen Wortlaut, nachdem der
+              Verweis geschrieben war, oder wurde nie angelegt. Öffnen
+              Sie das Stichwort und wählen Sie den Eintrag unter denen,
+              die das Feld <span class="guilabel">see</span> anbietet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Bereich, der nicht endet, oder ein Ende ohne seinen
+            Anfang</dt>
+<dd class="listitem"><p class="para">Der Absatz, der eines der beiden Stichwörter enthielt,
+              wurde ausgeschnitten. Entfernen Sie den Bereich in der
+              Karte seines Anfangs und legen Sie ihn neu an. Ein Ende
+              ohne seinen Anfang hat keine Karte: Es wird in der Struktur
+              entfernt oder mit den Tasten, während die Stichwörter
+              gezeigt werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Stichwörter der Zeile schreiben sie nicht gleich</dt>
+<dd class="listitem"><p class="para">Derselbe Text steht in einem Stichwort mit Markup und in
+              einem anderen ohne, oder er steht in zwei verschiedenen
+              Elementen. Die Zeile wird so gezeigt, wie das ausgezeichnete
+              Stichwort sie schreibt.
+              <span class="guimenuitem">another wording everywhere …</span>
+              mit unverändertem Wortlaut schreibt alle ihre Stichwörter
+              gleich.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Stichwortverzeichnis des Beispiels ist nach zwei Befehlen
+        sauber, und die Schaltfläche über der Liste ist
+        verschwunden.</p>
+</section>
+</section>
+<section id="indexing-terminal" class="section">
+<h2 class="title"><span class="label">11.6. </span>Dieselben Kennzahlen in einem Terminal</h2>
+<p class="para"><span id="indexing-terminal-indexterm-1" class="indexterm"></span>Das Repository von dazy hat ein Skript, das dasselbe ohne die
+      Anwendung meldet, <code class="filename">tools/<wbr>index.py</code>. Es braucht
+      python3 und sonst nichts. Geben Sie ihm die Dateien eines Buchs
+      oder sein Verzeichnis; eine Datei, die ein Dokument als eigene
+      Entität nennt, wird dort gelesen, wo auf sie verwiesen wird, sodass
+      die Hauptdatei eines Buchs in Kapiteldateien genügt. Zum Buch der
+      Gezeitentafeln, so wie es vorgefunden wurde, meldet das
+      Skript:</p>
+<pre class="screen">
+files 1, index terms 4, lines 4 (primaries 4), places 4, see and see also 0
+primaries with one place in all: 4 of 4
+
+lines with more than 6 places (a reader gives up: secondaries that say which,
+    a range, or only the places that matter): 0
+
+primaries with more than 7 secondaries: 0
+
+a secondary alone under its primary: 1
+  tides, spring
+
+a primary with places of its own beside its secondaries (other than the one
+    preferred): 0
+
+a line that refers to another entry and has places of its own: 0
+
+lines that differ only in capitals, signs or an ending: 0
+
+see and see also that lead to no entry: 0
+
+ranges that do not end, or end without a beginning: 0
+
+lines whose terms do not write them alike (with markup and without, or in
+    another element): 0</pre>
+<p class="para">Es meldet, wie viele Stichwörter, Zeilen und Stellen das
+      Stichwortverzeichnis hat, und dann jede Kennzahl mit den Zeilen,
+      für die sie gemeldet wird, in den Worten des Bedienfelds. Mit sechs
+      Optionen meldet es weniger oder mehr:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--f</span>ull</code></dt>
+<dd class="listitem"><p class="para">Nach den Kennzahlen das ganze Stichwortverzeichnis, wie
+            es eingeordnet sein wird, jede Zeile mit der Zahl ihrer
+            Stellen und dem, worauf sie verweist; was ein Stichwort
+            auszeichnet, steht zwischen zwei Akzenten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--w</span>rong</code></dt>
+<dd class="listitem"><p class="para">Nichts als das, was anzusehen ist, je eine Zeile: die
+            Art, ein Tabulator und die Zeile des Stichwortverzeichnisses.
+            Für ein Skript, das ein Buch an seinem Stichwortverzeichnis
+            misst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--i</span>ndex</code></dt>
+<dd class="listitem"><p class="para">Nichts als das Stichwortverzeichnis, je eine Zeile.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--b</span>y<span class="nb">-s</span>igns</code></dt>
+<dd class="listitem"><p class="para">Das Stichwortverzeichnis, mit den Sonderzeichen zuerst
+            eingeordnet, wie die Stylesheets es einordnen, wenn
+            <code class="code">%index-<wbr>file-<wbr>by-<wbr>letters%</code> <code class="code">#f</code>
+            ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--w</span>here</code> <var class="replaceable">Eintrag</var></dt>
+<dd class="listitem"><p class="para">Die Stellen, an denen die Wörter eines Eintrags im Text
+            stehen und keines seiner Stichwörter im selben Absatz steht,
+            wie <span class="guimenuitem">where else it stands</span> sie im
+            Bedienfeld aufführt: je eine Zeile, die Überschrift des
+            Abschnitts, ein Tabulator und der Satz mit dem Gefundenen
+            zwischen Sternchen. Der Eintrag wird so genannt, wie
+            <code class="option"><span class="nb">--i</span>ndex</code> ihn ausgibt, eine Zeile unter einem
+            Haupteintrag mit dem Haupteintrag und einem Komma davor. Ein
+            Eintrag, den das Stichwortverzeichnis nicht hat, ergibt eine
+            Meldung und den Status 1.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--b</span>ook</code> <var class="replaceable">ID</var></dt>
+<dd class="listitem"><p class="para"><span id="indexing-terminal-indexterm-2" class="indexterm"></span>Von einer Buchreihe das eine Buch, das diese
+            <code class="code">xml:id</code> hat. Eine Reihe hat für jedes ihrer
+            Bücher ein Stichwortverzeichnis, erzeugt aus den Stichwörtern
+            dieses Buchs, und das Skript misst jedes für sich: ohne die
+            Option ein Buch nach dem anderen, jedes unter einer Zeile mit
+            seinem Titel und seiner ID; <code class="option"><span class="nb">--w</span>rong</code> hat dann
+            die ID des Buchs hinter einem zweiten Tabulator. Das
+            Bedienfeld der Anwendung teilt eine Reihe nicht so auf
+            (<a class="xref" href="indexing.html#indexing-not">Abschnitt 11.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Buch nach seinem ersten Durchgang, so wie das Bedienfeld es
+      oben zeigte, und dasselbe Buch, wenn sein Stichwortverzeichnis
+      fertig ist:</p>
+<pre class="screen">
+$ python3 tools/index.py --wrong tides.xml
+  alike    tide tables: Tide tables
+  alike    Tide tables: tide tables
+  alone    tides, spring
+  (status 0)
+$ python3 tools/index.py --index tides.xml
+  harbour office  [1]
+  low water  [1]
+  neap tides  [1]
+  tide tables  [2]
+  Tide tables  [1]
+  tides
+      spring  [1]
+  tides (command)  [1]
+  west port  [1]
+  (status 0)
+the same book when its index is done:
+$ python3 tools/index.py --wrong tides.xml
+  (nothing)
+  (status 0)
+$ python3 tools/index.py --index tides.xml
+  ebb  [see low water]
+  harbour office  [1]
+  low water  [1]
+  --port (option)  [1]
+  tide tables  [3]
+  tides
+      neap  [1]
+      spring  [1]
+  tides (command)  [1]
+  west port  [1]
+  (status 0)</pre>
+<p class="para">Zuletzt wird zum fertigen Buch gefragt, wo seine Einträge ohne
+      Stichwort stehen. Die Absätze, die vom Niedrigwasser sprechen, liegen
+      im Bereich dieses Eintrags, der Absatz über die Nipptide hat sein
+      Stichwort, und ein Absatz enthält <span class="quote">„tide“</span> und hat kein
+      Stichwort von <span class="quote">„tides“</span>:</p>
+<pre class="screen">
+$ python3 tools/index.py --where 'tides' tides.xml
+  Reading a Table    A *tide* table says for every day of a year when the
+      water in a port is highest and when it is lowest, and how high it stands
+      then. The…
+  (status 0)
+$ python3 tools/index.py --where 'low water' tides.xml
+  (nothing)
+  (status 0)
+$ python3 tools/index.py --where 'tides, neap' tides.xml
+  (nothing)
+  (status 0)
+$ python3 tools/index.py --where 'high water' tides.xml
+  index.py: the index has no line "high water" (a line is named as --index
+      says it, one under a primary with the primary and a comma before it)
+  (status 1)</pre>
+<p class="para">Das Skript liest die Dateien mit Mustern und ist kein Parser.
+      Ein Stichwort in einem Kommentar wird weggelassen; eines in einem
+      markierten Abschnitt wird nicht von einem im Text unterschieden;
+      eine eigene Entität des Dokuments in einem Stichwort steht dort so,
+      wie sie geschrieben ist. Eine Stelle ist für das Skript ein
+      Stichwort und keine Seite: Zwei Stichwörter auf einer Seite sind
+      zwei Stellen.</p>
+</section>
+<section id="indexing-printed" class="section">
+<h2 class="title"><span class="label">11.7. </span>Das gedruckte Stichwortverzeichnis</h2>
+<p class="para"><span id="indexing-printed-indexterm-1" class="indexterm"></span>Die Stylesheets erzeugen das Stichwortverzeichnis aus den
+      Stichwörtern, wo das Dokument ein <code class="code">index</code> ohne Einträge
+      hat (<a class="xref" href="parameters.html#parameters-index">Abschnitt 15.9</a>). Das Stichwortverzeichnis
+      beginnt auf einer neuen Seite und steht in zwei Spalten unter seiner
+      Überschrift, mit einem Buchstaben über jeder Gruppe. Dies ist das
+      Stichwortverzeichnis der Gezeitentafeln, wenn es fertig ist, mit
+      dem Schriftschnitt jedes Stücks, das nicht im Schriftschnitt
+      des Textes steht:</p>
+<pre class="screen">
+the index: page 5 of 5, under its heading
+its lines stand in 2 columns:
+  column 1:
+    E   ["E" in Helvetica-Bold]
+    ebb; see low water   ["see" in Times-Italic]
+    H   ["H" in Helvetica-Bold]
+    harbour office, 1
+    L   ["L" in Helvetica-Bold]
+    low water, 1
+    P   ["P" in Helvetica-Bold]
+    --port (option), 2   ["--port" in Courier]
+  column 2:
+    T   ["T" in Helvetica-Bold]
+    tide tables, 1, 2   ["1" in Times-Bold]
+    tides
+      neap, 1
+      spring, 1
+    tides (command), 2   ["tides" in Courier]
+    W   ["W" in Helvetica-Bold]
+    west port, 1
+the numbers of pages on it, each a link to its term: 9</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Zahl der Stelle, die definiert, steht im fetten
+          Schriftschnitt: <span class="quote">„tide tables“</span> wird auf Seite 1
+          definiert und kommt auf Seite 2 noch einmal vor.</p>
+</li>
+<li class="listitem"><p class="para">Ein Name wird gesetzt, wie der Text ihn setzt: die Option
+          in Schreibmaschinenschrift, der Befehl fett, wie diese
+          Stylesheets einen Befehl setzen, und was die Art sagt, im
+          Schriftschnitt des Textes.</p>
+</li>
+<li class="listitem"><p class="para">Eine Seite wird in einer Zeile nur einmal genannt. Zwei
+          Stichwörter von <span class="quote">„tide tables“</span> stehen auf Seite 1;
+          der Bereich von <span class="quote">„low water“</span> beginnt und endet auf
+          derselben Seite, und genannt wird diese eine Seite. Geht ein
+          Bereich über mehrere Seiten, werden die erste und die letzte
+          genannt, mit einem Strich dazwischen.</p>
+</li>
+<li class="listitem"><p class="para">Ein Wort, das auf ein anderes verweist, hat keine Zahl, und
+          <span class="quote">„see“</span> steht kursiv.</p>
+</li>
+</ul>
+</div>
+<p class="para">Zweierlei wird in einem gedruckten Stichwortverzeichnis
+      zusammengehalten, damit keine Zeile dort steht, wo sie nicht zu
+      lesen ist. Ein Wort, das Zeilen unter sich hat, ist nie die letzte
+      Zeile seiner Spalte, während diese Zeilen in der nächsten stehen:
+      Es geht mit der ersten von ihnen hinüber, und eine Spalte endet
+      dann eine oder zwei Zeilen früher. Und die erste Zahl einer Zeile
+      wird nicht vom Ende ihres Stichworts getrennt und
+      <span class="quote">„siehe“</span> nicht von dem, was es nennt; stattdessen wird ein
+      langer Name an einem seiner Bindestriche umbrochen, mit der Zahl
+      hinter seinem letzten Teil. Die Spalten, ihre Zahl und der Abstand
+      zwischen ihnen sind Parameter (<a class="xref" href="parameters.html#parameters-index-columns">Abschnitt 15.9.1</a>).</p>
+<section id="indexing-printed-click" class="section">
+<h3 class="title"><span class="label">11.7.1. </span>Von einer Seitenzahl zu ihrer Stelle</h3>
+<p class="para"><span id="indexing-printed-click-indexterm-1" class="indexterm"></span>Die Zahl einer Seite im Stichwortverzeichnis ist ein Link, im PDF
+        und in der Anwendung. Klicken Sie darauf, und die Schreibmarke
+        steht auf dieser Seite, vor dem Wort, für das das Stichwort da
+        ist. Ein einfacher Klick genügt, obwohl die Zeile Text des
+        Dokuments enthält. Werden die Stichwörter gezeigt, führt der Link
+        in das Stichwort selbst, an den Anfang seines ersten
+        Teils:</p>
+<pre class="screen">
+the index is page 5 of 5; its lines with the number of a page:
+    harbour office, 1 | low water, 1 | neap tides, 1 | tide tables, 1 |
+        spring, 1 | tides (command), 2 | west port, 1
+a click on the number behind "harbour office": the caret is on page 3, before
+    "harbour office prints on", in book &#62; chapter &#62; para
+a click on the number behind "low water": the caret is on page 3, before "The
+    inner basin falls dr", in book &#62; chapter &#62; section &#62; para
+a click on the number behind "tides (command)": the caret is on page 4, before
+    "tides. Its option --port", in book &#62; chapter &#62; para
+with the terms shown, the index is page 5 of 5, and a click on the number
+    behind "harbour office": the caret is on page 3, before "harbour
+    office›harbour o", in book &#62; chapter &#62; para &#62; indexterm &#62; primary</pre>
+<p class="para">So wird ein Stichwortverzeichnis auf seinen eigenen Seiten
+        Korrektur gelesen. Lesen Sie eine Zeile, fragen Sie sich, ob Sie
+        wissen, was Sie dort fänden, und klicken Sie auf ihre Zahl, um
+        zu sehen, was ein Leser findet. Das Wort einer Zeile ist der
+        eigene Text des Stichworts, noch einmal gezeigt: Ein Klick auf
+        das Wort stellt die Schreibmarke in das Stichwort, und was dort
+        berichtigt wird, ist im Stichwortverzeichnis berichtigt (<a class="xref" href="pages.html#pages-whose">Abschnitt 14.3</a>).</p>
+</section>
+</section>
+<section id="indexing-html" class="section">
+<h2 class="title"><span class="label">11.8. </span>Das Stichwortverzeichnis in HTML</h2>
+<p class="para"><span id="indexing-html-indexterm-1" class="indexterm"></span>Dieselben Stichwörter ergeben das Stichwortverzeichnis des Buchs
+      als Website (<a class="xref" href="html.html#html-index">Abschnitt 17.6</a>). Dort ist das
+      Stichwortverzeichnis eine Seite, genau so eingeordnet wie das
+      gedruckte. Eine HTML-Seite hat keine Seitenzahl, also wird jede Stelle
+      nach dem Titel des Abschnitts benannt, in dem ihr Stichwort steht,
+      und führt zum Stichwort selbst. Und jede Seite der Website hat ein
+      Feld, das die Einträge des Stichwortverzeichnisses findet, während
+      ihre ersten Buchstaben getippt werden, mit den Zeilen unter ihnen
+      und ihren Stellen: Das Stichwortverzeichnis ist dann keine Liste am
+      Ende, sondern das Erste, wonach ein Leser der Website greift. Was
+      Sie für das gedruckte Stichwortverzeichnis abwägen – das Wort des
+      Lesers, ein Begriff unter einem Haupteintrag, eine Zeile mit
+      wenigen Stellen –, zählt dort doppelt.</p>
+</section>
+<section id="indexing-not" class="section">
+<h2 class="title"><span class="label">11.9. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es gibt ein einziges Stichwortverzeichnis. DocBook kann
+          mehrere nach einem <code class="code">type</code> der Stichwörter
+          unterscheiden; hier ist jedes Stichwort eine Zeile des
+          einen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="indexing-not-indexterm-1" class="indexterm"></span>Das Stichwortverzeichnis neben den Seiten kennt die Bücher einer
+          Reihe nicht. Es ordnet die Stichwörter aller Bücher als ein
+          einziges Stichwortverzeichnis ein. Das ist Zeile für Zeile das
+          Stichwortverzeichnis, das ein <code class="tag">setindex</code> druckt. Hat
+          jedes Buch ein eigenes <code class="tag">index</code>, ist es das
+          Stichwortverzeichnis keines dieser Bücher: Ein Wort, das zwei
+          Bücher als Stichwort aufnehmen, hat eine einzige Zeile mit den
+          Stellen beider, und gemessen wird die Reihe. Zwei Wörter, die in
+          verschiedenen Büchern stehen, werden dann als gleich gemeldet,
+          und eine Zeile mit vier Stellen in jedem von zwei Büchern hat
+          zu viele. Ein Untereintrag, der in seinem Buch allein ist, und
+          ein <span class="quote">„siehe“</span>, das zu einem Eintrag führt, den nur
+          ein anderes Buch hat, werden nicht gemeldet. Für das
+          Stichwortverzeichnis eines einzelnen Buchs fragen Sie das
+          Skript (<code class="option"><span class="nb">--b</span>ook</code>, <a class="xref" href="indexing.html#indexing-terminal">Abschnitt 11.6</a>): Es sagt über die Stichwörter
+          eines Buchs, was das gedruckte Stichwortverzeichnis dieses
+          Buchs hat.</p>
+</li>
+<li class="listitem"><p class="para">Das <code class="code">zone</code> eines Stichworts wird gezählt und
+          behalten, in der Karte aber weder angelegt noch
+          geändert.</p>
+</li>
+<li class="listitem"><p class="para">In der Karte wird ein einziges Element um einen Namen
+          gewählt, ohne Attribute. Markup mitten in einem Wortlaut, ein
+          Attribut daran oder ein Element in einem anderen bleibt
+          erhalten, wenn ein Teil es hat; angelegt wird es in der
+          Datei.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt keinen eigenen Befehl, der die Stichwörter
+          auszeichnet, die ein Buch schon hat. Das Bedienfeld sagt, wo
+          sich die Stichwörter einer Zeile unterscheiden, und ein
+          einziger Befehl schreibt alle Stichwörter einer Zeile
+          gleich.</p>
+</li>
+<li class="listitem"><p class="para">Die Seite, die das Bedienfeld nennt, ist die Seite des
+          Dokuments, wie es jetzt gesetzt ist, gezählt von der ersten an,
+          nicht die Zahl, die auf ihr gedruckt steht.</p>
+</li>
+<li class="listitem"><p class="para">Die Stellen, an denen ein Eintrag steht und nicht
+          aufgenommen ist, werden anhand seiner Wörter gefunden. Kein
+          Synonym ist bekannt und kein unregelmäßiger Plural, und ob eine
+          Erwähnung ein Stichwort wert ist, wird nicht beurteilt.</p>
+</li>
+<li class="listitem"><p class="para">Das Bedienfeld und die Struktur sind nicht nebeneinander zu
+          sehen.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. Dateien: Speichern, Module, Änderungen von außen, das PDF</span></a><a rel="next" class="next" href="limits.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Was es nicht gibt</span></a></nav>
+</footer>
+</body>
+</html>

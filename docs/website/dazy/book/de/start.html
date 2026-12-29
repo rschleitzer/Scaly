@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Die Anwendung starten – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="intro.html" title="Kapitel 1. Die Seite ist das Dokument">
+<link rel="next" href="caret.html" title="Kapitel 3. Schreibmarke, Tippen und Auswählen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../start.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 2. Die Anwendung starten</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="intro.html" title="Kapitel 1. Die Seite ist das Dokument"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="caret.html" title="Kapitel 3. Schreibmarke, Tippen und Auswählen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../start.html">English</a></nav>
+</header>
+<main id="text">
+<section id="start" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Die Anwendung starten</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="start.html#start-directory"><span class="label">2.1. </span>Ein Verzeichnis zum Arbeiten</a></li>
+<li class="section"><a href="start.html#start-program"><span class="label">2.2. </span>Das Programm starten</a></li>
+<li class="section"><a href="start.html#start-opening"><span class="label">2.3. </span>Was geschieht, wenn sich die Seite öffnet</a></li>
+<li class="section"><a href="start.html#start-window"><span class="label">2.4. </span>Was das Fenster zeigt</a></li>
+<li class="section"><a href="start.html#start-help"><span class="label">2.5. </span>Hilfe: diese Bücher in der Anwendung</a></li>
+<li class="section"><a href="start.html#start-documents"><span class="label">2.6. </span>Mehrere Dokumente in einem Verzeichnis</a></li>
+<li class="section"><a href="start.html#start-switch"><span class="label">2.7. </span>Ein anderes Verzeichnis öffnen</a><ol>
+<li class="section"><a href="start.html#start-switch-unsaved"><span class="label">2.7.1. </span>Änderungen, die nicht gespeichert sind</a></li>
+<li class="section"><a href="start.html#start-switch-none"><span class="label">2.7.2. </span>Ohne Verzeichnis starten</a></li>
+</ol>
+</li>
+<li class="section"><a href="start.html#start-settings"><span class="label">2.8. </span>Was ein Verzeichnis über sich selbst sagt</a></li>
+<li class="section"><a href="start.html#start-leaving"><span class="label">2.9. </span>Verlassen</a></li>
+</ol>
+</nav>
+<p class="para">Die Anwendung öffnet ein Verzeichnis, wie es ein Editor für
+    Programme tut, und bearbeitet die Dokumente, die darin liegen. Dieses
+    Kapitel bereitet ein solches Verzeichnis vor, startet das Programm,
+    geht einmal durch alles, was das Fenster zeigt, damit die folgenden
+    Kapitel dessen Teile benennen können, und sagt dann, wie Sie zu einem
+    anderen Verzeichnis wechseln.</p>
+<section id="start-directory" class="section">
+<h2 class="title"><span class="label">2.1. </span>Ein Verzeichnis zum Arbeiten</h2>
+<p class="para"><span id="start-directory-indexterm-1" class="indexterm"></span>Die Anwendung arbeitet mit den Dateien des Verzeichnisses, das
+      sie geöffnet hat, und greift auf nichts außerhalb davon zu. Alles, was
+      ein Dokument braucht, um gelesen und gesetzt zu werden, muss deshalb
+      in diesem Verzeichnis oder darunter liegen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">das Dokument, in einer Datei oder in vielen;</p>
+</li>
+<li class="listitem"><p class="para">sein Dokumenttyp, die DTD, die das Dokument in seiner
+          <code class="code">DOCTYPE</code>-Deklaration nennt;</p>
+</li>
+<li class="listitem"><p class="para">das Stylesheet, aus dem seine Seiten entstehen, mit jeder
+          Datei, die dieses Stylesheet einbindet (ein Verzeichnis, das
+          keines hat, wird mit einem Stylesheet gesetzt, das die
+          Anwendung aus dem Dokumenttyp erzeugt,
+          <a class="xref" href="setup.html#setup-plain">Abschnitt 18.2</a>);</p>
+</li>
+<li class="listitem"><p class="para">die Bilder, die das Dokument zeigt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Verzeichnis für ein kleines Handbuch könnte so
+      aussehen:</p>
+<pre class="screen">
+manual/
+  manual.xml
+  chapters/
+    install.xml
+    usage.xml
+  docbook/
+    dazy.dtd
+    xml.dcl
+    dsssl/
+      dazy.dsl
+      ...
+  figures/
+    window.png</pre>
+<p class="para">mit einer <code class="filename">manual.xml</code>, die so beginnt</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> install SYSTEM <span class="s">"chapters/install.xml"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> usage SYSTEM <span class="s">"chapters/usage.xml"</span>&#62;
+]&#62;
+&#60;<span class="t">book</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span> <span class="a">version</span>=<span class="s">"5.2"</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Manual&#60;/<span class="t">title</span>&#62;
+  <span class="e">&#38;install;</span>
+  <span class="e">&#38;usage;</span>
+&#60;/<span class="t">book</span>&#62;</code></pre>
+<p class="para">Das Verzeichnis <code class="filename">docbook/</code> ist die Kopie der
+      Ausstattung für DocBook, die zum Buch gehört: der
+      Dokumenttyp, die Stylesheets und was ein DocBook-Dokument sonst
+      braucht, um gelesen und gesetzt zu werden. <a class="xref" href="outfit.html">Kapitel 13</a> sagt, was sie enthält und wie ein Verzeichnis
+      eine solche Kopie bekommt; in ein leeres Verzeichnis legt die
+      Anwendung sie zusammen mit einem Buch für den Anfang, wenn Sie es
+      verlangen.</p>
+<p class="para">Das Programm liefert keine Datei und kein Verzeichnis aus,
+      deren Name mit einem Punkt beginnt; ein Verzeichnis
+      <code class="filename">.git</code> neben dem Dokument bleibt also
+      unangetastet.</p>
+</section>
+<section id="start-program" class="section">
+<h2 class="title"><span class="label">2.2. </span>Das Programm starten</h2>
+<p class="para"><span id="start-program-indexterm-1" class="indexterm"></span>Das Programm heißt <b class="command">dazy</b>. Eine einzige Zeile
+      installiert es, ohne dass etwas gebaut wird und ohne die Rechte
+      eines Administrators. Unter macOS und Linux in einem
+      Terminal:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</kbd></pre>
+<p class="para"><span id="start-program-indexterm-2" class="indexterm"></span><span id="start-program-indexterm-3" class="indexterm"></span>Das ist eine einzige Zeile. Ist eine Zeile eines Listings länger,
+      als eine Seite dieses Buchs breit ist, wird sie umbrochen: Das
+      Zeichen ¬ steht am Ende dessen, was umbrochen wurde, und der Rest
+      wird in der nächsten Zeile fortgesetzt, weiter eingerückt. Das
+      Zeichen wird
+      nicht getippt, und auch kein Zeilenende wird dort getippt. Sie
+      tippen <kbd class="userinput">curl <span class="nb">-f</span>sSL</kbd>, ein Leerzeichen und die
+      Adresse mit dem, was auf sie folgt (<a class="xref" href="parameters.html#parameters-wrapped">Abschnitt 15.6.2</a>).</p>
+<p class="para">Unter Windows in der PowerShell:</p>
+<pre class="screen">
+&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</kbd></pre>
+<p class="para">Das Skript nimmt das neueste Release für Ihr System, prüft es
+      an der Prüfsumme, die daneben veröffentlicht ist, startet das
+      Programm einmal, um zu sehen, ob es läuft, und legt alles in ein
+      einziges Verzeichnis, das Ihnen gehört: <code class="filename">.dazy</code>
+      in Ihrem Benutzerverzeichnis, mit dem Befehl unter
+      <code class="filename">~<span class="nb">/.</span>dazy<span class="nb">/b</span>in<span class="nb">/d</span>azy</code> (unter Windows
+      <code class="filename">%USERPROFILE%\.dazy\bin\dazy.cmd</code>). Außerhalb
+      dieses Verzeichnisses ändert es nichts. Das Skript nennt
+      die Zeile, die <b class="command">dazy</b> in Ihren <code class="code">PATH</code>
+      aufnimmt, trägt sie aber nicht ein; dieses Buch schreibt
+      <b class="command">dazy</b> so, als hätten Sie diese Zeile eingetragen.
+      <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd> sagt, welches Release
+      installiert ist, und die Zeile, die es installiert hat, installiert
+      ein neueres, wenn sie noch einmal ausgeführt wird. Das Installieren
+      hat ein eigenes Buch, <a class="xref" href="book-install.html">„Installation“</a>, in dem der
+      Rest steht: die Systeme, für die es ein Archiv gibt (<a class="xref" href="install-application.html#program-install-systems">Abschnitt 2.2, „Die Systeme, für die es ein Archiv gibt“ im Buch <cite>Installation</cite></a>), was das Programm auf Ihrem
+      Rechner sucht und nicht mitbringt, nämlich Wörterbücher,
+      Trennmuster und Schriften (<a class="xref" href="install-working.html">Kapitel 3, „Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet“ im Buch <cite>Installation</cite></a>), wie
+      das Programm wieder entfernt wird (<a class="xref" href="install-keeping.html#install-remove">Abschnitt 4.4, „dazy wieder entfernen“ im Buch <cite>Installation</cite></a>) und was es bedeutet, dass es nicht
+      signiert ist (<a class="xref" href="install-application.html#program-install-hand">Abschnitt 2.4, „Von Hand, und nicht signiert“ im Buch <cite>Installation</cite></a>). Ein Release
+      kann schon eine Weile veröffentlicht sein, bevor auch das Archiv
+      für eines der Systeme veröffentlicht ist: Das Skript meldet
+      dann, dass das Release kein Archiv für Ihr System
+      hat, und installiert nichts (<a class="xref" href="install-keeping.html#program-install-lacking">Abschnitt 4.2, „Ein Release ohne Archiv für Ihr System“ im Buch <cite>Installation</cite></a>). Wenn es für ein System gar
+      kein Archiv gibt oder Sie lieber kein Programm laufen lassen, das
+      anderswo gebaut wurde, wird es aus seinen Quellen gebaut (<a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+<p class="para"><span id="start-program-indexterm-4" class="indexterm"></span>Von dort bis zum ersten Satz eines eigenen Buchs sind es zwei
+      weitere Zeilen:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir mybook</kbd>
+$ <kbd class="userinput">dazy mybook</kbd></pre>
+<p class="para">Die Seite findet das Verzeichnis leer vor und bietet an, darin
+      ein Buch zu beginnen (<a class="xref" href="outfit.html#outfit-copy-application">Abschnitt 13.2.2</a>).</p>
+<p class="para">Um sich den Editor anzusehen, bevor Sie etwas installieren,
+      öffnen Sie <code class="uri">https:<span class="nb">//</span><wbr>rschleitzer<wbr>.github<wbr>.io<span class="nb">/d</span>azy/</code> in einem
+      Browser: ein Brief und ein kleines Buch in DocBook, die Sie jeweils
+      auf ihren Seiten bearbeiten. Diese Seiten lesen keine Datei Ihres
+      Rechners und speichern nichts; die Anwendung tut beides.</p>
+<p class="para"><span id="start-program-indexterm-5" class="indexterm"></span><a class="xref" href="program.html">Anhang C</a> führt alle Optionen des Programms auf.
+      Starten Sie es mit dem Verzeichnis, in dem Sie arbeiten
+      wollen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazy manual</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
+<p class="para">Das Programm gibt eine Adresse dieses Rechners aus und läuft
+      weiter. Öffnen Sie die Adresse in einem Browser. Die Zahl hinter dem
+      Doppelpunkt ist ein freier Port, den das System gewählt hat.</p>
+<p class="para"><span id="start-program-indexterm-6" class="indexterm"></span>Ein Verzeichnis mit einer Kopie der Ausstattung und ohne eigenes
+      Stylesheet wird mit dem Stylesheet der Kopie gesetzt, und das
+      Dokument öffnet sich sofort. Ein Verzeichnis mit eigenen
+      Stylesheets sagt, wenn es zum ersten Mal geöffnet wird, noch nicht,
+      welches davon seine Dokumente setzt. Die Seite führt dann die
+      Stylesheets auf, die sie im Verzeichnis findet, unter der
+      Zeile</p>
+<pre class="screen">
+The stylesheet this directory is set with -- chosen once, and kept in its .dazy/settings.json:</pre>
+<p class="para">Klicken Sie auf das gewünschte. Unter den Stylesheets steht in der
+      Liste <span class="guilabel">none of them: a stylesheet made from the document
+      type</span> (keines davon: ein aus dem Dokumenttyp erzeugtes
+      Stylesheet) und, wenn das Verzeichnis keine Kopie der Ausstattung für
+      DocBook hat, eine letzte Zeile, die eine solche Kopie hineinlegt
+      (<a class="xref" href="outfit.html#outfit-copy-application">Abschnitt 13.2.2</a>). Die Wahl wird in das
+      Verzeichnis geschrieben
+      (<a class="xref" href="start.html#start-settings">Abschnitt 2.8</a>), und Sie werden nicht noch
+      einmal gefragt. Dann wird das Dokument geöffnet: das eine Dokument,
+      das das Verzeichnis hat, oder, wenn es mehrere hat, dasjenige, das
+      Sie dort in diesem Browser zuletzt geöffnet hatten; gibt es keinen
+      Anhaltspunkt, führt die Seite die Dokumente auf, und Sie klicken
+      auf eines.</p>
+<p class="para">Sie können das Dokument und das Stylesheet auch nennen, wenn Sie
+      das Programm starten, als Pfade vom Verzeichnis aus. Was beim
+      Starten genannt wird, geht dem vor, was das Verzeichnis über sich selbst
+      sagt:</p>
+<pre class="screen">
+<kbd class="userinput">dazy <var class="replaceable">directory</var> <var class="replaceable">document</var> <var class="replaceable">stylesheet</var></kbd></pre>
+<p class="para"><span id="start-program-indexterm-7" class="indexterm"></span>Ein viertes Argument nennt eine SGML-Deklaration, eine Datei, die
+      der Parser vor dem Dokument liest. Für ein XML-Dokument muss keine
+      genannt werden: Eine Datei <code class="filename">xml.dcl</code> neben dem
+      Dokument oder auf der obersten Ebene des Verzeichnisses wird
+      genommen, und wenn dort keine liegt, die der Anwendung.</p>
+<p class="para">Ein Verzeichnis mit einer Kopie der Ausstattung für DocBook
+      braucht weder das dritte noch das vierte Argument: Ist nichts
+      anderes genannt, werden seine Dokumente mit dem Stylesheet der Kopie
+      gesetzt und mit der Deklaration der Kopie gelesen (<a class="xref" href="outfit.html#outfit-copy-used">Abschnitt 13.2.3</a>).</p>
+<p class="para">Das Programm bleibt im Terminal, bis Sie es dort beenden, und
+      die Seite funktioniert nur, solange es läuft: Es greift für die
+      Seite auf Ihre Verzeichnisse zu.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para"><span id="start-program-indexterm-8" class="indexterm"></span>Das Programm lauscht allein auf der Adresse 127.0.0.1, die nur
+        von Ihrem eigenen Rechner aus erreichbar ist, und es beantwortet
+        nur Anfragen, die es unter dieser Adresse ansprechen. Dateien
+        schreibt es nur für seine eigene Seite. Nichts wird hochgeladen
+        und nichts heruntergeladen.</p>
+</aside>
+</section>
+<section id="start-opening" class="section">
+<h2 class="title"><span class="label">2.3. </span>Was geschieht, wenn sich die Seite öffnet</h2>
+<p class="para">Die Seite liest zuerst das Verzeichnis. Sie nimmt jede Datei,
+      die ein Dokument brauchen kann (die XML-Dateien, die DTD, die
+      Stylesheets, die Bilder), und lässt aus, was sehr groß oder
+      offensichtlich kein Text eines Dokuments ist, etwa PDFs und Archive.
+      Dann liest sie die Schriften, die das Stylesheet nennt, von Ihrem
+      Rechner, öffnet das Dokument und lässt es von der Satzmaschine
+      setzen. Währenddessen sagt eine Zeile, was gerade gelesen wird.
+      <span id="start-opening-indexterm-1" class="indexterm"></span>Ein Buch von dreihundert Seiten zu setzen dauert weniger als
+      eine Sekunde.</p>
+<p class="para">Wenn das Dokument nicht geöffnet werden kann (es ist nicht
+      gültig, oder eine Datei, die es nennt, fehlt), zeigt die Seite die
+      Meldungen des Parsers und keine Seiten. Berichtigen Sie die Dateien
+      und laden Sie die Seite neu.</p>
+</section>
+<section id="start-window" class="section">
+<h2 class="title"><span class="label">2.4. </span>Was das Fenster zeigt</h2>
+<p class="para"><span id="ix.window" class="indexterm"></span>Von oben nach unten und von links nach rechts:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Name des Verzeichnisses</dt>
+<dd class="listitem"><p class="para">Eine Schaltfläche oben links, mit einem kleinen Dreieck.
+            Sie öffnet die Liste der Verzeichnisse, zu denen Sie wechseln
+            können (<a class="xref" href="start.html#start-switch">Abschnitt 2.7</a>). Lassen Sie den
+            Zeiger darauf ruhen, um den ganzen Pfad zu lesen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Name des Dokuments</dt>
+<dd class="listitem"><p class="para">Daneben. Wenn das Verzeichnis mehr als ein Dokument
+            enthält, erscheint der Name als Liste dieser Dokumente (<a class="xref" href="start.html#start-documents">Abschnitt 2.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">save</span> (speichern),
+          <span class="guibutton">undo</span> (rückgängig),
+          <span class="guibutton">redo</span> (wiederherstellen),
+          <span class="guibutton">PDF</span>, <span class="guibutton">structure</span>
+          (Struktur)</dt>
+<dd class="listitem"><p class="para">Die Schaltflächen für das Dokument als Ganzes.
+            <span class="guibutton">save</span> lässt sich nur drücken, solange
+            es etwas zu speichern gibt. <span class="guibutton">structure</span>
+            zeigt und verbirgt den Baum links (<a class="xref" href="structure.html#structure-tree">Abschnitt 6.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">stylesheet</span>, <span class="guibutton">its
+          rules</span> (seine Regeln)</dt>
+<dd class="listitem"><p class="para">Für alle, die sich um das Aussehen des Buchs kümmern.
+            <span class="guibutton">stylesheet</span> zeigt und verbirgt rechts
+            das Stylesheet, das diese Seiten setzt, damit es neben ihnen
+            gelesen und geändert werden kann; <span class="guibutton">its
+            rules</span> sagt, welche Regel dieses Stylesheets das
+            Element gesetzt hat, in dem die Schreibmarke steht
+            (<a class="xref" href="adapting.html#adapting-pages">Abschnitt 16.4</a>). <span class="guibutton">its
+            rules</span> steht in der Reihe, sobald das Stylesheet
+            einmal gezeigt wurde. Ein Autor braucht keine der beiden
+            Schaltflächen. Eine Anwendung, die ohne den Sprachserver
+            für Stylesheets gebaut wurde, hat keine von beiden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">index</span> (Stichwortverzeichnis),
+          <span class="guibutton">index this</span> (dies als Stichwort
+          aufnehmen), <span class="guibutton">terms</span> (Stichwörter)</dt>
+<dd class="listitem"><p class="para">Für das Stichwortverzeichnis eines Buchs, wenn der
+            Dokumenttyp Stichwörter hat, wie DocBook sie hat.
+            <span class="guibutton">index</span> zeigt und verbirgt das
+            Stichwortverzeichnis neben den Seiten, anstelle der
+            Struktur; <span class="guibutton">index this</span> legt ein
+            Stichwort bei dem Wort an, in dem die Schreibmarke steht;
+            <span class="guibutton">terms</span> zeigt die Stichwörter dort, wo
+            sie im Text stehen (<a class="xref" href="indexing.html">Kapitel 11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">help</span> (Hilfe)</dt>
+<dd class="listitem"><p class="para">Öffnet diese Bücher in einem eigenen Tab, bei dem Kapitel,
+            das von dem handelt, worin Sie gerade arbeiten (<a class="xref" href="start.html#start-help">Abschnitt 2.5</a>). Eine Anwendung, die ohne die Bücher
+            gebaut wurde, hat keinen solchen Eintrag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Leiste</dt>
+<dd class="listitem"><p class="para"><span id="start-window-indexterm-2" class="indexterm"></span>Zwei Reihen von Schaltflächen, die aus dem Dokumenttyp und
+            aus dem Dokument selbst entstehen. Die erste Reihe enthält,
+            was <em class="emphasis">in einer Textzeile</em> steht: einige
+            Symbole (fett, kursiv und dergleichen), eine Schaltfläche für
+            jedes Element, das das Dokument in seinem Text schon
+            verwendet, ein Feld für alle anderen Elemente und eine Liste
+            für Verweise. Die zweite Reihe enthält, was <em class="emphasis">mit
+            Absätzen und um sie herum</em> geschieht: Abschnitte,
+            Listen, Begriffe, Tabellen. <a class="xref" href="inline.html">Kapitel 4</a> und
+            <a class="xref" href="blocks.html">Kapitel 7</a> erklären sie.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Wort zum Zustand</dt>
+<dd class="listitem"><p class="para">Neben den Schaltflächen sagt die Seite in einem Wort oder
+            einer Zeile, was gerade geschehen ist:
+            <samp class="computeroutput">changed</samp> (geändert),
+            <samp class="computeroutput">saved manual.xml</samp>
+            (gespeichert) oder den Grund, warum ein Befehl nicht
+            ausgeführt wurde. Was sie sagt, bleibt stehen bis zu Ihrem
+            nächsten Tastendruck oder Klick.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Pfad</dt>
+<dd class="listitem"><p class="para">Eine Reihe von Elementnamen, vom Dokumentelement hinab
+            bis zu dem Element, in dem die Schreibmarke steht:
+            <samp class="computeroutput">book › chapter › section › para ›
+            emphasis</samp>. An ihrem Ende steht die
+            Schaltfläche <span class="guibutton">insert …</span> (einfügen …). Von
+            dieser Reihe handelt <a class="xref" href="elements.html">Kapitel 5</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Zeile unter der Leiste</dt>
+<dd class="listitem"><p class="para">Eine oder zwei Zeilen, die sagen, wie das Dokument
+            geöffnet wurde: sein Name und sein Stylesheet, die Zahl der
+            Seiten, wie lange das Lesen und das Setzen gedauert haben,
+            die Schriften, mit denen die Seiten gesetzt sind, in wie
+            viele Dateien es gespeichert wird, welche Kopie der
+            Ausstattung das Verzeichnis hat und welche Wörterbücher
+            gelesen wurden. Zum Beispiel:</p>
+<pre class="screen">
+manual.xml, set by docbook/dsssl/dazy.dsl: 42 pages; the directory
+read in 120 ms, the document opened and set in 610 ms; the fonts of
+this machine (Times New Roman, Arial, Courier New); saved into its 3
+files; handles: DocBook's; hints: the outfit's; the outfit for DocBook:
+version N of DATE in docbook/
+spelling: en (49568 words, 22 ms); 14 words of your own (dazy.words)</pre>
+<p class="para">Wenn in dieser Zeile <samp class="computeroutput">NOT SAVED IN
+            PLACE</samp> (nicht an Ort und Stelle gespeichert)
+            steht, lesen Sie <a class="xref" href="files.html#files-held">Abschnitt 10.2.1</a>, bevor Sie
+            etwas tippen, das Sie behalten wollen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Struktur</dt>
+<dd class="listitem"><p class="para">Ein Bedienfeld links mit dem Dokument als Baum. In einem
+            breiten Fenster wird es von Anfang an gezeigt, in einem
+            schmalen ist es verborgen; die Seite merkt sich, was Sie
+            gewählt haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Seiten</dt>
+<dd class="listitem"><p class="para">Das Dokument, Seite unter Seite, genau so, wie es
+            gedruckt wird. Hier klicken Sie, wählen aus und tippen.
+            Gezeichnet werden jeweils nur die Seiten in der Nähe der
+            Stelle, die Sie gerade ansehen; ein langes Buch lässt sich
+            deshalb scrollen wie ein kurzes. In einem Fenster, das
+            schmaler ist als eine Seite, werden die Seiten passend
+            verkleinert, höchstens jedoch auf sieben Zehntel ihrer
+            Größe.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Tastatur gehört dem Text von dem Augenblick an, in dem ein
+      Dokument gezeigt wird: Eine eben geladene Seite und ein eben
+      begonnenes Buch zeigen die Schreibmarke an ihrer ersten Stelle und
+      nehmen dort auf, was Sie tippen. Ein Klick auf eine Schaltfläche
+      nimmt dem Text die Tastatur nicht weg, und ebenso wenig ein Klick
+      auf eine graue Schaltfläche oder auf die Leiste neben ihren
+      Schaltflächen. Was Sie danach tippen, geht weiterhin an die
+      Schreibmarke.<span id="start-window-indexterm-3" class="indexterm"></span></p>
+</section>
+<section id="start-help" class="section">
+<h2 class="title"><span class="label">2.5. </span>Hilfe: diese Bücher in der Anwendung</h2>
+<p class="para"><span id="start-help-indexterm-1" class="indexterm"></span><span id="start-help-indexterm-2" class="indexterm"></span><span id="start-help-indexterm-3" class="indexterm"></span>Die Anwendung bringt die drei Bücher des
+      <cite class="citetitle">dazy-Buchs</cite> mit, als Seiten: die
+      <cite class="citetitle">Installation</cite>, dieses
+      <cite class="citetitle">Benutzerhandbuch</cite> und das
+      <cite class="citetitle">Entwicklerhandbuch</cite>. Sie kommen vom Programm
+      auf Ihrem Rechner, nicht aus dem Netz, und es sind die
+      Bücher des Release, das installiert ist.
+      <span class="guibutton">help</span> am Ende der ersten Reihe oder die Taste
+      <kbd class="keycap">F1</kbd> öffnet sie in einem eigenen Tab neben Ihrem
+      Dokument. Mit dem Dokument geschieht nichts, und die Tastatur
+      bleibt, wo sie war.</p>
+<p class="para">Wo sich die Bücher öffnen, hängt davon ab, wo Sie sind:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wo Sie sind</th>
+<th class="entry" scope="col">Die Seite, die sich öffnet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Die Tastatur ist im Stylesheet, der Zeiger ruht
+              darauf, oder sein Bedienfeld wird gezeigt</td>
+<td class="entry"><a class="xref" href="adapting.html#adapting-pages">Abschnitt 16.4</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Tastatur ist im Stichwortverzeichnis, der Zeiger
+              ruht darauf, oder sein Bedienfeld wird gezeigt</td>
+<td class="entry"><a class="xref" href="indexing.html">Kapitel 11</a></td>
+</tr>
+<tr class="row"><td class="entry">Der Zeiger ruht auf der Struktur</td>
+<td class="entry"><a class="xref" href="structure.html#structure-tree">Abschnitt 6.9</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Tastatur ist in der Leiste, mit der ein Text
+              gesucht wird</td>
+<td class="entry"><a class="xref" href="find-spell.html">Kapitel 9</a></td>
+</tr>
+<tr class="row"><td class="entry">Noch ist kein Dokument geöffnet: Die Seite zeigt
+              Verzeichnisse, Dokumente oder Stylesheets zur
+              Wahl</td>
+<td class="entry">dieses Kapitel</td>
+</tr>
+<tr class="row"><td class="entry">Überall sonst</td>
+<td class="entry">die erste Seite, die die drei Bücher mit ihren
+              Inhaltsverzeichnissen nennt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zuerst zählt, wo die Tastatur ist, dann der Zeiger, dann ein
+      Bedienfeld, das gezeigt wird. Die Struktur ist die Ausnahme unter
+      den Bedienfeldern: In einem breiten Fenster wird sie von Anfang an
+      gezeigt; dass sie gezeigt wird, besagt also nichts, und ein Klick auf
+      eine ihrer Zeilen lässt die Tastatur im Text. Ist die Tastatur im
+      Stylesheet, führt <kbd class="keycap">F1</kbd> zu den Seiten über das
+      Stylesheet, auch während daneben das Stichwortverzeichnis gezeigt
+      wird.</p>
+<p class="para">Jede Seite der Bücher hat an ihrem Kopf ein Feld, das die
+      Stichwortverzeichnisse und die Titel aller drei Bücher durchsucht
+      (<a class="xref" href="html.html#html-search">Abschnitt 17.6.1</a>); außerdem führt von jeder Seite ein
+      Weg zu den Seiten davor und dahinter und einer hinauf zur ersten
+      Seite.</p>
+<p class="para">Auf der Seite eines Programms, das ohne Verzeichnis gestartet
+      wurde – sie hat keine Reihe von Schaltflächen –, führt eine Zeile
+      <span class="guilabel">help</span> unter der Liste der Verzeichnisse zu
+      denselben Büchern, und ebenso <kbd class="keycap">F1</kbd>.</p>
+<p class="para">Die Anwendung eines Release sagt auch, wo es die Bücher als PDF
+      gibt: Die gemeinsame erste Seite und die erste Seite jedes Buchs
+      führen zu den Dateien, die an diesem Release hängen, die
+      deutschen Seiten zu den deutschen Büchern. Die Dateien werden aus
+      dem Netz geholt, wenn Sie dem Link folgen; installiert ist keine
+      von ihnen. Eine Anwendung, die Sie selbst gebaut haben, nennt kein
+      PDF.</p>
+<p class="para"><span id="start-help-indexterm-4" class="indexterm"></span>Die Bücher gibt es auf Englisch, und eine Anwendung kann sie auch
+      auf Deutsch haben. Die Anwendung öffnet sie dann in derjenigen
+      der beiden Sprachen, nach der Ihr Browser zuerst fragt: Steht unter
+      den Sprachen, nach denen der Browser fragen soll, Deutsch vor
+      Englisch, öffnen sich die deutschen Bücher, sonst die englischen. Eine Einstellung
+      dafür hat die Anwendung nicht. Jede Seite der Bücher nennt an
+      ihrem Kopf die andere Sprache, und dieser Link führt zur selben
+      Seite in der anderen Sprache; Sie können also auf jeder Seite
+      wechseln und weiterlesen, wo Sie waren. Eine Seite, die in den
+      Büchern einer der Sprachen fehlt, hat keinen solchen Link, und wenn
+      sich die Hilfe dort öffnen würde, öffnet sie die englische
+      Seite.</p>
+</section>
+<section id="start-documents" class="section">
+<h2 class="title"><span class="label">2.6. </span>Mehrere Dokumente in einem Verzeichnis</h2>
+<p class="para"><span id="start-documents-indexterm-1" class="indexterm"></span>Enthält das Verzeichnis mehr als ein Dokument (als eines
+      zählt eine XML-Datei, die mit einer Dokumenttypdeklaration beginnt),
+      erscheint der Name oben als Liste. Wählen Sie einen anderen Namen, und
+      dieses Dokument wird anstelle des aktuellen geöffnet, mit demselben
+      Stylesheet. Hat das aktuelle Dokument Änderungen, die nicht
+      gespeichert sind, fragt der Browser, bevor er Sie gehen
+      lässt.</p>
+<p class="para">Die Kapiteldateien eines Buchs erscheinen in dieser Liste
+      nicht: Sie haben keine eigene Dokumenttypdeklaration und sind Teile
+      des Buchs.</p>
+</section>
+<section id="start-switch" class="section">
+<h2 class="title"><span class="label">2.7. </span>Ein anderes Verzeichnis öffnen</h2>
+<p class="para"><span id="start-switch-indexterm-1" class="indexterm"></span>Wenn die Arbeit in einem Verzeichnis getan ist, wechseln Sie
+      zum nächsten, ohne das Programm zu beenden. Es gibt drei Wege, und
+      auf jedem wird das Verzeichnis von Ihnen gewählt, nie von der Seite:
+      Eine Webseite kann dem Programm keinen Pfad übergeben.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Schaltfläche mit dem Namen des Verzeichnisses</dt>
+<dd class="listitem"><p class="para"><span id="start-switch-indexterm-2" class="indexterm"></span>Klicken Sie darauf. Ein Bedienfeld öffnet sich mit der
+            Schaltfläche <span class="guibutton">open a directory …</span> (ein
+            Verzeichnis öffnen …) und, unter der Überschrift
+            <span class="guilabel">opened last</span> (zuletzt geöffnet), den
+            Verzeichnissen, in denen Sie gearbeitet haben, jedes mit
+            seinem Namen und seinem Pfad, das letzte zuerst. Klicken Sie
+            auf eines, um dorthin zu wechseln. Das Programm behält die
+            letzten zwanzig; ein Verzeichnis, das es nicht mehr gibt,
+            wird nicht gezeigt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">open a directory …</span></dt>
+<dd class="listitem"><p class="para">Das Programm zeigt den systemeigenen Dialog zur Wahl
+            eines Verzeichnisses: auf einem Mac und unter Windows immer,
+            unter Linux über <b class="command">zenity</b> oder
+            <b class="command">kdialog</b>, wenn eines von beiden installiert
+            ist und es einen Bildschirm gibt, auf dem der Dialog gezeigt
+            werden kann. Wählen Sie ein Verzeichnis, und die Seite
+            wechselt dorthin. Gibt es keinen Dialog, sagt die Seite
+            das und bittet Sie, das Terminal zu benutzen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Terminal</dt>
+<dd class="listitem"><p class="para">Tippen Sie <kbd class="userinput">dazy
+            <var class="replaceable">Verzeichnis</var></kbd> <span id="start-switch-indexterm-3" class="indexterm"></span>in einem
+            anderen Terminal, während das Programm läuft. Es wird kein
+            zweites Programm gestartet: Das neue übergibt das Verzeichnis
+            dem laufenden, gibt die Adresse dieses Verzeichnisses aus und
+            endet.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazy ~/texts/handbook</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/?d=...</samp></pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="start-switch-indexterm-4" class="indexterm"></span>Ein Verzeichnis, das auf einem dieser Wege geöffnet wurde, hat
+      eine eigene Adresse; der Teil hinter <code class="literal">?d=</code> ist ein
+      Schlüssel, den das Programm dem Verzeichnis gegeben hat. Die
+      Regel lautet: <em class="emphasis">ein Verzeichnis je Fenster</em>. Wenn
+      Sie zu einem anderen Verzeichnis wechseln, wird das Fenster, in dem
+      Sie sind, zum Fenster dieses Verzeichnisses. Wenn Sie beide
+      Verzeichnisse zugleich wollen, öffnen Sie den Eintrag der Liste so,
+      wie Ihr Browser jeden Link in einem neuen Tab oder Fenster öffnet
+      (zum Beispiel mit gedrückter Taste <kbd class="keycap">Strg</kbd> oder
+      <kbd class="keycap">Befehl</kbd>): Die beiden Fenster arbeiten dann
+      nebeneinander, und jedes speichert in sein eigenes
+      Verzeichnis.</p>
+<p class="para">Das gibt es noch nicht: das Streichen eines Verzeichnisses aus
+      der Liste der zuletzt geöffneten und einen eigenen Dialog des
+      Programms für ein Linux, das weder <b class="command">zenity</b> noch
+      <b class="command">kdialog</b> hat.</p>
+<section id="start-switch-unsaved" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>Änderungen, die nicht gespeichert sind</h3>
+<p class="para"><span id="start-switch-unsaved-indexterm-1" class="indexterm"></span>Hat das Dokument Änderungen, die nicht gespeichert sind, wenn
+        Sie ein anderes Verzeichnis verlangen, wird nichts weggeworfen.
+        In der Leiste erscheint eine Zeile:</p>
+<pre class="screen">
+what was changed here is not saved:  [save, then go]  [go without saving]  [stay]</pre>
+<p class="para"><span class="guibutton">save, then go</span> (speichern, dann gehen)
+        speichert und geht; schlägt das Speichern fehl, bleiben Sie.
+        <span class="guibutton">go without saving</span> (gehen, ohne zu
+        speichern) lässt die Dateien so, wie sie auf der Platte sind.
+        <span class="guibutton">stay</span> (bleiben) nimmt die Zeile weg.</p>
+</section>
+<section id="start-switch-none" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>Ohne Verzeichnis starten</h3>
+<p class="para"><b class="command">dazy</b>, ohne Verzeichnis gestartet, zeigt
+        dieselbe Auswahl als eigene Seite: <span class="guibutton">open a directory
+        …</span> und die zuletzt geöffneten Verzeichnisse. So
+        starten Sie das Programm einmal und lassen es laufen. Unter der
+        Liste führt eine Zeile <span class="guilabel">help</span> zu diesen
+        Büchern (<a class="xref" href="start.html#start-help">Abschnitt 2.5</a>).</p>
+</section>
+</section>
+<section id="start-settings" class="section">
+<h2 class="title"><span class="label">2.8. </span>Was ein Verzeichnis über sich selbst sagt</h2>
+<p class="para"><span id="start-settings-indexterm-1" class="indexterm"></span><span id="start-settings-indexterm-2" class="indexterm"></span>Was ein Verzeichnis braucht, um geöffnet zu werden, bewahrt es in
+      einer kleinen eigenen Datei auf,
+      <code class="filename">.dazy<span class="nb">/s</span>ettings.json</code>. Sie nennt bis zu drei
+      Dinge, jedes als Pfad vom Verzeichnis aus:</p>
+<pre class="programlisting">
+<code class="language-json">{
+  <span class="s">"document"</span>: <span class="s">"manual.xml"</span>,
+  <span class="s">"stylesheet"</span>: <span class="s">"house.dsl"</span>,
+  <span class="s">"declaration"</span>: <span class="s">"xml.dcl"</span>
+}</code></pre>
+<p class="para">Das Programm liest diese Datei jedes Mal, wenn das Verzeichnis
+      geöffnet wird, und schreibt sie, wenn Sie auf der Seite ein Stylesheet
+      wählen oder das behalten, das die Anwendung erzeugt hat (<a class="xref" href="stylesheet.html#stylesheet-kept">Abschnitt 21.1</a>). Da sie im Verzeichnis liegt, reist
+      sie mit ihm: Ein Kollege, der eine Kopie des Verzeichnisses öffnet,
+      wird nicht nach dem Stylesheet gefragt.</p>
+<p class="para">Das Dokument und das Stylesheet lassen sich noch nicht aus
+      einem Dokument heraus ändern. Um andere zu wählen, bearbeiten Sie
+      die Datei von Hand oder nennen Sie Dokument und Stylesheet, wenn
+      Sie das Programm starten.</p>
+<p class="para">Welches von mehreren Dokumenten zuletzt geöffnet war, steht
+      dort nicht. Das merkt sich Ihr Browser.</p>
+</section>
+<section id="start-leaving" class="section">
+<h2 class="title"><span class="label">2.9. </span>Verlassen</h2>
+<p class="para"><span id="start-leaving-indexterm-1" class="indexterm"></span>Speichern Sie mit <span class="guibutton">save</span> oder
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">S</kbd> (auf einem Mac
+      <kbd class="keycap">Befehl</kbd>+<kbd class="keycap">S</kbd>) und schließen Sie den
+      Tab des Browsers. Ist etwas nicht gespeichert, fragt der Browser,
+      ob Sie wirklich gehen wollen. Beenden Sie das Programm in seinem
+      Terminal, wenn Sie es nicht mehr brauchen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="intro.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Die Seite ist das Dokument</span></a><a rel="next" class="next" href="caret.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Schreibmarke, Tippen und Auswählen</span></a></nav>
+</footer>
+</body>
+</html>

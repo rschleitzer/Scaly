@@ -13,6 +13,7 @@
 <link rel="prev" href="adapting.html" title="Chapter 16. A Stylesheet of Your Own">
 <link rel="next" href="part-setup.html" title="Part III. Setting Up a Document Type">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/html.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 17. The Same Book in HTML</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="adapting.html" title="Chapter 16. A Stylesheet of Your Own"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/html.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="html" class="chapter">
@@ -56,11 +58,12 @@
 <li class="section"><a href="html.html#html-param"><span class="label">17.8. </span>The Parameters of HTML</a><ol>
 <li class="section"><a href="html.html#html-param-pages"><span class="label">17.8.1. </span>Pages</a></li>
 <li class="section"><a href="html.html#html-param-what-a-page-has-around-its-text"><span class="label">17.8.2. </span>What a Page Has Around Its Text</a></li>
-<li class="section"><a href="html.html#html-param-places-for-what-is-one-s-own"><span class="label">17.8.3. </span>Places for What Is One's Own</a></li>
-<li class="section"><a href="html.html#html-param-the-look"><span class="label">17.8.4. </span>The Look</a></li>
-<li class="section"><a href="html.html#html-param-the-index-and-the-search"><span class="label">17.8.5. </span>The Index and the Search</a></li>
-<li class="section"><a href="html.html#html-param-mathematics"><span class="label">17.8.6. </span>Mathematics</a></li>
-<li class="section"><a href="html.html#html-read"><span class="label">17.8.7. </span>What HTML Reads of the Other Parameters</a></li>
+<li class="section"><a href="html.html#html-param-the-same-pages-in-other-languages"><span class="label">17.8.3. </span>The Same Pages in Other Languages</a></li>
+<li class="section"><a href="html.html#html-param-places-for-what-is-one-s-own"><span class="label">17.8.4. </span>Places for What Is One's Own</a></li>
+<li class="section"><a href="html.html#html-param-the-look"><span class="label">17.8.5. </span>The Look</a></li>
+<li class="section"><a href="html.html#html-param-the-index-and-the-search"><span class="label">17.8.6. </span>The Index and the Search</a></li>
+<li class="section"><a href="html.html#html-param-mathematics"><span class="label">17.8.7. </span>Mathematics</a></li>
+<li class="section"><a href="html.html#html-read"><span class="label">17.8.8. </span>What HTML Reads of the Other Parameters</a></li>
 </ol>
 </li>
 <li class="section"><a href="html.html#html-not"><span class="label">17.9. </span>What Is Not There</a></li>
@@ -83,7 +86,7 @@
     figures, the labels, what a reference says, what stands on a title
     page and the order of the index are worked out by the same files
     for both, and the parameters that mean the same have the same names
-    (<a class="xref" href="html.html#html-read">Section 17.8.7</a>). A book that is set for print
+    (<a class="xref" href="html.html#html-read">Section 17.8.8</a>). A book that is set for print
     and made a site says <span class="quote">“Figure 3.2”</span> in both.</p>
 <p class="para">HTML is not edited. The page in the editor is the printed page,
     and the application has no button for a site: the pages of HTML are
@@ -453,6 +456,10 @@ $ dazzle -t sgml-html -V '(define %html-dir% "site")' -V '(define %html-ext%
 <li class="listitem"><p class="para">the way to the page before it, the one above it, and the
           next one;</p>
 </li>
+<li class="listitem"><p class="para">the switch to the same page in another language, where
+          the document is there in one
+          (<code class="code">%html<span class="nb">-a</span>lternates%</code>);</p>
+</li>
 <li class="listitem"><p class="para">under its heading, the contents of its own sections
           (<code class="code">%html<span class="nb">-p</span>age-<wbr>toc-<wbr>depth%</code>), which stand beside the
           text where the window is wide.</p>
@@ -491,6 +498,17 @@ tables-index-1.html: "Index – Tide Tables"
   it stands in: Tide Tables &#62; Index
   before it tables-chapter-2.html | above it index.html | behind it - | the
       first index.html | the index -</pre>
+<p class="para"><span id="html-around-indexterm-2" class="indexterm"></span>A book that is there in two languages has the same IDs in
+      both, so a page has the same name in both, and every page can
+      lead to itself in the other language. You say where the other
+      language lies: for each one what stands before the name of a page
+      there, and which pages are there, <code class="code">(list (list "de" "de<span class="nb">/"</span>
+      #t))</code> where all of them are. The switch stands behind the
+      way to the pages around the page and says the name the language
+      has in itself, <span class="quote">“Deutsch”</span> on an English page; a page
+      the other language has not has none. Which pages a document has
+      it says itself, in a run that writes nothing else
+      (<code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>).</p>
 </section>
 <section id="html-elements" class="section">
 <h2 class="title"><span class="label">17.4. </span>What an Element Becomes</h2>
@@ -1010,7 +1028,8 @@ at the foot of every page: &#60;p class="foot-text"&#62;Printed by the harbour
       own, which no element of the document gets: the head of a page is
       <code class="code">header<wbr>.page<span class="nb">-t</span>op</code>, the way to the pages around it
       <code class="code">nav.page-<wbr>steps</code>, the line of the pages it stands in
-      <code class="code">nav.trail</code>. The list of a procedure's steps is
+      <code class="code">nav.trail</code>, the switch between languages
+      <code class="code">nav.languages</code>. The list of a procedure's steps is
       <code class="code">ol.steps</code>. A style sheet written for version 9 of the
       outfit, where the way to the pages around was
       <code class="code">nav.steps</code>, says the new name.</p>
@@ -1127,7 +1146,7 @@ at the head of every page: true</pre>
       the file says of it, and the line that defines it, with its
       default. An example holds the list against the file:</p>
 <pre class="screen">
-html-param.dsl defines 35 parameters in 6 groups; the chapter lists 35 in 6
+html-param.dsl defines 37 parameters in 7 groups; the chapter lists 37 in 7
     sections
 defined and not in the chapter: none
 in the chapter and not defined: none
@@ -1360,8 +1379,68 @@ definitions the chapter does not print as the file has them: none</pre>
 </dl>
 </div>
 </section>
+<section id="html-param-the-same-pages-in-other-languages" class="section">
+<h3 class="title"><span class="label">17.8.3. </span>The Same Pages in Other Languages</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-a</span>lternates%</code><span id="html-param-the-same-pages-in-other-languages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The same document in other languages, for the switch
+            from every page to the same page in each of them: a
+            list with an entry for each such language, which
+            says three things --</p>
+<p class="para">(define <code class="code">%html<span class="nb">-a</span>lternates%</code> (list (list
+            "de" "de/" <code class="code">#t</code>)))</p>
+<p class="para">-- the language, as a page says one ("de", "pt-BR");
+            what stands before the file of a page there, said
+            from the directory of THESE pages and ending in a
+            slash ("de/", "../", an address on a server); and
+            the pages that are there: <code class="code">#t</code> where
+            every page of this document is there too, else a
+            list of the files of those that are, each as it is
+            named from the directory of the pages ("index.html",
+            "moon.html", "tides/moon.html" for a page in the
+            directory of a book). The two documents have the
+            same IDs, so a page has the same name in both; a
+            page the other language has not has no switch to it,
+            and a document says which pages it has with
+            <code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>. A fourth thing where
+            the pages there have another
+            <code class="code">%html<span class="nb">-n</span>ame-<wbr>suffix%</code> than these – the
+            same book in two languages in ONE directory: (list
+            "de" "" <code class="code">#t</code> ".de"). The switch stands at
+            the head of the page, behind the way to the pages
+            around it, and says the name the language has in
+            itself ("Deutsch": the word "language-name" of its
+            words, the language as it is written here where the
+            stylesheets have none); the head of the page names
+            the same address as a link of the kind alternate.
+            '(): no page has a switch, and no page says anything
+            of another language.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-alternates% '())</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code><span id="html-param-the-same-pages-in-other-languages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is nothing written but the list of the pages the
+            document has – the name of the file it is written
+            into, in <code class="code">%html<span class="nb">-d</span>ir%</code>: the file of every
+            page as it is named from the directory of the pages,
+            a line each, in the order a reader goes through
+            them? It is what <code class="code">%html<span class="nb">-a</span>lternates%</code> of
+            the same document in another language names, made by
+            a run before that of the pages. <code class="code">#f</code>: the
+            pages are written.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-pages-list% <span class="n">#f</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
 <section id="html-param-places-for-what-is-one-s-own" class="section">
-<h3 class="title"><span class="label">17.8.3. </span>Places for What Is One's Own</h3>
+<h3 class="title"><span class="label">17.8.4. </span>Places for What Is One's Own</h3>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1418,7 +1497,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 </section>
 <section id="html-param-the-look" class="section">
-<h3 class="title"><span class="label">17.8.4. </span>The Look</h3>
+<h3 class="title"><span class="label">17.8.5. </span>The Look</h3>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1473,7 +1552,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 </section>
 <section id="html-param-the-index-and-the-search" class="section">
-<h3 class="title"><span class="label">17.8.5. </span>The Index and the Search</h3>
+<h3 class="title"><span class="label">17.8.6. </span>The Index and the Search</h3>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1571,7 +1650,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 </section>
 <section id="html-param-mathematics" class="section">
-<h3 class="title"><span class="label">17.8.6. </span>Mathematics</h3>
+<h3 class="title"><span class="label">17.8.7. </span>Mathematics</h3>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -1587,7 +1666,7 @@ definitions the chapter does not print as the file has them: none</pre>
 </div>
 </section>
 <section id="html-read" class="section">
-<h3 class="title"><span class="label">17.8.7. </span>What HTML Reads of the Other Parameters</h3>
+<h3 class="title"><span class="label">17.8.8. </span>What HTML Reads of the Other Parameters</h3>
 <p class="para"><span id="html-read-indexterm-1" class="indexterm"></span>Of <code class="filename">param.dsl</code> (<a class="xref" href="parameters.html#parameters-list">Section 15.3</a>) HTML reads what means the same
         there:</p>
 <div class="itemizedlist">

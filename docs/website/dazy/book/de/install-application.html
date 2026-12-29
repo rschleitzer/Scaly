@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Die Anwendung installieren – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Kapitel 1. Was es zu installieren gibt">
+<link rel="next" href="install-working.html" title="Kapitel 3. Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-application.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 2. Die Anwendung installieren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html" title="Kapitel 1. Was es zu installieren gibt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-working.html" title="Kapitel 3. Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-application.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-application" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Die Anwendung installieren</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-application.html#program-install"><span class="label">2.1. </span>Die Zeile, die installiert</a></li>
+<li class="section"><a href="install-application.html#program-install-systems"><span class="label">2.2. </span>Die Systeme, für die es ein Archiv gibt</a></li>
+<li class="section"><a href="install-application.html#program-install-does"><span class="label">2.3. </span>Was das Skript tut</a></li>
+<li class="section"><a href="install-application.html#program-install-hand"><span class="label">2.4. </span>Von Hand, und nicht signiert</a></li>
+<li class="section"><a href="install-application.html#program-install-run"><span class="label">2.5. </span>Was für dieses Buch gelaufen ist, und was nicht</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-application-indexterm-1" class="indexterm"></span>Die Anwendung ist eine Seite und ein kleines Programm, das sie
+    ausliefert und für sie auf die Verzeichnisse zugreift, die Sie öffnen.
+    Sie wird fertig gebaut ausgeliefert: An einem Release des Repositorys
+    hängt für jedes System ein Archiv, und ein Skript installiert das
+    Archiv für Ihren Rechner. Dieses Kapitel nennt die Zeile, die
+    installiert, und die Systeme, für die es ein Archiv gibt, und
+    sagt, was das Skript Schritt für Schritt tut, wie es ohne das Skript
+    geht und was es bedeutet, dass die Programme nicht signiert sind.</p>
+<section id="program-install" class="section">
+<h2 class="title"><span class="label">2.1. </span>Die Zeile, die installiert</h2>
+<p class="para">Unter macOS und Linux, in einem Terminal:</p>
+<pre class="screen">
+<kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</kbd></pre>
+<p class="para">Unter Windows, in der PowerShell:</p>
+<pre class="screen">
+<kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</kbd></pre>
+<p class="para">Keine der beiden Zeilen braucht die Rechte eines Administrators,
+      und nichts wird gebaut. Jede ist eine einzige Zeile: Ist eine Zeile
+      eines Listings länger, als eine Seite dieses Buchs breit ist, steht
+      das Zeichen ¬ dort, wo sie umbrochen wurde, und sie wird in der
+      nächsten Zeile fortgesetzt, weiter eingerückt; getippt wird dort
+      weder das Zeichen noch ein Zeilenende.</p>
+<p class="para">Wenn das Skript fertig ist, rufen Sie das Programm mit dem
+      Befehl <b class="command">dazy</b> auf, der in
+      <code class="filename">.dazy<span class="nb">/b</span>in</code> Ihres Benutzerverzeichnisses liegt,
+      und <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd> meldet, welches Release
+      es ist. <a class="xref" href="install-working.html">Kapitel 3</a>
+      führt von dort weiter, zu einem ersten Verzeichnis und einem ersten
+      Buch.</p>
+</section>
+<section id="program-install-systems" class="section">
+<h2 class="title"><span class="label">2.2. </span>Die Systeme, für die es ein Archiv gibt</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">Im Namen des Archivs</th>
+<th class="entry" scope="col">Es läuft unter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS auf Apple-Chips, auf Intel</td>
+<td class="entry"><code class="literal">darwin-<wbr>arm64</code>, <code class="literal">darwin-<wbr>x86_64</code></td>
+<td class="entry">macOS 13 und neuer</td>
+</tr>
+<tr class="row"><td class="entry">Linux auf x86-64, auf arm64</td>
+<td class="entry"><code class="literal">linux-<wbr>x86_64</code>, <code class="literal">linux-<wbr>aarch64</code></td>
+<td class="entry">ein System mit glibc 2.34 oder neuer: RHEL 9, Debian 12, Ubuntu 22.04 und was danach kam</td>
+</tr>
+<tr class="row"><td class="entry">Windows auf x64</td>
+<td class="entry"><code class="literal">windows-<wbr>x86_64</code></td>
+<td class="entry">Windows 10 und neuer</td>
+</tr>
+<tr class="row"><td class="entry">Windows auf arm64</td>
+<td class="entry"><code class="literal">windows-<wbr>arm64</code></td>
+<td class="entry">Windows 11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="program-install-systems-indexterm-1" class="indexterm"></span>Ein Archiv heißt
+      <code class="filename">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr><var class="replaceable">System</var><wbr>.tar.gz</code>
+      (<code class="filename">.zip</code> für Windows), nach dem Datum und dem
+      Commit des Release; neben dem Archiv liegt eine Datei gleichen
+      Namens, die auf <code class="filename">.sha256</code> endet. Ein Release kann ohne
+      das Archiv für eines dieser Systeme erscheinen und es später
+      bekommen (<a class="xref" href="install-keeping.html#program-install-lacking">Abschnitt 4.2</a>). Auf jedem anderen
+      System wird das Programm aus seinen Quellen gebaut (<a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+<section id="program-install-does" class="section">
+<h2 class="title"><span class="label">2.3. </span>Was das Skript tut</h2>
+<p class="para"><span id="program-install-does-indexterm-1" class="indexterm"></span>Das Skript geht in dieser Reihenfolge vor und bricht beim ersten
+      Schritt ab, der misslingt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es stellt fest, welches System und welchen Rechner es vor
+          sich hat und welches Release das neueste ist.</p>
+</li>
+<li class="listitem"><p class="para">Es holt das Archiv für das System und die Prüfsumme des
+          Archivs und vergleicht beide. Stimmt die Prüfsumme nicht oder
+          hat das Archiv keine, wird es nicht installiert.</p>
+</li>
+<li class="listitem"><p class="para">Es packt das Archiv neben der Stelle aus, an die es kommen
+          soll, und startet das Programm darin einmal, um zu sehen, ob
+          es auf diesem Rechner läuft.</p>
+</li>
+<li class="listitem"><p class="para">Erst dann legt es das Ausgepackte an die Stelle dessen, was
+          vorher installiert war, und schreibt den Befehl.</p>
+</li>
+</ol>
+</div>
+<p class="para">Alles liegt unter einem einzigen Verzeichnis,
+      <code class="filename">.dazy</code> in Ihrem Benutzerverzeichnis (unter
+      Windows <code class="filename">%USERPROFILE%\.dazy</code>): in
+      <code class="filename">app</code> das ausgepackte Archiv, also das
+      Programm <b class="command">dazy<span class="nb">-s</span>erve</b>, die Seite mit der
+      Satzmaschine, die Ausstattung für DocBook und diese drei Bücher als
+      Seiten, die man in einem Browser liest
+      (<code class="filename">page<span class="nb">/h</span>elp/</code>), die Lizenzen und eine Datei
+      <code class="filename">VERSION</code>; in <code class="filename">bin</code> der Befehl
+      <b class="command">dazy</b> (<code class="filename">dazy.cmd</code>). Sonst wird
+      nichts geschrieben. Das Skript nennt die Zeile, die
+      <b class="command">dazy</b> in den <code class="code">PATH</code> aufnimmt, trägt
+      sie aber in keine Ihrer Dateien ein.</p>
+<p class="para">Hier läuft das Skript für macOS und Linux auf dem Rechner, auf
+      dem dieses Buch entstanden ist, ohne Netz: Als Benutzerverzeichnis
+      dient ihm ein eigenes Verzeichnis des Beispiels
+      (<code class="filename">home</code>), und was es installiert, ist ein
+      Stellvertreter für ein Release – die Anwendung, wie sie für dieses
+      Buch gebaut wurde, gepackt und benannt wie ein Archiv, mit ihrer
+      Prüfsumme:</p>
+<pre class="screen">
+$ sh install.sh
+
+dazy-install: done: dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)
+  installed in ~/.dazy (the licences and VERSION lie in ~/.dazy/app)
+
+  Begin:      mkdir mybook &#38;&#38; ~/.dazy/bin/dazy mybook
+              open the address it says in a browser, and there: "begin a book
+                  here"
+  On PATH:    export PATH="home/.dazy/bin:$PATH"      (a line for your shell's
+      profile; then: dazy mybook)
+  Again:      this script, to take a newer release
+  Uninstall:  curl -fsSL
+      https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh
+      -s -- uninstall
+-- in home/.dazy, two levels deep:
+    app
+    app/VERSION
+    app/dazy-serve
+    app/page
+    bin
+    bin/dazy
+$ home/.dazy/bin/dazy --version
+dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
+<p class="para">Ein Archiv eines Release hat in <code class="filename">app</code> auch
+      die Lizenzen, und seine <code class="filename">VERSION</code> nennt das Datum
+      und den Commit des Release; <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd>
+      gibt die erste Zeile dieser Datei aus.</p>
+<p class="para"><span id="program-install-does-indexterm-2" class="indexterm"></span>Drei Umgebungsvariablen ändern, was das Skript tut.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">DAZY_PREFIX</code></dt>
+<dd class="listitem"><p class="para">Das Verzeichnis, in das installiert wird, anstelle von
+            <code class="filename">.dazy</code> in Ihrem
+            Benutzerverzeichnis.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="program-install-does-indexterm-3" class="indexterm"></span><code class="code">DAZY_VERSION</code></dt>
+<dd class="listitem"><p class="para">Der Name des Release, das genommen wird; ohne die
+            Variable ist es das neueste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">DAZY_INSTALL_BASE</code></dt>
+<dd class="listitem"><p class="para">Wo die Archive und ihre Prüfsummen liegen, anstelle der
+            Releases des Repositorys: ein Verzeichnis des Rechners oder
+            eine Adresse, unter der sie nebeneinander liegen. So wird ein
+            Release auf einem Rechner ohne Verbindung nach außen
+            installiert, und so laufen die Beispiele hier.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="program-install-hand" class="section">
+<h2 class="title"><span class="label">2.4. </span>Von Hand, und nicht signiert</h2>
+<p class="para"><span id="program-install-hand-indexterm-1" class="indexterm"></span>Die Archive lassen sich auch ohne das Skript holen, von den
+      Releases des Repositorys
+      (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazy/<wbr>releases</code>).
+      Vergleichen Sie das Archiv mit seiner <code class="filename">.sha256</code>,
+      packen Sie es irgendwo aus und starten Sie dort, wo Sie es
+      ausgepackt haben,
+      <kbd class="userinput">dazy <var class="replaceable">Verzeichnis</var></kbd>
+      (unter Windows <code class="filename">dazy.cmd</code>).</p>
+<p class="para">Die Programme sind nicht signiert. Kein Zertifikat von Apple
+      oder von Microsoft sagt, wer sie gebaut hat; die Prüfsumme sagt nur,
+      dass ein Archiv dasjenige ist, das der Release-Workflow des
+      Repositorys veröffentlicht hat. In der Praxis heißt das: Haben die
+      Skripte das Programm installiert, so startet es; denn was
+      <b class="command">curl</b> und die PowerShell holen, bekommt keine
+      Kennzeichnung, dass es aus dem Web stammt. Ein Archiv, das mit einem
+      Browser geholt wurde, trägt diese Kennzeichnung. macOS weigert sich
+      dann, das Programm darin zu starten, bis die Kennzeichnung entfernt
+      ist
+      (<kbd class="userinput">xattr <span class="nb">-d</span>r com.apple<wbr>.quarantine <var class="replaceable">das ausgepackte Verzeichnis</var></kbd>),
+      und Windows zeigt vor dem ersten Start eine Warnung, nach der Sie
+      fortfahren können; oder Sie entfernen die Kennzeichnung mit
+      <b class="command">Unblock<span class="nb">-F</span>ile</b> vom Archiv, bevor Sie es auspacken.
+      Ein Virenscanner kann ein Programm zurückhalten, das er noch nie
+      gesehen hat. Wer einem anderswo gebauten Programm lieber nicht
+      trauen möchte, baut es selbst (<a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+<section id="program-install-run" class="section">
+<h2 class="title"><span class="label">2.5. </span>Was für dieses Buch gelaufen ist, und was nicht</h2>
+<p class="para"><span id="program-install-run-indexterm-1" class="indexterm"></span>Die Beispiele dieses Buchs, hier und in <a class="xref" href="install-keeping.html">Kapitel 4</a>, haben das Skript für macOS und Linux
+      mit einem Archiv als Stellvertreter ausgeführt, auf einem einzigen
+      Rechner. Dass jedes Archiv eines Release sich auf seinem
+      System installieren lässt und dort funktioniert, zeigt dieses Buch
+      nicht; das sichert der Workflow des Repositorys, der ein Release
+      herstellt (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>,
+      <a class="xref" href="dev-release.html">Kapitel 24, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>): Sechs Rechner, die nichts gebaut
+      haben, einer für jedes System, installieren das Gebaute mit
+      <code class="filename">install.sh</code> oder
+      <code class="filename">install.ps1</code> und führen unter node
+      <code class="filename">tests/<wbr>fresh.mjs</code> aus. Dieser Test geht vom
+      installierten Befehl aus: Er beginnt in einem leeren Verzeichnis ein
+      Buch, tippt einen Satz hinein, speichert ihn und schreibt das PDF
+      des Buchs. Ein Archiv hängt erst dann an einem Release, wenn der
+      Rechner für sein System das auf diese Weise nachgewiesen hat. Das
+      Skript für Windows ist für dieses Buch nicht gelaufen. Und
+      unter Windows und Linux ist das Programm selbst neu: Es wird
+      dort von diesem Workflow gebaut und erprobt, war aber noch
+      nicht im täglichen Gebrauch wie unter macOS.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Was es zu installieren gibt</span></a><a rel="next" class="next" href="install-working.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet</span></a></nav>
+</footer>
+</body>
+</html>

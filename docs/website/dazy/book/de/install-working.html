@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-application.html" title="Kapitel 2. Die Anwendung installieren">
+<link rel="next" href="install-keeping.html" title="Kapitel 4. Ein neueres Release, und dazy wieder entfernen">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-working.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 3. Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-application.html" title="Kapitel 2. Die Anwendung installieren"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-keeping.html" title="Kapitel 4. Ein neueres Release, und dazy wieder entfernen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-working.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-working" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-working.html#install-first"><span class="label">3.1. </span>Der Befehl, und ein erstes Buch</a></li>
+<li class="section"><a href="install-working.html#install-kept"><span class="label">3.2. </span>Was das Programm für Sie aufbewahrt</a></li>
+<li class="section"><a href="install-working.html#install-settings"><span class="label">3.3. </span>Ihre eigenen Einstellungen</a></li>
+<li class="section"><a href="install-working.html#install-dictionaries"><span class="label">3.4. </span>Wörterbücher</a></li>
+<li class="section"><a href="install-working.html#install-hyphenation"><span class="label">3.5. </span>Trennmuster</a></li>
+<li class="section"><a href="install-working.html#install-fonts"><span class="label">3.6. </span>Schriften</a></li>
+<li class="section"><a href="install-working.html#install-systems"><span class="label">3.7. </span>Worin sich die Systeme unterscheiden</a></li>
+</ol>
+</nav>
+<p class="para">Was das Skript installiert hat, ist vollständig: das Programm, die
+    Seite, die Satzmaschine, die Ausstattung für DocBook. Dieses Kapitel
+    führt von dort zu einem ersten Buch und sagt dann, was die Anwendung
+    auf Ihrem Rechner sucht und nicht mitbringt: Ihre eigenen
+    Einstellungen, Wörterbücher, Trennmuster und Schriften. Für ein erstes
+    Buch wird nichts davon gebraucht. Jedes wird hier einmal genannt,
+    zusammen mit dem Ort, an dem es gesucht wird; das
+    <cite class="citetitle">Benutzerhandbuch</cite> sagt, was der Editor damit
+    tut.</p>
+<section id="install-first" class="section">
+<h2 class="title"><span class="label">3.1. </span>Der Befehl, und ein erstes Buch</h2>
+<p class="para"><span id="install-first-indexterm-1" class="indexterm"></span><span id="install-first-indexterm-2" class="indexterm"></span>Das Skript hat den Befehl <b class="command">dazy</b> in
+      <code class="filename">.dazy<span class="nb">/b</span>in</code> Ihres Benutzerverzeichnisses
+      geschrieben und keine Ihrer Dateien geändert. Damit die Shell ihn
+      findet, kommt dieses Verzeichnis in den <code class="code">PATH</code>. Unter
+      macOS und Linux geschieht das mit einer Zeile im Profil Ihrer
+      Shell; das Skript nennt sie mit ausgeschriebenem Pfad:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">export</span> PATH=<span class="s">"$HOME/.dazy/bin:$PATH"</span></code></pre>
+<p class="para">Unter Windows nennt das Skript eine Zeile für die PowerShell,
+      die <code class="filename">%USERPROFILE%\.dazy\bin</code> in den
+      <code class="code">Path</code> Ihres Benutzerkontos aufnimmt; wirksam wird das
+      in neuen Terminals. Fehlt der Eintrag, wird der Befehl mit seinem
+      Pfad aufgerufen, <code class="filename">~<span class="nb">/.</span>dazy<span class="nb">/b</span>in<span class="nb">/d</span>azy</code> oder
+      <code class="filename">%USERPROFILE%\.dazy\bin\dazy.cmd</code>. In diesen
+      Büchern steht dafür <b class="command">dazy</b>.</p>
+<p class="para"><span id="install-first-indexterm-3" class="indexterm"></span>Von dort bis zum ersten Satz eines Buchs sind es zwei Zeilen
+      und ein Klick:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir mybook</kbd>
+$ <kbd class="userinput">dazy mybook</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
+<p class="para">Das Programm gibt eine Adresse dieses Rechners aus und läuft
+      weiter; die Zahl hinter dem Doppelpunkt ist ein freier Port, den das
+      System gewählt hat. Öffnen Sie die Adresse in einem Browser. Die
+      Seite findet das Verzeichnis leer vor und bietet
+      <span class="guibutton">begin a book here</span> (hier ein Buch beginnen)
+      an. Die Schaltfläche legt eine Kopie der Ausstattung für DocBook als
+      <code class="filename">docbook/</code> in das Verzeichnis und erzeugt daneben
+      <code class="filename">book.xml</code>: ein Buch aus einem Kapitel mit
+      einem Absatz, gesetzt und zum Hineintippen bereit.
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">S</kbd> speichert es (auf einem Mac
+      <kbd class="keycap">Befehl</kbd>+<kbd class="keycap">S</kbd>), und die Schaltfläche
+      <span class="guibutton">PDF</span> schreibt <code class="filename">book.pdf</code>
+      daneben. <a class="xref" href="outfit.html#outfit-copy-application">Abschnitt 13.2.2, „In der Anwendung“ im Buch <cite>Benutzerhandbuch</cite></a> zeigt ein solches
+      erstes Buch Tastendruck für Tastendruck, und <a class="xref" href="start.html">Kapitel 2, „Die Anwendung starten“ im Buch <cite>Benutzerhandbuch</cite></a> geht alles durch, was das Fenster zeigt.</p>
+<p class="para"><span id="install-first-indexterm-4" class="indexterm"></span><span id="install-first-indexterm-5" class="indexterm"></span>Diese Bücher sind mit installiert. Die Taste
+      <kbd class="keycap">F1</kbd> oder <span class="guibutton">help</span> (Hilfe) in der
+      ersten Reihe der Seite öffnet sie in einem eigenen Tab; ausgeliefert
+      werden sie vom Programm auf Ihrem Rechner, ohne Netz (<a class="xref" href="start.html#start-help">Abschnitt 2.5, „Hilfe: diese Bücher in der Anwendung“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      Die erste Seite der Bücher führt zu den PDFs des Release, das
+      installiert ist.</p>
+<p class="para">Das Programm bleibt im Terminal, bis es dort beendet wird
+      (<kbd class="keycap">Strg</kbd>+<kbd class="keycap">C</kbd>), und die Seite
+      funktioniert nur, solange es läuft. Es lauscht nur auf diesem
+      Rechner und antwortet keinem anderen; <a class="xref" href="program.html#program-safety">Abschnitt C.4, „Was es beantwortet und worauf es zugreift“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, was es beantwortet und worauf es
+      zugreift. Ohne Verzeichnis gestartet,
+      zeigt <b class="command">dazy</b> die zuletzt geöffneten Verzeichnisse
+      (<a class="xref" href="start.html#start-switch-none">Abschnitt 2.7.2, „Ohne Verzeichnis starten“ im Buch <cite>Benutzerhandbuch</cite></a>), und die Argumente und
+      Optionen des Befehls sind in <a class="xref" href="program.html#program-arguments">Abschnitt C.1, „Argumente und Optionen“ im Buch <cite>Benutzerhandbuch</cite></a>
+      aufgeführt.</p>
+<p class="para">In ein Verzeichnis, das schon ein Dokument enthält, muss nichts
+      installiert werden als das, was das Dokument selbst nennt: sein
+      Dokumenttyp und, falls es eines hat, ein Stylesheet. <a class="xref" href="start.html#start-directory">Abschnitt 2.1, „Ein Verzeichnis zum Arbeiten“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, was in einem Verzeichnis liegen
+      muss, und <a class="xref" href="outfit.html#outfit-copy">Abschnitt 13.2, „Wie ein Verzeichnis zu seiner Kopie kommt“ im Buch <cite>Benutzerhandbuch</cite></a>, wie ein Verzeichnis mit
+      einem DocBook-Dokument zu seiner Kopie der Ausstattung kommt.</p>
+</section>
+<section id="install-kept" class="section">
+<h2 class="title"><span class="label">3.2. </span>Was das Programm für Sie aufbewahrt</h2>
+<p class="para"><span id="install-kept-indexterm-1" class="indexterm"></span><span id="install-kept-indexterm-2" class="indexterm"></span>Außerhalb der Verzeichnisse, die Sie öffnen, schreibt das
+      Programm an eine einzige Stelle: in Ihr Konfigurationsverzeichnis.
+      Das ist <code class="filename">dazy</code> unter
+      <code class="envar">XDG_CONFIG_HOME</code>, wenn diese Variable gesetzt ist;
+      sonst, unter Windows, <code class="filename">%APPDATA%\dazy</code>; sonst,
+      unter macOS und Linux, <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code>. Es wird
+      angelegt, sobald das Programm zum ersten Mal etwas aufzubewahren
+      hat. Hier wird das Programm einmal mit einem neuen Verzeichnis
+      gestartet und wieder beendet. Das Benutzerverzeichnis ist dabei ein
+      eigenes des Beispiels (<code class="filename">home</code>), und
+      <code class="filename"><span class="nb">/s</span>omewhere</code> steht anstelle des Verzeichnisses,
+      in dem das Beispiel lief:</p>
+<pre class="screen">
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- in home/.config/dazy:
+    directories
+    instance
+-- instance can be read by: you alone
+-- directories:
+    /somewhere/mybook</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">directories</code></dt>
+<dd class="listitem"><p class="para"><span id="install-kept-indexterm-3" class="indexterm"></span>Die zuletzt geöffneten Verzeichnisse, ein Pfad je Zeile,
+            das zuletzt geöffnete zuerst, höchstens zwanzig. Die Seite
+            bietet sie an, wenn Sie zu einem anderen Verzeichnis
+            wechseln (<a class="xref" href="start.html#start-switch">Abschnitt 2.7, „Ein anderes Verzeichnis öffnen“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">instance</code></dt>
+<dd class="listitem"><p class="para">Wo das laufende Programm lauscht, und ein Geheimnis, an
+            dem es ein später von Ihnen gestartetes
+            <b class="command">dazy</b> erkennt: So übergibt ein
+            zweiter Start sein Verzeichnis dem Programm, das schon läuft (<a class="xref" href="program.html#program-running">Abschnitt C.1.1, „Wenn schon ein Programm läuft“ im Buch <cite>Benutzerhandbuch</cite></a>). Nur Sie können die Datei
+            lesen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">settings.json</code></dt>
+<dd class="listitem"><p class="para">Ihre eigenen Einstellungen. Das Programm liest die Datei
+            und schreibt sie nie; es gibt sie nur, wenn Sie sie
+            geschrieben haben (<a class="xref" href="install-working.html#install-settings">Abschnitt 3.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was ein Verzeichnis über sich selbst sagt, liegt in ihm
+      selbst, nicht im Konfigurationsverzeichnis: mit welchem
+      Dokument und welchem Stylesheet es geöffnet wird
+      (<code class="filename">.dazy<span class="nb">/s</span>ettings.json</code> darin) und die Wörter,
+      die Sie für richtig erklärt haben (<code class="filename">dazy.words</code>).
+      <a class="xref" href="program.html#program-files">Abschnitt C.2, „Die Dateien, die es liest und aufbewahrt“ im Buch <cite>Benutzerhandbuch</cite></a> führt jede Datei auf, die das
+      Programm liest und aufbewahrt. Und was sich die Seite von einem
+      Verzeichnis merkt – das zuletzt geöffnete Dokument und welche
+      Bedienfelder gezeigt werden –, merkt sich der Browser unter der
+      Adresse der Seite.</p>
+</section>
+<section id="install-settings" class="section">
+<h2 class="title"><span class="label">3.3. </span>Ihre eigenen Einstellungen</h2>
+<p class="para"><span id="install-settings-indexterm-1" class="indexterm"></span><span id="install-settings-indexterm-2" class="indexterm"></span>Wörterbücher und Trennmuster gehören zum Rechner, nicht zu
+      einem Verzeichnis, das Sie öffnen. Sie lassen sich bei jedem Start
+      nennen, mit einer Option, oder einmal, in der Datei
+      <code class="filename">settings.json</code> Ihres
+      Konfigurationsverzeichnisses:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"dictionaries"</code></dt>
+<dd class="listitem"><p class="para">Eine Sprache und dazu der Pfad eines Wörterbuchs ohne
+            seine beiden Endungen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"hyphenation"</code></dt>
+<dd class="listitem"><p class="para">Die Verzeichnisse mit Trennmustern, als Liste; oder ein
+            einzelner Pfad.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was eine Option beim Start nennt, geht dem vor, was die
+      Einstellungen nennen. Hier schreibt das Beispiel ein Wörterbuch mit
+      drei Wörtern und eine Datei mit einem Trennmuster, nennt beide in
+      den Einstellungen und fragt das Programm, was es dann für die Seite
+      bereithält; danach startet das Beispiel das Programm noch einmal,
+      mit einem zweiten Wörterbuch, das mit einer Option genannt
+      wird:</p>
+<pre class="screen">
+$ cat home/.config/dazy/settings.json
+{
+  "dictionaries": {
+    "en": "/somewhere/words/en_XX"
+  },
+  "hyphenation": ["/somewhere/patterns"]
+}
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- the languages it has a dictionary for: en
+-- the pattern files it hands to the page: hyph-en.pat.txt
+$ dazy --dictionary de=/somewhere/more/de_XX mybook
+dazy: http://127.0.0.1:PORT/
+-- the languages it has a dictionary for: de en</pre>
+<p class="para">Die Datei wird gelesen, wenn das Programm startet. Nach einer
+      Änderung an ihr beenden Sie das Programm und starten es neu.</p>
+</section>
+<section id="install-dictionaries" class="section">
+<h2 class="title"><span class="label">3.4. </span>Wörterbücher</h2>
+<p class="para"><span id="install-dictionaries-indexterm-1" class="indexterm"></span><span id="install-dictionaries-indexterm-2" class="indexterm"></span>dazy bringt kein Wörterbuch mit: Die freien Wörterbücher
+      haben eigene Lizenzen, und Sie verwenden die, die Sie haben oder
+      für Ihren Rechner holen. Der Editor liest die Wörterbücher von
+      Hunspell, je Sprache zwei Dateien gleichen Namens:
+      <code class="filename">en_US.aff</code>, die Regeln, und
+      <code class="filename">en_US.dic</code>, die Wörter. Viele Systeme haben sie
+      schon oder haben ein Paket dafür, oft unter
+      <code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>hunspell</code>; die freien Büropakete
+      verwenden dieselben Dateien, und ihre Projekte stellen sie
+      bereit.</p>
+<p class="para">Nennen Sie ein Wörterbuch mit seiner Sprache und seinem Pfad
+      ohne die Endungen, für einen einzelnen Start</p>
+<pre class="screen">
+<kbd class="userinput">dazy --dictionary en=/usr/share/hunspell/en_US --dictionary de=/usr/share/hunspell/de_DE mybook</kbd></pre>
+<p class="para">oder für jeden Start, in Ihren Einstellungen (<a class="xref" href="install-working.html#install-settings">Abschnitt 3.3</a>). Das zuerst genannte ist das
+      Wörterbuch für Text, der keine Sprache angibt. Die Dateien werden
+      dort gelesen, wo sie liegen, und nie geschrieben. Die Zeile
+      unter der Leiste der Seite sagt, welche gelesen wurden und wie
+      viele Wörter jedes hat. Ohne Wörterbuch wird nichts geprüft und
+      nichts markiert. In <a class="xref" href="find-spell.html#spell">Abschnitt 9.3, „Rechtschreibung“ im Buch <cite>Benutzerhandbuch</cite></a> geht es um die
+      Rechtschreibung selbst.</p>
+</section>
+<section id="install-hyphenation" class="section">
+<h2 class="title"><span class="label">3.5. </span>Trennmuster</h2>
+<p class="para"><span id="install-hyphenation-indexterm-1" class="indexterm"></span><span id="install-hyphenation-indexterm-2" class="indexterm"></span>Ein Wort, das nicht in seine Zeile passt, wird nur getrennt,
+      wenn das Stylesheet es verlangt und die Trennmuster der Sprache des
+      Wortes es erlauben. Auch Trennmuster bringt dazy nicht mit, aus
+      demselben Grund. Die Satzmaschine liest die Textdateien der
+      TeX-Sammlung hyph-utf8:
+      <code class="filename">hyph-<var class="replaceable">Sprache</var><wbr>.pat.txt</code>
+      oder, wenn der Text ein Land angibt,
+      <code class="filename">hyph-<var class="replaceable">Sprache</var>-<wbr><var class="replaceable">Land</var><wbr>.pat.txt</code>.
+      Die Namen stehen in Kleinbuchstaben. Neben jeder dieser Dateien
+      liest die Satzmaschine eine weitere, die auf
+      <code class="filename">.hyp.txt</code> endet und die Wörter enthält, die anders
+      getrennt werden. Legen Sie die Dateien der Sprachen, in denen Sie
+      schreiben, in ein Verzeichnis und nennen Sie dem Programm dieses Verzeichnis, für einen einzelnen
+      Start</p>
+<pre class="screen">
+<kbd class="userinput">dazy --hyphenation ~/patterns mybook</kbd></pre>
+<p class="para">oder für jeden Start, in Ihren Einstellungen. Liegen zwei
+      Dateien gleichen Namens in zwei Verzeichnissen, gilt die des
+      zuerst genannten Verzeichnisses. Das Programm liefert der Seite die
+      Dateien mit diesen Namen aus und sonst nichts aus dem Verzeichnis.
+      <a class="xref" href="parameters.html#parameters-hyphenation">Abschnitt 15.11, „Wörter, die am Ende einer Zeile getrennt werden“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, wie ein Stylesheet
+      verlangt, dass Wörter getrennt werden, und was die Satzmaschine mit
+      den Trennmustern tut; und mit dem Parameter
+      <code class="literal">hyphenation=none</code> in der Adresse der Seite wird
+      ein Dokument ohne sie gesetzt (<a class="xref" href="program.html#program-address">Abschnitt C.3, „Die Adresse der Seite“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-fonts" class="section">
+<h2 class="title"><span class="label">3.6. </span>Schriften</h2>
+<p class="para"><span id="install-fonts-indexterm-1" class="indexterm"></span>Die Seiten werden mit den Schriften Ihres Rechners gesetzt, und
+      das PDF bettet sie ein. Das Programm liest die Schriftdateien – es
+      schreibt nie eine – dort, wo das jeweilige System sie
+      aufbewahrt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">Wo Schriftdateien gesucht werden</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS</td>
+<td class="entry"><code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+              <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code>,
+              <code class="filename">~<span class="nb">/L</span>ibrary/<wbr>Fonts</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux</td>
+<td class="entry"><code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+              <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>,
+              <code class="filename">~<span class="nb">/.</span>fonts</code>,
+              <code class="filename">~<span class="nb">/.</span>local/<wbr>share/<wbr>fonts</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows</td>
+<td class="entry"><code class="filename">Fonts</code> unter
+              <code class="code">%WINDIR%</code> und
+              <code class="filename">Microsoft\Windows\Fonts</code> unter
+              <code class="code">%LOCALAPPDATA%</code>, wo Schriften liegen, die für
+              ein einzelnes Benutzerkonto installiert sind</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Stylesheets der Ausstattung verlangen Times New Roman, Arial
+      und Courier New. Hat ein Rechner diese nicht, nimmt die
+      Satzmaschine die Liberation-Schriften, die dieselben Breiten haben,
+      und DejaVu für ein Zeichen, das den Liberation-Schriften fehlt. Ein
+      Rechner, der weder die einen noch die anderen hat, setzt mit den
+      Standardschriften eines PDF, die keine Datei haben: Die Seiten sind
+      dann andere als auf einem Rechner, der die Schriften hat, und die
+      Zeilen eines Buchs werden an anderen Stellen umbrochen.
+      Installieren Sie deshalb auf einem
+      Linux-Rechner ohne die ersten drei die Liberation-Schriften aus den
+      Paketen des Systems; so werden die Bücher eines Release gesetzt.
+      Die Zeile unter der Leiste der Seite nennt die Schriftfamilien, die
+      genommen wurden.</p>
+<p class="para">Zwei Optionen ändern, wo das Programm sucht:
+      <code class="option"><span class="nb">--f</span>onts</code> mit einem Verzeichnis nimmt die
+      Schriftdateien dieses Verzeichnisses anstelle der des Systems, und
+      <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code> liefert keine aus:</p>
+<pre class="screen">
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- font files of this machine handed to the page: some
+$ dazy --no-fonts mybook
+dazy: http://127.0.0.1:PORT/
+-- font files handed to the page: 0
+$ dazy --fonts /somewhere/faces mybook
+dazy: http://127.0.0.1:PORT/
+-- font files handed to the page, of a directory that holds none: 0</pre>
+<p class="para">Eine Schrift, die installiert wird, während die Seite offen
+      ist, wird bemerkt, wenn die Seite neu geladen wird. <a class="xref" href="files.html#files-fonts">Abschnitt 10.5.1, „Schriften“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, wie die Seite unter den Dateien wählt
+      und was sie nicht findet.</p>
+</section>
+<section id="install-systems" class="section">
+<h2 class="title"><span class="label">3.7. </span>Worin sich die Systeme unterscheiden</h2>
+<p class="para"><span id="install-systems-indexterm-1" class="indexterm"></span>Das Programm ist unter macOS, Linux und Windows dasselbe, aus
+      einem einzigen Quelltext gebaut. Vier Dinge unterscheiden
+      sich.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Nach einem Verzeichnis fragen</dt>
+<dd class="listitem"><p class="para"><span id="install-systems-indexterm-2" class="indexterm"></span>Wenn die Seite nach einem anderen Verzeichnis fragt,
+            öffnet das Programm den systemeigenen Dialog. macOS und
+            Windows haben immer einen. Unter Linux ist es der Dialog von
+            <b class="command">zenity</b> oder von
+            <b class="command">kdialog</b>, wenn eines von beiden installiert
+            ist und es einen Bildschirm gibt; ohne einen solchen Dialog
+            meldet die Seite, dass dieses System keinen hat, und ein
+            Verzeichnis wird geöffnet, indem man es beim Start von
+            <b class="command">dazy</b> nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Namen</dt>
+<dd class="listitem"><p class="para">Unter Windows heißt das Programm
+            <code class="filename">dazy<span class="nb">-s</span>erve.exe</code> und der Befehl
+            <code class="filename">dazy.cmd</code>, installiert unter
+            <code class="filename">%USERPROFILE%\.dazy</code>; das
+            Konfigurationsverzeichnis ist
+            <code class="filename">%APPDATA%\dazy</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Pfade</dt>
+<dd class="listitem"><p class="para">Unter Windows lehnt das Programm eine Anfrage ab, deren
+            Pfad dieses System anders lesen würde, als er geschrieben
+            ist (<a class="xref" href="program.html#program-safety">Abschnitt C.4, „Was es beantwortet und worauf es zugreift“ im Buch <cite>Benutzerhandbuch</cite></a>). Ein Dokument ist
+            davon nicht betroffen, sondern nur, was eine Seite anfragen
+            darf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wie lange es schon im täglichen Gebrauch ist</dt>
+<dd class="listitem"><p class="para">Unter Windows und Linux ist das Programm neu: Jedes
+            Release wird dort vom Workflow des Repositorys gebaut,
+            installiert und erprobt (<a class="xref" href="install-application.html#program-install-run">Abschnitt 2.5</a>), aber im täglichen Gebrauch
+            wie unter macOS war das Programm dort noch nicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-application.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Die Anwendung installieren</span></a><a rel="next" class="next" href="install-keeping.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Ein neueres Release, und dazy wieder entfernen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. Die Sitzung – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-document.html" title="Teil II. Das Dokument">
+<link rel="prev" href="dev-source.html" title="Kapitel 6. Die Dateien, aus denen ein Dokument gelesen wurde">
+<link rel="next" href="dev-spelling.html" title="Kapitel 8. Rechtschreibung">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-session.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-document.html">Teil II. Das Dokument</a></li><li><span aria-current="page">Kapitel 7. Die Sitzung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-source.html" title="Kapitel 6. Die Dateien, aus denen ein Dokument gelesen wurde"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-document.html" title="Teil II. Das Dokument"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-spelling.html" title="Kapitel 8. Rechtschreibung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-session.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-session" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>Die Sitzung</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-session.html#dev-session-what"><span class="label">7.1. </span>Was eine Sitzung hält</a></li>
+<li class="section"><a href="dev-session.html#dev-session-places"><span class="label">7.2. </span>Stellen und die Fächer, in denen sie aufbewahrt werden</a></li>
+<li class="section"><a href="dev-session.html#dev-session-origins"><span class="label">7.3. </span>Elemente nach Index, Zeichen nach ihrem eigenen Offset</a></li>
+<li class="section"><a href="dev-session.html#dev-session-moving"><span class="label">7.4. </span>Ein Schritt der Schreibmarke</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-exact"><span class="label">7.4.1. </span>Ein Punkt der Seite, mehrere Stellen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-between"><span class="label">7.4.2. </span>Stellen zwischen Elementen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-steps"><span class="label">7.5. </span>Schritte, und was jeder Schritt durchläuft</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-commands"><span class="label">7.5.1. </span>Befehle: alle Schritte oder keiner</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-marks"><span class="label">7.6. </span>Auszeichnungen</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-kinds"><span class="label">7.6.1. </span>Zwei Auszeichnungen, die ein Element sind</a></li>
+<li class="section"><a href="dev-session.html#dev-session-valued"><span class="label">7.6.2. </span>Auszeichnungen mit einem Wert, und Attribute von Absätzen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-made"><span class="label">7.7. </span>Der Platz für das, was als Nächstes getippt wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo"><span class="label">7.8. </span>Gruppen, zurück und wieder vor</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changed"><span class="label">7.9. </span>Was ein Schritt als geändert meldet</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-typed"><span class="label">7.9.1. </span>Der Text eines zusammenhängenden Stücks</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes"><span class="label">7.9.2. </span>Der Inhalt eines Elements</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touched"><span class="label">7.9.3. </span>Die Datei, in die ein Schritt geschrieben wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-copied"><span class="label">7.10. </span>Die Auswahl als Text und als Tokens</a></li>
+<li class="section"><a href="dev-session.html#dev-session-finding"><span class="label">7.11. </span>Suchen und Ersetzen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-files"><span class="label">7.12. </span>Dateien, nach Nummer und nach Name erfragt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-must"><span class="label">7.13. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-constructor"><span class="label">7.13.1. </span>Ein neues Feld kommt ans Ende der Definition und ans Ende des einen Aufrufs in open</a></li>
+<li class="section"><a href="dev-session.html#dev-session-through-take"><span class="label">7.13.2. </span>Was den Baum ändert, geht durch take oder meldet, dass sich alles geändert hat</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-all"><span class="label">7.13.3. </span>Was changes_of meldet, ist alles, was sich geändert hat</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-within"><span class="label">7.13.4. </span>Was als geändert gemeldet wird, liegt im genannten Element, nie daneben</a></li>
+<li class="section"><a href="dev-session.html#dev-session-typed-run"><span class="label">7.13.5. </span>Ein Tastendruck ist nur so lange der Text eines einzigen Stücks, wie darin keine Zeile endet</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touches"><span class="label">7.13.6. </span>Ein Schritt sagt, in welche Datei er geschrieben wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle"><span class="label">7.13.7. </span>Wer fragt, wo getippter Text stünde, geht durch settle</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle-text"><span class="label">7.13.8. </span>settle geht nicht in ein Element, das keinen Text aufnimmt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-resting"><span class="label">7.13.9. </span>Nur der eine Schritt, der darum gebeten wird, ruht an Tags</a></li>
+<li class="section"><a href="dev-session.html#dev-session-boundary"><span class="label">7.13.10. </span>Ein Zeilenvorschub, den advance überquert hat, ist eines von zwei Dingen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-run"><span class="label">7.13.11. </span>Eine Fundstelle beginnt nie innerhalb einer Leerraumfolge</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-is"><span class="label">7.13.12. </span>Ob die Auswahl der gefundene Text ist, wird found_is gefragt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-flowed"><span class="label">7.13.13. </span>Was ein Host kopiert, ist so, wie die Datei es hat</a></li>
+<li class="section"><a href="dev-session.html#dev-session-block-between"><span class="label">7.13.14. </span>is_block ist wahr für Elemente, die keinen Text aufnehmen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-range-walk"><span class="label">7.13.15. </span>Ein Gang über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</a></li>
+<li class="section"><a href="dev-session.html#dev-session-step-cost"><span class="label">7.13.16. </span>Was bei jedem Schritt der Schreibmarke gefragt wird, durchläuft nicht, was der Behälter enthält</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tags"><span class="label">7.13.17. </span>tags zählt bis zum Nächsten, das die Seite zeigt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-is-kind"><span class="label">7.13.18. </span>Wer die Auszeichnungen eines Namens durchläuft, fragt is_kind</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kind-order"><span class="label">7.13.19. </span>Wo zwei Auszeichnungen eines Elements denselben Text überdecken, liegt die ohne das Attribut außen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-group"><span class="label">7.13.20. </span>Ein Befehl, der das Dokument ändert, beginnt mit group; einer, der den Platz behält, ruft es nicht auf</a></li>
+<li class="section"><a href="dev-session.html#dev-session-placed"><span class="label">7.13.21. </span>Ob ein Platz besteht, wird placed gefragt, nicht hollow</a></li>
+<li class="section"><a href="dev-session.html#dev-session-place-anew"><span class="label">7.13.22. </span>Ein Platz wird bei jedem Umschalten neu angelegt, nie ergänzt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo-place"><span class="label">7.13.23. </span>Solange ein Platz besteht, ist undo kein einfaches Rückgängig</a></li>
+<li class="section"><a href="dev-session.html#dev-session-slots"><span class="label">7.13.24. </span>Die Fächer 5, 6 und 7 gehören der Sitzung, während einer ihrer Befehle läuft</a></li>
+<li class="section"><a href="dev-session.html#dev-session-file-named"><span class="label">7.13.25. </span>Ob eine Datei zum Dokument gehört, wird anhand ihres Namens gefragt, von dort aus, wo das Dokument liegt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-rename"><span class="label">7.13.26. </span>rename lässt die Attribute fallen, renamed behält sie, und beide sagen der Sitzung, dass der neue Name einen Absatz erzeugt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tab-loose"><span class="label">7.13.27. </span>Die Tabulatortaste führt aus jeder Zelle heraus, in die sie hineinführt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-session-indexterm-1" class="indexterm"></span><span id="dev-session-indexterm-2" class="indexterm"></span>Eine Sitzung ist ein Dokument, das für jemanden offen gehalten
+    wird, der es bearbeitet: der Baum, der Dokumenttyp, an dem es geprüft
+    wird, die Dateien, aus denen es gelesen wurde, und alles, was ein
+    Editor von ihnen in Zahlen und Text erfragt.
+    <code class="classname">Tree</code>, <code class="classname">Document</code> und
+    <code class="classname">Source</code> sind das, woraus ein Editor besteht
+    (<a class="xref" href="dev-tree.html">Kapitel 4</a>, <a class="xref" href="dev-document.html">Kapitel 5</a>,
+    <a class="xref" href="dev-source.html">Kapitel 6</a>); niemand außerhalb des Pakets hat ihre
+    Teile in der Hand. Eine Seite, ein Test oder ein Programm öffnet ein
+    Dokument und hat eine <code class="classname">Session</code>, den einzigen
+    Typ von <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Session<wbr>.scaly</code>.
+    Jeder Befehl des Editors, der das Dokument ändert, die Schreibmarke
+    bewegt oder fragt, was ausgewählt ist, endet in einer Routine dieser
+    Datei. Eine Seite erreicht diese Routinen über die Exporte von
+    <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>, von denen jeder seine Argumente
+    an eine Methode hier weiterreicht (<a class="xref" href="dev-core.html">Kapitel 9</a>); die
+    Tests des Pakets rufen sie direkt auf.</p>
+<p class="para">Die Datei ist lang, rund 360 Routinen, denn in der Sitzung sind
+    die Regeln des Editors über Text zu Hause: was ein Schritt der
+    Schreibmarke überquert, wo ein getipptes Zeichen zu stehen kommt, wie
+    eine Auszeichnung über eine Auswahl gelegt wird, die in drei Elemente
+    hineinreicht, was die Eingabetaste aus einem Listenpunkt macht. Was
+    ein Host davon aufruft und was jeder Aufruf von außen gesehen tut,
+    steht in <a class="xref" href="editor-api.html">Kapitel 23, „Der Editor ohne Bildschirm“ im Buch <cite>Benutzerhandbuch</cite></a>; dieses Kapitel sagt, wie die
+    Sitzung es tut und was weiterhin gelten muss, wenn sie geändert
+    wird.</p>
+<section id="dev-session-what" class="section">
+<h2 class="title"><span class="label">7.1. </span>Was eine Sitzung hält</h2>
+<p class="para"><span id="dev-session-what-indexterm-1" class="indexterm"></span><code class="methodname">Session.open</code> nimmt eine Speicherseite
+      (<code class="varname">home</code>), eine SGML-Deklaration, eine Kodierung und
+      einen Pfad entgegen. Die Routine parst das Dokument
+      (<code class="methodname">Load.parse</code>), füllt einen Baum aus dem, was
+      der Parser gelesen hat, macht aus dem Baum und der DTD des Parsers
+      ein <code class="classname">Document</code> und liest die Dateien, aus denen
+      das Dokument kam (<code class="methodname">Source.read</code>). Wird ein
+      Dokument nicht geöffnet, besteht die Antwort aus null und einem
+      Grund:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Grund</th>
+<th class="entry" scope="col">Was er besagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">O_PARSER</code></td>
+<td class="entry">Der Parser hatte etwas zu melden; er hat es auf der Standardfehlerausgabe gemeldet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_DTD</code></td>
+<td class="entry">Das Dokument hat keine DTD. Ohne sie lässt sich nichts bearbeiten: Jeder Schritt wird an ihr geprüft.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_EMPTY</code></td>
+<td class="entry">Es gibt kein Dokumentelement.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_INVALID</code></td>
+<td class="entry">Das Dokument ist nicht gültig, so wie die Schritte Gültigkeit verstehen (<code class="methodname">Document<wbr>.valid</code>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-what-indexterm-2" class="indexterm"></span>Eine Sitzung lebt auf fünf Speicherseiten. Die Sitzung selbst und
+      das, was der Parser gelesen hat, darunter die DTD, liegen auf
+      <code class="varname">home</code>; diese Seite gehört dem, der die Sitzung
+      geöffnet hat, und es ist an ihm, sie nach
+      <code class="methodname">Session<wbr>.close</code> zurückzugeben. Der Baum und
+      das Dokument mit seinem Verlauf liegen auf einer eigenen Speicherseite
+      (<code class="property">page</code>). Drei weitere halten, was abgeleitet ist
+      und neu erzeugt wird: die Elemente in Dokumentreihenfolge
+      (<code class="property">index_page</code>), die falsch geschriebenen Wörter
+      (<code class="property">spell_page</code>) und die Dateien
+      (<code class="property">source_page</code>). Etwas Abgeleitetes wird nie an
+      Ort und Stelle geflickt: Eine frische Speicherseite wird angefordert,
+      das Abgeleitete wird dort aufgebaut, und die alte Seite wird
+      freigegeben.
+      <span id="dev-session-what-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.compact</code>
+      tut dasselbe für das Dokument selbst: Die Routine kopiert den Baum
+      und die letzten Gruppen des Verlaufs auf eine frische Speicherseite
+      (<code class="methodname">Document<wbr>.copy_to</code>) und gibt die alte frei.
+      Die Knoten behalten dabei ihre Nummern, sodass eine vorher
+      aufbewahrte Stelle danach dieselbe Stelle ist.
+      <code class="function">test_long_<wbr>session</code> führt Tausende von Gruppen
+      aus, mit einer Kopie nach je zweihundert, und sichert, dass der
+      Speicher und die vergebenen Nummern nicht weiter wachsen.</p>
+<p class="para">Alles, was eine Sitzung antwortet, ist eine Zahl, ein
+      Wahrheitswert oder ein Text. Für einen Knoten steht seine Nummer im
+      Baum; gibt es keinen, ist die Antwort -1
+      (<code class="methodname">Session<wbr>.number</code> macht aus dem
+      <code class="constant">NONE</code> des Baums diese Zahl). Ein Text, der mehrere
+      Dinge sagt, besteht aus Zeilen, mit Tabulatoren zwischen den Feldern
+      einer Zeile; der Kommentar über jeder Routine nennt die
+      Felder.</p>
+<p class="para">Der Quelltext ist in der Reihenfolge der folgenden Tabelle
+      angeordnet. Die Überschriften sind die der Kommentare, die die Datei
+      gliedern (<code class="literal">; <span class="nb">----</span> places <span class="nb">----</span></code>), sodass sich jede
+      durch eine Suche finden lässt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Teil der Datei</th>
+<th class="entry" scope="col">Was darin steht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the files; a file more, a file less (die Dateien; eine Datei mehr, eine Datei weniger)</td>
+<td class="entry">Die Dateien, nach Nummer und nach Name erfragt, und die vier Befehle, die ändern, aus welchen Dateien ein Dokument besteht (<a class="xref" href="dev-session.html#dev-session-files">Abschnitt 7.12</a>).</td>
+</tr>
+<tr class="row"><td class="entry">the document, read (das Dokument, gelesen)</td>
+<td class="entry">Art, Elternknoten, erstes Kind, nächster Geschwisterknoten, Einheiten, Name, Text, Attribute und XML eines Knotens.</td>
+</tr>
+<tr class="row"><td class="entry">what shows a place; places (was eine Stelle zeigt; Stellen)</td>
+<td class="entry">Die Kante eines Zeichens neben einer Stelle, für alle, die eine Schreibmarke zeichnen; die Fächer, in denen Stellen aufbewahrt werden (<a class="xref" href="dev-session.html#dev-session-places">Abschnitt 7.2</a>).</td>
+</tr>
+<tr class="row"><td class="entry">moving a place (eine Stelle bewegen)</td>
+<td class="entry">Was einen Absatz erzeugt, ein Schritt der Schreibmarke, ein Wort, ein Absatz (<a class="xref" href="dev-session.html#dev-session-moving">Abschnitt 7.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry">steps; what changed since it was last asked (Schritte; was sich geändert hat, seit zuletzt danach gefragt wurde)</td>
+<td class="entry"><code class="methodname">Session.take</code> und was die Routine über jeden Schritt sagt (<a class="xref" href="dev-session.html#dev-session-steps">Abschnitt 7.5</a>, <a class="xref" href="dev-session.html#dev-session-changed">Abschnitt 7.9</a>).</td>
+</tr>
+<tr class="row"><td class="entry">commands (Befehle)</td>
+<td class="entry">Löschen, Tippen, Einfügen von Text, die Eingabetaste; wo getippter Text zu stehen kommt.</td>
+</tr>
+<tr class="row"><td class="entry">marks; marks of a kind; marks with a value; attributes of paragraphs (Auszeichnungen; Auszeichnungen einer Art; Auszeichnungen mit einem Wert; Attribute von Absätzen)</td>
+<td class="entry">Elemente, die über eine Auswahl gelegt und von ihr genommen werden (<a class="xref" href="dev-session.html#dev-session-marks">Abschnitt 7.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry">lists; lists whose items hold paragraphs; a list of terms; sections; tables (Listen; Listen, deren Listenpunkte Absätze enthalten; eine Liste von Begriffen; Abschnitte; Tabellen)</td>
+<td class="entry">Die Befehle, die durch Ungültiges gehen (<a class="xref" href="dev-session.html#dev-session-commands">Abschnitt 7.5.1</a>).</td>
+</tr>
+<tr class="row"><td class="entry">finding and replacing (Suchen und Ersetzen)</td>
+<td class="entry"><a class="xref" href="dev-session.html#dev-session-finding">Abschnitt 7.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry">spelling (Rechtschreibung)</td>
+<td class="entry">Die Wörter, die aufbewahrt und erneut nachgeschlagen werden, was <a class="xref" href="dev-spelling.html">Kapitel 8</a> erklärt.</td>
+</tr>
+<tr class="row"><td class="entry">what is selected, with what it is in (was ausgewählt ist, mit dem, worin es steht)</td>
+<td class="entry">Die Auswahl als Zeilen für eine Zwischenablage, die mehr als Text transportiert (<a class="xref" href="dev-session.html#dev-session-copied">Abschnitt 7.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry">beside the page; the catalogue; around elements (neben der Seite; der Katalog; um Elemente herum)</td>
+<td class="entry">Was der Dokumenttyp deklariert und an einer Stelle zulässt, beim <code class="classname">Document</code> erfragt; ein Element, erzeugt mit dem wenigsten, was es enthalten muss (<code class="methodname">Session.make</code>, <code class="methodname">Session<wbr>.wrap_in</code>).</td>
+</tr>
+<tr class="row"><td class="entry">between elements (zwischen Elementen)</td>
+<td class="entry">Stellen in Elementen, die keinen Text aufnehmen, und die Schritte zwischen ihnen.</td>
+</tr>
+<tr class="row"><td class="entry">rules (Regeln)</td>
+<td class="entry"><code class="methodname">Session<wbr>.protect</code> und <code class="methodname">Session<wbr>.protect_as</code>, die eine Regel an das <code class="classname">Document</code> weiterreichen.</td>
+</tr>
+<tr class="row"><td class="entry">back and again (zurück und wieder vor)</td>
+<td class="entry">Gruppen, der Platz für das, was als Nächstes getippt wird, Rückgängig und Wiederherstellen (<a class="xref" href="dev-session.html#dev-session-made">Abschnitt 7.7</a>, <a class="xref" href="dev-session.html#dev-session-undo">Abschnitt 7.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry">memory; origins (Speicher; Herkunftsangaben)</td>
+<td class="entry"><code class="methodname">Session<wbr>.compact</code>; Elemente nach ihrem Index, Zeichen nach ihrem eigenen Offset (<a class="xref" href="dev-session.html#dev-session-origins">Abschnitt 7.3</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-what-indexterm-4" class="indexterm"></span><span id="dev-session-what-indexterm-5" class="indexterm"></span>Ein Schritt oder ein Befehl, der nicht ausgeführt wird, antwortet
+      mit 0, und die Sitzung bewahrt auf, warum:
+      <code class="methodname">Session<wbr>.refuse</code> schreibt
+      <code class="property">reason</code>, <code class="property">detail</code> und
+      <code class="property">culprit</code> und zählt die Ablehnung
+      (<code class="property">refusals</code>). Die Gründe sind die des Baums und
+      des Dokuments (<code class="constant">R_NODE</code>,
+      <code class="constant">R_INVALID</code> mit einem Detail,
+      <code class="constant">R_PROTECTED</code>) und ein eigener der Sitzung,
+      <code class="constant">R_CELL</code>: Ein Befehl würde eine Zelle einer
+      Tabelle zerlegen oder aus ihrer Tabellenzeile nehmen. Gezählt wird,
+      weil ein Befehl mehrere Fragen stellt und nicht jede auf demselben
+      Weg abgelehnt wird: Wer
+      <code class="methodname">Session<wbr>.refused_<wbr>count</code> vor und nach einem
+      Befehl liest, weiß, ob der Grund zu diesem Befehl gehört oder ein
+      älterer ist. <a class="xref" href="editor-api.html#editor-api-refusals">Abschnitt 23.11, „Ablehnungen“ im Buch <cite>Benutzerhandbuch</cite></a> sagt,
+      was eine Seite daraus macht.</p>
+</section>
+<section id="dev-session-places" class="section">
+<h2 class="title"><span class="label">7.2. </span>Stellen und die Fächer, in denen sie aufbewahrt werden</h2>
+<p class="para"><span id="dev-session-places-indexterm-1" class="indexterm"></span>Eine Stelle besteht aus einem Behälter und einem Offset in den
+      Einheiten seines Inhalts: Ein Zeichen der eigenen Texte des
+      Behälters zählt als eine Einheit, ein Kindelement ebenso. Die
+      Sitzung bewahrt acht Stellen auf
+      (<code class="constant">PLACES</code>), jede in einem Fach:
+      <span id="dev-session-places-indexterm-2" class="indexterm"></span><code class="methodname">Session.keep</code> legt eine Stelle in ein
+      Fach, <code class="methodname">Session<wbr>.kept_<wbr>holder</code> und
+      <code class="methodname">Session<wbr>.kept_at</code> lesen sie,
+      <code class="methodname">Session<wbr>.forget</code> leert es. Eine aufbewahrte
+      Stelle wird bei allem mitgeführt, was das Dokument ändert.
+      <span id="dev-session-places-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.carry</code> läuft nach jedem
+      Schritt, der ausgeführt, zurückgenommen oder wiederhergestellt
+      wurde, und führt die Stelle in jedem Fach anhand des Schritts und
+      seiner Umkehrung mit (<code class="methodname">Tree.map</code>); der
+      Aufrufer fragt also, wo seine Stelle jetzt ist, und berechnet sie nie.</p>
+<p class="para">Das vierte Argument von <code class="methodname">Session.keep</code>,
+      <code class="varname">behind</code>, entscheidet den einen Fall, den ein
+      Schritt allein nicht entscheiden kann: Inhalt kommt genau an der
+      Stelle herein. Ohne das Argument bleibt die Stelle vor dem, was
+      hereinkam; mit ihm geht sie dahinter. Die Befehle belegen es für den
+      Augenblick, in dem sie es brauchen: Das Tippen lässt die
+      Schreibmarke hinter den Text gehen, der hereinkommt, und stellt das
+      Flag danach wieder so, wie es war.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Fach</th>
+<th class="entry" scope="col">Wem es gehört</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">Der Anker der Auswahl. Jeder Befehl der Sitzung, der von dem spricht, „was ausgewählt ist“, meint die Fächer 0 und 1.</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Die Schreibmarke.</td>
+</tr>
+<tr class="row"><td class="entry">2, 3</td>
+<td class="entry">Dem Editor: ein Kundschafter, den er vorausschickt, um zu finden, was eine Stelle zeigt, und die Stelle, an der ein Link begann, der gerade eingesetzt wird (<a class="xref" href="dev-editor.html">Kapitel 12</a>).</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">Niemandem.</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">Der Cursor der Sitzung, während einer ihrer Befehle eine Auswahl durchläuft.</td>
+</tr>
+<tr class="row"><td class="entry">6, 7</td>
+<td class="entry">Die beiden Enden der Auswahl in Dokumentreihenfolge, während ein Befehl der Sitzung läuft (<code class="methodname">Session.span</code>); zwischen solchen Befehlen bewahrt das Modul, das Stichwörter schreibt, dort das Ende eines Bereichs auf (<a class="xref" href="dev-index.html">Kapitel 16</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span>Für die meisten Befehle hat die Auswahl keine Richtung, und zwei
+      Stellen zu vergleichen kostet einen Gang den Baum hinauf
+      (<code class="methodname">Session<wbr>.common</code>,
+      <code class="methodname">Session.rank</code>,
+      <code class="methodname">Session<wbr>.order</code>). Ein Befehl, der die Auswahl
+      durchläuft, beginnt deshalb mit
+      <code class="methodname">Session.span</code>: Die Routine kopiert die
+      beiden Enden in die Fächer 6 und 7, das erste zuerst, und zwar so,
+      dass das erste vor dem bleibt, was hereinkommt, und das letzte
+      dahinter geht. Der Befehl arbeitet mit diesen beiden und endet mit
+      <code class="methodname">Session<wbr>.span_done</code>; diese Routine schreibt
+      sie in die Fächer 0 und 1 zurück, mit der Schreibmarke an dem Ende,
+      an dem sie war, und gibt die Fächer 5 bis 7 frei. Weil die Enden
+      aufbewahrte Stellen sind, führen die Schritte des Befehls sie mit:
+      Nachdem eine Auszeichnung an beiden Enden geteilt wurde, sagen die
+      Fächer 6 und 7, wo die Auswahl jetzt ist.</p>
+<p class="para"><span id="dev-session-places-indexterm-5" class="indexterm"></span>Nachdem eine Gruppe zurückgenommen oder wiederhergestellt wurde,
+      folgt noch eine Korrektur. Eine Stelle der Auswahl kann zwischen
+      Absätzen zu stehen kommen, weil das, worin sie stand, zurückgenommen
+      oder unter einem anderen Namen neu erzeugt wurde.
+      <code class="methodname">Session<wbr>.into_<wbr>block</code> verlegt eine solche
+      Stelle in den Absatz daneben: Eine Stelle, die hinter dem bleibt,
+      was hereinkommt, geht an das Ende dessen, was vor ihr steht, jede
+      andere an den Anfang dessen, was folgt. In einem Dokument, zu dem
+      keine Absätze genannt wurden, bleibt jede Stelle, wo sie ist.</p>
+</section>
+<section id="dev-session-origins" class="section">
+<h2 class="title"><span class="label">7.3. </span>Elemente nach Index, Zeichen nach ihrem eigenen Offset</h2>
+<p class="para"><span id="dev-session-origins-indexterm-1" class="indexterm"></span>Die Satzmaschine, die das Dokument setzt, kennt keine
+      Knotennummern. Sie sagt zu jedem Textlauf, welche Zeichen des
+      Dokuments er zeigt: Sie nennt das Element mit seinem Index unter
+      den Elementen in Dokumentreihenfolge und einen Offset in den
+      <em class="emphasis">eigenen</em> Zeichen dieses Elements, also in denen
+      seiner Texte und nicht in denen seiner Kindelemente
+      (<a class="xref" href="dev-engine.html">Kapitel 10</a>).
+      Der letzte Teil der Datei macht daraus Knoten und Stellen und
+      umgekehrt.</p>
+<p class="para"><span id="dev-session-origins-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.index</code> durchläuft den Baum einmal
+      und füllt zwei Arrays auf <code class="property">index_page</code>:
+      <code class="property">elements</code>, die Knoten in Dokumentreihenfolge,
+      und <code class="property">indexes</code>, für jeden Knoten seinen Index
+      unter ihnen. Das geschieht nur, wenn <code class="property">stale</code> wahr
+      ist, und jeder Schritt, der ausgeführt, zurückgenommen oder
+      wiederhergestellt wird, macht <code class="property">stale</code> wahr.
+      <code class="methodname">Session<wbr>.element_node</code>,
+      <code class="methodname">Session<wbr>.element_<wbr>index</code> und
+      <code class="methodname">Session<wbr>.element_<wbr>count</code> rufen die Routine
+      zuerst auf. <code class="methodname">Session<wbr>.own_<wbr>place</code> macht aus
+      einem eigenen Zeichen einen Offset im Inhalt des Elements,
+      <code class="methodname">Session<wbr>.own_<wbr>before</code> aus einem Offset die
+      Zahl der eigenen Zeichen davor.</p>
+<p class="para"><span id="dev-session-origins-indexterm-3" class="indexterm"></span>Den Weg zurück geht <code class="methodname">Session.edge</code>. Die
+      Routine liefert die Kante eines Zeichens, die eine Stelle zeigt –
+      die des Zeichens davor
+      oder, mit <code class="varname">after</code>, die des Zeichens dahinter. Steht
+      ein Element neben der Stelle, ist die Kante die letzte in diesem
+      Element (<code class="methodname">Session<wbr>.edge_in</code>); endet der
+      Behälter dort, geht der Gang neben dem Behälter weiter, und er hält
+      an, wo ein Absatz endet: Was neben einem Absatz steht, zeigt
+      keine Stelle in ihm. Die Antwort ist 1 für eine Kante, die
+      <code class="methodname">Session<wbr>.edge_<wbr>element</code>,
+      <code class="methodname">Session<wbr>.edge_<wbr>character</code> und
+      <code class="methodname">Session<wbr>.edge_<wbr>right</code> nennen; 2 für ein
+      Element ohne Inhalt, das sich nur dort zeigt, wo es beginnt; 0, wenn
+      nichts die Stelle zeigt. Was eine Seite mit einer Kante anfängt, ist
+      Sache der Geometrie (<a class="xref" href="dev-geometry.html">Kapitel 11</a>).</p>
+<p class="para"><span id="dev-session-origins-indexterm-4" class="indexterm"></span>Die Satzmaschine nennt auch die Elemente, für die ihre Absätze
+      erzeugt wurden. <code class="methodname">Session<wbr>.block_at</code> nimmt
+      einen solchen Index, fügt den Namen des Elements zu den Namen hinzu,
+      die Absätze bilden (<code class="property">blocks</code>), und antwortet,
+      ob das Element Inhalt hat: 1, wenn es keinen hat, 0, wenn es welchen
+      hat, und 2 plus einen Index, wenn es Inhalt hat, aber selbst keinen
+      Text aufnimmt und die erste Stelle für Text darin ein Element ohne
+      Inhalt ist (<code class="methodname">Session<wbr>.stood_in</code>): Der Absatz,
+      den die Satzmaschine gesetzt hat, liegt dann dort, wo dieses innere
+      Element zu sehen ist.</p>
+</section>
+<section id="dev-session-moving" class="section">
+<h2 class="title"><span class="label">7.4. </span>Ein Schritt der Schreibmarke</h2>
+<p class="para"><span id="dev-session-moving-indexterm-1" class="indexterm"></span><span id="dev-session-moving-indexterm-2" class="indexterm"></span>Was einen Absatz erzeugt, entscheidet das Stylesheet, also wird
+      es der Sitzung gesagt: <code class="methodname">Session<wbr>.block</code> nennt
+      ein Element, dessen Vorkommen Absätze erzeugen,
+      <code class="methodname">Session<wbr>.is_<wbr>block</code> prüft das für ein Element,
+      und <code class="methodname">Session<wbr>.block_of</code> liefert das
+      nächstgelegene Element um einen Knoten herum, das einen Absatz
+      erzeugt. Eine Sitzung, der
+      nichts gesagt wurde, hat keine Absätze: Eine Schreibmarke geht dann
+      durch das ganze Dokument wie durch einen einzigen Text.</p>
+<p class="para"><span id="dev-session-moving-indexterm-3" class="indexterm"></span>Für alle Bewegung über Text gibt es eine einzige Routine,
+      <code class="methodname">Session<wbr>.advance</code>. Sie nimmt eine Stelle und
+      eine Richtung, geht durch die Elemente, die auf dem Weg beginnen und
+      enden, und überquert genau eine Sache; ihre Antwort sagt,
+      welche:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Antwort</th>
+<th class="entry" scope="col">Was überquert wurde</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Code eines Zeichens</td>
+<td class="entry">Dieses Zeichen eines Texts.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0xFFFC</code></td>
+<td class="entry">Ein Element ohne Inhalt, das keinen Absatz erzeugt: ein Zeilenumbruch, ein Anker.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">C_ATOM</code></td>
+<td class="entry">Ein Element, das als Ganzes kommt und geht (eine Regel bestimmt das, <a class="xref" href="host.html#host-rules">Abschnitt 25.2, „Regeln: gesperrt und als Ganzes“ im Buch <cite>Benutzerhandbuch</cite></a>), mit allem, was darin ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0x0A</code></td>
+<td class="entry">Die Grenze zwischen zwei Absätzen. Kein Zeichen wird überquert: Die Stelle ist das Ende des Absatzes davor oder der Anfang des Absatzes dahinter. In einen Absatz ohne Inhalt führt der Schritt hinein, und die Stelle steht in ihm.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">C_TAG</code></td>
+<td class="entry">Nur während ein Schritt an Tags ruht: das Tag, mit dem ein Element in der Zeile beginnt oder endet. Der Schritt geht in ein solches Element hinein oder aus ihm heraus und nicht weiter.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">NONE</code></td>
+<td class="entry">Das Dokument endet dort; die Stelle bleibt, wo sie ist.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Fast alles andere in der Datei, das Text liest, ist eine
+      Schleife um <code class="methodname">Session<wbr>.advance</code>: ein Wort
+      (<code class="methodname">Session.move</code> mit
+      <code class="varname">word</code>, <code class="methodname">Session<wbr>.select</code>),
+      der Text, der kopiert wird, ein Text, der gefunden wird, die Wörter,
+      die für die Rechtschreibung nachgeschlagen werden. Deshalb sind sich
+      alle diese Schleifen einig, was ein Zeichen ist, und deshalb ist ein
+      Wort, das zur Hälfte fett ist, für jede von ihnen ein einziges
+      Wort.</p>
+<p class="para"><span id="dev-session-moving-indexterm-4" class="indexterm"></span><code class="methodname">Session<wbr>.move_on</code> bewegt die Stelle eines
+      Fachs um einen solchen Schritt; <code class="methodname">Session.move</code>
+      tut dasselbe, ohne zu ruhen. Mit <code class="varname">word</code> geht die
+      Stelle weiter zum Anfang des nächsten Wortes oder zurück zu dem des
+      Wortes davor. Ein Wort besteht aus Buchstaben und Ziffern; eine
+      Folge anderer Zeichen ist ein eigenes Wort, und ebenso alles, was
+      als Ganzes überquert wird
+      (<code class="methodname">Session<wbr>.sort_of</code> ordnet ein Zeichen ein:
+      kein Teil eines Wortes, ein Buchstabe oder eine Ziffer, irgendein
+      anderes Zeichen). <code class="methodname">Session<wbr>.move_<wbr>block</code> geht
+      zum Anfang des Absatzes, von dort zu dem des Absatzes davor, oder
+      vorwärts zum nächsten.</p>
+<section id="dev-session-exact" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>Ein Punkt der Seite, mehrere Stellen</h3>
+<p class="para"><span id="dev-session-exact-indexterm-1" class="indexterm"></span><span id="dev-session-exact-indexterm-2" class="indexterm"></span>Wo ein Element in der Zeile beginnt oder endet, entsprechen
+        einem Punkt der Seite mehrere Stellen des Baums: vor dem Element,
+        an seinem Anfang, und so fort für jedes Element, das dort beginnt. Eine
+        Sitzung hat zwei Antworten auf die Frage, welche von ihnen gemeint
+        ist, und <code class="property">exact</code> sagt, welche Antwort gilt
+        (<code class="methodname">Session<wbr>.be_<wbr>exact</code>).</p>
+<p class="para">Ohne diesen Schalter, und so ist es bei einem Host, kommt es
+        auf die aufbewahrte Stelle nicht an. Was getippt wird, schließt an
+        das Zeichen davor an und wird so wie dieses:
+        <code class="methodname">Session<wbr>.settle</code> nimmt die Stelle aus den
+        Elementen heraus, die dort beginnen, und bringt sie dann in das
+        Element, das dort endet – in eines, das dort beginnt, nur dann,
+        wenn ein Absatz damit beginnt. In ein Element geht die Stelle nur,
+        wenn es keinen Absatz erzeugt, Inhalt hat, vom Benutzer geändert
+        werden darf (<code class="methodname">Session<wbr>.open_<wbr>inline</code>) und
+        Text aufnimmt. <code class="methodname">Session.type</code> legt die
+        Schreibmarke so fest, bevor der Text hereinkommt, und
+        <code class="methodname">Session<wbr>.marked</code> und
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> legen sie fest, bevor
+        sie sagen, worin der dort getippte Text stünde; so stimmen eine
+        Schaltfläche und der nächste Tastendruck überein.</p>
+<p class="para">Mit dem Schalter, den die Anwendung einschaltet
+        (<a class="xref" href="editor-api.html#editor-api-modes">Abschnitt 23.2.1, „Drei Schalter: <code class="code">stops</code>, <code class="code">exact</code> und <code class="code">written</code>“ im Buch <cite>Benutzerhandbuch</cite></a>), ist jede Stelle eine eigene:
+        <code class="methodname">Session<wbr>.settle</code> kehrt sofort zurück; was
+        getippt wird, steht dort, wo die Schreibmarke aufbewahrt ist; und
+        die Schreibmarke lässt sich mit den Tasten an jede der Stellen
+        bringen. Dafür kann ein Schritt an Tags ruhen.
+        <code class="methodname">Session<wbr>.move_on</code> mit
+        <code class="varname">rest</code> belegt das Feld
+        <code class="property">resting</code> für den einen Aufruf von
+        <code class="methodname">Session<wbr>.advance</code>, den die Routine macht,
+        und dieser Aufruf antwortet mit <code class="constant">C_TAG</code>, wenn er
+        über das Tag eines Elements in der Zeile gegangen ist. Die Seite
+        erreicht das als <code class="function">dazy_move_<wbr>resting</code>.</p>
+</section>
+<section id="dev-session-between" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>Stellen zwischen Elementen</h3>
+<p class="para"><span id="dev-session-between-indexterm-1" class="indexterm"></span><span id="dev-session-between-indexterm-2" class="indexterm"></span>Eine Stelle in einem Element, das keinen Text aufnimmt, liegt
+        zwischen Elementen: vor dem ersten Absatz eines Abschnitts,
+        zwischen zwei Listenpunkten. Kein Zeichen zeigt eine solche
+        Stelle, und <code class="methodname">Session<wbr>.advance</code> ruht nie in
+        einer; an einer solchen Stelle kommt ein Element herein
+        (<code class="methodname">Session<wbr>.catalogue</code>,
+        <code class="methodname">Session.make</code>).
+        <code class="methodname">Session<wbr>.between</code> sagt, ob die Stellen
+        eines Knotens von dieser Art sind: Der Knoten ist ein Element des
+        Dokuments, dessen Deklaration keinen Text zulässt.</p>
+<p class="para">Eine Stelle gelangt dorthin und bewegt sich dort mit eigenen
+        Schritten.
+        <span id="dev-session-between-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.step_<wbr>between</code> bewegt die Stelle
+        eines Fachs über ein Tag (<code class="varname">deep</code>: in das Element
+        hinein, das hinter der Stelle beginnt, oder aus dem Behälter
+        hinaus, wenn er dort endet) oder über ein ganzes Element. In ein
+        Element, das als
+        Ganzes kommt und geht, und in eines, das laut Deklaration nichts
+        enthält, geht der Schritt nicht hinein
+        (<code class="methodname">Session<wbr>.goes_into</code>): Es wird in beiden
+        Richtungen mit einem einzigen Schritt überquert.
+        <code class="methodname">Session<wbr>.leave</code> bringt die Stelle eines
+        Fachs aus dem heraus, worin sie steht, an die nächstgelegene
+        Stelle zwischen Elementen, davor oder dahinter.</p>
+<p class="para"><span id="dev-session-between-indexterm-4" class="indexterm"></span><span id="dev-session-between-indexterm-5" class="indexterm"></span>Für alle, die eine solche Stelle zeigen, beschreibt
+        <code class="methodname">Session<wbr>.place_<wbr>between</code> sie in einer
+        einzigen Zeile. Darin stehen der Name des Behälters, der des
+        Elements, das vor der Stelle endet, und der des Elements, das
+        hinter ihr beginnt, ferner, wie viele Tags vor der Stelle und
+        hinter ihr stehen, und drei Zahlen zur Dokumentreihenfolge. Die
+        Anzahlen kommen von
+        <code class="methodname">Session.tags</code>; die Routine zählt die Tags
+        zwischen einer Stelle und dem, was eine Seite in einer Richtung
+        als Nächstes zeigt: Text oder ein Element, das als Ganzes
+        geht.
+        Mehrere Stellen zwischen Elementen teilen sich einen weißen
+        Streifen der Seite, und die Anzahlen bringen sie dort in eine
+        Reihenfolge: Je weniger Tags vor einer Stelle stehen, desto näher
+        ist sie dem, was davor steht.
+        <a class="xref" href="structure.html#structure-places">Abschnitt 6.1, „Stellen zwischen Elementen“ im Buch <cite>Benutzerhandbuch</cite></a> beschreibt, was ein Benutzer
+        davon sieht.</p>
+</section>
+</section>
+<section id="dev-session-steps" class="section">
+<h2 class="title"><span class="label">7.5. </span>Schritte, und was jeder Schritt durchläuft</h2>
+<p class="para"><span id="dev-session-steps-indexterm-1" class="indexterm"></span><span id="dev-session-steps-indexterm-2" class="indexterm"></span>Der Baum ändert sich in Schritten, jeder mit einer Umkehrung
+      (<a class="xref" href="dev-tree.html">Kapitel 4</a>), und das Dokument nimmt einen Schritt
+      nur an, wenn das, was er hinterlässt, gültig ist und keine Regel
+      denjenigen fernhält, der ihn verlangt
+      (<a class="xref" href="dev-document.html">Kapitel 5</a>). Die Sitzung
+      fügt in einer einzigen Routine hinzu, was ein Editor darum herum
+      braucht:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> take(<span class="k">mutable</span> <span class="n">this</span>: ref[Session], s: Step, as_host: bool) <span class="k">returns</span> i32
+{
+    ...
+    <span class="k">let</span> run typed_run_of(s)
+    <span class="k">var</span> count: u32 <span class="n">0</span>
+    <span class="k">if</span> run &#60;&#62; NONE
+        count := run_length(s.node, run)
+    changes_of(s, run)
+    touches(s, run)
+    <span class="k">var</span> inverse Step(S_REFUSED, NONE, R_STEP, <span class="n">0</span>, NONE, NONE, <span class="n">0</span>, <span class="n">false</span>, String())
+    <span class="k">if</span> as_host
+        inverse := document.step(s)
+    <span class="k">else</span>
+        inverse := document.edit(s)
+    <span class="k">if</span> inverse.kind = S_REFUSED
+        <span class="k">return</span> refuse(inverse.node, inverse.from, inverse.to)
+    carry(s, inverse)
+    stale := <span class="n">true</span>
+    changed_by(s.node, run, count)
+    <span class="n">1</span>
+}</code></pre>
+<p class="para">Drei Dinge werden angesehen, <em class="emphasis">bevor</em> der
+      Schritt ausgeführt wird, weil der Baum sie danach nicht mehr zeigt:
+      ob der Schritt nichts ändert als den Text eines einzigen
+      zusammenhängenden Stücks
+      (<code class="methodname">Session<wbr>.typed_<wbr>run_of</code>), welche
+      Elemente durch ihn hinzukommen, wegfallen oder an eine andere Stelle
+      geraten (<code class="methodname">Session<wbr>.changes_of</code>) und in welche
+      Datei er
+      geschrieben wird (<code class="methodname">Session<wbr>.touches</code>). Dann
+      nimmt das Dokument den Schritt als den des Hosts
+      (<code class="methodname">Document.step</code>) oder als den des Benutzers
+      (<code class="methodname">Document.edit</code>) an, die Stellen werden
+      mitgeführt, der Index der Elemente wird als veraltet markiert, und
+      es wird aufgezeichnet, was der Schritt für den Text bedeutet hat
+      (<code class="methodname">Session<wbr>.changed_by</code>).
+      <a class="xref" href="dev-session.html#dev-session-changed">Abschnitt 7.9</a> sagt, wozu die drei
+      Aufzeichnungen dienen. Ein Schritt, der abgelehnt wird, ist
+      trotzdem angesehen worden; dann ist mehr gemeldet, als geschehen
+      ist, und das kostet einen Gesamtsatz und sonst nichts.</p>
+<p class="para">Die einfachen Schritte sind dünne Hüllen, die zusammenstellen,
+      was der Schritt braucht, und
+      <code class="methodname">Session.take</code> aufrufen:
+      <code class="methodname">Session<wbr>.replace_text</code>,
+      <code class="methodname">Session<wbr>.insert_<wbr>element</code>,
+      <code class="methodname">Session<wbr>.split</code>,
+      <code class="methodname">Session.join</code>,
+      <code class="methodname">Session.wrap</code>,
+      <code class="methodname">Session<wbr>.unwrap</code>,
+      <code class="methodname">Session<wbr>.set_<wbr>attribute</code> und
+      <code class="methodname">Session<wbr>.remove_<wbr>attribute</code>. Jede nimmt
+      <code class="varname">as_host</code> als erstes Argument. Ein Host ändert mit
+      ihnen, wovon der Benutzer ferngehalten wird
+      (<a class="xref" href="host.html#host-fields">Abschnitt 25.3, „Felder“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<section id="dev-session-commands" class="section">
+<h3 class="title"><span class="label">7.5.1. </span>Befehle: alle Schritte oder keiner</h3>
+<p class="para"><span id="dev-session-commands-indexterm-1" class="indexterm"></span><span id="dev-session-commands-indexterm-2" class="indexterm"></span>Was eine Hand mit einem Text tut, ist meist mehr als ein
+        Schritt. Was ausgewählt ist, verschwindet aus den drei Elementen,
+        in die es hineinreicht; aus zwei Absätzen wird einer. Ein Befehl
+        führt seine Schritte als Bearbeitungen des Benutzers aus, und zwar
+        alle oder keinen. Jeder Befehl hat dasselbe Gerüst: Er merkt sich
+        die beiden Stellen der Auswahl und den Stand des Verlaufs
+        (<code class="methodname">Document<wbr>.done_<wbr>count</code>), führt seine
+        Schritte aus und ruft, wenn einer abgelehnt wird,
+        <code class="methodname">Session<wbr>.give_up</code> auf; diese Routine nimmt
+        die Schritte bis zu diesem Stand zurück
+        (<code class="methodname">Document<wbr>.abandon</code>) und legt die beiden
+        Stellen wieder dorthin, wo sie waren. Dokument und Auswahl sind
+        dann, wie sie waren, und der Grund der Ablehnung lässt sich immer
+        noch lesen.</p>
+<p class="para"><span id="dev-session-commands-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.erase</code> ist der Befehl, mit dem
+        die meisten anderen beginnen. Er ordnet die beiden Stellen, lehnt
+        eine Auswahl ab, die aus einer Zelle einer Tabelle hinausreicht,
+        und übergibt die Stellen an
+        <code class="methodname">Session<wbr>.erase_<wbr>between</code>: Ein Element, in
+        das der Bereich hineinreicht, verliert, was im Bereich liegt;
+        eines, das der Bereich bis zu seinem Anfang oder Ende überdeckt,
+        geht als Ganzes, sofern es keinen Absatz erzeugt; und wenn die
+        beiden Stellen in zwei Absätzen liegen, kommt das, was vom zweiten
+        übrig ist, an das Ende des ersten. Danach nimmt
+        <code class="methodname">Session.tidy</code> ein Element in der Zeile
+        weg, das seinen ganzen Inhalt verloren hat, und
+        <code class="methodname">Session.mend</code> macht aus zwei Elementen,
+        die mit demselben Namen und denselben Attributen nebeneinander zu
+        stehen kamen, wieder eines: Was die Eingabetaste in zwei geteilt
+        hat, macht die Rücktaste zu einem.
+        <code class="methodname">Session.type</code>,
+        <code class="methodname">Session<wbr>.paste</code>,
+        <code class="methodname">Session<wbr>.place_<wbr>element</code> und
+        <code class="methodname">Session<wbr>.break_<wbr>block</code> löschen zuerst, was
+        ausgewählt ist, und führen dann ihren eigenen Schritt aus.</p>
+<p class="para"><span id="dev-session-commands-indexterm-4" class="indexterm"></span>Die Eingabetaste, <code class="methodname">Session<wbr>.break_<wbr>block</code>,
+        teilt jedes Element, in dem die Schreibmarke steht, bis hinauf zu
+        ihrem Absatz und dann den Absatz. Die zweiten Hälften erzeugt
+        <code class="methodname">Session.like</code>: mit dem Namen und den
+        Attributen der ersten, aber ohne ein Attribut, das als ID
+        deklariert ist, denn zwei Elemente haben nicht dieselbe ID.</p>
+<p class="para"><span id="dev-session-commands-indexterm-5" class="indexterm"></span>Eine Liste, ein Abschnitt, ein Eintrag mit Begriffen oder ein
+        Absatz, der aus dem Text einer Zelle erzeugt wird, lässt sich
+        nicht in Schritten aufbauen, von denen jeder ein gültiges Dokument
+        hinterlässt: Ein Absatz, der den Namen eines Listenpunkts bekommt,
+        ist nicht gültig, bis die Liste um ihn liegt. Diese Befehle rufen
+        zuerst <code class="methodname">Document<wbr>.loosen</code> auf, führen ihre
+        Schritte durch Ungültiges hindurch aus und enden in
+        <code class="methodname">Session<wbr>.arrive</code>; diese Routine hebt die
+        Lockerung des Dokuments wieder auf
+        (<code class="methodname">Document<wbr>.tighten</code>) und gibt auf, wenn ein
+        Schritt abgelehnt wurde oder das Dokument, bei dem der Befehl
+        angekommen ist, nicht gültig ist. <a class="xref" href="dev-document.html">Kapitel 5</a>
+        erklärt den Mechanismus. Die Befehle selbst lesen sich wie eine
+        Beschreibung dessen, was sie mit dem Baum tun:
+        <code class="methodname">Session<wbr>.list_on</code> und
+        <code class="methodname">Session<wbr>.list_off</code> für Listen, deren
+        Listenpunkte Absätze sind, <code class="methodname">Session<wbr>.held_on</code>,
+        <code class="methodname">Session<wbr>.held_off</code>,
+        <code class="methodname">Session<wbr>.item_<wbr>break</code>,
+        <code class="methodname">Session<wbr>.item_<wbr>deeper</code> und
+        <code class="methodname">Session<wbr>.item_<wbr>shallower</code> für Listen, deren
+        Listenpunkte Absätze enthalten,
+        <code class="methodname">Session<wbr>.entry_on</code> und
+        <code class="methodname">Session<wbr>.entry_off</code> für eine Liste von
+        Begriffen,
+        <code class="methodname">Session<wbr>.section_here</code>,
+        <code class="methodname">Session<wbr>.section_<wbr>deeper</code>,
+        <code class="methodname">Session<wbr>.section_<wbr>shallower</code> und
+        <code class="methodname">Session<wbr>.section_join</code> für Abschnitte,
+        <code class="methodname">Session<wbr>.break_<wbr>block_as</code> für die
+        Eingabetaste in einer Überschrift,
+        <code class="methodname">Session<wbr>.cell_<wbr>break</code> für die Eingabetaste
+        in einer Zelle.</p>
+<p class="para">Keiner dieser Befehle kennt einen Namen eines Dokumenttyps.
+        Der Aufrufer sagt mit jedem Befehl, welche Elemente die Liste, ihr
+        Listenpunkt und der einfache Absatz sind, welche die Ebenen der
+        Abschnitte, welche die Tabelle, ihre Tabellenzeile und ihre Zelle:
+        als Wörter, die durch Leerzeichen getrennt sind
+        (<code class="methodname">Session<wbr>.word_at</code> holt eines heraus). Nur
+        was zwischen den Befehlen gelten muss, wird einmal gesagt:
+        <code class="methodname">Session<wbr>.block</code>,
+        <code class="methodname">Session.cell</code> (eine Zelle bleibt, wo sie
+        ist: Nichts wird gelöscht, was aus einer Zelle hinausreicht, und die
+        Eingabetaste erzeugt keine zweite Zelle),
+        <code class="methodname">Session<wbr>.island</code>
+        (<a class="xref" href="host.html#host-islands">Abschnitt 25.4, „Inseln“ im Buch <cite>Benutzerhandbuch</cite></a>) und
+        <code class="methodname">Session<wbr>.keeps_<wbr>lines</code>.</p>
+</section>
+</section>
+<section id="dev-session-marks" class="section">
+<h2 class="title"><span class="label">7.6. </span>Auszeichnungen</h2>
+<p class="para"><span id="dev-session-marks-indexterm-1" class="indexterm"></span>Eine Auszeichnung ist ein Element, das über Text gelegt ist:
+      fett, eine Sprache, ein Link. Welches Element eine Auszeichnung ist,
+      sagt der Aufrufer, indem er es nennt; ob sie an einer Stelle stehen
+      darf, sagt die DTD, Schritt für Schritt. Eine Auszeichnung über das
+      zu legen, was ausgewählt ist, heißt, jede Strecke der Auswahl zu
+      umschließen, die noch nicht in einem solchen Element liegt; sie
+      wegzunehmen heißt, die Auszeichnungen zu teilen, in denen die
+      Auswahl endet, und die aufzulösen, die sie überdeckt. Vier Routinen
+      erledigen diese Arbeit an den Enden, die in den Fächern 6 und 7
+      aufbewahrt sind, mit Fach 5 als ihrem Cursor:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.split_out</code><span id="dev-session-marks-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Stelle in einem Fach kommt außerhalb aller Elemente
+            mit dem genannten Namen zu stehen, in denen sie liegt: Diese
+            Elemente werden dort geteilt, und mit ihnen die Elemente
+            darin, in denen die Stelle ebenfalls liegt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.strip</code><span id="dev-session-marks-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An die Stelle jedes Elements des Namens, das von der
+            Auswahl überdeckt wird, tritt sein Inhalt. Elemente, von denen der
+            Benutzer ferngehalten wird, werden übergangen, mit allem, was
+            in ihnen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.cover</code><span id="dev-session-marks-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Jede Strecke der Auswahl, die in keinem Element des Namens
+            liegt, kommt in eines. Eine Strecke besteht aus Text und aus
+            den Elementen, die von der Auswahl überdeckt werden, keinen
+            Absatz erzeugen, nicht gesperrt sind und nicht selbst den
+            Namen tragen. Lässt
+            das Dokument kein solches Element um eine ganze Strecke zu,
+            versucht es die Routine mit dem Text, mit dem die Strecke
+            beginnt, oder mit ihrem einen Element, geht dann in das
+            Element hinein und versucht es mit dem, was darin ist. Stücke,
+            die nebeneinander zu stehen kommen, werden zu einem
+            zusammengefügt (<code class="methodname">Session<wbr>.mend_at</code>). Die
+            Antwort ist, wie viele Elemente erzeugt wurden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.named_<wbr>above</code><span id="dev-session-marks-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das nächstgelegene Element des Namens: der Knoten selbst
+            oder eines, in dem er liegt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-session-marks-indexterm-6" class="indexterm"></span><code class="methodname">Session.mark</code> streift erst ab und
+      überdeckt dann, sodass eine einzige Auszeichnung über allem liegt,
+      was ausgewählt ist, in so vielen Stücken, wie die Elemente ergeben,
+      in die sie hineinreicht; wenn nicht ein einziges Stück die
+      Auszeichnung angenommen hat, gibt die Routine auf.
+      <code class="methodname">Session<wbr>.unmark</code> teilt an beiden Enden heraus
+      und streift ab. <code class="methodname">Session<wbr>.marked</code> sagt, ob der
+      ganze Text der Auswahl in Elementen des Namens liegt, und wenn
+      nichts ausgewählt ist, ob das, was an der Schreibmarke getippt wird,
+      darin läge (nach <code class="methodname">Session<wbr>.settle</code>).</p>
+<section id="dev-session-kinds" class="section">
+<h3 class="title"><span class="label">7.6.1. </span>Zwei Auszeichnungen, die ein Element sind</h3>
+<p class="para"><span id="dev-session-kinds-indexterm-1" class="indexterm"></span><span id="dev-session-kinds-indexterm-2" class="indexterm"></span>In DocBook ist kursiv ein <code class="tag">emphasis</code> und fett ein
+        <code class="tag">emphasis</code> mit einem Attribut
+        <code class="tag">role</code>. Zwei Auszeichnungen sind dann
+        ein Element, unterschieden durch ein Attribut, und ein Text kann
+        beide haben, ein Element im anderen. Die Sitzung nennt eine solche
+        Auszeichnung eine <em class="emphasis">Art</em> ihres Elements.
+        <code class="methodname">Session<wbr>.mark_as</code>,
+        <code class="methodname">Session<wbr>.marked_as</code> und
+        <code class="methodname">Session<wbr>.place_<wbr>part_as</code> nehmen den Namen,
+        das Attribut und seine Werte, jeden in einer eigenen Zeile; der
+        erste Wert ist der, der geschrieben wird. Wird gar kein Wert
+        angegeben, ist die Auszeichnung gemeint, die aus dem Element
+        <em class="emphasis">ohne</em> das Attribut besteht. Diese Routinen
+        belegen vier Felder
+        (<code class="methodname">Session<wbr>.as_kind</code>:
+        <code class="property">kind_on</code>, <code class="property">kind_attribute</code>,
+        <code class="property">kind_plain</code>, <code class="property">kind_lines</code>),
+        rufen die einfache Routine auf und löschen die Felder wieder
+        (<code class="methodname">Session<wbr>.no_kind</code>).</p>
+<p class="para"><span id="dev-session-kinds-indexterm-3" class="indexterm"></span>Solange die Felder belegt sind, beantwortet
+        <code class="methodname">Session<wbr>.is_kind</code> die Frage „Ist dieses
+        Element eine Auszeichnung des Namens?“ mit Blick auf die Art: Das
+        Attribut muss einen der Werte haben, oder es muss fehlen. Jede der
+        Routinen oben stellt diese Frage, und so dient ein und derselbe
+        Rumpf sowohl den Arten als auch den einfachen Auszeichnungen eines
+        Hosts, die keine Art haben und wie eh und je durch
+        <code class="methodname">Session.mark</code>,
+        <code class="methodname">Session<wbr>.unmark</code> und
+        <code class="methodname">Session<wbr>.marked</code> gehen.
+        <code class="methodname">Session<wbr>.fresh</code> erzeugt das Element
+        für eine neue Auszeichnung und gibt dem Attribut den ersten Wert,
+        wenn die Art einen hat.</p>
+</section>
+<section id="dev-session-valued" class="section">
+<h3 class="title"><span class="label">7.6.2. </span>Auszeichnungen mit einem Wert, und Attribute von Absätzen</h3>
+<p class="para"><span id="dev-session-valued-indexterm-1" class="indexterm"></span><span id="dev-session-valued-indexterm-2" class="indexterm"></span>Eine Auszeichnung kann mehr sagen, als dass sie da ist: eine
+        Größe, eine Farbe. Das ist ein Attribut ihres Elements, und ein
+        Element des Namens kann mehrere tragen, von denen jedes für sich
+        gesetzt und weggenommen wird.
+        <code class="methodname">Session<wbr>.mark_<wbr>attribute</code> teilt die Elemente
+        des Namens an den Enden der Auswahl, überdeckt, was in keinem
+        liegt, und setzt das Attribut an jedem dieser Elemente oder nimmt
+        es dort weg (<code class="methodname">Session<wbr>.value_<wbr>within</code>). Die
+        Routine sagt nicht noch einmal, was ein Element darum herum schon
+        sagt; ein Element, das ohne jedes Attribut zurückbleibt, fällt
+        weg; und Nachbarn, die gleich geworden sind, werden wieder eines
+        (<code class="methodname">Session<wbr>.mend_<wbr>within</code>).
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> liest den Wert für die
+        ganze Auswahl: überall ein und derselbe Wert, keiner, oder nicht
+        überall derselbe.</p>
+<p class="para">Wie ein Absatz gesetzt wird, steht in den meisten Dokumenten in
+        einem Attribut seines Elements.
+        <code class="methodname">Session<wbr>.block_<wbr>attribute</code> setzt eines an
+        jedem Absatz, den die Auswahl berührt, und
+        <code class="methodname">Session<wbr>.block_step</code> bewegt es in einer
+        Liste von Werten einen Schritt weiter oder zurück. Ein Absatz,
+        dessen Deklaration das Attribut oder den Wert nicht zulässt, lehnt
+        seinen Schritt ab und bleibt, wie er ist; der Befehl gilt als
+        ausgeführt, wenn ein Absatz ihn angenommen hat.</p>
+</section>
+</section>
+<section id="dev-session-made" class="section">
+<h2 class="title"><span class="label">7.7. </span>Der Platz für das, was als Nächstes getippt wird</h2>
+<p class="para"><span id="dev-session-made-indexterm-1" class="indexterm"></span>Ein Benutzer schaltet Fett ein, ohne dass etwas ausgewählt ist,
+      und tippt dann. Der getippte Text muss fett sein, und schon vor dem
+      ersten Zeichen soll die Seite zeigen, dass er es sein wird: die
+      Schreibmarke in der Form von fettem Text, die Schaltfläche gedrückt.
+      Die Sitzung merkt sich das nicht als Wunsch. Sie <em class="emphasis">legt den
+      Platz im Dokument an</em>, sodass die Satzmaschine ihn setzt
+      und alles, was das Dokument liest, ihn sieht, und sie nimmt den
+      Platz wieder weg, als wäre er nie da gewesen, wenn der Benutzer
+      weggeht, ohne zu tippen. All das braucht
+      <code class="property">exact</code>: In einer Sitzung, in der getippter Text
+      so wird, „wie das Zeichen davor ist“, käme er bei einer Schreibmarke
+      am Anfang eines leeren Elements außerhalb dieses Elements zu
+      stehen.</p>
+<p class="para"><span id="dev-session-made-indexterm-2" class="indexterm"></span>Die einfache Form ist
+      <code class="methodname">Session<wbr>.lay_<wbr>hollow</code>: Ein Element mit einem
+      gegebenen Namen kommt leer an der Schreibmarke herein, in einer
+      eigenen Gruppe, und die Schreibmarke geht hinein. Es wird nur
+      gelegt, wenn
+      nichts ausgewählt ist, und nur, wenn es Text aufnimmt und nichts
+      enthalten muss. Die Sitzung merkt sich das Element
+      (<code class="property">hollow_node</code>) und wie viele Schritte ausgeführt
+      waren, als es hereingekommen war
+      (<code class="property">hollow_done</code>).</p>
+<p class="para"><span id="dev-session-made-indexterm-3" class="indexterm"></span>Die allgemeine Form legt einen Platz aus mehreren Änderungen an,
+      denn um eine Auszeichnung in ihrem Inneren
+      <em class="emphasis">aus</em>zuschalten, braucht es mehr als ein leeres
+      Element:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_<wbr>begin</code></dt>
+<dd class="listitem"><p class="para">Verwirft einen Platz, der besteht, beginnt eine Gruppe
+            und merkt sich, wo der Verlauf und die Schreibmarke stehen
+            (<code class="property">place_mark</code>,
+            <code class="property">place_h</code>,
+            <code class="property">place_at</code>). Die Antwort ist 0, wenn kein
+            Platz angelegt werden kann, weil die Sitzung nicht exakt ist
+            oder etwas ausgewählt ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_part</code><span id="dev-session-made-indexterm-4" class="indexterm"></span>,
+          <code class="methodname">Session<wbr>.place_<wbr>part_as</code></dt>
+<dd class="listitem"><p class="para">Die Schreibmarke kommt außerhalb der Auszeichnungen eines
+            Namens oder einer Art zu stehen, bis hinauf zu ihrem Absatz:
+            Diese werden dort geteilt, wo die Schreibmarke steht. Worin die
+            Schreibmarke außerdem steht, eine andere Auszeichnung oder
+            irgendein Element in der Zeile, wird mit ihnen geteilt und
+            leer wieder zwischen die Hälften gelegt, mit der Schreibmarke
+            darin, sodass für das, was als Nächstes getippt wird, alles
+            gilt wie vorher, außer dieser Auszeichnung. Das Teilen geht nach
+            außen weiter durch Elemente, die keinen eigenen Text haben
+            (<code class="methodname">Session<wbr>.says_text</code>): Die Schreibmarke
+            muss in etwas zu stehen kommen, das sagt, wie sein Text
+            gesetzt wird, und von einem Element ohne Inhalt sagt die
+            Satzmaschine das.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_lay</code></dt>
+<dd class="listitem"><p class="para">Ein Element kommt leer dort herein, wo die Schreibmarke
+            jetzt steht, mit der Schreibmarke darin, so wie
+            <code class="methodname">Session<wbr>.lay_<wbr>hollow</code> eines
+            legt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_end</code></dt>
+<dd class="listitem"><p class="para">1, wenn jetzt ein Platz besteht, 0, wenn das Dokument ist,
+            wie es war. Die Routine zeichnet den Platz als angelegt auf
+            (<code class="property">place_made</code>,
+            <code class="property">made_h</code>, <code class="property">made_at</code>,
+            <code class="property">made_empty</code>) und belegt
+            <code class="property">hollow_node</code> und
+            <code class="property">hollow_done</code> wie für ein leeres
+            Element.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wird unterwegs ein Schritt abgelehnt, wird alles zurückgenommen
+      (<code class="methodname">Session<wbr>.place_fail</code>).
+      <code class="methodname">Session<wbr>.place_<wbr>enter</code> ist der umgekehrte Fall
+      und ändert nichts: Wird eine Auszeichnung direkt hinter oder direkt
+      vor einer gleichen eingeschaltet, führt sie die vorhandene
+      Auszeichnung fort; die Schreibmarke geht also in die vorhandene
+      hinein.</p>
+<p class="para"><span id="dev-session-made-indexterm-5" class="indexterm"></span><span id="dev-session-made-indexterm-6" class="indexterm"></span>Ob ein Platz besteht, zeigt ein einziger Vergleich:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> placed(<span class="n">this</span>: Session) <span class="k">returns</span> bool
+{
+    <span class="k">if</span> hollow_node = NONE
+        <span class="k">return</span> <span class="n">false</span>
+    <span class="k">if</span> document.done_count() &#60;&#62; hollow_done
+        <span class="k">return</span> <span class="n">false</span>
+    tree.in_document(hollow_node)
+}</code></pre>
+<p class="para">Der Platz ist nur so lange ein Platz, wie nichts ausgeführt
+      wurde, seit er angelegt wurde. Das erste Zeichen, das hineingetippt
+      wird, ist ein Schritt, die Zahl der Schritte rückt weiter, und von
+      da an gehört der Platz dem Dokument: Er wird als eines
+      zurückgenommen, mit dem Text darin.
+      <code class="methodname">Session<wbr>.hollow</code> ist enger: Die
+      Routine liefert das Element, und nur, solange dieses Element leer
+      ist. Ein Platz, der durch Teilen entstanden ist, mit der
+      Schreibmarke zwischen zwei Hälften in einem Element, das neben ihr
+      Inhalt hat, besteht zwar, hat aber kein leeres Element.</p>
+<p class="para"><span id="dev-session-made-indexterm-7" class="indexterm"></span><code class="methodname">Session<wbr>.drop_<wbr>hollow</code> nimmt einen Platz
+      weg, der noch besteht; die Routine ruft
+      <code class="methodname">Session<wbr>.unplace</code> auf: Die Gruppe wird
+      zurückgenommen, was wiederhergestellt werden könnte, wird vergessen
+      (<code class="methodname">Document<wbr>.forget_<wbr>forth</code>), und eine
+      Schreibmarke, die noch im Platz steht, geht dorthin zurück, wo sie
+      stand, bevor der Platz angelegt wurde.
+      <code class="methodname">Session<wbr>.group</code> verwirft den Platz, bevor die
+      Routine die nächste Gruppe beginnt, sodass ein Platz nie bis in
+      einen weiteren Befehl überdauert; der Editor verwirft ihn, wenn die
+      Schreibmarke anderswohin geht
+      (<a class="xref" href="dev-editor.html">Kapitel 12</a>).</p>
+<p class="para"><span id="dev-session-made-indexterm-8" class="indexterm"></span>Eines bleibt nach dem ersten Zeichen zu tun.
+      <code class="methodname">Session<wbr>.place_part</code> hat vielleicht ein
+      Element nur geteilt, um der Schreibmarke ihre Form zu geben, und es
+      leer wieder zwischen seine Hälften gelegt. Mit Text darin gleicht
+      das Element seinen Nachbarn auf beiden Seiten.
+      <code class="methodname">Session<wbr>.place_<wbr>typed</code> wird direkt nach dem
+      Tippen aufgerufen und schließt beide Nähte in der Gruppe dieses
+      Texts; die Datei hat dann dort wieder ein einziges Element, wo sie
+      eines hatte.</p>
+</section>
+<section id="dev-session-undo" class="section">
+<h2 class="title"><span class="label">7.8. </span>Gruppen, zurück und wieder vor</h2>
+<p class="para"><span id="dev-session-undo-indexterm-1" class="indexterm"></span><span id="dev-session-undo-indexterm-2" class="indexterm"></span>Der Verlauf gehört dem Dokument
+      (<a class="xref" href="dev-tree.html">Kapitel 4</a>): Schritte in Gruppen, und eine Gruppe
+      ist das, was ein Rückgängig zurücknimmt. Die Sitzung entscheidet
+      nichts darüber, wo eine Gruppe endet. Ihr Aufrufer ruft
+      <code class="methodname">Session<wbr>.group</code> vor einem Befehl auf, und
+      alles bis zum nächsten solchen Aufruf ist eine Gruppe. Ob ein
+      getipptes Wort eine Gruppe ergibt oder fünf, bestimmt deshalb der
+      Editor.</p>
+<p class="para"><span id="dev-session-undo-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.take_back</code> nimmt die letzte
+      Gruppe Schritt für Schritt zurück. Jeder Schritt wird vorher
+      genauso angesehen wie einer, der ausgeführt wird
+      (<code class="methodname">Session<wbr>.changes_by</code>, das
+      <code class="methodname">Session<wbr>.changed_by</code>,
+      <code class="methodname">Session<wbr>.changes_of</code> und
+      <code class="methodname">Session<wbr>.touches</code> aufruft); ein
+      zurückgenommenes Zeichen gilt also ebenso wie ein getipptes als
+      geänderter Text eines einzigen zusammenhängenden Stücks.
+      Dann werden die Stellen durch die Umkehrungen mitgeführt, und die
+      beiden Stellen der Auswahl werden in einen Absatz gebracht
+      (<code class="methodname">Session<wbr>.into_<wbr>block</code>).
+      <code class="methodname">Session.redo</code> ist das Spiegelbild
+      davon.</p>
+<p class="para"><span id="dev-session-undo-indexterm-4" class="indexterm"></span><span id="dev-session-undo-indexterm-5" class="indexterm"></span>Drei Routinen nehmen eine Gruppe zurück, und sie unterscheiden
+      sich darin, was zum Wiederherstellen übrig bleibt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Routine</th>
+<th class="entry" scope="col">Was sie tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.take_back</code></td>
+<td class="entry">Die letzte Gruppe, was immer sie ist. Sie kann wiederhergestellt werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session.undo</code></td>
+<td class="entry">Was die Taste des Benutzers verlangt: Solange ein Platz für das besteht, was als Nächstes getippt wird, fällt dieser Platz weg, und nichts bleibt, was wiederhergestellt werden könnte; sonst <code class="methodname">Session<wbr>.take_back</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.revoke</code></td>
+<td class="entry"><code class="methodname">Session.undo</code>, und was wiederhergestellt werden könnte, wird vergessen: für einen Befehl, der ein Dokument hinterlassen hat, das sein Stylesheet nicht setzt, und der kein Schritt des Verlaufs ist.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-session-changed" class="section">
+<h2 class="title"><span class="label">7.9. </span>Was ein Schritt als geändert meldet</h2>
+<p class="para"><span id="dev-session-changed-indexterm-1" class="indexterm"></span>Eine Seite, die für jeden Tastendruck das ganze Dokument neu setzte,
+      wäre in einem Buch unbrauchbar. Die Satzmaschine kann einen
+      Tastendruck aus den Seiten setzen, die sie aufbewahrt hat, die
+      Rechtschreibung kann einen einzigen Absatz prüfen, und die
+      Anwendung kann eine einzige Datei fragen, ob sie sich geändert hat –
+      aber nur, wenn der Kern genau sagt, wie wenig geschehen ist. Dafür
+      führt die Sitzung vier kleine Aufzeichnungen. Jede besteht aus einem
+      Zustand mit drei Werten (nichts, eine Sache, mehr) und daneben der
+      einen Sache; jede wird von <code class="methodname">Session.take</code> und von
+      den Schritten gespeist, die zurückgenommen und wiederhergestellt
+      werden; und jede fällt auf „mehr“ zurück, sobald sie nicht sicher
+      sein kann.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Aufzeichnung</th>
+<th class="entry" scope="col">Die eine Sache</th>
+<th class="entry" scope="col">Für wen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">typed_<wbr>state</code>, mit <code class="property">typed_<wbr>holder</code>, <code class="property">typed_run</code>, <code class="property">typed_<wbr>count</code></td>
+<td class="entry">Ein zusammenhängendes Stück Text eines Elements: sein Text zwischen zwei seiner Kindelemente oder zwischen einem Kindelement und einem seiner Enden.</td>
+<td class="entry">Eine Satzmaschine, die einen Tastendruck aus dem setzt, was sie aufbewahrt hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">changed_<wbr>state</code>, mit <code class="property">changed_<wbr>parent</code>, <code class="property">changed_<wbr>first</code>, <code class="property">changed_<wbr>behind</code>, <code class="property">changed_<wbr>count</code></td>
+<td class="entry">Der Inhalt eines Elements und darin ein Bereich von Elementen, die hinzugekommen oder weggefallen sind oder in einem anderen Element stehen.</td>
+<td class="entry">Eine Satzmaschine, die ein geändertes Dokument mit dem setzt, was sie vom vorigen aufbewahrt hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">spell_<wbr>changed</code>, mit <code class="property">spell_<wbr>holder</code></td>
+<td class="entry">Der Text eines Elements, gleich in welchem Stück.</td>
+<td class="entry">Die Rechtschreibung (<a class="xref" href="dev-spelling.html">Kapitel 8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">touch_<wbr>stamp</code>, <code class="property">touch_all</code>, <code class="property">touch_<wbr>files</code></td>
+<td class="entry">Die eine Datei, in die ein Schritt geschrieben wird.</td>
+<td class="entry">Wer die Dateien an dem prüft, was in einem Verzeichnis liegt (<a class="xref" href="dev-app-page.html">Kapitel 19</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-session-typed" class="section">
+<h3 class="title"><span class="label">7.9.1. </span>Der Text eines zusammenhängenden Stücks</h3>
+<p class="para"><span id="dev-session-typed-indexterm-1" class="indexterm"></span><span id="dev-session-typed-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.typed_<wbr>run_of</code> sieht sich einen
+        Schritt an, bevor er ausgeführt wird, und antwortet mit einem
+        Stück – angegeben als die Zahl der Kindelemente, die vor ihm
+        stehen – oder mit <code class="constant">NONE</code>. Ein Stück nennt sie
+        nur für ein Ersetzen in einem Element, bei dem Text hereinkommt,
+        Text eines einzigen Stücks wegfällt und unter dem, was
+        hereinkommt, kein Zeichen ist, das eine Zeile beendet.
+        <code class="methodname">Session<wbr>.changed_by</code> schaltet dann den
+        Zustand weiter: Der erste solche Schritt zeichnet den Behälter,
+        das Stück und die Zahl der Zeichen auf, die das Stück vorher hatte
+        (<code class="methodname">Session<wbr>.run_<wbr>length</code>); ein zweiter Schritt
+        im selben Stück ändert nichts; jeder andere Schritt macht daraus
+        „mehr“. Der Aufrufer liest <code class="methodname">Session<wbr>.typed</code>
+        und, beim Zustand 1,
+        <code class="methodname">Session<wbr>.typed_<wbr>element</code> (einen Index in
+        Dokumentreihenfolge), <code class="methodname">Session<wbr>.typed_from</code>
+        (die eigenen Zeichen des Elements vor dem Stück),
+        <code class="methodname">Session<wbr>.typed_<wbr>before</code> (wie viele das Stück
+        hatte) und <code class="methodname">Session<wbr>.typed_text</code> (das Stück,
+        wie es jetzt ist). <code class="methodname">Session<wbr>.typed_<wbr>begin</code>
+        beginnt diese Aufzeichnung ganz von vorn und mit ihr auch die
+        darüber, was sich an den Elementen geändert hat. Wie der Editor daraus einen
+        Tastendruck macht, der aus den aufbewahrten Seiten gesetzt wird,
+        steht in <a class="xref" href="dev-editor.html">Kapitel 12</a>.</p>
+</section>
+<section id="dev-session-changes" class="section">
+<h3 class="title"><span class="label">7.9.2. </span>Der Inhalt eines Elements</h3>
+<p class="para"><span id="dev-session-changes-indexterm-1" class="indexterm"></span>Für einen Schritt, der mehr ist als Text, nennt
+        <code class="methodname">Session<wbr>.changes_of</code> ein Element, dessen
+        Inhalt der Schritt ändert und das selbst das Element bleibt, das
+        es war. Dazu nennt die Routine als einen Bereich von Indizes in
+        Dokumentreihenfolge die Elemente darin, die nach dem Schritt
+        hinzugekommen oder weggefallen sind oder in einem anderen Element
+        stehen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Schritt</th>
+<th class="entry" scope="col">Das genannte Element</th>
+<th class="entry" scope="col">Der Bereich darin</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Ersetzen</td>
+<td class="entry">der Behälter</td>
+<td class="entry">die Elemente, die wegfallen, und die, die hinzukommen</td>
+</tr>
+<tr class="row"><td class="entry">Umschließen</td>
+<td class="entry">der Behälter</td>
+<td class="entry">die Hülle und das, worum sie gelegt wird</td>
+</tr>
+<tr class="row"><td class="entry">Teilen</td>
+<td class="entry">das, worin das Element steht</td>
+<td class="entry">das Element und alles darin: seine zweite Hälfte kommt neben das Element zu stehen, nicht in das Element</td>
+</tr>
+<tr class="row"><td class="entry">Verbinden</td>
+<td class="entry">das, worin das Element steht</td>
+<td class="entry">das Element, das Element dahinter, das wegfällt, und alles in beiden</td>
+</tr>
+<tr class="row"><td class="entry">Auflösen, Attribut</td>
+<td class="entry">das, worin das Element steht</td>
+<td class="entry">das Element und alles darin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Bereich wird als <code class="property">changed_<wbr>first</code>
+        aufbewahrt, dem Index seines ersten Elements, und als
+        <code class="property">changed_<wbr>behind</code>, der Zahl der Elemente, die
+        hinter ihm bis zum letzten des Dokuments stehen. Auf das Zählen
+        vom Ende her kommt es an: Die Elemente hinter einer Änderung
+        behalten ihren Abstand zum Ende, was immer vor ihnen hinzugekommen
+        oder weggefallen ist, und so beschreibt dasselbe Zahlenpaar den
+        Bereich im Dokument vorher und im Dokument jetzt.
+        <code class="methodname">Session<wbr>.changed_was</code> und
+        <code class="methodname">Session<wbr>.changed_now</code> geben seine Länge in
+        dem einen und in dem anderen an, aus
+        <code class="property">changed_<wbr>count</code> (der Zahl der Elemente bei
+        <code class="methodname">Session<wbr>.typed_<wbr>begin</code>) und der Zahl
+        jetzt.</p>
+<p class="para">Mehrere Schritte werden im untersten Element zusammengefasst,
+        in dem sie alle liegen (<code class="methodname">Session<wbr>.common</code>).
+        Liegt dieses Element höher als ein zuvor genanntes, nimmt
+        <span id="dev-session-changes-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.changed_<wbr>around</code>
+        dasjenige Kind des gemeinsamen Elements als Ganzes in den Bereich
+        auf, unter dem das früher genannte liegt. Schritte, die wieder nur
+        Text desselben Elements ändern, kosten nichts: Der Bereich wird
+        nicht einmal nachgeschlagen, solange sich sonst nichts ändert
+        (<code class="property">changed_<wbr>first</code> ist
+        <code class="constant">NONE</code>, bis
+        <code class="methodname">Session<wbr>.changed_<wbr>place</code> es füllt). Nach
+        64 Schritten, die angesehen werden mussten, oder wenn das zu
+        nennende Element das Dokument selbst wäre, ist der Zustand „mehr“.
+        <code class="methodname">Session<wbr>.changed</code> prüft noch einmal, dass
+        das genannte Element noch ein Element des Dokuments ist und dass
+        die Zahlen zusammenpassen, und antwortet; der Aufrufer liest
+        <code class="methodname">Session<wbr>.changed_<wbr>element</code>,
+        <code class="methodname">Session<wbr>.changed_at</code>,
+        <code class="methodname">Session<wbr>.changed_now</code> und
+        <code class="methodname">Session<wbr>.changed_was</code>.</p>
+</section>
+<section id="dev-session-touched" class="section">
+<h3 class="title"><span class="label">7.9.3. </span>Die Datei, in die ein Schritt geschrieben wird</h3>
+<p class="para"><span id="dev-session-touched-indexterm-1" class="indexterm"></span><span id="dev-session-touched-indexterm-2" class="indexterm"></span>Eine Datei eines Dokuments wird aus dem ganzen Baum geschrieben
+        (<a class="xref" href="dev-source.html">Kapitel 6</a>). Ein Buch besteht aus fünfzig
+        Dateien, und ein Tastendruck liegt in einer davon; eine Anwendung,
+        die nach jedem Tastendruck alle fünfzig schriebe, um zu sehen,
+        welche sich geändert hat, verbrächte dort den größten Teil der
+        Zeit des Tastendrucks. Stattdessen nennt
+        <code class="methodname">Session<wbr>.touches</code> die Datei. Auf eine
+        einzige Datei kann sich die Routine beim Text eines Stücks
+        festlegen, bei einem Attribut und bei einem Schritt im Inhalt
+        eines Elements, in dem kein Element liegt, das eine eigene Datei
+        ist (<code class="methodname">Source<wbr>.files_<wbr>within</code>); es ist dann
+        die Datei, in die das Element geschrieben wird
+        (<code class="methodname">Source<wbr>.written_in</code>). Sonst, und immer,
+        wenn irgendeine Datei des Dokuments mehr als ein Element enthält
+        (<code class="methodname">Source<wbr>.whole_<wbr>files</code> ist falsch),
+        sagt sie
+        „irgendeine von ihnen“ (<code class="methodname">Session<wbr>.touch_any</code>):
+        Die Referenz auf eine Datei kann mit dem Schritt kommen oder
+        gehen, und davon hängt dann ab, ob die Datei zum Dokument
+        gehört.</p>
+<p class="para">Die Aufzeichnung ist ein Zähler. Jeder Schritt, der eine Datei
+        nennt, erhöht <code class="property">touch_<wbr>stamp</code> und schreibt den
+        neuen Stand bei dieser Datei in <code class="property">touch_<wbr>files</code>;
+        <code class="methodname">Session<wbr>.touch_any</code> erhöht den Zähler
+        ebenfalls und schreibt den Stand in
+        <code class="property">touch_all</code>.
+        <code class="methodname">Session<wbr>.touched</code> mit einer Datei antwortet
+        mit der größeren der beiden Zahlen. Sie hat sich geändert, wenn
+        die Datei anders geschrieben werden könnte als zu der Zeit, als
+        zuletzt nach ihr gefragt wurde. Der Aufrufer bewahrt die Zahl
+        mit dem auf, was er gefunden hat, und fragt erst wieder, wenn sich
+        die Zahl geändert hat. (Die Quelldatei hat eine zweite Routine mit
+        dem Namen <code class="methodname">Session<wbr>.touched</code>, mit anderen
+        Argumenten: dem ersten und dem letzten Absatz, den die Auswahl
+        berührt. Die beiden haben nichts miteinander zu tun.)</p>
+</section>
+</section>
+<section id="dev-session-copied" class="section">
+<h2 class="title"><span class="label">7.10. </span>Die Auswahl als Text und als Tokens</h2>
+<p class="para"><span id="dev-session-copied-indexterm-1" class="indexterm"></span><span id="dev-session-copied-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.selected</code> liefert den Text zwischen
+      den Stellen in den Fächern 0 und 1 so, wie eine Hand ihn kopiert. Die
+      Routine ordnet die beiden Stellen und geht von der ersten aus mit
+      <code class="methodname">Session<wbr>.advance</code> weiter, bis ein Schritt
+      jenseits der zweiten endet: Ein überquertes Zeichen wird
+      geschrieben, eine Grenze zwischen zwei Absätzen ist ein
+      Zeilenvorschub, das in <code class="varname">breaker</code> genannte Element
+      (dasjenige, das eine Zeile umbricht) ist ebenfalls ein
+      Zeilenvorschub, und ein Element, das als Ganzes überquert wird,
+      wird mit seinem ganzen Text geschrieben.</p>
+<p class="para">Die teure Frage in dieser Schleife ist, ob ein Schritt noch
+      innerhalb des Bereichs endet, denn wer zwei Stellen vergleicht, muss
+      im Baum aufwärts gehen. Die Routine stellt die Frage nur in dem
+      Absatz, in dem der Bereich endet: Vor diesem Absatz liegt jeder
+      Schritt innerhalb, und ein Schritt, der ihn verlässt, liegt
+      jenseits. In diesem Absatz werden zwei Stellen anhand der Kinder
+      ihres gemeinsamen Behälters verglichen, unter denen sie liegen, und
+      der Offset eines solchen Kindes wird einmal gezählt und für alle
+      Schritte unter ihm aufbewahrt (<code class="varname">top</code> für den
+      Schritt, <code class="varname">end_top</code> für das Ende des Bereichs),
+      und nicht für jedes Zeichen von Neuem.</p>
+<p class="para"><span id="dev-session-copied-indexterm-3" class="indexterm"></span>Ein Schalter entscheidet, als was Leerraum kopiert wird. Ohne ihn
+      ist der Text so, wie die Datei ihn hat; das ist es, was ein Host
+      kopiert. Mit <code class="property">flowed</code>
+      (<code class="methodname">Session<wbr>.be_<wbr>flowed</code>, dem Schalter der
+      Anwendung) ist er so, wie die Seite ihn setzt: Eine Leerraumfolge –
+      das Ende einer Zeile der Datei und die Einrückung der nächsten –
+      ist ein Leerzeichen; am Anfang und am Ende eines Absatzes steht
+      keines; Text, der seine Zeilen behält, behält sie; und ein Element,
+      das als Ganzes geht und keinen Text enthält, wird als das Zeichen
+      <code class="literal">U+FFFC</code> geschrieben. Die so geschriebenen Elemente
+      werden in <code class="property">wholes</code> festgehalten, und
+      <code class="methodname">Session<wbr>.selected_<wbr>wholes</code> liefert ihre
+      Indizes, sodass der Editor für jedes einsetzen kann, was die Seite
+      dafür zeigt (den Text eines Verweises, den das Stylesheet
+      schreibt).</p>
+<p class="para"><span id="dev-session-copied-indexterm-4" class="indexterm"></span>Für eine Zwischenablage, die mehr als Text transportiert, gibt
+      <code class="methodname">Session<wbr>.selected_<wbr>tokens</code> die Auswahl mit dem
+      an, worin sie steht, eine Zeile für jedes Ding
+      (<code class="methodname">Session<wbr>.tokens_of</code> schreibt sie):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Zeile</th>
+<th class="entry" scope="col">Was sie besagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">P name parent</code></td>
+<td class="entry">Ein Absatz beginnt: sein Element und das, was ihn enthält.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">S name</code></td>
+<td class="entry">Ein Element in einem Absatz beginnt; hinter dem Namen seine Attribute, ein Tabulator vor jedem Namen und jedem Wert.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">E</code></td>
+<td class="entry">Es endet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">T text</code></td>
+<td class="entry">Text; ein Zeilenvorschub wird als umgekehrter Schrägstrich und <code class="literal">n</code> geschrieben.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Von einem Element, in das die Auswahl hineinreicht, steht in den
+      Zeilen das, was ausgewählt ist; ein Element, das Absätze enthält,
+      wird nur als Elternelement jedes dieser Absätze genannt. Was die Zwischenablage aus den Zeilen macht,
+      steht in <a class="xref" href="dev-editor.html">Kapitel 12</a>.</p>
+</section>
+<section id="dev-session-finding" class="section">
+<h2 class="title"><span class="label">7.11. </span>Suchen und Ersetzen</h2>
+<p class="para"><span id="dev-session-finding-indexterm-1" class="indexterm"></span><span id="dev-session-finding-indexterm-2" class="indexterm"></span>Text wird so gefunden, wie eine Schreibmarke durch das Dokument
+      geht: über die Elemente hinweg, die unterwegs beginnen und enden,
+      nicht über die Grenze zwischen zwei Absätzen und nicht in einem
+      Element, das als Ganzes geht.
+      <code class="methodname">Session<wbr>.found_at</code> prüft, ob ein Text an
+      einer Stelle steht, und geht dazu im Dokument und im Text (als
+      Codepunkte, <code class="methodname">Session<wbr>.code_<wbr>points</code>) Schritt
+      für Schritt nebeneinander voran; Großbuchstaben werden den Kleinbuchstaben
+      gleichgesetzt, sofern nicht <code class="varname">exact</code> angegeben ist
+      (<code class="methodname">Session<wbr>.folded</code>). Steht der Text dort, wird
+      er ausgewählt: Fach 0 vor seinem ersten Zeichen, in dem, was dieses
+      Zeichen enthält, und Fach 1 hinter seinem letzten.
+      <code class="methodname">Session.find</code> versucht jede Stelle vom Ende
+      der Auswahl an vorwärts oder von ihrem Anfang an rückwärts, und mit
+      <code class="varname">round</code> noch einmal vom anderen Ende des Dokuments
+      aus.</p>
+<p class="para"><span id="dev-session-finding-indexterm-3" class="indexterm"></span>Leerraum wird so gefunden, wie eine Seite ihn zeigt. Ein von Hand
+      geschriebener Absatz ist in seiner Datei auf Zeilen verteilt und
+      eingerückt; im Baum stehen zwischen den beiden Wörtern vor und
+      hinter einem Zeilenende ein Wagenrücklauf, ein Zeilenvorschub und
+      sechs Leerzeichen, auf der Seite ein Leerzeichen. Ein Leerzeichen
+      des gesuchten Textes steht deshalb für eine ganze Leerraumfolge des
+      Dokuments (<code class="methodname">Session<wbr>.is_<wbr>white</code>), die als
+      Ganzes gefunden wird. In Text, der seine Zeilen behält, gilt das
+      nicht: Die Namen solcher Elemente werden mit
+      <code class="methodname">Session<wbr>.keeps_<wbr>lines</code> mitgeteilt, und
+      <code class="methodname">Session<wbr>.runs_<wbr>as_one</code> antwortet in ihren
+      Absätzen mit falsch; dort steht ein Leerzeichen für genau ein
+      Leerzeichen.</p>
+<p class="para"><span id="dev-session-finding-indexterm-4" class="indexterm"></span><code class="methodname">Session<wbr>.replace_<wbr>found</code> ersetzt die
+      Auswahl so, dass erhalten bleibt, worin der Text stand: Alles hinter
+      dem ersten Zeichen wird gelöscht, und dann wird das erste Zeichen
+      zum neuen Text; ein Text, der fett gefunden wurde, wird also fett
+      ersetzt. <code class="methodname">Session<wbr>.replace_all</code> sucht vom
+      Anfang an und ersetzt jede Fundstelle; bei dem, was der Benutzer
+      nicht ändern darf, wird das Ersetzen abgelehnt, und es bleibt
+      stehen.</p>
+</section>
+<section id="dev-session-files" class="section">
+<h2 class="title"><span class="label">7.12. </span>Dateien, nach Nummer und nach Name erfragt</h2>
+<p class="para"><span id="dev-session-files-indexterm-1" class="indexterm"></span>Die Dateien, aus denen ein Dokument gelesen wurde, gehören
+      <code class="classname">Source</code> (<a class="xref" href="dev-source.html">Kapitel 6</a>); die
+      Sitzung reicht die Fragen weiter.
+      <code class="methodname">Session<wbr>.file_<wbr>count</code>,
+      <code class="methodname">Session<wbr>.file_path</code>,
+      <code class="methodname">Session<wbr>.file_text</code> und
+      <code class="methodname">Session<wbr>.file_<wbr>changed</code> richten sich nach der
+      Nummer einer Datei; die eigene Datei des Dokuments hat die Nummer 0.
+      Sind die Dateien nicht erhalten, sagt
+      <code class="methodname">Session<wbr>.source_why</code>, warum; das Dokument
+      wird dann allein aus dem Baum geschrieben.</p>
+<p class="para"><span id="dev-session-files-indexterm-2" class="indexterm"></span>Eine Datei hat auch einen Namen, und der Name ist relativ.
+      <code class="methodname">Session<wbr>.directory</code> ist der Pfad der eigenen
+      Datei des Dokuments bis zu ihrem Namen,
+      <code class="methodname">Session<wbr>.from_here</code> nimmt ihn von einem Pfad
+      weg, <code class="methodname">Session<wbr>.file_name</code> gibt eine Datei auf
+      diese Weise an, und <code class="methodname">Session<wbr>.file_<wbr>named</code>
+      findet die Nummer der Datei, die so heißt, oder 0, wenn es keine
+      gibt.
+      <code class="methodname">Session<wbr>.names_file</code> sagt, ob ein Text
+      überhaupt ein solcher Name sein kann: kein leerer Teil, kein Teil
+      nur aus Punkten, also kein Weg aus dem Verzeichnis hinaus, und kein
+      Zeichen, das eine Deklaration nicht wiedergeben kann.</p>
+<p class="para">Vier Befehle ändern, aus welchen Dateien ein Dokument besteht,
+      und keiner von ihnen ist ein Schritt: Der Baum bleibt derselbe, und
+      mit ihnen wird nichts zurückgenommen.
+      <code class="methodname">Session<wbr>.file_<wbr>split</code> macht ein Element zu
+      einer eigenen Datei, <code class="methodname">Session<wbr>.file_join</code>
+      sorgt dafür, dass eine Datei keine eigene mehr ist,
+      <code class="methodname">Session<wbr>.file_<wbr>rename</code> benennt eine um, und
+      <code class="methodname">Session<wbr>.file_<wbr>include</code> gibt die Dateien so
+      an, wie sie wären, wenn an einer Stelle zwischen Elementen auf eine
+      Datei verwiesen würde, die im Verzeichnis liegt; der Aufrufer legt
+      sie einem Parser vor und öffnet das Dokument neu, und der Parser
+      sagt, ob das Dokument zulässt, was die Datei enthält. Die ersten
+      drei enden in <code class="methodname">Session<wbr>.sourced</code>: Die Dateien
+      werden auf die neue Art geschrieben und wieder gelesen
+      (<code class="methodname">Source<wbr>.again</code>), und nur wenn der Leser aus
+      ihnen den Baum macht, der da ist, werden sie zur Quelle der
+      Sitzung. Eine Ablehnung ist eine der Konstanten
+      <code class="literal">FS_</code> am Kopf der Quelldatei. Was ein Benutzer von allen
+      vieren sieht, steht in <a class="xref" href="files.html#files-modules">Abschnitt 10.3, „Ein Buch aus vielen Dateien“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="dev-session-must" class="section">
+<h2 class="title"><span class="label">7.13. </span>Was gelten muss</h2>
+<p class="para">Auf die folgenden Regeln verlassen sich die Routinen oben. Bei
+      jeder steht, warum sie gilt, was ohne sie schiefgeht, und der Test,
+      der sie sichert.</p>
+<section id="dev-session-constructor" class="section">
+<h3 class="title"><span class="label">7.13.1. </span>Ein neues Feld kommt ans Ende der Definition und ans Ende des einen Aufrufs in open</h3>
+<p class="para"><span id="dev-session-constructor-indexterm-1" class="indexterm"></span><span id="dev-session-constructor-indexterm-2" class="indexterm"></span>Ein Typ wird in Scaly erzeugt, indem seine Felder in der
+        Reihenfolge seiner Definition angegeben werden.
+        <code class="classname">Session</code> hat etwa achtzig, und sie werden in
+        einer einzigen Zeile am Ende von
+        <code class="methodname">Session.open</code> angegeben:
+        <code class="literal">Session^home(page, d, t, 0, 0, NONE, ...)</code>.
+        Die meisten sind Zahlen und Wahrheitswerte. Ein Feld, das mitten
+        in die Definition gestellt wird, verschiebt jeden Wert dahinter um
+        eine Position, und wenn die Typen noch passen, meldet der Compiler
+        nichts: Die Sitzung wird geöffnet, und ein Flag ist wahr,
+        das eine Anzahl von null sein sollte. Ein neues Feld ist deshalb
+        das letzte der Definition und sein erster Wert der letzte dieses
+        Aufrufs. Jedes Feld hat seinen Kommentar dort, wo es definiert
+        ist; der Kommentar ist der einzige Ort, an dem steht, was das Feld
+        bedeutet.</p>
+</section>
+<section id="dev-session-through-take" class="section">
+<h3 class="title"><span class="label">7.13.2. </span>Was den Baum ändert, geht durch take oder meldet, dass sich alles geändert hat</h3>
+<p class="para"><span id="dev-session-through-take-indexterm-1" class="indexterm"></span><span id="dev-session-through-take-indexterm-2" class="indexterm"></span><code class="methodname">Session.take</code> ist der Ort, an dem eine
+        Änderung für die vier Aufzeichnungen angesehen wird, an dem die
+        Stellen mitgeführt werden und an dem der Index der Elemente als
+        veraltet markiert wird. Eine Änderung, die den Baum auf einem
+        anderen Weg erreicht, tut nichts davon. In der Quelldatei gibt es
+        zwei solche Wege, und jeder meldet allen von Hand „mehr“:</p>
+<pre class="programlisting">
+<code class="language-scaly">stale := <span class="n">true</span>
+typed_state := <span class="n">2</span>
+spell_changed := <span class="n">2</span>
+changed_state := <span class="n">2</span>
+touch_any()</code></pre>
+<p class="para">Es sind <code class="methodname">Session<wbr>.give_up</code>, das Schritte
+        aufgibt, ohne jeden einzeln anzusehen, und
+        <code class="methodname">Session<wbr>.compact</code>, das den Baum durch eine
+        Kopie ersetzt. Ein dritter, <code class="methodname">Session<wbr>.sourced</code>,
+        lässt den Baum unangetastet und ändert die Dateien, und er meldet
+        nur <code class="methodname">Session<wbr>.touch_any</code>. Eine neue Routine,
+        die den Baum ohne einen Schritt ändert, schreibt die fünf Zeilen.
+        Vergisst sie <code class="property">typed_<wbr>state</code>, setzt die
+        Satzmaschine einen Tastendruck in Seiten eines anderen Dokuments;
+        vergisst sie <code class="property">spell_<wbr>changed</code>, ist sie in jedem
+        Test richtig, der die Wörter einmal abfragt, und nach dem nächsten
+        Tastendruck falsch (<a class="xref" href="dev-spelling.html">Kapitel 8</a>); vergisst sie
+        <code class="methodname">Session<wbr>.touch_any</code>, gilt eine geänderte
+        Datei weiter als unverändert, und die Anwendung sagt nichts, obwohl
+        es etwas zu speichern gibt.</p>
+<p class="para"><code class="methodname">Session<wbr>.give_up</code> schreibt die fünf
+        Zeilen nur, wenn wirklich ein Schritt ausgeführt wurde. Ein Befehl, der erst
+        fragt und ohne einen Schritt aufgibt, hat nichts geändert, und
+        dann „mehr“ zu melden kostet einen Gesamtsatz des Dokuments für
+        eine Schaltfläche, die nur gefragt hat, ob sie anwendbar
+        ist.</p>
+</section>
+<section id="dev-session-changes-all" class="section">
+<h3 class="title"><span class="label">7.13.3. </span>Was changes_of meldet, ist alles, was sich geändert hat</h3>
+<p class="para"><span id="dev-session-changes-all-indexterm-1" class="indexterm"></span><span id="dev-session-changes-all-indexterm-2" class="indexterm"></span>Die Satzmaschine, die die Antwort entgegennimmt, setzt das eine
+        Element neu und liest von den Elementen darin diejenigen im
+        Bereich neu. Ein Element, von dem sie nichts erfährt, wird
+        <em class="emphasis">übernommen, wie es war</em>, mit allem, was darin
+        ist. Der Bereich muss also jedes Element enthalten, das
+        hinzugekommen oder weggefallen ist oder in einem anderen Element
+        steht, und alles, was zwischen dem genannten Element und einem
+        Element liegt, dessen Inhalt sich geändert hat: Das ist es, was
+        <code class="methodname">Session<wbr>.changed_<wbr>around</code> hinzufügt, wenn
+        zwei Schritte zusammengefasst werden. Ohne das war ein
+        Listenpunkt, dessen Absatz den Text des nächsten Listenpunkts
+        aufgenommen hatte, weder das genannte Element noch im Bereich; die
+        Satzmaschine behielt den Listenpunkt, wie er gewesen war, und der
+        Text war von der Seite verschwunden, bis das ganze Dokument
+        gesetzt wurde.</p>
+<p class="para">Eine neue Art von Schritt bekommt deshalb ihre Zeile in
+        <code class="methodname">Session<wbr>.changes_of</code>, mit dem Element, das
+        sie nennt, und dem Bereich, den sie ergibt; ein Schritt, den die
+        Routine nicht kennt, fällt in den letzten Zweig, und der ist nur
+        für einen Schritt richtig, der ein einziges Element und das
+        ändert, was darin ist. Wenn sich kein Bereich angeben lässt, ist
+        <code class="literal">changed_<wbr>state := 2</code> immer richtig und kostet
+        einen Gesamtsatz des Dokuments.</p>
+<p class="para"><span id="dev-session-changes-all-indexterm-3" class="indexterm"></span><code class="function">test_changed</code> sichert die Zahlen für jede
+        Art von Schritt und für zusammengefasste Schritte.
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> sichert, wofür sie da
+        sind: Der Test gibt dieselben zufällig gezogenen Tastendrücke
+        einem Editor, dessen Satzmaschine aufbewahrt, und einem, dessen
+        Satzmaschine jedes Mal das ganze Dokument setzt, und vergleicht
+        ihre Seiten nach jedem Befehl.</p>
+</section>
+<section id="dev-session-changes-within" class="section">
+<h3 class="title"><span class="label">7.13.4. </span>Was als geändert gemeldet wird, liegt im genannten Element, nie daneben</h3>
+<p class="para">Die Satzmaschine wendet das Stylesheet auf das genannte
+        Element für sich allein an. Ein Nachbar dieses Elements, von dem
+        sie nichts erfährt, bleibt auf der Seite, wie er war. Ein
+        Verbinden, bei dem als geändert das Element genannt wurde, in das
+        hinein verbunden wurde – und so schreibt man es zunächst ganz von
+        selbst –, ließ den weggefallenen Absatz auf der Seite stehen,
+        neben dem, der jetzt seinen Text enthielt. Für ein Teilen und ein
+        Verbinden wird deshalb das genannt,
+        <em class="emphasis">worin</em> das Element steht, und im Bereich
+        liegen das Element, die Hälfte, die kommt oder geht, und alles in
+        beiden; ebenso für ein Auflösen und ein geändertes Attribut, die
+        ändern können, wie das Element zwischen seinen Geschwisterelementen
+        steht.
+        Die Tabelle in <a class="xref" href="dev-session.html#dev-session-changes">Abschnitt 7.9.2</a> ist die
+        Regel.</p>
+</section>
+<section id="dev-session-typed-run" class="section">
+<h3 class="title"><span class="label">7.13.5. </span>Ein Tastendruck ist nur so lange der Text eines einzigen Stücks, wie darin keine Zeile endet</h3>
+<p class="para"><span id="dev-session-typed-run-indexterm-1" class="indexterm"></span><span id="dev-session-typed-run-indexterm-2" class="indexterm"></span>Was <code class="methodname">Session<wbr>.typed</code> einer Satzmaschine
+        übergibt, die aufbewahrt, ist ein einziges Stück: ein Element, die
+        eigenen Zeichen vor dem Stück, wie viele das Stück hatte, und das
+        Stück, wie es jetzt ist. Die Satzmaschine zählt diese Zeichen so,
+        wie der Parser sie ihr gegeben hat, und der Baum zählt wie der
+        Parser: Ein Zeilenende der Datei sind zwei Zeichen, ein
+        Wagenrücklauf und ein Zeilenvorschub. Die beiden Zählungen stimmen
+        überein, solange das Stück, das an die Satzmaschine geht, kein
+        Zeilenende enthält, denn die Satzmaschine liest ihren neuen Text
+        als Text und nicht als Datei.
+        <code class="methodname">Session<wbr>.typed_<wbr>run_of</code> antwortet deshalb
+        mit <code class="constant">NONE</code> auf einen Schritt, der das Zeichen
+        10 oder 13 hereinbringt, und ein solcher Schritt ist „mehr“. Wer
+        erweitert, was als Stück zählt (ein Element, das mit dem Text
+        hereinkommt, Text zweier Stücke), muss sicher sein, dass die
+        Stelle, die die Satzmaschine dafür hat, dieselbe ist;
+        <code class="function">test_typed</code> sichert die Zustände und
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> die Seiten.</p>
+</section>
+<section id="dev-session-touches" class="section">
+<h3 class="title"><span class="label">7.13.6. </span>Ein Schritt sagt, in welche Datei er geschrieben wird</h3>
+<p class="para"><span id="dev-session-touches-indexterm-1" class="indexterm"></span><span id="dev-session-touches-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.touches</code> wird neben
+        <code class="methodname">Session<wbr>.changes_of</code> an beiden Orten
+        aufgerufen, an denen ein Schritt angesehen wird, in
+        <code class="methodname">Session.take</code> und in
+        <code class="methodname">Session<wbr>.changes_by</code>. Eine neue Art von
+        Schritt muss dort angesehen werden: Ist sicher, in welche Datei
+        er geschrieben wird? Sicher ist es nicht, wenn der Schritt ein
+        Element bewegt, das eine eigene Datei ist, oder eines
+        zurückbringen kann, das nicht mehr im Dokument ist. Im Zweifel
+        meldet der Schritt <code class="methodname">Session<wbr>.touch_any</code>; das
+        ist nie falsch und kostet den Aufrufer einen Blick auf jede Datei.
+        Der umgekehrte Fehler bleibt still: Die Anwendung führt eine
+        Datei als unverändert, die es nicht ist, und ihre Leiste bietet
+        nichts zum Speichern an.
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> zählt für einen
+        Tastendruck in einem Kapitel eines Buchs aus fünfzig Dateien, wie
+        viele Dateien geschrieben werden, um verglichen zu werden:
+        eine.</p>
+</section>
+<section id="dev-session-settle" class="section">
+<h3 class="title"><span class="label">7.13.7. </span>Wer fragt, wo getippter Text stünde, geht durch settle</h3>
+<p class="para"><span id="dev-session-settle-indexterm-1" class="indexterm"></span><span id="dev-session-settle-indexterm-2" class="indexterm"></span>„Wäre fett, was hier getippt wird?“ hat zwei Antworten, eine
+        für jeden Modus aus <a class="xref" href="dev-session.html#dev-session-exact">Abschnitt 7.4.1</a>, und
+        <code class="methodname">Session<wbr>.settle</code> ist die eine Routine, die
+        beide kennt. <code class="methodname">Session.type</code>,
+        <code class="methodname">Session<wbr>.marked</code> und
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> gehen durch sie. Eine
+        neue Frage dieser Art, die die aufbewahrte Stelle direkt liest,
+        ist in einem Modus richtig und im anderen falsch: Im Editor eines
+        Hosts gibt eine Schaltfläche dann den Zustand einer Stelle an, an
+        der der nächste Tastendruck nicht tippt.
+        <code class="function">test_moves</code> sichert beide Antworten an
+        derselben Stelle: Hinter einem fetten Element steht die
+        Schreibmarke ohne <code class="property">exact</code> „im Fetten“ und mit
+        diesem Schalter nicht.</p>
+</section>
+<section id="dev-session-settle-text" class="section">
+<h3 class="title"><span class="label">7.13.8. </span>settle geht nicht in ein Element, das keinen Text aufnimmt</h3>
+<p class="para"><span id="dev-session-settle-text-indexterm-1" class="indexterm"></span>Ein Element kann in einer Textzeile stehen und Absätze enthalten,
+        wie es eine Fußnote tut. Es endet an der Schreibmarke, es erzeugt
+        keinen Absatz, es hat Inhalt, und es gehört dem Benutzer: Solange
+        nur das geprüft wurde, ging
+        <code class="methodname">Session<wbr>.settle</code> hinein, der hinter einer
+        Fußnote getippte Text wurde einem Element angeboten, das keinen
+        aufnimmt, und der Tastendruck wurde abgelehnt. Die Routine fragt
+        außerdem <code class="methodname">Document<wbr>.takes_<wbr>text_at</code>. Was
+        hinter einem solchen Element getippt wird, ist Text dessen, worin
+        es steht.
+        <span id="dev-session-settle-text-indexterm-2" class="indexterm"></span><code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code> tippt dort.</p>
+</section>
+<section id="dev-session-resting" class="section">
+<h3 class="title"><span class="label">7.13.9. </span>Nur der eine Schritt, der darum gebeten wird, ruht an Tags</h3>
+<p class="para"><span id="dev-session-resting-indexterm-1" class="indexterm"></span><span id="dev-session-resting-indexterm-2" class="indexterm"></span><code class="property">resting</code> ist ein Feld und kein Argument von
+        <code class="methodname">Session<wbr>.advance</code>, weil diese Routine ein
+        Dutzend Aufrufer hat und alle bis auf einen nicht ruhen dürfen:
+        das Löschen, der Text, der kopiert wird, ein Wort, ein Text, der
+        gefunden wird, die Rechtschreibung.
+        <code class="methodname">Session<wbr>.move_on</code> belegt das Feld, ruft
+        einmal auf und löscht es wieder. Ein Aufrufer von
+        <code class="methodname">Session<wbr>.advance</code>, der liefe, während es
+        belegt ist, bekäme <code class="constant">C_TAG</code>, das kein Zeichen
+        und keine Grenze ist, und würde ein Tag als Buchstaben zählen oder
+        ein Wort daran enden lassen. Eine neue Verwendung ruhender
+        Schritte hält sich an dieselben drei Zeilen; ein neuer Aufrufer
+        von <code class="methodname">Session<wbr>.advance</code> braucht
+        <code class="constant">C_TAG</code> nicht zu kennen, solange niemand das
+        Feld belegt lässt.</p>
+</section>
+<section id="dev-session-boundary" class="section">
+<h3 class="title"><span class="label">7.13.10. </span>Ein Zeilenvorschub, den advance überquert hat, ist eines von zwei Dingen</h3>
+<p class="para"><span id="dev-session-boundary-indexterm-1" class="indexterm"></span><span id="dev-session-boundary-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.advance</code> antwortet mit
+        <code class="literal">0x0A</code> für die Grenze zwischen zwei Absätzen, und
+        die Routine antwortet mit derselben Zahl für einen Zeilenvorschub,
+        der ein Zeichen eines Textes ist, das zweite Zeichen eines
+        Zeilenendes der Datei. Wer liest, was überquert wurde, und wissen
+        muss, welches von beiden es war, fragt, ob der Schritt in seinem
+        Absatz geblieben ist:
+        <code class="methodname">Session<wbr>.block_of</code> des Behälters vor dem
+        Schritt und nach ihm ist bei Text dasselbe und unterscheidet sich
+        an einer Grenze. <code class="methodname">Session<wbr>.found_at</code> und
+        <code class="methodname">Session<wbr>.selected</code> fragen beide so. Eine
+        Routine, die liest und nicht fragt, hält die Zeilenenden eines von
+        Hand geschriebenen Absatzes für die Enden von Absätzen.</p>
+<p class="para"><span id="dev-session-boundary-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.move_on</code> ist die dritte Routine,
+        die diese Zahl liest, für einen Schritt um ein Wort. Sie geht über
+        die Grenze zwischen zwei Absätzen und hält dann an, und sie hielt
+        den Zeilenvorschub eines Zeilenendes für diese Grenze: Ein
+        Wortschritt zurück vom ersten Wort einer Zeile ruhte zwischen den
+        beiden Zeichen des Zeilenendes davor, und wurde von dort aus das
+        Wort gelöscht, blieb ein einzelner Wagenrücklauf in der Datei
+        zurück. Jetzt fragt sie nach den Blöcken, bei dem Schritt, mit dem
+        der Gang beginnt, und bei jedem Schritt darin. Das sichert
+        <code class="methodname">Check<wbr>.test_<wbr>word_<wbr>over_<wbr>a_<wbr>line_end</code>: ein
+        Absatz aus zwei Zeilen, ein Wortschritt zurück und vorwärts über
+        das Zeilenende, und der Schritt an der Grenze zwischen zwei
+        Absätzen, der wie zuvor nur über die Grenze geht.
+        Im Editor selbst liest
+        <code class="methodname">Editor.#left</code> dieselbe Zahl
+        (<a class="xref" href="dev-editor.html#dev-editor-white">Abschnitt 12.6.7</a>).</p>
+</section>
+<section id="dev-session-found-run" class="section">
+<h3 class="title"><span class="label">7.13.11. </span>Eine Fundstelle beginnt nie innerhalb einer Leerraumfolge</h3>
+<p class="para"><span id="dev-session-found-run-indexterm-1" class="indexterm"></span>Ein Leerzeichen des gesuchten Textes passt auf eine ganze Folge.
+        Könnte eine Fundstelle bei jedem beliebigen Leerzeichen der Folge
+        beginnen, begänne eine Suche nach „ bar“ rückwärts vom Ende am
+        letzten Leerzeichen der Folge, und beim Ersetzen blieben das
+        Zeilenende und die Einrückung davor in der Datei stehen.
+        <code class="methodname">Session<wbr>.found_at</code> sieht sich das Zeichen
+        vor dem ersten an, auf das der gesuchte Text gepasst hat, und
+        antwortet mit falsch, wenn es Leerraum desselben Absatzes ist.
+        <span id="dev-session-found-run-indexterm-2" class="indexterm"></span><code class="function">test_find_<wbr>over_<wbr>lines</code> sucht, ersetzt und
+        sichert, dass die Zeilen der Datei, die nicht in der Fundstelle
+        liegen, erhalten bleiben.</p>
+</section>
+<section id="dev-session-found-is" class="section">
+<h3 class="title"><span class="label">7.13.12. </span>Ob die Auswahl der gefundene Text ist, wird found_is gefragt</h3>
+<p class="para"><span id="dev-session-found-is-indexterm-1" class="indexterm"></span>Bevor ein Editor ersetzt, muss er wissen, dass das Ausgewählte
+        noch das ist, was gefunden wurde. Den gesuchten Text mit dem Text
+        zu vergleichen, der kopiert wird, beantwortet das nicht: Bei
+        einer Leerraumfolge unterscheiden sich die beiden mit Absicht.
+        <code class="methodname">Session<wbr>.found_is</code> lässt die Sitzung den
+        Text am Anfang der Auswahl finden und vergleicht, wo er endet, mit
+        dem Ende der Auswahl. Zwei Stellen gelten dabei als derselbe
+        Punkt, wenn sie übereinstimmen oder wenn derselbe Schritt von
+        beiden aus an derselben Stelle ankommt, denn eine Auswahl kann vor einem Tag
+        enden, hinter dem die Fundstelle endet.</p>
+</section>
+<section id="dev-session-flowed" class="section">
+<h3 class="title"><span class="label">7.13.13. </span>Was ein Host kopiert, ist so, wie die Datei es hat</h3>
+<p class="para"><span id="dev-session-flowed-indexterm-1" class="indexterm"></span><span id="dev-session-flowed-indexterm-2" class="indexterm"></span><code class="property">flowed</code> ist ausgeschaltet, solange einer
+        Sitzung nichts anderes gesagt wird, und eine Sitzung, der nichts
+        gesagt wurde, kopiert eine Leerraumfolge so, wie sie geschrieben
+        ist, mit Zeilenende und Einrückung. Das hat die Zwischenablage
+        eines Hosts schon immer bekommen, und was sein Einfügen aus einem
+        Zeilenvorschub macht, ist seine Sache. Überall „so, wie die Seite
+        es setzt“ zu kopieren, wäre die bessere Vorgabe für eine neue
+        Anwendung und eine Verhaltensänderung für eine bestehende; deshalb
+        ist es ein Schalter. Eine Korrektur dieser Art für die Anwendung
+        ist ein neuer Schalter, nie eine neue Vorgabe
+        (<a class="xref" href="dev-change.html">Kapitel 26</a>).
+        <span id="dev-session-flowed-indexterm-3" class="indexterm"></span><code class="function">test_copied_<wbr>as_set</code> sichert beides.</p>
+</section>
+<section id="dev-session-block-between" class="section">
+<h3 class="title"><span class="label">7.13.14. </span>is_block ist wahr für Elemente, die keinen Text aufnehmen</h3>
+<p class="para"><span id="dev-session-block-between-indexterm-1" class="indexterm"></span><span id="dev-session-block-between-indexterm-2" class="indexterm"></span>Die Namen, die Absätze bilden, kommen von der Satzmaschine, und
+        die Satzmaschine nennt jedes Element, <em class="emphasis">für</em> das
+        ein Absatz erzeugt wurde. Ein Stylesheet, das in der Regel eines
+        Abschnitts eine Zeile schreibt, erzeugt einen Absatz für den
+        Abschnitt, und <code class="tag">sect2</code>, <code class="tag">chapter</code> und
+        <code class="tag">book</code> sind dann unter den Namen. Für eine Stelle
+        zwischen Elementen ist <code class="methodname">Session<wbr>.block_of</code>
+        des Behälters deshalb der ganze Abschnitt. Was „den Absatz der
+        Schreibmarke“ liest, fragt zuerst
+        <code class="methodname">Session<wbr>.between</code>. Ohne die Frage ist der
+        Text, den eine Ansicht vom Absatz der Schreibmarke für einen
+        Screenreader bereithält, bei jedem Schritt zwischen zwei Kapiteln
+        das ganze Buch, und „den Absatz auswählen“
+        (<code class="methodname">Session<wbr>.select</code>) wählt ein Kapitel
+        aus.</p>
+</section>
+<section id="dev-session-range-walk" class="section">
+<h3 class="title"><span class="label">7.13.15. </span>Ein Gang über einen Bereich hält block_of nicht für „den Absatz, in dem der Bereich endet“</h3>
+<p class="para"><span id="dev-session-range-walk-indexterm-1" class="indexterm"></span><span id="dev-session-range-walk-indexterm-2" class="indexterm"></span>An derselben Tatsache scheitert eine Routine, die einen Bereich
+        durchläuft und mit <code class="literal">block_of(x) = last_block</code>
+        fragt, um zu wissen, dass ein Schritt noch im letzten Absatz ist.
+        Endet der Bereich zwischen Elementen eines Abschnitts, der als
+        Absatz zählt, enthält der „letzte Absatz“ jeden anderen Absatz des
+        Abschnitts, der erste Schritt in einen von ihnen führt in einen
+        anderen Block, und von ganzen Elementen wurde nichts kopiert. Ein
+        Absatz kann auch wirklich Absätze enthalten: Eine Fußnote steht in
+        einer Zeile und enthält welche.
+        Ob ein Schritt „innerhalb“ liegt, stellt
+        <code class="methodname">Session<wbr>.selected</code> deshalb fest, indem die
+        Routine vom Behälter des Schritts aus beliebig weit aufwärts geht;
+        sie behandelt eine Stelle, deren Behälter
+        keinen Text aufnimmt, als eine, von der aus der erste Schritt
+        <em class="emphasis">in</em> einen Absatz hineingeht, sodass vor dem
+        ersten Absatz kein Zeilenvorschub geschrieben wird; und
+        <code class="methodname">Session<wbr>.selected_<wbr>tokens</code> nennt keinen
+        Absatz um das Ausgewählte, wenn der gemeinsame Behälter keinen
+        Text aufnimmt. Von einer neuen Routine, die einen Bereich
+        durchläuft, wird dasselbe verlangt.
+        <span id="dev-session-range-walk-indexterm-3" class="indexterm"></span><code class="function">test_whole_<wbr>elements_<wbr>copied</code> und
+        <code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code> sichern es.</p>
+</section>
+<section id="dev-session-step-cost" class="section">
+<h3 class="title"><span class="label">7.13.16. </span>Was bei jedem Schritt der Schreibmarke gefragt wird, durchläuft nicht, was der Behälter enthält</h3>
+<p class="para"><span id="dev-session-step-cost-indexterm-1" class="indexterm"></span>Eine Stelle zwischen Elementen liegt in einem Abschnitt, einem
+        Kapitel, einem Buch.
+        <code class="methodname">Session<wbr>.place_<wbr>between</code> wird dort nach
+        jedem Schritt gefragt, und eine der Zahlen in der Antwort sagt,
+        wie viele Elemente der Behälter und die Elemente darin zusammen
+        sind. Sie zu zählen hieße, bei jeder Pfeiltaste durch das Buch zu
+        gehen. Die Routine steigt stattdessen vom Behälter über das
+        jeweils letzte Element bis zum tiefsten hinab und nimmt die Differenz zweier Indizes.
+        <code class="methodname">Session<wbr>.element_span</code> und
+        <code class="methodname">Session<wbr>.elements_in</code> zählen wirklich; sie
+        sind für Befehle da, nicht für Schritte.</p>
+</section>
+<section id="dev-session-tags" class="section">
+<h3 class="title"><span class="label">7.13.17. </span>tags zählt bis zum Nächsten, das die Seite zeigt</h3>
+<p class="para"><span id="dev-session-tags-indexterm-1" class="indexterm"></span>Die Stellen, die sich einen weißen Streifen zwischen zwei
+        Absätzen teilen, werden nach der Zahl ihrer Tags geordnet
+        gezeigt. Diese Reihenfolge ist nur dann die Dokumentreihenfolge,
+        wenn bis zu etwas gezählt wird, das die Seite wirklich zeigt: Text
+        oder ein Element, das als Ganzes geht. Ein Element, das laut
+        Deklaration nichts enthält, besteht aus zwei Tags und zeigt
+        nichts; also geht das Zählen darüber hinweg und weiter. Etwas
+        Neues, das eine Seite ohne Text des Dokuments zeigt, oder etwas
+        Neues, das sie nicht zeigt, ändert, wo das Zählen enden muss.
+        <span id="dev-session-tags-indexterm-2" class="indexterm"></span><code class="function">test_between</code> zählt die Tags in einem
+        Dokument in der Gestalt von DocBook, und
+        <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> sichert die Reihenfolge
+        auf den Seiten.</p>
+</section>
+<section id="dev-session-is-kind" class="section">
+<h3 class="title"><span class="label">7.13.18. </span>Wer die Auszeichnungen eines Namens durchläuft, fragt is_kind</h3>
+<p class="para"><span id="dev-session-is-kind-indexterm-1" class="indexterm"></span><span id="dev-session-is-kind-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.named_<wbr>above</code>,
+        <code class="methodname">Session<wbr>.strip</code>,
+        <code class="methodname">Session<wbr>.cover</code>,
+        <code class="methodname">Session<wbr>.marked</code>,
+        <code class="methodname">Session<wbr>.split_out</code>,
+        <code class="methodname">Session<wbr>.place_part</code> und
+        <code class="methodname">Session<wbr>.place_<wbr>enter</code> fragen alle
+        <code class="methodname">Session<wbr>.is_kind</code>, wo sie früher
+        <code class="literal">tree.name_<wbr>number(e) = name</code> verglichen. Eine
+        neue Routine, die nur den Namen vergleicht, hält Fett für Kursiv,
+        wo immer die beiden dasselbe Element sind: Kursiv auszuschalten löst
+        dann auch das fette Element auf. Die Auszeichnungen mit einem Wert
+        (<code class="methodname">Session<wbr>.value_<wbr>within</code>,
+        <code class="methodname">Session<wbr>.valued_<wbr>above</code>) vergleichen den
+        Namen mit Absicht: Sie werden ohne Art gefragt.
+        <span id="dev-session-is-kind-indexterm-3" class="indexterm"></span><code class="function">test_marks_<wbr>of_<wbr>a_kind</code> legt jede
+        von zwei solchen Auszeichnungen für sich über Text, der die andere
+        hat, und nimmt sie wieder weg.</p>
+</section>
+<section id="dev-session-kind-order" class="section">
+<h3 class="title"><span class="label">7.13.19. </span>Wo zwei Auszeichnungen eines Elements denselben Text überdecken, liegt die ohne das Attribut außen</h3>
+<p class="para"><span id="dev-session-kind-order-indexterm-1" class="indexterm"></span>Ein Text, der fett und kursiv ist, lässt sich auf zwei Arten
+        schreiben, und eine Auszeichnung, die aus- und wieder
+        eingeschaltet wird, muss die Datei lassen, wie sie war; sonst
+        zeigt eine Versionsverwaltung eine Änderung, wo der Autor keine
+        gemacht hat. <code class="methodname">Session<wbr>.cover</code> hält eine
+        einzige Reihenfolge ein: Die Auszeichnung, die durch ein
+        Attribut entsteht, geht <em class="emphasis">in</em> ein Element ohne das
+        Attribut hinein, wenn dieses Element alles ist, was zu überdecken
+        ist, und die Auszeichnung, die aus dem Element allein besteht, geht
+        <em class="emphasis">um</em> ein Element mit dem Attribut herum, das
+        ihre Stelle ausfüllt – gleich, welche zuerst kam und wo die
+        Auswahl getroffen wurde. Wo die beiden verschiedenen Text
+        überdecken, wird nichts verschoben. Ein dritter Ort, an dem
+        Auszeichnungen gelegt werden, hält sich an diese Reihenfolge; auch
+        der eigene
+        Platz des Editors für das, was als Nächstes getippt wird, legt
+        seine Elemente in dieser Reihenfolge
+        (<a class="xref" href="dev-editor.html">Kapitel 12</a>).</p>
+</section>
+<section id="dev-session-group" class="section">
+<h3 class="title"><span class="label">7.13.20. </span>Ein Befehl, der das Dokument ändert, beginnt mit group; einer, der den Platz behält, ruft es nicht auf</h3>
+<p class="para"><span id="dev-session-group-indexterm-1" class="indexterm"></span><span id="dev-session-group-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.group</code> entfernt einen Platz für
+        das, was als Nächstes getippt wird, bevor irgendetwas anderes
+        geschieht. Ein Befehl des Editors, der das
+        Dokument ändert und nicht damit beginnt, lässt das leere Element
+        liegen: Es ist dann ein gewöhnliches Element des Dokuments, hinter
+        Schritten, die nach ihm kamen, und nichts nimmt es mehr weg. Der
+        umgekehrte Fehler ist ebenso leicht gemacht: Das Tippen muss den
+        Platz <em class="emphasis">behalten</em>, denn in den Platz wird
+        getippt; der Befehl, der tippt, ruft
+        <code class="methodname">Session<wbr>.group</code> also nicht auf, solange ein
+        Platz besteht; der getippte Text geht in die Gruppe, in der der
+        Platz angelegt wurde, und ein einziges Rückgängig nimmt beides zurück.
+        <code class="function">test_moves</code> legt ein Element, beginnt eine
+        Gruppe und sichert, dass das Dokument ist, wie es war.</p>
+</section>
+<section id="dev-session-placed" class="section">
+<h3 class="title"><span class="label">7.13.21. </span>Ob ein Platz besteht, wird placed gefragt, nicht hollow</h3>
+<p class="para"><span id="dev-session-placed-indexterm-1" class="indexterm"></span><code class="methodname">Session<wbr>.hollow</code> nennt weiterhin „das leere
+        Element, das gelegt wurde“, und antwortet mit -1 bei einem Platz, der
+        durch das Teilen einer Auszeichnung angelegt wurde und bei dem die
+        Schreibmarke zwischen den Hälften in einem Element mit Inhalt
+        steht. Ein Befehl, der wissen muss, ob er einen Platz behalten
+        soll, fragt <code class="methodname">Session<wbr>.placed</code>. Einer, der
+        <code class="methodname">Session<wbr>.hollow</code> fragt, ruft an einem
+        solchen Platz <code class="methodname">Session<wbr>.group</code> auf, die
+        Teilung wird unter ihm zurückgenommen, und das Zeichen landet in
+        der Auszeichnung, die der Benutzer gerade ausgeschaltet
+        hatte.</p>
+</section>
+<section id="dev-session-place-anew" class="section">
+<h3 class="title"><span class="label">7.13.22. </span>Ein Platz wird bei jedem Umschalten neu angelegt, nie ergänzt</h3>
+<p class="para"><span id="dev-session-place-anew-indexterm-1" class="indexterm"></span><code class="methodname">Session<wbr>.place_part</code> und
+        <code class="methodname">Session<wbr>.place_lay</code> antworten außerhalb von
+        <code class="methodname">Session<wbr>.place_<wbr>begin</code> und
+        <code class="methodname">Session<wbr>.place_end</code> mit 0, und
+        <code class="methodname">Session<wbr>.place_<wbr>begin</code> verwirft den Platz,
+        der besteht. Eine zweite Auszeichnung, die an einem bestehenden
+        Platz umgeschaltet wird, ist deshalb keine zweite Teilung
+        zusätzlich zur ersten: Der Aufrufer bewahrt auf, was aus- und eingeschaltet
+        wurde, seit die Schreibmarke dorthin kam, und legt den ganzen
+        Platz von dort aus neu an, wo die Schreibmarke stand. Der Grund
+        ist das Ergebnis: Dieselbe Auszeichnung zweimal umzuschalten lässt
+        das Dokument, wie es war, und zwei Auszeichnungen, die in der
+        einen oder der anderen Reihenfolge ausgeschaltet werden,
+        hinterlassen denselben Platz.</p>
+</section>
+<section id="dev-session-undo-place" class="section">
+<h3 class="title"><span class="label">7.13.23. </span>Solange ein Platz besteht, ist undo kein einfaches Rückgängig</h3>
+<p class="para"><span id="dev-session-undo-place-indexterm-1" class="indexterm"></span><span id="dev-session-undo-place-indexterm-2" class="indexterm"></span>Der Platz ist eine Gruppe des Verlaufs. Wurde er einfach
+        zurückgenommen, konnte er
+        <em class="emphasis">wiederhergestellt</em> werden, und dann
+        kam er als ein Element des Dokuments zurück: Text, der daneben
+        getippt wurde, ließ es stehen, leer, und nichts nahm es mehr weg.
+        <code class="methodname">Session.undo</code> verwirft den Platz deshalb
+        und vergisst, was wiederhergestellt werden könnte;
+        <code class="methodname">Session<wbr>.take_back</code> ist das einfache
+        Rückgängig. Für den Aufrufer hat das zwei Folgen. Wer das Dokument
+        schreibt, muss den Platz zuerst verwerfen, sonst schreibt er
+        ein leeres Element in eine Datei; und ein Befehl, der
+        zurückgenommen wird, weil das Stylesheet sein Ergebnis nicht
+        gesetzt hat, geht durch
+        <code class="methodname">Session<wbr>.revoke</code>, nicht durch
+        <code class="methodname">Session.undo</code>, sodass nichts bleibt, das
+        wiederhergestellt werden könnte (<a class="xref" href="dev-editor.html">Kapitel 12</a>).
+        <code class="function">test_moves</code> nimmt einen bestehenden Platz
+        zurück, sichert, dass nichts wiederhergestellt werden kann, und
+        tippt.</p>
+</section>
+<section id="dev-session-slots" class="section">
+<h3 class="title"><span class="label">7.13.24. </span>Die Fächer 5, 6 und 7 gehören der Sitzung, während einer ihrer Befehle läuft</h3>
+<p class="para"><span id="dev-session-slots-indexterm-1" class="indexterm"></span><code class="methodname">Session.span</code> überschreibt die Fächer 6
+        und 7, und jede Routine, die sie aufruft, leert die beiden Fächer
+        am Ende wieder: die Auszeichnungen,
+        <code class="methodname">Session<wbr>.marked</code> und
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code>, die Attribute von
+        Absätzen und die Listen (über die Absätze, die die Auswahl
+        berührt), <code class="methodname">Session.find</code>,
+        <code class="methodname">Session<wbr>.found_is</code>,
+        <code class="methodname">Session<wbr>.replace_<wbr>found</code> und
+        <code class="methodname">Session<wbr>.selected_<wbr>tokens</code>. Fach 5 ist der
+        Cursor dieser Routinen. Ein Aufrufer, der in einem der drei Fächer
+        eine eigene Stelle aufbewahrt, tut das nur über Aufrufe anderer
+        Routinen hinweg; er liest die Stelle zurück und vergisst sie,
+        bevor er irgendetwas anderes fragt. Die Fächer für eine Stelle, die einen
+        Befehl überdauern muss, sind 2 bis 4.</p>
+</section>
+<section id="dev-session-file-named" class="section">
+<h3 class="title"><span class="label">7.13.25. </span>Ob eine Datei zum Dokument gehört, wird anhand ihres Namens gefragt, von dort aus, wo das Dokument liegt</h3>
+<p class="para"><span id="dev-session-file-named-indexterm-1" class="indexterm"></span><span id="dev-session-file-named-indexterm-2" class="indexterm"></span>Der Pfad einer Datei wird auf zwei Arten angegeben: vom Parser,
+        so wie er die Entität aufgelöst hat, und von dem, der fragt, von
+        dort aus, wo das Dokument liegt.
+        In einem Test unter node sind die beiden derselbe Text; in einer
+        Seite sind sie es nicht. Ein Vergleich der Pfade
+        (<code class="methodname">Source<wbr>.has_file</code>) allein ist deshalb in
+        jedem Test unter node richtig und im Browser falsch, wo eine
+        Datei des Dokuments dann nicht als solche erkannt wird. Wer fragt
+        „Ist das eine Datei des Dokuments?“, vergleicht Namen von dort aus,
+        wo das Dokument liegt, mit
+        <code class="methodname">Session<wbr>.file_<wbr>named</code>; die drei Befehle, die
+        einen Namen entgegennehmen, tun das, neben dem Vergleich der
+        Pfade.</p>
+</section>
+<section id="dev-session-rename" class="section">
+<h3 class="title"><span class="label">7.13.26. </span>rename lässt die Attribute fallen, renamed behält sie, und beide sagen der Sitzung, dass der neue Name einen Absatz erzeugt</h3>
+<p class="para"><span id="dev-session-rename-indexterm-1" class="indexterm"></span><span id="dev-session-rename-indexterm-2" class="indexterm"></span>Ein Element bekommt einen anderen Namen, indem ein neues Element
+        um das alte gelegt wird und die Tags des alten weggenommen werden
+        – zwei Schritte, zwischen denen das Dokument nicht gültig ist.
+        <code class="methodname">Session<wbr>.rename</code> erzeugt das neue Element
+        ohne Attribute: Ein Absatz, der zu einem Listenpunkt oder einem
+        Titel wird, nimmt die Attribute eines Absatzes nicht mit, denn in
+        der anderen Deklaration fehlen sie vielleicht.
+        <code class="methodname">Session<wbr>.renamed</code> kopiert sie: Ein
+        Abschnitt, der zu einem Abschnitt einer anderen Ebene wird, ist
+        derselbe Abschnitt. Beide rufen
+        <code class="methodname">Session<wbr>.block</code> für den neuen Namen auf,
+        wenn das alte Element einen Absatz erzeugt hat. Die Seite, die das
+        sagen würde, ist noch nicht gesetzt, und bis dahin stünde die
+        Schreibmarke im umbenannten Absatz in keinem Absatz: Der nächste
+        Schritt eines Befehls, der
+        <code class="methodname">Session<wbr>.block_of</code> fragt, schlüge fehl, und
+        eine zurückgenommene Auswahl käme neben dem Absatz zu stehen.
+        <span id="dev-session-rename-indexterm-3" class="indexterm"></span><code class="function">test_list_<wbr>names</code> sichert es.</p>
+</section>
+<section id="dev-session-tab-loose" class="section">
+<h3 class="title"><span class="label">7.13.27. </span>Die Tabulatortaste führt aus jeder Zelle heraus, in die sie hineinführt</h3>
+<p class="para"><span id="dev-session-tab-loose-indexterm-1" class="indexterm"></span><span id="dev-session-tab-loose-indexterm-2" class="indexterm"></span>Eine Tabelle wird der Sitzung mit drei Namen mitgeteilt: dem der
+        Tabelle, dem ihrer Tabellenzeile, dem ihrer Zelle.
+        <code class="methodname">Session<wbr>.caret_cell</code> findet die Zelle der
+        Schreibmarke nur in einer Tabellenzeile dieses Namens, und jeder
+        Befehl für Tabellen beginnt damit. Der Gang von Zelle zu Zelle
+        aber geht nach den Zellen: Ein Dokumenttyp kann die Zellen eines
+        Tabellenkopfs in ein Element mit einem anderen Namen legen, und
+        Umschalt+Tab von der ersten Zelle der ersten Tabellenzeile führt
+        dann in die letzte Zelle dieses Kopfs, wo die Tabulatortaste keine
+        Zelle einer Tabellenzeile fand und nichts tat.
+        <code class="methodname">Session<wbr>.table_next</code> bestimmt die Zelle der
+        Schreibmarke deshalb weniger streng, wenn
+        <code class="methodname">Session<wbr>.caret_cell</code> keine findet: Als
+        Zelle gilt dann das nächste Element um die Schreibmarke, das den
+        Namen der Zelle hat, als seine Tabellenzeile das, worin es steht,
+        und als Tabelle die Tabelle darum.
+        Von einer solchen Tabellenzeile aus geht die Taste nur zu einem
+        Element, das dem Namen nach eine Zelle ist, und hinter einer
+        solchen Tabellenzeile kommt keine neue herein. Nichts anderes hält
+        sie für eine Tabellenzeile: Wenn eine Tabellenzeile oder eine
+        Spalte kommt oder geht, wird weiterhin
+        <code class="methodname">Session<wbr>.caret_cell</code> gefragt. Das sichert
+        <code class="methodname">Check<wbr>.test_<wbr>tab_<wbr>in_<wbr>a_head</code>, in der Tabelle
+        der Testvorlage, deren Tabellenkopf ein solches Element ist.</p>
+</section>
+</section>
+<section id="dev-session-tests" class="section">
+<h2 class="title"><span class="label">7.14. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-session-tests-indexterm-1" class="indexterm"></span>Die Sitzung wird ohne Seite getestet, in
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>, das
+      <code class="filename">tests/<wbr>run.sh</code> ausführt
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Ein Test dort öffnet eine
+      Testvorlage aus <code class="filename">tests<span class="nb">/d</span>ata/</code> oder baut einen
+      kleinen Baum, teilt der Sitzung mit, was eine Seite ihr mitteilen
+      würde (die Namen, die Absätze bilden, die Zellen, die Regeln), und
+      prüft das XML nach jedem Befehl an einer Zeichenkette. Die meisten
+      enden damit, dass sie alles zurücknehmen und das Ergebnis mit dem
+      Dokument vergleichen, wie es war. Tests, die Dateien lesen, sichern,
+      dass die geschriebenen Dateien wieder als dasselbe Dokument gelesen
+      werden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Test</th>
+<th class="entry" scope="col">Was er sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">test_session</code></td>
+<td class="entry">Eine Sitzung, die geöffnet, benutzt und geschlossen wurde, hinterlässt keinen belegten Speicher.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_long_<wbr>session</code></td>
+<td class="entry">Tausende von Gruppen mit <code class="methodname">Session<wbr>.compact</code> dazwischen: Die Kopie ist das Dokument, Speicher und Knotennummern wachsen nicht weiter.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_moves</code><span id="dev-session-tests-indexterm-2" class="indexterm"></span></td>
+<td class="entry">Die Schritte einer Schreibmarke um ein Zeichen, ein Wort und einen Absatz; das Ruhen an Tags; wo getippter Text mit und ohne <code class="property">exact</code> steht; das leer gelegte Element, wenn es verworfen wird, wenn hineingetippt wird, wenn es zurückgenommen und wenn es widerrufen wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_commands</code></td>
+<td class="entry">Löschen aus mehreren Elementen und über Absätze hinweg, Tippen, die Eingabetaste, jedes als Ganzes oder gar nicht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_marks</code>, <code class="function">test_marks_<wbr>with_<wbr>a_<wbr>value</code>, <code class="function">test_marks_<wbr>of_<wbr>a_kind</code>, <code class="function">test_paragraph_<wbr>attributes</code></td>
+<td class="entry">Auszeichnungen gelegt und weggenommen; das Attribut einer Auszeichnung; zwei Auszeichnungen, die dasselbe Element sind, und der Platz für das, was als Nächstes getippt wird, durch Teilen und Legen angelegt; Attribute von Absätzen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_lists</code>, <code class="function">test_list_<wbr>names</code>, <code class="function">test_items_<wbr>that_hold</code>, <code class="function">test_sections</code>, <code class="function">test_terms_<wbr>and_<wbr>references</code>, <code class="function">test_enter_<wbr>in_<wbr>a_<wbr>heading</code></td>
+<td class="entry">Die Befehle, die durch Ungültiges gehen, und dass sie nicht ausgeführt werden, wenn das Ergebnis, bei dem sie ankommen, nicht gültig ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_tables</code>, <code class="function">test_cals_<wbr>tables</code>, <code class="function">test_tab_<wbr>in_<wbr>a_head</code></td>
+<td class="entry">Tabellenzeilen und Spalten kommen und gehen, die Tabulatortaste, eine Zelle, die bleibt; dasselbe für eine Tabelle mit einem Tabellenkopf, einem Tabellenkörper und einer Angabe ihrer Spaltenzahl; die Tabulatortaste aus einem Tabellenkopf heraus, der dem Namen nach keine Tabellenzeile ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_find</code>, <code class="function">test_find_<wbr>over_<wbr>lines</code></td>
+<td class="entry">Suchen vorwärts, rückwärts und rundherum, mit und ohne Großbuchstaben; ein Leerzeichen als Leerraumfolge, und Text, der seine Zeilen behält.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_copied_<wbr>as_set</code>, <code class="function">test_whole_<wbr>elements_<wbr>copied</code>, <code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code></td>
+<td class="entry">Der kopierte Text mit und ohne <code class="property">flowed</code>; ganze Elemente zwischen Elementen; ein Element in der Zeile, das Absätze enthält.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_typed</code>, <code class="function">test_changed</code><span id="dev-session-tests-indexterm-3" class="indexterm"></span></td>
+<td class="entry">Was sich geändert hat, seit zuletzt danach gefragt wurde: der Text eines Stücks, und das Element und der Bereich für jede Art von Schritt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_between</code>, <code class="function">test_around</code></td>
+<td class="entry">Jede Stelle zwischen Elementen eines Dokuments in der Gestalt von DocBook, vorwärts und rückwärts; die gezählten Tags; ein Element, das um ganze Kinder gelegt wird und dessen Tags weggenommen werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_random_<wbr>docbook</code><span id="dev-session-tests-indexterm-4" class="indexterm"></span></td>
+<td class="entry">Sechs Runden von 240 zufällig gezogenen Befehlen über diesem Dokument: die Schreibmarke irgendwo, Tippen, Auszeichnungen, Listen, Abschnitte, Tabellen, Rückgängig. Nach jedem ist das Dokument gültig, und die geschriebenen Dateien werden wieder als dieses Dokument gelesen.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Drei Dinge der Sitzung erreicht kein Test des Pakets, weil sie
+      eine Seite oder Dateien in einem Verzeichnis brauchen. Die Stempel
+      von <code class="methodname">Session<wbr>.touched</code> sichert
+      <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>.
+      <code class="methodname">Session<wbr>.protect_as</code> wird zusammen mit der
+      Regel gesichert, dass ein Element nur so lange ein Ganzes ist, wie
+      die Seiten nichts von ihm zeigen, in
+      <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code>. Und jede Regel dieses
+      Kapitels, die die Satzmaschine betrifft (was
+      <code class="methodname">Session<wbr>.changes_of</code> und
+      <code class="methodname">Session<wbr>.typed</code> melden), wird am Ende von
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> gesichert, das Seiten
+      vergleicht; eine Änderung an einer der beiden Routinen, die
+      <code class="function">test_changed</code> besteht und dort scheitert, hat zu
+      wenig gemeldet.</p>
+<p class="para">Ein neuer Befehl bekommt in
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code> einen
+      eigenen Test, der das XML sichert, das der Befehl hinterlässt, und
+      dass er als Ganzes zurückgenommen wird. Außerdem wird der Befehl
+      unter die Befehle aufgenommen, aus denen <code class="function">random_<wbr>docbook</code>
+      zieht. Ein
+      neuer Befehl, der die Schreibmarke bewegt oder das Dokument ändert,
+      wird auch gefragt, was er an einer Stelle zwischen Elementen tut
+      (<a class="xref" href="dev-session.html#dev-session-between">Abschnitt 7.4.2</a>):
+      <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> geht sie alle
+      durch.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-source.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Die Dateien, aus denen ein Dokument gelesen wurde</span></a><a rel="next" class="next" href="dev-spelling.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 8. Rechtschreibung</span></a></nav>
+</footer>
+</body>
+</html>

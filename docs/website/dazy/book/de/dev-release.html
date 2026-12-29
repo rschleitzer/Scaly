@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 24. Ein Release – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="prev" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="next" href="dev-books.html" title="Kapitel 25. Wie diese Bücher entstehen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-release.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-release.html">Teil VI. Releases und die Bücher</a></li><li><span aria-current="page">Kapitel 24. Ein Release</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-books.html" title="Kapitel 25. Wie diese Bücher entstehen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-release.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-release" class="chapter">
+<h1 class="title"><span class="label">Kapitel 24. </span>Ein Release</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-release.html#dev-release-files"><span class="label">24.1. </span>Woraus ein Release besteht</a></li>
+<li class="section"><a href="dev-release.html#dev-release-script"><span class="label">24.2. </span>Das Skript</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pins"><span class="label">24.3. </span>Die festgelegten Commits</a></li>
+<li class="section"><a href="dev-release.html#dev-release-workflow"><span class="label">24.4. </span>Der Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-fresh"><span class="label">24.5. </span>Die Installationsskripte, und ein Rechner, der nichts gebaut hat</a></li>
+<li class="section"><a href="dev-release.html#dev-release-rules"><span class="label">24.6. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-one-script"><span class="label">24.6.1. </span>Jedes Archiv stammt unverändert vom Skript</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pinned"><span class="label">24.6.2. </span>Ein Release wird aus den festgelegten Commits gebaut und aus nichts anderem</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">24.6.3. </span>Herausgegeben wird, was nachgewiesen wurde, System für System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-matrix"><span class="label">24.6.4. </span>Die Stränge kommen aus dem Plan, nicht aus Bedingungen an den Jobs</a></li>
+<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">24.6.5. </span>Ein Programm wird für das älteste zugesagte System gelinkt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-one-source"><span class="label">24.6.6. </span>Das Programm ist ein einziger Quelltext für drei Systeme</a></li>
+<li class="section"><a href="dev-release.html#dev-release-web-names"><span class="label">24.6.7. </span>Das Web-Archiv ist flach, und seine Namen bleiben</a></li>
+<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">24.6.8. </span>Was Byte für Byte gleich ist, und was nicht</a></li>
+<li class="section"><a href="dev-release.html#dev-release-book"><span class="label">24.6.9. </span>Die Bücher eines Release werden unter Linux gesetzt, in Schriften, die jeder weitergeben darf</a></li>
+<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">24.6.10. </span>Die Bücher werden einzeln genannt, die Sprachen werden gefunden</a></li>
+<li class="section"><a href="dev-release.html#dev-release-patterns"><span class="label">24.6.11. </span>Die Bücher einer anderen Sprache werden ohne getrennte Wörter gesetzt, wenn der Rechner keine Trennmuster hat</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pages-start"><span class="label">24.6.12. </span>Der Workflow der Seiten wird gestartet, er folgt nicht von selbst</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">24.6.13. </span>Die Programme sind nicht signiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-site"><span class="label">24.7. </span>Die Seiten zum Ausprobieren</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">24.8. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>Ein Release von dazy besteht aus Dateien, die an einem Git-Tag
+    des Repositorys hängen: die Anwendung für sechs Systeme, der Editor
+    für eine Webseite als ein einziges Archiv und das dazy-Buch als
+    ein PDF für jedes seiner drei Bücher, auf Englisch und auf Deutsch,
+    jede Datei mit ihrer Prüfsumme daneben. Wer dazy installiert, bekommt
+    eine davon (<a class="xref" href="install-what.html">Kapitel 1, „Was es zu installieren gibt“ im Buch <cite>Installation</cite></a>). Dieses Kapitel
+    beschreibt, wie sie entstehen: das eine Skript, das jedes Archiv
+    baut, die zwei Commits, mit denen ein Release außer mit seinem
+    eigenen gebaut wird, und der Workflow, der das Skript auf sieben
+    Rechnern ausführt und dessen Archive auf sechs weiteren nachweist.
+    Es sagt, was nachgewiesen wird, bevor etwas herausgegeben wird, und
+    was an einem Release Byte für Byte gleich ist, wo immer es gebaut
+    wird, und was nicht. Und es beschreibt die Seiten, auf denen sich
+    der Editor ausprobieren lässt, ohne dass er installiert wird.</p>
+<section id="dev-release-files" class="section">
+<h2 class="title"><span class="label">24.1. </span>Woraus ein Release besteht</h2>
+<p class="para"><span id="dev-release-files-indexterm-1" class="indexterm"></span>Ein Release ist nach dem Datum und dem Commit des Quellbaums
+      benannt, aus dem es gebaut wurde,
+      <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>6<span class="nb">-4</span>c1131c</code>, und jede Datei trägt diesen
+      Namen in ihrem eigenen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr><var class="replaceable">System</var><wbr>.tar.gz</code>
+          (unter Windows <code class="filename made">.zip</code>)</dt>
+<dd class="listitem"><p class="para">Die Anwendung für ein System: das Programm
+            <code class="filename made">dazy<span class="nb">-s</span>erve</code>, sein
+            Startskript, die Seite
+            (<code class="filename made">page/</code>: der Kern, die
+            Satzmaschine, der Sprachserver für DSSSL, die Module des
+            Editors, die Griffe, die Ausstattung für DocBook und unter
+            <code class="filename made">help/</code> die Handbücher, diese
+            drei Bücher als HTML-Seiten, auf Englisch und auf Deutsch:
+            <a class="xref" href="dev-app-page.html#dev-app-page-help">Abschnitt 19.15</a>), vier Lizenzen und eine
+            Datei <code class="filename made">VERSION</code>. Die Systeme
+            sind <code class="literal">darwin-<wbr>arm64</code>,
+            <code class="literal">darwin-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>aarch64</code>,
+            <code class="literal">windows-<wbr>x86_64</code> und
+            <code class="literal">windows-<wbr>arm64</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>web.zip</code></dt>
+<dd class="listitem"><p class="para">Der Editor für eine eigene Webseite: der Kern, die
+            Module und daneben die Satzmaschine, gegen die sie gebaut
+            wurden, der Sprachserver, die Lizenzen und
+            <code class="filename made">VERSION</code>. Das Archiv
+            enthält kein Verzeichnis
+            (<a class="xref" href="dev-release.html#dev-release-web-names">Abschnitt 24.6.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>install.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper.pdf</code></dt>
+<dd class="listitem"><p class="para">Das dazy-Buch, eine Datei für jedes seiner drei Bücher,
+            mit der Ausstattung des Quellbaums von der Satzmaschine des
+            Release gesetzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>install<wbr>.de.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.de.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code></dt>
+<dd class="listitem"><p class="para">Dieselben Bücher auf Deutsch, aus der deutschen Reihe
+            des Quellbaums gesetzt, so wie die englischen gesetzt
+            werden. Die Datei eines Buchs in einer anderen Sprache nennt
+            die Sprache vor ihrer Endung
+            (<a class="xref" href="dev-release.html#dev-release-languages">Abschnitt 24.6.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename made">VERSION</code> nennt, woraus ein
+      Archiv gebaut wurde, je eine Zeile: dazy mit Datum und Commit (und
+      in einer Anwendung mit dem System), dazzle mit seinem Commit, das
+      Paket pdf mit Version, Commit und Quellbaum, das Scaly, mit dem
+      die Seite gebaut wurde, und das, mit dem das Programm gebaut
+      wurde, das wasi-sdk, die Version der Ausstattung und die Adresse
+      des Repositorys. Die erste Zeile ist das, was
+      <b class="command">daz<span class="nb">y --v</span>ersion</b> ausgibt.</p>
+<p class="para">Eine weitere Datei entsteht, gehört aber zu keinem Release:
+      <code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>page<wbr>.tar.gz</code>,
+      die Seite, wie die Anwendung sie hat, mit den Lizenzen und einer
+      Datei <code class="filename made">BUILT</code>. Die Seite ist
+      WebAssembly und JavaScript und für jedes System dieselbe; deshalb
+      wird sie einmal gebaut und den sechs Rechnern übergeben, die
+      Programme bauen.</p>
+</section>
+<section id="dev-release-script" class="section">
+<h2 class="title"><span class="label">24.2. </span>Das Skript</h2>
+<p class="para"><span id="dev-release-script-indexterm-1" class="indexterm"></span><span id="dev-release-script-indexterm-2" class="indexterm"></span><span id="dev-release-script-indexterm-3" class="indexterm"></span>Jedes Archiv entsteht durch <code class="filename">tools/<wbr>release.sh</code>,
+      auf dem Rechner eines Entwicklers ebenso wie im Workflow; der
+      Workflow fügt einem Archiv nichts hinzu. Das Skript hat drei
+      Formen:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/release.sh [outdir]           <span class="c"># all this machine builds; default dist/</span>
+tools/release.sh --page [outdir]    <span class="c"># the page, the web archive, the books</span>
+tools/release.sh --page-from application [outdir]
+                                    <span class="c"># the page OUT OF an application</span></code></pre>
+<p class="para">Wird das Skript vollständig ausgeführt, tut es vier Dinge und
+      prüft jedes, bevor es weitermacht:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Die Seite.</em> Die Satzmaschine und der
+          Sprachserver werden aus der Arbeitskopie von dazzle gebaut, in
+          die <code class="filename made">packages/<wbr>opensp</code> verlinkt
+          ist (mit deren <code class="filename made">web<span class="nb">/b</span>uild.sh</code>),
+          dann folgt <b class="command">app<span class="nb">/b</span>uild.s<span class="nb">h --p</span>age</b>. Das Skript
+          bricht ab, wenn die Seite keine Ausstattung für DocBook hat
+          (<a class="xref" href="dev-outfit.html#dev-outfit-stamp-owed">Abschnitt 23.5.1</a>) und wenn sie keine
+          Handbücher hat: Ein Build meldet jedes der beiden in einer
+          Zeile und läuft weiter
+          (<a class="xref" href="dev-building.html#dev-building-help-quiet">Abschnitt 2.10.6</a>), ein Release läuft
+          nicht weiter. Die erste Seite der Handbücher muss zu den drei
+          PDFs dieses Release führen, unter der Adresse, die sie haben
+          werden, sobald sie an ihm hängen, und die erste Seite der
+          deutschen Handbücher zu den deutschen; bei einem Probelauf
+          darf die erste Seite gar kein PDF nennen, und zwischen den
+          Seiten darf kein PDF liegen
+          (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Abschnitt 2.8.1</a>). Geprüft wird mit
+          <code class="filename">tests/<wbr>run.sh</code> und, mit dieser
+          Satzmaschine, mit <code class="filename">tests/<wbr>web.sh</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Web-Archiv</em>, aus denselben
+          Dateien.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Anwendung</em> für das System, auf dem
+          das Skript läuft: <b class="command">app<span class="nb">/b</span>uild.s<span class="nb">h --p</span>rogram</b>
+          neben der Seite, die Lizenzen,
+          <code class="filename made">VERSION</code>, gepackt. Geprüft
+          wird so: Das Archiv wird wieder
+          <em class="emphasis">ausgepackt</em>, seine Dateien werden
+          namentlich gesucht, und <code class="filename">tests/<wbr>app.sh</code>
+          läuft gegen das Ausgepackte (<code class="envar">DAZY_APP</code>).
+          Getestet wird, was ein Benutzer bekommt, nicht was im
+          Build-Verzeichnis lag.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Bücher</em>, wenn
+          <code class="envar">DAZZLE</code> das Programm nennt. Zuerst
+          <b class="command">book<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b>: Die Kapitel
+          müssen dem entsprechen, was ihre Vorlagen ergeben. Dann
+          <b class="command">book<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h p</span>df</b>, das jedes Buch der
+          Reihe zu einem PDF setzt, und zwar mit einer Kopie von
+          <code class="filename">book/</code>, neben die eine frische Kopie der
+          Ausstattung gelegt wird (<a class="xref" href="dev-books.html">Kapitel 25</a>,
+          <a class="xref" href="dev-release.html#dev-release-book">Abschnitt 24.6.9</a>): einmal für die englische
+          Reihe und einmal für die Reihe jeder weiteren Sprache, die
+          der Quellbaum hat
+          (<a class="xref" href="dev-release.html#dev-release-languages">Abschnitt 24.6.10</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Was an einem Build-Rechner besonders ist, teilt er über die
+      Umgebung mit:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">RELEASE_PAGE</code></td>
+<td class="entry">eine schon gebaute Seite: das Archiv, das
+              <code class="option"><span class="nb">--p</span>age</code> geschrieben hat, oder ein
+              Verzeichnis, das eine solche Seite enthält. Dann wird
+              nichts für WebAssembly gebaut, kein dazzle ist nötig, und
+              die Schritte 1 und 2 entfallen. Die Seite muss aus diesem
+              Commit stammen; ihr <code class="filename made">BUILT</code>
+              wird am Quellbaum geprüft.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>SYSTEM</code></td>
+<td class="entry">der Name des Systems im Archiv, für einen Rechner,
+              den das Skript für einen anderen hielte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_SKIP</code></td>
+<td class="entry">Prüfungen, die dieser Rechner nicht ausführen kann,
+              namentlich (<code class="literal">run</code>, <code class="literal">web</code>,
+              <code class="literal">app</code>); jede wird in der Ausgabe als
+              übersprungen gemeldet, nie stillschweigend
+              ausgelassen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>UNPINNED</code></td>
+<td class="entry">für einen Probelauf: mit dem dazzle und dem pdf
+              bauen, die da sind, gleich auf welchen Commits sie stehen.
+              Die Namen der Dateien sind wie immer;
+              <code class="filename made">VERSION</code> sagt
+              <span class="quote">„NOT the pinned commit, or with changes not
+              committed“</span> (NICHT der festgelegte Commit, oder mit
+              Änderungen ohne Commit) in der Zeile jedes der beiden, das
+              von dem abweicht, was <code class="filename">tools<span class="nb">/p</span>ins</code>
+              nennt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>DIRTY</code></td>
+<td class="entry">für einen Probelauf: aus einem Quellbaum von dazy
+              bauen, der Änderungen ohne Commit hat. Der Name des
+              Release hat dann ein <code class="literal">x</code> hinter seinem
+              Commit, <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>6<span class="nb">-4</span>c1131cx</code>, und mit
+              ihm der Name jeder Datei und die erste Zeile von
+              <code class="filename made">VERSION</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code>,
+              <code class="envar">RELEASE_<wbr>BOOK_<wbr>FONTS</code></td>
+<td class="entry">das Programm, das die Bücher setzt (wenn es genannt
+              ist, setzt es auch die Handbücher der Seite); und ein
+              Muster, auf das eine der Schriften jedes Buchs passen
+              muss</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>BOOK_<wbr>PATTERNS</code></td>
+<td class="entry">ein Verzeichnis mit den Trennmustern, nach denen in
+              den Büchern einer anderen Sprache als Englisch Wörter
+              getrennt werden; ohne es werden sie so gesetzt, dass
+              jedes Wort ganz bleibt
+              (<a class="xref" href="dev-release.html#dev-release-patterns">Abschnitt 24.6.11</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Quellbaum mit Änderungen oder ein dazzle oder ein pdf, das
+      nicht das festgelegte ist, ergibt einen Probelauf und kein
+      Release: Die Handbücher auf der Seite eines Probelaufs nennen kein
+      PDF, weil seine Dateien nirgends zu haben sind.</p>
+<p class="para">Das Skript braucht ein installiertes Scaly mit einem
+      C-Compiler und für die Seite ein wasi-sdk, python3, git und die
+      Arbeitskopie von dazzle. Die Handbücher der Seite werden von node
+      gesetzt, das die eben gebaute Satzmaschine ausführt, oder von dem
+      Programm, das <code class="envar">DAZZLE</code> nennt; eines von beiden muss
+      da sein, und ein node muss starten
+      (<a class="xref" href="dev-building.html#dev-building-needs">Abschnitt 2.1</a>). Für die Prüfungen braucht es node
+      (<a class="xref" href="dev-building.html">Kapitel 2</a>).</p>
+</section>
+<section id="dev-release-pins" class="section">
+<h2 class="title"><span class="label">24.3. </span>Die festgelegten Commits</h2>
+<p class="para"><span id="dev-release-pins-indexterm-1" class="indexterm"></span>Die Satzmaschine, der Parser und der Sprachserver gehören zu
+      dazzle, und die Satzmaschine schreibt ihr PDF mit dem Paket pdf.
+      Keines von beiden liegt in diesem Repository.
+      <code class="filename">tools<span class="nb">/p</span>ins</code> nennt von jedem den Commit, in
+      zwei Zeilen:</p>
+<pre class="screen">
+dazzle 706f6940e4b5a42fb78e01942bedf1efed420a97
+pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
+<p class="para">Das Skript prüft die Arbeitskopie von dazzle an der ersten
+      Zeile: den Commit, auf dem sie steht, und dass sie keine
+      Änderungen ohne Commit hat. Für pdf sieht es zuerst nach einer
+      Arbeitskopie, die als <code class="filename made">packages<span class="nb">/p</span>df</code>
+      in dazzle verlinkt ist, und stellt an sie dieselben Anforderungen;
+      gibt es keine, sieht es nach dem, was das Scaly-Werkzeug geholt
+      und aufbewahrt hat. Bei einem anderen Commit oder einem Quellbaum
+      mit Änderungen bricht das Skript ab. Die Workflows klonen beide
+      Repositorys auf diesen Commits und verlinken sie so, wie sie auf
+      dem Rechner eines Entwicklers verlinkt sind.</p>
+<p class="para">Was dazy von der Satzmaschine braucht, wird in dazzle
+      geändert, dort in einem Release veröffentlicht und dann hier
+      genannt: Ein festgelegter Commit wird in einem eigenen Commit
+      angehoben, der von Hand angelegt wird und dessen Betreffzeile
+      sagt, was das neuere dazzle für den Editor tut
+      (<a class="xref" href="dev-change.html#dev-change-commit">Abschnitt 26.4</a>).</p>
+</section>
+<section id="dev-release-workflow" class="section">
+<h2 class="title"><span class="label">24.4. </span>Der Workflow</h2>
+<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> wird von
+      Hand gestartet und hat fünf Jobs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">plan</code></dt>
+<dd class="listitem"><p class="para">sagt, wie das Release heißt, welche Systeme dieser Lauf
+            baut und woher die Seite kommt: ob sie gebaut oder aus einem
+            Archiv eines Release genommen wird, das es schon
+            gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">page</code></dt>
+<dd class="listitem"><p class="para">Ein Linux-Rechner baut, was für jedes System dasselbe
+            ist. Er klont dazzle und pdf auf ihren festgelegten Commits,
+            holt Scaly von scaly.io, wie dessen Benutzer es bekommen,
+            und das wasi-sdk anhand seiner Prüfsumme, installiert die
+            Schriften Liberation und DejaVu, baut das Programm
+            <b class="command">dazzle</b> des festgelegten Commits und führt
+            damit <b class="command">tools/<wbr>release.s<span class="nb">h --p</span>age</b> aus: die
+            Seite, das Web-Archiv, die drei Bücher in jeder Sprache, und
+            unterwegs die Tests des Pakets und die des Editors unter
+            node.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">program</code></dt>
+<dd class="listitem"><p class="para">Sechs Rechner, einer für jedes System, führen
+            <b class="command">tools/<wbr>release.sh</b> mit
+            <code class="envar">RELEASE_PAGE</code> aus: Das Programm wird gebaut,
+            das Archiv gepackt und wieder ausgepackt, und
+            <code class="filename">tests/<wbr>app.sh</code> läuft dagegen. Ein letzter
+            Schritt prüft den Namen des Archivs an dem zugesagten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fresh</code></dt>
+<dd class="listitem"><p class="para">Sechs Rechner, die nichts gebaut haben, jeder mit drei
+            Dateien des Quellbaums und dem Archiv seines Systems: Das
+            Installationsskript installiert,
+            <code class="filename">tests/<wbr>fresh.mjs</code> geht vom installierten
+            Befehl bis zu einem Satz, der in einem Buch gespeichert ist,
+            und das Installationsskript entfernt das Installierte wieder
+            (<a class="xref" href="dev-release.html#dev-release-fresh">Abschnitt 24.5</a>). Ein Strang, der
+            gelingt, gibt die Prüfsummen dessen weiter, was er
+            nachgewiesen hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">publish</code></dt>
+<dd class="listitem"><p class="para">nur, wenn es verlangt wurde: gibt als Release heraus,
+            was nachgewiesen wurde
+            (<a class="xref" href="dev-release.html#dev-release-proved">Abschnitt 24.6.3</a>), schreibt den Text
+            des Release aus dem, was an ihm hängt, und startet den
+            Workflow der Seiten.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Jobs reichen einander die Seite und die Archive als
+      Artefakte des Laufs weiter, die drei Tage lang aufbewahrt werden.
+      Die Eingaben des Workflows:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 83%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">publish</code></td>
+<td class="entry">das Gebaute als Release herausgeben, benannt nach
+              Datum und Commit. Ohne diese Eingabe baut der Lauf, weist
+              nach und hinterlässt nichts: So wird eine Änderung am
+              Skript oder am Workflow ausprobiert.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">skip</code></td>
+<td class="entry">Prüfungen des Skripts, die ein Runner nicht ausführen
+              kann, namentlich: <code class="envar">RELEASE_SKIP</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">without</code></td>
+<td class="entry">Systeme, ohne die ein Release herausgegeben werden
+              darf, wenn ihr Strang nicht gelungen ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">only</code></td>
+<td class="entry">nur diese Systeme bauen; mit
+              <code class="literal">publish</code>: sie an das Release dieses
+              Commits hängen, das es schon geben muss</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scaly</code></td>
+<td class="entry">die Version von Scaly, mit der gebaut wird; leer: die
+              neueste</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run release                     <span class="c"># build and prove</span>
+gh workflow run release -f publish=<span class="n">true</span>     <span class="c"># ... and lay it out</span></code></pre>
+</section>
+<section id="dev-release-fresh" class="section">
+<h2 class="title"><span class="label">24.5. </span>Die Installationsskripte, und ein Rechner, der nichts gebaut hat</h2>
+<p class="para"><span id="dev-release-fresh-indexterm-1" class="indexterm"></span><span id="dev-release-fresh-indexterm-2" class="indexterm"></span><span id="dev-release-fresh-indexterm-3" class="indexterm"></span><span id="dev-release-fresh-indexterm-4" class="indexterm"></span><code class="filename">install.sh</code> und
+      <code class="filename">install.ps1</code> auf der obersten Ebene des
+      Repositorys sind das, was ein Benutzer ausführt
+      (<a class="xref" href="install-application.html#program-install-does">Abschnitt 2.3, „Was das Skript tut“ im Buch <cite>Installation</cite></a>). Beide tun dasselbe in
+      derselben Reihenfolge: das System des Rechners ermitteln, nicht
+      das der Shell; das Release ermitteln, das neueste oder das
+      genannte; das Archiv und die Prüfsumme daneben holen und ein
+      Archiv ohne Prüfsumme ablehnen; das Archiv neben der Stelle
+      auspacken, an die sein Inhalt kommt; <em class="emphasis">das Programm
+      einmal starten</em>, mit <code class="option"><span class="nb">--v</span>ersion</code>; und erst
+      dann die bisherige Anwendung beiseiteschieben und die neue
+      an ihre Stelle rücken. Außerhalb des genannten Verzeichnisses wird nichts geändert. Die Zeile, die den
+      Befehl in den <code class="envar">PATH</code> aufnähme, wird genannt, aber
+      nirgends hingeschrieben.</p>
+<p class="para">Für den Workflow und für alle, die ein Archiv ausprobieren
+      wollen, bevor es ein Release ist, nennt
+      <code class="envar">DAZY_INSTALL_BASE</code> anstelle der Releases ein
+      Verzeichnis oder eine Adresse, wo das Archiv und seine Prüfsumme
+      liegen; <code class="envar">DAZY_PREFIX</code> nennt das Verzeichnis, in das
+      installiert wird. Mehr braucht der Job <code class="literal">fresh</code>
+      nicht, um das echte Installationsskript gegen ein Archiv laufen zu
+      lassen, das noch nicht veröffentlicht ist.</p>
+<p class="para"><code class="filename">tests/<wbr>fresh.mjs</code> tut dann, was jemand tut,
+      der den Editor gerade installiert hat. Es braucht node und sonst
+      nichts, kein Scaly, keinen Compiler. Es prüft, dass das Programm
+      sagt, was es ist; dass es eine Adresse nennt, wenn es gestartet
+      wird, wie ein Benutzer es startet, mit einem leeren Verzeichnis und
+      ohne Angabe eines Ports; dass die Seite, ihre Module, die
+      Ausstattung mit ihrem Stempel und die Schriften des Rechners da
+      sind; dass eine Anfrage nicht beantwortet wird, deren Pfad dieses
+      System anders läse, als er geschrieben ist; dass die Handbücher
+      ausgeliefert werden, ihre erste Seite zu den drei Büchern führt
+      und die Handbücher für jede Stelle, zu der die Hilfe der Seite
+      führt, eine Seite haben, dazu ihre Stilvorlage und ihre Suche;
+      dass die erste Seite, wenn <code class="filename made">VERSION</code>
+      ein Release nennt, die drei PDFs dieses Release nennt, unter der
+      Adresse seiner Dateien, und gar kein PDF, wenn dort ein Probelauf
+      steht; dass dasselbe für die Handbücher in jeder weiteren Sprache
+      gilt, die die Anwendung zu haben angibt, wobei deren erste Seite
+      die Sprache nennen und zu den PDFs dieser Sprache führen muss;
+      dass „begin a book here“ (hier ein Buch beginnen) die Ausstattung
+      in das Verzeichnis legt und das Buch anlegt; dass das Buch vom
+      Kern geöffnet und von der Satzmaschine mit seiner Kopie der
+      Ausstattung gesetzt wird; dass ein Satz, der in seinen Absatz
+      getippt wird, gespeichert ist und in der Datei steht; dass das PDF
+      daneben geschrieben wird; und dass das, was das Programm für den
+      Benutzer aufbewahrt hat, dort liegt, wo dieses System solche Dinge
+      aufbewahrt, und die Datei mit dem Geheimnis des Programms nur für
+      den Benutzer lesbar ist.</p>
+<p class="para">Unter Linux läuft das Installationsskript noch einmal in einem
+      Container des ältesten zugesagten Systems, ohne Netz: Das Programm
+      muss dort starten. Unter Windows läuft es zweimal, als Datei und
+      per Pipe in den Interpreter geleitet, wie es laut README
+      auszuführen ist.</p>
+</section>
+<section id="dev-release-rules" class="section">
+<h2 class="title"><span class="label">24.6. </span>Was gelten muss</h2>
+<section id="dev-release-one-script" class="section">
+<h3 class="title"><span class="label">24.6.1. </span>Jedes Archiv stammt unverändert vom Skript</h3>
+<p class="para">Der Workflow bereitet Rechner vor und ruft
+        <code class="filename">tools/<wbr>release.sh</code> auf. Er selbst baut
+        nichts, packt nichts und benennt nichts um. So lässt sich auf
+        dem Rechner eines Entwicklers mit einem einzigen Befehl ein
+        Archiv bauen und ein Fehler des Release finden, und was an einem
+        Release falsch ist, liegt an einer Datei, für die es Tests gibt.
+        Ein Schritt, der in den Workflow zu gehören scheint, eine Datei
+        mehr im Archiv, ein anderer Name: Das kommt in das Skript, und
+        zwar hinter eine Umgebungsvariable, wenn nur ein Build-Rechner
+        es braucht.</p>
+</section>
+<section id="dev-release-pinned" class="section">
+<h3 class="title"><span class="label">24.6.2. </span>Ein Release wird aus den festgelegten Commits gebaut und aus nichts anderem</h3>
+<p class="para"><code class="filename">tools<span class="nb">/p</span>ins</code> nennt dazzle
+        <em class="emphasis">und</em> pdf. Das zweite vergisst man leicht,
+        weil dazy das Paket nirgends nennt. Aber das Scaly-Werkzeug holt
+        den neuesten Commit aus dem Repository eines Pakets ein einziges
+        Mal und bewahrt ihn auf; so bauen zwei Rechner dasselbe dazzle
+        mit zwei verschiedenen pdf, und ein frischer Klon von dazzle
+        lässt sich mit dem pdf, das an diesem Tag das neueste ist,
+        womöglich gar nicht bauen.
+        Braucht dazzle ein neueres pdf, werden beide festgelegten
+        Commits zusammen angehoben.</p>
+<p class="para">Ein festgelegter Commit wird von Hand angehoben, in einem
+        eigenen Commit, wenn die drei Suiten mit den neuen Commits grün
+        sind: <code class="filename">tests/<wbr>run.sh</code>,
+        <code class="filename">tests/<wbr>web.sh</code>,
+        <code class="filename">tests/<wbr>app.sh</code>. Das README sagt, was der
+        Editor von der Satzmaschine braucht, und wird im selben Commit
+        geändert, wenn sich das geändert hat. Gesichert wird
+        das durch das Skript, das einen anderen Commit oder einen
+        Quellbaum mit Änderungen ablehnt, und durch
+        <code class="filename made">VERSION</code>, das in jedem Archiv
+        die Commits nennt.</p>
+</section>
+<section id="dev-release-proved" class="section">
+<h3 class="title"><span class="label">24.6.3. </span>Herausgegeben wird, was nachgewiesen wurde, System für System</h3>
+<p class="para"><span id="dev-release-proved-indexterm-1" class="indexterm"></span>Bei einem Release geht es nicht um alles oder nichts.
+        An einem bestimmten Tag ist für ein System vielleicht kein Rechner zu
+        haben; ein Job, den kein Runner übernommen hat, wird nach einer
+        Viertelstunde aufgegeben, und dieser Strang scheitert allein.
+        Der Workflow ist darauf angelegt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Alles, was unter Linux gebaut werden kann, wird dort
+            gebaut: die Seite, das Web-Archiv, die Bücher, die Seiten
+            zum Ausprobieren des Editors. Die knappen Rechner werden nur
+            angefordert, wo es sein muss: für ihre zwei Programme und
+            ihre Nachweise.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">fresh</code> und <code class="literal">publish</code>
+            laufen auch dann, wenn ein früherer Strang gescheitert ist
+            (<code class="literal">!cancelled()</code>), und
+            <code class="literal">publish</code> entscheidet nach den Artefakten
+            <code class="filename made">proved-<wbr><var class="replaceable">System</var></code>:
+            Ein Archiv, dessen Nachweis nicht gelungen ist, wird an kein
+            Release gehängt.</p>
+</li>
+<li class="listitem"><p class="para">Ein System, das weder nachgewiesen noch in
+            <code class="literal">without</code> genannt ist, hält die Herausgabe
+            an; ist es dort genannt, erscheint das Release ohne dieses
+            System, und der Text des Release nennt es. Das
+            Installationsskript findet für dieses System kein Archiv und
+            sagt, welches Release es gefragt hat
+            (<a class="xref" href="install-keeping.html#program-install-lacking">Abschnitt 4.2, „Ein Release ohne Archiv für Ihr System“ im Buch <cite>Installation</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">Nachgereicht wird das System durch einen Lauf mit
+            <code class="literal">only</code> auf dem Git-Tag des Release, sodass
+            der Commit und der Workflow die des Release sind:</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run release --ref <span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span> \
+   -f only=darwin-arm64 -f publish=<span class="n">true</span></code></pre>
+<p class="para">Ein solcher Lauf baut die Seite nicht noch einmal. Er nimmt
+        die Seite <em class="emphasis">aus</em> einem Archiv dieses Release
+        (<b class="command">tools/<wbr>release.s<span class="nb">h --p</span>age<span class="nb">-f</span>rom</b>, das die erste
+        Zeile von <code class="filename made">VERSION</code> im Archiv am
+        Quellbaum prüft); so hat das nachgereichte System Byte für Byte
+        die Seite, die die anderen haben. Ein Release, dem Systeme
+        nachgereicht wurden, bleibt sonst, was es war: Es wird nicht
+        erneut zum neuesten gemacht, und sein Text wird aus dem, was an
+        ihm hängt, neu geschrieben.</p>
+<p class="para">Bevor Sie einen Lauf mit <code class="literal">without</code> starten,
+        versuchen Sie es bei dem Lauf, der einen Strang verloren hat,
+        mit „Re-run failed jobs“ (gescheiterte Jobs erneut ausführen): Was
+        gebaut wurde, wird drei Tage lang aufbewahrt, und das Release wird dann
+        vollständig herausgegeben.</p>
+</section>
+<section id="dev-release-matrix" class="section">
+<h3 class="title"><span class="label">24.6.4. </span>Die Stränge kommen aus dem Plan, nicht aus Bedingungen an den Jobs</h3>
+<p class="para">Welche Systeme ein Lauf baut, wird ein einziges Mal
+        entschieden, in <code class="literal">plan</code>, das die Matrix der
+        späteren Jobs als seine Ausgabe schreibt. Der naheliegende
+        andere Weg, eine feste Matrix und am Job ein
+        <code class="literal">if</code>, das die Matrix fragt, ob dieser Strang
+        gewünscht ist, funktioniert nicht: Die Bedingung eines Jobs wird
+        ausgewertet, bevor die Matrix entfaltet wird, und kann sie nicht
+        fragen. Ein neues System ist eine Zeile in der Liste von
+        <code class="literal">plan</code>, mit seinem Runner, und ein Name in
+        <code class="envar">SYSTEMS</code>.</p>
+</section>
+<section id="dev-release-oldest" class="section">
+<h3 class="title"><span class="label">24.6.5. </span>Ein Programm wird für das älteste zugesagte System gelinkt</h3>
+<p class="para"><span id="dev-release-oldest-indexterm-1" class="indexterm"></span>Ein Programm, das auf einem Build-Rechner gelinkt wird,
+        verlangt das System dieses Rechners, wenn nichts anderes
+        angegeben wird. Unter Linux wird das Programm deshalb in einem
+        Container des ältesten Systems gebaut, das das Release zusagt
+        (glibc 2.34), und weil dieser Container kein node hat, laufen
+        die Tests gegen das ausgepackte Archiv danach auf dem Runner.
+        Unter macOS setzt das Skript
+        <code class="envar">MACOSX_<wbr>DEPLOYMENT_<wbr>TARGET</code> auf 13.0; ohne diese
+        Variable ist das älteste System, auf dem das Programm läuft, das des
+        Build-Rechners. Gesichert wird das durch den Job
+        <code class="literal">fresh</code>, der noch einmal in einem solchen
+        Container installiert.</p>
+</section>
+<section id="dev-release-one-source" class="section">
+<h3 class="title"><span class="label">24.6.6. </span>Das Programm ist ein einziger Quelltext für drei Systeme</h3>
+<p class="para">Die sechs Programme werden aus demselben
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code> gebaut, und nichts darin
+        wird beim Kompilieren entschieden: Was sich zwischen den
+        Systemen unterscheidet, wird zur Laufzeit abgefragt, und was
+        nicht in jeder C-Bibliothek steht, liegt im Paket
+        <code class="filename">packages/<wbr>dazyhost/</code>. Ohne
+        <code class="option"><span class="nb">--p</span>age</code> gestartet, nimmt das Programm das
+        Verzeichnis <code class="filename made">page</code> neben sich,
+        und <code class="option"><span class="nb">--v</span>ersion</code> liest neben dem Programm die
+        erste Zeile von <code class="filename made">VERSION</code>: Deshalb kann das
+        Startskript unter Windows allein aus dem Namen des Programms
+        bestehen, und deshalb können die Installationsskripte ein
+        Programm ausprobieren, bevor sie es an seine Stelle legen. Die
+        Regeln stehen in <a class="xref" href="dev-server.html">Kapitel 18</a>.</p>
+</section>
+<section id="dev-release-web-names" class="section">
+<h3 class="title"><span class="label">24.6.7. </span>Das Web-Archiv ist flach, und seine Namen bleiben</h3>
+<p class="para"><span id="dev-release-web-names-indexterm-1" class="indexterm"></span>Seiten, die den Editor einbetten, holen die Dateien des
+        Web-Archivs unter ihrem Namen, und zwar von dort, wohin es für
+        sie ausgepackt wurde (<a class="xref" href="pieces.html#pieces-files">Abschnitt 22.3, „Die Dateien eines Dokuments“ im Buch <cite>Benutzerhandbuch</cite></a>). Deshalb
+        enthält das Archiv kein Verzeichnis; eine Datei, die darin war,
+        behält ihren Namen, und Neues liegt neben dem Alten:
+        <code class="filename made">core.wasm</code>,
+        <code class="filename made">core.mjs</code>,
+        <code class="filename made">engine.wasm</code>,
+        <code class="filename made">engine.mjs</code>,
+        <code class="filename made">pages.mjs</code>,
+        <code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code>,
+        <code class="filename made">dazzle.wasm</code> mit
+        <code class="filename made">run.mjs</code>, die Module aus
+        <code class="filename">web/</code>, die Lizenzen. Ein Modul, das
+        umbenannt oder verschoben wird, macht Seiten unbrauchbar, die
+        hier niemand sehen kann, und zwar bei ihrer nächsten
+        Aktualisierung. Im Repository sichert das nichts als die Liste
+        der Dateien im Skript; wer eine Änderung an dieser Liste
+        ansieht, denkt dabei an diesen Abschnitt
+        (<a class="xref" href="dev-change.html#dev-change-host">Abschnitt 26.2</a>).</p>
+</section>
+<section id="dev-release-same-bytes" class="section">
+<h3 class="title"><span class="label">24.6.8. </span>Was Byte für Byte gleich ist, und was nicht</h3>
+<p class="para"><span id="dev-release-same-bytes-indexterm-1" class="indexterm"></span><span id="dev-release-same-bytes-indexterm-2" class="indexterm"></span>Das Web-Archiv ist dieselbe Datei, wo immer es aus denselben
+        Dateien gepackt wird. Geschrieben wird es von ein paar Zeilen
+        python im Skript, Eintrag für Eintrag: die Namen in ihrer
+        Reihenfolge, jeder mit der Zeit des Commits und denselben
+        Rechten, und nichts darin stammt vom Rechner. Das übliche
+        Programm für diese Aufgabe schreibt die Zeit des Builds in jeden
+        Eintrag, und zwei Builds eines Commits ergaben zwei verschiedene
+        Dateien. Das
+        Skript nennt danach die Prüfsumme jeder Datei im Archiv; so
+        sehen zwei Rechner, die verschiedene Archive gebaut haben,
+        welche Datei abweicht.</p>
+<p class="para">Die Dateien selbst sind von einem Linux-Rechner zum anderen
+        dieselben. Zwischen Linux und einem Mac sind sie
+        <em class="emphasis">nicht</em> dieselben: Die vier
+        WebAssembly-Dateien enthalten hier wie dort gleich viel Code und
+        gleich viele Daten und unterscheiden sich an zwei Stellen. Das
+        Scaly-Werkzeug übergibt dem Linker die C-Objekte eines Pakets in der
+        Reihenfolge, in der das Verzeichnis sie auflistet, und die ist
+        von Dateisystem zu Dateisystem verschieden; so steht eine
+        Handvoll Funktionen in anderer Reihenfolge, und jeder Aufruf
+        einer von ihnen hat einen anderen Index. Und die Bibliotheken
+        des wasi-sdk enthalten Debug-Abschnitte mit Pfaden des Rechners,
+        auf dem das SDK selbst gebaut wurde, und die unterscheiden sich
+        zwischen seinen Builds für die beiden Systeme. Keines von beiden
+        liegt an dazy. Würden die Objekte in der Reihenfolge ihrer Namen
+        übergeben und würde ohne die Debug-Abschnitte gebaut, so wären
+        die Dateien gleich. Bis dahin stammt das Web-Archiv eines
+        Release vom Linux-Rechner des Workflows, und ein Entwickler, der
+        das Web-Archiv auf einem Mac baut, hat denselben Editor
+        und eine andere Prüfsumme.</p>
+<p class="para">Die Archive der Anwendung sind nicht darauf angelegt,
+        zweimal gleich auszufallen: Sie enthalten die Zeiten ihres
+        Builds. Gesichert sind sie durch die Prüfsumme neben jedem, die
+        mit ihm veröffentlicht und vom Installationsskript geprüft wird,
+        und durch die Kette des Workflows: <code class="literal">publish</code>
+        hängt eine Datei nur dann an das Release, wenn der Nachweis
+        ihres Systems vorliegt, und prüft sie vorher noch einmal an der
+        Prüfsumme daneben.</p>
+</section>
+<section id="dev-release-book" class="section">
+<h3 class="title"><span class="label">24.6.9. </span>Die Bücher eines Release werden unter Linux gesetzt, in Schriften, die jeder weitergeben darf</h3>
+<p class="para"><span id="dev-release-book-indexterm-1" class="indexterm"></span>Ein PDF enthält die Schriften des Rechners, auf dem es gesetzt
+        wird. Die Stylesheets verlangen Times New Roman, Arial und
+        Courier New, und wenn es die nicht gibt, nimmt die Satzmaschine
+        die Liberation-Schriften, die deren Breiten haben, und DejaVu
+        für ein Zeichen, das jene nicht haben. Die Bücher eines Release
+        werden auf dem Linux-Rechner des Workflows gesetzt, mit den
+        Paketen, die das System selbst für diese Schriften hat; so
+        bettet das, was veröffentlicht wird, nur Schriften ein, deren
+        Lizenz das erlaubt. <code class="envar">RELEASE_<wbr>BOOK_<wbr>FONTS</code> nennt ein
+        Muster, auf das eine der Schriften jedes Buchs passen muss; auf
+        einem Rechner, auf den die Schriften nicht gelangt sind, bricht
+        das Skript dort ab, statt Bücher in den vierzehn
+        Standardschriften eines PDF auszuliefern. Die Ausgabe nennt
+        für jedes Buch die Seiten und die Schriften.</p>
+<p class="para">Das hat drei Folgen. Die Seiten eines Buchs aus einem
+        Release sind andere als die, die dieselben Quellen auf einem Mac
+        mit dessen eigenen Schriften ergeben: Eine Seitenzahl, die aus
+        dem einen Buch zitiert wird, gilt für das andere nicht. Nur ein
+        <em class="emphasis">Fehler</em> der Satzmaschine lässt das Skript
+        abbrechen; was die Satzmaschine sonst meldet – über eine
+        Schrift, die sie anstelle einer anderen genommen hat –, wird in
+        der Ausgabe gezeigt, und wer das Release herausgibt, soll es
+        lesen. Und ein
+        Release nennt die Bücher der Reihe einzeln an drei Stellen: in
+        der Liste <code class="varname">BOOKS</code> von
+        <code class="filename">tools/<wbr>release.sh</code>, im Job
+        <code class="literal">publish</code> des Workflows und dort, wo die
+        Handbücher geprüft werden. Dort ist es zum einen noch einmal
+        dieselbe Liste des Skripts: Nach ihr sucht es auf der ersten
+        Seite der Handbücher die Adresse jedes PDF. Zum anderen sind es
+        die IDs der drei Bücher in <code class="filename">tests/<wbr>help.mjs</code>
+        und <code class="filename">tests/<wbr>fresh.mjs</code>: Diese Tests suchen auf
+        derselben Seite einen Link zu jedem Buch. Das Skript bricht ab,
+        wenn die Reihe ein Buch hat, das in seiner Liste fehlt, damit
+        ein Buch, das zur Reihe hinzukommt, nicht stillschweigend in einem
+        Release fehlen kann. Die Liste des Workflows und die beiden
+        Tests werden von Hand nachgezogen: Ein Buch, das der Workflow
+        nicht nennt, hängt an keinem Release, und eines, das die Tests
+        nicht nennen, wird nicht gesucht. Die Stellen außerhalb eines
+        Release stehen in <a class="xref" href="dev-books.html#dev-books-adding">Abschnitt 25.9</a>.</p>
+</section>
+<section id="dev-release-languages" class="section">
+<h3 class="title"><span class="label">24.6.10. </span>Die Bücher werden einzeln genannt, die Sprachen werden gefunden</h3>
+<p class="para"><span id="dev-release-languages-indexterm-1" class="indexterm"></span>Ein Release gibt die Bücher jeder Sprache heraus, in der der
+        Quellbaum eine Reihe hat: die englische und je eine weitere für
+        jedes
+        <code class="filename made">book<span class="nb">/d</span>azy-<wbr>book<wbr>.<var class="replaceable">Sprache</var>.xml</code>
+        auf der obersten Ebene von <code class="filename">book/</code>
+        (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 25.10</a>). Die Datei eines Buchs
+        in einer anderen Sprache nennt die Sprache vor ihrer Endung,
+        <code class="filename made">dazy-<var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>user<wbr>.de.pdf</code>;
+        die englischen Dateien behalten die Namen, die sie hatten:
+        Adressen außerhalb des Repositorys nennen diese Namen.</p>
+<p class="para">Die Bücher stehen mit Absicht in einer Liste
+        (<a class="xref" href="dev-release.html#dev-release-book">Abschnitt 24.6.9</a>); die Sprachen nicht. Eine
+        Reihe in einer Sprache ist ein einziges Dokument des
+        Quellbaums, vorhanden oder nicht vorhanden, und drei Skripte
+        finden es nach einer einzigen Regel, Kleinbuchstaben zwischen
+        <code class="literal">dazy<span class="nb">-b</span>ook.</code> und <code class="literal">.xml</code>:
+        <code class="filename">tools/<wbr>release.sh</code> für die Dateien
+        (<code class="varname">LANGUAGES</code>),
+        <code class="filename">app<span class="nb">/b</span>uild.sh</code> für die Handbücher der Seite
+        und <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>, das eine
+        solche Reihe an der englischen prüft. Eine Liste der Sprachen
+        im Skript wäre eine Stelle mehr, die man vergessen kann; und
+        ein Quellbaum ohne zweite Reihe muss das Release ergeben, das
+        er vorher ergab, und das tut er, weil nichts eine Sprache
+        nennt, die er nicht hat. Welche Bücher eine Sprache hat, wird
+        aus ihrer Reihe gelesen (<code class="function">books_in</code>): Eine
+        Reihe, die weniger Bücher enthält als die englische, bekommt so
+        viele Dateien, wie sie Bücher enthält, und jedes muss ein Buch
+        der Liste sein.</p>
+<p class="para">Schiefgehen kann, dass eine Seite zu einer Datei führt, die
+        das Release nicht hat. Die Handbücher einer Sprache führen zu
+        den PDFs dieser Sprache, unter Namen, die der Build der Seite
+        aus der Adresse bildet, die ihm genannt wird
+        (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Abschnitt 2.8.1</a>); die Dateien selbst
+        aber bekommen ihre Namen hier. Deshalb sucht das Skript, bevor es
+        irgendetwas packt, auf der ersten Seite der Handbücher jeder
+        Sprache die Adresse jedes Buchs dieser Sprache und bricht ab,
+        wenn eine fehlt oder wenn die Seite in einer Sprache, die der
+        Quellbaum hat, keine Handbücher hat. Der Rest des Wegs folgt
+        derselben Regel und keiner eigenen Liste: Der Job
+        <code class="literal">publish</code> nimmt die drei englischen Bücher
+        unter ihrem Namen und zu jedem von ihnen jede Datei, die
+        genauso heißt, nur mit einer Sprache vor der Endung;
+        <code class="filename">tests/<wbr>fresh.mjs</code> ruft die Handbücher in
+        jeder Sprache ab, die die installierte Anwendung zu haben
+        angibt, und sucht auf deren erster Seite die PDFs dieser
+        Sprache; und
+        <code class="filename">tools/<wbr>site.sh</code> findet die Sprachen anhand der
+        Namen der Dateien in <code class="envar">SITE_BOOKS</code>.</p>
+<p class="para">An zwei Stellen stehen Wörter für eine Sprache; sie werden
+        von Hand geschrieben, wenn eine dritte Sprache hinzukommt: wie
+        die Bücher auf der Startseite der Seiten zum Ausprobieren
+        von dazy heißen (<code class="function">title_in</code> in
+        <code class="filename">tools/<wbr>site.sh</code>) und der Satz über sie im
+        Text eines Release, im Job
+        <code class="literal">publish</code>.</p>
+</section>
+<section id="dev-release-patterns" class="section">
+<h3 class="title"><span class="label">24.6.11. </span>Die Bücher einer anderen Sprache werden ohne getrennte Wörter gesetzt, wenn der Rechner keine Trennmuster hat</h3>
+<p class="para"><span id="dev-release-patterns-indexterm-1" class="indexterm"></span><span id="dev-release-patterns-indexterm-2" class="indexterm"></span>Von Haus aus trennen die Stylesheets kein Wort
+        (<a class="xref" href="parameters.html#parameters-hyphenation">Abschnitt 15.11, „Wörter, die am Ende einer Zeile getrennt werden“ im Buch <cite>Benutzerhandbuch</cite></a>), und so werden die
+        englischen Bücher gesetzt: im linksbündigen Flattersatz, und
+        ein Wort, das nicht mehr passt, geht als Ganzes in die nächste
+        Zeile. Das Deutsche hat längere Wörter, und eine Zeile, die vor
+        einem solchen früh endet, fällt stärker auf. Aber die
+        Satzmaschine trennt ein Wort nur nach den Trennmustern seiner
+        Sprache, und die hat jemand erarbeitet und unter eine eigene
+        Lizenz gestellt: In diesem Repository liegen keine, und die
+        Satzmaschine bringt keine mit
+        (<a class="xref" href="install-working.html#install-hyphenation">Abschnitt 3.5, „Trennmuster“ im Buch <cite>Installation</cite></a>).</p>
+<p class="para">Deshalb fragt das Skript den Rechner, auf dem es läuft.
+        <code class="envar">RELEASE_<wbr>BOOK_<wbr>PATTERNS</code> nennt ein Verzeichnis, und
+        wenn darin für eine andere Sprache als Englisch
+        <code class="filename made">hyph-<var class="replaceable">Sprache</var><wbr>.pat.txt</code>
+        liegt, werden die Bücher dieser Sprache so gesetzt, dass
+        <code class="code">%hyphenation%</code> für den Lauf definiert ist und der
+        Satzmaschine das Verzeichnis genannt wird
+        (<code class="envar">DAZZLE_<wbr>HYPHENATION</code>). Liegt die Datei nicht
+        darin, meldet das Skript in einer eigenen Zeile, dass die
+        Bücher dieser Sprache ohne getrennte Wörter gesetzt werden, und
+        setzt sie so. In den englischen Büchern wird nie getrennt, was
+        immer der Rechner hat: Ihre Seiten dürfen sich nicht dadurch
+        ändern, dass ein Build-Rechner eine Datei bekommen hat.</p>
+<p class="para">Der Workflow nennt keine Trennmuster; deshalb werden die
+        deutschen Bücher eines Release gesetzt wie die englischen:
+        jedes Wort als Ganzes, und eine kurze Zeile dort, wo ein langes
+        Wort in die nächste gegangen ist. Soll sich das ändern, muss der
+        Rechner des Jobs <code class="literal">page</code> die Datei haben, bevor
+        das Skript läuft, und zwar unter dem Namen, nach dem die
+        Satzmaschine fragt – <code class="filename made">hyph<span class="nb">-d</span>e<wbr>.pat.txt</code>
+        für einen Text, der <code class="literal">de</code> angibt, während die
+        Sammlung von TeX ihre deutschen Trennmuster nach dem Jahr einer
+        Rechtschreibung benennt –; der Schritt, der das Skript aufruft,
+        muss die Variable angeben; und jemand muss die drei so gesetzten
+        Bücher lesen, bevor ein Release mit ihnen erscheint. Ein PDF
+        enthält, wo seine Zeilen enden, und nichts von den
+        Trennmustern; ihre Lizenz reicht also nicht bis zu den Dateien
+        eines Release. Die Regel dieses Abschnitts sichert nichts als
+        die Zeile des Skripts.
+        Bei einem Versuch mit einer Datei aus wenigen, eigens dafür
+        erfundenen Trennmustern kamen die Bücher der zweiten Sprache
+        mit anderen Zeilenenden heraus und die englischen Byte für Byte
+        so wie ohne diese Datei.</p>
+</section>
+<section id="dev-release-pages-start" class="section">
+<h3 class="title"><span class="label">24.6.12. </span>Der Workflow der Seiten wird gestartet, er folgt nicht von selbst</h3>
+<p class="para">Ein Release, das mit dem Token eines Workflows angelegt
+        wurde, startet keinen anderen Workflow: Das ist der Schutz der
+        Plattform vor Schleifen. Und ein Workflow, den das Ereignis
+        eines Release auslöste, liefe auf dem Git-Tag des Release, und
+        von dem nimmt die Umgebung der Seiten keine Bereitstellungen
+        an. Deshalb stößt <code class="literal">publish</code> den anderen
+        Workflow als seinen letzten Schritt selbst an, und für diesen
+        Workflow gibt es keinen anderen Auslöser als das Anstoßen.
+        Misslingt das Anstoßen, meldet der Lauf es, und die Seiten
+        werden von Hand gestartet.</p>
+</section>
+<section id="dev-release-unsigned" class="section">
+<h3 class="title"><span class="label">24.6.13. </span>Die Programme sind nicht signiert</h3>
+<p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>Kein Zertifikat sagt, wer die Programme gebaut hat. Die
+        Prüfsumme neben einem Archiv sagt nur, dass es die Datei ist,
+        die der Workflow veröffentlicht hat. Von den Skripten
+        installiert, startet das Programm, weil das, was die Skripte
+        holen, keine Kennzeichnung trägt, dass es aus dem Netz kommt;
+        ein Archiv, das mit einem Browser geholt wurde, trägt sie, und
+        das README sagt, was ein Benutzer dann auf jedem System
+        tut.</p>
+<p class="para">Ein signiertes Release bräuchte im Workflow drei Dinge, die
+        es dort nicht gibt. Für jede Plattform ein Zertifikat ihrer
+        Art, als Geheimnis des Repositorys, das den Strängen dieses
+        Systems zur Verfügung steht. Einen Schritt <em class="emphasis">im
+        Skript</em> zwischen dem Bauen des Programms und dem
+        Packen des Archivs; denn ein einziger Lauf von
+        <code class="filename">tools/<wbr>release.sh</code> packt das Archiv, schreibt
+        seine Prüfsumme und testet seinen Inhalt, und eine nachträglich
+        aufgebrachte Signatur würde die Datei ändern, zu der die
+        Prüfsumme schon geschrieben ist. Und für macOS den Weg
+        über den Notardienst der Plattform, bevor das Archiv
+        nachgewiesen wird, damit <code class="literal">fresh</code> die Datei nachweist, die
+        veröffentlicht wird. Die Nachweise selbst blieben, wie sie
+        sind.</p>
+</section>
+</section>
+<section id="dev-release-site" class="section">
+<h2 class="title"><span class="label">24.7. </span>Die Seiten zum Ausprobieren</h2>
+<p class="para"><span id="dev-release-site-indexterm-1" class="indexterm"></span><span id="dev-release-site-indexterm-2" class="indexterm"></span>Der zweite Workflow,
+      <code class="filename">.github/<wbr>workflows/<wbr>pages.yml</code>, baut statische
+      Seiten, auf denen der Editor in einem Browser läuft, ohne dass
+      etwas installiert ist (<a class="xref" href="install-what.html#install-what-try">Abschnitt 1.4, „Ansehen vor dem Installieren“ im Buch <cite>Installation</cite></a>), und
+      übergibt sie an GitHub Pages. Er baut die Satzmaschine aus dazzle
+      auf den festgelegten Commits, wie ein Release es tut, nimmt die
+      Bücher des neuesten Release, wenn es welche hat, und führt
+      <code class="filename">tools/<wbr>site.sh</code> aus, das Folgendes
+      schreibt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">index.html</code></dt>
+<dd class="listitem"><p class="para">die Startseite, aus
+            <code class="filename">site<span class="nb">/i</span>ndex.html</code>, mit zwei ausgefüllten
+            Platzhaltern: wo die Bücher sind und aus welchem Commit die
+            Seiten gebaut wurden;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">letter/</code></dt>
+<dd class="listitem"><p class="para">die Beispielseite, wie ihr eigenes Skript sie baut, mit
+            dem Brief der Tests;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">book/</code></dt>
+<dd class="listitem"><p class="para">ein kleines Buch in DocBook
+            (<code class="filename">site<span class="nb">/b</span>ook/<wbr>book.xml</code>) mit einer Kopie
+            der Ausstattung daneben, auf der Seite der Anwendung ohne
+            das Programm: <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> mit
+            <code class="filename">site<span class="nb">/b</span>ook/<wbr>book.mjs</code> an der Stelle ihres
+            Moduls und von den Modulen der Seite diejenigen, die das
+            neue Modul importiert; das Skript findet sie, indem es die
+            Importe liest;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy<span class="nb">-i</span>nstall.pdf</code>,
+          <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>,
+          <code class="filename made">dazy<span class="nb">-d</span>eveloper.pdf</code></dt>
+<dd class="listitem"><p class="para">die drei Bücher des Release, wenn
+            <code class="envar">SITE_BOOKS</code> das Verzeichnis nennt, in dem sie
+            liegen; und daneben
+            <code class="filename made">dazy<span class="nb">-i</span>nstall<wbr>.de.pdf</code> und
+            seine beiden Gegenstücke, die Bücher auf Deutsch, wenn
+            dieses Verzeichnis auch sie hat. Die Startseite hat dann
+            hinter der Zeile für die englischen Bücher eine Zeile für
+            die Sprache.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Für diese Seiten gelten zwei Regeln. Jede Adresse in ihnen ist
+      relativ: Sie werden unter einem Pfad ausgeliefert und nicht an der
+      Wurzel eines Servers, und das Skript durchsucht, was es geschrieben
+      hat, nach einer Adresse, die mit einem Schrägstrich beginnt, und
+      scheitert, wenn es eine findet. Und kein Server liefert etwas
+      anderes aus als Dateien: Die Seiten kommen ohne das aus, was die
+      Anwendung von ihrem Programm verlangt.</p>
+<p class="para">Um die Website so anzusehen, wie sie liegen wird, liefern Sie
+      das Verzeichnis unter dem Pfad aus, den es haben wird. Für einen
+      Blick genügt jeder Server für statische Dateien. Ein Treiber, der
+      eine Seite immer wieder öffnet, sollte nicht den kleinen Server
+      nehmen, der mit python kommt: Er hat eine kurze Warteschlange,
+      beantwortet manche Anfragen nach Modulen mit nichts, und die Seite
+      bleibt bei „loading“ (lädt) stehen, aus einem Grund, der nicht in
+      der Seite liegt.</p>
+</section>
+<section id="dev-release-tests" class="section">
+<h2 class="title"><span class="label">24.8. </span>Die Tests, die es sichern</h2>
+<p class="para">Ein Release wird durch die Suiten gesichert, die das Skript
+      ausführt (<a class="xref" href="dev-testing.html">Kapitel 3</a>), und durch den Workflow
+      selbst: Jeder Lauf ohne <code class="literal">publish</code> ist ein Test
+      des ganzen Wegs und kostet nichts als Rechenzeit.
+      <code class="filename">tests/<wbr>app.sh</code> mit <code class="envar">DAZY_APP</code> und
+      <code class="filename">tests/<wbr>fresh.mjs</code> lassen sich beide von Hand
+      gegen ein ausgepacktes Archiv ausführen:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZY_APP=unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64 tests/app.sh
+node tests/fresh.mjs unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64/dazy \
+     unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64 work</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil VI. Releases und die Bücher</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 25. Wie diese Bücher entstehen</span></a></nav>
+</footer>
+</body>
+</html>

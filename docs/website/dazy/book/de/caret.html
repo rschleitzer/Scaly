@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Schreibmarke, Tippen und Auswählen – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="start.html" title="Kapitel 2. Die Anwendung starten">
+<link rel="next" href="inline.html" title="Kapitel 4. Auszeichnungen und Elemente in der Zeile">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../caret.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 3. Schreibmarke, Tippen und Auswählen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="start.html" title="Kapitel 2. Die Anwendung starten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="inline.html" title="Kapitel 4. Auszeichnungen und Elemente in der Zeile"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../caret.html">English</a></nav>
+</header>
+<main id="text">
+<section id="caret" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Schreibmarke, Tippen und Auswählen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="caret.html#caret-click"><span class="label">3.1. </span>Die Schreibmarke irgendwohin stellen</a></li>
+<li class="section"><a href="caret.html#caret-moving"><span class="label">3.2. </span>Die Schreibmarke bewegen</a></li>
+<li class="section"><a href="caret.html#caret-places"><span class="label">3.3. </span>Ein Punkt, mehrere Stellen</a></li>
+<li class="section"><a href="caret.html#caret-typing"><span class="label">3.4. </span>Tippen</a><ol>
+<li class="section"><a href="caret.html#caret-white"><span class="label">3.4.1. </span>Leerraum</a></li>
+</ol>
+</li>
+<li class="section"><a href="caret.html#caret-erasing"><span class="label">3.5. </span>Löschen</a></li>
+<li class="section"><a href="caret.html#caret-selecting"><span class="label">3.6. </span>Auswählen</a></li>
+<li class="section"><a href="caret.html#caret-undo"><span class="label">3.7. </span>Rückgängig und Wiederherstellen</a></li>
+<li class="section"><a href="caret.html#caret-clipboard"><span class="label">3.8. </span>Kopieren, Ausschneiden und Einfügen</a></li>
+<li class="section"><a href="caret.html#caret-refused"><span class="label">3.9. </span>Wenn ein Befehl nicht ausgeführt wird</a></li>
+</ol>
+</nav>
+<p class="para">Das meiste, was Sie im Editor tun, tun Sie in jedem Texteditor:
+    klicken, tippen, auswählen, löschen, rückgängig machen. Dieses Kapitel
+    geht diese Grundlagen durch und hält bei den beiden Dingen an, die
+    hier anders sind: Ein Punkt der Seite kann mehr als eine Stelle des
+    Dokuments sein, und der Dokumenttyp redet bei jedem Tastendruck
+    mit.</p>
+<section id="caret-click" class="section">
+<h2 class="title"><span class="label">3.1. </span>Die Schreibmarke irgendwohin stellen</h2>
+<p class="para"><span id="caret-click-indexterm-1" class="indexterm"></span>Klicken Sie in den Text einer Seite, und die Schreibmarke steht
+      dort. Der Pfad unter der Leiste nennt die Elemente, in denen sie nun
+      steht, und der Baum links markiert, wo diese Stelle im Dokument
+      liegt.</p>
+<p class="para"><span id="caret-click-indexterm-2" class="indexterm"></span>Ein Stylesheet für Bücher zeigt manchen Text mehrfach. Der Titel
+      eines Kapitels steht in seiner Überschrift, im Inhaltsverzeichnis,
+      in der Kopfzeile der Seiten und in jedem Verweis auf das Kapitel. Im
+      Dokument
+      ist dieser Titel ein einziger Text, und er hat auf den Seiten eine
+      einzige Stelle, an der die Schreibmarke in ihm stehen kann: die
+      Überschrift selbst. <span id="caret-click-indexterm-3" class="indexterm"></span>Kolumnentitel,
+      Fußzeilen und die Zeilen eines Inhaltsverzeichnisses sind keine
+      Stellen zum Tippen (ein Klick auf eine Zeile des
+      Inhaltsverzeichnisses führt stattdessen zum Kapitel, siehe <a class="xref" href="links.html#links-follow">Abschnitt 8.4</a>).</p>
+</section>
+<section id="caret-moving" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die Schreibmarke bewegen</h2>
+<p class="para"><span id="caret-moving-indexterm-1" class="indexterm"></span><span id="caret-moving-indexterm-2" class="indexterm"></span>Die Pfeiltasten bewegen die Schreibmarke um ein Zeichen oder eine
+      Zeile. Eine zweite Taste, die zusammen mit einer Pfeiltaste
+      gedrückt gehalten wird, macht den Schritt größer. Welche Taste das
+      ist, hängt von der Tastatur ab:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Schreibmarke geht</th>
+<th class="entry" scope="col">PC-Tastatur</th>
+<th class="entry" scope="col">Mac</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein Zeichen nach links oder rechts</td>
+<td class="entry"><kbd class="keycap">Pfeil links</kbd>, <kbd class="keycap">Pfeil rechts</kbd></td>
+<td class="entry">ebenso</td>
+</tr>
+<tr class="row"><td class="entry">ein Wort nach links oder rechts</td>
+<td class="entry"><kbd class="keycap">Strg</kbd> mit <kbd class="keycap">Pfeil links</kbd>, <kbd class="keycap">Pfeil rechts</kbd></td>
+<td class="entry"><kbd class="keycap">Wahl</kbd> mit <kbd class="keycap">Pfeil links</kbd>, <kbd class="keycap">Pfeil rechts</kbd></td>
+</tr>
+<tr class="row"><td class="entry">eine Zeile nach oben oder unten</td>
+<td class="entry"><kbd class="keycap">Pfeil oben</kbd>, <kbd class="keycap">Pfeil unten</kbd></td>
+<td class="entry">ebenso</td>
+</tr>
+<tr class="row"><td class="entry">einen Absatz nach oben oder unten</td>
+<td class="entry"><kbd class="keycap">Strg</kbd> mit <kbd class="keycap">Pfeil oben</kbd>, <kbd class="keycap">Pfeil unten</kbd></td>
+<td class="entry"><kbd class="keycap">Wahl</kbd> mit <kbd class="keycap">Pfeil oben</kbd>, <kbd class="keycap">Pfeil unten</kbd></td>
+</tr>
+<tr class="row"><td class="entry">an den Anfang oder das Ende der Zeile</td>
+<td class="entry"><kbd class="keycap">Pos1</kbd>, <kbd class="keycap">Ende</kbd></td>
+<td class="entry"><kbd class="keycap">Befehl</kbd> mit <kbd class="keycap">Pfeil links</kbd>, <kbd class="keycap">Pfeil rechts</kbd></td>
+</tr>
+<tr class="row"><td class="entry">an den Anfang oder das Ende des Dokuments</td>
+<td class="entry"><kbd class="keycap">Strg</kbd> mit <kbd class="keycap">Pos1</kbd>, <kbd class="keycap">Ende</kbd></td>
+<td class="entry"><kbd class="keycap">Befehl</kbd> mit <kbd class="keycap">Pfeil oben</kbd>, <kbd class="keycap">Pfeil unten</kbd></td>
+</tr>
+<tr class="row"><td class="entry">eine Seite nach oben oder unten</td>
+<td class="entry"><kbd class="keycap">Bild auf</kbd>, <kbd class="keycap">Bild ab</kbd></td>
+<td class="entry">ebenso</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Schritt nach oben oder unten hält die Schreibmarke im selben
+      Abstand von der linken Kante, soweit die Zeilen es erlauben, auch
+      über eine Folge mehrerer solcher Schritte hinweg. Bei einem
+      Schritt um eine Seite nach oben oder unten geht die Schreibmarke so
+      viele Zeilen weiter, wie die vollste Seite des Dokuments hat,
+      weniger eine; in einem Buch,
+      dessen Seiten sehr verschieden viele Zeilen haben, ist das nicht
+      immer die Seite, um die das Fenster weitergeht. Das Ende des
+      Dokuments ist das Ende seines Textes, auch wenn auf der letzten
+      Seite eine Fußnote darunter steht.</p>
+<p class="para">Eines wird Sie beim ersten Mal überraschen. Wenn die
+      Schreibmarke einen Absatz allein mit einer Pfeiltaste verlässt,
+      springt sie nicht sofort in den nächsten Absatz. Sie ruht zuerst
+      <em class="emphasis">zwischen</em> den beiden: Die Schreibmarke wird zu
+      einer roten Linie quer über die Seite, vor der zwei Tags stehen. Das
+      ist eine Stelle zwischen Elementen, an der ein neues Element
+      hereinkommen könnte. Drücken Sie die Pfeiltaste noch einmal, und
+      die Schreibmarke geht weiter in den nächsten Absatz. Von diesen Stellen
+      handelt <a class="xref" href="structure.html">Kapitel 6</a>; bis dahin gehen Sie einfach
+      weiter. Bei einem Schritt über ein Wort, bei einem Schritt, der die
+      Auswahl erweitert, und bei den Tasten, die löschen, ruht die
+      Schreibmarke dort nie.</p>
+</section>
+<section id="caret-places" class="section">
+<h2 class="title"><span class="label">3.3. </span>Ein Punkt, mehrere Stellen</h2>
+<p class="para">Nehmen Sie den Satz</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Water is H&#60;<span class="t">subscript</span>&#62;2&#60;/<span class="t">subscript</span>&#62;O.&#60;/<span class="t">para</span>&#62;</code></pre>
+<p class="para"><span id="caret-places-indexterm-1" class="indexterm"></span><span id="caret-places-indexterm-2" class="indexterm"></span>Auf der Seite gibt es einen einzigen Punkt zwischen dem H und der
+      kleinen 2. Im Dokument liegen an diesem Punkt zwei Stellen: hinter
+      dem H, im Absatz, und vor der 2, im <code class="code">subscript</code>. Ein
+      Buchstabe, der an der ersten getippt wird, ist ein gewöhnlicher
+      Buchstabe, ein Buchstabe, der an der zweiten getippt wird, ist
+      tiefgestellt. Dasselbe gilt zwischen der 2 und dem O.</p>
+<p class="para">Eine Textverarbeitung verbirgt das und rät. dazy tut das nicht:
+      In der Anwendung ist jede Stelle eine Stelle für sich, und Sie
+      können jede von ihnen erreichen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Pfeiltasten ruhen an jedem der Tags</dt>
+<dd class="listitem"><p class="para">Von der Stelle vor dem H aus nach rechts geht die
+            Schreibmarke hinter das H, <em class="emphasis">in</em> das
+            Tiefgestellte hinein, über die 2, <em class="emphasis">aus</em> dem
+            Tiefgestellten heraus und über das O. Die beiden Schritte
+            hinein und heraus bewegen die Schreibmarke nicht zur Seite;
+            was sie ändern, ist die Stelle, an der die Schreibmarke
+            steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Schreibmarke zeigt, wo sie ist</dt>
+<dd class="listitem"><p class="para"><span id="caret-places-indexterm-3" class="indexterm"></span>Die Schreibmarke ist so hoch wie der Text des Elements, in
+            dem sie steht, und steht, wo dieser Text steht: klein und tief
+            in etwas Tiefgestelltem, klein und hoch in etwas
+            Hochgestelltem, groß in einer Überschrift. Sie ist geneigt, wo
+            der Text kursiv ist, und kräftiger, wo der Text fett ist. Beim
+            Schritt in das Tiefgestellte sehen Sie, wie die Schreibmarke
+            schrumpft und sinkt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Pfad sagt es in Worten</dt>
+<dd class="listitem"><p class="para">Die Reihe unter der Leiste endet an der einen Stelle auf
+            <samp class="computeroutput">para</samp> und an der anderen auf
+            <samp class="computeroutput">para › subscript</samp>, und die
+            Schaltflächen der Leiste für das, worin die Schreibmarke
+            steht, erscheinen gedrückt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Klick wählt nach der Hälfte des Zeichens</dt>
+<dd class="listitem"><p class="para">Ein Klick stellt die Schreibmarke in das Element des
+            Zeichens, dessen Hälfte er trifft. Klicken Sie auf die rechte
+            Hälfte des H, und die Schreibmarke steht hinter dem H im
+            Absatz; klicken Sie auf die linke Hälfte der 2, und sie steht
+            vor der 2 im Tiefgestellten.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was Sie tippen, steht immer genau dort, wo die Schreibmarke
+      ist.</p>
+<p class="para">An zwei Stellen, deren Text gleich gesetzt wird, sieht die
+      Schreibmarke gleich aus. Ein <code class="code">phrase</code> in einem Absatz
+      etwa sieht aus wie der Absatz darum herum, und nur der Pfad sagt
+      Ihnen, ob die Schreibmarke darin steht.</p>
+</section>
+<section id="caret-typing" class="section">
+<h2 class="title"><span class="label">3.4. </span>Tippen</h2>
+<p class="para">Tippen Sie, und der Text erscheint auf der Seite an der
+      Schreibmarke, die Zeile wird neu umbrochen, und was folgt, rückt
+      weiter. Akzente, die mit Tottasten gebildet werden, und die
+      Eingabemethoden Ihres Systems funktionieren wie überall sonst.</p>
+<p class="para"><span id="caret-typing-indexterm-1" class="indexterm"></span>In einem langen Dokument setzt der Editor nicht bei jedem
+      Tastendruck das ganze Buch. Was Sie tippen, ist sofort im Dokument;
+      die Seite, auf der Sie sind, wird beim letzten Tastendruck einer
+      schnellen Folge auf den neuesten Stand gebracht. Was vom ganzen
+      Dokument abhängt, folgt, wenn Sie einen Augenblick innehalten: die
+      Nummer eines Listenpunkts hinter einem, der eben hereingekommen ist,
+      das Inhaltsverzeichnis, der Text eines Verweises auf eine
+      Überschrift, die Sie gerade ändern. Auf nichts davon müssen Sie
+      warten.</p>
+<section id="caret-white" class="section">
+<h3 class="title"><span class="label">3.4.1. </span>Leerraum</h3>
+<p class="para"><span id="caret-white-indexterm-1" class="indexterm"></span>In einer XML-Datei läuft ein Absatz über mehrere eingerückte
+        Zeilen. Auf der Seite wird aus dem Ende einer Zeile der Datei und
+        der Einrückung der nächsten das, was das Stylesheet daraus macht:
+        ein Leerzeichen. Der Editor behandelt eine solche Leerraumfolge als
+        das eine Leerzeichen, das Sie sehen. Die Schreibmarke überquert
+        sie in einem Schritt, die <kbd class="keycap">Rücktaste</kbd> löscht sie
+        als eines, und ein Klick lässt die Schreibmarke nie in ihr stehen. In
+        Text, der seine Zeilen behält, etwa einem
+        <code class="code">programlisting</code>, zählt jedes Leerzeichen und jedes
+        Zeilenende (<a class="xref" href="blocks.html#blocks-verbatim">Abschnitt 7.7</a>).</p>
+</section>
+</section>
+<section id="caret-erasing" class="section">
+<h2 class="title"><span class="label">3.5. </span>Löschen</h2>
+<p class="para"><span id="caret-erasing-indexterm-1" class="indexterm"></span>Die <kbd class="keycap">Rücktaste</kbd> löscht das Zeichen vor der
+      Schreibmarke, <kbd class="keycap">Entf</kbd> das dahinter. Zusammen mit der
+      Taste für den größeren Schritt (<kbd class="keycap">Strg</kbd>; auf einem Mac
+      <kbd class="keycap">Wahl</kbd>) löscht jede der beiden ein Wort.</p>
+<p class="para">Die <kbd class="keycap">Rücktaste</kbd> am Anfang eines Absatzes oder
+      <kbd class="keycap">Entf</kbd> an seinem Ende verbindet ihn mit seinem
+      Nachbarn: Aus zwei Absätzen wird einer. Hier redet der Dokumenttyp
+      zum ersten Mal mit. Zwei Absätze werden nur verbunden, wenn das Ergebnis
+      gültig ist; ein Absatz wird nicht mit einer Überschrift verbunden,
+      die nicht aufnehmen kann, was der Absatz enthält. Kann die
+      Überschrift das aufnehmen, werden beide verbunden: Die
+      <kbd class="keycap">Rücktaste</kbd> am Anfang des ersten Absatzes unter einer
+      Überschrift macht den Absatz zum Ende dieser Überschrift,
+      und einmal Rückgängig macht ihn wieder zum Absatz. Am Anfang eines
+      Listenpunkts, einer Überschrift oder eines Begriffs tut die <kbd class="keycap">Rücktaste</kbd> etwas Spezielleres, das
+      <a class="xref" href="blocks.html">Kapitel 7</a> beschreibt.</p>
+</section>
+<section id="caret-selecting" class="section">
+<h2 class="title"><span class="label">3.6. </span>Auswählen</h2>
+<p class="para"><span id="caret-selecting-indexterm-1" class="indexterm"></span>Die Regel für die Tastatur ist kurz: <kbd class="keycap">Umschalt</kbd>
+      mit einer beliebigen Bewegung erweitert die Auswahl um diese
+      Bewegung. Zu allem in der Tabelle oben gibt es eine Form, die
+      auswählt.</p>
+<p class="para"><span id="caret-selecting-indexterm-2" class="indexterm"></span>Mit dem Zeiger:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">ziehen Sie über Text, um ihn auszuwählen, auch von einer
+          Seite auf die nächste;</p>
+</li>
+<li class="listitem"><p class="para">klicken Sie ein zweites Mal, um das Wort auszuwählen (seine
+          Buchstaben und Ziffern; das Komma dahinter gehört nicht
+          dazu);</p>
+</li>
+<li class="listitem"><p class="para">klicken Sie ein drittes Mal, um den Absatz
+          auszuwählen;</p>
+</li>
+<li class="listitem"><p class="para">halten Sie <kbd class="keycap">Umschalt</kbd> gedrückt und klicken
+          Sie, um die Auswahl bis zum Zeiger zu erweitern.</p>
+</li>
+</ul>
+</div>
+<p class="para"><kbd class="keycap">Strg</kbd>+<kbd class="keycap">A</kbd>
+      (<kbd class="keycap">Befehl</kbd>+<kbd class="keycap">A</kbd>) wählt alles aus.</p>
+<p class="para">Was Sie tippen, ersetzt das Ausgewählte. Die
+      <kbd class="keycap">Rücktaste</kbd> und <kbd class="keycap">Entf</kbd> entfernen es.
+      Eine Auswahl, die von einem Absatz in einen anderen reicht,
+      hinterlässt einen einzigen Absatz, wenn sie verschwindet; eine, die
+      in ein Element hineinreicht, ein <code class="code">emphasis</code> etwa, nimmt
+      nur den Teil mit, den sie überdeckt.</p>
+<p class="para"><span id="caret-selecting-indexterm-3" class="indexterm"></span>Tabellenzellen sind eine Ausnahme. Eine Zelle bleibt, wo sie ist:
+      Eine Auswahl, die von einer Zelle in eine andere reicht oder von
+      außerhalb einer Tabelle in eine Zelle, wird weder entfernt noch
+      überschrieben.</p>
+<p class="para">Ganze Elemente, im Unterschied zum Text darin, werden zwischen
+      Elementen oder im Baum ausgewählt (<a class="xref" href="structure.html#structure-select">Abschnitt 6.7</a>).</p>
+</section>
+<section id="caret-undo" class="section">
+<h2 class="title"><span class="label">3.7. </span>Rückgängig und Wiederherstellen</h2>
+<p class="para"><span id="caret-undo-indexterm-1" class="indexterm"></span><span id="caret-undo-indexterm-2" class="indexterm"></span><kbd class="keycap">Strg</kbd>+<kbd class="keycap">Z</kbd> oder die Schaltfläche
+      <span class="guibutton">undo</span> (rückgängig) nimmt das Letzte zurück,
+      was Sie getan haben. <kbd class="keycap">Strg</kbd>+<kbd class="keycap">Y</kbd> oder
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Z</kbd>
+      oder <span class="guibutton">redo</span> (wiederherstellen) führt das
+      Zurückgenommene wieder aus. (Auf einem Mac nehmen Sie
+      <kbd class="keycap">Befehl</kbd> anstelle von <kbd class="keycap">Strg</kbd>.)</p>
+<p class="para">Zurückgenommen wird jeweils eine Sache, die Sie getan haben:
+      eine Folge getippter Zeichen bis zur nächsten Bewegung oder zum
+      nächsten Befehl, oder ein Befehl, wie viel er auch geändert hat,
+      etwa das Ersetzen jedes Vorkommens eines Wortes. Die Schreibmarke
+      kommt mit dem Text zurück. Worauf ein Befehl angewandt wurde, zum
+      Beispiel die kursiv gemachten Wörter, ist wieder ausgewählt; was
+      überschrieben wurde, kommt als Text zurück, nicht ausgewählt.</p>
+<p class="para">Rückgängig ist exakt. Wenn alles zurückgenommen ist, stimmt das
+      Dokument Zeichen für Zeichen mit dem überein, das Sie geöffnet
+      haben.</p>
+</section>
+<section id="caret-clipboard" class="section">
+<h2 class="title"><span class="label">3.8. </span>Kopieren, Ausschneiden und Einfügen</h2>
+<p class="para">Die Tasten sind die üblichen:
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">C</kbd>,
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">X</kbd> und
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">V</kbd>
+      (auf einem Mac <kbd class="keycap">Befehl</kbd>).</p>
+<p class="para"><span id="caret-clipboard-indexterm-1" class="indexterm"></span><span id="caret-clipboard-indexterm-2" class="indexterm"></span>Der Editor legt, was Sie kopieren, zweimal in die
+      Zwischenablage, als reinen Text und als formatierten Text, und liest
+      beides, wenn Sie einfügen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Als reiner Text</dt>
+<dd class="listitem"><p class="para"><span id="caret-clipboard-indexterm-3" class="indexterm"></span>Was kopiert wird, hat eine Zeile für jeden Absatz, und es
+            ist der Text, wie die Seite ihn setzt: Das Ende einer Zeile
+            der Datei und die Einrückung der nächsten werden zu einem
+            Leerzeichen, am Anfang und am Ende eines Absatzes steht kein
+            Leerzeichen, Text, der seine Zeilen behält, behält sie, und
+            für einen Verweis stehen die Wörter da, die die Seite für ihn
+            zeigt. Wird
+            Text eingefügt, geht seine erste Zeile im Absatz der
+            Schreibmarke weiter, und jede weitere Zeile wird ein eigener
+            Absatz; wo das Dokument keinen zweiten Absatz zulässt (in
+            einer Überschrift zum Beispiel), folgen die Zeilen
+            aufeinander, durch ein Leerzeichen getrennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Als formatierter Text</dt>
+<dd class="listitem"><p class="para"><span id="caret-clipboard-indexterm-4" class="indexterm"></span>Fett, kursiv, Code, tief- oder hochgestellter Text,
+            Aufzählungen, nummerierte Listen und Absätze werden
+            mitgenommen, in beiden Richtungen. Was Sie aus einer
+            Textverarbeitung oder von einer Webseite kopieren und in ein
+            DocBook-Dokument einfügen, kommt als <code class="code">emphasis</code>,
+            <code class="code">code</code>, <code class="code">subscript</code>,
+            <code class="code">superscript</code>, <code class="code">itemizedlist</code> und
+            <code class="code">orderedlist</code> an, soweit das Dokument sie an dieser
+            Stelle zulässt. <span id="caret-clipboard-indexterm-5" class="indexterm"></span>Der Text eines Links
+            kommt als <code class="code">link</code> mit seiner Adresse an, wenn der
+            Dokumenttyp ein solches Element hat und es dort zulässt, und
+            sonst als Text. Im ersten Fall ist es ein einziges Element
+            über genau dem Text des Links, mit dem, was darin fett oder
+            kursiv ist. Ein Link, der kopiert wird, nimmt seine Adresse
+            mit (<a class="xref" href="links.html#links-address">Abschnitt 8.3.1</a>). Alles andere an der Formatierung
+            wird weggelassen; der Text selbst kommt immer an.</p>
+<p class="para">Hier wird ein Satz von einer Webseite in einen Absatz der
+            Anwendung eingefügt und der Absatz wieder kopiert (das
+            Beispiel <code class="filename">book<span class="nb">/e</span>xamples/<wbr>03-<wbr>caret</code> des
+            Repositorys, das zusammen mit den anderen erneut
+            ausgeführt wird):</p>
+<pre class="screen">
+put in behind "Ask first." and a blank, as HTML:
+    &#60;p&#62;The &#60;a href="https://harbour.example/office"&#62;harbour &#60;b&#62;office&#60;/b&#62;&#60;/a&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/p&#62;
+the paragraph:
+    &#60;para&#62;Ask first. The &#60;link xlink:href="https://harbour.example/office"&#62;harbour &#60;emphasis role="strong"&#62;office&#60;/emphasis&#62;&#60;/link&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/para&#62;
+the paragraph copied, as text:
+    Ask first. The harbour office knows tides --port west.
+and as HTML:
+    &#60;p&#62;Ask first. The &#60;a href="https://harbour.example/office"&#62;harbour &#60;b&#62;office&#60;/b&#62;&#60;/a&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/p&#62;</pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><kbd class="keycap">Strg</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">V</kbd>
+      fügt den reinen Text ein, auch wenn formatierter Text in der
+      Zwischenablage liegt.</p>
+<p class="para"><span id="caret-clipboard-indexterm-6" class="indexterm"></span>Die Zwischenablage transportiert Text und diese Formatierung, kein XML.
+      Elemente, die als Ganzes ausgewählt sind, werden als ihr Text
+      kopiert, und es gibt noch keinen Weg, ein Element mit seinen Tags
+      einzufügen.</p>
+</section>
+<section id="caret-refused" class="section">
+<h2 class="title"><span class="label">3.9. </span>Wenn ein Befehl nicht ausgeführt wird</h2>
+<p class="para"><span id="caret-refused-indexterm-1" class="indexterm"></span><span id="caret-refused-indexterm-2" class="indexterm"></span>Der Dokumenttyp entscheidet nach jedem Schritt. Ein Befehl, der
+      ein ungültiges Dokument hinterließe, ändert nichts, und die Seite
+      sagt, warum, in einer Zeile neben den Schaltflächen, die bis zu
+      Ihrem nächsten Tastendruck stehen bleibt. Die Zeile nennt das
+      Element, das
+      widerspricht, und was es an dieser Stelle zuließe. So sieht das bei
+      der Eingabetaste im Titel eines Buchs aus, das noch kein Kapitel
+      hat; sie würde einen Absatz erzeugen, wo ein Buch keinen
+      hat:</p>
+<pre class="screen">
+not done: book does not take para there -- it takes glossary, bibliography, index, toc, dedication, acknowledgements, preface, chapter and 9 more</pre>
+<p class="para">In einem Buch, das ein Kapitel hat, verlangt dieselbe Taste
+      nichts dergleichen: Sie führt weiter zur Überschrift des Kapitels,
+      der nächsten Stelle für Text, und erzeugt nichts.</p>
+<p class="para">Von dem, was das Element zulässt, wird das Wahrscheinlichste
+      zuerst genannt: Text, dann, was das Dokument schon hat, dann, was
+      einen Absatz oder einen Abschnitt bildet, dann, was Absätze enthält. Acht
+      Namen werden genannt, mit der Zahl der weggelassenen; lassen Sie den
+      Zeiger auf der Zeile ruhen, und sie zeigt alle. Ein Befehl, der
+      etwas eine Ebene tiefer oder weniger tief legen soll, sagt in
+      eigenen Worten, warum er es nicht tut:</p>
+<pre class="screen">
+not done: an item goes deeper into the item before it, and this is the first of its list</pre>
+<p class="para">Andere Gründe, die Sie dort lesen können:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><samp class="computeroutput">something refers to what would
+          go</samp> (etwas verweist auf das, was verschwände):
+          Das Element, das Sie entfernen, hat eine ID, auf die anderswo
+          ein Verweis zeigt. Entfernen Sie zuerst den Verweis.</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">two elements cannot have one
+          ID</samp> (zwei Elemente können nicht dieselbe ID haben)
+          oder <samp class="computeroutput">an attribute that must
+          be there would be missing</samp> (ein Attribut, das da
+          sein muss, würde fehlen): dieselbe Sorgfalt, auf Attribute
+          angewandt.</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">this is not to be
+          changed</samp> (dies darf nicht geändert werden): Der
+          Teil ist für die Bearbeitung gesperrt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Nichts geht verloren, wenn das geschieht. Das Dokument ist, wie
+      es vor dem Tastendruck war.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="start.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Die Anwendung starten</span></a><a rel="next" class="next" href="inline.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Auszeichnungen und Elemente in der Zeile</span></a></nav>
+</footer>
+</body>
+</html>

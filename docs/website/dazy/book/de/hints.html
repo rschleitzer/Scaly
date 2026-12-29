@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 19. Hinweise: Tipps, Rollen und Symbole – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten">
+<link rel="prev" href="setup.html" title="Kapitel 18. Was der Editor wissen muss">
+<link rel="next" href="handles.html" title="Kapitel 20. Griffe">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../hints.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-setup.html">Teil III. Einen Dokumenttyp einrichten</a></li><li><span aria-current="page">Kapitel 19. Hinweise: Tipps, Rollen und Symbole</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="setup.html" title="Kapitel 18. Was der Editor wissen muss"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="handles.html" title="Kapitel 20. Griffe"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../hints.html">English</a></nav>
+</header>
+<main id="text">
+<section id="hints" class="chapter">
+<h1 class="title"><span class="label">Kapitel 19. </span>Hinweise: Tipps, Rollen und Symbole</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="hints.html#hints-first"><span class="label">19.1. </span>Ein erster Hinweis</a></li>
+<li class="section"><a href="hints.html#hints-tips"><span class="label">19.2. </span>Tipps</a></li>
+<li class="section"><a href="hints.html#hints-roles-inline"><span class="label">19.3. </span>Wie ein Autor es nennt: Rollen in der Zeile</a></li>
+<li class="section"><a href="hints.html#hints-roles-block"><span class="label">19.4. </span>Absätze, Listen, Überschriften</a></li>
+<li class="section"><a href="hints.html#hints-made"><span class="label">19.5. </span>Was der Editor daraus gemacht hat</a></li>
+<li class="section"><a href="hints.html#hints-plain"><span class="label">19.6. </span>Was die Hinweise für die Seite tun</a></li>
+<li class="section"><a href="hints.html#hints-handbook"><span class="label">19.7. </span>Die Rollen eines längeren Dokuments</a><ol>
+<li class="section"><a href="hints.html#hints-handbook-line"><span class="label">19.7.1. </span>In der Zeile: eine Fußnote und ein Verweis</a></li>
+<li class="section"><a href="hints.html#hints-handbook-caption"><span class="label">19.7.2. </span>Der Titel dessen, was kein Abschnitt ist</a></li>
+<li class="section"><a href="hints.html#hints-handbook-terms"><span class="label">19.7.3. </span>Begriffe</a></li>
+<li class="section"><a href="hints.html#hints-handbook-notes"><span class="label">19.7.4. </span>Bemerkungen</a></li>
+<li class="section"><a href="hints.html#hints-handbook-table"><span class="label">19.7.5. </span>Eine Tabelle und ihre Teile</a></li>
+<li class="section"><a href="hints.html#hints-handbook-about"><span class="label">19.7.6. </span>Über das Dokument, und seine Titelseite</a></li>
+<li class="section"><a href="hints.html#hints-handbook-made"><span class="label">19.7.7. </span>Was der Editor daraus gemacht hat</a></li>
+<li class="section"><a href="hints.html#hints-handbook-page"><span class="label">19.7.8. </span>Was die Seite zeigt</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints.html#hints-mistakes"><span class="label">19.8. </span>Fehler</a></li>
+<li class="section"><a href="hints.html#hints-file"><span class="label">19.9. </span>Eine Datei mit Hinweisen</a></li>
+<li class="section"><a href="hints.html#hints-icons"><span class="label">19.10. </span>Symbole</a></li>
+<li class="section"><a href="hints.html#hints-beyond"><span class="label">19.11. </span>Was Hinweise nicht sagen</a></li>
+</ol>
+</nav>
+<p class="para">Ein Dokumenttyp kann sagen, wofür seine Elemente da sind: in
+    Verarbeitungsanweisungen mit dem Ziel <code class="literal">ed</code>, die
+    zwischen seinen Deklarationen stehen. Dieses Kapitel schreibt solche
+    Hinweise für das Memo des vorigen Kapitels, jeweils ein paar Zeilen,
+    und zeigt, was der Editor aus jedem macht. Für die Rollen, die weder
+    Auszeichnungen noch Absätze sind, nimmt es dann ein längeres Dokument:
+    ein Handbuch mit einer Titelseite, Kapiteln, Fußnoten und einer
+    Tabelle. Das vollständige Vokabular mit jeder Prüfung und jeder Meldung
+    steht in <a class="xref" href="hints-reference.html">Anhang B</a>.</p>
+<section id="hints-first" class="section">
+<h2 class="title"><span class="label">19.1. </span>Ein erster Hinweis</h2>
+<p class="para"><span id="hints-first-indexterm-1" class="indexterm"></span>Ergänzen Sie <code class="filename">memo.dtd</code> um zwei Zeilen, irgendwo
+      zwischen ihren Deklarationen:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"Something beside the matter; with type warning: what must not be missed"</span>?&#62;</code></pre>
+<p class="para">Die erste sagt, in welcher Version des Vokabulars die Hinweise
+      geschrieben sind. Die zweite ist ein Hinweis: Er handelt vom Element
+      <code class="code">note</code> und gibt dazu einen
+      <dfn class="firstterm">Tipp</dfn>. Öffnen Sie wieder ein Memo. Überall, wo
+      die Anwendung den Namen <code class="code">note</code> anbietet (in einem
+      Katalog, auf einer Schaltfläche, im Pfad, oben auf der Karte einer
+      Anmerkung), zeigt sie jetzt diese Zeile dazu.</p>
+<p class="para">Dass ein Hinweis eine Verarbeitungsanweisung ist und kein
+      Kommentar, hat einen Grund: Ein Parser reicht
+      Verarbeitungsanweisungen weiter und verwirft Kommentare. Und ein
+      Hinweis nennt, wovon er handelt, und hängt nie davon ab, wo er
+      steht. Die Hinweise können also gesammelt am Ende der DTD stehen
+      oder jeder neben seiner Deklaration, ganz wie Sie mögen.</p>
+</section>
+<section id="hints-tips" class="section">
+<h2 class="title"><span class="label">19.2. </span>Tipps</h2>
+<p class="para"><span id="hints-tips-indexterm-1" class="indexterm"></span>Ein Tipp ist eine Zeile, die jemand zu sehen bekommt, der gerade
+      wählt. Er soll deshalb nicht sagen, was das Element
+      <em class="emphasis">ist</em> – das versucht schon sein Name –, sondern
+      <em class="emphasis">wann man es wählt</em> und nicht das Element daneben.
+      Vergleichen Sie</p>
+<pre class="screen">
+A note.
+Something beside the matter; with type warning: what must not be missed</pre>
+<p class="para">Die zweite Zeile hilft dem Autor, der zwischen einem Absatz und
+      einer Anmerkung schwankt, und nennt ihm bei dieser Gelegenheit
+      gleich das Attribut.</p>
+<p class="para">Ein Element kann in einem anderen Elternelement etwas anderes
+      bedeuten. Ein Hinweis mit <code class="code">context</code> gibt den Tipp für
+      diesen Fall, und er geht dem allgemeinen Tipp überall vor, wo das
+      Element in diesem Elternelement gezeigt wird:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"ol"</span> <span class="a">tip</span>=<span class="s">"A step: the order matters"</span>?&#62;</code></pre>
+<p class="para">Bei einem <code class="code">item</code>, das in einem <code class="code">ol</code>
+      angeboten wird, steht jetzt <span class="quote">„A step: the order
+      matters“</span>; in einem <code class="code">ul</code> und überall, wo das
+      Elternelement nicht bekannt ist, steht dort die erste Zeile.</p>
+<p class="para">Auch Attribute haben Tipps, und ebenso jeder Wert eines
+      Attributs, das einen Wert aus einer festen Menge annimmt. Sie werden
+      mit <code class="code">attlist</code> anstelle von <code class="code">element</code>
+      geschrieben:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">tip</span>=<span class="s">"How much the note matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"May be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"warning"</span> <span class="a">tip</span>=<span class="s">"Must not be missed"</span>?&#62;</code></pre>
+<p class="para">Die Karte einer Anmerkung zeigt die erste Zeile, wenn der Zeiger
+      auf dem Namen <code class="code">type</code> ruht, und die Liste der Werte lautet
+      <samp class="computeroutput">remark — May be passed over</samp> und
+      <samp class="computeroutput">warning — Must not be missed</samp>.</p>
+</section>
+<section id="hints-roles-inline" class="section">
+<h2 class="title"><span class="label">19.3. </span>Wie ein Autor es nennt: Rollen in der Zeile</h2>
+<p class="para"><span id="hints-roles-inline-indexterm-1" class="indexterm"></span>Tipps helfen einem Autor bei der Wahl. Eine
+      <dfn class="firstterm">Rolle</dfn> lässt den Editor handeln: Sie sagt,
+      dass ein Element das ist, was jeder Autor und jede Tastatur fett
+      nennt, oder eine Liste, oder eine Überschrift. Das Memo hat drei
+      solche Elemente in der Zeile:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span> <span class="a">tip</span>=<span class="s">"Stress in a sentence"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">attr</span>=<span class="s">"kind"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">tip</span>=<span class="s">"Set heavy: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="s">"A command, a name of a file"</span>?&#62;</code></pre>
+<p class="para">Die erste und die dritte Zeile machen die Rolle allein am
+      Element fest. Die zweite macht sie am Wert eines Attributs fest: Ein
+      <code class="code">em</code> ist fett, wenn sein <code class="code">kind</code>
+      <code class="literal">strong</code> ist, und kursiv, wenn es kein
+      <code class="code">kind</code> hat. Mit diesen drei Zeilen und nichts
+      sonst:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="hints-roles-inline-indexterm-2" class="indexterm"></span><kbd class="keycap">Strg</kbd>+<kbd class="keycap">I</kbd> und
+          <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd> funktionieren. Wird das
+          Wort <span class="quote">„Friday“</span>, das im Memo kursiv ist, auch noch
+          fett, entsteht
+          <code class="literal">&#60;em&#62;&#60;em kind="strong"&#62;Friday&#60;<span class="nb">/e</span>m&#62;&#60;<span class="nb">/e</span>m&#62;</code>:
+          Die beiden Auszeichnungen sind hier ein und dasselbe Element,
+          also werden sie verschachtelt, die ohne das Attribut außen, und
+          jede lässt sich für sich ausschalten.</p>
+</li>
+<li class="listitem"><p class="para">Die Leiste der Anwendung zeigt vor den Elementen, die dort
+          mit ihren Namen stehen, drei Symbole: ein kräftiges B, ein
+          geneigtes I und zwei spitze Klammern, jedes mit seinem
+          Tipp.</p>
+</li>
+<li class="listitem"><p class="para">Text, der aus einer Textverarbeitung als fett oder kursiv
+          eingefügt wird, kommt als diese Elemente an.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="hints-roles-inline-indexterm-3" class="indexterm"></span>Die Rollen in der Zeile sind <code class="literal">bold</code>,
+      <code class="literal">italic</code>, <code class="literal">underline</code>,
+      <code class="literal">strike</code>, <code class="literal">sub</code>,
+      <code class="literal">sup</code>, <code class="literal">code</code> und
+      <code class="literal">link</code>, aus denen Auszeichnungen werden, und drei,
+      die keine Auszeichnungen sind. <code class="literal">break</code> ist das
+      Element, das eine Zeile innerhalb eines Absatzes beendet und nichts
+      enthält: <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">Eingabe</kbd> erzeugt
+      es. <code class="literal">footnote</code> und <code class="literal">reference</code>
+      werden am Beispiel des Handbuchs gezeigt (<a class="xref" href="hints.html#hints-handbook-line">Abschnitt 19.7.1</a>). Ein Dokumenttyp gibt die Rollen
+      an, für die er Elemente hat. Steht in einem Hinweis mit einer Rolle
+      auch ein Tipp, gilt er für beide: Er wird beim Element gezeigt oder
+      beim Symbol.</p>
+</section>
+<section id="hints-roles-block" class="section">
+<h2 class="title"><span class="label">19.4. </span>Absätze, Listen, Überschriften</h2>
+<p class="para"><span id="hints-roles-block-indexterm-1" class="indexterm"></span>An den Rollen der Absätze und dessen, was um sie herum liegt,
+      hängen die Tasten für die Struktur.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span> <span class="a">tip</span>=<span class="s">"A list whose items have no order"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span> <span class="a">tip</span>=<span class="s">"Steps, one after the other"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"subject"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span> <span class="a">tip</span>=<span class="s">"What the memo is about"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"pre"</span> <span class="a">role</span>=<span class="s">"codeblock"</span> <span class="a">tip</span>=<span class="s">"What a terminal shows, its lines kept"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Absatz</dt>
+<dd class="listitem"><p class="para"><code class="code">p</code> ist der einfache Absatz: das, was
+            <kbd class="keycap">Eingabe</kbd> zwischen Elementen hereinholt, was
+            aus einem Listenpunkt wird, wenn er seine Liste verlässt, und
+            was der Katalog nimmt, wenn ein Inhaltsmodell die Wahl
+            lässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Listen und ihr Listenpunkt</dt>
+<dd class="listitem"><p class="para">Zwei Listen und ein Listenpunkt. Die Listenbefehle aus <a class="xref" href="blocks.html#blocks-lists">Abschnitt 7.3</a> gibt es jetzt auch für Memos: Wird
+            für den Absatz <span class="quote">„Close what you have open …“</span> die
+            nummerierte Liste eingeschaltet, wird aus ihm</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">ol</span>&#62;&#60;<span class="t">item</span>&#62;&#60;<span class="t">p</span>&#62;Close what you have open and run &#60;<span class="t">code</span>&#62;sync&#60;/<span class="t">code</span>&#62; once.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">item</span>&#62;&#60;/<span class="t">ol</span>&#62;</code></pre>
+<p class="para">Beachten Sie: Kein Hinweis sagt, ob ein Listenpunkt ein
+            Absatz <em class="emphasis">ist</em> oder Absätze
+            <em class="emphasis">enthält</em>. Der Editor liest das aus der
+            Deklaration von <code class="code">item</code>, dessen Inhalt nur aus
+            Elementen besteht, und umschließt den Absatz, statt ihn
+            umzubenennen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Überschriften und Abschnitte</dt>
+<dd class="listitem"><p class="para">Eine Überschrift, deren Hinweis mit
+            <code class="code">context</code> ein Element nennt, ist die Überschrift
+            <em class="emphasis">dieses Elements</em>, und das macht das
+            Element zu einem Abschnitt. <code class="code">level="depth"</code> ist für
+            einen Abschnitt, der in Abschnitten gleichen Namens steht, wie
+            es der des Memos tut; ein Dokumenttyp mit
+            <code class="code">sect1</code>, <code class="code">sect2</code> und so weiter gibt
+            jedem eine Zahl. Mit dieser einen Zeile hat der Editor den
+            Abschnittsbefehl und die beiden Befehle, die einen Abschnitt
+            tiefer und weniger tief legen, und er weiß, was
+            <kbd class="keycap">Eingabe</kbd> in einer Überschrift tut: Steht die
+            Schreibmarke hinter <span class="quote">„Before the“</span>, wird aus der
+            Überschrift
+            <code class="literal">&#60;title&#62;Before the&#60;<span class="nb">/t</span>itle&#62;&#60;p&#62; move&#60;<span class="nb">/p</span>&#62;</code>.</p>
+<p class="para">Das <code class="code">subject</code> ist eine Überschrift ohne
+            Kontext: kein Abschnitt, aber eine Überschrift der ersten
+            Ebene für ein Programm, das seinem Benutzer den Bildschirm
+            vorliest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text, der seine Zeilen behält</dt>
+<dd class="listitem"><p class="para">In einem <code class="code">pre</code> beendet <kbd class="keycap">Eingabe</kbd>
+            jetzt eine Zeile und erzeugt kein zweites
+            <code class="code">pre</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Memo hat keine Tabelle, keine Fußnote und nichts, was über
+      das Memo gesagt wird und kein Teil seines Textes ist. Ein
+      Dokumenttyp, der so etwas hat, sagt es mit den Rollen aus <a class="xref" href="hints.html#hints-handbook">Abschnitt 19.7</a>.</p>
+</section>
+<section id="hints-made" class="section">
+<h2 class="title"><span class="label">19.5. </span>Was der Editor daraus gemacht hat</h2>
+<p class="para">Alle siebzehn Zeilen zusammen:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"Something beside the matter; with type warning: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">tip</span>=<span class="s">"The heading of a section"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"pre"</span> <span class="a">role</span>=<span class="s">"codeblock"</span> <span class="a">tip</span>=<span class="s">"What a terminal shows, its lines kept"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"ol"</span> <span class="a">tip</span>=<span class="s">"A step: the order matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">tip</span>=<span class="s">"How much the note matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"May be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"warning"</span> <span class="a">tip</span>=<span class="s">"Must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span> <span class="a">tip</span>=<span class="s">"Stress in a sentence"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">attr</span>=<span class="s">"kind"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">tip</span>=<span class="s">"Set heavy: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="s">"A command, a name of a file"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span> <span class="a">tip</span>=<span class="s">"A list whose items have no order"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span> <span class="a">tip</span>=<span class="s">"Steps, one after the other"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"subject"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span> <span class="a">tip</span>=<span class="s">"What the memo is about"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-made-indexterm-1" class="indexterm"></span>Werden sie mit der DTD des Memos gelesen, gibt es keinen Fehler
+      und keine Warnung, und nichts bleibt übrig. Aus ihnen entstehen diese
+      Griffe (hier als JSON geschrieben, ein Eintrag je Zeile):</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"marks"</span>: { <span class="s">"bold"</span>: { <span class="s">"element"</span>: <span class="s">"em"</span>, <span class="s">"attribute"</span>: <span class="s">"kind"</span>, <span class="s">"values"</span>: [<span class="s">"strong"</span>] },
+           <span class="s">"italic"</span>: <span class="s">"em"</span>, <span class="s">"code"</span>: <span class="s">"code"</span> },
+<span class="s">"paragraph"</span>: <span class="s">"p"</span>,
+<span class="s">"verbatim"</span>: [<span class="s">"pre"</span>],
+<span class="s">"lists"</span>: { <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> },
+           <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> } },
+<span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [<span class="s">"section"</span>] },
+<span class="s">"enter"</span>: { <span class="s">"title"</span>: <span class="s">"p"</span> },
+<span class="s">"roles"</span>: { <span class="s">"subject"</span>: { <span class="s">"heading"</span>: <span class="n">1</span> }, <span class="s">"title"</span>: { <span class="s">"heading"</span>: <span class="n">2</span> } }</code></pre>
+<p class="para">Das sind genau die Einträge einer Griffdatei, die das nächste
+      Kapitel einen nach dem anderen erklärt. Bei den meisten
+      Dokumenttypen sind die Hinweise alles, was einzurichten ist.</p>
+</section>
+<section id="hints-plain" class="section">
+<h2 class="title"><span class="label">19.6. </span>Was die Hinweise für die Seite tun</h2>
+<p class="para"><span id="hints-plain-indexterm-1" class="indexterm"></span>Die Hinweise haben einen zweiten Leser. Hat ein Verzeichnis
+      kein Stylesheet, erzeugt die Anwendung eines aus dem Dokumenttyp
+      (<a class="xref" href="setup.html#setup-plain">Abschnitt 18.2</a>), und ein Element, dem die Hinweise
+      eine Rolle geben, wird dort <em class="emphasis">nach seiner Rolle</em>
+      gesetzt: eine Überschrift nach ihrer Ebene, in Stufen, und die
+      Überschrift eines Abschnitts mit dessen Nummer davor;
+      eine Liste mit einem hängenden Aufzählungszeichen oder einer
+      hängenden Nummer vor jedem Listenpunkt; Text, der seine Zeilen
+      behält, in einer Schreibmaschinenschrift, Zeile für Zeile; ein Zitat eingezogen;
+      eine Tabelle mit ihren Tabellenzeilen und Zellen; ein Bild aus der
+      Datei, die sein Attribut nennt; und in der Zeile fett, kursiv,
+      unterstrichen, durchgestrichen, tiefgestellt, hochgestellt, Code,
+      ein Link und ein Zeilenumbruch. Eine Rolle, die am Wert eines
+      Attributs festgemacht ist, wird zu einem Zweig der Regel des
+      Elements und eine Rolle in einem Kontext zu einer Regel für das
+      Element in diesem Kontext.
+      Noch einmal das Memo, sein Dokumenttyp jetzt mit den siebzehn
+      Hinweisen:</p>
+<pre class="screen">
+made for the document type memo: 8 elements by a role, 1 that holds text, 3
+    that hold elements, 1 that holds nothing; left over: 0
+its rules:
+  (mode contents-title
+  (mode contents-line
+  (mode page-of
+  (mode mark-alone
+  (element ul
+  (element ol
+  (element item (item))
+  (element subject (heading 1))
+  (element (section title) (section-heading (+ 1 (nested "section"))))
+  (element title (caption))
+  (element p
+  (element pre
+  (element em
+  (element code
+  (element memo (division))
+  (element section (division))
+  (element note (process-children))
+  (element see (reference "to"))
+set with it: status 0, 1 page
+  1   [Times-Roman 8.925; the stylesheet's]
+  Moving the archive   [Helvetica-Bold 15.75; the document's]
+  The archive moves to the new machine on Friday. Nothing is lost, but for an
+      hour nothing can be saved.   [Times-Roman 10.5, Times-Italic 10.5,
+      Times-Bold 10.5; the document's]
+  1 Before the move   [Helvetica-Bold 13.125; both]
+  Close what you have open and run sync once.   [Times-Roman 10.5, Courier
+      9.45; the document's]
+  • Texts are copied as they are.   [Times-Roman 10.5; both]
+  • Pictures are copied last.   [Times-Roman 10.5; both]
+  2 After the move   [Helvetica-Bold 13.125; both]
+  Open the archive again as 1 Before the move left it.   [Times-Roman 10.5;
+      both]
+  Do not open it before the hour is over.   [Times-Roman 10.5; the document's]
+  $ archive open   [Courier 9.45; the document's]
+  ready   [Courier 9.45; the document's]
+Enter at the end of the second item: 3 bullets on the page, the caret behind
+    the third</pre>
+<p class="para">Die Zeile der Leiste zählt sie: <samp class="computeroutput">8 of its
+      elements by what the document type says they are for, the others
+      by what they hold</samp> (8 seiner Elemente nach dem,
+      wofür sie laut Dokumenttyp da sind, die anderen nach dem, was sie
+      enthalten).</p>
+<p class="para">Vergleichen Sie die Seite mit der, die der Dokumenttyp allein
+      erzeugt hat (<a class="xref" href="setup.html#setup-plain">Abschnitt 18.2</a>). Der Betreff und die
+      Titel sind Überschriften. Der Titel eines Abschnitts ist eine Stufe
+      kleiner als der Betreff, weil sein Hinweis
+      <code class="literal">level="depth"</code> sagt, und trägt die Nummer seines
+      Abschnitts, die das Stylesheet zählt; die Listenpunkte haben ihre
+      Aufzählungszeichen, die das Stylesheet schreibt;
+      <span class="quote">„Friday“</span> ist geneigt und die Warnung im ersten Absatz
+      kräftig, durch die beiden Hinweise für <code class="code">em</code>; das
+      <code class="code">pre</code> behält seine zwei Zeilen; und der Verweis sagt
+      jetzt, wie der Abschnitt heißt, Nummer und Überschrift, weil das
+      Stylesheet weiß, welches Element seine Überschrift ist. Das
+      <code class="code">note</code> und das <code class="code">see</code> haben keine Rolle und
+      werden wie zuvor nach dem gesetzt, was sie enthalten. Auch das
+      <code class="code">memo</code> und das <code class="code">section</code> haben keine Rolle.
+      Das Stylesheet weiß aber durch die Überschrift, deren Hinweis ein
+      <code class="code">section</code> als Kontext nennt, dass diese beiden die
+      Abschnitte des Dokuments enthalten, und gibt ihnen die Regel
+      <code class="code">(division)</code>: Ein solches Element erzeugt die Seiten,
+      wenn es das Dokument ist (<a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2</a>). Die
+      Regeln am Anfang der Liste, die zu einem Modus gehören, sind für
+      Zeilen, die das Stylesheet selbst schreibt, darunter die eines
+      Inhaltsverzeichnisses, das ein Memo mit zwei Abschnitten nicht
+      bekommt. Die letzte Zeile der Ausgabe stammt von einem Editor, der
+      die Griffe derselben Hinweise bekommen hat: Ein neuer Listenpunkt
+      hat sofort sein Aufzählungszeichen, und die Schreibmarke steht dahinter.</p>
+<p class="para">So verläuft also die erste Stunde mit einem neuen Dokumenttyp:
+      die DTD und ein Dokument schreiben, das Verzeichnis öffnen und
+      überall einen Hinweis ergänzen, wo die Seite schlichter ist, als sie
+      sein sollte. Noch ist kein Stylesheet geschrieben, und die Tasten
+      funktionieren auch schon.</p>
+</section>
+<section id="hints-handbook" class="section">
+<h2 class="title"><span class="label">19.7. </span>Die Rollen eines längeren Dokuments</h2>
+<p class="para"><span id="hints-handbook-indexterm-1" class="indexterm"></span><span id="hints-handbook-indexterm-2" class="indexterm"></span>Ein Memo ist eine Seite mit Absätzen. Ein längeres Dokument hat
+      Dinge, für die die bisherigen Rollen kein Wort haben: eine
+      Titelseite, Kapitel, Fußnoten, Verweise, die sagen, worauf sie
+      verweisen, eine Liste von Begriffen, abgesetzte Bemerkungen, eine
+      Tabelle mit einem Kopf und Spalten eigener Breite, und Wörter, die
+      <em class="emphasis">über</em> das Dokument gesagt werden und kein Teil
+      seines Textes sind. Das Vokabular hat für jedes dieser Dinge eine
+      Rolle. Das Beispiel ist ein Dokumenttyp für Handbücher:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ELEMENT</span> handbook (front, keywords?, chapter+)&#62;
+<span class="d">&#60;!ELEMENT</span> front (title, subtitle?, author*)&#62;
+<span class="d">&#60;!ELEMENT</span> subtitle (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> author (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> keywords (keyword+)&#62;
+<span class="d">&#60;!ELEMENT</span> keyword (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> chapter (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
+<span class="d">&#60;!ATTLIST</span> chapter id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> section (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
+<span class="d">&#60;!ATTLIST</span> section id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA|em|code|fn)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA|em|code|fn|see|ix)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> code (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> fn (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> ix (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> see EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> see to IDREF <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ul (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> ol (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> item (p|ul|ol)+&#62;
+<span class="d">&#60;!ELEMENT</span> terms (entry+)&#62;
+<span class="d">&#60;!ELEMENT</span> entry (term+, def)&#62;
+<span class="d">&#60;!ELEMENT</span> term (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> def (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> note (caption?, p+)&#62;
+<span class="d">&#60;!ELEMENT</span> warning (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> table (caption?, grid)&#62;
+<span class="d">&#60;!ATTLIST</span> table id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> grid (col*, head?, body, foot?)&#62;
+<span class="d">&#60;!ATTLIST</span> grid cols CDATA <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> col EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> col name NMTOKEN <span class="k">#IMPLIED</span>
+              width CDATA <span class="k">#IMPLIED</span>
+              align (left|center|right|justify) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> head (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> body (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> foot (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> row (cell+)&#62;
+<span class="d">&#60;!ELEMENT</span> cell (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> cell align (left|center|right|justify) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> caption (<span class="k">#PCDATA|em)*</span>&#62;
+<span class="d">&#60;!ENTITY</span> % ed SYSTEM <span class="s">"handbook.ed"</span>&#62; <span class="e">%ed;</span></code></pre>
+<p class="para">Seine letzte Zeile holt die Hinweise aus einer Datei herein
+      (<a class="xref" href="hints.html#hints-file">Abschnitt 19.9</a>). Ein Handbuch beginnt so:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">handbook</span>&#62;
+  &#60;<span class="t">front</span>&#62;
+    &#60;<span class="t">title</span>&#62;The Archive&#60;<span class="t">fn</span>&#62;&#60;<span class="t">p</span>&#62;Second edition.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">fn</span>&#62;&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">subtitle</span>&#62;How it is kept and how it is used&#60;/<span class="t">subtitle</span>&#62;
+    &#60;<span class="t">author</span>&#62;The keepers&#60;/<span class="t">author</span>&#62;
+  &#60;/<span class="t">front</span>&#62;
+  &#60;<span class="t">keywords</span>&#62;
+    &#60;<span class="t">keyword</span>&#62;archive&#60;/<span class="t">keyword</span>&#62;
+    &#60;<span class="t">keyword</span>&#62;upkeep&#60;/<span class="t">keyword</span>&#62;
+  &#60;/<span class="t">keywords</span>&#62;
+  &#60;<span class="t">chapter</span> <span class="a">id</span>=<span class="s">"keeping"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Keeping&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;The archive&#60;<span class="t">ix</span>&#62;store&#60;/<span class="t">ix</span>&#62; is copied every night&#60;<span class="t">fn</span>&#62;&#60;<span class="t">p</span>&#62;On Sundays
+      twice.&#60;/<span class="t">p</span>&#62;&#60;<span class="t">p</span>&#62;The second copy leaves the house.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">fn</span>&#62;, and
+      &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"shelves"</span>/&#62; says where a text lies.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">p</span>&#62;Nothing is ever taken away.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">warning</span>&#62;
+      &#60;<span class="t">p</span>&#62;Do not move a box that is open.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">warning</span>&#62;
+    &#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">caption</span>&#62;About Sundays&#60;/<span class="t">caption</span>&#62;
+      &#60;<span class="t">p</span>&#62;The shelves are not counted then.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"shelves"</span>&#62;
+      &#60;<span class="t">title</span>&#62;The shelves&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">p</span>&#62;A shelf holds boxes, and &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"sizes"</span>/&#62; says how many.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">table</span> <span class="a">id</span>=<span class="s">"sizes"</span>&#62;
+        &#60;<span class="t">caption</span>&#62;What a shelf holds&#60;/<span class="t">caption</span>&#62;
+        &#60;<span class="t">grid</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"shelf"</span> <span class="a">width</span>=<span class="s">"25mm"</span>/&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"boxes"</span> <span class="a">width</span>=<span class="s">"1*"</span> <span class="a">align</span>=<span class="s">"right"</span>/&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"what"</span> <span class="a">width</span>=<span class="s">"3*"</span>/&#62;</code></pre>
+<p class="para">Es geht weiter mit dem Kopf, zwei Tabellenzeilen und dem Fuß der
+      Tabelle, einer Liste mit zwei Begriffen und einem zweiten Kapitel
+      mit zwei Abschnitten. Das Verzeichnis
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>hints/<wbr>handbook</code> enthält den
+      Dokumenttyp, die Hinweise und dieses Dokument, und kein Stylesheet:
+      Die Seiten, von denen unten die Rede ist, sind mit dem Stylesheet
+      gesetzt, das aus dem Dokumenttyp erzeugt wird.</p>
+<p class="para">Die Hinweise beginnen mit dem, was das Memo hatte: dem Absatz,
+      zwei Auszeichnungen, den beiden Listen mit ihrem Listenpunkt und
+      der Überschrift eines Abschnitts.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;</code></pre>
+<p class="para">Nichts in ihnen sagt, was ein <code class="code">chapter</code> ist. Für den
+      Editor ist ein Kapitel kein Abschnitt: Die Abschnittsbefehle
+      erzeugen und verschieben das Element, das der Hinweis der
+      Überschrift als Kontext nennt. Und das Stylesheet erkennt ein
+      Kapitel an dem, was es enthält (<a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2</a>).</p>
+<section id="hints-handbook-line" class="section">
+<h3 class="title"><span class="label">19.7.1. </span>In der Zeile: eine Fußnote und ein Verweis</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"fn"</span> <span class="a">role</span>=<span class="s">"footnote"</span> <span class="a">tip</span>=<span class="s">"A remark at the foot of the page"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"see"</span> <span class="a">role</span>=<span class="s">"reference"</span> <span class="a">tip</span>=<span class="s">"Names a chapter, a section or a table"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-line-indexterm-1" class="indexterm"></span><span id="hints-handbook-line-indexterm-2" class="indexterm"></span>Ein <code class="literal">footnote</code> steht in der Zeile und enthält,
+        was am Fuß der Seite gesetzt wird. Die Rolle erzeugt keinen Griff,
+        denn für eine Fußnote braucht der Editor keine Taste: Sie wird aus
+        dem Katalog einer Stelle gewählt (<a class="xref" href="elements.html#elements-catalogue">Abschnitt 5.4</a>), kommt mit dem herein, was sie
+        enthalten muss, hier einem Absatz, und die Schreibmarke steht in
+        diesem Absatz. Die Rolle ist für die Seite: Sie bringt das
+        Stylesheet dazu, den Absatz am Fuß zu setzen; dort wird auch in
+        ihn getippt (<a class="xref" href="blocks.html#blocks-footnotes">Abschnitt 7.8</a>).</p>
+<pre class="screen">
+-- a footnote
+what the place takes: em code fn see ix
+taken from it: true with the name&#60;fn&#62;&#60;p/&#62;&#60;/fn&#62;.&#60;/p&#62; | the caret in: handbook &#62;
+    chapter &#62; section &#62; p &#62; fn &#62; p
+typed: true &#60;fn&#62;&#60;p&#62;Or a part of it.&#60;/p&#62;&#60;/fn&#62;
+the last line of its page: "3 Or a part of it." | the caret in that line: true</pre>
+<p class="para"><span id="hints-handbook-line-indexterm-3" class="indexterm"></span>Ein <code class="literal">reference</code> ist ein Element, das nichts
+        enthält und auf ein anderes Element verweist, und zwar über ein
+        Attribut, das der Dokumenttyp als <code class="literal">IDREF</code>
+        deklariert. Der Hinweis nennt das Element und sonst nichts;
+        welches Attribut die ID enthält, liest der Editor aus der
+        Deklaration. Mit dieser einen Zeile stellt der Editor die IDs des
+        Dokuments zur Wahl, er hat den Befehl, der einen Verweis auf eine
+        von ihnen legt (<a class="xref" href="links.html#links-xref">Abschnitt 8.2</a>), und er führt das
+        Element unter denen, die als Ganzes kommen und gehen (<a class="xref" href="handles.html#handles-whole">Abschnitt 20.5</a>). Auf der Seite sagt der Verweis, wie
+        sein Ziel heißt, hier mit dem Titel der Tabelle:</p>
+<pre class="screen">
+-- a reference
+the IDs to refer to: keeping (chapter), shelves (section), sizes (table),
+    finding (chapter)
+refer: true with the name.&#60;see to="sizes"/&#62;&#60;/p&#62;
+the page: "Run archive find with the name.What a shelf holds"</pre>
+</section>
+<section id="hints-handbook-caption" class="section">
+<h3 class="title"><span class="label">19.7.2. </span>Der Titel dessen, was kein Abschnitt ist</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"caption"</span> <span class="a">role</span>=<span class="s">"caption"</span> <span class="a">tip</span>=<span class="s">"The title of a table or of a remark"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-caption-indexterm-1" class="indexterm"></span>Ein <code class="literal">caption</code> ist der Titel einer Tabelle,
+        einer Bemerkung, einer Abbildung, einer Liste: von allem, was kein
+        Abschnitt ist. Der Editor behandelt ein solches Element als
+        Absatz, was immer die Seiten sagen, und <kbd class="keycap">Eingabe</kbd>
+        darin erzeugt einen Absatz dahinter, wie in der Überschrift eines
+        Abschnitts:</p>
+<pre class="screen">
+-- a caption
+Enter in the title of a remark: true &#60;note&#62;&#60;caption&#62;About&#60;/caption&#62;&#60;p&#62;
+    Sundays&#60;/p&#62;&#60;p&#62;The shelves are not counted then.&#60;/p&#62;&#60;/note&#62;</pre>
+</section>
+<section id="hints-handbook-terms" class="section">
+<h3 class="title"><span class="label">19.7.3. </span>Begriffe</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"terms"</span> <span class="a">role</span>=<span class="s">"list-terms"</span> <span class="a">tip</span>=<span class="s">"Words, each with what it means"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"term"</span> <span class="a">role</span>=<span class="s">"term"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"def"</span> <span class="a">role</span>=<span class="s">"definition"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-terms-indexterm-1" class="indexterm"></span><span id="hints-handbook-terms-indexterm-2" class="indexterm"></span><span id="hints-handbook-terms-indexterm-3" class="indexterm"></span><span id="hints-handbook-terms-indexterm-4" class="indexterm"></span>Drei Rollen ergeben eine Liste von Begriffen: die Liste, ein
+        Begriff und das, was zu einem Begriff gesagt wird. Das Element um
+        einen Begriff und seine Definition, das <code class="code">entry</code> des
+        Handbuchs, bekommt keinen Hinweis. Der Editor findet es: Es ist
+        das Element der Liste, das beide enthält. Mit diesen drei Zeilen
+        gibt es den Befehl aus <a class="xref" href="blocks.html#blocks-terms">Abschnitt 7.5</a> auch für
+        Handbücher. Er macht den Absatz, in dem die Schreibmarke steht,
+        zum Begriff eines Eintrags, und <kbd class="keycap">Eingabe</kbd> im
+        Begriff führt zu dem, was zu ihm gesagt wird:</p>
+<pre class="screen">
+-- terms
+entry: true &#60;terms&#62;&#60;entry&#62;&#60;term&#62;Run &#60;code&#62;archive find&#60;/code&#62; with the
+    name.&#60;/term&#62;&#60;def&#62;&#60;p/&#62;&#60;/def&#62;&#60;/entry&#62;&#60;/terms&#62;
+Enter in the term: true | the caret in: handbook &#62; chapter &#62; section &#62; terms &#62;
+    entry &#62; def &#62; p
+typed: true &#60;def&#62;&#60;p&#62;The command.&#60;/p&#62;&#60;/def&#62;</pre>
+<p class="para">Was es nicht gibt: eine Liste, deren Kinder die Begriffe und
+        Definitionen selbst sind, ohne ein Element um die beiden. Ihre
+        Rollen werden gelesen, und die Liste wird als übrig
+        gemeldet.</p>
+</section>
+<section id="hints-handbook-notes" class="section">
+<h3 class="title"><span class="label">19.7.4. </span>Bemerkungen</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">role</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"A remark set apart; it may be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"warning"</span> <span class="a">role</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"What must not be missed"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-notes-indexterm-1" class="indexterm"></span>Ein <code class="literal">note</code> ist eine Bemerkung, die vom Text
+        abgesetzt ist, und ein Dokumenttyp kann mehrere Arten davon
+        haben. Die Rolle erzeugt keinen Griff. Sie ist für die Seite, die
+        eine Bemerkung links und rechts eingezogen zwischen zwei Linien
+        setzt, mit einem Wort darüber.</p>
+</section>
+<section id="hints-handbook-table" class="section">
+<h3 class="title"><span class="label">19.7.5. </span>Eine Tabelle und ihre Teile</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">columns</span>=<span class="s">"cols"</span> <span class="a">around</span>=<span class="s">"table"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">width</span>=<span class="s">"width"</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"head"</span> <span class="a">role</span>=<span class="s">"table-head"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"foot"</span> <span class="a">role</span>=<span class="s">"table-foot"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"cell"</span> <span class="a">role</span>=<span class="s">"cell"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-table-indexterm-1" class="indexterm"></span>Die drei Rollen, die jede Tabelle braucht, sind
+        <code class="literal">table</code>, <code class="literal">row</code> und
+        <code class="literal">cell</code>. Die Tabelle ist das Element, das die
+        Tabellenzeilen enthält oder das die Elemente enthält, in denen
+        die Tabellenzeilen stehen; im Handbuch ist es das
+        <code class="code">grid</code>, nicht das <code class="code">table</code> darum. Die
+        übrigen Zeilen sagen, was an dieser Art von Tabelle besonders
+        ist.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">columns="cols"</code><span id="hints-handbook-table-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Attribut der Tabelle, das ihre Spalten zählt. Der
+              Editor schreibt es, wenn eine Tabelle hereinkommt, und hält
+              es auf dem richtigen Stand, wenn eine Spalte kommt oder
+              geht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">around="table"</code><span id="hints-handbook-table-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Element, mit dem die Tabelle hereinkommt. Ein
+              <code class="code">grid</code> steht nie für sich allein: Der
+              Dokumenttyp lässt es in einem <code class="code">table</code> zu, das
+              auch die Beschriftung enthält. Eine neue Tabelle wird mit
+              diesem Element um sich herum erzeugt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-h</span>ead</code> und <code class="literal">table<span class="nb">-f</span>oot</code></dt>
+<dd class="listitem"><p class="para"><span id="hints-handbook-table-indexterm-4" class="indexterm"></span><span id="hints-handbook-table-indexterm-5" class="indexterm"></span>Die Elemente, die die Tabellenzeilen des Kopfs und des
+              Fußes enthalten. Das Element der Tabelle, das ebenfalls
+              Tabellenzeilen enthält, aber weder Kopf noch Fuß ist, ist
+              ihr Tabellenkörper: Dorthin werden die
+              Tabellenzeilen einer neuen Tabelle gelegt. Drei Elemente
+              eines <code class="code">grid</code> enthalten Tabellenzeilen; ohne diese
+              beiden Hinweise hielte der Editor das letzte von ihnen, das
+              <code class="code">foot</code>, für den Tabellenkörper.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">column</code>, mit <code class="code">width</code>, <code class="code">name</code> und <code class="code">align</code><span id="hints-handbook-table-indexterm-6" class="indexterm"></span><span id="hints-handbook-table-indexterm-7" class="indexterm"></span><span id="hints-handbook-table-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="hints-handbook-table-indexterm-9" class="indexterm"></span>Ein Element, das nichts enthält und eine Spalte der
+              Tabelle beschreibt. Drei Pseudoattribute nennen die
+              Attribute, mit denen es das tut: wie breit die Spalte ist,
+              wie sie heißt und wo der Text ihrer Zellen steht. Eine
+              Spalte, die in eine Tabelle kommt, bringt ein solches
+              Element mit; es gleicht dem der Spalte daneben, hat aber
+              dessen Namen nicht. Die Breite und die Ausrichtung sind für die
+              Seite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">align</code> eines <code class="literal">cell</code></dt>
+<dd class="listitem"><p class="para">Das Attribut einer Zelle, das sagt, wo ihr Text steht.
+              Auf der Seite geht das, was eine Zelle sagt, dem vor, was
+              ihre Spalte sagt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine neue Tabelle mit zwei Tabellenzeilen und zwei Spalten,
+        und eine Spalte, die in der schon vorhandenen Tabelle hinter der
+        ersten hinzukommt:</p>
+<pre class="screen">
+-- a table
+a table of two rows and two columns: true &#60;table&#62;&#60;grid
+    cols="2"&#62;&#60;body&#62;&#60;row&#62;&#60;cell/&#62;&#60;cell/&#62;&#60;/row&#62;&#60;row&#62;&#60;cell/&#62;&#60;cell/&#62;&#60;/row&#62;&#60;/body&#62;&#60;/
+    grid&#62;&#60;/table&#62;
+typed, the Tab key, typed: true true true
+    &#60;row&#62;&#60;cell&#62;one&#60;/cell&#62;&#60;cell&#62;two&#60;/cell&#62;&#60;/row&#62;
+a column behind the first of the table that is there: true &#60;grid cols="4"&#62;&#60;col
+    name="shelf" width="25mm"/&#62;&#60;col width="25mm"/&#62;&#60;col name="boxes" ...
+    &#60;head&#62;&#60;row&#62;&#60;cell&#62;Shelf&#60;/cell&#62;&#60;cell/&#62;&#60;cell&#62;Boxes&#60;/cell&#62;&#60;cell
+    align="center"&#62;For&#60;/cell&#62;&#60;/row&#62;&#60;/head&#62;</pre>
+<p class="para">Um die neue Tabelle liegt das dafür genannte Element, ihre
+        Tabellenzeilen stehen in einem Tabellenkörper, und ihre Spalten
+        sind gezählt. Die andere zählt jetzt vier Spalten, hat ein
+        zweites <code class="code">col</code>, so breit wie das erste und ohne Namen, und eine leere Zelle in ihrem
+        Kopf wie in jeder Tabellenzeile.</p>
+</section>
+<section id="hints-handbook-about" class="section">
+<h3 class="title"><span class="label">19.7.6. </span>Über das Dokument, und seine Titelseite</h3>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"keywords"</span> <span class="a">role</span>=<span class="s">"meta"</span> <span class="a">tip</span>=<span class="s">"Words the handbook is found by"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ix"</span> <span class="a">role</span>=<span class="s">"meta"</span> <span class="a">tip</span>=<span class="s">"A word for the index"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"front"</span> <span class="a">role</span>=<span class="s">"title-page"</span> <span class="a">tip</span>=<span class="s">"What stands on the title page"</span>?&#62;</code></pre>
+<p class="para"><span id="hints-handbook-about-indexterm-1" class="indexterm"></span><code class="literal">meta</code> ist für das, was über das Dokument
+        gesagt wird und kein Teil seines Textes ist: die Wörter, unter
+        denen es gefunden wird, ein Wort für das Stichwortverzeichnis.
+        Ein aus dem Dokumenttyp erzeugtes Stylesheet lässt ein solches
+        Element weg. Kann es in einer Textzeile stehen – das
+        <code class="code">ix</code> des Handbuchs kann es, sein
+        <code class="code">keywords</code> nicht –, erfährt der Editor zwei Dinge
+        mehr: dass das Element als Ganzes kommt und geht, und dass es
+        das nur tut, solange die Seiten nichts von ihm zeigen (<a class="xref" href="handles.html#handles-whole">Abschnitt 20.5</a>). Die Schreibmarke überquert das
+        Stichwort dann in einem Schritt, eine Suche findet seinen Text
+        nicht, und die <kbd class="keycap">Rücktaste</kbd> dahinter entfernt es,
+        wie sie den Verweis entfernt:</p>
+<pre class="screen">
+-- what comes and goes as a whole
+a whole: see | a whole while the pages show nothing of it: ix
+a step from behind "The archive", over the index word: 1 place | its text is
+    found: false
+the Backspace key behind the index word: true The archive is copied every
+the Backspace key behind the reference: true , and says where a text lies.
+valid: true</pre>
+<p class="para">Man kann dem Stylesheet sagen, dass es zeigen soll, was über
+        das Dokument gesagt wird (<a class="xref" href="stylesheet.html#stylesheet-parameters">Abschnitt 21.2.3</a>). Die Schlagwörter stehen dann
+        auf der Seite, und man tippt in sie wie in jeden Text; für das
+        Stichwort gilt dasselbe: Sobald die Seite seinen Text dort zeigt,
+        wo es steht, ist <code class="code">ix</code> kein Ganzes mehr, so wie ein
+        Stichwort von DocBook keines ist, wenn es gezeigt wird (<a class="xref" href="parameters.html#parameters-hidden">Abschnitt 15.4.1</a>).</p>
+<pre class="screen">
+-- with %show-meta% #t
+on the pages: "archive" "upkeep" "The archivestore is copied every"
+a whole while the pages show nothing of it: none
+typed behind a keyword: true &#60;keyword&#62;upkeep and care&#60;/keyword&#62; | in handbook
+    &#62; keywords &#62; keyword
+typed behind the text of the index word: true &#60;ix&#62;storeroom&#60;/ix&#62; | in handbook
+    &#62; chapter &#62; p &#62; ix</pre>
+<p class="para"><span id="hints-handbook-about-indexterm-2" class="indexterm"></span><span id="hints-handbook-about-indexterm-3" class="indexterm"></span><code class="literal">title<span class="nb">-p</span>age</code> ist das Element, das enthält, was
+        auf einer eigenen Seite vor dem Text steht. Auch diese Rolle
+        erzeugt keinen Griff. Ein Dokumenttyp, der dafür ein und dasselbe
+        Element an mehreren Stellen verwendet, sagt mit einem
+        <code class="code">context</code>, wo es die Titelseite ist.</p>
+</section>
+<section id="hints-handbook-made" class="section">
+<h3 class="title"><span class="label">19.7.7. </span>Was der Editor daraus gemacht hat</h3>
+<p class="para"><span id="hints-handbook-made-indexterm-1" class="indexterm"></span>Werden die Hinweise des Handbuchs mit seinem Dokumenttyp
+        gelesen, gibt es keinen Fehler und keine Warnung, und nichts
+        bleibt übrig. Aus ihnen entstehen diese Griffe:</p>
+<pre class="screen">
+opened: 0 | hints: 25
+errors [] warnings [] left []
+"marks": {"italic": "em", "code": "code"}
+"references": {"element": "see", "attribute": "to"}
+"atomic": ["see", "ix"]
+"paragraph": "p"
+"lists": {"bullets": {"list": "ul", "item": "item", "holds": true}, "numbers":
+    {"list": "ol", "item": "item", "holds": true}}
+"entries": {"list": "terms", "entry": "entry", "term": "term", "item": "def"}
+"table": {"table": "grid", "row": "row", "cell": "cell", "around": "table",
+    "body": "body", "columns": "cols", "column": "col", "column_name": "name"}
+"sections": {"title": "title", "levels": ["section"]}
+"enter": {"title": "p", "caption": "p"}
+"roles": {"title": {"heading": 2}}
+"blocks": ["caption", "term"]
+"unless_shown": ["ix"]</pre>
+<p class="para">Die Fußnote, die beiden Bemerkungen, die Titelseite und die
+        Schlagwörter kommen darin nirgends vor: Diese Rollen sind allein
+        für die Seite. Der Kopf und der Fuß der Tabelle sind darin
+        durch das vertreten, was sie nicht sind, in
+        <code class="literal">"body": "body"</code>.</p>
+</section>
+<section id="hints-handbook-page" class="section">
+<h3 class="title"><span class="label">19.7.8. </span>Was die Seite zeigt</h3>
+<p class="para"><span id="hints-handbook-page-indexterm-1" class="indexterm"></span>Das aus diesem Dokumenttyp erzeugte Stylesheet hat für jedes
+        Element eine Regel, und zwar nach seiner Rolle, wenn die Hinweise
+        ihm eine geben:</p>
+<pre class="screen">
+made for the document type handbook: 23 elements by a role, 4 that hold text,
+    6 that hold elements, 0 that hold nothing; left over: 0
+its rules:
+  (element ul
+  (element ol
+  (element item (item))
+  (element terms
+  (element term (term))
+  (element def (definition))
+  (element (chapter title) (section-heading 0))
+  (element (section title) (section-heading (nested "section")))
+  (element title (caption))
+  (element caption (caption))
+  (element p
+  (element note (note))
+  (element warning (note))
+  (element fn (footnote))
+  (element grid (the-table))
+  (element col (empty-sosofo))
+  (element head (head-rows))
+  (element body (the-rows))
+  (element foot (foot-rows))
+  (element row (the-row))
+  (element cell (the-text-cell))
+  (element em
+  (element code
+  (element see (reference "to"))
+  (element front (title-page))
+  (element keywords
+  (element (front title) (page-title))
+  (element ix
+  (element subtitle (text-paragraph))
+  (element author (text-paragraph))
+  (element keyword (text-paragraph))
+  (element handbook (division))
+  (element chapter (division))
+  (element section (division))
+  (element table (process-children))
+  (element entry (process-children))</pre>
+<p class="para">Es setzt das Handbuch auf vier Seiten. Die ersten
+        beiden:</p>
+<pre class="screen">
+set with it: status 0, 4 pages
+page 1:
+  1   [Times-Roman 8.925; the stylesheet's]
+  The Archive1   [Helvetica-Bold 27.3, Helvetica 19.11; both]
+  How it is kept and how it is used   [Times-Roman 10.5; the document's]
+  The keepers   [Times-Roman 10.5; the document's]
+  1 Second edition.   [Times-Roman 8.925; both]
+page 2:
+  The Archive   [Times-Italic 8.925; the stylesheet's]
+  2   [Times-Roman 8.925; the stylesheet's]
+  Contents   [Helvetica-Bold 15.75; the stylesheet's]
+  1 Keeping ... 3   [Times-Bold 10.5, Times-Roman 10.5; the stylesheet's]
+  1.1 The shelves ... 3   [Times-Roman 10.5; the stylesheet's]
+  1.2 The words ... 3   [Times-Roman 10.5; the stylesheet's]
+  2 Finding ... 4   [Times-Bold 10.5, Times-Roman 10.5; the stylesheet's]
+  2.1 By name ... 4   [Times-Roman 10.5; the stylesheet's]
+  2.2 By day ... 4   [Times-Roman 10.5; the stylesheet's]</pre>
+<p class="para">Auf der Titelseite stehen die Zeilen in der Mitte, und der
+        Titel ist groß; was auf sie folgt, beginnt auf einer neuen Seite.
+        Die Fußnote, die im Titel aufgerufen wird, steht am Fuß der
+        Titelseite, ihre Nummer davor. Die Schlagwörter stehen auf keiner Seite. Die
+        zweite Seite ist das Inhaltsverzeichnis, das das Stylesheet für
+        ein Dokument mit genügend Abschnitten schreibt: eine Zeile für
+        jedes Kapitel und jeden Abschnitt mit seiner Nummer und seiner
+        Seite, und jede Zeile ist ein Link. In der Kopfzeile dieser
+        zweiten Seite steht der Titel des Handbuchs, ohne die
+        Fußnote.</p>
+<pre class="screen">
+page 3:
+  3   [Times-Roman 8.925; the stylesheet's]
+  1 Keeping   [Helvetica-Bold 19.95; both]
+  The archive is copied every night2, and 1.1 The shelves says where a text
+      lies.   [Times-Roman 10.5, Times-Roman 7.349; both]
+  Note   [Helvetica-Bold 8.925; the stylesheet's]
+  Nothing is ever taken away.   [Times-Roman 10.5; the document's]
+  Warning   [Helvetica-Bold 8.925; the stylesheet's]
+  Do not move a box that is open.   [Times-Roman 10.5; the document's]
+  About Sundays   [Helvetica-Bold 9.975; the document's]
+  The shelves are not counted then.   [Times-Roman 10.5; the document's]
+  1.1 The shelves   [Helvetica-Bold 15.75; both]
+  A shelf holds boxes, and What a shelf holds says how many.   [Times-Roman
+      10.5; both]
+  What a shelf holds   [Helvetica-Bold 9.975; the document's]
+  Shelf   [Times-Bold 10.5; the document's]
+  Boxes   [Times-Bold 10.5; the document's]
+  For   [Times-Bold 10.5; the document's]
+  North   [Times-Roman 10.5; the document's]
+  12   [Times-Roman 10.5; the document's]
+  texts   [Times-Roman 10.5; the document's]
+  South   [Times-Roman 10.5; the document's]
+  18   [Times-Roman 10.5; the document's]
+  pictures, which are copied last   [Times-Roman 10.5, Times-Italic 10.5; the
+      document's]
+  Both   [Times-Bold 10.5; the document's]
+  30   [Times-Bold 10.5; the document's]
+  1.2 The words   [Helvetica-Bold 15.75; both]
+  box   [Times-Bold 10.5; the document's]
+  What a text lies in.   [Times-Roman 10.5; the document's]
+  copy   [Times-Bold 10.5; the document's]
+  second   [Times-Bold 10.5; the document's]
+  What is made every night.   [Times-Roman 10.5; the document's]
+  2 On Sundays twice.   [Times-Roman 8.925; both]
+  The second copy leaves the house.   [Times-Roman 8.925; the document's]</pre>
+<p class="para">Das erste Kapitel beginnt auf einer eigenen Seite. Zeile für
+        Zeile:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Überschriften haben ihre Nummern; die Überschrift des
+            Kapitels ist eine Stufe größer als die eines
+            Abschnitts.</p>
+</li>
+<li class="listitem"><p class="para">Das Stichwort hinter <span class="quote">„archive“</span> ist
+            weggelassen. Die Fußnote ist eine kleine 2 in der Zeile und
+            zwei Absätze am Fuß der Seite, die Nummer vor dem
+            ersten.</p>
+</li>
+<li class="listitem"><p class="para">Die Verweise sagen, wie ihre Ziele heißen: bei einem
+            Abschnitt die Nummer und die Überschrift, bei der Tabelle
+            ihren Titel. Jeder ist ein Link.</p>
+</li>
+<li class="listitem"><p class="para">Eine Bemerkung, die ohne Titel beginnt, hat ein Wort über
+            sich, den Namen ihres Elements mit großem Anfangsbuchstaben:
+            <span class="quote">„Note“</span>, <span class="quote">„Warning“</span>. Die dritte hat
+            dort ihre Beschriftung.</p>
+</li>
+<li class="listitem"><p class="para">Die Tabelle steht unter ihrem Titel, die Tabellenzeilen
+            ihres Kopfs und ihres Fußes sind kräftig.</p>
+</li>
+<li class="listitem"><p class="para">Ein Begriff ist eine eigene kräftige Zeile, und was zu ihm
+            gesagt wird, steht eingezogen darunter.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Spalten der Tabelle sind so, wie das Dokument sie
+        beschreibt. Die erste ist 25 mm breit, und die beiden anderen
+        teilen sich den Rest der Textbreite im Verhältnis eins zu drei.
+        Die Zahlen stehen an der rechten Kante der zweiten Spalte und
+        <span class="quote">„For“</span> in der Mitte der dritten, weil diese Zelle es
+        selbst so sagt:</p>
+<pre class="screen">
+the cells of the head and of the first row, from the left edge of the paper:
+  Shelf: 25.7 to 33.7 mm
+  Boxes: 73.8 to 83 mm
+  For: 131.5 to 137.3 mm
+  North: 25.7 to 34.3 mm
+  12: 79.3 to 83 mm
+  texts: 84.5 to 91.5 mm</pre>
+<p class="para">Was das Stylesheet mit einem ganzen Dokument tut und mit
+        welchen Parametern sich jedes dieser Dinge schalten lässt, ist das
+        Thema von <a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2</a>.</p>
+</section>
+</section>
+<section id="hints-mistakes" class="section">
+<h2 class="title"><span class="label">19.8. </span>Fehler</h2>
+<p class="para"><span id="hints-mistakes-indexterm-1" class="indexterm"></span>Jeder Hinweis wird am Dokumenttyp geprüft. Ein Hinweis, der
+      etwas nennt, was nicht deklariert ist, oder etwas sagt, was das
+      Vokabular nicht hat, wird weggelassen und gemeldet; die anderen
+      bleiben. Werden diese Zeilen an die DTD des Memos angefügt,</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"A remark"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"danger"</span> <span class="a">tip</span>=<span class="s">"Harm is possible"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"heavy"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"An item in a paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="a">unquoted</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph, again"</span>?&#62;</code></pre>
+<p class="para">werden sechs Fehler gemeldet</p>
+<pre class="screen">
+&#60;?ed element="remark" tip="A remark"?&#62;: no element "remark" is declared
+&#60;?ed attlist="note" attr="type" value="danger" tip="Harm is possible"?&#62;: "danger" is no value "type" of "note" is declared to take
+&#60;?ed element="em" role="heavy"?&#62;: "heavy" is no role (bold, italic, underline, strike, sub, sup, code, link, break, footnote, reference, paragraph, heading, caption, list-ordered, list-unordered, list-item, list-terms, term, definition, quote, note, codeblock, table, table-head, table-foot, row, cell, column, image, figure, meta, title-page)
+&#60;?ed element="item" context="p" tip="An item in a paragraph"?&#62;: "p" does not take "item"
+&#60;?ed element="code" tip=unquoted?&#62;: not read from "tip=unquoted": name="value" is expected
+the list "ul" takes no element that is a list-item</pre>
+<p class="para">und zwei Warnungen</p>
+<pre class="screen">
+&#60;?ed element="p" tip="A paragraph, again"?&#62;: a second tip for "p"; the first stays
+"em" and "code" are both "italic": preferred="yes" says which; the first is taken</pre>
+<p class="para">Der letzte Fehler nennt keinen Hinweis: Er betrifft das, was die
+      Rollen voneinander brauchen. Eine Liste wurde genannt und kein
+      Listenpunkt für sie, also gibt es keinen Listenbefehl. Die
+      Anwendung zählt Fehler und Warnungen in der Zeile unter ihrer
+      Leiste und schreibt sie in die Konsole des Browsers.</p>
+<p class="para">Die Rollen des Handbuchs werden auf dieselbe Weise am
+      Dokumenttyp geprüft, und ebenso das, was über eine Tabelle, eine
+      Spalte und eine Zelle gesagt wird. Werden mit dem Dokumenttyp
+      des Handbuchs anstelle seiner eigenen Hinweise diese Zeilen
+      gelesen,</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span> <span class="a">columns</span>=<span class="s">"cols"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">columns</span>=<span class="s">"columns"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">around</span>=<span class="s">"chapter"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">name</span>=<span class="s">"id"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"cell"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">width</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"reference"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"table"</span> <span class="a">role</span>=<span class="s">"caption"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"see"</span> <span class="a">role</span>=<span class="s">"footnote"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"head"</span> <span class="a">role</span>=<span class="s">"table-head"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"terms"</span> <span class="a">role</span>=<span class="s">"list-terms"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"def"</span> <span class="a">role</span>=<span class="s">"definition"</span>?&#62;</code></pre>
+<p class="para">lautet die Antwort</p>
+<pre class="screen">
+&#60;?ed element="p" role="paragraph" columns="cols"?&#62;: columns= is said of a
+    table
+&#60;?ed element="row" role="row" align="align"?&#62;: align= is said of a column or a
+    cell
+&#60;?ed element="grid" role="table" columns="columns"?&#62;: "grid" has no attribute
+    "columns"
+&#60;?ed element="grid" role="table" around="chapter"?&#62;: "chapter" does not take
+    "grid"
+&#60;?ed element="col" role="column" name="id"?&#62;: "col" has no attribute "id"
+&#60;?ed element="cell" role="column" width="align"?&#62;: a column is an element that
+    holds nothing (EMPTY), told by its name: what it says is in its attributes
+&#60;?ed element="col" role="reference"?&#62;: a reference is an element that holds
+    nothing (EMPTY) and has an attribute that refers to another element
+    (IDREF), told by its name
+&#60;?ed element="table" role="caption"?&#62;: a caption is an element that holds text
+&#60;?ed element="see" role="footnote"?&#62;: "see" holds nothing (EMPTY), and a
+    footnote holds text or elements
+the table-head "head" takes no element that is a row
+the list of terms "terms" takes no element that is a term, nor one that holds
+    one</pre>
+<p class="para">Die ersten beiden sagen von einer Rolle etwas, das nicht zu ihr
+      gehört. Die nächsten drei nennen ein Attribut, das das Element
+      nicht hat, oder ein Element, in dem die Tabelle nicht zugelassen
+      ist. Dann werden vier Rollen an Elemente vergeben, die für sie nicht
+      infrage kommen: Eine Spalte und ein Verweis enthalten nichts, eine
+      Beschriftung enthält Text, eine Fußnote enthält etwas. Die letzten beiden Zeilen
+      betreffen wieder das, was die Rollen voneinander brauchen: Der Kopf
+      einer Tabelle braucht eine Tabellenzeile, die mit der zweiten Zeile
+      verloren ging, und eine Liste von Begriffen braucht einen Begriff.
+      Deshalb erzeugt die Definition, die für sich genommen richtig ist,
+      nichts, und die Liste wird als übrig gemeldet:</p>
+<pre class="screen">
+list-terms: "terms" -- no element of it holds a term and its definition (the
+    editor's list of terms has an entry around the two)</pre>
+</section>
+<section id="hints-file" class="section">
+<h2 class="title"><span class="label">19.9. </span>Eine Datei mit Hinweisen</h2>
+<p class="para"><span id="hints-file-indexterm-1" class="indexterm"></span>Hinweise müssen nicht in die DTD geschrieben werden. Eine
+      Datei, die Verarbeitungsanweisungen enthält und sonst nichts, kann
+      als Parameterentität hereingeholt werden, mit einer Zeile am Ende
+      der DTD:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ENTITY</span> % ed SYSTEM <span class="s">"memo.ed"</span>&#62; <span class="e">%ed;</span></code></pre>
+<p class="para">So bleibt eine DTD, die Sie nicht selbst pflegen, bis auf diese
+      Zeile unangetastet, und die Hinweise lassen sich als Datei
+      übersetzen oder ersetzen. Die Hinweise des Memos wurden für dieses
+      Kapitel auf diese Weise gelesen.</p>
+<p class="para">Hinweise dürfen auch in der internen Teilmenge der
+      Dokumenttypdeklaration eines einzelnen Dokuments stehen. Sie werden
+      wie die anderen mit dem Dokumenttyp gelesen und gelten für dieses
+      Dokument:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> memo SYSTEM <span class="s">"memo.dtd"</span> [
+  <span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph, said in the subset"</span>?&#62;
+]&#62;</code></pre>
+<p class="para">Eine Verarbeitungsanweisung <code class="literal">ed</code> im Text eines
+      Dokuments ist dagegen kein Hinweis.</p>
+<p class="para">In einem Fall legt die Anwendung von sich aus eine Datei mit
+      Hinweisen <em class="emphasis">unter</em> einen Dokumenttyp: bei
+      DocBook, wenn der Dokumenttyp nichts sagt (<a class="xref" href="hints-reference.html#hr-under">Abschnitt B.7</a>).</p>
+</section>
+<section id="hints-icons" class="section">
+<h2 class="title"><span class="label">19.10. </span>Symbole</h2>
+<p class="para"><span id="hints-icons-indexterm-1" class="indexterm"></span>Jede Rolle hat ein Symbol; <a class="xref" href="hints-reference.html#hr-roles">Abschnitt B.5</a> führt sie auf. In der Leiste der Anwendung
+      erscheinen die Symbole auf den Auszeichnungen, die Rollen sind, und
+      auf den Schaltflächen der Listen. Ein Hinweis kann mit
+      <code class="code">icon</code> das Symbol einer anderen Rolle verlangen, wenn ein
+      Dokumenttyp ein Element für etwas verwendet, was das Bild seiner
+      Rolle nicht nahelegt:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">icon</span>=<span class="s">"codeblock"</span>?&#62;</code></pre>
+</section>
+<section id="hints-beyond" class="section">
+<h2 class="title"><span class="label">19.11. </span>Was Hinweise nicht sagen</h2>
+<p class="para"><span id="hints-beyond-indexterm-1" class="indexterm"></span>Mit den Hinweisen ist für das Memo noch nicht alles getan. Seine
+      siebzehn Zeilen sagen nicht, dass ein <code class="code">see</code> ein Verweis
+      ist, dessen <code class="code">to</code> aus den IDs des Dokuments gewählt wird;
+      eine weitere Zeile mit der Rolle <code class="literal">reference</code> würde
+      es sagen, wie im Handbuch. Und kein Hinweis kann sagen, dass die
+      Rechtschreibung von Wörtern in <code class="code">code</code> nicht geprüft
+      werden soll, dass <kbd class="keycap">Eingabe</kbd> im <code class="code">subject</code>
+      den ersten Absatz beginnen soll oder dass der Betreff nicht geändert
+      werden darf. Dafür sind die Griffe da.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 18. Was der Editor wissen muss</span></a><a rel="next" class="next" href="handles.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 20. Griffe</span></a></nav>
+</footer>
+</body>
+</html>

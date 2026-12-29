@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 15. Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="dev-panels.html" title="Kapitel 14. Die Bedienfelder">
+<link rel="next" href="dev-index.html" title="Kapitel 16. Das Stichwortverzeichnis eines Buches">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-hints.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 15. Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-panels.html" title="Kapitel 14. Die Bedienfelder"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-index.html" title="Kapitel 16. Das Stichwortverzeichnis eines Buches"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-hints.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-hints" class="chapter">
+<h1 class="title"><span class="label">Kapitel 15. </span>Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Datensatz</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>Was aus einer Rolle gemacht wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>Wie das Stylesheet erzeugt wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>Was gelten muss: die Hinweise</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-after-parse"><span class="label">15.4.1. </span>Die Hinweise sind erst nach dem Parsen bekannt, und ein Editor übernimmt seine Griffe, wenn er erzeugt wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-under-hand"><span class="label">15.4.2. </span>Aus Hinweisen erzeugte Griffe liegen unter den von Hand geschriebenen</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-new"><span class="label">15.4.3. </span>Eine neue Rolle oder ein neues Pseudoattribut wird an jeder Stelle nachgetragen, die sie aufzählt</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-lenient"><span class="label">15.4.4. </span>Untergelegte Hinweise werden nachsichtig gelesen, und eine Rolle behält, was sie behalten kann</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-json-whole"><span class="label">15.4.5. </span>Die Griffe von DocBook bleiben vollständig, obwohl seine Hinweise vieles davon noch einmal sagen</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-atomic"><span class="label">15.4.6. </span>Was die Hinweise ein Ganzes nennen, wird ergänzt, nicht ersetzt</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-unless-shown"><span class="label">15.4.7. </span>Ein Name, der ein Ganzes ist, solange er nicht gezeigt wird, steht in beiden Listen</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-role-name"><span class="label">15.4.8. </span>Eine Rolle in der Zeile ist eine Auszeichnung unter dem eigenen Namen der Rolle</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-hold"><span class="label">15.5. </span>Was gelten muss: das erzeugte Stylesheet</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-places"><span class="label">15.5.1. </span>Jedes Element hat eine Regel, und jedes Element, das Text aufnimmt, hat eine Stelle</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-needed"><span class="label">15.5.2. </span>Was keine Regel braucht, wird anhand der Wörter der Stücke weggelassen</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-names"><span class="label">15.5.3. </span>Keine Prozedur heißt wie eine Flow-Objekt-Klasse</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-capital"><span class="label">15.5.4. </span>Der erzeugte Text verwendet nichts, was eine Sprache braucht</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-ascii"><span class="label">15.5.5. </span>Der Text ist ASCII und enthält kein Markup</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-role"><span class="label">15.5.6. </span>Eine neue Rolle hat eine Form, eine Stelle unter den Blöcken und eine Verwendung im Test</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-string"><span class="label">15.5.7. </span>Ein Text, der noch einmal gezeigt wird, ist eine Zeichenkette</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-three"><span class="label">15.5.8. </span>Für drei Dinge gilt eine Regel, die sich nicht ableiten lässt</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-division"><span class="label">15.5.9. </span>Was Seiten erzeugt, ist ein Gliederungselement, und eine Seitenfolge steht nie in einer anderen</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-page"><span class="label">15.5.10. </span>Eine Gruppe, die eine Seite beginnt, beginnt eine, auch wenn nichts in ihr steht</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-meta"><span class="label">15.5.11. </span>Was weggelassen wird, hat keine Stelle, und der Test muss fragen, während es gezeigt wird</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-head"><span class="label">15.5.12. </span>Ein behaltenes Stylesheet wird an den Worten an seinem Kopf erkannt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-tests"><span class="label">15.6. </span>Die Tests, die die beiden Module sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-hints-indexterm-1" class="indexterm"></span>Ein Dokumenttyp deklariert, was seine Elemente enthalten dürfen.
+    Wofür sie da sind, sagt er nicht: dass <code class="tag">b</code> das ist, was
+    eine Hand fett nennt, dass <code class="tag">li</code> der Listenpunkt von
+    <code class="tag">ul</code> ist, dass <code class="tag">note</code> eine abgesetzte Bemerkung
+    ist. Das sagen die Hinweise, in Verarbeitungsanweisungen des
+    Dokumenttyps (<a class="xref" href="hints.html">Kapitel 19, „Hinweise: Tipps, Rollen und Symbole“ im Buch <cite>Benutzerhandbuch</cite></a> führt sie ein, <a class="xref" href="hints-reference.html">Anhang B, „Die Hinweise: eine Referenz“ im Buch <cite>Benutzerhandbuch</cite></a> ist ihre Referenz). Zwei Module lesen
+    sie. <code class="filename">web<span class="nb">/h</span>ints.mjs</code> prüft sie am Dokumenttyp
+    und macht aus ihnen, was der Editor und die Bedienfelder schon
+    entgegennehmen: Griffe, Tipps und über
+    <code class="filename">web<span class="nb">/i</span>cons.mjs</code> Symbole.
+    <code class="filename">web<span class="nb">/p</span>lain.mjs</code> macht aus denselben Tatsachen
+    den Text eines Stylesheets, für einen Dokumenttyp, der keines hat
+    (<a class="xref" href="setup.html#setup-plain">Abschnitt 18.2, „Am Anfang kein Stylesheet“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="stylesheet.html#stylesheet-kept">Abschnitt 21.1, „Mit dem erzeugten beginnen“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para">Keines der beiden Module kennt eine Seite, einen Editor oder
+    eine Satzmaschine. Beide sind Funktionen dessen, was ein Kern über
+    den Dokumenttyp sagt, den er geöffnet hat, und beide laufen
+    unverändert unter node.</p>
+<section id="dev-hints-read" class="section">
+<h2 class="title"><span class="label">15.1. </span>Von einer Verarbeitungsanweisung zu einem Datensatz</h2>
+<p class="para"><span id="dev-hints-read-indexterm-1" class="indexterm"></span>Der Parser reicht die Verarbeitungsanweisungen des Dokumenttyps
+      mit ihm weiter. <code class="methodname">Core.hints</code> liefert jene,
+      deren Ziel <code class="literal">ed</code> ist oder mit
+      <code class="literal">ed-</code> beginnt, jede so, wie sie geschrieben
+      wurde. Zwei weitere Aufrufe sagen, woran die Hinweise geprüft
+      werden: <code class="methodname">Core.elements_<wbr>declared</code> (jedes
+      Element mit seinem <code class="literal">content</code>, der
+      <code class="literal">mixed</code>, <code class="literal">text</code>,
+      <code class="literal">elements</code>, <code class="literal">empty</code> oder
+      <code class="literal">any</code> ist, und den Namen, die sein Inhaltsmodell
+      enthält, <code class="literal">holds</code>) und
+      <code class="methodname">Core.declared_<wbr>named</code> (die Attribute, die
+      für ein Element mit einem bestimmten Namen deklariert sind, mit
+      ihren Token, ob eines erforderlich ist und ob sein Wert auf eine
+      ID verweist).</p>
+<p class="para">Von dort führen drei Funktionen weiter, jede für sich
+      verwendbar:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">parse_hint</code></dt>
+<dd class="listitem"><p class="para">Aus einer Anweisung ohne ihre Begrenzer wird
+            <code class="literal">{ target, given, rest, wrong }</code>:
+            <code class="literal">given</code> sind die Pseudoattribute nach
+            ihrem Namen, <code class="literal">wrong</code> sagt, warum sie nicht
+            gelesen werden konnte. Ein Name, der nicht in
+            <code class="constant">NAMES</code> steht, wird hier abgelehnt, und
+            ebenso einer, der zweimal vorkommt. In einem Wert wird
+            keine Referenz aufgelöst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">read_hints</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-hints-read-indexterm-2" class="indexterm"></span>Alle Hinweise, am Dokumenttyp geprüft. Die Antwort ist
+            <code class="literal">{ version, elements, attributes, roles, errors,
+            warnings, passed }</code>: die Tipps nach Element (und
+            nach Element in einem Kontext) und nach Attribut (und nach
+            Wert), und die Rollen als Liste von Datensätzen. Ein
+            Hinweis mit einem Fehler wird weggelassen und in
+            <code class="literal">errors</code> gemeldet, jeder in einer Zeile,
+            in der die Anweisung, wie sie geschrieben wurde, vor dem
+            Grund steht (<a class="xref" href="hints-reference.html#hr-checks">Abschnitt B.6, „Prüfungen“ im Buch <cite>Benutzerhandbuch</cite></a> führt sie für
+            einen Autor auf).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">handles_of</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-hints-read-indexterm-3" class="indexterm"></span>Aus den Rollen werden die Optionen eines
+            <code class="classname">Editor</code>: <code class="literal">{ handles, left
+            }</code>, wobei <code class="literal">left</code> die Rollen
+            nennt, aus denen nichts gemacht wird, jede in einer Zeile
+            mit dem Grund.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Rolle ist ein Datensatz, und alles hinter
+      <code class="function">read_hints</code> arbeitet mit solchen
+      Datensätzen:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ role, element, attribute, values, context, level, src,
+  columns, around, width, name, align, icon, preferred, tip }</code></pre>
+<p class="para"><code class="literal">attribute</code> ist null bei einer Rolle, die
+      allein am Namen des Elements festgemacht ist; ist sie an einem
+      Attribut festgemacht, werden die Hinweise zu einem Element, einem
+      Attribut und einem Kontext zu einem Datensatz zusammengelegt,
+      dessen <code class="literal">values</code> wachsen. Alles andere im Modul
+      stellt einem solchen Datensatz drei Fragen und baut durchweg auf
+      ihnen auf: ob die Rolle allein am Namen festgemacht ist
+      (<code class="code">attribute === null</code>), ob sie überall gilt
+      (<code class="code">context === null</code>) und welcher von mehreren
+      gemeint ist (die lokale Funktion <code class="function">chosen</code>: der
+      bevorzugte, sonst der zuerst genannte).</p>
+<p class="para">Sind die Hinweise einzeln gelesen, sieht
+      <code class="function">read_hints</code> nach, was die Rollen voneinander
+      brauchen (eine Liste lässt ein Element zu, das ein Listenpunkt
+      ist, von einer Tabelle aus ist eine Tabellenzeile zu erreichen,
+      eine Tabellenzeile lässt eine Zelle zu, ein Kopf oder ein Fuß
+      lässt eine Tabellenzeile zu, von einer Liste von Begriffen aus
+      ist ein Begriff zu erreichen), und warnt, wenn zwei Elemente in
+      einem Kontext dieselbe Rolle sind und keines bevorzugt ist. Die
+      Rollen, von denen ein Dokumenttyp naturgemäß mehrere hat
+      (Listenpunkte, Überschriften, Zellen, Bemerkungen und
+      dergleichen), sind durch eine Liste im Code von dieser Warnung
+      ausgenommen.</p>
+<p class="para"><code class="function">hints_of</code> fügt das alles für eine Seite
+      zusammen: Die Funktion fragt den Kern nach den Zeilen, nach den
+      Elementen und nach den Attributen genau der Elemente, die ein
+      Hinweis nennt (ein Dokumenttyp mit vierhundert Elementen wird
+      nicht vierhundertmal gefragt), liest, erzeugt die Griffe und
+      liefert die Hinweise mit <code class="literal">handles</code>,
+      <code class="literal">left</code> und <code class="literal">own</code>.
+      <code class="function">tips_of</code> erzeugt die drei
+      Nachschlagefunktionen, die eine Leiste und eine Karte
+      entgegennehmen, <code class="function">lines_of</code> liest die
+      Anweisungen aus einem Text, der kein Dokumenttyp ist (einer Datei
+      mit Hinweisen, <a class="xref" href="hints-reference.html#hr-under">Abschnitt B.7, „Einem Dokumenttyp untergelegte Hinweise“ im Buch <cite>Benutzerhandbuch</cite></a>), und
+      <code class="function">catalogue_of</code> schreibt alles als ein Objekt
+      nieder, für alle, die den Dokumenttyp als JSON haben
+      wollen.</p>
+</section>
+<section id="dev-hints-handles" class="section">
+<h2 class="title"><span class="label">15.2. </span>Was aus einer Rolle gemacht wird</h2>
+<p class="para"><span id="dev-hints-handles-indexterm-1" class="indexterm"></span><code class="function">handles_of</code> übersetzt zwischen zwei
+      Vokabularen, die zu verschiedenen Zeiten entstanden sind: Die
+      Griffe sind das, wofür die Befehle des Editors geschrieben wurden
+      (<a class="xref" href="handles.html">Kapitel 20, „Griffe“ im Buch <cite>Benutzerhandbuch</cite></a>), die Rollen das, was ein Dokumenttyp
+      sagen kann. Verlangt der Befehl des Editors mehr, als eine
+      Rolle sagt, schlägt die Funktion es in den Deklarationen
+      nach.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 73%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Rolle</th>
+<th class="entry" scope="col">Was aus ihr gemacht wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Rolle in der Zeile, die eine Auszeichnung ist</td>
+<td class="entry"><code class="literal">marks</code> unter dem eigenen Namen der Rolle: das Element, oder das Element mit dem Attribut und dessen Werten. Bei <code class="literal">link</code> auch <code class="literal">asked</code>: die Attribute, die für das Element als erforderlich deklariert sind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code>, <code class="literal">reference</code></td>
+<td class="entry"><code class="literal">line_break</code>; <code class="literal">references</code> mit dem Attribut, das als verweisend deklariert ist, und jedes Element, das ein Verweis ist, in <code class="literal">atomic</code>. <code class="literal">footnote</code> erzeugt keinen Griff: Die Fußnote kommt aus dem Katalog herein. Diese drei stehen in der Konstante <code class="constant">NO_MARKS</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>, <code class="literal">codeblock</code></td>
+<td class="entry"><code class="literal">paragraph</code> (einer, an seinem Namen festgemacht); <code class="literal">verbatim</code> (alle).</td>
+</tr>
+<tr class="row"><td class="entry">die beiden Listen, <code class="literal">list<span class="nb">-i</span>tem</code></td>
+<td class="entry"><code class="literal">lists</code> unter den Griffen, die <code class="constant">LISTS</code> nennt, „bullets“ und „numbers“: die Liste, der Listenpunkt, den die Liste zulässt (einer, der für diese Liste genannt ist, vor einem, der überall gilt), und <code class="literal">holds</code>, wenn der Listenpunkt nur Elemente enthält.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-t</span>erms</code>, <code class="literal">term</code>, <code class="literal">definition</code></td>
+<td class="entry"><code class="literal">entries</code>, wenn ein Element der Liste einen Begriff und eine Definition enthält; sonst bleibt die Rolle übrig.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code> und ihre Teile</td>
+<td class="entry"><code class="literal">table</code>: die Tabellenzeilen sind die Kinder der Tabelle oder die eines Elements dazwischen, das weder Kopf noch Fuß ist (<code class="literal">body</code>); <code class="literal">around</code>, <code class="literal">columns</code>, <code class="literal">column</code>, <code class="literal">column_name</code>, soweit sie genannt sind; <code class="literal">paragraphs</code>, wenn eine Zelle den Absatz zulässt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code></td>
+<td class="entry">Mit einem Kontext: <code class="literal">sections</code> (ein Titel, die Kontexte als Ebenen, nach der Nummer oder als Leiter nach der Tiefe) und <code class="literal">enter</code>. Jede Überschrift: <code class="literal">roles</code>, für alle, die einem Benutzer die Seite vorlesen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code>, <code class="literal">term</code></td>
+<td class="entry"><code class="literal">blocks</code>: ein Absatz, gleichgültig, was die Seiten sagen; eine Beschriftung auch in <code class="literal">enter</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code></td>
+<td class="entry">Wenn das Element in gemischtem Inhalt stehen darf: <code class="literal">atomic</code> und <code class="literal">unless_<wbr>shown</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code>, <code class="literal">image</code>, <code class="literal">figure</code></td>
+<td class="entry">Nichts: gelesen, geprüft, in <code class="literal">roles</code> aufbewahrt und in <code class="literal">left</code> gemeldet. Das erzeugte Stylesheet verwendet sie.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-hints-plain" class="section">
+<h2 class="title"><span class="label">15.3. </span>Wie das Stylesheet erzeugt wird</h2>
+<p class="para"><span id="dev-hints-plain-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-indexterm-2" class="indexterm"></span><code class="function">plain_<wbr>sheet</code> nimmt die Elemente, ihre
+      Attribute, die Hinweise und den Namen des Dokumentelements
+      entgegen und liefert <code class="literal">{ text, left, made }</code>:
+      eine Datei in DSSSL; das, woraus nichts gemacht wurde; und die
+      Angabe, wie viele Elemente nach einer Rolle, als Text, als
+      Elemente und als nichts gesetzt wurden.
+      <code class="function">plain_of</code> fragt einen Kern nach den vier
+      Argumenten und ruft damit die erste auf. Wie das Ergebnis
+      aussieht und was ein Autor damit tut, steht in <a class="xref" href="stylesheet.html#stylesheet-kept">Abschnitt 21.1, „Mit dem erzeugten beginnen“ im Buch <cite>Benutzerhandbuch</cite></a> und <a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2, „Was es aus einem ganzen Dokument macht“ im Buch <cite>Benutzerhandbuch</cite></a>; hier steht, wie es zustande kommt.
+      Die erste der beiden Funktionen arbeitet in vier Stufen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Elemente werden danach sortiert, was sie nach dem Dokumenttyp sein dürfen</dt>
+<dd class="listitem"><p class="para">Über die Inhaltsmodelle werden mehrere Fixpunkte
+            berechnet, jeder in einer Schleife, die läuft, bis nichts
+            mehr hinzukommt. Was eine Tabelle ist: die Elemente mit den
+            Rollen, und <code class="code">parts</code>, das, was zwischen einer Tabelle und
+            ihren Tabellenzeilen stehen darf. Wo ein Element stehen
+            kann: <code class="code">in_line</code> und <code class="code">among</code> wachsen
+            von den Behältern jedes Elements aus, und
+            <code class="code">stands(name)</code> antwortet
+            <code class="literal">'line'</code>, <code class="literal">'block'</code> oder
+            <code class="literal">'both'</code>. Was das Dokument als Ganzes ist:
+            <code class="code">sectioned</code> (die Kontexte von Überschriften),
+            <code class="code">above</code> (was solche enthält, in beliebiger
+            Tiefe), <code class="code">numbered</code>, <code class="code">divisions</code> und
+            <code class="code">chapters</code> (<a class="xref" href="dev-hints.html#dev-hints-plain-division">Abschnitt 15.5.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Jedes Element bekommt seine Regeln</dt>
+<dd class="listitem"><p class="para"><code class="code">rule(name, context)</code> wird für jedes Element
+            einmal ohne Kontext aufgerufen. Ein weiterer Aufruf folgt
+            für jeden Kontext, den eine seiner Rollen nennt, für jeden
+            Behälter, in dem eine Überschrift die Überschrift dessen
+            ist, was Abschnitte enthält, und für einen Titel auf der
+            Titelseite. Die Funktion fragt <code class="code">form(name, role,
+            context, said)</code>, was das Element ist: nach einer
+            Rolle oder, wenn die Rolle null ist, nach seinem Inhalt.
+            Sie bekommt <code class="literal">{ section, lines, word }</code>:
+            den Teil der Datei, in den die Regel kommt, den Rumpf der
+            Regel und das Wort, mit dem ein Kommentar das Element
+            benennt. Rollen, die am Wert eines Attributs festgemacht
+            sind, werden die Zweige eines <code class="literal">cond</code>, und
+            was das Element ohne eine dieser Rollen ist, wird der
+            letzte Zweig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was die Regeln gemeinsam haben, steht in Stücken</dt>
+<dd class="listitem"><p class="para">Der Rumpf der Datei ist eine Liste von Stücken in der
+            Reihenfolge, in der sie stehen werden: <code class="code">head</code>
+            (eine Überschrift in einem Kommentar),
+            <code class="code">define(defines, ...lines)</code> (ein Stück DSSSL mit
+            den Namen, die es definiert), <code class="code">define_<wbr>under</code>
+            (dasselbe ohne eine Leerzeile davor),
+            <code class="code">put(section)</code> und <code class="code">put_by</code> (die
+            Regeln eines Teils). Ein Stück, das keine Namen hat, steht
+            immer da: die Seite, die Wurzelregel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was nichts braucht, wird weggelassen</dt>
+<dd class="listitem"><p class="para">Die Wörter aller Regeln werden gesammelt, dann wird
+            jedes Stück, das eines von ihnen definiert, mit seinen
+            eigenen Wörtern übernommen, bis nichts mehr übernommen wird
+            (<a class="xref" href="dev-hints.html#dev-hints-plain-needed">Abschnitt 15.5.2</a>). Eine
+            Überschrift in einem Kommentar wird nur geschrieben, wenn
+            etwas unter ihr steht. So bekommt ein Dokumenttyp ohne
+            Liste eine Datei ohne eine Zeile über Listen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Für das Memo des Benutzerhandbuchs, dem seine Hinweise
+      untergelegt sind, folgen hier die Regeln, die eine Zeile lang
+      sind. Ein paar Zeilen node, die <code class="function">plain_of</code>
+      aufrufen, gaben sie so aus, als dieser Text geschrieben
+      wurde:</p>
+<pre class="screen">
+(element item (item))
+(element subject (heading 1))
+(element (section title) (section-heading (+ 1 (nested "section"))))
+(element title (caption))
+(element memo (division))
+(element section (division))
+(element note (process-children))
+(element see (reference "to"))</pre>
+<p class="para">Acht der dreizehn Elemente des Memos werden nach einer Rolle
+      gesetzt, eines als Text, drei als Elemente und eines als nichts;
+      die Datei hat etwa sechshundert Zeilen, fast alle davon die
+      Prozeduren, die diese Regeln aufrufen.</p>
+<p class="para"><code class="function">unruled</code> geht den umgekehrten Weg: Die
+      Funktion bekommt den Text eines Stylesheets (jede seiner Dateien)
+      und die Namen, die ein Dokumenttyp deklariert, und sagt, welche
+      keine Regel haben. Sie liest kein DSSSL; sie nimmt Kommentare und
+      Zeichenketten heraus, sucht nach <code class="literal">(element
+      name</code> und <code class="literal">(element (... name)</code> in
+      jedem beliebigen Modus und antwortet null, wenn eine Regel
+      <code class="literal">default</code> außerhalb jedes Modus steht, denn dann
+      fehlt nichts.</p>
+</section>
+<section id="dev-hints-hold" class="section">
+<h2 class="title"><span class="label">15.4. </span>Was gelten muss: die Hinweise</h2>
+<section id="dev-hints-after-parse" class="section">
+<h3 class="title"><span class="label">15.4.1. </span>Die Hinweise sind erst nach dem Parsen bekannt, und ein Editor übernimmt seine Griffe, wenn er erzeugt wird</h3>
+<p class="para"><span id="dev-hints-after-parse-indexterm-1" class="indexterm"></span>Die Hinweise sind Teil des Dokumenttyps, ein Kern hat sie
+        also, sobald er ein Dokument geöffnet hat. Die Griffe, die aus
+        ihnen entstehen, sind Optionen des Konstruktors eines
+        <code class="classname">Editor</code>, und dieser Konstruktor öffnet
+        nichts. Eine Seite, die beides will, öffnet das Dokument
+        deshalb zweimal. Zuerst öffnet sie es im Kern allein, um
+        <code class="function">hints_of</code> zu fragen. Dann erzeugt sie
+        ihren Editor mit dem, was dabei herauskam, und dessen
+        <code class="methodname">Editor.open</code> öffnet das Dokument noch
+        einmal.</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> opened = <span class="k">await</span> core.open(name, { declaration });
+<span class="k">const</span> hints = opened.status === <span class="n">0</span> ? <span class="k">await</span> hints_of(core, { under }) : <span class="n">null</span>;
+<span class="k">const</span> handles = { ...hints?.handles, ...by_hand };
+<span class="k">const</span> editor = <span class="k">new</span> Editor({ core, engine, prolog, stylesheet, ...handles });
+<span class="k">await</span> editor.open(name);</code></pre>
+<p class="para">Die naheliegende Reihenfolge (den Editor erzeugen, öffnen,
+        dann nach den Hinweisen fragen) ergibt einen Editor, der keinen
+        von ihnen hat, und nichts meldet das: Die Leiste hat keine
+        Schaltfläche, und die Eingabetaste tut in einer Überschrift, was
+        sie ohne <code class="literal">enter</code> tut. Ein Editor hat die
+        Griffe des Augenblicks, in dem er erzeugt wurde; ändert sich
+        ein Dokumenttyp unter einem geöffneten Dokument, liest die
+        Anwendung das Dokument neu und erzeugt das Stylesheet neu, aber
+        ihr Editor behält die Griffe, mit denen er begonnen hat (<a class="xref" href="dev-app-page.html">Kapitel 19</a>).</p>
+</section>
+<section id="dev-hints-under-hand" class="section">
+<h3 class="title"><span class="label">15.4.2. </span>Aus Hinweisen erzeugte Griffe liegen unter den von Hand geschriebenen</h3>
+<p class="para"><span id="dev-hints-under-hand-indexterm-1" class="indexterm"></span>Hat eine Seite Griffe aus zwei Quellen, gewinnt Eintrag für
+        Eintrag das, was von Hand geschrieben wurde. Bei den Griffen,
+        die Namen etwas zuordnen (<code class="literal">marks</code>,
+        <code class="literal">lists</code>, <code class="literal">roles</code>,
+        <code class="literal">asked</code>, <code class="literal">enter</code>), gilt das
+        Name für Name, sodass die beiden Griffe zusammengelegt werden
+        und nicht der eine an die Stelle des anderen tritt. Die
+        Anwendung macht es so (<a class="xref" href="dev-app-page.html">Kapitel 19</a>), und
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> erzeugt seinen Editor
+        für DocBook auf dieselbe Weise; <a class="xref" href="hints-reference.html#hr-handles">Abschnitt B.8, „Hinweise und Griffe zusammen“ im Buch <cite>Benutzerhandbuch</cite></a>
+        sagt es einem Autor.</p>
+<p class="para">Eine Griffdatei ist die genauere der beiden Quellen: Sie
+        kann nennen, was keine Rolle sagt (<code class="literal">inline</code>,
+        <code class="literal">spelling</code>, ein Attribut mit Schritten),
+        und sie wurde von jemandem geschrieben, der sie
+        ausprobiert hat. Hinweise, die an ihre Stelle träten, würden
+        einen Editor ändern, der funktioniert hat.</p>
+</section>
+<section id="dev-hints-new" class="section">
+<h3 class="title"><span class="label">15.4.3. </span>Eine neue Rolle oder ein neues Pseudoattribut wird an jeder Stelle nachgetragen, die sie aufzählt</h3>
+<p class="para"><span id="dev-hints-new-indexterm-1" class="indexterm"></span>Das Vokabular ist klein und steht mit Absicht an mehreren
+        Stellen: Jede Stelle tut etwas anderes damit. Für ein neues
+        Pseudoattribut oder eine neue Rolle ist diese Liste
+        durchzugehen:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/h</span>ints.mjs</code>:
+            <code class="constant">NAMES</code> für ein Pseudoattribut (und
+            <code class="constant">OF_ROLES</code>, wenn es nur von einigen
+            Rollen gesagt wird), <code class="constant">ROLES</code> für eine
+            Rolle, an der Stelle ihrer Liste, an der eine Leiste sie
+            zeigen soll. Ihre Prüfungen in
+            <code class="function">read_hints</code>: von welcher Art von
+            Element sie gesagt werden darf, ob sie an einem Attribut
+            festgemacht werden darf, was sie von anderen Rollen braucht
+            und ob es ein Fehler ist, wenn ein Kontext mehrere von ihr
+            hat. Dann entweder ein Griff in
+            <code class="function">handles_of</code> oder eine Zeile in
+            <code class="literal">left</code>: Wird eine Rolle gelesen und nichts
+            über sie gemeldet, glaubt ein Autor, dass sie
+            funktioniert.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/i</span>cons.mjs</code>: ein Bild in
+            <code class="constant">ICONS</code> unter dem Namen der Rolle.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/p</span>lain.mjs</code>: ihre Form in
+            <code class="code">form()</code>, und das Übrige aus <a class="xref" href="dev-hints.html#dev-hints-plain-role">Abschnitt 15.5.6</a>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>: die beiden
+            Zahlen von Rollen, die der Test sichert (elf in der Zeile,
+            zweiundzwanzig für Absätze und das, was um sie herum liegt),
+            ein Fall für jede neue Prüfung unter seinen Fehlern, und
+            was aus den Griffen wird.</p>
+</li>
+<li class="listitem"><p class="para">Das Benutzerhandbuch. Die Meldung für einen Namen, der
+            keine Rolle ist, zählt jede Rolle auf, und das Buch druckt
+            sie zweimal als Ausgabe eines Beispiels: in
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>hints/<wbr>expected/<wbr>mistakes.out</code>
+            und
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>25-<wbr>hints-<wbr>reference/<wbr>expected/<wbr>reference.out</code>.
+            Beide ändern sich mit <code class="constant">ROLES</code> und werden
+            mit <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> neu
+            aufgezeichnet (<a class="xref" href="dev-books.html">Kapitel 25</a>), und die
+            Referenz der Rollen (<a class="xref" href="hints-reference.html#hr-roles">Abschnitt B.5, „Rollen“ im Buch <cite>Benutzerhandbuch</cite></a>) bekommt
+            ihren Eintrag.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code>, wenn
+            DocBook ein Element dafür hat (<a class="xref" href="dev-dtd.html">Kapitel 20</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Version des Vokabulars ist die Konstante
+        <code class="constant">VERSION</code>, 1. Ein Leser, der auf einen Namen
+        trifft, den er nicht kennt, lehnt diesen einen Hinweis ab und
+        behält die übrigen, und einer, der auf eine andere Version
+        trifft, meldet das als Fehler und liest die Hinweise trotzdem,
+        so weit er kann.</p>
+</section>
+<section id="dev-hints-lenient" class="section">
+<h3 class="title"><span class="label">15.4.4. </span>Untergelegte Hinweise werden nachsichtig gelesen, und eine Rolle behält, was sie behalten kann</h3>
+<p class="para"><span id="dev-hints-lenient-indexterm-1" class="indexterm"></span>Hinweise, die für einen Dokumenttyp geschrieben wurden, werden
+        streng geprüft: Nennt einer ein Element oder ein Attribut, das
+        nicht deklariert ist, ist das ein Fehler. Hinweise, die einem
+        Dokumenttyp untergelegt sind, der selbst nichts sagt (die von
+        DocBook, unter jeder Version oder Variante von DocBook, die ein
+        Dokument hat), werden mit <code class="literal">lenient</code> gelesen:
+        Ein Hinweis zu etwas, das dort nicht deklariert ist, wird
+        übergangen und in <code class="literal">passed</code> gezählt, und
+        <code class="function">hints_of</code> meldet <code class="literal">own:
+        false</code>.</p>
+<p class="para">Der heikle Punkt ist eine Rolle, die ein Attribut oder ein
+        Element nennt, das der Dokumenttyp nicht hat:
+        <code class="literal">align</code> einer Zelle, wenn die Zelle dieser
+        Variante kein solches Attribut hat. Beim nachsichtigen Lesen
+        wird der eine Name fallen gelassen und gezählt, und
+        <em class="emphasis">die Rolle bleibt</em> (das Objekt
+        <code class="code">names</code> und die Liste <code class="code">undeclared</code> in
+        <code class="function">read_hints</code>). Würde stattdessen der ganze
+        Hinweis übergangen, verlöre die Zelle ihre Rolle, und die
+        Tabellenzeile ließe dann kein Element zu, das eine Zelle ist:
+        keine Tabelle in den Griffen und Tabellenzeilen ohne Zellen im
+        erzeugten Stylesheet, alles wegen einer Ausrichtung.</p>
+<p class="para">Die Nachsicht gilt nur für diesen einen Aufrufer. Was in
+        sich falsch ist (ein Name, den das Vokabular nicht hat, eine
+        Rolle, die keine ist, ein Wert, der für ein Attribut nicht
+        deklariert ist, ein Zeilenumbruch, der nicht EMPTY ist), ist
+        beim strengen wie beim nachsichtigen Lesen ein Fehler. Und die
+        Hinweise von DocBook werden dort streng geprüft, wo es darauf
+        ankommt:
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> liest
+        <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code> mit
+        <code class="filename">docbook/<wbr>dazy.dtd</code>, ohne dass etwas
+        übergangen wird, ohne Fehler und ohne Warnung. Nachsichtig
+        liest der Test die Datei mit dem kleinen Dokumenttyp der
+        Testvorlagen; dabei wird vieles übergangen, und nichts ist
+        falsch.</p>
+</section>
+<section id="dev-hints-json-whole" class="section">
+<h3 class="title"><span class="label">15.4.5. </span>Die Griffe von DocBook bleiben vollständig, obwohl seine Hinweise vieles davon noch einmal sagen</h3>
+<p class="para"><span id="dev-hints-json-whole-indexterm-1" class="indexterm"></span><span id="dev-hints-json-whole-indexterm-2" class="indexterm"></span><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> und
+        <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code> überschneiden sich:
+        Der Absatz, die Listen, die Tabelle, die Liste von Begriffen,
+        der Verweis, die Abschnitte und drei der Auszeichnungen stehen
+        in beiden. Keine der beiden wird aus der anderen erzeugt, und
+        das JSON wird nicht auf das gekürzt, was die Hinweise nicht
+        sagen: Die meisten Tests unter node geben das JSON unmittelbar
+        ihren Editoren, ohne überhaupt Hinweise zu lesen, und eine
+        Datei, die erst mit den Hinweisen vollständig wäre, würde jeden
+        dieser Tests zwingen, beide zu lesen.</p>
+<p class="para">Eine Änderung an der einen Datei wird also auch in der
+        anderen vorgenommen, und
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> bemerkt, wenn das
+        unterblieben ist. Der Test prüft die Griffe, die aus den
+        Hinweisen entstehen, an der JSON-Datei: den Absatz, die Listen,
+        <code class="literal">enter</code>, die Auszeichnungen und den Titel der
+        Abschnitte, dazu mit dem eigenen Dokumenttyp von DocBook die
+        Tabelle, die Liste von Begriffen und den Verweis, Eintrag für
+        Eintrag. Er prüft auch, dass alles, was die Hinweise ein Ganzes
+        nennen, in der JSON-Datei ebenfalls eines ist oder unter
+        <code class="literal">unless_<wbr>shown</code> steht. Die beiden Dateien selbst
+        stehen in <a class="xref" href="dev-dtd.html">Kapitel 20</a>.</p>
+</section>
+<section id="dev-hints-atomic" class="section">
+<h3 class="title"><span class="label">15.4.6. </span>Was die Hinweise ein Ganzes nennen, wird ergänzt, nicht ersetzt</h3>
+<p class="para"><span id="dev-hints-atomic-indexterm-1" class="indexterm"></span>Aus den Hinweisen entstehen <code class="literal">atomic</code> (jeder
+        Verweis, und das, was über das Dokument gesagt wird, wenn es in
+        einer Zeile stehen kann) und <code class="literal">unless_<wbr>shown</code>
+        für die zweite Art (ein Ganzes nur, solange die Seiten nichts
+        von ihm zeigen; <a class="xref" href="dev-editor.html">Kapitel 12</a>). Eine Seite hat
+        eigene Gründe, Elemente zu Ganzen zu erklären: Die Anwendung
+        tut es für jedes Element, das als EMPTY deklariert ist, wenn
+        für ein Dokument keine Griffe geschrieben wurden (<a class="xref" href="dev-app-page.html">Kapitel 19</a>). Eine solche Seite vereinigt ihre
+        Namen mit denen der Hinweise. Eine Seite, die
+        <code class="literal">atomic</code> nur belegt, wenn es undefiniert ist
+        – was nahelag, solange kein Hinweis es erzeugte –, lässt bei
+        jedem Dokumenttyp mit einem Verweis ihre eigenen Namen
+        fallen.</p>
+<p class="para"><code class="function">handles_of</code> selbst baut die Liste an
+        zwei Stellen auf und vereinigt die Namen auch dort (erst ein Verweis,
+        dann das, was über das Dokument gesagt wird); eine dritte
+        Quelle innerhalb der Funktion verfährt genauso.</p>
+</section>
+<section id="dev-hints-unless-shown" class="section">
+<h3 class="title"><span class="label">15.4.7. </span>Ein Name, der ein Ganzes ist, solange er nicht gezeigt wird, steht in beiden Listen</h3>
+<p class="para"><span id="dev-hints-unless-shown-indexterm-1" class="indexterm"></span><code class="literal">unless_<wbr>shown</code>
+        macht kein Element zu einem Ganzen. Es sagt von einem Namen,
+        der in <code class="literal">atomic</code> <em class="emphasis">steht</em>,
+        dass zuerst die Seiten gefragt werden.
+        <code class="function">handles_of</code> schreibt die Namen dieser Art,
+        die es findet, in beide Listen, und
+        <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> hat
+        <code class="tag">indexterm</code> in beiden. Jeder Leser verlässt sich
+        darauf, jeder auf seine Weise. Die Anwendung nimmt aus
+        <code class="literal">unless_<wbr>shown</code> nur die Namen, die sie auch in
+        <code class="literal">atomic</code> findet, nennt dem Kern die anderen
+        Namen aus <code class="literal">atomic</code> sofort und fragt bei den
+        übernommenen die Seiten (<a class="xref" href="dev-editor.html#dev-editor-shown">Abschnitt 12.6.9</a>);
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> und
+        <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code> verfahren wie sie, und
+        der letzte dieser Tests bricht ab, wenn die Griffe
+        <code class="tag">indexterm</code> nicht unter den Ganzen nennen.
+        <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> nennt dem Kern jeden
+        Namen aus <code class="literal">atomic</code> und fragt die Seiten nie:
+        Für diesen Test ist ein Stichwort ein Ganzes, weil es in dieser
+        Liste steht. <code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code>
+        macht es genauso und nimmt für seine Runde mit gezeigten
+        Stichwörtern <code class="tag">indexterm</code> von Hand aus der Liste, bevor
+        er seinen Editor erzeugt – die einzige Stelle, an der der Name
+        mit Absicht weggelassen wird.</p>
+<p class="para">Ein Name, der aus <code class="literal">atomic</code> genommen wird,
+        weil <code class="literal">unless_<wbr>shown</code> genug zu sagen scheint,
+        ist deshalb nirgends ein Ganzes: Die Anwendung fragt die Seiten
+        nie nach ihm, und in den Tests führt ein Schritt in jedes
+        Stichwort der Testvorlagen hinein. Ein neuer Name dieser Art
+        kommt in beide Listen, in den Hinweisen durch seine Rolle und
+        in der Datei von Hand.
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> sichert die Hälfte,
+        die sich aus den beiden Dateien sichern lässt: Alles, was die
+        Hinweise ein Ganzes nennen, ist auch in der Datei eines oder
+        gehört zu dem, was nach den Hinweisen ein Ganzes ist, solange
+        es nicht gezeigt wird. Und nennt die Datei einen Namen ein
+        solches Ganzes, tun es auch die Hinweise. Dass ein solcher Name in
+        <code class="literal">atomic</code> der Datei steht, sagt nur
+        <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code>, und nur vom
+        Stichwort.</p>
+</section>
+<section id="dev-hints-role-name" class="section">
+<h3 class="title"><span class="label">15.4.8. </span>Eine Rolle in der Zeile ist eine Auszeichnung unter dem eigenen Namen der Rolle</h3>
+<p class="para"><span id="dev-hints-role-name-indexterm-1" class="indexterm"></span>Der Griff, der aus einer Rolle in der Zeile entsteht, trägt
+        den Namen der Rolle: <code class="literal">bold</code>,
+        <code class="literal">sub</code>, <code class="literal">code</code>. Drei Dinge
+        verlassen sich auf diesen Namen und auf nichts sonst:
+        <code class="function">icons_of</code> findet anhand dieses Namens die
+        Auszeichnung des Editors für eine Rolle und gibt sie der Leiste
+        als das, was <code class="methodname">Editor<wbr>.toggle</code>
+        entgegennimmt; die Anwendung legt anhand des Namens die
+        Auszeichnungen der Hinweise unter die von Hand geschriebenen;
+        und die Zwischenablage transportiert unter diesem Namen fett und
+        kursiv hinein und hinaus.</p>
+<p class="para">Das bedeutet auch, dass zwei Griffe am Ende für ein und
+        dasselbe Element stehen können: Die von Hand geschriebenen
+        Griffe von DocBook führen <code class="tag">subscript</code> unter
+        <code class="literal">inline</code> mit seinem eigenen Namen auf, und die
+        Hinweise nennen es <code class="literal">sub</code>. Code des Editors,
+        der alle Griffe durchgeht, muss damit rechnen, einem Element
+        zweimal zu begegnen (<a class="xref" href="dev-editor.html">Kapitel 12</a>); ein Griff
+        der Hinweise wird nicht umbenannt, um das zu vermeiden.</p>
+</section>
+</section>
+<section id="dev-hints-plain-hold" class="section">
+<h2 class="title"><span class="label">15.5. </span>Was gelten muss: das erzeugte Stylesheet</h2>
+<p class="para">Was ein Stylesheet leisten muss, damit seine Seiten bearbeitet
+      werden können, ist das Thema von <a class="xref" href="stylesheet.html">Kapitel 21, „Was ein Stylesheet leisten muss“ im Buch <cite>Benutzerhandbuch</cite></a>, und
+      was die Satzmaschine und der Parser eines Stylesheets nicht
+      annehmen, steht in <a class="xref" href="dev-print.html">Kapitel 21</a>. Das erzeugte
+      Stylesheet wird an alledem gemessen. Die Abschnitte hier zeigen,
+      wo <code class="filename">web<span class="nb">/p</span>lain.mjs</code> auf diese Regeln trifft und
+      welche eigenen es hat.</p>
+<section id="dev-hints-plain-places" class="section">
+<h3 class="title"><span class="label">15.5.1. </span>Jedes Element hat eine Regel, und jedes Element, das Text aufnimmt, hat eine Stelle</h3>
+<p class="para"><span id="dev-hints-plain-places-indexterm-1" class="indexterm"></span>Das erzeugte Stylesheet hat für jedes deklarierte Element
+        genau eine Regel ohne Kontext, und jedes Element, das Text
+        aufnimmt, erzeugt in seiner eigenen Regel seinen eigenen Absatz
+        oder seine eigene Sequenz, sodass es eine Stelle auf der Seite
+        hat, solange es leer ist. Ein Element, das Absätze enthält,
+        erzeugt in seiner eigenen Regel keinen Absatz: Eine Zeile, die
+        das Stylesheet dafür schreibt (das Zeichen eines Listenpunkts,
+        der mit einer Liste beginnt, das Wort über einer Bemerkung,
+        eine Zeile des Inhaltsverzeichnisses), wird in einem Modus
+        erzeugt (<code class="literal">mark<span class="nb">-a</span>lone</code>,
+        <code class="literal">note<span class="nb">-w</span>ord</code>, <code class="literal">contents<span class="nb">-l</span>ine</code>).
+        Sonst nennt die Satzmaschine dieses Element als eines, für das
+        ein Absatz erzeugt wurde, und für den Editor ist es ein Absatz,
+        obwohl es keinen Text aufnimmt. Und jede Seitenfolge endet mit
+        <code class="literal">pages<span class="nb">-e</span>nd</code>, einem Absatz ohne Höhe, ohne den
+        ein leeres Element am Ende keine Stelle und ein leeres Dokument
+        keine Seite hat.</p>
+<p class="para">Für die Listenpunkte einer Liste braucht es dazu einen
+        Kunstgriff, den jede neue Prozedur kennen muss. Ein Absatz, der
+        das Erste in einem Listenpunkt sein kann, trägt das Zeichen des
+        Listenpunkts in seiner eigenen ersten Zeile: Seine Regel hat
+        die beiden Zeilen <code class="code">first-<wbr>line-<wbr>start-<wbr>indent:
+        (mark<span class="nb">-h</span>ang)</code> und <code class="code">(mark<span class="nb">-h</span>ere)</code>, die überall
+        sonst nichts bewirken. Eine Regel bekommt sie durch
+        <code class="code">mark_lines(name)</code>, eine gemeinsame Prozedur durch
+        die Konstante <code class="code">marked</code>. Für welche Elemente das
+        zutrifft, sagt <code class="code">carries(name)</code>. Gebraucht wird das
+        für die Liste <code class="literal">%item<span class="nb">-p</span>aragraphs%</code>, die einem
+        Listenpunkt sagt, ob sein erstes Kind das Zeichen mitbringt
+        oder das Zeichen eine eigene Zeile braucht.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>plain.mjs</code> sichert das für
+        sechs Dokumenttypen: Es gibt eine Regel für jedes Element und
+        für nichts sonst, das Dokument wird ohne Meldung gesetzt, und
+        jedes Element, das Text aufnimmt, hat eine Stelle in einem
+        eigens dafür erzeugten Dokument, einmal ohne Inhalt und einmal
+        mit einem Text. Dann tippt, teilt und verbindet ein Editor auf diesen
+        Seiten, mit einer Satzmaschine, die neu setzt, und mit einer,
+        die aufbewahrt.</p>
+</section>
+<section id="dev-hints-plain-needed" class="section">
+<h3 class="title"><span class="label">15.5.2. </span>Was keine Regel braucht, wird anhand der Wörter der Stücke weggelassen</h3>
+<p class="para"><span id="dev-hints-plain-needed-indexterm-1" class="indexterm"></span>Ob ein Stück geschrieben wird, entscheiden Wörter. Die Menge
+        <code class="code">needed</code> beginnt mit jedem Wort aus den Rümpfen der
+        Regeln und aus den Stücken ohne Namen; ein Stück, das ein Wort
+        der Menge definiert, wird übernommen, und seine eigenen Wörter
+        kommen hinzu; und so weiter, bis nichts mehr hinzukommt. Ein
+        Wort ist, was die lokale Funktion <code class="code">words</code> zwischen
+        Leerraum, Klammern und Apostrophen findet, nachdem
+        Zeichenketten und Kommentare herausgenommen wurden.</p>
+<p class="para">Daraus folgt zweierlei für alle, die ein Stück schreiben.
+        Eine Variable eines Stücks darf nicht so heißen wie eine
+        Prozedur, die ein anderes Stück definiert: Ein
+        <code class="literal">let</code>, das <code class="literal">item</code> bindet,
+        holt das Stück, das <code class="literal">(item)</code> definiert, in ein
+        Stylesheet ohne Listen, und der Sprachserver nennt diese
+        Prozedur dann unbenutzt. Und die Namen der Elemente dürfen
+        nicht zählen: Eine Regel gibt der Menge ihren Rumpf
+        (<code class="literal">needs</code>), nicht ihre erste Zeile, denn ein
+        Dokumenttyp hat Elemente namens <code class="tag">item</code>,
+        <code class="tag">term</code> und <code class="tag">note</code>, und das sind hier Namen
+        von Prozeduren.</p>
+<p class="para">Der Test sichert beides von außen: Der Sprachserver für
+        DSSSL findet in keinem der erzeugten Stylesheets ein Problem
+        (wenn das Verzeichnis der Satzmaschine einen hat), und eine
+        unbenutzte Definition gehört zu dem, was er meldet; und das
+        Stylesheet des Briefs ohne Hinweise enthält keine Überschrift,
+        kein Zeichen eines Listenpunkts und keine Tabellenzeile.</p>
+</section>
+<section id="dev-hints-plain-names" class="section">
+<h3 class="title"><span class="label">15.5.3. </span>Keine Prozedur heißt wie eine Flow-Objekt-Klasse</h3>
+<p class="para"><span id="dev-hints-plain-names-indexterm-1" class="indexterm"></span>Eine Prozedur namens <code class="literal">table</code>,
+        <code class="literal">table<span class="nb">-p</span>art</code> oder <code class="literal">rule</code>
+        verdeckt die Klasse dieses Namens: Die Satzmaschine hält beim
+        <code class="literal">make</code> mit „is not the name of any flow object
+        class“ (ist nicht der Name einer Flow-Objekt-Klasse) an, und
+        der Sprachserver sagt nichts. Die Prozeduren einer Tabelle
+        heißen deshalb <code class="literal">the<span class="nb">-t</span>able</code>,
+        <code class="literal">the<span class="nb">-r</span>ows</code>, <code class="literal">the<span class="nb">-r</span>ow</code>,
+        <code class="literal">the<span class="nb">-c</span>ell</code> und
+        <code class="literal">the<span class="nb">-t</span>ext<span class="nb">-c</span>ell</code>. Eine Prozedur, die nach einer
+        Rolle benannt wird, wird an den Klassen geprüft, bevor sie
+        diesen Namen bekommt; <code class="literal">paragraph</code>,
+        <code class="literal">sequence</code>, <code class="literal">link</code>,
+        <code class="literal">score</code> und <code class="literal">leader</code> sind
+        weitere Klassen, die der erzeugte Text verwendet.</p>
+</section>
+<section id="dev-hints-plain-capital" class="section">
+<h3 class="title"><span class="label">15.5.4. </span>Der erzeugte Text verwendet nichts, was eine Sprache braucht</h3>
+<p class="para"><span id="dev-hints-plain-capital-indexterm-1" class="indexterm"></span>Das Wort über einer Bemerkung ist der Name ihres Elements mit
+        großem Anfangsbuchstaben. <code class="literal">char<span class="nb">-u</span>pcase</code> würde
+        ihn erzeugen, hält aber die Satzmaschine mit „no current
+        language“ (keine aktuelle Sprache) an: Die Prozeduren, die
+        Zeichen vergleichen oder ihre Groß- und Kleinschreibung ändern,
+        brauchen eine Sprache, die das Stylesheet definiert hat, und
+        dieses definiert keine. Die Prozedur <code class="literal">capital</code>
+        geht stattdessen die sechsundzwanzig Buchstaben durch. Dasselbe
+        gilt für alles andere, was Text sortieren oder seine Groß- und
+        Kleinschreibung angleichen würde; <a class="xref" href="dev-print.html">Kapitel 21</a>
+        hat mehr von dieser Art.</p>
+</section>
+<section id="dev-hints-plain-ascii" class="section">
+<h3 class="title"><span class="label">15.5.5. </span>Der Text ist ASCII und enthält kein Markup</h3>
+<p class="para"><span id="dev-hints-plain-ascii-indexterm-1" class="indexterm"></span>Ein Stylesheet wird als SGML gelesen. Ein Kleiner-als-Zeichen
+        oder ein Et-Zeichen vor einem Buchstaben ist Markup, wo immer es
+        steht, in einer Zeichenkette wie in einem Kommentar, und ein
+        Kommentar, der zufällig endet, verschluckt das Folgende ohne Meldung. Was von außen kommt
+        (Namen von Elementen und Attributen, Werte, Tipps), wird
+        deshalb nie so geschrieben, wie es ist. Es geht durch
+        <code class="code">str</code>, wenn es eine Zeichenkette von DSSSL wird (ein
+        Anführungszeichen und ein umgekehrter Schrägstrich maskiert;
+        ein Kleiner-als-Zeichen, ein Et-Zeichen und alles jenseits von
+        ASCII als Nummer), oder durch <code class="code">plainly</code>, wenn es ein
+        Kommentar wird (kein Markup, keine zwei Bindestriche im
+        Kommentar am Kopf, ASCII).</p>
+<p class="para">Der Test liest jeden erzeugten Text daraufhin: kein Zeichen
+        jenseits von ASCII, nichts, was außerhalb der
+        Dokumenttypdeklaration ein Tag oder eine Referenz beginnt,
+        keine zwei Bindestriche im ersten Kommentar und keine Zeile,
+        die länger als 120 Zeichen ist. Ein Wert mit einem Et-Zeichen,
+        einem Kleiner-als-Zeichen und einem Buchstaben mit Akzent ist
+        unter seinen Fällen.</p>
+</section>
+<section id="dev-hints-plain-role" class="section">
+<h3 class="title"><span class="label">15.5.6. </span>Eine neue Rolle hat eine Form, eine Stelle unter den Blöcken und eine Verwendung im Test</h3>
+<p class="para"><span id="dev-hints-plain-role-indexterm-1" class="indexterm"></span>In <code class="filename">web<span class="nb">/p</span>lain.mjs</code> ist eine Rolle an bis
+        zu vier Stellen bekannt. In <code class="code">form()</code> steht ihr Fall:
+        der Teil der Datei, der Rumpf der Regel, das Wort für den
+        Kommentar und ein <code class="literal">break</code> aus der
+        switch-Anweisung heraus, wenn das Element das nicht sein
+        kann (eine Beschriftung, die keinen Text aufnimmt); es wird
+        dann nach dem gesetzt, was es enthält. Macht die Rolle aus
+        einem Element, das Elemente enthält, einen eigenen Block, steht
+        sie in <code class="code">block_<wbr>roles</code>, sodass
+        <code class="code">begins_<wbr>block</code> wahr ist und das, was darin steht,
+        nicht für ein Stück der umgebenden Zeile gehalten wird.
+        Erzeugt ihre Regel einen Absatz oder darf sie das Zeichen eines
+        Listenpunkts nicht tragen, steht die Rolle in einer der Listen
+        von <code class="code">carries</code>. Und der Bericht von
+        <code class="filename">tests/<wbr>web/<wbr>plain.mjs</code>, der dort geschriebene
+        Dokumenttyp, der jede Rolle eines Absatzes und der Zeile
+        verwendet, bekommt ein Element mit ihr.</p>
+<p class="para"><code class="literal">footnote</code>, <code class="literal">definition</code>
+        und <code class="literal">note</code> zeigen, warum es auf das Zweite
+        ankommt. Eine Fußnote steht in einer Zeile, aber was sie
+        enthält, steht nicht in dieser Zeile: Die Prozedur
+        <code class="literal">in<span class="nb">-l</span>ine?</code> geht von einem Element aufwärts und
+        endet beim ersten Element aus
+        <code class="literal">%block-<wbr>elements%</code> mit dem Ergebnis falsch.
+        Solange die Fußnote dort fehlte, waren die Absätze einer Fußnote
+        Stücke der Zeile, die sie aufruft.</p>
+</section>
+<section id="dev-hints-plain-string" class="section">
+<h3 class="title"><span class="label">15.5.7. </span>Ein Text, der noch einmal gezeigt wird, ist eine Zeichenkette</h3>
+<p class="para"><span id="dev-hints-plain-string-indexterm-1" class="indexterm"></span>Die Überschrift eines Abschnitts steht im
+        Inhaltsverzeichnis, am Kopf seiner Seiten und dort, wo ein
+        Verweis sie nennt. An allen drei Stellen schreibt das erzeugte
+        Stylesheet sie als Zeichenkette (<code class="literal">text<span class="nb">-o</span>f</code>,
+        <code class="literal">heading<span class="nb">-t</span>ext</code>, <code class="literal">called</code>) und
+        verarbeitet die Überschrift nie ein zweites Mal.
+        <code class="literal">text<span class="nb">-o</span>f</code> lässt weg, was in
+        <code class="literal">%unsaid%</code> steht: die Fußnoten und das, was
+        über das Dokument gesagt wird.</p>
+<p class="para">Das kostet etwas (ein Wort, das in einer Überschrift kursiv
+        gesetzt ist, steht im Inhaltsverzeichnis aufrecht) und bringt
+        dreierlei ein. Keine Fußnote wird zweimal aufgerufen (wird ein
+        Titel noch einmal verarbeitet, wird eine Fußnote darin bei
+        jedem Vorkommen aufgerufen). Kein Verweis wird in einen Text
+        aufgelöst, der einen Verweis enthält (die Satzmaschine hält bei
+        einer Schleife an). Und keine Auszeichnung des Dokuments steht
+        in einer Zeile, die das Stylesheet geschrieben hat, sodass
+        jedes Zeichen des Dokuments genau eine Stelle hat (<a class="xref" href="stylesheet.html#stylesheet-twice">Abschnitt 21.10, „Text, der mehrfach gezeigt wird“ im Buch <cite>Benutzerhandbuch</cite></a>). Die Stylesheets für DocBook
+        bezahlen die Auszeichnungen mit einem eigenen Modus (<a class="xref" href="dev-print.html">Kapitel 21</a>); hier wurde mit Absicht der einfache Weg
+        gewählt, und eine neue Stelle, die einen Titel noch einmal
+        zeigt, verwendet die drei Prozeduren. Der Test sichert, dass
+        die Fußnote im Titel seines Handbuchs einmal dasteht, am Fuß
+        der Titelseite, und nicht am Kopf der Seiten.</p>
+</section>
+<section id="dev-hints-plain-three" class="section">
+<h3 class="title"><span class="label">15.5.8. </span>Für drei Dinge gilt eine Regel, die sich nicht ableiten lässt</h3>
+<p class="para"><span id="dev-hints-plain-three-indexterm-1" class="indexterm"></span>Ein Dokumenttyp mit Hinweisen sagt, was eine Überschrift ist
+        und was ein Abschnitt. Er sagt drei Dinge nicht, die ein
+        Dokument als Ganzes braucht, und für jedes hat das Modul eine
+        Regel und einen Weg, auf dem der Autor es anders bestimmen
+        kann.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was ein Kapitel ist</dt>
+<dd class="listitem"><p class="para">Nach der Vorgabe das, was Abschnitte enthält, keine
+              eigene Rolle hat und in etwas steht, das solche enthält.
+              An seiner Überschrift lässt es sich nicht von einem
+              Abschnitt unterscheiden: Ein Kapitel, dessen Titel die
+              Hinweise eine Ebene geben, sieht genau so aus wie die
+              erste Ebene der Abschnitte eines Artikels. Deshalb ist es
+              der Parameter <code class="literal">%chapters%</code> am Kopf der
+              Datei, und das Handbuch des Tests lässt den Titel seines
+              Kapitels ohne Hinweis, um Kapitel zu bekommen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wie ein Abschnitt gezählt wird</dt>
+<dd class="listitem"><p class="para">Er wird unter den Elementen seines Namens gezählt, die
+              in demselben Behälter stehen (<code class="literal">child-<wbr>number</code> in
+              <code class="literal">section-<wbr>number</code>). Würde unter allen
+              gezählt, die Nummern haben, machte ein Vorwort vor dem
+              ersten Kapitel dieses Kapitel zum zweiten; nach dem Namen
+              gezählt, sind ein Vorwort und ein Anhang beide „1“ neben
+              Kapitel 1. Keines von beiden ist für jeden Dokumenttyp
+              richtig, und gewählt wurde das, bei dem die Kapitel
+              stimmen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ob es ein Inhaltsverzeichnis gibt</dt>
+<dd class="listitem"><p class="para">Von einer bestimmten Zahl von Abschnitten an:
+              <code class="literal">%contents<span class="nb">-f</span>rom%</code>, mit
+              <code class="literal">%contents-<wbr>depth%</code> für die Tiefe.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Änderung an einer der drei Vorgaben ändert die Seiten
+        jedes Dokuments, das mit einem erzeugten Stylesheet gesetzt
+        wird, das niemand behalten hat. Der Test setzt sein Handbuch
+        und schaltet dabei vier Parameter um, jeweils einen: ohne
+        Nummern, ohne Inhaltsverzeichnis, ohne Kapitel auf eigenen
+        Seiten, und so, dass gezeigt wird, was über das Dokument gesagt
+        wird.</p>
+</section>
+<section id="dev-hints-plain-division" class="section">
+<h3 class="title"><span class="label">15.5.9. </span>Was Seiten erzeugt, ist ein Gliederungselement, und eine Seitenfolge steht nie in einer anderen</h3>
+<p class="para"><span id="dev-hints-plain-division-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-division-indexterm-2" class="indexterm"></span>Die Elemente, die eine Nummer und eine Zeile im
+        Inhaltsverzeichnis haben, sind <code class="code">numbered</code>. Jene von
+        ihnen, die nur Elemente enthalten, zwischen Absätzen stehen und
+        <em class="emphasis">überhaupt keine Rolle</em> haben, sind
+        <code class="code">divisions</code>: Ihre Regel ist
+        <code class="literal">(division)</code>, und die Wurzelregel lässt das
+        Dokumentelement seine Seiten selbst erzeugen, wenn es eines aus
+        <code class="literal">%divisions%</code> ist. Ein Element, das
+        irgendeine Rolle hat oder dem ein Attribut sagt, was es ist,
+        ist kein Gliederungselement: Seine Regel kann ein Zweig sein,
+        der nicht erreicht wird, und dann stünde nichts vom Dokument
+        auf einer Seite.</p>
+<p class="para">Ein Gliederungselement erzeugt eine Seitenfolge nur, wenn
+        nichts über ihm eine erzeugt hat. Die Prozedur
+        <code class="literal">unpaged?</code> ist wahr für das Dokument und für
+        ein Kapitel unmittelbar in einem Gliederungselement, das selbst
+        ohne Seitenfolge ist; überall sonst ist
+        <code class="literal">(division)</code> dasselbe wie
+        <code class="literal">(process-<wbr>children)</code>. Die Satzmaschine nimmt
+        keine Seitenfolge innerhalb einer anderen an, und nach einem
+        Dokumenttyp darf ein Kapitel in einem Teil stehen, ein Teil in
+        einem Buch, und jedes der drei kann das Dokumentelement
+        irgendeines Dokuments sein.</p>
+</section>
+<section id="dev-hints-plain-page" class="section">
+<h3 class="title"><span class="label">15.5.10. </span>Eine Gruppe, die eine Seite beginnt, beginnt eine, auch wenn nichts in ihr steht</h3>
+<p class="para"><span id="dev-hints-plain-page-indexterm-1" class="indexterm"></span>Was auf die Titelseite folgt, beginnt auf einer neuen Seite.
+        Die beiden naheliegenden Wege erzeugen beide eine leere Seite.
+        Eine Gruppe mit <code class="code">break-<wbr>before: 'page</code> um das
+        Inhaltsverzeichnis beginnt eine Seite, auch wenn das Dokument
+        kein Inhaltsverzeichnis hat, und ebenso eine um ein Element,
+        das weggelassen wird. Und <code class="code">break-<wbr>after: 'page</code> an
+        der Titelseite erzeugt, wenn in ihrer Seitenfolge nichts mehr
+        folgt, eine Seite, auf der dann <code class="literal">pages<span class="nb">-e</span>nd</code>
+        landet.</p>
+<p class="para">Die Titelseite beendet ihre Seite also nicht.
+        <code class="literal">with<span class="nb">-c</span>ontents</code> geht die Kinder mit einem
+        Flag <code class="literal">turn?</code> durch, das hinter der
+        Titelseite eingeschaltet und vom nächsten Kind verbraucht wird,
+        das wirklich gesetzt wird: Dieses wird in die Gruppe gelegt, die
+        eine Seite beginnt (<code class="literal">on<span class="nb">-n</span>ew<span class="nb">-p</span>age</code>). Was nicht
+        gesetzt wird (kein Element, oder eines aus
+        <code class="literal">%fronts%</code>, das weggelassen wird:
+        <code class="literal">not<span class="nb">-s</span>et?</code>), wird ohne die Gruppe verarbeitet
+        und lässt das Flag eingeschaltet, und das Inhaltsverzeichnis
+        verbraucht es nur, wenn es ein Inhaltsverzeichnis gibt. Der
+        Test sichert die Zahl der Seiten des Handbuchs mit
+        Inhaltsverzeichnis und ohne.</p>
+</section>
+<section id="dev-hints-plain-meta" class="section">
+<h3 class="title"><span class="label">15.5.11. </span>Was weggelassen wird, hat keine Stelle, und der Test muss fragen, während es gezeigt wird</h3>
+<p class="para"><span id="dev-hints-plain-meta-indexterm-1" class="indexterm"></span>Ein Element mit der Rolle <code class="literal">meta</code> wird nur
+        gesetzt, wenn <code class="literal">%show<span class="nb">-m</span>eta%</code> wahr ist; wird es
+        weggelassen, steht es und alles, was nur in solchen Elementen
+        steht, auf keiner Seite. Das ist richtig, und es ist der eine
+        Fall, in dem „jedes Element, das Text aufnimmt, hat eine
+        Stelle“ nicht gilt. Der Test ermittelt deshalb, welche Elemente
+        verborgen sind (seine Funktion <code class="function">hidden_of</code>:
+        die Elemente der Rolle und das, was keinen anderen Behälter
+        hat), fragt die Stellen dieser Elemente mit einem zweiten
+        Stylesheet ab, in dem der Parameter eingeschaltet ist, und
+        sichert für das erste, dass sie auf keiner Seite stehen. Eine
+        neue Rolle, die etwas verbirgt, braucht dasselbe Paar, sonst
+        schlägt die Prüfung der Stellen aus einem Grund fehl, der
+        keiner ist, oder sie gelingt, während eine Regel verletzt
+        ist.</p>
+</section>
+<section id="dev-hints-plain-head" class="section">
+<h3 class="title"><span class="label">15.5.12. </span>Ein behaltenes Stylesheet wird an den Worten an seinem Kopf erkannt</h3>
+<p class="para"><span id="dev-hints-plain-head-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-head-indexterm-2" class="indexterm"></span>Sobald ein Autor das erzeugte Stylesheet behält, ist es eine
+        Datei wie jede andere, und der Dokumenttyp kann sich
+        weiterentwickeln. Die Anwendung sagt dann, für welche Elemente
+        die Datei keine Regel hat (<code class="function">unruled</code>, <a class="xref" href="stylesheet.html#stylesheet-type">Abschnitt 21.3, „Wenn der Dokumenttyp sich weiterentwickelt“ im Buch <cite>Benutzerhandbuch</cite></a>), aber nur bei einem Stylesheet,
+        das hier erzeugt wurde: Eines von anderer Hand wird nicht
+        gefragt, weil sein Autor eine Regel <code class="literal">default</code>
+        in einem Modus oder ein Element ohne Regel gewollt haben kann.
+        Die Anwendung erkennt eine hier erzeugte Datei an den Worten
+        „made by dazy from the document type“ (von dazy aus dem
+        Dokumenttyp erzeugt) im Kommentar an ihrem Kopf, die
+        <code class="function">plain_<wbr>sheet</code> schreibt und nach denen die
+        Seite sucht (<a class="xref" href="dev-app-page.html">Kapitel 19</a>). Der geschriebene
+        Wortlaut und der Suchausdruck stehen in verschiedenen Dateien,
+        und nichts außer diesem Abschnitt verbindet sie: Eine Änderung
+        am Wortlaut des Kopfs ist zugleich eine Änderung am
+        Suchausdruck, und Stylesheets, die vor der Änderung behalten
+        wurden, müssen weiterhin erkannt werden.</p>
+<p class="para">Bis es behalten wird, ist das erzeugte Stylesheet überhaupt
+        keine Datei. Es liegt im Speicher des Kerns und der
+        Satzmaschine unter einem Namen, den keine Datei des
+        Verzeichnisses hat, und was die Seite dabei beachten muss, ist
+        Sache der Seite (<a class="xref" href="dev-app-page.html">Kapitel 19</a>). Für das Modul
+        bedeutet das eines: Wird das Stylesheet aus demselben
+        Dokumenttyp noch einmal erzeugt, muss derselbe Text entstehen,
+        Zeichen für Zeichen, denn die Seite erzeugt es neu, wenn sich
+        der Dokumenttyp ändert.
+        Nichts darin hängt von einem Datum ab, von der Reihenfolge
+        einer Menge, die von außen gefüllt wurde, oder von irgendetwas
+        außer seinen vier Argumenten; der Test erzeugt jedes Stylesheet
+        zweimal.</p>
+</section>
+</section>
+<section id="dev-hints-tests" class="section">
+<h2 class="title"><span class="label">15.6. </span>Die Tests, die die beiden Module sichern</h2>
+<p class="para"><span id="dev-hints-tests-indexterm-1" class="indexterm"></span><span id="dev-hints-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> schreibt dem Brief der
+      Testvorlagen einen Dokumenttyp mit Hinweisen, darunter mehr als
+      zwei Dutzend mit je einem Fehler, und sichert: die Zeilen, die
+      der Kern weiterreicht; die Tipps; dass jeder Fehler mit seinem
+      Grund abgelehnt wird und nichts sonst abgelehnt wird; die Griffe,
+      geprüft an denen, die die Testvorlage von Hand hat; dass ein
+      Editor, der nichts als diese Griffe hat, fett auszeichnet und
+      eine Liste und eine Tabelle erzeugt; was die Rollen voneinander
+      brauchen, Fall für Fall in kleinen, dort geschriebenen
+      Dokumenttypen; den Katalog als JSON; ein Symbol für jede Rolle; und die Hinweise von
+      DocBook, untergelegt und streng.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>plain.mjs</code> ist in den
+      Abschnitten oben beschrieben. Sein letzter Teil verlangt ein
+      Verzeichnis mit einem Dokument für jedes Element von DocBook, das
+      <code class="filename">tests/<wbr>web.sh</code> von
+      <code class="filename">docbook/<wbr>tests/<wbr>every-<wbr>element.py</code> schreiben
+      lässt, wenn es ein python3 gibt; ohne das Verzeichnis wird dieser
+      Teil namentlich übersprungen.</p>
+<p class="para">Beide Tests laufen für sich allein, mit Bausteinen, die
+      einmal gebaut wurden (<code class="filename made">~<span class="nb">/c</span>ore</code> steht für das
+      Verzeichnis, in das <code class="filename">web<span class="nb">/b</span>uild.sh</code> geschrieben
+      hat, <code class="envar">DAZZLE_WEB</code> für das der Satzmaschine; <a class="xref" href="dev-building.html">Kapitel 2</a>). Der zweite findet das Memo des
+      Benutzerhandbuchs über die Namen zweier Verzeichnisse seiner
+      Beispiele:</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/hints.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data \
+  app/handles/docbook.ed app/handles/docbook.json docbook/dazy.dtd
+node --no-warnings tests/web/plain.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data \
+  book/examples/<span class="n">16</span>-setup/memo book/examples/<span class="n">17</span>-hints/memo/memo.ed \
+  app/handles/docbook.ed app/handles/docbook.json docbook/dazy.dtd</code></pre>
+<p class="para">Der erste meldet 92 Prüfungen, der zweite 767 und dazu, dass
+      der Teil mit einem Dokument für jedes Element übersprungen wurde; in
+      der Suite, mit diesem Verzeichnis, sind es 769. Um ein erzeugtes
+      Stylesheet anzusehen, rufen Sie <code class="function">plain_of</code> aus
+      ein paar Zeilen node mit einem Kern auf, der das Dokument
+      geöffnet hat, wie <a class="xref" href="view-api.html#view-hints">Abschnitt 24.7, „Hinweise, Tipps und Symbole“ im Buch <cite>Benutzerhandbuch</cite></a> es für die
+      Hinweise zeigt, und geben Sie <code class="literal">text</code> aus.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-panels.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 14. Die Bedienfelder</span></a><a rel="next" class="next" href="dev-index.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 16. Das Stichwortverzeichnis eines Buches</span></a></nav>
+</footer>
+</body>
+</html>

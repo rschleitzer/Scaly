@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-dtd.html" title="Chapter 20. DocBook's Document Type">
 <link rel="next" href="dev-html.html" title="Chapter 22. The Stylesheets for HTML">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-print.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-docbook.html">Part V. DocBook</a></li><li><span aria-current="page">Chapter 21. The Stylesheets for Print</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-dtd.html" title="Chapter 20. DocBook's Document Type"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-html.html" title="Chapter 22. The Stylesheets for HTML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-print.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-print" class="chapter">
@@ -1085,7 +1087,10 @@
             (<code class="function">filing<span class="nb">-k</span>ey</code>): the places of its letters
             and digits in the alphabet, their places among letters that
             share a place, small before capital, its signs, and the
-            letter it is headed by. A <code class="tag">sortas</code>
+            letter it is headed by. A letter with a mark has the place
+            of its plain letter, and the German sharp s two places of
+            the s (<code class="code">%index-<wbr>doubled%</code>): a German index is
+            filed as a German dictionary is. A <code class="tag">sortas</code>
             gives the key; the text decides which terms are one
             line.</p>
 </li>

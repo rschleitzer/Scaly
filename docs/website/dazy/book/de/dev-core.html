@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Der Kern in einer Seite – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="next" href="dev-engine.html" title="Kapitel 10. Die Satzmaschine">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-core.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 9. Der Kern in einer Seite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-engine.html" title="Kapitel 10. Die Satzmaschine"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-core.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-core" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Der Kern in einer Seite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-core.html#dev-core-library"><span class="label">9.1. </span>Eine Bibliothek, kein Programm</a></li>
+<li class="section"><a href="dev-core.html#dev-core-class"><span class="label">9.2. </span>Die Klasse <code class="classname">Core</code></a></li>
+<li class="section"><a href="dev-core.html#dev-core-hold"><span class="label">9.3. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-turn"><span class="label">9.3.1. </span>Eine Antwort, die mehrere Aufrufe braucht, ist ein Zug</a></li>
+<li class="section"><a href="dev-core.html#dev-core-order"><span class="label">9.3.2. </span>Ein Befehl sind viele Züge, und nur der Aufrufer ordnet sie</a></li>
+<li class="section"><a href="dev-core.html#dev-core-microtasks"><span class="label">9.3.3. </span>Der Kern antwortet in Mikrotasks, nicht in Tasks</a></li>
+<li class="section"><a href="dev-core.html#dev-core-said"><span class="label">9.3.4. </span>Der Text der Bibliothek wird vor dem nächsten Aufruf gelesen</a></li>
+<li class="section"><a href="dev-core.html#dev-core-trap"><span class="label">9.3.5. </span>Ein Aufruf, der die Bibliothek beendet, wirft einen Fehler, und das Dokument ist verloren</a></li>
+<li class="section"><a href="dev-core.html#dev-core-slots"><span class="label">9.3.6. </span>Die acht Fächer sind vergeben</a></li>
+<li class="section"><a href="dev-core.html#dev-core-typed"><span class="label">9.3.7. </span><code class="methodname">Core.typed</code> und <code class="methodname">Core.changed</code> zählen, wie der Parser zählt</a></li>
+<li class="section"><a href="dev-core.html#dev-core-xml"><span class="label">9.3.8. </span>In dem, was <code class="methodname">Core.xml</code> schreibt, zählen andere</a></li>
+<li class="section"><a href="dev-core.html#dev-core-one"><span class="label">9.3.9. </span>Ein Dokument ist offen, und Öffnen schließt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-core.html#dev-core-tests"><span class="label">9.4. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-core-indexterm-1" class="indexterm"></span>Eine Seite linkt das Paket nicht: Sie lädt ein WebAssembly-Modul und
+    ruft es auf. <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> ist der Quelltext
+    dieses Moduls, eine Sitzung des Pakets, die in Zahlen befragt wird, und
+    <code class="filename">web<span class="nb">/c</span>ore.mjs</code> ist die Klasse
+    <code class="classname">Core</code>, mit der eine Seite das Modul hält. Dieses
+    Kapitel beschreibt, wie die beiden aufgebaut sind, was zwischen ihnen hin-
+    und hergeht und wie, und die Regeln, auf die sich jedes Modul über
+    ihnen verlässt. Was ein Host aufruft, ist in
+    <a class="xref" href="editor-api.html">Kapitel 23, „Der Editor ohne Bildschirm“ im Buch <cite>Benutzerhandbuch</cite></a> und <a class="xref" href="host.html">Kapitel 25, „Dokumente, Regeln und Dateien eines Hosts“ im Buch <cite>Benutzerhandbuch</cite></a> aufgeführt;
+    was die Sitzung hinter den Aufrufen tut, steht in
+    <a class="xref" href="dev-session.html">Kapitel 7</a>.</p>
+<section id="dev-core-library" class="section">
+<h2 class="title"><span class="label">9.1. </span>Eine Bibliothek, kein Programm</h2>
+<p class="para"><span id="dev-core-library-indexterm-1" class="indexterm"></span><span id="dev-core-library-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/b</span>uild.sh</code> baut
+      <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> mit <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t
+      w</span>asm32-<wbr>wasip<span class="nb">1 --l</span>ibrar<span class="nb">y --r</span>elease</b> zu
+      <code class="filename made">core.wasm</code> und kopiert daneben
+      <code class="filename">web<span class="nb">/c</span>ore.mjs</code>, die Module, die keinen Bildschirm
+      brauchen, und zwei Dateien aus der Standardbibliothek der
+      Scaly-Installation: <code class="filename made">library.mjs</code> und
+      <code class="filename made">wasi.mjs</code>. Eine Bibliothek hat kein
+      <code class="function">main</code>: Die Seite erzeugt eine Instanz von ihr
+      (<code class="classname">Library</code> aus
+      <code class="filename made">library.mjs</code>), und jede Prozedur des
+      Quelltexts, die als <code class="literal">extern</code> gekennzeichnet ist und
+      einen Rumpf hat, ist ein Export, den die Seite unter seinem Namen
+      aufruft. Was das Modul in seinen globalen Variablen hält, hält es
+      beim nächsten Aufruf immer noch; mehr steckt nicht dahinter, dass
+      ein Dokument offen bleibt.</p>
+<p class="para">Der Quelltext hat vier globale Variablen, auf die es ankommt:
+      die Sitzung (<code class="varname">session</code>) mit der Speicherseite, auf
+      der sie lebt (<code class="varname">home</code>), den Text, den die Bibliothek
+      zuletzt gesagt hat (<code class="varname">said</code>, auf einer eigenen
+      Speicherseite), und das Regal der Wörterbücher für die
+      Rechtschreibung, das bleibt, wenn ein Dokument geschlossen wird.
+      Darunter folgen etwa 190 Routinen, jede ein paar Zeilen lang: Sie
+      antwortet mit -2 oder einem leeren Text, wenn kein Dokument offen
+      ist, und reicht sonst ihre Argumente an eine einzige Methode von
+      <code class="classname">Session</code> weiter. In dieser Datei wird nichts
+      entschieden. Ein Verhalten, das hierher zu gehören scheint, gehört
+      in das Paket, wo <code class="filename">tests/<wbr>run.sh</code> es ohne eine
+      Seite sichern kann.</p>
+<p class="para">Drei Konventionen regeln alles, was hinübergeht:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Zahlen</dt>
+<dd class="listitem"><p class="para">Ein Knoten ist eine Zahl, -1 heißt „keiner“, -2 „kein
+            Dokument ist offen“. Ein Schritt antwortet mit 1, wenn er
+            ausgeführt wurde, und mit 0, wenn er abgelehnt wurde; warum,
+            sagen danach die Routinen
+            <code class="function">dazy_refused_<wbr>reason</code>,
+            <code class="function">dazy_refused_<wbr>detail</code>,
+            <code class="function">dazy_refused_node</code> und
+            <code class="function">dazy_refused_said</code>. Das erste Argument
+            eines Schritts sagt, wer fragt: 0 ist der Benutzer, der von
+            dem ferngehalten wird, was die Regeln schützen, alles andere
+            der Host.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text von der Seite</dt>
+<dd class="listitem"><p class="para">Ein Name, ein Text oder ein Pfad wird für einen einzigen
+            Aufruf in den Speicher des Moduls gelegt
+            (<code class="methodname">Library.put</code>) und geht als Adresse
+            und Länge hinüber; die Routine macht daraus einen
+            <code class="classname">String</code>
+            (<code class="function">given</code>) und liest ihn während des
+            Aufrufs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text von der Bibliothek</dt>
+<dd class="listitem"><p class="para">Eine Routine, die mit Text antwortet, antwortet mit der
+            Adresse dessen, was <code class="function">say</code> auf die
+            Speicherseite <code class="varname">out</code> gelegt hat; die Länge
+            wird mit <code class="function">dazy_length</code> erfragt. Der Text
+            bleibt stehen, bis die nächste Routine aufgerufen wird, die
+            mit Text antwortet: Sie gibt die Speicherseite frei und nimmt
+            eine neue.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Liste geht als Zeilen hinüber: ein Datensatz je Zeile,
+      seine Felder durch Tabulatoren oder Leerzeichen getrennt, und
+      <code class="filename">web<span class="nb">/c</span>ore.mjs</code> zerlegt sie wieder
+      (<code class="methodname">Core.children</code>,
+      <code class="methodname">Core.catalogue</code>,
+      <code class="methodname">Core.spell_<wbr>wrong</code>). An dieser Grenze gibt es
+      kein JSON und keine Struktur im Speicher, die beide Seiten
+      kennen.</p>
+</section>
+<section id="dev-core-class" class="section">
+<h2 class="title"><span class="label">9.2. </span>Die Klasse <code class="classname">Core</code></h2>
+<p class="para"><span id="dev-core-class-indexterm-1" class="indexterm"></span><span id="dev-core-class-indexterm-2" class="indexterm"></span>Jede öffentliche Methode von <code class="classname">Core</code> hat eine
+      von drei Formen, und die drei privaten Hilfsmethoden zeigen,
+      welche:</p>
+<pre class="programlisting">
+<code class="language-javascript">#ask(routine, numbers, texts)   <span class="c">// one call, answers a number</span>
+#said(routine, numbers, texts)  <span class="c">// one call and dazy_length: answers a text</span>
+#one(<span class="k">async</span> () =&#62; { ... })       <span class="c">// several #call()s that are one answer</span></code></pre>
+<p class="para"><code class="methodname">Core.#call</code> ist der Aufruf selbst: Die
+      Methode wartet auf die Instanz, legt die Texte in den Speicher, ruft
+      die Routine auf und wirft einen Fehler, wenn der Aufruf die
+      Bibliothek beendet hat. <code class="methodname">Core.#ask</code> und
+      <code class="methodname">Core.#said</code> rufen sie innerhalb von
+      <code class="methodname">Core.#one</code> auf, und diese Methode reiht, was
+      ihr übergeben wird, hinter allem ein, was vorher gefragt wurde
+      (<a class="xref" href="dev-core.html#dev-core-turn">Abschnitt 9.3.1</a>).</p>
+<p class="para">Die Methoden stehen in den Gruppen, die die Kommentare des
+      Quelltexts nennen. Auf die folgenden Methoden stützen sich die
+      Module darüber am meisten:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Gruppe</th>
+<th class="entry" scope="col">Wozu sie dient</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">das Dokument, gelesen (<code class="methodname">Core.kind</code>, <code class="methodname">Core.parent</code>, <code class="methodname">Core.first</code>, <code class="methodname">Core.next</code>, <code class="methodname">Core.units</code>, <code class="methodname">Core.xml</code>)</td>
+<td class="entry">den Baum Knoten für Knoten durchgehen; das Dokument als Text für die Satzmaschine</td>
+</tr>
+<tr class="row"><td class="entry">Stellen (<code class="methodname">Core.keep</code>, <code class="methodname">Core.kept</code>, <code class="methodname">Core.forget</code>)</td>
+<td class="entry">acht Fächer, jedes eine Stelle, die der Kern durch jeden Schritt mitführt, ob er ausgeführt, zurückgenommen oder wiederhergestellt wird</td>
+</tr>
+<tr class="row"><td class="entry">Herkunftsangaben (<code class="methodname">Core.element_node</code>, <code class="methodname">Core.element_<wbr>index</code>, <code class="methodname">Core.own_<wbr>place</code>, <code class="methodname">Core.own_<wbr>before</code>, <code class="methodname">Core.edge</code>)</td>
+<td class="entry">vermitteln zwischen dem, was die Satzmaschine über eine Seite sagt (ein Element nach seinem Index, ein Zeichen unter den eigenen des Elements), und einer Stelle des Baums</td>
+</tr>
+<tr class="row"><td class="entry">Bewegen (<code class="methodname">Core.move</code>, <code class="methodname">Core.move_<wbr>resting</code>, <code class="methodname">Core.move_<wbr>block</code>, <code class="methodname">Core.step_<wbr>between</code>, <code class="methodname">Core.leave</code>)</td>
+<td class="entry">eine Stelle einen Schritt weiter, und was der Schritt überquert hat</td>
+</tr>
+<tr class="row"><td class="entry">Befehle (<code class="methodname">Core.type</code>, <code class="methodname">Core.erase</code>, <code class="methodname">Core.break_<wbr>paragraph</code>, <code class="methodname">Core.paste</code>, <code class="methodname">Core.mark</code>, <code class="methodname">Core.make</code> und die Befehle für Listen, Abschnitte, Tabellen)</td>
+<td class="entry">was eine Hand tut, jeder Befehl als Ganzes ausgeführt oder als Ganzes abgelehnt, über die Auswahl in den Fächern 0 und 1</td>
+</tr>
+<tr class="row"><td class="entry">was sich geändert hat (<code class="methodname">Core.typed</code>, <code class="methodname">Core.typed_<wbr>begin</code>, <code class="methodname">Core.changed</code>, <code class="methodname">Core.touched</code>)</td>
+<td class="entry">was einer Satzmaschine mitgeteilt wird, die ihre Seiten aufbewahrt, und in welche Datei ein Schritt geschrieben wurde</td>
+</tr>
+<tr class="row"><td class="entry">zurück und wieder vor (<code class="methodname">Core.group</code>, <code class="methodname">Core.undo</code>, <code class="methodname">Core.redo</code>, <code class="methodname">Core.revoke</code>)</td>
+<td class="entry">der Verlauf in Gruppen von Schritten</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-core-class-indexterm-3" class="indexterm"></span>Ein Element hat zwei Nummern, und die meisten Fehler an dieser
+      Grenze verwechseln sie. Sein <em class="emphasis">Knoten</em> ist seine
+      Nummer im Baum: Sie bleibt dieselbe, solange das Dokument offen ist,
+      durch jeden Schritt hindurch, und sie ist das, was jede Methode von
+      <code class="classname">Core</code> entgegennimmt, wenn sie nichts anderes
+      sagt. Sein <em class="emphasis">Index</em> ist seine Stelle in der
+      Dokumentreihenfolge, von 0 an über die Start-Tags gezählt: Ihn kennt
+      die Satzmaschine, weil sie das Dokument als Text liest, und er
+      ändert sich, sobald vor dem Element ein anderes hereinkommt oder
+      verschwindet. <code class="methodname">Core.element_node</code> und
+      <code class="methodname">Core.element_<wbr>index</code> machen aus dem einen das
+      andere. Alles, was von einer Seite gelesen wird, ist ein Index und
+      gilt für die Seiten, von denen es gelesen wurde; alles, was von
+      einem Befehl zum nächsten aufbewahrt wird, ist ein Knoten oder eine
+      Stelle in einem Fach.</p>
+<p class="para">Eine Stelle ist ein Behälter (ein Knoten: das Dokument oder ein
+      Element) und ein Offset in den Einheiten seines Inhalts, wobei ein
+      Zeichen der eigenen Texte des Behälters als eins zählt und ein
+      Kindelement als eins. Daneben zählen die Herkunftsangaben die
+      <em class="emphasis">eigenen Zeichen</em> eines Elements: allein die
+      Zeichen seiner Texte, wobei seine Kindelemente übergangen werden. So
+      benennt die Satzmaschine ein Zeichen
+      (<a class="xref" href="dev-engine.html#dev-engine-description">Abschnitt 10.2</a>).
+      <code class="methodname">Core.own_<wbr>place</code> macht aus einer solchen Zahl
+      eine Stelle und <code class="methodname">Core.own_<wbr>before</code> aus einer
+      Stelle die Zahl.</p>
+<p class="para">Ein neuer Aufruf entsteht so: Die Methode wird im Paket
+      geschrieben und dort getestet; <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>
+      bekommt eine Routine, die ohne Sitzung mit -2 oder einem leeren Text
+      antwortet und sonst die Methode aufruft;
+      <code class="classname">Core</code> bekommt eine Methode über
+      <code class="methodname">Core.#ask</code> oder
+      <code class="methodname">Core.#said</code>, mit einem Kommentar, der sagt,
+      womit sie antwortet, denn die Module darüber lesen diese Datei.
+      Eine Antwort, die zwei Routinen braucht, wird mit
+      <code class="methodname">Core.#one</code> und
+      <code class="methodname">Core.#call</code> geschrieben, nie mit zwei
+      öffentlichen Methoden.</p>
+</section>
+<section id="dev-core-hold" class="section">
+<h2 class="title"><span class="label">9.3. </span>Was gelten muss</h2>
+<section id="dev-core-turn" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>Eine Antwort, die mehrere Aufrufe braucht, ist ein Zug</h3>
+<p class="para"><span id="dev-core-turn-indexterm-1" class="indexterm"></span>Viele Antworten bestehen aus mehr als einem Aufruf der Bibliothek:
+        ein Text aus seiner Adresse und dann seiner Länge; ein Schritt aus
+        dem Schritt und dann dem, was er überquert hat
+        (<code class="methodname">Core.move</code>); eine Datei aus ihrem Text,
+        dessen Länge und der Auskunft, ob sie noch zum Dokument gehört
+        (<code class="methodname">Core.file_<wbr>written</code>);
+        <code class="methodname">Core.typed</code> aus sechs Aufrufen. Jede
+        dieser Antworten läuft innerhalb von
+        <code class="methodname">Core.#one</code>; diese Methode kettet, was ihr
+        übergeben wird, an ein einziges Promise, sodass zwischen dem
+        ersten und dem letzten Aufruf nichts anderes von der Bibliothek
+        verlangt wird.</p>
+<p class="para">Der Grund: Auf jeden Aufruf wird gewartet, und in einer Seite
+        fragt mehr als einer. Eine Leiste fragt nach ihrem Zustand,
+        während ein Dokument gespeichert wird, ein Bedienfeld liest die
+        Struktur, während getippt wird. Ohne den Zug würde eine zweite
+        Frage zwischen „Wo liegt der Text?“ und „Wie lang ist er?“ den
+        Text ersetzen, und wer zuerst gefragt hat, läse die Länge einer
+        anderen Antwort. Das ist geschehen: Die Leiste fragte nach ihrem
+        Zustand, während die Seite die Dateien las, die sie gerade
+        geöffnet hatte; die Seite hielt daraufhin einen falschen Text für
+        das, „was auf der Platte liegt“, und jedes Speichern wurde
+        abgelehnt.</p>
+<p class="para">Eine neue Methode, die mehr als einen Aufruf macht, wird
+        deshalb als eine einzige Funktion geschrieben, die
+        <code class="methodname">Core.#one</code> übergeben wird, und verwendet
+        darin <code class="methodname">Core.#call</code>. Ein Aufruf von
+        <code class="methodname">Core.#ask</code> oder einer öffentlichen Methode
+        aus einer solchen Funktion heraus wartet auf den Zug, in dem er
+        selbst steht, und kehrt nie zurück. Kein Test unter node bemerkt
+        einen fehlenden Zug, weil ein Test auf jeden Aufruf wartet, bevor
+        er den nächsten macht; der Fehler zeigt sich in einer Seite, unter
+        Last.</p>
+<p class="para">Nicht jede Antwort aus mehreren Aufrufen ist ein Zug.
+        <code class="methodname">Core.kept</code> (der Behälter, dann der
+        Offset), <code class="methodname">Core.unit</code> und
+        <code class="methodname">Core.edge</code> (eine Zahl, dann das, was die
+        Routine in einer globalen Variablen der Bibliothek hinterlassen
+        hat), <code class="methodname">Core.refusal</code> und
+        <code class="methodname">Core.source</code> fragen in eigenen Zügen,
+        einer hinter dem anderen. Ein Ganzes sind sie nur, weil die Regel
+        des nächsten Abschnitts jeden, der sie aufruft, in eine
+        Reihenfolge bringt. Wer eine von ihnen von außerhalb dieser
+        Reihenfolge aufruft oder eine Methode ihrer Art hinzufügt, legt
+        sie zuerst in einen einzigen Zug.</p>
+</section>
+<section id="dev-core-order" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>Ein Befehl sind viele Züge, und nur der Aufrufer ordnet sie</h3>
+<p class="para">Der Zug aus <a class="xref" href="dev-core.html#dev-core-turn">Abschnitt 9.3.1</a> macht eine Antwort
+        zu einem Ganzen. Einen Befehl macht er nicht zu einem Ganzen. Ein
+        Befehl des Editors will vom Kern Dutzende von Dingen (wo die
+        Schreibmarke steht, was vor ihr steht, ein Schritt, wieder die
+        Schreibmarke), und ein zweiter Befehl, der dazwischen beginnt,
+        findet die Schreibmarke noch nicht dort vor, wohin der erste sie
+        bringt. <code class="classname">Core</code> weiß nicht, was ein Befehl
+        ist, und kann das nicht verhindern.</p>
+<p class="para">Die Reihenfolge wird deshalb eine Ebene höher hergestellt:
+        Alles, was eine Seite von einem Editor verlangt, geht durch
+        <code class="methodname">View.run</code>
+        (<a class="xref" href="dev-view.html#dev-view-turn">Abschnitt 13.5.1</a>), und ein Programm ohne Ansicht
+        wartet auf jeden Befehl, bevor es den nächsten gibt
+        (<a class="xref" href="editor-api.html#editor-api-order">Abschnitt 23.12, „Ein Befehl nach dem anderen“ im Buch <cite>Benutzerhandbuch</cite></a>). Ein Modul, das
+        <code class="classname">Core</code> an der Ansicht vorbei direkt aus einem
+        Listener aufruft, ist in jedem Test richtig und in einer Seite
+        falsch.</p>
+</section>
+<section id="dev-core-microtasks" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>Der Kern antwortet in Mikrotasks, nicht in Tasks</h3>
+<p class="para"><span id="dev-core-microtasks-indexterm-1" class="indexterm"></span>Die Bibliothek läuft im Thread der Seite selbst, und ein Aufruf
+        kehrt sofort zurück; asynchron wird eine Methode von
+        <code class="classname">Core</code> allein durch das Promise um sie herum.
+        Ihre Antworten kommen deshalb als Mikrotasks an, und Mikrotasks
+        laufen, bevor der Browser mit dem Ereignis fortfährt, das er
+        gerade zustellt. Alles, was der erste Listener eines Tastendrucks
+        anstößt, über wie viele awaits es auch geht, ist fertig, bevor
+        derselbe Tastendruck den nächsten Listener erreicht.</p>
+<p class="para">Was schiefgeht: Ein Listener für <code class="literal">keydown</code>
+        fragt den Kern, baut aus der Antwort eine Karte oder ein Menü und
+        legt den Fokus darauf; der Tastendruck, der danach verlangt hat,
+        ist noch unterwegs und wird dann auch der Karte oder dem Menü
+        zugestellt. Eine Karte, die mit der Eingabetaste geöffnet worden
+        war, erhielt eben diesen Tastendruck und übernahm ihre erste
+        Zeile. Ein Tastendruck, der etwas öffnet, muss dort enden
+        (<code class="literal">preventDefault</code>, und
+        <code class="literal">stopPropagation</code>, wenn ein anderer Listener auf
+        ihn reagieren würde) oder es aus einem Task heraus öffnen
+        (<code class="function">setTimeout</code>).</p>
+<p class="para">Unter node stellt nichts einen Tastendruck über Listener zu,
+        also sichert das kein Test. Das ist einer der Gründe, warum eine
+        Änderung an einem Bedienfeld in einem Browser ausprobiert wird
+        (<a class="xref" href="dev-view.html#dev-view-browser">Abschnitt 13.5.14</a>).</p>
+</section>
+<section id="dev-core-said" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>Der Text der Bibliothek wird vor dem nächsten Aufruf gelesen</h3>
+<p class="para">Die nächste Routine, die mit Text antwortet, gibt frei, was
+        <code class="function">say</code> auf seine Speicherseite gelegt hat. In der
+        Seite kopiert <code class="methodname">Core.#said</code> den Text im
+        selben Zug heraus (<code class="methodname">Library.text</code>), und
+        <code class="methodname">Core.file_<wbr>bytes</code> kopiert die Bytes
+        (<code class="literal">.slice()</code>), denn
+        <code class="methodname">Library<wbr>.bytes</code> ist eine Sicht auf den
+        Speicher des Moduls: Nach dem nächsten Aufruf enthält sie etwas
+        anderes, und wenn der Speicher wächst, ist sie abgetrennt.</p>
+<p class="para">Zwei Routinen verwenden, was der Aufruf davor gesagt hat, und
+        werden über <code class="methodname">Core.#text</code> aufgerufen:
+        <code class="function">dazy_attribute</code> und
+        <code class="function">dazy_mark_<wbr>value</code> antworten mit einer Zahl, und
+        der Wert ist das, „was dieser Aufruf gesagt hat“. Sie sind das
+        Muster für eine Antwort, die „nichts“ oder ein Text ist; eine neue
+        wird genauso geschrieben, innerhalb eines einzigen Zugs.</p>
+</section>
+<section id="dev-core-trap" class="section">
+<h3 class="title"><span class="label">9.3.5. </span>Ein Aufruf, der die Bibliothek beendet, wirft einen Fehler, und das Dokument ist verloren</h3>
+<p class="para">Ein Trap oder eine Panik des Scaly-Programms lässt die Instanz
+        dort stehen, wo sie angehalten hat. <code class="classname">Library</code>
+        verwirft sie und antwortet mit einem Status, der nicht 0 ist;
+        <code class="methodname">Core.#call</code> wirft
+        „<var class="replaceable">Routine</var> ended the library“ (die
+        Routine hat die Bibliothek beendet). Der nächste Aufruf bekäme
+        eine frische Instanz, deren globale Variablen so sind, wie der
+        Quelltext sie schreibt: keine Sitzung, keine Wörterbücher. Nichts
+        in <code class="filename">web/</code> fängt das auf, und das mit Absicht:
+        Das Dokument, das offen war, ist nicht zurückzubekommen, und ein
+        Editor, der weitermachte, würde Seiten eines Dokuments zeigen, das
+        der Kern nicht mehr hält.</p>
+<p class="para">Für den Entwickler heißt das: Eine Panik im Paket ist nie ein
+        abgelehnter Schritt. Eine Routine, die scheitern kann, sagt das
+        mit einer Zahl; eine Bereichsüberschreitung im Paket beendet die
+        Sitzung jedes Benutzers, der auf sie trifft. Aus diesem Grund
+        zieht <code class="classname">Check</code> seine Schritte zufällig
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+<section id="dev-core-slots" class="section">
+<h3 class="title"><span class="label">9.3.6. </span>Die acht Fächer sind vergeben</h3>
+<p class="para"><span id="dev-core-slots-indexterm-1" class="indexterm"></span>Eine Stelle, die mit <code class="methodname">Core.keep</code> aufbewahrt
+        wird, führt der Kern bei jedem Schritt mit; nur so lässt sich eine
+        Stelle über eine Änderung hinweg halten. Es gibt acht Fächer, und
+        im Kern ist kein Besitzer vermerkt, also teilen sich die Module
+        die Fächer nach Absprache:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Fach</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">Wem es gehört</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0, 1</td>
+<td class="entry"><code class="constant">ANCHOR</code>, <code class="constant">FOCUS</code></td>
+<td class="entry">der Auswahl: Die eigenen Befehle des Kerns lesen die beiden Fächer, der Editor belegt sie</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><code class="constant">SCOUT</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ditor.mjs</code>: eine Stelle, mit der man sich umsieht und die vergessen wird, bevor die Methode zurückkehrt</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry"><code class="constant">LINK</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ditor.mjs</code>: wo der Text eines Links begann, während er eingesetzt wird (<a class="xref" href="dev-editor.html#dev-editor-carries">Abschnitt 12.6.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"></td>
+<td class="entry">frei</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry"></td>
+<td class="entry">der Sitzung, während einer ihrer Befehle über die Auswahl läuft: ein Cursor (<a class="xref" href="dev-session.html#dev-session-slots">Abschnitt 7.13.24</a>)</td>
+</tr>
+<tr class="row"><td class="entry">6, 7</td>
+<td class="entry"><code class="constant">FROM</code>, <code class="constant">TO</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: die Enden eines Bereichs, während seine Stichwörter hereinkommen (<a class="xref" href="dev-index.html">Kapitel 16</a>) – und der Sitzung, während einer ihrer Befehle über die Auswahl läuft: die beiden Enden der Auswahl in ihrer Reihenfolge</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Allein Fach 4 ist frei. Die Fächer 5, 6 und 7 wirken von einer
+        Seite aus frei, weil nur ein einziges Modul in
+        <code class="filename">web/</code> sie nennt, sind es aber nicht: Während
+        ein Befehl der Sitzung über die Auswahl läuft – das Legen oder
+        Wegnehmen einer Auszeichnung, ein Attribut von Absätzen, eine
+        Liste, das Suchen, die Auswahl als Tokens –, bewahrt der Kern in
+        5 einen Cursor und in 6 und 7 die beiden Enden der Auswahl auf und
+        leert alle drei, wenn er fertig ist (<a class="xref" href="dev-session.html#dev-session-slots">Abschnitt 7.13.24</a>).
+        <code class="filename">web<span class="nb">/t</span>erms.mjs</code> bewahrt trotzdem eine Stelle
+        in 7 auf, und das geht nur gut, weil zwischen seinem
+        <code class="methodname">Core.keep</code> und seinem
+        <code class="methodname">Core.kept</code> nichts einen dieser Befehle
+        vom Kern verlangt. Ein Modul, das so viel nicht versprechen kann,
+        nimmt Fach 4, benennt es an seinem Kopf als Konstante, vergisst es,
+        wenn es fertig ist, und wird in diese Tabelle eingetragen. Zwei
+        Nutzer eines Fachs scheitern erst, wenn beide in demselben Befehl
+        am Werk sind, und das zeigt kein Test des einen oder des
+        anderen.</p>
+<p class="para">Das letzte Argument von <code class="methodname">Core.keep</code>,
+        <var class="parameter">behind</var>, sagt, was aus der Stelle wird, wenn
+        genau dort Inhalt hereinkommt: Sie bleibt vor dem, was
+        hereinkam, oder geht dahinter. Die Schreibmarke wird mit dem
+        Argument aufbewahrt (was getippt wird, steht vor der
+        Schreibmarke); der Anfang eines Bereichs wird ohne das Argument
+        aufbewahrt.</p>
+</section>
+<section id="dev-core-typed" class="section">
+<h3 class="title"><span class="label">9.3.7. </span><code class="methodname">Core.typed</code> und <code class="methodname">Core.changed</code> zählen, wie der Parser zählt</h3>
+<p class="para"><span id="dev-core-typed-indexterm-1" class="indexterm"></span><span id="dev-core-typed-indexterm-2" class="indexterm"></span>Von einem Setzen der Seiten zum nächsten zeichnet die Sitzung auf,
+        was die Schritte getan haben (<a class="xref" href="dev-session.html">Kapitel 7</a>).
+        <code class="methodname">Core.typed_<wbr>begin</code> beginnt die
+        Aufzeichnung; <code class="methodname">Core.typed</code> antwortet mit
+        <code class="literal">null</code> (nichts), mit einem Objekt
+        <code class="literal">{ element, from, count, text }</code>, wenn sich der
+        Text EINES zusammenhängenden Stücks der eigenen Zeichen eines
+        Elements geändert hat und sonst nichts, oder mit
+        <code class="literal">'more'</code>.
+        <code class="methodname">Core.changed</code> antwortet auf dieselben drei
+        Weisen eine Ebene höher: <code class="literal">{ parent, at, was, now }</code>,
+        wenn sich der Inhalt eines einzigen Elements geändert hat; ab dem
+        Index <code class="property">at</code> stehen dann <code class="property">now</code>
+        Elemente, wo zuvor <code class="property">was</code> standen.</p>
+<p class="para">Alle vier Zahlen der ersten Antwort und alle der zweiten sind
+        Indizes und Anzahlen, wie der Parser der Satzmaschine sie hat,
+        nicht wie JavaScript sie hat: ein Element nach seinem Index,
+        Zeichen, wie der Parser sie liefert. Das Ende einer Zeile in einer
+        Datei sind für den Parser zwei Zeichen (ein Datensatzende und ein
+        Datensatzanfang, 0x0D 0x0A im Baum); ein Absatz,
+        der über drei Zeilen geschrieben ist, hat deshalb vier eigene
+        Zeichen mehr, als sein Text auf der Seite hat. Der Editor reicht
+        die Antwort an die Satzmaschine weiter, wie sie ist
+        (<a class="xref" href="dev-editor.html#dev-editor-paths">Abschnitt 12.5.2</a>), und darf sie nicht aus einer
+        JavaScript-Zeichenkette neu auszählen.</p>
+<p class="para">Beide Methoden fallen auf <code class="literal">'more'</code> zurück,
+        wenn die Bibliothek mit etwas antwortet, das nicht stimmen kann
+        (ein Element -1, ein Bereich, der vor seinem Elternelement
+        beginnt). Kann die Sitzung eine Änderung nicht genau angeben,
+        lautet die Antwort immer „more“, nie ist sie eine Vermutung: Der
+        Preis ist ein Gesamtsatz, eine falsche Antwort dagegen ergibt eine
+        Seite, die einen Text zeigt, den das Dokument nicht hat.
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> prüft die Seiten eines
+        Editors, der diese Antworten verwendet, an denen eines Editors,
+        der es nie tut.</p>
+</section>
+<section id="dev-core-xml" class="section">
+<h3 class="title"><span class="label">9.3.8. </span>In dem, was <code class="methodname">Core.xml</code> schreibt, zählen andere</h3>
+<p class="para"><span id="dev-core-xml-indexterm-1" class="indexterm"></span><code class="methodname">Core.xml</code> schreibt das Dokumentelement (oder
+        einen beliebigen Knoten), wie der Baum es hat: nur das
+        Dokumentelement, ohne das, was in der Datei davor steht und was
+        der Editor als seinen <code class="property">prolog</code> aufbewahrt. Es
+        ist nicht der Text einer Datei (das ist
+        <code class="methodname">Core.file</code>: die Bytes, die gelesen wurden,
+        geändert, wo sich das Dokument geändert hat); es ist das, was die
+        Satzmaschine zum Setzen bekommt.</p>
+<p class="para">Sein Schreiber (<code class="function">write_text</code> in
+        <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Tree<wbr>.scaly</code>) macht
+        aus den zwei Zeichen eines Zeilenendes ein
+        <code class="literal">\n</code>, schreibt einen Wagenrücklauf, der allein
+        steht, als <code class="literal">&#38;#13;</code> und einen Zeilenvorschub,
+        der allein steht, als <code class="literal">&#38;#10;</code>, und die drei
+        Markup-Zeichen als Referenzen. Ein Offset im geschriebenen Text
+        ist also kein Offset in Einheiten: Ein Zeilenende ist ein
+        geschriebenes Zeichen und zwei Einheiten.</p>
+<p class="para">Zwei Leser zählen in diesem Text und versagen unbemerkt,
+        wenn sich der Schreiber ändert.
+        <code class="methodname">Editor<wbr>.source</code> macht aus
+        <code class="methodname">Core.source_from</code> (Bytes in UTF-8) einen
+        Offset in der Zeichenkette. Und der Gang durch die Stellen, an
+        denen die Wörter eines Eintrags des Stichwortverzeichnisses
+        stehen, liest <code class="methodname">Core.xml</code> mit einem eigenen
+        Scanner und zählt Einheiten, wie dieser Schreiber sie schreibt
+        (<a class="xref" href="dev-index.html">Kapitel 16</a>); seine Stellen werden am Dokument
+        geprüft, bevor an ihnen etwas getan wird, und
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> tippt an ihnen.
+        Ändert sich, wie Text oder ein Element geschrieben wird, so wird
+        das in beiden nachgezogen, ebenso in
+        <code class="methodname">Editor<wbr>.targets</code>; diese Methode findet die
+        IDs des Dokuments mit einem regulären Ausdruck im zuletzt
+        gesetzten Text.</p>
+</section>
+<section id="dev-core-one" class="section">
+<h3 class="title"><span class="label">9.3.9. </span>Ein Dokument ist offen, und Öffnen schließt</h3>
+<p class="para"><code class="function">dazy_open</code> schließt noch vor dem Parsen,
+        was offen war, ganz gleich, ob sich das neue Dokument öffnen
+        lässt: Ein misslungenes Öffnen lässt den Kern ohne Dokument zurück, und jede
+        Routine antwortet von da an mit -2 oder einem leeren Text. Die
+        Speicherseite der Sitzung wird als Ganzes freigegeben, also
+        überlebt kein Knoten, kein Fach und keine Regel; nur die
+        Wörterbücher bleiben. Deshalb teilt der Editor dem Kern bei jedem
+        Öffnen alles von Neuem mit
+        (<code class="methodname">Editor.open</code>: die Zelle der Tabelle, den
+        bevorzugten Absatz, <code class="methodname">Core.exact</code>, die
+        Sprachen, die Inseln, die Blöcke, die Namen, die ihre Zeilen
+        behalten), und ein Modul, das dem Kern eine Regel mitgeteilt hat
+        (<code class="methodname">Core.protect</code>,
+        <code class="methodname">Core.spell_<wbr>apart</code>), teilt sie ihm erneut
+        mit, nachdem ein Dokument neu geöffnet wurde. Wird das vergessen,
+        zeigt es sich erst, wenn ein Dokument zum ersten Mal neu geladen
+        wird, zum Beispiel weil sich seine Dateien unter dem Editor
+        geändert haben.</p>
+</section>
+</section>
+<section id="dev-core-tests" class="section">
+<h2 class="title"><span class="label">9.4. </span>Die Tests</h2>
+<p class="para"><span id="dev-core-tests-indexterm-1" class="indexterm"></span><span id="dev-core-tests-indexterm-2" class="indexterm"></span>Jeder Test unter <code class="filename">tests<span class="nb">/w</span>eb/</code> geht durch
+      <code class="classname">Core</code>, eine fehlerhafte Methode lässt also viele
+      von ihnen fehlschlagen. Zwei sind dieser Schicht am nächsten.
+      <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code> öffnet den Brief aus
+      <code class="filename">tests<span class="nb">/d</span>ata/</code>, lässt ihn von der Satzmaschine
+      setzen und prüft jeden Textlauf jeder Seite über die
+      Herkunftsangaben am Dokument: das Element eines Index, die Stelle
+      eines eigenen Zeichens, die Kante, die eine Stelle zeigt; dann tippt
+      er dort, wo die Seite „angeklickt“ wurde, und nimmt das Getippte
+      zurück. <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> verwendet den Kern
+      allein, ohne Satzmaschine: Dokumente werden als die Dateien
+      geschrieben, aus denen sie gelesen wurden.</p>
+<p class="para">Beide nehmen das Verzeichnis entgegen, das
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> geschrieben hat; der erste
+      außerdem das Verzeichnis einer Satzmaschine
+      (<a class="xref" href="dev-engine.html">Kapitel 10</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/probe.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/files.mjs ~/core tests/data</code></pre>
+<p class="para">Der erste Test endet mit einer Zeile, die sagt, was er
+      geprüft hat und was ein Tastendruck im Kern und mit seiner Seite
+      kostet:</p>
+<pre class="screen">
+dazy-web: PASS (the page held against the document 5 times: 548 runs, 1348 characters at their place, 2696 edges that are their places; 217 steps of the caret through the document and back; 300 keystrokes, each 0.03 ms in the core and 4.59 ms with its page; the core's memory 12386304 bytes, the engine's 25755648)</pre>
+<p class="para">Was für das Paket selbst gelten muss, testet
+      <code class="filename">tests/<wbr>run.sh</code> ohne eine Seite; eine Methode, die
+      nur über <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> erreichbar ist, hat
+      dort keinen Test – das ist das Argument dafür, diese Datei schlank
+      zu halten.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-page.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil III. Der Editor in einer Seite</span></a><a rel="next" class="next" href="dev-engine.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. Die Satzmaschine</span></a></nav>
+</footer>
+</body>
+</html>

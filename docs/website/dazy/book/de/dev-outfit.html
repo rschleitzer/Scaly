@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 23. Die Ausstattung als Liste und Stempel – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-docbook.html" title="Teil V. DocBook">
+<link rel="prev" href="dev-html.html" title="Kapitel 22. Die Stylesheets für HTML">
+<link rel="next" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-outfit.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-docbook.html">Teil V. DocBook</a></li><li><span aria-current="page">Kapitel 23. Die Ausstattung als Liste und Stempel</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-html.html" title="Kapitel 22. Die Stylesheets für HTML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Teil V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-outfit.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-outfit" class="chapter">
+<h1 class="title"><span class="label">Kapitel 23. </span>Die Ausstattung als Liste und Stempel</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-list"><span class="label">23.1. </span>Die Liste</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp"><span class="label">23.2. </span>Der Stempel</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-script"><span class="label">23.3. </span>Was das Skript tut</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-page"><span class="label">23.4. </span>Die Ausstattung in einer Seite</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-rules"><span class="label">23.5. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-owed"><span class="label">23.5.1. </span>Nach einer Änderung an einer Datei der Ausstattung ist vor dem Commit der Stempel fällig</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-version-once"><span class="label">23.5.2. </span>Die Version zählt zwischen zwei Commits einmal weiter</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-two-readers"><span class="label">23.5.3. </span>Zwei Leser des Stempels sagen dasselbe</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-changed-left"><span class="label">23.5.4. </span>Eine geänderte Kopie bleibt, wie sie ist</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-last"><span class="label">23.5.5. </span>Der Stempel wird zuletzt geschrieben, und eine halb geschriebene Kopie ist keine geänderte</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-no-route"><span class="label">23.5.6. </span>Die Seite schreibt mit den Händen, die der Server hat</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-catalogue"><span class="label">23.5.7. </span>Der Katalog nennt den Dokumenttyp und keine Deklaration</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-top"><span class="label">23.5.8. </span>Ein Buch wird auf der obersten Ebene seines Verzeichnisses begonnen</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-derived"><span class="label">23.5.9. </span>Was die Seite einer Kopie entnimmt, wird bei jedem Öffnen abgeleitet</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-line"><span class="label">23.5.10. </span>Die Zeile der Ausstattung hat ein eigenes Element</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-tests"><span class="label">23.6. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-outfit-indexterm-1" class="indexterm"></span>Die Ausstattung für DocBook ist das, womit ein DocBook-Dokument
+    gelesen, gesetzt und bearbeitet wird: der Dokumenttyp, die
+    SGML-Deklaration für XML, eine Katalogdatei, die Stylesheets und die
+    Hinweise. Ein Buch bewahrt eine Kopie davon in seinem eigenen
+    Verzeichnis auf und wird mit dieser Kopie gesetzt, sodass die Seite,
+    die bearbeitet wurde, die Seite bleibt, die gedruckt wird, gleich
+    welche Ausstattung dazy inzwischen hat (<a class="xref" href="outfit.html">Kapitel 13, „Die Ausstattung für DocBook“ im Buch <cite>Benutzerhandbuch</cite></a> sagt das für
+    alle, die sie verwenden).</p>
+<p class="para">Im Repository ist die Ausstattung kein eigenes Verzeichnis. Sie
+    ist eine Liste von Dateien, die dort liegen, wo an ihnen gearbeitet
+    wird, und ein Stempel, der die Liste mit einer Version nennt. Ein
+    einziges Skript, <code class="filename">docbook/<wbr>outfit.py</code>, kennt die
+    Liste, schreibt den Stempel und schreibt Kopien. Die Seite der
+    Anwendung hat einen zweiten Leser des Stempels,
+    <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code>; mit ihm sagt sie, was eine
+    Kopie in einem geöffneten Verzeichnis ist, und schreibt eine, wenn
+    das verlangt wird. Dieses Kapitel handelt von der Liste, dem Stempel
+    und den beiden Lesern, und davon, was nach einer Änderung an
+    irgendeiner Datei der Ausstattung für sie fällig ist.</p>
+<section id="dev-outfit-list" class="section">
+<h2 class="title"><span class="label">23.1. </span>Die Liste</h2>
+<p class="para"><span id="dev-outfit-list-indexterm-1" class="indexterm"></span><span id="dev-outfit-list-indexterm-2" class="indexterm"></span>Die Liste ist die Funktion <code class="function">files_here</code> des
+      Skripts. <b class="command">python<span class="nb">3 d</span>ocbook/<wbr>outfit.p<span class="nb">y --l</span>ist</b> gibt
+      sie aus, mit den Namen, die die Dateien in einer Kopie
+      haben:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">in einer Kopie</th>
+<th class="entry" scope="col">im Repository</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">LICENSE</code>,
+              <code class="filename made">catalog</code>,
+              <code class="filename made">dazy.dtd</code>,
+              <code class="filename made">xml.dcl</code></td>
+<td class="entry"><code class="filename">docbook/<wbr>LICENSE</code>,
+              <code class="filename">docbook/<wbr>catalog</code>,
+              <code class="filename">docbook/<wbr>dazy.dtd</code>,
+              <code class="filename">docbook/<wbr>xml.dcl</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">docbook.ed</code></td>
+<td class="entry"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code>: Die
+              Hinweise liegen bei der Anwendung, die sie einem Dokument
+              unterlegt, und das Skript nimmt sie von dort</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dsssl/</code></td>
+<td class="entry">jede Datei aus <code class="filename">docbook/<wbr>dsssl/</code>,
+              deren Name auf <code class="literal">.dsl</code>,
+              <code class="literal">.css</code> oder <code class="literal">.js</code> endet,
+              und <code class="filename">docbook/<wbr>dsssl/<wbr>README.md</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dazy.outfit</code></td>
+<td class="entry"><code class="filename">docbook/<wbr>dazy<wbr>.outfit</code>, der Stempel:
+              nicht auf der Liste, aber mit ihr kopiert</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Stylesheets werden an den Endungen ihrer Namen erkannt;
+      eine neue Datei <code class="filename made">dsssl/<wbr>more.dsl</code>
+      ist also eine Datei der Ausstattung, ohne dass im Skript eine Zeile
+      geändert wird. Nicht auf der Liste steht, was eine Kopie zum
+      Drucken nicht braucht: das Skript selbst, der Vergleich mit dem
+      Schema, der Generator <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code>,
+      die Tests. Auch die Griffe
+      <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> stehen nicht darauf:
+      Sie gehören zu einem Editor, und zum Drucken braucht die
+      Ausstattung nur die Satzmaschine.</p>
+<p class="para">Der Text der Lizenz steht auf der Liste, weil eine Kopie das
+      Repository verlässt. <code class="filename">docbook/<wbr>LICENSE</code> ist
+      derselbe Text wie die Datei <code class="filename">LICENSE</code> des
+      Repositorys, und die Stylesheets nennen in ihrem Kopf „the file
+      LICENSE of the outfit“ (die Datei LICENSE der Ausstattung), nie
+      eine Datei des Repositorys.</p>
+</section>
+<section id="dev-outfit-stamp" class="section">
+<h2 class="title"><span class="label">23.2. </span>Der Stempel</h2>
+<p class="para"><span id="dev-outfit-stamp-indexterm-1" class="indexterm"></span><span id="dev-outfit-stamp-indexterm-2" class="indexterm"></span>Der Stempel ist eine Textdatei:</p>
+<pre class="screen">
+dazy outfit: DocBook
+version: 14
+date: 2026-12-29
+from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
+
+# ... a note for whoever finds the file in a copy ...
+
+9a6a420cc53ab3fc58a4150c0cad62125083889fcff95895ade349c225d4140e  LICENSE
+6f0ea979b5ea58d5e08eb0ef22c1351e774db10b30b760fec5cad3af99398cd6  catalog
+...</pre>
+<p class="para">Ein Leser entnimmt ihm vier Dinge und übergeht jede andere
+      Zeile: die erste Zeile, die genau <code class="literal">dazy outfit:
+      DocBook</code> lauten muss; eine Zeile
+      <code class="literal">version:</code> mit einer Zahl über 0; eine Zeile
+      <code class="literal">date:</code>; und jede Zeile, die aus 64
+      Hexadezimalziffern, zwei Leerzeichen und einem Namen besteht. Ein
+      Text ohne die erste Zeile oder ohne Version ist kein
+      Stempel.</p>
+<p class="para">Die Prüfsumme einer Datei ist der SHA-256-Wert ihrer Bytes,
+      wobei jedes Zeilenende aus zwei Zeichen, einem Wagenrücklauf und
+      einem Zeilenvorschub, als ein Zeilenvorschub zählt. Eine
+      Arbeitskopie, die Zeilenenden umwandelt, hat damit keine Datei
+      geändert, und eine Kopie, die über einen Windows-Rechner gegangen
+      ist, ist immer noch die Kopie, die sie war.</p>
+<p class="para">Die Version ist eine Zahl, die für jede Ausstattung, die anders
+      ist und in einen Commit kommt, um eins weiterzählt. Sie sagt nichts
+      darüber, wie viel sich geändert hat. Am Stempel wird eine Kopie
+      erkannt, und ebenso, dass sie unverändert ist: Jede Datei, die der
+      Stempel nennt, liegt dann in der Kopie mit der Prüfsumme, die der
+      Stempel angibt.</p>
+</section>
+<section id="dev-outfit-script" class="section">
+<h2 class="title"><span class="label">23.3. </span>Was das Skript tut</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --c</span>heck</b></dt>
+<dd class="listitem"><p class="para">Prüft die Ausstattung des Repositorys an ihrem Stempel
+            (<code class="function">check_here</code>). Die Prüfung schlägt fehl,
+            wenn sich eine Datei geändert hat und der Stempel nicht, wenn
+            eine Datei hinzugekommen oder weggefallen ist, und wenn der
+            Stempel dieselbe Version hat wie der Stempel aus dem letzten
+            Commit, aber andere Prüfsummen nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --s</span>tamp</b></dt>
+<dd class="listitem"><p class="para">Bringt den Stempel auf den Stand der Dateien
+            (<code class="function">stamp_here</code>): Er bekommt neue
+            Prüfsummen, das heutige Datum und die nächste Version, oder
+            er behält die Version, die er hat
+            (<a class="xref" href="dev-outfit.html#dev-outfit-version-once">Abschnitt 23.5.2</a>). Stimmt
+            der Stempel, meldet das Skript das und schreibt
+            nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.py <var class="replaceable">Verzeichnis</var></b></dt>
+<dd class="listitem"><p class="para">Schreibt eine Kopie oder übernimmt eine neuere
+            Ausstattung anstelle einer älteren Kopie, die unverändert
+            ist (<code class="function">lay</code>). Jede Datei wird
+            zuerst unter einem Namen mit <code class="literal">.new</code> dahinter
+            geschrieben und dann an ihre Stelle verschoben; eine Datei,
+            die die ältere Kopie hatte und die diese Ausstattung nicht
+            mehr hat, wird entfernt; der Stempel wird zuletzt
+            geschrieben. Danach meldet das Skript, wie ein Dokument mit
+            der Kopie gesetzt wird und wie es seinen Dokumenttyp
+            nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --c</span>heck <var class="replaceable">Verzeichnis</var></b></dt>
+<dd class="listitem"><p class="para">Meldet, was in einem Verzeichnis liegt: die Version der
+            Kopie, die Version, die dazy hat, wenn sie davon abweicht,
+            und die Dateien, die nicht mehr so sind, wie der Stempel der
+            Kopie es angibt (<code class="function">check</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Exit-Status ist 0, wenn das Verzeichnis diese Ausstattung
+      hat, 1, wenn nichts geschrieben wurde oder eine Prüfung einen
+      Unterschied gefunden hat, und 2, wenn die Argumente keinen Sinn
+      ergeben. <code class="function">lay</code> schreibt in fünf Fällen nichts
+      und nennt jeden: Die Ausstattung des Repositorys stimmt nicht mit
+      ihrem eigenen Stempel überein; das Verzeichnis hat keinen Stempel,
+      aber Dateien mit diesen Namen und anderem Inhalt; die Kopie wurde
+      geändert; die Kopie ist neuer als diese Ausstattung; das Ziel ist
+      kein Verzeichnis.</p>
+</section>
+<section id="dev-outfit-page" class="section">
+<h2 class="title"><span class="label">23.4. </span>Die Ausstattung in einer Seite</h2>
+<p class="para"><span id="dev-outfit-page-indexterm-1" class="indexterm"></span><span id="dev-outfit-page-indexterm-2" class="indexterm"></span>Der Build der Anwendung führt das Skript aus
+      (<code class="filename">app<span class="nb">/b</span>uild.sh</code>): Die Ausstattung wird in
+      <code class="filename made">page<span class="nb">/o</span>utfit/<wbr>docbook/</code> des Builds
+      geschrieben, wie jede Kopie. Die Seite kann deshalb jede Datei
+      ihrer eigenen Ausstattung holen, und den Stempel zuerst.
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code> prüft eine Kopie in einem
+      geöffneten Verzeichnis an dieser Ausstattung. Das Modul kennt keine
+      Seite; die Klasse bekommt das Verzeichnis (ein
+      <code class="classname">Desk</code>,
+      <a class="xref" href="dev-app-page.html">Kapitel 19</a>) und liest und schreibt durch dieses
+      Objekt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.own</code></dt>
+<dd class="listitem"><p class="para">Der Stempel der eigenen Ausstattung der Seite; null, wenn
+            die Seite ohne Ausstattung gebaut wurde. Dann wird von einer
+            Ausstattung nichts gesagt und nichts geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.copies</code>,
+          <code class="methodname">Outfit<wbr>.nearest</code></dt>
+<dd class="listitem"><p class="para">Jeder Stempel unter den Dateien des Verzeichnisses,
+            jeweils mit dem Verzeichnis, in dem er liegt; und von diesen
+            die Kopie, mit der ein Dokument gesetzt wird, bestimmt
+            danach, wo Kopie und Dokument liegen: die Kopie neben dem
+            Dokument oder neben einem Verzeichnis, in dem das Dokument
+            liegt, von mehreren die nächstgelegene, und wenn zwei gleich
+            nah sind, keine von ihnen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.state</code></dt>
+<dd class="listitem"><p class="para">Was eine Kopie ist: ihre Version und ihr Datum, die
+            Dateien, die dort nicht so liegen, wie ihr Stempel es angibt
+            (<code class="property">changed</code>), und ob die Seite eine neuere
+            Ausstattung hat oder eine ältere (<code class="property">newer</code>,
+            <code class="property">older</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.lay</code></dt>
+<dd class="listitem"><p class="para">Schreibt die Ausstattung der Seite in das Verzeichnis:
+            wenn dort keine Kopie liegt, und an die Stelle einer älteren
+            Kopie, die unverändert ist. Die Antwort enthält
+            <code class="property">done</code>, die geschriebenen Dateien
+            <code class="property">written</code>, die übrig gebliebenen Dateien
+            <code class="property">left</code> und, wenn es nicht gelungen ist,
+            <code class="property">why</code>, einen der Werte
+            <code class="literal">none</code>, <code class="literal">changed</code>,
+            <code class="literal">newer</code>, <code class="literal">others</code>,
+            <code class="literal">failed</code>;
+            <code class="methodname">Outfit.why</code> gibt jeden Grund in
+            Worten an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.begin</code></dt>
+<dd class="listitem"><p class="para">Beginnt ein leeres Buch: legt die Ausstattung in
+            <code class="filename made">docbook/</code>, wenn dort keine
+            Kopie liegt, und schreibt ein Dokument
+            <code class="filename made">book.xml</code> aus einem Kapitel
+            mit einem Absatz. Das Dokument nennt als Dokumenttyp den der
+            Kopie, mit dem öffentlichen Bezeichner, den ihr Katalog hat,
+            und mit dem Weg vom Dokument zur Kopie.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.parts</code></dt>
+<dd class="listitem"><p class="para">Die Dateien der Kopien, die keine Stylesheets sind, mit
+            denen eine Seite gesetzt wird: was
+            <code class="filename made">dsssl/<wbr>dazy.dsl</code> und
+            <code class="filename made">dsssl/<wbr>html.dsl</code> der Kopie
+            als Entitäten nennen, und
+            <code class="filename made">dsssl/<wbr>html.dsl</code> selbst, das
+            HTML erzeugt und keine Seiten. Eine Seite, die die
+            Stylesheets eines Verzeichnisses zur Wahl anbietet, lässt
+            diese Dateien aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Seite nennt die Version einer Kopie in ihrer Leiste, und
+      wenn sie eine neuere Ausstattung hat, meldet sie das in einer Zeile
+      mit zwei Schaltflächen: Die eine übernimmt die neuere Ausstattung
+      und öffnet das Dokument neu, die andere räumt die Zeile bis zur
+      nächsten Version weg. Die Seite schreibt nur, wenn eine
+      Schaltfläche es verlangt. Was sie mit diesen Antworten tut, steht in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>.</p>
+</section>
+<section id="dev-outfit-rules" class="section">
+<h2 class="title"><span class="label">23.5. </span>Was gelten muss</h2>
+<section id="dev-outfit-stamp-owed" class="section">
+<h3 class="title"><span class="label">23.5.1. </span>Nach einer Änderung an einer Datei der Ausstattung ist vor dem Commit der Stempel fällig</h3>
+<p class="para"><span id="dev-outfit-stamp-owed-indexterm-1" class="indexterm"></span>Wer die DTD, die Deklaration, den Katalog, ein Stylesheet, die
+        Stilvorlage oder das Skript der HTML-Seiten, das README der
+        Stylesheets, die Hinweise oder die Lizenz ändert, führt</p>
+<pre class="programlisting">
+<code class="language-sh">python3 docbook/outfit.py --stamp</code></pre>
+<p class="para">aus und nimmt den Stempel in den Commit der Änderung auf. Am
+        Stempel erkennen ein Buch und eine Seite, welche Ausstattung sie
+        haben. Stimmt der Stempel nicht mit den Dateien überein, ist jede
+        Kopie, die aus diesem Commit geschrieben wird, nach ihrem eigenen
+        Stempel eine „geänderte Kopie“, und eine geänderte Kopie wird nie
+        überschrieben.</p>
+<p class="para">Ein Fehlschlag ist laut:
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> beginnt seinen letzten
+        Teil mit <b class="command">outfit.p<span class="nb">y --c</span>heck</b> und schlägt fehl.
+        Drei sind still, und ihretwegen hat diese Regel einen Abschnitt.
+        <code class="function">lay</code> weigert sich, aus einer Ausstattung zu
+        schreiben, deren Stempel nicht stimmt; also baut
+        <code class="filename">app<span class="nb">/b</span>uild.sh</code> die Anwendung
+        <em class="emphasis">ohne</em> die Ausstattung und meldet das in
+        einer Zeile seiner Ausgabe; die Seite eines solchen Builds sagt
+        nichts von einer Ausstattung und bietet nicht an, ein Buch zu
+        beginnen; und <code class="filename">tests/<wbr>outfit.mjs</code> findet im
+        Build keine Ausstattung und wird namentlich übersprungen. Alles
+        ist grün, und der Anwendung fehlt ein Teil.
+        <code class="filename">tools/<wbr>release.sh</code> lässt das nicht durch: Es
+        bricht ab, wenn die Seite, die es gebaut hat, keine Ausstattung
+        hat.</p>
+</section>
+<section id="dev-outfit-version-once" class="section">
+<h3 class="title"><span class="label">23.5.2. </span>Die Version zählt zwischen zwei Commits einmal weiter</h3>
+<p class="para">Eine Kopie im Verzeichnis eines Buchs wird mit der Ausstattung
+        von dazy allein anhand der Zahl verglichen: höher ist neuer. Zwei
+        Ausstattungen, die sich unterscheiden, dürfen deshalb nie
+        dieselbe Zahl haben. Und wer einen Nachmittag lang an einem
+        Stylesheet arbeitet und dabei zehnmal stempelt, damit die Tests
+        weiterlaufen, soll nicht zehn Zahlen verbrauchen.</p>
+<p class="para"><code class="function">stamp_here</code> fragt git nach dem Stempel
+        des Commits, auf dem der Quellbaum steht
+        (<code class="function">committed</code>). Hat der Stempel im Quellbaum
+        die Version aus dem Commit, zählt die Version um eins weiter. Hat
+        sie seit diesem Commit schon weitergezählt, behält der Stempel
+        seine Zahl, und nur die Prüfsummen und das Datum werden neu
+        geschrieben. Ein Stempel, der nie in einen Commit kam, behält die
+        Zahl, die er hat. Und <code class="function">check_here</code> schlägt
+        fehl, wenn der Stempel die Version aus dem Commit und andere
+        Prüfsummen hat: Dateien haben sich geändert und wurden irgendwo
+        gestempelt, ohne dass die Zahl weiterzählte, und zwei
+        Ausstattungen hätten dieselbe Zahl.</p>
+<p class="para">Außerhalb eines Repositorys gibt es keinen Stempel aus einem
+        Commit, nach dem zu fragen wäre, und jedes Stempeln, das einen
+        Unterschied findet, ergibt die nächste Zahl. So wird eine neuere
+        Ausstattung für einen Versuch erzeugt: Das Skript, der Stempel
+        und die Dateien werden in ein Verzeichnis kopiert, das nicht
+        unter git steht, mit den Unterverzeichnissen, die das Skript
+        erwartet (<code class="filename made">docbook/</code> und
+        <code class="filename made">app<span class="nb">/h</span>andles/</code>); dort wird eine
+        Datei geändert und dann gestempelt. Wird diese Ausstattung in
+        <code class="filename made">page<span class="nb">/o</span>utfit/<wbr>docbook/</code> der Kopie
+        einer gebauten Anwendung geschrieben, ergibt das eine Seite, die
+        „eine neuere Ausstattung hat“.
+        <code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code> und
+        <code class="filename">tests/<wbr>outfit.mjs</code> erzeugen ihre neuere
+        Ausstattung auf diese Weise.</p>
+</section>
+<section id="dev-outfit-two-readers" class="section">
+<h3 class="title"><span class="label">23.5.3. </span>Zwei Leser des Stempels sagen dasselbe</h3>
+<p class="para"><span id="dev-outfit-two-readers-indexterm-1" class="indexterm"></span><span id="dev-outfit-two-readers-indexterm-2" class="indexterm"></span>Der Stempel wird im Skript von python gelesen und in der Seite
+        von JavaScript, und drei Dinge sind zweimal geschrieben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">was ein Stempel ist: <code class="function">stamp_of</code> in
+            beiden Dateien, dieselben vier Arten von Zeilen;</p>
+</li>
+<li class="listitem"><p class="para">die Prüfsumme: <code class="function">digest</code> im Skript,
+            <code class="function">digest_of</code> im Modul, und bei beiden
+            zählt ein Zeilenende aus zwei Zeichen als eines;</p>
+</li>
+<li class="listitem"><p class="para">was eine geänderte Datei ist: eine, deren Prüfsumme von
+            der des Stempels abweicht, <em class="emphasis">es sei denn</em>,
+            die neuere Ausstattung hat für diesen Namen genau diese
+            Prüfsumme (<code class="function">state_of</code> mit
+            <code class="literal">digests</code>;
+            <code class="methodname">Outfit<wbr>.state</code> mit dem eigenen Stempel
+            der Seite).</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Änderung an dem einen Leser wird auch an dem anderen
+        vorgenommen. Gehen die beiden auseinander, nennt das Skript eine
+        Kopie unverändert, die für die Seite geändert ist, oder
+        umgekehrt, und ein Autor erfährt über ein und dasselbe
+        Verzeichnis zweierlei.
+        <code class="filename">tests/<wbr>outfit.mjs</code> prüft mit dem
+        Leser der Seite jede Datei der gebauten Ausstattung an ihrem
+        Stempel: Damit liest das Modul, was das Skript geschrieben hat;
+        und beide Tests sichern, dass eine Datei, deren Zeilenenden
+        umgewandelt wurden, nicht als geändert gilt.</p>
+</section>
+<section id="dev-outfit-changed-left" class="section">
+<h3 class="title"><span class="label">23.5.4. </span>Eine geänderte Kopie bleibt, wie sie ist</h3>
+<p class="para">Keiner der beiden Leser überschreibt eine Kopie, in der eine
+        Datei von ihrem Stempel abweicht. Sie nennen die Dateien und
+        schreiben nichts. Eine Kopie, die abweicht, ist jemandes Arbeit,
+        vielleicht ein Parameter, der spätnachts vor einem Abgabetermin
+        geändert wurde, und ein Werkzeug, das stillschweigend die Datei
+        der Ausstattung zurücklegt, hat diese Arbeit vernichtet. Was ein
+        Buch anders will, gehört in ein eigenes Stylesheet über dem der
+        Kopie (<a class="xref" href="adapting.html#adapting-own">Abschnitt 16.1, „Drei Dinge, die ein Stylesheet neu bestimmt“ im Buch <cite>Benutzerhandbuch</cite></a>), und die Meldungen beider
+        Leser sagen das; um die Ausstattung zu übernehmen, wie sie ist,
+        wird die Kopie zuerst von Hand entfernt.</p>
+<p class="para">Dieselbe Vorsicht gilt, wenn es keinen Stempel gibt: In ein
+        Verzeichnis, das eine <code class="filename made">dazy.dtd</code>
+        anderen Inhalts und keinen Stempel hat, wird nicht geschrieben.
+        Und auch eine Kopie, die neuer ist als die vorliegende
+        Ausstattung, bleibt unangetastet, denn ein älteres dazy darf ein
+        Buch nicht zurückversetzen. Gesichert wird das durch beide Tests,
+        Fall für Fall.</p>
+</section>
+<section id="dev-outfit-stamp-last" class="section">
+<h3 class="title"><span class="label">23.5.5. </span>Der Stempel wird zuletzt geschrieben, und eine halb geschriebene Kopie ist keine geänderte</h3>
+<p class="para">Eine Kopie wird Datei für Datei geschrieben, und das kann
+        unterbrochen werden. Würde der neue Stempel zuerst geschrieben,
+        hätte eine unterbrochene Kopie die neue Version und alte Dateien:
+        Sie wäre nach ihrem Stempel geändert und bliebe für immer
+        unangetastet. Deshalb
+        kommt der Stempel zuletzt. Eine Kopie, die unterbrochen wurde,
+        hat dann den alten Stempel, einige alte Dateien und einige neue,
+        und genau dafür hat die Regel für eine geänderte Datei ihre
+        Ausnahme: Eine Datei, die so ist, wie die neuere Ausstattung sie
+        hat, gilt nicht als geändert. Der nächste Lauf macht dort weiter, wo
+        der letzte aufgehört hat.</p>
+<p class="para">Gesichert wird das durch den letzten Fall von
+        <code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code> und durch die halb
+        geschriebene Kopie von
+        <code class="filename">tests/<wbr>outfit.mjs</code>.</p>
+</section>
+<section id="dev-outfit-no-route" class="section">
+<h3 class="title"><span class="label">23.5.6. </span>Die Seite schreibt mit den Händen, die der Server hat</h3>
+<p class="para"><span id="dev-outfit-no-route-indexterm-1" class="indexterm"></span>Die Seite schreibt eine Ausstattung mit den beiden Aufrufen, die
+        sie für jede Datei eines geöffneten Verzeichnisses hat:
+        <code class="methodname">Desk.write</code> für eine Datei, die da ist,
+        und <code class="methodname">Desk.make</code> für eine, die nicht da
+        ist. Für die Ausstattung ist keine Route des Servers
+        hinzugekommen, und es soll auch keine hinzukommen: Jede Route ist
+        ein Weg in ein Verzeichnis des Benutzers
+        (<a class="xref" href="dev-server.html">Kapitel 18</a>), und eine Route, die viele Dateien
+        auf einmal schreibt oder eine entfernt, wäre ein breiterer Weg,
+        als der Editor braucht.</p>
+<p class="para">Daraus folgt ein Unterschied zwischen den beiden Lesern. Das
+        Skript entfernt eine Datei, die die neuere Ausstattung nicht mehr
+        hat. Die Seite kann das nicht: Die Datei bleibt, der neue Stempel
+        nennt sie nicht, und <code class="methodname">Outfit.lay</code> gibt
+        ihren Namen in <code class="property">left</code> zurück, damit die Seite
+        ihn nennen kann. <code class="filename">tests/<wbr>outfit.mjs</code> sichert,
+        dass die Datei bleibt und genannt wird.</p>
+</section>
+<section id="dev-outfit-catalogue" class="section">
+<h3 class="title"><span class="label">23.5.7. </span>Der Katalog nennt den Dokumenttyp und keine Deklaration</h3>
+<p class="para"><span id="dev-outfit-catalogue-indexterm-1" class="indexterm"></span><code class="filename">docbook/<wbr>catalog</code> hat einen einzigen Eintrag:
+        den öffentlichen Bezeichner des Dokumenttyps und daneben
+        <code class="filename made">dazy.dtd</code>. Die Satzmaschine liest
+        zu jeder Datei, die sie liest, den Katalog, der neben dieser
+        Datei liegt. Weil die
+        SGML-Deklaration <code class="filename made">xml.dcl</code> der
+        Kopie auf der Kommandozeile als Datei genannt wird, vor dem
+        Dokument, wird der Katalog der Kopie gelesen, und ein Dokument,
+        das seinen Dokumenttyp allein mit dem öffentlichen Bezeichner
+        nennt, wird gesetzt.</p>
+<p class="para">Ein Kommentar in einem Katalog steht zwischen zwei Paaren von
+        Bindestrichen und endet beim nächsten Paar; der Kommentar am Kopf
+        der Datei enthält deshalb keine zwei Bindestriche. Was der
+        Katalog nicht haben darf, ist ein Eintrag
+        <code class="literal">SGMLDECL</code>. Eine Deklaration, die in einem
+        Katalog genannt ist, wird jeder Datei mitgegeben, die neben dem
+        Katalog oder mit ihm gelesen wird, auch dem Stylesheet, und ein
+        Stylesheet ist SGML und kein XML: Es scheitert an seinem ersten Element mit
+        <samp class="computeroutput">unknown declaration type
+        "element"</samp> (unbekannte Art von Deklaration
+        „element“). Dasselbe gilt für einen Katalog, der mit
+        <code class="option"><span class="nb">-c</span></code> angegeben wird, und für einen eigenen Katalog
+        eines Buchs neben dessen Stylesheet. Gesichert wird das durch
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>: Es legt ein Buch so
+        an, wie das README es sagt, setzt es mit seinem Stylesheet an
+        drei Stellen und mit <code class="option"><span class="nb">-c</span></code> und schreibt dann einen
+        solchen Katalog neben das Stylesheet, um zu sehen, dass die
+        Satzmaschine anhält, wie das README warnt.</p>
+</section>
+<section id="dev-outfit-top" class="section">
+<h3 class="title"><span class="label">23.5.8. </span>Ein Buch wird auf der obersten Ebene seines Verzeichnisses begonnen</h3>
+<p class="para"><span id="dev-outfit-top-indexterm-1" class="indexterm"></span>Der Editor übergibt der Satzmaschine das Dokument als Datei
+        auf der obersten Ebene des Verzeichnisses, in dem sie arbeitet,
+        aus welchem Verzeichnis das Dokument auch gelesen wurde
+        (<a class="xref" href="dev-editor.html">Kapitel 12</a>). Ein Dokument, das zwei
+        Verzeichnisse tiefer liegt und seine DTD mit einem Pfad von dort
+        nennt, wo es liegt, wird vom Kern gelesen und von der
+        Satzmaschine nicht gesetzt: Von der obersten Ebene aus führt der
+        Pfad nirgendwohin. <code class="methodname">Outfit<wbr>.begin</code> kann ein
+        Buch überall schreiben und schreibt den Weg zur Kopie richtig,
+        was ein Test sichert; die Anwendung aber beginnt ein Buch nur auf
+        der obersten Ebene, mit der Kopie in
+        <code class="filename made">docbook/</code> darunter. Bevor eine
+        Schaltfläche ein Buch anderswo beginnen kann, muss der Editor ein
+        Dokument dort setzen können, wo es liegt.</p>
+</section>
+<section id="dev-outfit-derived" class="section">
+<h3 class="title"><span class="label">23.5.9. </span>Was die Seite einer Kopie entnimmt, wird bei jedem Öffnen abgeleitet</h3>
+<p class="para">Hat ein Verzeichnis eine Kopie und ist nichts anderes
+        angegeben, setzt die Seite ein Dokument mit
+        <code class="filename made">dsssl/<wbr>dazy.dsl</code> der Kopie (nur
+        wenn das Verzeichnis außerhalb der Kopien kein Stylesheet hat),
+        liest <code class="filename made">xml.dcl</code> der Kopie vor dem
+        Dokument und legt ihm die Hinweise der Kopie unter. Nichts davon
+        wird in die Einstellungen des Verzeichnisses geschrieben. Alles wird
+        jedes Mal, wenn die Seite geöffnet wird, neu ermittelt, aus den
+        Stempeln, die dann dort liegen; eine Kopie, die verschoben oder
+        entfernt wird oder zu der ein eigenes Stylesheet des Buchs
+        hinzukommt, ändert also, was die Seite tut, ohne dass eine
+        Einstellung zu berichtigen wäre.</p>
+<p class="para">Gemerkt wird einzig „not now“ (nicht jetzt) für eine neuere
+        Ausstattung, und das merkt sich der Browser, unter dem Schlüssel
+        des Verzeichnisses (<code class="literal">dazy.outfit.</code> und der
+        Schlüssel): Es ist ein Wunsch der Person an diesem Browser, keine
+        Eigenschaft des Buchs.</p>
+</section>
+<section id="dev-outfit-line" class="section">
+<h3 class="title"><span class="label">23.5.10. </span>Die Zeile der Ausstattung hat ein eigenes Element</h3>
+<p class="para">Die Zeile, die eine neuere Ausstattung anbietet, hat
+        Schaltflächen, und sie steht in einem eigenen Element der Leiste,
+        mit der ID <code class="literal">outfit</code>. Die Zeile unter den Seiten,
+        in der die Seite sagt, was sie gelesen hat, mit der ID
+        <code class="literal">said</code>, ist Text, den die Seite als Ganzes neu
+        schreibt, jedes Mal, wenn ein Wörterbuch angekommen ist. Eine
+        Schaltfläche, die in diese Zeile gestellt wird, ist mit dem
+        nächsten Wörterbuch verschwunden, einige Sekunden nachdem die
+        Seite geöffnet wurde; die Version jeder Kopie steht dort als
+        Text, und sonst nichts von der Ausstattung.</p>
+</section>
+</section>
+<section id="dev-outfit-tests" class="section">
+<h2 class="title"><span class="label">23.6. </span>Die Tests, die es sichern</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-outfit-tests-indexterm-1" class="indexterm"></span>Das Skript, ausgeführt als letzter Teil von
+            <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> und für sich
+            allein: Der Stempel stimmt mit den Dateien überein; eine
+            geschriebene Kopie besteht aus jeder Datei und dem Stempel,
+            und beim zweiten Schreiben wird nichts geschrieben; ist eine
+            Satzmaschine genannt, wird ein Dokument neben der Kopie, das
+            nur den öffentlichen Bezeichner nennt, allein mit der Kopie
+            gesetzt und ergibt dasselbe PDF wie mit der Ausstattung des
+            Repositorys; eine geänderte Kopie, umgewandelte Zeilenenden,
+            ein Verzeichnis mit einer eigenen Datei; eine neuere
+            Ausstattung, außerhalb des Repositorys erzeugt und
+            übernommen, eine ältere abgelehnt, eine halb geschriebene
+            Kopie fortgesetzt. In das Repository wird nichts
+            geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-outfit-tests-indexterm-2" class="indexterm"></span>Das Modul, am ausliefernden Programm geprüft, als Teil von
+            <code class="filename">tests/<wbr>app.sh</code>: dieselben Fälle über den
+            Leser der Seite und die Routen des Servers, ein zweites
+            Programm, dessen Seite eine neuere Ausstattung hat, ein
+            leeres Buch, das begonnen, vom Kern geöffnet und von der
+            Satzmaschine mit dem Stylesheet der Kopie gesetzt wird, in
+            das getippt und das gespeichert wird. Namentlich
+            übersprungen, wenn der Build keine Ausstattung hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fresh.mjs</code></dt>
+<dd class="listitem"><p class="para">Auf einem Rechner, der nichts gebaut hat, nach dem
+            Installationsskript: Die Seite der installierten Anwendung
+            hat ihre Ausstattung mit ihrem Stempel, „begin a book here“
+            (hier ein Buch beginnen) legt sie in das Verzeichnis, und das
+            Buch wird mit seiner Kopie gesetzt
+            (<a class="xref" href="dev-release.html#dev-release-fresh">Abschnitt 24.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Als die Tests für dieses Kapitel liefen, begann der Teil des
+      Skripts so:</p>
+<pre class="screen">
+ok    the outfit for DocBook, version 15 of 2026-12-29: 54 files, as its stamp says
+ok    written into a directory: 55 files with the stamp, unchanged by its check</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-html.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 22. Die Stylesheets für HTML</span></a><a rel="next" class="next" href="part-dev-release.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil VI. Releases und die Bücher</span></a></nav>
+</footer>
+</body>
+</html>

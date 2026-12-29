@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-building.html" title="Chapter 2. Building It">
 <link rel="next" href="part-dev-document.html" title="Part II. The Document">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-testing.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Tests</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Building It"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-document.html" title="Part II. The Document"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-testing.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-testing" class="chapter">
@@ -397,29 +399,35 @@ node tests/web/keys.mjs ~/core ~/engine tests/data app/handles/docbook.json</cod
             names a book, a part, a chapter or an appendix, and the
             section it names is in that chapter's file; and the
             User's Guide refers to every line of it where it tells
-            its reader of help. Which place and which language the
+            its reader of help -- the same of every set in another
+            language the tree has. Which place and which language the
             page's module says, of what a page and a browser can say.
-            The pages of the build: a first page that leads to the
-            three books, a page for every line of the table with its
-            section on it, the style sheet and the search, and no
-            PDF. The program: it hands them out as a page, a style
-            sheet and scripts, answers no path that climbs out of
+            The pages of the build, in every language it has them in:
+            a first page that leads to the books, a page for every
+            line of the table with its section on it, the style sheet
+            and the search, no PDF, and the addresses of the PDFs the
+            pages lead to, which the suite's build is told
+            (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Section 2.8.1</a>). The program:
+            it hands them out as a page, a style sheet and scripts,
+            in every language, answers no path that climbs out of
             them, and keeps a file of the same name in an open
             directory apart; a page without handbooks, and one that
-            has them in a second language. What needs the pages is
-            skipped by name where the build has none
-            (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>).</p>
+            has them in a second language which lacks a page
+            (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Section 19.17.30</a>). What
+            needs the pages is skipped by name where the build has
+            none (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>).</p>
 </dd>
 </div>
 </dl>
 </div>
-<p class="para">A run here ended with</p>
+<p class="para">A run ends with a line for each of the four,</p>
 <pre class="screen">
-dazy-app: PASS (161 checks: ...)
-dazy-open: PASS (64 checks: ...)
-dazy-outfit: PASS (39 checks: ...)
-dazy-help: PASS (43 checks: the table of where one is, held against the books; the handbooks of the build (en) -- a page for every line of the table, handed out by the program as pages, a style sheet and scripts; a page without them has no entry; in a second language under the same names)</pre>
-<p class="para">each line saying in words what was checked.
+dazy-app: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-open: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-outfit: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-help: PASS (<var class="replaceable">n</var> checks: the table of where one is, held against the books; the handbooks of the build (en, de) -- a page for every line of the table, handed out by the program as pages, a style sheet and scripts; a page without them has no entry; in a second language under the same names, and in English where that language has no page)</pre>
+<p class="para">each line saying in words what was checked, and the last
+      one the languages the build has the handbooks in.
       <a class="xref" href="dev-server.html#dev-server-tests">Section 18.11</a> and
       <a class="xref" href="dev-app-page.html#dev-app-page-tests">Section 19.18</a> say which rule each of them
       holds.</p>

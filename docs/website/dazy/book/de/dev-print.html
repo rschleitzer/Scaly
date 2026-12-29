@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 21. Die Stylesheets für den Druck – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-docbook.html" title="Teil V. DocBook">
+<link rel="prev" href="dev-dtd.html" title="Kapitel 20. Der Dokumenttyp von DocBook">
+<link rel="next" href="dev-html.html" title="Kapitel 22. Die Stylesheets für HTML">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-print.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-docbook.html">Teil V. DocBook</a></li><li><span aria-current="page">Kapitel 21. Die Stylesheets für den Druck</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-dtd.html" title="Kapitel 20. Der Dokumenttyp von DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Teil V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-html.html" title="Kapitel 22. Die Stylesheets für HTML"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-print.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-print" class="chapter">
+<h1 class="title"><span class="label">Kapitel 21. </span>Die Stylesheets für den Druck</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-print.html#dev-print-files"><span class="label">21.1. </span>Wie die Dateien die Arbeit aufteilen</a></li>
+<li class="section"><a href="dev-print.html#dev-print-rule"><span class="label">21.2. </span>Wie eine Regel geschrieben wird</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-lines"><span class="label">21.2.1. </span>Zeilen, die das Stylesheet schreibt</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again"><span class="label">21.2.2. </span>Ein Text, der noch einmal gezeigt wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-sgml"><span class="label">21.3. </span>Was gelten muss: SGML liest die Datei zuerst</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-sgml-markup"><span class="label">21.3.1. </span>Ein Kleiner-als-Zeichen vor einem Buchstaben ist Markup, auch in einer Zeichenkette und in einem Kommentar</a></li>
+<li class="section"><a href="dev-print.html#dev-print-sgml-ascii"><span class="label">21.3.2. </span>Die Dateien sind ASCII</a></li>
+<li class="section"><a href="dev-print.html#dev-print-sgml-declaration"><span class="label">21.3.3. </span>Die SGML-Deklaration für XML ist nie die des Stylesheets</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-names"><span class="label">21.4. </span>Was gelten muss: Namen und was sie verdecken</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-names-class"><span class="label">21.4.1. </span>Eine Prozedur heißt nicht wie eine Flow-Objekt-Klasse</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-hide"><span class="label">21.4.2. </span>Eine Variable, die wie eine Prozedur heißt, verdeckt sie</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-letstar"><span class="label">21.4.3. </span>Ein Name wird in einem <code class="code">let*</code> einmal gebunden</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-rest"><span class="label">21.4.4. </span>Weitere Argumente sind <code class="code">#!rest</code>, wahlfreie <code class="code">#!optional</code></a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-language"><span class="label">21.4.5. </span>Großbuchstaben und die Reihenfolge von Texten brauchen eine Sprache, die das Stylesheet nicht hat</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-root"><span class="label">21.4.6. </span>Die Regel <code class="literal">root</code> fragt nach dem Dokumentelement</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-external"><span class="label">21.4.7. </span>Eine Erweiterung der Satzmaschine wird erfragt und über <code class="code">apply</code> aufgerufen</a></li>
+<li class="section"><a href="dev-print.html#dev-print-own-names"><span class="label">21.4.8. </span>Namen, die das Stylesheet eines Buchs neu definiert, behalten ihre Argumente</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-char"><span class="label">21.5. </span>Was gelten muss: Merkmale und was geerbt wird</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-char-style"><span class="label">21.5.1. </span>Ein <code class="code">style</code> nimmt nur Merkmale an, die geerbt werden</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-inherited"><span class="label">21.5.2. </span>Was einen geerbten Wert erfragt, wird im Wert eines Merkmals aufgerufen</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-footnote"><span class="label">21.5.3. </span>Eine Fußnote am Fuß der Seite bestimmt jedes Merkmal neu</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-box"><span class="label">21.5.4. </span>Was in einem Kasten steht, rückt durch eigene Einzüge und Abstände nach innen</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-units"><span class="label">21.5.5. </span>Ein <code class="literal">em</code> ist die Größe der Grundschrift, wo immer es steht</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-language"><span class="label">21.5.6. </span>Eine Sprache ist ein Symbol in Großbuchstaben, an einer Gruppe oder einer Sequenz</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-marks"><span class="label">21.6. </span>Was gelten muss: Absätze, Modi und die Stellen eines Editors</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-own-paragraph"><span class="label">21.6.1. </span>Jedes Element, das Text aufnimmt, erzeugt seinen eigenen Absatz oder sein eigenes Stück einer Zeile</a></li>
+<li class="section"><a href="dev-print.html#dev-print-no-paragraph"><span class="label">21.6.2. </span>Ein Element, das Absätze enthält, erzeugt in seiner eigenen Regel keinen</a></li>
+<li class="section"><a href="dev-print.html#dev-print-block-in-line"><span class="label">21.6.3. </span>Ein Block wird nicht im Absatz dessen verarbeitet, was ihn enthält</a></li>
+<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.4. </span>In einem Modus mit einer einzigen Standardregel wird das Eigene des Dokuments außerhalb des Modus verarbeitet</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.5. </span>Ein Text, der noch einmal gezeigt wird, löst keinen Verweis auf und ruft keine Fußnote auf</a></li>
+<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.6. </span>Eine Seitenfolge, deren Ende offen ist, endet mit einer Stelle, die keine Spur hinterlässt und keine Seite kostet</a></li>
+<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.7. </span>Nichts, was der Dokumenttyp zulässt, hält die Satzmaschine an</a></li>
+<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.8. </span>Nummern und Marken neben einem Listing sind eine Tabelle mit einer einzigen Tabellenzeile</a></li>
+<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.9. </span>Ein Zeichen, das das Stylesheet in einen Text schreibt, ist eines, das jede Schrift hat</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-pages"><span class="label">21.7. </span>Was gelten muss: Seiten, Zusammenhalt und Spalten</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-keep-next"><span class="label">21.7.1. </span><code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> nimmt den ganzen Absatz mit</a></li>
+<li class="section"><a href="dev-print.html#dev-print-measured"><span class="label">21.7.2. </span>Eine Vorgabe, die Seitenumbrüche verschiebt, wird gemessen, an der Kopie eines Buchs</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-table"><span class="label">21.7.3. </span>Nichts, was lang werden kann, ist eine Tabelle innerhalb von Spalten</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-room"><span class="label">21.7.4. </span>Was eine Gruppe in Spalten beginnt, verlangt keinen Raum vor sich</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-width"><span class="label">21.7.5. </span>Eine Breite ist die der Spalte</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-heading"><span class="label">21.7.6. </span>Eine Überschrift bleibt nur in einer neueren Satzmaschine bei den Spalten hinter ihr</a></li>
+<li class="section"><a href="dev-print.html#dev-print-space-before"><span class="label">21.7.7. </span>Der Abstand vor einem Block ist der größere der beiden, die aufeinandertreffen, und nie negativ</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-name"><span class="label">21.8. </span>Was gelten muss: Namen in einer Zeile</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-name-procedures"><span class="label">21.8.1. </span>Eine Regel, die einen Namen setzt, geht über eine der Prozeduren</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-pieces"><span class="label">21.8.2. </span>Die Satzmaschine setzt einen Namen in Stücken</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-least"><span class="label">21.8.3. </span>Das kleinste Stück eines Namens ist eine gemessene Vorgabe, und Satzmaschinen dreier Altersstufen umbrechen einen Namen verschieden</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-where"><span class="label">21.8.4. </span>Eine Regel darf nachsehen, wo ihr Knoten steht, weil ein Modus gemeinsam genutzt wird</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-blank"><span class="label">21.8.5. </span>Eine Option mit ihrem Argument ist ein Ganzes</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-index"><span class="label">21.9. </span>Was gelten muss: das Stichwortverzeichnis</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-index-text"><span class="label">21.9.1. </span>Stichwörter mit demselben Text sind eine einzige Zeile, und die Ordnung ist niedergeschrieben</a></li>
+<li class="section"><a href="dev-print.html#dev-print-index-engine"><span class="label">21.9.2. </span>Die Seitenzahl ist Sache der Satzmaschine</a></li>
+<li class="section"><a href="dev-print.html#dev-print-index-keeps"><span class="label">21.9.3. </span>Was in einer Zeile des Stichwortverzeichnisses zusammenbleibt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-param"><span class="label">21.10. </span>Was gelten muss: Parameter und Satzmaschinen verschiedenen Alters</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-param-comment"><span class="label">21.10.1. </span>Ein Parameter hat seinen Kommentar über sich und seinen Namen im README</a></li>
+<li class="section"><a href="dev-print.html#dev-print-older"><span class="label">21.10.2. </span>Was nur eine neuere Satzmaschine tut, steht unter „With an older engine“</a></li>
+<li class="section"><a href="dev-print.html#dev-print-stamp"><span class="label">21.10.3. </span>Nach einer Änderung an einer dieser Dateien ist der Stempel der Ausstattung fällig</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-tests"><span class="label">21.11. </span>Die Tests, die sie sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-print-indexterm-1" class="indexterm"></span>Die Stylesheets in <code class="filename">docbook/<wbr>dsssl/</code> setzen
+    DocBook zu Seiten: zu einem PDF und zu den Seiten, die der Editor
+    zeigt – es sind dieselben Seiten. Sie sind DSSSL, neu geschrieben für
+    die Satzmaschine von dazzle und für eine Seite, die bearbeitet wird,
+    und dieser zweite Zweck prägt fast jede ihrer Regeln. Dieses Kapitel
+    sagt, wie die Dateien die Arbeit aufteilen, wie eine Regel
+    geschrieben wird und was gelten muss, wenn eine geändert wird. Das
+    meiste, was gelten muss, ist eine Falle: etwas, in das die
+    naheliegende Art, eine Regel zu schreiben, hineinläuft – in SGML, in
+    der Sprache, in der Satzmaschine oder im Editor, der die Seiten
+    liest.</p>
+<p class="para">Was die Stylesheets tun, Parameter für Parameter, steht in ihrem
+    README, <code class="filename">docbook/<wbr>dsssl/<wbr>README.md</code>, und für
+    Benutzer in <a class="xref" href="pages.html">Kapitel 14, „Wie eine Seite entsteht“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="parameters.html">Kapitel 15, „Die Parameter der Stylesheets“ im Buch <cite>Benutzerhandbuch</cite></a> und
+    <a class="xref" href="adapting.html">Kapitel 16, „Ein eigenes Stylesheet“ im Buch <cite>Benutzerhandbuch</cite></a>. Nichts davon wird hier wiederholt. Die
+    Sprache und die Satzmaschine gehören zu dazzle und haben ein eigenes
+    Buch, das dazzle-Buch; ist eine Falle die der Satzmaschine, sagt
+    dieses Kapitel, was wissen muss, wer diese Stylesheets schreibt, und
+    nennt die Stelle dort.</p>
+<section id="dev-print-files" class="section">
+<h2 class="title"><span class="label">21.1. </span>Wie die Dateien die Arbeit aufteilen</h2>
+<p class="para"><span id="dev-print-files-indexterm-1" class="indexterm"></span><code class="filename">docbook/<wbr>dsssl/<wbr>dazy.dsl</code> ist das Stylesheet, das
+      man der Satzmaschine nennt. Es ist ein SGML-Dokument mit einer
+      einzigen Spezifikation, <code class="literal">dazy</code>, und enthält selbst
+      fast keine Regel: Seine Dokumenttypdeklaration nennt dreißig
+      Dateien als Entitäten, und sein Rumpf besteht aus den Referenzen
+      auf sie, eine nach der anderen. Vor der ersten Referenz deklariert
+      es, was die Satzmaschine über den Standard hinaus hat und was die
+      Stylesheets überall verwenden (die Merkmale, nach denen ein langer Name
+      umbrochen wird, die beiden Prozeduren für die Kopfzeile einer
+      Vorderseite und einer ersten Seite). Die Dateien folgen dann in
+      vier Gruppen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Womit eine Regel geschrieben wird</dt>
+<dd class="listitem"><p class="para"><code class="filename">docbook/<wbr>dsssl/<wbr>param.dsl</code>, jeder
+            Parameter mit seinem Kommentar;
+            <code class="filename">docbook/<wbr>dsssl/<wbr>lib.dsl</code>, kleine Prozeduren
+            für Knoten, Zeichenketten und Längen;
+            <code class="filename">docbook/<wbr>dsssl/<wbr>names.dsl</code>, die drei
+            Listen, die aus dem Dokumenttyp erzeugt werden
+            (<a class="xref" href="dev-dtd.html#dev-dtd-names">Abschnitt 20.4</a>); die Wörter, die die
+            Stylesheets schreiben, nach Sprache
+            (<code class="filename">docbook/<wbr>dsssl/<wbr>text.dsl</code> und eine Datei
+            je Sprache).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was ein Dokument ist, erfragt und nicht gesetzt</dt>
+<dd class="listitem"><p class="para"><code class="filename">docbook/<wbr>dsssl/<wbr>labels.dsl</code>,
+            <code class="filename">docbook/<wbr>dsssl/<wbr>numbers.dsl</code>,
+            <code class="filename">docbook/<wbr>dsssl/<wbr>structure.dsl</code>,
+            <code class="filename">docbook/<wbr>dsssl/<wbr>references.dsl</code> und
+            <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>: wie ein
+            Element heißt und als was es gezählt wird, was ein Verweis
+            sagt, die Einträge eines Stichwortverzeichnisses in ihrer
+            Ordnung. In ihnen wird kein Flow-Objekt für eine Seite
+            erzeugt. Diese Dateien und die Gruppe davor werden auch von
+            den Stylesheets für HTML gelesen
+            (<a class="xref" href="dev-html.html#dev-html-shared">Abschnitt 22.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Regeln, nach Gegenstand</dt>
+<dd class="listitem"><p class="para">Von <code class="filename">docbook/<wbr>dsssl/<wbr>pages.dsl</code>
+            (Seitenfolgen, die Regel <code class="literal">root</code>) über
+            Titelseiten, Bücher, Inhaltsverzeichnisse, Abschnitte,
+            Blöcke, Listen, Listings, Tabellen, das, was in einer Zeile
+            steht, Links, Bilder, Mathematik und Synopsen bis zum
+            Stichwortverzeichnis und zu den Literaturverzeichnissen. Das
+            README hat die Tabelle dazu.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die letzte Regel</dt>
+<dd class="listitem"><p class="para"><code class="filename">docbook/<wbr>dsssl/<wbr>others.dsl</code>, zuletzt
+            gelesen: die Regel <code class="literal">default</code> für ein
+            Element, für das keine Regel geschrieben wurde.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Auf die Reihenfolge kommt es nur in einer Hinsicht an: Eine
+      Definition, die schon beim Lesen ausgewertet wird – ein
+      <code class="code">define</code> eines Werts und nicht einer Prozedur –, muss
+      hinter dem stehen, was sie nennt. Deshalb stehen die Parameter
+      am Anfang, und <code class="code">%link<span class="nb">-c</span>olor%</code>, das aus einem Parameter
+      gebildet wird, steht in der Bibliothek hinter ihnen.</p>
+<p class="para"><span id="dev-print-files-indexterm-2" class="indexterm"></span>Zwei weitere Dokumente, <code class="filename">docbook/<wbr>dsssl/<wbr>scaly.dsl</code>
+      und <code class="filename">docbook/<wbr>dsssl/<wbr>standard.dsl</code>, sind
+      Stylesheets <em class="emphasis">über</em> dem Haupt-Stylesheet, so wie
+      das eigene Stylesheet eines Buchs: Sie verwenden die
+      Spezifikation und definieren einige Parameter, eine Prozedur und
+      ein paar Regeln neu. Sie gehören als Beispiele zur Ausstattung
+      und dienen in den Tests als Nachweis, dass sich auf dem
+      Haupt-Stylesheet aufbauen lässt.</p>
+</section>
+<section id="dev-print-rule" class="section">
+<h2 class="title"><span class="label">21.2. </span>Wie eine Regel geschrieben wird</h2>
+<p class="para"><span id="dev-print-rule-indexterm-1" class="indexterm"></span><span id="dev-print-rule-indexterm-2" class="indexterm"></span><span id="dev-print-rule-indexterm-3" class="indexterm"></span><span id="dev-print-rule-indexterm-4" class="indexterm"></span>Die Regel für einen Absatz ist eine einzige Zeile, und was sie
+      aufruft, zeigt das Muster aller Regeln:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> para (text-paragraph))
+
+(<span class="k">define</span> (text-paragraph)
+  (in-language (text-paragraph-itself)))</code></pre>
+<p class="para"><code class="function">text<span class="nb">-p</span>aragraph-<wbr>itself</code> sieht nach, wo der
+      Absatz steht. Beginnt er einen Listenpunkt, erzeugt die Prozedur
+      den Absatz mit dem Zeichen des Listenpunkts vor dem Text
+      (<code class="function">item<span class="nb">-p</span>aragraph</code>); in einem
+      <code class="tag">formalpara</code> stellt sie den Titel in denselben Absatz, in
+      einem Modus; sonst erzeugt sie einen einfachen Absatz mit den
+      Abständen, die die Parameter angeben, und fragt
+      <code class="function">leads-<wbr>to-<wbr>display?</code>, ob er bei dem bleiben soll,
+      was folgt. Vier Gewohnheiten stecken darin:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Element, das den Text aufnimmt, erzeugt den Absatz. Der
+          Listenpunkt erzeugt keinen; sein Zeichen setzt sein erster
+          Absatz. <a class="xref" href="dev-print.html#dev-print-own-paragraph">Abschnitt 21.6.1</a> sagt,
+          warum.</p>
+</li>
+<li class="listitem"><p class="para">Eine Regel ist der Aufruf einer Prozedur mit einem Namen,
+          damit ein Stylesheet über diesem die Prozedur neu definieren
+          kann, ohne die Regel zu kopieren, und damit mehrere Elemente
+          sie gemeinsam haben (<code class="tag">simpara</code> hat dieselbe
+          Zeile).</p>
+</li>
+<li class="listitem"><p class="para">Wie ein Element heißt – seine Nummer und seine Beschriftung –,
+          wird an der Stelle erfragt, an der es steht
+          (<code class="function">label<span class="nb">-o</span>f</code>,
+          <code class="function">heading-<wbr>prefix</code>,
+          <code class="function">chapter-<wbr>number</code>), und nie aus einem
+          Durchgang durch das Dokument aufbewahrt. Der Editor setzt ein
+          geändertes Element für sich allein, und die Seiten um es herum
+          bleiben aufbewahrt (<a class="xref" href="dev-engine.html">Kapitel 10</a>); eine Nummer aus
+          einem mitgeführten Zähler wäre auf jeder Seite falsch, die
+          nicht neu gesetzt wurde.</p>
+</li>
+<li class="listitem"><p class="para">Ein Wort, das das Stylesheet schreibt, kommt von
+          <code class="function">gentext</code> mit einem Schlüssel und dem
+          Knoten, steht also in der Sprache des Elements; eine Größe oder
+          ein Abstand kommt aus einem Parameter.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Element in der Zeile geht über <code class="function">linked</code>:
+      Die Prozedur legt den Link, den die Attribute des Elements
+      verlangen, um das Element und gibt dessen Sprache an; ein Name in
+      Schreibmaschinenschrift geht über
+      <code class="function">mono</code> oder eine der verwandten Prozeduren
+      (<a class="xref" href="dev-print.html#dev-print-name-procedures">Abschnitt 21.8.1</a>). Ein Element, für das
+      niemand eine Regel geschrieben hat, gelangt zur Regel
+      <code class="literal">default</code> und wird nach den Listen gesetzt, die
+      aus dem Dokumenttyp erzeugt werden.</p>
+<section id="dev-print-lines" class="section">
+<h3 class="title"><span class="label">21.2.1. </span>Zeilen, die das Stylesheet schreibt</h3>
+<p class="para"><span id="dev-print-lines-indexterm-1" class="indexterm"></span>Manche Zeilen sind niemandes Text: das Wort „Note“ über einer
+        Anmerkung ohne Titel, die Überschrift des Inhaltsverzeichnisses,
+        das Zeichen eines Listenpunkts, der mit einem Listing beginnt.
+        Jede Art wird in einem eigenen Modus erzeugt, der eine einzige
+        Regel <code class="literal">default</code> hat, und das Element, zu dem die
+        Zeile gehört, wird in diesem Modus verarbeitet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> word
+  (<span class="k">default</span> (admonition-word (current-node))))
+
+<span class="c">;; ... in the rule of a note:</span>
+(<span class="k">with-mode</span> word (process-node-list nd))</code></pre>
+<p class="para">Die Modi dieser Art sind <code class="literal">word</code>,
+        <code class="literal">heading</code>, <code class="literal">mark<span class="nb">-a</span>lone</code>,
+        <code class="literal">contents-<wbr>heading</code>,
+        <code class="literal">contents<span class="nb">-l</span>ine</code>,
+        <code class="literal">titles-<wbr>heading</code>,
+        <code class="literal">titles<span class="nb">-l</span>ine</code>,
+        <code class="literal">line<span class="nb">-n</span>umbers</code>, <code class="literal">line<span class="nb">-m</span>arks</code>,
+        <code class="literal">index<span class="nb">-m</span>ade</code>, <code class="literal">link<span class="nb">-n</span>ote</code>,
+        <code class="literal">verso-<wbr>again</code> und
+        <code class="literal">set<span class="nb">-o</span>ver</code>. Die Prozedur, die von der
+        Standardregel aufgerufen wird, ist die Stelle, an der ein
+        Stylesheet über diesem die Zeile ändert.
+        <a class="xref" href="dev-print.html#dev-print-no-paragraph">Abschnitt 21.6.2</a> ist der Grund für den
+        Umweg.</p>
+</section>
+<section id="dev-print-again" class="section">
+<h3 class="title"><span class="label">21.2.2. </span>Ein Text, der noch einmal gezeigt wird</h3>
+<p class="para"><span id="dev-print-again-indexterm-1" class="indexterm"></span><span id="dev-print-again-indexterm-2" class="indexterm"></span>Ein Titel steht an seiner Stelle und noch einmal im
+        Inhaltsverzeichnis, in einem Kolumnentitel, in einem Verweis. Das
+        zweite Vorkommen geht über den Modus <code class="literal">again</code>
+        (<code class="filename">docbook/<wbr>dsssl/<wbr>labels.dsl</code>), den
+        <code class="function">title-<wbr>again</code> und
+        <code class="function">short-<wbr>title-<wbr>again</code> erreichen. In diesem Modus
+        wird von einem Titel sein Inhalt gesetzt; eine Fußnote, ein
+        Stichwort, ein Anker und eine Bemerkung ergeben nichts, und ein
+        Verweis ergibt einen kurzen Text, der nichts weiter auflöst.
+        <a class="xref" href="dev-print.html#dev-print-again-rule">Abschnitt 21.6.5</a> sagt, was jedes davon
+        verhindert.</p>
+</section>
+</section>
+<section id="dev-print-sgml" class="section">
+<h2 class="title"><span class="label">21.3. </span>Was gelten muss: SGML liest die Datei zuerst</h2>
+<p class="para">Ein Stylesheet ist ein SGML-Dokument, und die Dateien, die als
+      Entitäten hereingeholt werden, sind ein Teil davon. Der Parser
+      liest alles, bevor der erste Ausdruck als Ausdruck gelesen wird.
+      Das dazzle-Buch behandelt das unter „Traps“ in seinem Kapitel
+      „Writing Stylesheets in an Editor“; im Folgenden steht, was es in
+      diesen Dateien bedeutet.</p>
+<section id="dev-print-sgml-markup" class="section">
+<h3 class="title"><span class="label">21.3.1. </span>Ein Kleiner-als-Zeichen vor einem Buchstaben ist Markup, auch in einer Zeichenkette und in einem Kommentar</h3>
+<p class="para"><span id="dev-print-sgml-markup-indexterm-1" class="indexterm"></span>Ein Kleiner-als-Zeichen, dem ein Buchstabe, ein Ausrufezeichen,
+        ein Fragezeichen oder ein Schrägstrich folgt, beginnt ein Tag,
+        eine Deklaration, eine Verarbeitungsanweisung oder ein End-Tag;
+        ein Et-Zeichen, dem ein Buchstabe oder ein Nummernzeichen folgt,
+        beginnt eine Referenz. Die Anführungszeichen von Scheme und sein
+        Semikolon bedeuten dem Parser nichts. Also:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Zeichenkette, die den Anfang eines Kommentars
+            enthält, <code class="literal">"&#60;!<span class="nb">--"</span></code>, beginnt einen. Folgen
+            irgendwo zwei Bindestriche, endet der Kommentar dort, und
+            alles dazwischen ist <em class="emphasis">ohne Meldung</em> weg:
+            Regeln, die in der Datei standen, gibt es einfach
+            nicht.</p>
+</li>
+<li class="listitem"><p class="para">Der Name eines Elements hinter einem Kleiner-als-Zeichen
+            in einem Kommentar mit <code class="literal">;;</code> ist ein
+            Start-Tag. Die Satzmaschine meldet
+            <samp class="computeroutput">element "TIDES" undefined</samp>
+            (das Element „TIDES“ ist nicht definiert) in einer Zeile, die
+            nur eine Bemerkung über Gezeiten enthält.</p>
+</li>
+<li class="listitem"><p class="para">Die Prozeduren des Standards, die Texte und Zeichen nach
+            „kleiner als“ vergleichen, <code class="code">string&#60;?</code> und
+            <code class="code">char&#60;?</code>, enden mit einem Kleiner-als-Zeichen
+            und einem Fragezeichen, und diese beiden Zeichen beginnen
+            eine Verarbeitungsanweisung. Der Rest der Datei ist deren
+            Inhalt; die Meldung, wenn eine kommt, lautet
+            <samp class="computeroutput">unexpected end of file</samp>
+            (unerwartetes Dateiende) oder
+            <samp class="computeroutput">entity end not allowed in processing
+            instruction</samp> (das Ende einer Entität ist in
+            einer Verarbeitungsanweisung nicht erlaubt) und steht weit
+            weg von der Ursache.</p>
+</li>
+<li class="listitem"><p class="para">Der Kommentar am Kopf einer Datei, die selbst ein
+            Dokument ist (<code class="filename">docbook/<wbr>dsssl/<wbr>dazy.dsl</code>),
+            ist ein SGML-Kommentar: In ihm dürfen keine zwei Bindestriche
+            stehen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein solches Zeichen wird mit seiner Nummer geschrieben,
+        <code class="literal">\U<span class="nb">-0</span>03C;</code> in einer Zeichenkette und
+        <code class="literal">#\U<span class="nb">-0</span>03C</code> als Zeichen, so wie
+        <code class="filename">docbook/<wbr>dsssl/<wbr>text.dsl</code> die spitzen Klammern
+        um ein Tag schreibt. Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>: Es durchsucht jede
+        Datei, die nicht selbst ein Dokument ist, nach einem
+        Kleiner-als-Zeichen vor einem Buchstaben, <code class="literal">!</code>,
+        <code class="literal">?</code> oder <code class="literal">/</code> und nach einem
+        Et-Zeichen vor einem Buchstaben oder einem Nummernzeichen und
+        schlägt fehl, wobei es die ersten drei Stellen nennt.</p>
+</section>
+<section id="dev-print-sgml-ascii" class="section">
+<h3 class="title"><span class="label">21.3.2. </span>Die Dateien sind ASCII</h3>
+<p class="para">Die Satzmaschine liest ein Stylesheet in der Kodierung, die
+        ihre Umgebung nennt (<code class="envar">SP_ENCODING</code>), und ein Buch
+        wird auf Rechnern gesetzt, die verschiedene Kodierungen nennen.
+        Ein Zeichen jenseits von ASCII in einem Stylesheet ist dann hier
+        ein Zeichen und dort zwei falsche. Jedes solche Zeichen wird mit seiner
+        Nummer geschrieben: <code class="literal">\U<span class="nb">-2</span>014;</code> in einer
+        Zeichenkette, <code class="literal">#\U<span class="nb">-0</span>0AC</code> als Zeichen. Derselbe
+        Test liest jedes Byte jeder Datei.</p>
+</section>
+<section id="dev-print-sgml-declaration" class="section">
+<h3 class="title"><span class="label">21.3.3. </span>Die SGML-Deklaration für XML ist nie die des Stylesheets</h3>
+<p class="para">Die Deklaration, die den Parser XML lesen lässt, wird auf der
+        Kommandozeile als Datei vor dem Dokument genannt, und in keinem
+        Katalog. Das <code class="literal">SGMLDECL</code> eines Katalogs wird auch
+        dem Stylesheet gegeben, das dann an seinem ersten Element
+        scheitert. Das ist eine Regel der Ausstattung und hat dort ihren
+        Abschnitt: <a class="xref" href="dev-outfit.html#dev-outfit-catalogue">Abschnitt 23.5.7</a>.</p>
+</section>
+</section>
+<section id="dev-print-names" class="section">
+<h2 class="title"><span class="label">21.4. </span>Was gelten muss: Namen und was sie verdecken</h2>
+<section id="dev-print-names-class" class="section">
+<h3 class="title"><span class="label">21.4.1. </span>Eine Prozedur heißt nicht wie eine Flow-Objekt-Klasse</h3>
+<p class="para"><span id="dev-print-names-class-indexterm-1" class="indexterm"></span>Eine Definition mit dem Namen <code class="literal">paragraph</code>,
+        <code class="literal">table</code>, <code class="literal">rule</code> oder
+        <code class="literal">box</code> verdeckt die Klasse dieses Namens. Die
+        Satzmaschine meldet dann beim nächsten
+        <code class="code">(make paragraph …)</code>
+        <samp class="computeroutput">"paragraph" is not the name of any flow object
+        class</samp> („paragraph“ ist nicht der Name einer
+        Flow-Objekt-Klasse), in einer Zeile, die gestern noch richtig
+        war. Die Prozeduren dieser Dateien heißen nach dem, was sie aus
+        einem Element machen (<code class="function">text<span class="nb">-p</span>aragraph</code>,
+        <code class="function">item<span class="nb">-p</span>aragraph</code>,
+        <code class="function">bare<span class="nb">-c</span>ell</code>).</p>
+</section>
+<section id="dev-print-names-hide" class="section">
+<h3 class="title"><span class="label">21.4.2. </span>Eine Variable, die wie eine Prozedur heißt, verdeckt sie</h3>
+<p class="para">Ein <code class="code">let</code>, das <code class="literal">list</code> bindet und
+        dann in seinem Rumpf <code class="code">(list …)</code> aufruft, ruft eine
+        Zeichenkette auf: <samp class="computeroutput">call of non<span class="nb">-f</span>unction
+        object</samp> (Aufruf eines Objekts, das keine Funktion
+        ist). Dazu verleiten die kurzen Namen des Standards:
+        <code class="literal">list</code>, <code class="literal">length</code>,
+        <code class="literal">string</code>, <code class="literal">data</code>,
+        <code class="literal">children</code>. Und <code class="literal">style</code> kann
+        überhaupt keine Variable sein, denn es ist ein Schlüsselwort der
+        Sprache: <samp class="computeroutput">syntactic keyword "style" used as
+        variable</samp> (das Schlüsselwort „style“ wurde als
+        Variable verwendet).</p>
+</section>
+<section id="dev-print-names-letstar" class="section">
+<h3 class="title"><span class="label">21.4.3. </span>Ein Name wird in einem <code class="code">let*</code> einmal gebunden</h3>
+<p class="para">In dieser Satzmaschine überdeckt ein <code class="code">let*</code>, das
+        einen Namen zweimal bindet, die erste Bindung nicht mit der
+        zweiten: Der Rumpf sieht den ersten Wert, und der zweite geht
+        ohne Meldung verloren.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">let*</span> ((name <span class="s">"first"</span>)
+       (name (string-append name <span class="s">"-second"</span>)))
+  (literal name))                       <span class="c">; sets "first"</span></code></pre>
+<p class="para">Die Gewohnheit, einen Wert unter einem Namen Schritt für
+        Schritt zu verfeinern, braucht deshalb für jeden Schritt einen
+        neuen Namen. Nichts sichert die Regel außer dem Lesen.</p>
+</section>
+<section id="dev-print-names-rest" class="section">
+<h3 class="title"><span class="label">21.4.4. </span>Weitere Argumente sind <code class="code">#!rest</code>, wahlfreie <code class="code">#!optional</code></h3>
+<p class="para">Die Form mit dem Punkt, die Scheme für eine Prozedur mit
+        beliebig vielen Argumenten hat, wird nicht gelesen:
+        <samp class="computeroutput">unexpected token "."</samp>
+        (unerwartetes Zeichen „.“), und dann ist die Prozedur überall
+        undefiniert, wo sie aufgerufen wird. DSSSL schreibt
+        <code class="code">(define (h name atts #!rest content) …)</code> und
+        <code class="code">#!optional</code> mit einem Vorgabewert in Klammern für ein
+        Argument, das wegbleiben darf, wie <code class="function">attr</code> es
+        für den Knoten hat.</p>
+</section>
+<section id="dev-print-names-language" class="section">
+<h3 class="title"><span class="label">21.4.5. </span>Großbuchstaben und die Reihenfolge von Texten brauchen eine Sprache, die das Stylesheet nicht hat</h3>
+<p class="para"><span id="dev-print-names-language-indexterm-1" class="indexterm"></span><span id="dev-print-names-language-indexterm-2" class="indexterm"></span>Die Prozeduren des Standards, die aus einem Buchstaben seinen
+        Großbuchstaben oder seinen Kleinbuchstaben machen
+        (<code class="code">char<span class="nb">-u</span>pcase</code>, <code class="code">char<span class="nb">-d</span>owncase</code>), und die,
+        die sagen, welcher von zwei Texten zuerst kommt, arbeiten nach
+        einer Sprache, die ein Stylesheet definiert hat. Diese
+        Stylesheets definieren keine, und die Satzmaschine hält mit
+        <samp class="computeroutput">no current language</samp> (keine
+        aktuelle Sprache) an (das dazzle-Buch, Anhang „Messages“). Eine
+        Sprache des Systems ist auch nicht zu haben: Die externe Prozedur
+        <code class="code">language</code> antwortet in dieser Satzmaschine für jede
+        Sprache und jedes Land <code class="literal">#f</code>, und
+        <code class="code">declare-<wbr>default-<wbr>language</code> lehnt diesen Wert ab. Was die
+        Satzmaschine annimmt, ist eine Sprache, die das Stylesheet selbst
+        ausschreibt (<code class="code">define-<wbr>language</code> mit seinen Paaren aus
+        Kleinbuchstaben und Großbuchstaben): eine Tabelle unter anderem
+        Namen. Also führen die Stylesheets, was sie brauchen, als
+        Tabellen mit: <code class="code">%capitals%</code> mit
+        <code class="function">in<span class="nb">-c</span>apitals</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>text.dsl</code> und für das
+        Stichwortverzeichnis ein ganzes Alphabet,
+        <code class="code">%index-<wbr>alphabet%</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>, mit dem
+        <code class="function">filing<span class="nb">-k</span>ey</code> einen Text in Zahlen verwandelt,
+        die sich vergleichen lassen.</p>
+</section>
+<section id="dev-print-names-root" class="section">
+<h3 class="title"><span class="label">21.4.6. </span>Die Regel <code class="literal">root</code> fragt nach dem Dokumentelement</h3>
+<p class="para">In der Regel <code class="literal">root</code> ist
+        <code class="code">(children (current<span class="nb">-n</span>ode))</code> in dieser Satzmaschine
+        eine leere Liste. Die Regel, die sich das Dokument ansehen will,
+        bevor sie entscheidet, wie sie es auf Seiten verteilt, fragt nach
+        der Eigenschaft:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(node-property 'document-element (current-node) <span class="a">default:</span> (empty-node-list))</code></pre>
+<p class="para"><code class="code">(process-<wbr>children)</code> funktioniert in der
+        Wurzelregel wie überall. Beide Stylesheets, das für den Druck und
+        das für HTML, beginnen ihre Wurzelregel mit dieser Zeile.</p>
+</section>
+<section id="dev-print-names-external" class="section">
+<h3 class="title"><span class="label">21.4.7. </span>Eine Erweiterung der Satzmaschine wird erfragt und über <code class="code">apply</code> aufgerufen</h3>
+<p class="para"><span id="dev-print-names-external-indexterm-1" class="indexterm"></span>Was eine Satzmaschine über den Standard hinaus hat, gibt es in
+        einer älteren Satzmaschine nicht, und eine Kopie der Ausstattung
+        trifft auf ältere Satzmaschinen. Der Standard sieht für die Frage
+        danach eine externe Prozedur vor: Ihre Definition ist
+        <code class="literal">#f</code> in einer Satzmaschine, die sie nicht hat.
+        Aber die naheliegende Absicherung sichert nicht ab:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> known?
+  (external-procedure <span class="s">"UNREGISTERED::Dazzle//Procedure::flow-object-class?"</span>))
+
+(<span class="k">and</span> known? (known? <span class="s">"…"</span>))                    <span class="c">; an error in an engine without it</span>
+(<span class="k">if</span> known? (apply known? (list <span class="s">"…"</span>)) <span class="n">#f</span>)     <span class="c">; none</span></code></pre>
+<p class="para">Eine Satzmaschine ohne die Prozedur meldet zur ersten Form
+        <samp class="computeroutput">call of non<span class="nb">-f</span>unction object
+        "#f"</samp>, obwohl das <code class="code">and</code> es nie zu dem
+        Aufruf kommen lässt: Schon beim Lesen des Ausdrucks sieht sie
+        sich den Aufruf eines Namens an, von dem sie weiß, dass er keine
+        Prozedur ist. Über <code class="code">apply</code> wird der Aufruf erst
+        angesehen, wenn er ausgeführt wird. <code class="code">%copies-<wbr>media%</code>
+        in <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>media.dsl</code> ist so
+        geschrieben; eine neue Frage an die Satzmaschine wird genauso
+        geschrieben, und was von der Antwort abhängt, wird in den Tests
+        mit einer Satzmaschine, die Nein sagt, namentlich
+        übersprungen.</p>
+</section>
+<section id="dev-print-own-names" class="section">
+<h3 class="title"><span class="label">21.4.8. </span>Namen, die das Stylesheet eines Buchs neu definiert, behalten ihre Argumente</h3>
+<p class="para">Ein Stylesheet über dem der Ausstattung definiert Prozeduren
+        neu. Sobald von einem Namen bekannt ist, dass er irgendwo neu
+        definiert wird, sind seine Argumente ein Versprechen:
+        <code class="function">label<span class="nb">-o</span>f</code>, <code class="function">page?</code>,
+        <code class="function">page<span class="nb">-f</span>ile</code>, <code class="function">page<span class="nb">-t</span>op</code>,
+        <code class="function">division</code>, die Listen der Titelseiten und die
+        eigens dafür angelegten Stellen, deren Namen mit einem
+        Dollarzeichen beginnen und enden (<code class="code">$admon-<wbr>graphic$</code>
+        und für die HTML-Seiten <code class="code">$html<span class="nb">-u</span>nder-<wbr>title$</code>,
+        <code class="code">$html<span class="nb">-p</span>age<span class="nb">-t</span>op$</code> und <code class="code">$html<span class="nb">-p</span>icture$</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code>). Eine
+        Änderung, die ein Argument mehr braucht, legt eine neue Prozedur
+        an und lässt die alte sie aufrufen. Was ein Buch darüber hinaus
+        will, bekommt eine Stelle dieser Art bei den Parametern, nicht
+        einen Parameter namens <code class="literal">style</code>.</p>
+</section>
+</section>
+<section id="dev-print-char" class="section">
+<h2 class="title"><span class="label">21.5. </span>Was gelten muss: Merkmale und was geerbt wird</h2>
+<section id="dev-print-char-style" class="section">
+<h3 class="title"><span class="label">21.5.1. </span>Ein <code class="code">style</code> nimmt nur Merkmale an, die geerbt werden</h3>
+<p class="para"><span id="dev-print-char-style-indexterm-1" class="indexterm"></span>Ein Ausdruck <code class="code">style</code> bündelt Merkmale für
+        <code class="code">use:</code>. Er nimmt die Merkmale an, die geerbt werden:
+        die Schrift und ihre Größe, die Einzüge, den Zeilenabstand. Ein
+        Merkmal, das allein zu einem Flow-Objekt gehört, wird schon
+        abgelehnt, wenn das Stylesheet gelesen wird:
+        <samp class="computeroutput">"space-<wbr>before:" is not a valid keyword in a style
+        expression</samp> („space-before:“ ist kein gültiges
+        Schlüsselwort in einem style-Ausdruck). Was darüber hinaus
+        gemeinsam sein soll, steht in einer Prozedur, die das
+        Flow-Objekt erzeugt.</p>
+</section>
+<section id="dev-print-char-inherited" class="section">
+<h3 class="title"><span class="label">21.5.2. </span>Was einen geerbten Wert erfragt, wird im Wert eines Merkmals aufgerufen</h3>
+<p class="para">Die Prozeduren <code class="code">inherited-<wbr>start-<wbr>indent</code>,
+        <code class="code">inherited-<wbr>font<span class="nb">-s</span>ize</code> und ihre Verwandten haben nur so
+        lange eine Bedeutung, wie die Satzmaschine den Wert eines Merkmals
+        ermittelt. Eine eigene Prozedur, die eine von ihnen aufruft, darf
+        <em class="emphasis">in</em> einem solchen Wert aufgerufen werden;
+        wird sie aus einem <code class="code">let</code> um das <code class="code">make</code>
+        aufgerufen, um das Ergebnis in einer Variablen aufzubewahren,
+        hält die Satzmaschine an: <samp class="computeroutput">procedure can only
+        be used in evaluation of characteristic value</samp>
+        (die Prozedur kann nur beim Auswerten des Werts eines Merkmals
+        verwendet werden).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">make</span> display-group
+    <span class="a">column-set:</span> (index-column-set (inherited-start-indent))  <span class="c">; in the value</span>
+  …)</code></pre>
+<p class="para">Deshalb nimmt <code class="function">index-<wbr>column<span class="nb">-s</span>et</code> den
+        Einzug als Argument, und deshalb steht die Mindestzahl von
+        Buchstaben vor dem Umbruch eines Namens als
+        <code class="code">(name<span class="nb">-l</span>east (inherited-<wbr>hyphenation-<wbr>remain-<wbr>char-<wbr>count))</code>
+        an jeder der Stellen, die sie angeben.</p>
+</section>
+<section id="dev-print-char-footnote" class="section">
+<h3 class="title"><span class="label">21.5.3. </span>Eine Fußnote am Fuß der Seite bestimmt jedes Merkmal neu</h3>
+<p class="para"><span id="dev-print-char-footnote-indexterm-1" class="indexterm"></span>Eine Fußnote, die am Fuß ihrer Seite steht, wird dort erzeugt,
+        wo sie aufgerufen wird, vom Flow-Objekt
+        <code class="literal">page<span class="nb">-f</span>ootnote</code>, und sie erbt alles von dieser
+        Stelle: In einer Überschrift aufgerufen wäre sie groß und
+        kräftig, in einem Link farbig, in einem Listenpunkt eingezogen.
+        <code class="function">at<span class="nb">-t</span>he<span class="nb">-f</span>oot</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>blocks.dsl</code> bestimmt deshalb
+        die Einzüge, die Ausrichtung, die Schriftfamilie, die
+        Schriftgröße, den Zeilenabstand, die Schriftstärke, die
+        Schriftlage und die Farbe neu, jedes einzeln, an einer Gruppe um
+        den Inhalt; die Länge der Linie über den Fußnoten bestimmt die
+        Prozedur am <code class="literal">page<span class="nb">-f</span>ootnote</code> selbst. Wird an
+        einer Stelle, von der aus eine Fußnote aufgerufen werden kann,
+        ein Merkmal neu verwendet, wird es in dieser Prozedur
+        ergänzt.</p>
+<p class="para">Eine Satzmaschine ohne das Flow-Objekt setzt den Inhalt dort,
+        wo die Fußnote aufgerufen wird, und meldet nichts; deshalb
+        verlangen die Tests dafür eine neuere:
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> fragt nach den
+        Fußnoten am Fuß ihrer Seiten.</p>
+</section>
+<section id="dev-print-char-box" class="section">
+<h3 class="title"><span class="label">21.5.4. </span>Was in einem Kasten steht, rückt durch eigene Einzüge und Abstände nach innen</h3>
+<p class="para">Ein Rahmen und eine Unterlegung sind eine
+        <code class="literal">box</code>, die abgesetzt wird. Der Kasten zeichnet;
+        Raum schafft er nicht. Die Gruppe in ihm gibt
+        <code class="code">%frame-<wbr>margin%</code> als ihren Abstand davor und danach an
+        und schlägt ihn auf ihre Einzüge auf
+        (<code class="function">framed</code>, <code class="function">shaded</code>). Ohne
+        eigenen Abstand berührt die erste Zeile oben auf einer Seite den
+        Rahmen.</p>
+</section>
+<section id="dev-print-char-units" class="section">
+<h3 class="title"><span class="label">21.5.5. </span>Ein <code class="literal">em</code> ist die Größe der Grundschrift, wo immer es steht</h3>
+<p class="para">Der Standard hat keine Einheit, die der Schrift folgt. Die
+        Bibliothek definiert der Bequemlichkeit halber eine,
+        <code class="code">(define<span class="nb">-u</span>nit em %bf<span class="nb">-s</span>ize%)</code>, und sie ist eine feste
+        Länge: <code class="literal">2em</code> in einer Fußnote oder einer
+        Überschrift ist das Doppelte der Größe der Grundschrift, nicht
+        der Fußnote oder der Überschrift. Soll eine Länge der Schrift
+        folgen, in der sie steht, wird sie ausgerechnet: Der Einzug
+        einer umbrochenen Zeile eines Listings ist
+        <code class="code">%verbatim-<wbr>wrap-<wbr>indent%</code>, eine Anzahl von Zeichen,
+        multipliziert mit der eigenen Größe des Listings. Und ein
+        Stylesheet, das die Bibliothek nicht liest, hat eine solche
+        Einheit gar nicht: <samp class="computeroutput">quantity "em"
+        undefined</samp> (die Größe „em“ ist nicht
+        definiert).</p>
+</section>
+<section id="dev-print-char-language" class="section">
+<h3 class="title"><span class="label">21.5.6. </span>Eine Sprache ist ein Symbol in Großbuchstaben, an einer Gruppe oder einer Sequenz</h3>
+<p class="para"><span id="dev-print-char-language-indexterm-1" class="indexterm"></span>Die Satzmaschine trennt Wörter nach den Merkmalen
+        <code class="code">language:</code> und <code class="code">country:</code>, deren Werte
+        Symbole in Großbuchstaben sind (<code class="literal">'EN</code>,
+        <code class="literal">'US</code>), und ein Dokument sagt
+        <code class="literal">en<span class="nb">-U</span>S</code>. <code class="function">language-<wbr>symbol</code>
+        und <code class="function">country-<wbr>symbol</code> bilden die Symbole aus
+        dieser Angabe, über <code class="function">in<span class="nb">-c</span>apitals</code>
+        (<a class="xref" href="dev-print.html#dev-print-names-language">Abschnitt 21.4.5</a>). Ein Block, der eine
+        eigene Sprache angibt, wird von einer Gruppe umschlossen
+        (<code class="function">in<span class="nb">-l</span>anguage</code>), ein Stück einer Zeile von
+        einer Sequenz (<code class="function">in<span class="nb">-l</span>anguage<span class="nb">-l</span>ine</code>, von
+        <code class="function">linked</code> aufgerufen, sodass jedes Element in
+        der Zeile sie hat). Eine neue Regel für einen Block, der
+        <code class="tag">xml:lang</code> tragen kann, geht über die
+        erste dieser beiden Prozeduren.</p>
+</section>
+</section>
+<section id="dev-print-marks" class="section">
+<h2 class="title"><span class="label">21.6. </span>Was gelten muss: Absätze, Modi und die Stellen eines Editors</h2>
+<p class="para">Der Editor liest die Seiten, um zu wissen, wo die Schreibmarke
+      stehen kann (<a class="xref" href="dev-geometry.html">Kapitel 11</a>). Die Satzmaschine sagt
+      ihm für jede Zeile, zum Absatz welches Elements sie gehört, und
+      für jedes Element mit einer Marke, wo es beginnt. Ein Stylesheet
+      entscheidet beides dadurch, wo es seine Absätze erzeugt.
+      <a class="xref" href="adapting.html#adapting-keep">Abschnitt 16.3, „Was eine eigene Regel bewahren muss“ im Buch <cite>Benutzerhandbuch</cite></a> nennt diese Regeln allen, die ein
+      Stylesheet anpassen; hier stehen die Gründe und die Tests.</p>
+<section id="dev-print-own-paragraph" class="section">
+<h3 class="title"><span class="label">21.6.1. </span>Jedes Element, das Text aufnimmt, erzeugt seinen eigenen Absatz oder sein eigenes Stück einer Zeile</h3>
+<p class="para"><span id="dev-print-own-paragraph-indexterm-1" class="indexterm"></span><span id="dev-print-own-paragraph-indexterm-2" class="indexterm"></span>Die Regel eines Elements, das Text aufnimmt, endet in einem
+        <code class="literal">paragraph</code> oder, in einer Zeile, in einer
+        <code class="literal">sequence</code>; dieses Flow-Objekt erzeugt die Regel
+        selbst, und es enthält <code class="code">(process-<wbr>children)</code>. Einen
+        Titel setzt die Regel für <code class="tag">title</code>, die fragt, wovon er
+        der Titel ist; er wird nicht dadurch gesetzt, dass die Regel des
+        Kapitels in den Titel hineingreift. Dann gehört jedes Zeichen auf einer Seite
+        dort, wo es steht, dem Dokument, und ein Element ohne Inhalt hat
+        trotzdem eine Stelle: Die Schreibmarke lässt sich in einen Titel
+        stellen, der noch leer ist.</p>
+<p class="para">Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>places.py</code>: Für jedes
+        Element in <code class="code">%text<span class="nb">-e</span>lements%</code> setzt das Skript das
+        erzeugte Dokument zweimal: wie es ist und mit einem Text in jedem
+        Element dieses Namens. Dann fragt es die Seitenbeschreibung nach
+        einer Marke des leeren Elements und nach den Zeichen des
+        gefüllten, die dessen eigene sein müssen. Was absichtlich auf
+        keiner Seite steht, ist im Skript mit seinem Grund aufgeführt
+        (<code class="constant">HIDDEN</code>); bei allem anderen, was keine
+        Stelle hat, schlägt der Test fehl. Ein neues Element in der
+        Zeile, das Text aufnimmt, braucht keine Regel, um zu bestehen:
+        Die Standardregel gibt ihm eine Sequenz.</p>
+</section>
+<section id="dev-print-no-paragraph" class="section">
+<h3 class="title"><span class="label">21.6.2. </span>Ein Element, das Absätze enthält, erzeugt in seiner eigenen Regel keinen</h3>
+<p class="para">Ein Absatz, den die Regel eines Elements erzeugt, ist für
+        die Satzmaschine der Absatz dieses Elements, und das sagt sie
+        in der Seitenbeschreibung: Die Marke des Elements sagt, dass für
+        das Element ein Absatz erzeugt wurde. Der Editor hält dann das
+        Element mit allem, was darin ist, für einen Absatz der Seite, und
+        eine Anmerkung, die ihr Wort „Note“ so schreibt, ist ein einziger
+        Block, in dem die Schreibmarke über die eigenen Absätze der
+        Anmerkung hinweggeht. Die Zeile wird stattdessen in einem Modus
+        erzeugt (<a class="xref" href="dev-print.html#dev-print-lines">Abschnitt 21.2.1</a>): Ein Absatz, der
+        erzeugt wird, während ein Knoten in einem Modus verarbeitet wird,
+        ist eine Zeile der Seite und niemandes Absatz.</p>
+<p class="para"><span id="dev-print-no-paragraph-indexterm-1" class="indexterm"></span>Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code>;
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> lässt es über das für
+        jedes Element erzeugte Dokument und über die Dokumente in
+        <code class="filename">docbook/<wbr>tests/</code> laufen. Die Prüfung setzt
+        jedes Dokument mit <code class="option"><span class="nb">-t c</span>anvas</code> <code class="option"><span class="nb">--o</span>rigins</code> und
+        sieht sich die Marken der Seiten an: Die vierte Zahl einer Marke
+        ist 1, wenn für das Element ein Absatz erzeugt wurde. Diese Zahl
+        allein sagt nicht, dass eine Regel falsch ist, und die Prüfung
+        unterscheidet bei einem Element, das nicht in
+        <code class="code">%text<span class="nb">-e</span>lements%</code> steht, vier Fälle:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Sein Absatz hat keine Zeile mit einer Höhe. Das ist
+            die Stelle am offenen Ende einer Seitenfolge
+            (<a class="xref" href="dev-print.html#dev-print-pages-end">Abschnitt 21.6.6</a>); die Regel eines
+            Kapitels, eines Buchs, eines Stichwortverzeichnisses erzeugt
+            sie. Nichts wird gesetzt, und nichts ist falsch.</p>
+</li>
+<li class="listitem"><p class="para">Sein Absatz hat eine Zeile, und nichts im Element hat
+            einen eigenen Absatz. Ein Autor, ein Copyright und eine
+            Synopse sind eine Zeile aus ihren eigenen Elementen, und
+            diese Zeile ist ihr Absatz.</p>
+</li>
+<li class="listitem"><p class="para">Sein Absatz hat eine Zeile, etwas im Element hat einen
+            eigenen Absatz, und die Marke eines seiner Elemente steht in
+            dieser Zeile. Die Zeile besteht aus den eigenen Elementen des
+            Elements, und ein Block steht daneben: eine Synopse, die auch
+            einen Block mit Angaben enthält, eine Gleichung mit einer
+            Unterschrift.</p>
+</li>
+<li class="listitem"><p class="para">Sein Absatz hat eine Zeile, die nichts vom Element
+            enthält, und etwas im Element hat einen eigenen Absatz. Das ist
+            die Zeile, die in die Regel eines Elements geschrieben wurde,
+            das Absätze enthält, und die Prüfung schlägt mit dem Namen
+            des Elements fehl.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Prüfung schlägt noch in einem weiteren Fall fehl, gleich
+        bei welchem Element: wenn zwischen zwei Zeilen vom eigenen Absatz
+        des Elements eine Zeile aus dem Absatz von etwas steht, das im
+        Element enthalten ist. Dann wurde ein Block im Absatz dessen
+        verarbeitet, was ihn enthält.
+        <a class="xref" href="dev-print.html#dev-print-block-in-line">Abschnitt 21.6.3</a> ist der Fall, der so
+        gefunden wurde.</p>
+</section>
+<section id="dev-print-block-in-line" class="section">
+<h3 class="title"><span class="label">21.6.3. </span>Ein Block wird nicht im Absatz dessen verarbeitet, was ihn enthält</h3>
+<p class="para"><span id="dev-print-block-in-line-indexterm-1" class="indexterm"></span><span id="dev-print-block-in-line-indexterm-2" class="indexterm"></span>Die Regel einer Gleichung erzeugt einen einzigen Absatz, in der
+        Mitte der Satzbreite, für die Formel und die Nummer dahinter
+        (<code class="function">displayed-<wbr>equation</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>math.dsl</code>). Eine Gleichung kann
+        auch ein <code class="tag">caption</code> enthalten, und eine Unterschrift
+        enthält Absätze. Solange diese Absätze mit der Formel verarbeitet
+        wurden, standen sie in der Zeile der Gleichung: in der Mitte wie
+        die Formel, und die Nummer stand allein in einer Zeile hinter
+        ihnen. Für den Editor lagen die Absätze der Unterschrift im Absatz der
+        Gleichung. Die Unterschrift wird deshalb aus diesem Absatz
+        herausgehalten und hinter ihm verarbeitet, wo ihre Absätze
+        Absätze der Seite sind. Eine Regel, die für die Zeile eines
+        Elements einen Absatz erzeugt, verarbeitet darin nur, was in
+        einer Zeile steht; was das Element darüber hinaus enthält, wird
+        vor oder hinter dem Absatz verarbeitet. Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code> mit der
+        Gleichung in <code class="filename">docbook/<wbr>tests/<wbr>blocks.xml</code>, die
+        eine Unterschrift aus zwei Absätzen hat.</p>
+</section>
+<section id="dev-print-mode-default" class="section">
+<h3 class="title"><span class="label">21.6.4. </span>In einem Modus mit einer einzigen Standardregel wird das Eigene des Dokuments außerhalb des Modus verarbeitet</h3>
+<p class="para">Die Regel <code class="literal">default</code> eines solchen Modus
+        fängt jeden Knoten ab, der in dem Modus verarbeitet wird, auch
+        die Kinder. Eine Zeile, die das Stylesheet schreibt und die etwas
+        vom Dokument enthält, muss den Modus verlassen, bevor sie in das
+        Dokument geht. Das Zeichen eines Listenpunkts ist eine solche
+        Zeile, erzeugt im Modus <code class="literal">mark<span class="nb">-a</span>lone</code>, wenn der
+        Listenpunkt mit einem Listing beginnt, und eine Frage kann ein
+        eigenes <code class="tag">label</code> haben, das als das Zeichen stehen soll
+        (<code class="function">item<span class="nb">-m</span>ark</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">with-mode</span> <span class="n">#f</span> (process-node-list own))</code></pre>
+<p class="para">Ohne diesen Aufruf wird die Beschriftung von der Standardregel
+        abgefangen und noch einmal als die geschriebene Zeile gesetzt.
+        Der Inhalt einer Fußnote verlässt den Modus auf dieselbe Weise,
+        weil eine Fußnote aus einer Zeile aufgerufen werden kann, die in
+        einem Modus gesetzt wird.</p>
+</section>
+<section id="dev-print-again-rule" class="section">
+<h3 class="title"><span class="label">21.6.5. </span>Ein Text, der noch einmal gezeigt wird, löst keinen Verweis auf und ruft keine Fußnote auf</h3>
+<p class="para">Drei Dinge gehen schief, wenn ein Titel noch einmal gezeigt
+        wird, indem man ihn verarbeitet, wie er ist:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Fußnote in einem Titel wird bei jedem Vorkommen
+            aufgerufen: einmal im Kapitel, einmal im Inhaltsverzeichnis,
+            einmal in jedem Kolumnentitel. Im Modus
+            <code class="literal">again</code> ergibt sie nichts, und jeder Modus,
+            der einen Text noch einmal zeigt, geht über diesen Modus. Im
+            Editor ist der Schaden größer als eine doppelte Fußnote: Das
+            Inhaltsverzeichnis ruft eine Fußnote auf, deren Element erst
+            beim nächsten Gesamtsatz bekannt ist, und ein Klick auf
+            solche vorläufigen Seiten landet woanders.</p>
+</li>
+<li class="listitem"><p class="para">Ein Verweis in einem Titel wird ohne Ende aufgelöst, wenn
+            der Titel seines Ziels einen Verweis zurück enthält:
+            <samp class="computeroutput">node processing loop detected</samp>
+            (Schleife beim Verarbeiten von Knoten erkannt). In diesem
+            Modus ergibt ein Verweis den Text von
+            <code class="function">xref<span class="nb">-t</span>ext-<wbr>short</code>: die Beschriftung und
+            die Nummer seines Ziels und keinen Titel.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stichwort, das dort gezeigt wird, wo es steht
+            (<code class="code">%show<span class="nb">-i</span>ndexterms%</code>), ein Anker und eine
+            Bemerkung stünden auch im Inhaltsverzeichnis.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine neue Regel, die einen Titel noch einmal zeigt, verwendet
+        <code class="function">title-<wbr>again</code> oder
+        <code class="code">(with<span class="nb">-m</span>ode again …)</code>, und ein neues Element, das dort
+        nichts ergeben darf, bekommt seine Zeile im Modus. Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code>, dessen Buch
+        eine Fußnote in einem Titel hat: Sie muss einmal gesetzt werden,
+        am Fuß der Seite mit der Überschrift, und nicht bei der Zeile des
+        Inhaltsverzeichnisses.</p>
+</section>
+<section id="dev-print-pages-end" class="section">
+<h3 class="title"><span class="label">21.6.6. </span>Eine Seitenfolge, deren Ende offen ist, endet mit einer Stelle, die keine Spur hinterlässt und keine Seite kostet</h3>
+<p class="para"><span id="dev-print-pages-end-indexterm-1" class="indexterm"></span><span id="dev-print-pages-end-indexterm-2" class="indexterm"></span><span id="dev-print-pages-end-indexterm-3" class="indexterm"></span>Die Satzmaschine sagt, wo ein Element ohne Inhalt steht, wenn
+        das Nächste auf die Seite gestellt wird, und erzeugt eine Seite
+        nur für das, was auf ihr eine Stelle hat. Ein leerer Absatz
+        ganz am Ende eines Kapitels hatte deshalb keine Marke, und ein
+        Dokument aus nichts als leeren Elementen – so beginnt jedes neue
+        Buch – hatte keine Seite. <code class="function">pages<span class="nb">-f</span>or</code> beendet
+        eine solche Folge mit <code class="function">pages<span class="nb">-e</span>nd</code>: einem
+        Absatz ohne Höhe, der <em class="emphasis">in seiner Zeile</em> eine
+        Linie ohne Ausdehnung enthält. Zwei Dinge begrenzen, was er sein
+        darf:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Er darf keine Spur hinterlassen. Eine Linie in einer
+            eigenen Zeile mit der Länge 0 wurde von Satzmaschinen vor der
+            vom 2026-12-24 gezeichnet: ein Strich von einem Punkt zu
+            demselben Punkt, ein Fleck am Ende jedes Kapitels. Eine Linie
+            in einer Zeile ist eine Stelle, und nichts wird gezeichnet.
+            Ein leerer Absatz, eine leere Sequenz oder eine leere Gruppe
+            erzeugt keine Fläche und taugt dafür nicht.</p>
+</li>
+<li class="listitem"><p class="para">Er darf keine Seite kosten. Er steht hinter dem Raum, den
+            der letzte Block unter sich verlangt; wo dieser Raum nicht
+            mehr auf die Seite passte, stand der Absatz allein auf der
+            nächsten, einer Seite mit einer Kopfzeile und einer Seitenzahl
+            und sonst nichts. Deshalb wird er nur erzeugt, wenn das Ende
+            offen ist, das heißt, wenn hinter einem Element ohne Inhalt
+            nichts gesetzt wird
+            (<code class="function">open<span class="nb">-e</span>nd?</code>,
+            <code class="function">open<span class="nb">-e</span>nd-<wbr>of-<wbr>component?</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="function">end<span class="nb">-o</span>f</code> entscheidet zwischen „gesetzt“
+        und „leer“, indem es vom Ende des Elements rückwärts schaut, und
+        es muss wissen, welche Elemente nichts setzen: die als leer
+        deklarierten, die drei Arten, die ein Schalter verbirgt, und die
+        Liste <code class="code">%set<span class="nb">-n</span>owhere%</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>pages.dsl</code>. <em class="emphasis">Ein neues
+        Element, dessen Regel nichts setzt, kommt in diese
+        Liste</em>, sonst wird ein Kapitel, das mit ihm endet, für
+        eines gehalten, das mit Text endet, und der leere Absatz davor
+        hat keine Stelle. Und was immer eine Regel neu hinter den letzten
+        Text einer Folge setzt, Fußnoten oder einen erzeugten Block, wird
+        in <code class="function">open<span class="nb">-e</span>nd-<wbr>of-<wbr>component?</code>
+        berücksichtigt.</p>
+<p class="para">Das sichern <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.py</code>
+        (keine Seite hat eine Zeichnung ohne Ausdehnung) und zwei
+        Dokumente, die
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> schreibt: Ein
+        Kapitel, dessen letzte Zeile nahe am Fuß seiner Seite endet, darf
+        keine weitere Seite bekommen, und eines, das mit Elementen ohne
+        Inhalt endet, muss für jedes eine Stelle zeigen.</p>
+</section>
+<section id="dev-print-nothing-stops" class="section">
+<h3 class="title"><span class="label">21.6.7. </span>Nichts, was der Dokumenttyp zulässt, hält die Satzmaschine an</h3>
+<p class="para"><span id="dev-print-nothing-stops-indexterm-1" class="indexterm"></span>Ein Stylesheet kann ein Dokument ablehnen, das die DTD
+        annimmt: Es kann <code class="code">error</code> aufrufen, durch eine Zahl
+        teilen, die keine ist, nach dem ersten Kind eines Elements
+        fragen, das keines hat. Für ein Satzprogramm, das einmal am Ende
+        läuft, ist das ein Ärgernis. Für einen Editor ist es eine Wand:
+        Zwischen zwei Tastendrücken hat ein Verweis noch kein Ziel, hat
+        eine Tabelle eine Zelle ohne Spalte, hat eine Liste einen
+        Listenpunkt, in dem nichts steht, und ein Stylesheet, das dort
+        anhält, nimmt den Befehl zurück (<a class="xref" href="dev-editor.html">Kapitel 12</a>).
+        Deshalb hat hier jede Regel eine Antwort für das Dokument, das
+        noch nicht fertig ist: Ein Verweis auf nichts ergibt
+        <code class="literal">???</code> (<code class="function">target<span class="nb">-o</span>f</code> gibt für
+        eine ID, die kein Element trägt, eine leere Liste zurück), eine
+        Zahl, die keine ist, ergibt den Vorgabewert
+        (<code class="function">number<span class="nb">-o</span>f</code>), ein Bild ohne Datei ergibt
+        nichts.
+        Der eine Aufruf von <code class="code">error</code> in diesen Dateien gilt
+        einem Parameter, der für einen Lauf angegeben wird, und keinem
+        Dokument: <code class="code">%set<span class="nb">-b</span>ook%</code> mit einer ID, die
+        kein Buch des Dokuments hat.</p>
+<p class="para">Das wird auf drei Arten gesichert. Jedes der 412 erzeugten
+        Dokumente, der neun gültigen und der zehn in
+        <code class="filename">docbook/<wbr>tests/<wbr>looser/</code> wird mit Status 0
+        und <em class="emphasis">ohne Meldung</em> zu einem PDF gesetzt.
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>stoppers.xml</code>, gültig
+        und voll von dem, worüber ein Stylesheet stolpern kann, wird vom
+        Haupt-Stylesheet und von den beiden über ihm gesetzt. Und
+        <code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code> lässt jedes
+        Element, das der Katalog anbietet, leer auf der Seite
+        hereinkommen und wieder gehen.</p>
+</section>
+<section id="dev-print-listing-table" class="section">
+<h3 class="title"><span class="label">21.6.8. </span>Nummern und Marken neben einem Listing sind eine Tabelle mit einer einzigen Tabellenzeile</h3>
+<p class="para"><span id="dev-print-listing-table-indexterm-1" class="indexterm"></span>Ein Stylesheet kann nicht Zeile für Zeile durch ein Listing
+        gehen und jede mit ihrer Nummer setzen: Der Text des Listings
+        gehört dem Dokument und muss ein einziger Absatz seines Elements
+        bleiben, sonst ließe er sich nicht bearbeiten. Die Nummern und
+        die Marken der Callouts sind deshalb Spalten einer Tabelle mit
+        einer einzigen Tabellenzeile, mit dem Listing in der mittleren
+        Zelle (<code class="function">lines<span class="nb">-k</span>ept</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>verbatim.dsl</code>); jede Spalte ist
+        eine Zeile, die das Stylesheet schreibt, in den Modi
+        <code class="literal">line<span class="nb">-n</span>umbers</code> und
+        <code class="literal">line<span class="nb">-m</span>arks</code>. Zwei Folgen sind gewollt und keine
+        Fehler: Ein Listing mit Nummern wird nicht umbrochen, weil das
+        Stylesheet nicht weiß, welche Zeile umbrochen wurde; und eine
+        Satzmaschine, die eine Tabellenzeile nicht teilen kann, lässt
+        eine lange über die Seite hinauslaufen, weshalb
+        <code class="code">%linenumber-<wbr>max-<wbr>lines%</code> ein längeres Listing ohne
+        Nummern setzt.</p>
+</section>
+<section id="dev-print-wrap-char" class="section">
+<h3 class="title"><span class="label">21.6.9. </span>Ein Zeichen, das das Stylesheet in einen Text schreibt, ist eines, das jede Schrift hat</h3>
+<p class="para">Das Zeichen am Ende einer umbrochenen Zeile
+        (<code class="code">%verbatim-<wbr>wrap<span class="nb">-c</span>har%</code>,
+        <code class="code">%name<span class="nb">-w</span>rap<span class="nb">-c</span>har%</code>) ist das Nicht-Zeichen, U+00AC.
+        Einen hübscheren Pfeil haben nur wenige Schreibmaschinenschriften;
+        die Satzmaschine nimmt ihn dann aus irgendeiner anderen Schrift,
+        die der Rechner hat. Dann hat dasselbe Buch auf zwei Rechnern
+        verschiedene Seiten, und unter node, wo die Tests mit zwei
+        synthetischen Schriften setzen, fehlt das Zeichen. Für den Editor
+        ist ein solches Zeichen ein Textlauf, der zu keinem Element
+        gehört, wie das Zeichen eines Listenpunkts, und für ihn muss
+        nichts getan werden. Keine Suite sichert das: Kein Listing einer
+        Testvorlage ist lang genug, um umbrochen zu werden; eine Änderung
+        an dem, was der Editor aus einem solchen Textlauf macht, wird
+        deshalb von Hand an der Kopie einer Testvorlage ausprobiert,
+        deren Listing so geändert wurde, dass es umbrochen wird.</p>
+</section>
+</section>
+<section id="dev-print-pages" class="section">
+<h2 class="title"><span class="label">21.7. </span>Was gelten muss: Seiten, Zusammenhalt und Spalten</h2>
+<section id="dev-print-keep-next" class="section">
+<h3 class="title"><span class="label">21.7.1. </span><code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> nimmt den ganzen Absatz mit</h3>
+<p class="para"><span id="dev-print-keep-next-indexterm-1" class="indexterm"></span><span id="dev-print-keep-next-indexterm-2" class="indexterm"></span>Die Satzmaschine hält einen Block mit dem nächsten zusammen,
+        indem sie ihn <em class="emphasis">ganz</em> auf die nächste Seite
+        nimmt, und gibt den Zusammenhalt vor einem Block auf, der länger
+        als eine halbe Seite ist, oder vor einer Tabellenzeile, die
+        geteilt wird. Bei einer Überschrift ist das gewollt. Bei jedem
+        Absatz vor einem Listing hinterließe es halb leere Seiten. Die
+        Regel für einen Absatz, der etwas ankündigt, ist deshalb eng
+        gefasst und richtet sich nach dessen letztem Zeichen
+        (<code class="code">%lead<span class="nb">-i</span>n-<wbr>colon%</code> in
+        <code class="function">leads-<wbr>to-<wbr>display?</code>), und ein Listing wird
+        nicht als Ganzes zusammengehalten, sondern durch
+        <code class="code">orphan-<wbr>count:</code> und <code class="code">widow-<wbr>count:</code> gehalten
+        (<code class="code">%verbatim-<wbr>min-<wbr>lines%</code>). Das README hat die Zahlen,
+        nach denen diese Vorgaben gewählt wurden.</p>
+</section>
+<section id="dev-print-measured" class="section">
+<h3 class="title"><span class="label">21.7.2. </span>Eine Vorgabe, die Seitenumbrüche verschiebt, wird gemessen, an der Kopie eines Buchs</h3>
+<p class="para">Ein neues „bleibt bei“, ein Minimum, ein Zusammenhalt: Die
+        Vorgabe dafür wird gewählt, indem ganze Bücher damit und ohne
+        gesetzt und drei Dinge gezählt werden: alle Seiten, die Seiten,
+        die weniger als halb voll sind, und wie oft der Fehler, den die
+        Neuerung beheben soll, noch auftritt. Die Seitenbeschreibung
+        (<code class="option"><span class="nb">-t c</span>anvas</code>) gibt alle drei her: die unterste
+        Zeile jeder Seite, gemessen an ihrem Fuß. Zweierlei ist zu
+        beachten. Gemessen wird an einer Kopie des Buchs, die einmal
+        gezogen wurde, denn ein Buch, an dem geschrieben wird, ändert
+        sich zwischen zwei Läufen. Und zuerst wird in das eigene
+        Stylesheet des Buchs geschaut: Bestimmt es den Parameter neu,
+        wird sein eigener Wert gemessen und nicht die Vorgabe.</p>
+</section>
+<section id="dev-print-columns-table" class="section">
+<h3 class="title"><span class="label">21.7.3. </span>Nichts, was lang werden kann, ist eine Tabelle innerhalb von Spalten</h3>
+<p class="para">In Spalten geht eine Tabelle, die geteilt wird, am Kopf der
+        nächsten <em class="emphasis">Seite</em> weiter, nicht der nächsten
+        Spalte, und die Spalten neben ihr bleiben leer. Das ist Sache der
+        Satzmaschine. Nur in einem einspaltigen Stichwortverzeichnis ist
+        ein Eintrag eine Tabelle (<code class="code">%index-<wbr>repeat-<wbr>primary%</code>):
+        Sein Wort ist der Tabellenkopf, der dort, wo der Eintrag
+        weitergeht, wieder gesetzt wird. In
+        <code class="filename">docbook/<wbr>dsssl/<wbr>index.dsl</code> ist die Bedingung in
+        <code class="function">index-<wbr>entry</code> hineingeschrieben.</p>
+</section>
+<section id="dev-print-columns-room" class="section">
+<h3 class="title"><span class="label">21.7.4. </span>Was eine Gruppe in Spalten beginnt, verlangt keinen Raum vor sich</h3>
+<p class="para">Der Raum vor der ersten Fläche einer Gruppe mit
+        <code class="code">column<span class="nb">-s</span>et:</code> bleibt erhalten, wenn die Gruppe mitten
+        auf einer Seite beginnt, und entfällt am Kopf der nächsten
+        Spalte. Eine erste Überschrift, die Raum verlangt, steht deshalb
+        in der ersten Spalte tiefer als die erste Zeile der zweiten. Der
+        Buchstabe über der ersten Gruppe eines Stichwortverzeichnisses
+        gibt <code class="code">space-<wbr>before: 0pt</code> an, jeder spätere den
+        üblichen Abstand.</p>
+</section>
+<section id="dev-print-columns-width" class="section">
+<h3 class="title"><span class="label">21.7.5. </span>Eine Breite ist die der Spalte</h3>
+<p class="para">Kann der Text in Spalten stehen
+        (<code class="code">%page<span class="nb">-n</span>-<wbr>columns%</code> oder, auf einer Titelseite,
+        <code class="code">%titlepage-<wbr>n-<wbr>columns%</code>), steht für eine Breite, die
+        früher <code class="code">%text<span class="nb">-w</span>idth%</code> war, jetzt
+        <code class="function">text<span class="nb">-c</span>olumn-<wbr>width</code>: Ein Bild ist nicht
+        breiter als seine Spalte. Für eine Tabelle ist nichts zu tun: Die
+        Satzmaschine macht sie so breit wie ihre Spalte.</p>
+</section>
+<section id="dev-print-columns-heading" class="section">
+<h3 class="title"><span class="label">21.7.6. </span>Eine Überschrift bleibt nur in einer neueren Satzmaschine bei den Spalten hinter ihr</h3>
+<p class="para">Satzmaschinen vor der vom 2026-12-25 hielten eine Überschrift
+        mit einem Block zusammen und nicht mit einer Gruppe in Spalten,
+        die hinter ihr beginnt. Ein Stichwortverzeichnis in einem Fluss
+        von Seiten, in einem Artikel oder einem Buch, das als ein
+        einziger Fluss gesetzt wird, hatte seine Überschrift allein am
+        Fuß einer Seite. Die Vorgabe <code class="code">%index-<wbr>new<span class="nb">-p</span>age%</code> ist
+        für diese Satzmaschine <code class="literal">#t</code>: Das
+        Stichwortverzeichnis beginnt eine Seite
+        (<code class="function">component-<wbr>pages</code>). Es ist eine Vorgabe, die
+        absichtlich für die ältere Satzmaschine gewählt wurde
+        (<a class="xref" href="dev-print.html#dev-print-older">Abschnitt 21.10.2</a>).</p>
+</section>
+<section id="dev-print-space-before" class="section">
+<h3 class="title"><span class="label">21.7.7. </span>Der Abstand vor einem Block ist der größere der beiden, die aufeinandertreffen, und nie negativ</h3>
+<p class="para"><span id="dev-print-space-before-indexterm-1" class="indexterm"></span>Folgt auf einen Block, der Abstand nach
+        sich verlangt, einer, der Abstand davor verlangt, addiert die
+        Satzmaschine die beiden nicht. Sie lässt den größeren stehen. Und
+        eine negative Länge gilt als keine: Ein Block wird nicht in den
+        Raum des vorigen hinaufgezogen. Mit <code class="option"><span class="nb">-t c</span>anvas</code>
+        gesetzt, stehen ein Absatz mit 20 pt danach und einer mit 10 pt
+        davor 20 pt auseinander, und ebenso einer mit 20 pt danach und
+        einer mit -6 pt davor.</p>
+<p class="para">Beides vergisst man leicht, wenn etwas näher herangerückt
+        werden soll. Bekommt das Folgende ein kleineres oder ein
+        negatives <code class="code">space-<wbr>before:</code>, rückt eine Überschrift
+        nicht näher an die Spalten hinter ihr und eine Unterschrift nicht
+        näher an ihr Bild, solange das <code class="code">space-<wbr>after:</code> dessen,
+        was davor steht, das größere ist; das Stylesheet sieht
+        richtig aus, und die Seite ändert sich nicht. Der Raum zwischen
+        zwei Blöcken wird dort geändert, wo der größere der beiden angegeben ist. Was nicht auseinandergerissen
+        werden darf, wird zusammengehalten (<a class="xref" href="dev-print.html#dev-print-keep-next">Abschnitt 21.7.1</a>) oder beginnt zusammen mit dem,
+        was ihm folgt, eine Seite – das tut das Stichwortverzeichnis für
+        eine Satzmaschine, die eine Überschrift nicht mit Spalten
+        zusammenhält (<a class="xref" href="dev-print.html#dev-print-columns-heading">Abschnitt 21.7.6</a>). Kein Test sichert die
+        Regel für sich: Sie ist Sache der Satzmaschine.</p>
+</section>
+</section>
+<section id="dev-print-name" class="section">
+<h2 class="title"><span class="label">21.8. </span>Was gelten muss: Namen in einer Zeile</h2>
+<section id="dev-print-name-procedures" class="section">
+<h3 class="title"><span class="label">21.8.1. </span>Eine Regel, die einen Namen setzt, geht über eine der Prozeduren</h3>
+<p class="para"><span id="dev-print-name-procedures-indexterm-1" class="indexterm"></span><span id="dev-print-name-procedures-indexterm-2" class="indexterm"></span>Ein langer Name in einer Textzeile – eine Datei, eine Option,
+        eine Funktion, eine Adresse – wird an seinen eigenen Stellen
+        umbrochen, ohne dass etwas eingeschoben wird. Fünf Merkmale
+        sagen, wie, und sie stehen <em class="emphasis">in der Sequenz des
+        Namens</em>: <code class="code">break-<wbr>after-<wbr>chars:</code>,
+        <code class="code">break-<wbr>before-<wbr>chars:</code>, <code class="code">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>
+        und die beiden Zahlen der Silbentrennung, als Mindestzahl von
+        Buchstaben vor und hinter der Stelle. Die Prozeduren, die diese
+        Merkmale angeben, sind
+        <code class="function">mono</code>, <code class="function">mono<span class="nb">-i</span>talic</code>,
+        <code class="function">mono<span class="nb">-b</span>old</code>, <code class="function">name<span class="nb">-b</span>old</code>
+        in <code class="filename">docbook/<wbr>dsssl/<wbr>inlines.dsl</code> und
+        <code class="function">address<span class="nb">-t</span>ext</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>links.dsl</code>. Zwei Regeln in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>inlines.dsl</code> rufen keine dieser
+        Prozeduren auf und geben die fünf Zeilen in ihrer eigenen Sequenz
+        an, weil sie etwas um den Text herum schreiben: die Regel von
+        <code class="tag">email</code> und die Regel von <code class="tag">tag</code>. Eine Änderung
+        daran, wie ein Name umbrochen wird, wird an allen sieben Stellen
+        vorgenommen.</p>
+<p class="para">Eine neue Regel für ein Element, das ein Name ist, ruft eine
+        der Prozeduren auf. Sie umschließt die eigene Sequenz des Elements
+        nicht mit einer weiteren, die die Merkmale trägt: Die
+        Schreibmarke nimmt ihre Form von der Sequenz des Elements, und
+        die äußere würde niemandem gehören. In einem Listing ist das
+        Zeichen ausgeschaltet (<code class="function">name<span class="nb">-s</span>ign</code> fragt
+        <code class="function">in<span class="nb">-l</span>isting?</code>), weil ein Listing sein eigenes
+        Zeichen für eine umbrochene Zeile hat.</p>
+</section>
+<section id="dev-print-name-pieces" class="section">
+<h3 class="title"><span class="label">21.8.2. </span>Die Satzmaschine setzt einen Namen in Stücken</h3>
+<p class="para">Hat ein Name Stellen, an denen eine Zeile enden darf,
+        setzt ihn die Satzmaschine als eine Textoperation für jedes
+        Stück zwischen zwei Stellen, ob dort eine Zeile endet oder nicht.
+        Ein Test, der in der Seitenbeschreibung nach der Operation sucht,
+        deren Text der Name <em class="emphasis">ist</em>, findet keine; er
+        fragt nach einem Stück oder setzt die Stücke einer Zeile
+        zusammen. <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.py</code> und
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> tun das beide.
+        Dasselbe gilt für einen Text im Stichwortverzeichnis, den das
+        Stylesheet mit einem geschützten Leerzeichen bindet: Aus einer
+        Seitenbeschreibung gelesen, enthält er U+00A0.</p>
+</section>
+<section id="dev-print-name-least" class="section">
+<h3 class="title"><span class="label">21.8.3. </span>Das kleinste Stück eines Namens ist eine gemessene Vorgabe, und Satzmaschinen dreier Altersstufen umbrechen einen Namen verschieden</h3>
+<p class="para"><span id="dev-print-name-least-indexterm-1" class="indexterm"></span><span id="dev-print-name-least-indexterm-2" class="indexterm"></span>Ob ein Name überhaupt an seinen
+        Stellen umbrochen wird, ist ein Schalter,
+        <code class="code">%name<span class="nb">-w</span>rap%</code>. Welche Stellen das sind, sagen zwei
+        Parameter: die Zeichen, hinter denen eine Zeile enden darf
+        (<code class="code">%name<span class="nb">-w</span>rap-<wbr>after%</code>), und die, vor denen sie enden
+        darf (<code class="code">%name<span class="nb">-w</span>rap-<wbr>before%</code>). Und
+        <code class="code">%name<span class="nb">-w</span>rap<span class="nb">-m</span>in%</code> sagt, wie viele Buchstaben oder
+        Ziffern mindestens vor einer solchen Stelle und hinter ihr
+        stehen. Der Wert ist 5, damit ein kurzer Name wie <code class="filename made">book.xml</code> oder
+        <code class="literal">line<span class="nb">-h</span>eight</code> nie umbrochen wird und als Ganzes
+        in die nächste Zeile geht. <code class="function">name<span class="nb">-l</span>east</code> gibt
+        diesen Wert der Satzmaschine als die beiden Zahlen der Silbentrennung
+        weiter, im Wert des Merkmals (<a class="xref" href="dev-print.html#dev-print-char-inherited">Abschnitt 21.5.2</a>).</p>
+<p class="para">Die 5 wurde gemessen. Zwei Bücher wurden mit 4, 5 und 6
+        gesetzt und in jedem drei Dinge gezählt: die Zeilen, die in einem
+        Namen enden, das kürzeste Stück eines Namens, das in einer Zeile
+        stehen blieb, und die Zeilen eines Absatzes, denen mehr als 15 %
+        ihrer Satzbreite fehlen, weil ein Name als Ganzes in die nächste
+        Zeile ging. Die Zahlen stehen beim Parameter in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>README.md</code>. Wer das Minimum
+        ändert oder die Zeichen, hinter denen eine Zeile enden darf,
+        zählt diese drei Dinge an Kopien ganzer Bücher neu (<a class="xref" href="dev-print.html#dev-print-measured">Abschnitt 21.7.2</a>): Ein Wert, der in dem Absatz
+        besser aussieht, den man gerade vor sich hat, lässt anderswo ein
+        Stück von zwei Buchstaben in einer Zeile stehen.</p>
+<p class="para">Wie ein Name auf der Seite aussieht, hängt von der
+        Satzmaschine ab. Es gibt sie in drei Altersstufen, und ein
+        Stylesheet kann nicht fragen, welche es vor sich hat (<a class="xref" href="dev-print.html#dev-print-older">Abschnitt 21.10.2</a>). Eine Satzmaschine vor dem
+        2026-12-25 nimmt <code class="code">break-<wbr>after-<wbr>chars:</code>,
+        <code class="code">break-<wbr>before-<wbr>chars:</code> und
+        <code class="code">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> ohne ein Wort an und tut nichts
+        damit: Ein Name ist ein Wort, das hinter einem Bindestrich
+        zwischen zwei Buchstaben umbrochen wird, wie kurz das Stück auch
+        ist, und einer, der breiter ist als seine Zeile, wird ohne
+        Zeichen umbrochen. Eine Satzmaschine, die die drei Merkmale
+        kennt, aber keine Stellen für den Notfall hat, beendet eine Zeile
+        weiterhin hinter jedem Bindestrich zwischen Buchstaben, was immer
+        das Minimum sagt. Die darauf folgende Satzmaschine hält das
+        Minimum auch bei Bindestrichen ein, und ist eine Spalte selbst
+        dafür zu schmal, nimmt sie eine Stelle mit weniger Buchstaben, bevor sie den Namen zwangsweise
+        umbricht. <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code>
+        sichert, was diese letzte tut: Kein kurzer Name wird umbrochen,
+        wenn er als Ganzes in die nächste Zeile gehen kann, und jeder Parameter
+        wird an einem Dokument aus Namen geprüft. Mit einer älteren
+        Satzmaschine sind das die Prüfungen, die fehlschlagen, und die
+        Meldung der ersten sagt es.</p>
+</section>
+<section id="dev-print-name-where" class="section">
+<h3 class="title"><span class="label">21.8.4. </span>Eine Regel darf nachsehen, wo ihr Knoten steht, weil ein Modus gemeinsam genutzt wird</h3>
+<p class="para">Ein <code class="tag">command</code> ist im Text kräftig. In einer Zeile
+        des Stichwortverzeichnisses ist es ein Name wie die anderen, in
+        Schreibmaschinenschrift, weil kräftige Schrift dort die Seite mit
+        der Definition kennzeichnet. Naheliegend wäre eine Regel in dem
+        Modus, in dem das Stichwortverzeichnis seine Stichwörter setzt;
+        aber dieser Modus ist <code class="literal">again</code>, über den
+        auch Titel gehen, und dort bleibt ein Befehl kräftig. Deshalb
+        fragt die Regel im Anfangsmodus
+        (<code class="function">in<span class="nb">-i</span>ndex<span class="nb">-t</span>erm?</code>: in einem
+        <code class="tag">indexterm</code> oder einem <code class="tag">indexentry</code>). Bei HTML
+        gibt es dieselbe Ausnahme in anderer Form
+        (<a class="xref" href="dev-html.html#dev-html-search-kinds">Abschnitt 22.8.4</a>). Eine weitere Ausnahme
+        dieser Art wird genauso geschrieben, als Frage in der Regel und
+        nicht als Modus für ein einziges Element.</p>
+</section>
+<section id="dev-print-name-blank" class="section">
+<h3 class="title"><span class="label">21.8.5. </span>Eine Option mit ihrem Argument ist ein Ganzes</h3>
+<p class="para"><code class="literal"><span class="nb">-t</span> pdf</code> in einem <code class="tag">option</code> und ein
+        <code class="tag">command</code> mit einem Leerzeichen darin sollen in einer
+        Zeile bleiben. Dafür steht <code class="code">inhibit-<wbr>line-<wbr>breaks?:</code> in
+        der Sequenz des Namens, wenn <code class="function">name<span class="nb">-b</span>ound?</code>
+        sagt, dass das Element ein solches ist
+        (<code class="code">%name<span class="nb">-k</span>eep-<wbr>blanks%</code>). Der Text bleibt der des
+        Dokuments; das Stylesheet kann also das Leerzeichen nicht durch
+        eines ersetzen, an dem keine Zeile umbrochen wird. Eine
+        Satzmaschine vor dem 2026-12-25 nimmt das Merkmal an und tut nichts damit.</p>
+</section>
+</section>
+<section id="dev-print-index" class="section">
+<h2 class="title"><span class="label">21.9. </span>Was gelten muss: das Stichwortverzeichnis</h2>
+<section id="dev-print-index-text" class="section">
+<h3 class="title"><span class="label">21.9.1. </span>Stichwörter mit demselben Text sind eine einzige Zeile, und die Ordnung ist niedergeschrieben</h3>
+<p class="para"><span id="dev-print-index-text-indexterm-1" class="indexterm"></span><span id="dev-print-index-text-indexterm-2" class="indexterm"></span>Ein Stichwortverzeichnis ohne Einträge wird aus den Stichwörtern
+        des Dokuments erzeugt. <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>
+        setzt nichts; es liefert die Einträge in ihrer Ordnung, und
+        sowohl das gedruckte Stichwortverzeichnis
+        (<code class="filename">docbook/<wbr>dsssl/<wbr>index.dsl</code>) als auch die Seite
+        mit dem Stichwortverzeichnis in HTML werden aus dem erzeugt, was
+        es liefert. Es hat die folgenden Regeln; eine Änderung muss jede
+        von ihnen bewahren oder überall zugleich ändern:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Stichwort wird nach einem Schlüssel aus fünf Teilen
+            eingeordnet (<code class="function">filing<span class="nb">-k</span>ey</code>): den Plätzen
+            seiner Buchstaben und Ziffern im Alphabet, ihren Plätzen
+            unter den Buchstaben, die sich einen Platz teilen, klein vor
+            groß, seinen Sonderzeichen und dem Buchstaben, unter dem es
+            steht. Ein Buchstabe mit diakritischem Zeichen hat den Platz
+            seines einfachen Buchstabens, und das deutsche scharfe s zwei
+            Plätze des s (<code class="code">%index-<wbr>doubled%</code>): Ein deutsches
+            Stichwortverzeichnis wird eingeordnet wie ein deutsches
+            Wörterbuch. Ein <code class="tag">sortas</code> gibt den
+            Schlüssel an; der Text entscheidet, welche Stichwörter eine
+            einzige Zeile sind.</p>
+</li>
+<li class="listitem"><p class="para">Drei Ebenen werden nacheinander sortiert
+            (<code class="function">arranged</code>): alle Stichwörter nach dem
+            Haupteintrag, die eines Haupteintrags nach dem Untereintrag
+            und die eines Untereintrags nach dem
+            Unteruntereintrag.</p>
+</li>
+<li class="listitem"><p class="para">Markup wird nicht beachtet, wenn Stichwörter
+            zusammengeführt werden. Die Zeile wird mit dem ersten ihrer
+            Stichwörter gesetzt, das in diesem Teil Markup hat
+            (<code class="function">shown<span class="nb">-t</span>erm</code>); ein Buch, in dem das erste
+            Stichwort eines Textes ohne Markup und ein späteres
+            ausgezeichnet ist, ändert also seine gedruckte Zeile, wenn
+            diese Prozedur angetastet wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Ordnung eines Stichwortverzeichnisses steht im Repository
+        an drei Stellen: hier, in <code class="filename">web<span class="nb">/f</span>iling.mjs</code> für
+        das Bedienfeld der Anwendung und in
+        <code class="filename">tools/<wbr>index.py</code>
+        (<a class="xref" href="dev-index.html">Kapitel 16</a>). Eine Regel der Einordnung, die an
+        einer geändert wird, wird an allen dreien geändert. Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code>, das ein
+        Dokument mit jedem Fall der Einordnung setzt und die Ordnung der
+        gedruckten Zeilen prüft;
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code> prüft die
+        Seite mit dem Stichwortverzeichnis an derselben Ordnung; und
+        <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> prüft die Zeilen auf
+        den Seiten am JavaScript und am Werkzeug.</p>
+</section>
+<section id="dev-print-index-engine" class="section">
+<h3 class="title"><span class="label">21.9.2. </span>Die Seitenzahl ist Sache der Satzmaschine</h3>
+<p class="para">Ein Stylesheet kann sich eine Seitenzahl nicht ansehen. Es
+        kann nicht sagen: „Dieses Stichwort steht auf derselben Seite wie
+        das davor, lass die Zahl weg.“ Es schreibt die Seitenzahl jedes
+        Stichworts und bittet die Satzmaschine, eine wegzulassen, die in
+        ihrer Zeile die Seite davor noch einmal nennt, samt dem, was
+        zwischen den beiden steht (<code class="code">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code>). Eine
+        ältere Satzmaschine nennt eine Seite so oft, wie Stichwörter auf
+        ihr stehen. Dieselbe Arbeitsteilung gilt für die Spalten
+        (<code class="code">column<span class="nb">-s</span>et:</code>) und ihren Ausgleich: Das Stylesheet
+        sagt, wie breit, die Satzmaschine füllt.</p>
+</section>
+<section id="dev-print-index-keeps" class="section">
+<h3 class="title"><span class="label">21.9.3. </span>Was in einer Zeile des Stichwortverzeichnisses zusammenbleibt</h3>
+<p class="para">Ein Wort mit Zeilen unter sich hat
+        <code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, wie ein Buchstabe es mit seinem
+        ersten Eintrag hat. Ein geschütztes Leerzeichen im Literal bindet
+        die erste Seitenzahl einer Zeile an das Ende ihres Stichworts und
+        „siehe“ an das, was es nennt
+        (<code class="function">before-<wbr>number</code>). Die Seitenzahl einer Zeile
+        des Inhaltsverzeichnisses wird auf dieselbe Weise an ihre Punkte
+        gebunden (<code class="function">before<span class="nb">-p</span>age</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>contents.dsl</code>). Der
+        Zusammenhalt kostet Zeilen: Eine Spalte kann eine oder zwei
+        früher enden. Und wenn die letzte Seite eines
+        Stichwortverzeichnisses nur wenige Zeilen enthält, kann der
+        Spaltenausgleich der Satzmaschine einen Buchstaben und seinen
+        Eintrag trotzdem auseinanderreißen; das zu beheben ist Sache
+        der Satzmaschine, und ein Stylesheet kann es nicht sehen. Ein Test,
+        der eine solche Zeile aus einer Seitenbeschreibung liest, nimmt
+        zuerst das U+00A0 heraus, wie <code class="function">squeezed</code> in
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> es tut.</p>
+</section>
+</section>
+<section id="dev-print-param" class="section">
+<h2 class="title"><span class="label">21.10. </span>Was gelten muss: Parameter und Satzmaschinen verschiedenen Alters</h2>
+<section id="dev-print-param-comment" class="section">
+<h3 class="title"><span class="label">21.10.1. </span>Ein Parameter hat seinen Kommentar über sich und seinen Namen im README</h3>
+<p class="para"><span id="dev-print-param-comment-indexterm-1" class="indexterm"></span>In <code class="filename">docbook/<wbr>dsssl/<wbr>param.dsl</code> und
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code> hat jede
+        Definition einen Kommentar direkt über sich, eine Zeile, die mit
+        zwei Semikolons und einem Leerzeichen beginnt, und eine Gruppe
+        beginnt mit einer Zeile aus vier Gleichheitszeichen und ihrem
+        Namen. Das Kapitel über die Parameter im Benutzerhandbuch wird
+        von einem Werkzeug aus diesen Dateien erzeugt
+        (<a class="xref" href="dev-books.html">Kapitel 25</a>); der Kommentar ist also der Text,
+        den ein Leser bekommt. Und das README der Stylesheets nennt jeden
+        Parameter zwischen Backticks. Zu einem Parameter, den
+        nichts verwendet, gibt der Sprachserver einen Hinweis: Entweder
+        wird gebaut, was er verspricht, oder er wird herausgenommen.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> für
+        beide Dateien; als es für dieses Kapitel lief, zählte es 194
+        Parameter der Seiten und 35 von HTML.</p>
+</section>
+<section id="dev-print-older" class="section">
+<h3 class="title"><span class="label">21.10.2. </span>Was nur eine neuere Satzmaschine tut, steht unter „With an older engine“</h3>
+<p class="para"><span id="dev-print-older-indexterm-1" class="indexterm"></span>Eine Kopie der Ausstattung bleibt jahrelang in einem Buch und
+        wird von der Satzmaschine gesetzt, die gerade auf dem Rechner
+        ist. Die Stylesheets verlangen von der Satzmaschine manches mit
+        Merkmalen, die sie deklariert haben – Zusammenhalt, einen
+        abgesetzten Kasten, Spalten, eine Seite, die nur einmal genannt
+        wird, eine Sprache, die Stellen eines Namens –, und eine ältere
+        Satzmaschine nimmt jedes davon ohne ein Wort an und tut nichts.
+        <em class="emphasis">Ein Stylesheet kann die ältere und die neuere nicht
+        unterscheiden.</em> Also:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine neue Vorgabe, die nur mit der neueren Satzmaschine
+            richtig ist, steht im README unter „With an older engine“
+            (mit einer älteren Satzmaschine), zusammen mit dem, was die
+            ältere daraus macht, und dem Parameter, der sie
+            aufhebt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Vorgabe darf für die ältere Satzmaschine gewählt
+            werden, wenn die neuere dadurch wenig verliert
+            (<code class="code">%index-<wbr>new<span class="nb">-p</span>age%</code>).</p>
+</li>
+<li class="listitem"><p class="para">Die Tests laufen auch mit dem älteren Programm.
+            <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> darf damit nur in
+            Prüfungen des Neuen fehlschlagen und muss weiterhin jedes
+            Dokument ohne Meldung setzen. Ein Fehlschlag an anderer
+            Stelle heißt, dass eine Regel jetzt braucht, was sie vorher
+            nur verlangt hat.</p>
+</li>
+</ul>
+</div>
+<p class="para">Kann das Stylesheet fragen, tut es das
+        (<a class="xref" href="dev-print.html#dev-print-names-external">Abschnitt 21.4.7</a>), und die Tests
+        überspringen dann namentlich, wovon die Satzmaschine sagt, dass
+        sie es nicht kann. Noch etwas folgt daraus für jeden Test: Die
+        Seiten eines Dokuments unterscheiden sich von einer Satzmaschine
+        zur nächsten, sobald Überschriften bei ihrem Text bleiben und
+        Wörter getrennt werden; ein Test, der eine Seitenzahl
+        oder eine Stelle auf einer Seite an einer Konstanten prüft, wird
+        deshalb mit Blick auf die Satzmaschine angesehen, bevor man dem
+        Stylesheet die Schuld gibt.</p>
+</section>
+<section id="dev-print-stamp" class="section">
+<h3 class="title"><span class="label">21.10.3. </span>Nach einer Änderung an einer dieser Dateien ist der Stempel der Ausstattung fällig</h3>
+<p class="para">Die Stylesheets sind Dateien der Ausstattung. Auf eine
+        Änderung an einem von ihnen, am README oder an der Stilvorlage
+        und dem Skript der HTML-Seiten folgt vor dem Commit
+        <b class="command">python<span class="nb">3 d</span>ocbook/<wbr>outfit.p<span class="nb">y --s</span>tamp</b>
+        (<a class="xref" href="dev-outfit.html#dev-outfit-stamp-owed">Abschnitt 23.5.1</a>), und das
+        Benutzerhandbuch folgt, wenn ein Parameter hinzukam, wegfiel oder
+        seine Bedeutung änderte
+        (<a class="xref" href="dev-change.html#dev-change-suites">Abschnitt 26.5</a>).</p>
+</section>
+</section>
+<section id="dev-print-tests" class="section">
+<h2 class="title"><span class="label">21.11. </span>Die Tests, die sie sichern</h2>
+<p class="para"><span id="dev-print-tests-indexterm-1" class="indexterm"></span><span id="dev-print-tests-indexterm-2" class="indexterm"></span><span id="dev-print-tests-indexterm-3" class="indexterm"></span>Alle sind Teile von <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>,
+      dem die Satzmaschine genannt wird; die Skripte unter
+      <code class="filename">docbook/<wbr>tests/<wbr>sheets/</code> sind in python3
+      geschrieben und verwenden nur die Standardbibliothek, und jedes
+      setzt Dokumente zur Seitenbeschreibung und stellt ihr Fragen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Test</th>
+<th class="entry" scope="col">was er sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">jedes Dokument in
+              <code class="filename">docbook/<wbr>tests/</code>, in
+              <code class="filename">docbook/<wbr>tests/<wbr>looser/</code> und eines für
+              jedes Element</td>
+<td class="entry">mit Status 0 und ohne Meldung zu einem PDF
+              gesetzt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>places.py</code></td>
+<td class="entry">jedes Element, das Text aufnimmt, hat eine Stelle,
+              leer und gefüllt; noch einmal mit gezeigten
+              Stichwörtern</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code></td>
+<td class="entry">in der Regel eines Elements, das Absätze enthält, wird
+              kein Absatz erzeugt, und keiner wird in der Zeile dessen
+              gesetzt, was ihn enthält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.py</code> mit
+              <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.xml</code></td>
+<td class="entry">was die Seiten eines kleinen Buchs sagen müssen:
+              Nummern, Beschriftungen, die Zeilen des
+              Inhaltsverzeichnisses und ihre Seiten, Verweise, Links, die
+              Gliederung des PDF; keine Zeichnung ohne
+              Ausdehnung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> mit
+              <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.xml</code></td>
+<td class="entry">Titelseiten, nummerierte Listings, Callouts, eine
+              Referenzseite, das erzeugte Stichwortverzeichnis, Fußnoten,
+              Namen, das Ende einer Seitenfolge, jedes von Haus aus und
+              mit einem Parameter nach dem anderen anders
+              definiert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>switches.py</code></td>
+<td class="entry">die drei Schalter für Stichwörter, Annotationen und
+              Bemerkungen, ein- und ausgeschaltet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>stoppers.xml</code></td>
+<td class="entry">von allen drei Stylesheets gesetzt: Verweise, die
+              nichts nennen, Zahlen, die keine sind, Zellen, die keine
+              Spalte nennen</td>
+</tr>
+<tr class="row"><td class="entry">die Prüfungen, die in das Skript geschrieben
+              sind</td>
+<td class="entry">die Dateien sind ASCII und haben kein Markup in ihrem
+              Text; jeder Parameter hat seinen Kommentar und steht im
+              README; ein Buch, das
+              angelegt ist, wie das README sagt, wird gesetzt, wo immer
+              sein Stylesheet liegt; die Lizenz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code> (in
+              <code class="filename">tests/<wbr>web.sh</code>)</td>
+<td class="entry">der Editor auf diesen Seiten: nach jedem Befehl ist
+              das Dokument gültig und gesetzt, steht die Schreibmarke auf
+              einer Seite, und die gezeigten Seiten sind die Seiten, die
+              die Satzmaschine aus der Datei erzeugt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Mit der Satzmaschine des Release, neben dem dieses Kapitel
+      geschrieben wurde, gab der Teil für die Stylesheets unter anderem
+      diese Zeilen aus:</p>
+<pre class="screen">
+ok    19 documents of this directory and of looser/ set to a PDF, without a message
+ok    412 documents, one for each element declared, set to a PDF, without a message
+ok    180 elements that take text have a place, empty and with a text in them
+ok    16 are not on the pages on purpose: alt biblioid keyword meta mml:mi mml:mn mml:mo mml:mtext primary refmiscinfo secondary see seealso subjectterm tertiary titleabbrev
+ok    420 things the stylesheets do beyond the core and their parameters change, and they do them
+ok    69 things the pages of core.xml must say, and they say them</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-dtd.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 20. Der Dokumenttyp von DocBook</span></a><a rel="next" class="next" href="dev-html.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 22. Die Stylesheets für HTML</span></a></nav>
+</footer>
+</body>
+</html>

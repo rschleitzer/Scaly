@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 18. Was der Editor wissen muss – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten">
+<link rel="prev" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten">
+<link rel="next" href="hints.html" title="Kapitel 19. Hinweise: Tipps, Rollen und Symbole">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../setup.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-setup.html">Teil III. Einen Dokumenttyp einrichten</a></li><li><span aria-current="page">Kapitel 18. Was der Editor wissen muss</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-setup.html" title="Teil III. Einen Dokumenttyp einrichten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="hints.html" title="Kapitel 19. Hinweise: Tipps, Rollen und Symbole"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../setup.html">English</a></nav>
+</header>
+<main id="text">
+<section id="setup" class="chapter">
+<h1 class="title"><span class="label">Kapitel 18. </span>Was der Editor wissen muss</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="setup.html#setup-example"><span class="label">18.1. </span>Ein Dokumenttyp zum Arbeiten</a></li>
+<li class="section"><a href="setup.html#setup-plain"><span class="label">18.2. </span>Am Anfang kein Stylesheet</a></li>
+<li class="section"><a href="setup.html#setup-alone"><span class="label">18.3. </span>Wie weit der Dokumenttyp allein trägt</a></li>
+<li class="section"><a href="setup.html#setup-sources"><span class="label">18.4. </span>Vier Quellen</a></li>
+<li class="section"><a href="setup.html#setup-application"><span class="label">18.5. </span>Wo die Anwendung sucht</a></li>
+</ol>
+</nav>
+<p class="para">Der Editor ist für keinen bestimmten Dokumenttyp gebaut. Er liest
+    die DTD und lässt sie über jeden Schritt entscheiden. Gesagt werden
+    muss ihm nur, was eine DTD nicht sagen kann: wozu ein Element dient,
+    wie ein Autor es nennt und was eine Taste bedeutet. Für den Anfang
+    braucht es nicht einmal ein Stylesheet: Hat ein Verzeichnis keines,
+    erzeugt die Anwendung eines aus dem Dokumenttyp. Dieses Kapitel zeigt,
+    wie weit der Dokumenttyp allein trägt, auf der Seite und bei den
+    Tasten, nennt die drei anderen Quellen dieses Wissens und sagt, wo die
+    Anwendung nach jeder sucht. Die drei folgenden Kapitel behandeln sie
+    der Reihe nach.</p>
+<section id="setup-example" class="section">
+<h2 class="title"><span class="label">18.1. </span>Ein Dokumenttyp zum Arbeiten</h2>
+<p class="para"><span id="setup-example-indexterm-1" class="indexterm"></span>Dieser Teil des Buchs verwendet durchgehend einen kleinen
+      Dokumenttyp, einen für Memos. Alles, was über ihn gesagt wird, wurde
+      so, wie es hier steht, mit dem Editor durchgespielt. Die DTD:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ELEMENT</span> memo (subject, (p|ul|ol|pre|note|section)*)&#62;
+<span class="d">&#60;!ELEMENT</span> section (title, (p|ul|ol|pre|note|section)*)&#62;
+<span class="d">&#60;!ATTLIST</span> section id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> subject (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA|em|code|see)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> em kind (strong) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> code (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> see EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> see to IDREF <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ul (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> ol (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> item (p|ul|ol|pre)+&#62;
+<span class="d">&#60;!ELEMENT</span> pre (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> note (p+)&#62;
+<span class="d">&#60;!ATTLIST</span> note type (remark|warning) <span class="s">"remark"</span>&#62;</code></pre>
+<p class="para">Ein Memo hat einen Betreff, Absätze, zwei Arten von Listen, deren
+      Listenpunkte Absätze enthalten, Text, der seine Zeilen behält,
+      Anmerkungen und Abschnitte in Abschnitten. In der Zeile hat es eine
+      Hervorhebung, die mit einem Attribut stark wird, Code und einen
+      Verweis auf einen Abschnitt. Ein Dokument dieses Typs:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> memo SYSTEM <span class="s">"memo.dtd"</span>&#62;
+&#60;<span class="t">memo</span>&#62;
+  &#60;<span class="t">subject</span>&#62;Moving the archive&#60;/<span class="t">subject</span>&#62;
+  &#60;<span class="t">p</span>&#62;The archive moves to the new machine on &#60;<span class="t">em</span>&#62;Friday&#60;/<span class="t">em</span>&#62;. Nothing is
+    lost, but for an hour &#60;<span class="t">em</span> <span class="a">kind</span>=<span class="s">"strong"</span>&#62;nothing can be saved&#60;/<span class="t">em</span>&#62;.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"before"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Before the move&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;Close what you have open and run &#60;<span class="t">code</span>&#62;sync&#60;/<span class="t">code</span>&#62; once.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">ul</span>&#62;
+      &#60;<span class="t">item</span>&#62;
+        &#60;<span class="t">p</span>&#62;Texts are copied as they are.&#60;/<span class="t">p</span>&#62;
+      &#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span>&#62;
+        &#60;<span class="t">p</span>&#62;Pictures are copied last.&#60;/<span class="t">p</span>&#62;
+      &#60;/<span class="t">item</span>&#62;
+    &#60;/<span class="t">ul</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"after"</span>&#62;
+    &#60;<span class="t">title</span>&#62;After the move&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;Open the archive again as &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"before"</span>/&#62; left it.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">note</span> <span class="a">type</span>=<span class="s">"warning"</span>&#62;
+      &#60;<span class="t">p</span>&#62;Do not open it before the hour is over.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">pre</span>&#62;$ archive open
+ready&#60;/<span class="t">pre</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">memo</span>&#62;</code></pre>
+<p class="para">Diese beiden Dateien in einem Verzeichnis sind alles, was die
+      Anwendung braucht. Sie liest ein XML-Dokument, ohne dass ihr jemand
+      sagt, wie, und die Seite, die sie zeigt, entsteht aus einem
+      Stylesheet, das sie selbst erzeugt.</p>
+</section>
+<section id="setup-plain" class="section">
+<h2 class="title"><span class="label">18.2. </span>Am Anfang kein Stylesheet</h2>
+<p class="para"><span id="setup-plain-indexterm-1" class="indexterm"></span><span id="setup-plain-indexterm-2" class="indexterm"></span>Der Editor bearbeitet die Seite, die aus einem Stylesheet
+      entsteht; ein Dokumenttyp ohne Stylesheet hätte also keine Seite, die
+      sich bearbeiten ließe. Die Anwendung schließt diese Lücke. Hat das
+      Verzeichnis eines Dokuments kein Stylesheet (keines beim Start des
+      Programms genannt, keines in den Einstellungen des Verzeichnisses,
+      keine Datei <code class="filename">.dsl</code> zur Wahl), liest sie den
+      Dokumenttyp, schreibt ein Stylesheet für ihn und setzt das Dokument
+      damit. Das Stylesheet hat eine Regel für jedes Element, das der
+      Dokumenttyp deklariert, gebildet aus dem, was das Element nach dem
+      Dokumenttyp enthalten darf:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Element, das Text enthält,</dt>
+<dd class="listitem"><p class="para">ist ein Absatz, wenn es zwischen Absätzen steht, und ein
+            Stück der Zeile, wenn es in einer Zeile steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Element, das Elemente enthält,</dt>
+<dd class="listitem"><p class="para">besteht auf der Seite aus diesen Elementen, eines unter
+            dem anderen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Element, das nichts enthält,</dt>
+<dd class="listitem"><p class="para">zeigt seinen Namen, klein und grau, damit etwas zu sehen
+            ist und angeklickt werden kann; und verweist eines seiner Attribute
+            auf ein anderes Element, zeigt es, wie dieses Element heißt,
+            als Link dorthin.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">So sieht das Memo damit aus, mit seinem Dokumenttyp und sonst
+      nichts:</p>
+<pre class="screen">
+the memo and its document type; stylesheets in the directory: 0
+made for the document type memo: 0 elements by a role, 6 that hold text, 6
+    that hold elements, 1 that holds nothing; left over: 0
+the stylesheet is plain ASCII: true
+its rules:
+  (element subject (text-paragraph))
+  (element p (text-paragraph))
+  (element pre (text-paragraph))
+  (element title (text-paragraph))
+  (element em (text-piece))
+  (element code (text-piece))
+  (element memo (process-children))
+  (element ul (process-children))
+  (element ol (process-children))
+  (element note (process-children))
+  (element section (process-children))
+  (element item (process-children))
+  (element see (reference "to"))
+set with it: status 0, the engine said nothing, 1 page
+  1   [Times-Roman 8.925; the stylesheet's]
+  Moving the archive   [Times-Roman 10.5; the document's]
+  The archive moves to the new machine on Friday. Nothing is lost, but for an
+      hour nothing can be saved.   [Times-Roman 10.5; the document's]
+  Before the move   [Times-Roman 10.5; the document's]
+  Close what you have open and run sync once.   [Times-Roman 10.5; the
+      document's]
+  Texts are copied as they are.   [Times-Roman 10.5; the document's]
+  Pictures are copied last.   [Times-Roman 10.5; the document's]
+  After the move   [Times-Roman 10.5; the document's]
+  Open the archive again as before left it.   [Times-Roman 10.5; both]
+  Do not open it before the hour is over.   [Times-Roman 10.5; the document's]
+  $ archive open ready   [Times-Roman 10.5; the document's]</pre>
+<p class="para">Die Seite ist schlicht: eine Größe, ein Schriftschnitt, eine
+      Überschrift, die wie ein Absatz aussieht, Listenpunkte ohne Zeichen
+      davor, die Zeilen des <code class="code">pre</code> ineinandergelaufen. Aber jedes
+      Zeichen des Memos steht auf ihr, wo das Dokument es hat, der Verweis
+      zeigt die ID, auf die er verweist, und die Seite lässt sich
+      bearbeiten wie jede andere:</p>
+<pre class="screen">
+typed behind "Friday": on &#60;em&#62;Friday at noon&#60;/em&#62; | in memo &#62; p &#62; em
+Enter at the end of the second item: memo &#62; section &#62; ul &#62; item &#62; p | a place
+    on the page
+typed: &#60;item&#62;&#60;p&#62;Pictures are copied last.&#60;/p&#62;&#60;p&#62;Then the index.&#60;/p&#62;&#60;/item&#62;
+valid: true</pre>
+<p class="para">Im Fenster sagt eine Zeile der Leiste, was diese Seiten sind,
+      und bietet an, sie zu behalten:</p>
+<pre class="screen">
+these pages are set with a stylesheet made from the document type -- its
+    elements by what they hold -- and it is no file yet:
+                                           [keep the stylesheet (memo.dsl)]</pre>
+<p class="para">und die Zeile unter der Leiste beginnt mit
+      <samp class="computeroutput">memo.xml,
+      set by memo.dsl, a stylesheet made from the document type (no
+      file yet)</samp> (memo.xml, gesetzt mit memo.dsl, einem aus
+      dem Dokumenttyp erzeugten Stylesheet; noch keine Datei).</p>
+<p class="para">Solange diese Schaltfläche nicht gedrückt wurde, wird das
+      Stylesheet bei jedem Öffnen des Dokuments neu erzeugt, aus dem
+      Dokumenttyp, wie er dann ist, und ebenso, wenn sich der Dokumenttyp
+      unter dem geöffneten Dokument ändert. So ist es richtig, solange ein
+      Dokumenttyp noch geschrieben wird: Nehmen Sie ein Element in die DTD
+      auf, und das Element hat seine Regel (<a class="xref" href="stylesheet.html#stylesheet-type">Abschnitt 21.3</a>). Was die Schaltfläche tut und wie das
+      Stylesheet von dort aus weitergeschrieben wird, steht am Anfang von
+      <a class="xref" href="stylesheet.html">Kapitel 21</a>.</p>
+<p class="para">Die Seite wird besser, ohne dass eine Zeile Stylesheet
+      geschrieben wird, wenn im Dokumenttyp steht, wozu seine
+      Elemente dienen. Eine Überschrift wird dann als Überschrift gesetzt,
+      eine Liste hat ihre Aufzählungszeichen, eine Hervorhebung ist
+      geneigt (<a class="xref" href="hints.html#hints-plain">Abschnitt 19.6</a>); und ein Dokument, dessen
+      Abschnitte bekannt sind, hat nummerierte Abschnitte, ein
+      Inhaltsverzeichnis, seinen Titel in der Kopfzeile seiner Seiten und
+      seine Fußnoten am Fuß der Seiten
+      (<a class="xref" href="stylesheet.html#stylesheet-whole">Abschnitt 21.2</a>).</p>
+<p class="para">Ein Verzeichnis, das Stylesheets hat, bietet das erzeugte
+      ebenfalls an: Unter der Liste seiner Stylesheets steht
+      <span class="guilabel">none of them: a stylesheet made from the document
+      type</span> (keines davon: ein aus dem Dokumenttyp erzeugtes
+      Stylesheet). Und sind keine Griffe geschrieben (<a class="xref" href="handles.html">Kapitel 20</a>), behandelt die Anwendung jedes Element, das der
+      Dokumenttyp als leer deklariert, als etwas, das als Ganzes kommt
+      und geht; ausgenommen ist nur das eine, das in den Hinweisen des
+      Dokumenttyps ein Zeilenumbruch heißt. Als Ganzes kommt und geht
+      zum Beispiel das <code class="code">see</code> des Memos: Ein Klick auf seinen
+      Namen wählt es aus.</p>
+</section>
+<section id="setup-alone" class="section">
+<h2 class="title"><span class="label">18.3. </span>Wie weit der Dokumenttyp allein trägt</h2>
+<p class="para"><span id="setup-alone-indexterm-1" class="indexterm"></span>Geben Sie dem Editor das Memo und seine DTD, dazu irgendein
+      Stylesheet, das die Seiten erzeugt, und sonst nichts. Vieles
+      funktioniert, denn all das wird bei der DTD erfragt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Tippen, Löschen, Auswählen, Rückgängigmachen. Jeder Schritt
+          wird an der DTD geprüft, und ein Schritt, den sie nicht zulässt,
+          ändert nichts.</p>
+</li>
+<li class="listitem"><p class="para">Der Katalog jeder Stelle. Steht die Schreibmarke in einem
+          Absatz des Memos, bietet er <code class="code">em</code>, <code class="code">code</code>
+          und <code class="code">see</code> an; hinter diesem Absatz <code class="code">p</code>,
+          <code class="code">ul</code>, <code class="code">ol</code>, <code class="code">pre</code>,
+          <code class="code">note</code> und <code class="code">section</code>, in der Reihenfolge
+          des Inhaltsmodells. Ein <code class="code">note</code>, das dort gewählt
+          wird, kommt als
+          <code class="literal">&#60;note&#62;&#60;p<span class="nb">/&#62;</span>&#60;<span class="nb">/n</span>ote&#62;</code> herein,
+          mit der Schreibmarke in seinem Absatz: das Mindeste, was eine
+          Anmerkung enthalten muss.</p>
+</li>
+<li class="listitem"><p class="para">Elemente, die unter ihrem Namen über Text gelegt werden:
+          <code class="code">code</code> wird über ein ausgewähltes Wort gelegt und
+          wieder weggenommen.</p>
+</li>
+<li class="listitem"><p class="para">Der Pfad, die Karten mit jedem deklarierten Attribut, die
+          Stellen zwischen Elementen, der Baum, Umschließen und
+          Auflösen.</p>
+</li>
+<li class="listitem"><p class="para">Links. Der Editor folgt allem, was das Stylesheet zu einem
+          Link macht, und ebenso einem Attribut, das in der DTD als
+          Verweis auf eine ID deklariert ist (<code class="literal">IDREF</code>), wie es das
+          <code class="code">to</code> eines <code class="code">see</code> ist.</p>
+</li>
+<li class="listitem"><p class="para">Die Dateien: Sie bleiben erhalten, wie sie gelesen
+          wurden.</p>
+</li>
+<li class="listitem"><p class="para">In der Anwendung die Leiste aus dem Dokumenttyp: eine
+          Schaltfläche für jedes Element, das das Dokument in seinem Text
+          verwendet, und das Feld für jedes andere.</p>
+</li>
+</ul>
+</div>
+<p class="para"><kbd class="keycap">Eingabe</kbd> funktioniert, soweit die DTD genau eine
+      Antwort hat. In einem Absatz macht sie zwei Absätze daraus. Im Absatz
+      eines Listenpunkts macht sie zwei Absätze <em class="emphasis">in diesem
+      Listenpunkt</em>, nicht zwei Listenpunkte. In einem
+      <code class="code">pre</code> erzeugt sie ein zweites <code class="code">pre</code>. In einem
+      <code class="code">title</code> wird sie abgelehnt, und die Begründung benennt
+      das Hindernis genau: Ein <code class="code">section</code> lässt dort kein zweites
+      <code class="code">title</code> zu, es lässt <code class="code">p</code>, <code class="code">ul</code>,
+      <code class="code">ol</code>, <code class="code">pre</code>, <code class="code">note</code> oder
+      <code class="code">section</code> zu.</p>
+<p class="para">Und manches funktioniert überhaupt nicht, weil eine DTD darüber
+      nichts sagt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd> tut nichts. Welches
+          Element ist fett?</p>
+</li>
+<li class="listitem"><p class="para">Es gibt keinen Befehl für Listen, keinen für Abschnitte,
+          keinen für Tabellen. Welche Elemente sind eine Liste und ihr
+          Listenpunkt?</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Eingabe</kbd> zwischen Elementen holt nichts
+          herein. Welches Element ist der einfache Absatz?</p>
+</li>
+<li class="listitem"><p class="para">Die Liste der IDs für einen neuen Verweis fehlt. Welches
+          Element ist ein Verweis, und welches seiner Attribute sagt,
+          wohin er zeigt?</p>
+</li>
+<li class="listitem"><p class="para">Niemand erfährt, wozu <code class="code">note</code> dient.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="setup-sources" class="section">
+<h2 class="title"><span class="label">18.4. </span>Vier Quellen</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Quelle</th>
+<th class="entry" scope="col">Wo sie steht</th>
+<th class="entry" scope="col">Was sie sagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Der Dokumenttyp</td>
+<td class="entry">die DTD</td>
+<td class="entry">was gültig ist: der Katalog, die Attribute und ihre Werte, was auf eine ID verweist</td>
+</tr>
+<tr class="row"><td class="entry">Das Stylesheet</td>
+<td class="entry">ein DSSSL-Stylesheet: aus dem Dokumenttyp erzeugt, bis eines behalten oder geschrieben wird</td>
+<td class="entry">wie die Seite aussieht; damit auch, was ein Absatz ist, was ein Link ist, wie der Text eines Elements gesetzt wird (<a class="xref" href="stylesheet.html">Kapitel 21</a>)</td>
+</tr>
+<tr class="row"><td class="entry">Hinweise</td>
+<td class="entry">Verarbeitungsanweisungen zwischen den Deklarationen der DTD</td>
+<td class="entry">wozu ein Element dient (Tipps) und wie ein Autor es nennt (Rollen); daraus folgen die meisten Griffe, und danach setzt ein aus dem Dokumenttyp erzeugtes Stylesheet das Element (<a class="xref" href="hints.html">Kapitel 19</a>)</td>
+</tr>
+<tr class="row"><td class="entry">Griffe</td>
+<td class="entry">eine JSON-Datei neben einem Dokument oder Optionen des Editors</td>
+<td class="entry">was eine Taste und ein Befehl bedeuten, wenn die Rollen dafür nicht ausreichen; was als Ganzes kommt und geht oder gesperrt ist; wie Wörter geprüft werden (<a class="xref" href="handles.html">Kapitel 20</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="setup-sources-indexterm-1" class="indexterm"></span>Die Reihenfolge der Tabelle ist die Reihenfolge der Arbeit. Schon
+      mit dem Dokumenttyp lässt sich ein Dokument bearbeiten, auf den
+      Seiten des aus ihm erzeugten Stylesheets. Hinweise machen das angenehm und kosten eine
+      Zeile je Element; sie gehören zum Dokumenttyp und reisen mit ihm.
+      Eine Griffdatei braucht es nur für das, was Hinweise nicht sagen
+      können, oder um für eine Gruppe von Dokumenten etwas anderes zu
+      sagen.</p>
+<p class="para">Keine der vier ändert, was gültig ist. Hinweise und Griffe wählen
+      unter den Antworten, die die DTD erlaubt; ein Griff, der ein Element
+      nennt, das die DTD an einer Stelle nicht zulässt, ergibt einen
+      Befehl, der dort abgelehnt wird.</p>
+</section>
+<section id="setup-application" class="section">
+<h2 class="title"><span class="label">18.5. </span>Wo die Anwendung sucht</h2>
+<p class="para"><span id="setup-application-indexterm-1" class="indexterm"></span><span id="setup-application-indexterm-2" class="indexterm"></span>Öffnet die Anwendung ein Dokument, stellt sie die Griffe in
+      dieser Reihenfolge zusammen.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="setup-application-indexterm-3" class="indexterm"></span><span id="setup-application-indexterm-4" class="indexterm"></span><em class="emphasis">Von Hand geschriebene Griffe.</em> Eine Datei
+          <code class="filename">dazy.json</code> im Verzeichnis des Dokuments;
+          oder die Datei, die in der Adresse der Seite mit
+          <code class="literal">?handles=</code> genannt ist. Gibt es keine von
+          beiden und ist das Dokument ein DocBook-Dokument (seine <code class="code">DOCTYPE</code>-Deklaration
+          nennt <code class="code">book</code>, <code class="code">article</code>,
+          <code class="code">chapter</code>, <code class="code">part</code>, <code class="code">set</code>,
+          <code class="code">section</code>, <code class="code">sect1</code>,
+          <code class="code">appendix</code>, <code class="code">preface</code>,
+          <code class="code">reference</code>, <code class="code">refentry</code>,
+          <code class="code">glossary</code> oder <code class="code">bibliography</code> als
+          Dokumentelement), sind es die Griffe für DocBook, die die
+          Anwendung mitbringt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Hinweise.</em> Die des Dokumenttyps. Hat er
+          keine und ist das Dokument ein DocBook-Dokument, werden dem
+          Dokumenttyp die Hinweise für DocBook untergelegt, die die
+          Anwendung mitbringt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Beide zusammen.</em> Die Griffe, die sich
+          aus den Hinweisen ergeben, liegen unter den von Hand
+          geschriebenen (<a class="xref" href="hints-reference.html#hr-handles">Abschnitt B.8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Dann wendet sie an, was die Griffe über gesperrte Teile sagen
+      und über Elemente, die als Ganzes kommen und gehen, und wählt ihre
+      Leiste: die Leiste aus dem Dokumenttyp oder, bei einem Dokument,
+      neben dem eine <code class="filename">dazy.json</code> liegt oder dessen
+      Griffe <code class="literal">"bar": "handles"</code> sagen, die Leiste aus den
+      Griffen (<a class="xref" href="handles.html#handles-bar">Abschnitt 20.8</a>).</p>
+<p class="para">Die Zeile unter der Leiste sagt Ihnen, was gefunden wurde, zum
+      Beispiel</p>
+<pre class="screen">
+… saved into its file; handles: dazy.json; the document type's hints</pre>
+<p class="para">und, wenn Hinweise Fehler enthalten, wie viele; die Fehler selbst
+      stehen in der Konsole des Browsers (<a class="xref" href="hints-reference.html#hr-reported">Abschnitt B.6.4</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil III. Einen Dokumenttyp einrichten</span></a><a rel="next" class="next" href="hints.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 19. Hinweise: Tipps, Rollen und Symbole</span></a></nav>
+</footer>
+</body>
+</html>

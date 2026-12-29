@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Die Seite ist das Dokument – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="next" href="start.html" title="Kapitel 2. Die Anwendung starten">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../intro.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 1. Die Seite ist das Dokument</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="start.html" title="Kapitel 2. Die Anwendung starten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../intro.html">English</a></nav>
+</header>
+<main id="text">
+<section id="intro" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Die Seite ist das Dokument</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="intro.html#intro-page"><span class="label">1.1. </span>Bearbeiten, was gedruckt wird</a></li>
+<li class="section"><a href="intro.html#intro-structure"><span class="label">1.2. </span>Trotzdem ein strukturiertes Dokument</a></li>
+<li class="section"><a href="intro.html#intro-forms"><span class="label">1.3. </span>Wo dazy läuft</a></li>
+<li class="section"><a href="intro.html#intro-book"><span class="label">1.4. </span>Wie dieses Buch aufgebaut ist</a></li>
+<li class="section"><a href="intro.html#intro-conventions"><span class="label">1.5. </span>Konventionen</a></li>
+</ol>
+</nav>
+<p class="para">dazy ist ein Editor für XML-Dokumente, in dem Sie auf der Seite
+    arbeiten, so wie sie gedruckt wird. Dieses Kapitel sagt, was das heißt,
+    was der Editor Ihnen zeigt und was nicht, wie er läuft und wie dieses
+    Buch aufgebaut ist.</p>
+<section id="intro-page" class="section">
+<h2 class="title"><span class="label">1.1. </span>Bearbeiten, was gedruckt wird</h2>
+<p class="para">Ein technischer Text in DocBook wird gewöhnlich in Form
+      von Tags bearbeitet und in anderer Gestalt angesehen: als Vorschau,
+      als Webseite, als PDF, das über Nacht entstanden ist. dazy schließt
+      diese Lücke vom anderen Ende her. Was Sie sehen, ist die
+      gedruckte Seite mit ihren Zeilenumbrüchen, ihren Seitenumbrüchen,
+      ihren Kolumnentiteln und ihrem Inhaltsverzeichnis, und was Sie
+      tippen, tippen Sie in diese Seite.</p>
+<p class="para">Die Seiten sind keine Nachahmung. Sie werden von einer
+      Satzmaschine<sup class="footnote-call"><a id="intro-page-footnote-1-call" href="intro.html#intro-page-footnote-1" role="doc-noteref">1</a></sup> anhand des Dokuments und eines Stylesheets
+      umbrochen, und dieselbe Satzmaschine schreibt mit demselben
+      Stylesheet das PDF. Die Seite im Editor und die Seite im PDF können
+      sich deshalb nicht unterscheiden: Eine Zeile, die auf dem Bildschirm
+      nach einem bestimmten Wort umbrochen wird, wird auf dem Papier an
+      derselben Stelle umbrochen.</p>
+<p class="para">Der Name wird wie <span class="quote">„daisy“</span> gesprochen.</p>
+</section>
+<section id="intro-structure" class="section">
+<h2 class="title"><span class="label">1.2. </span>Trotzdem ein strukturiertes Dokument</h2>
+<p class="para">Die Seite zeigt keine Tags, aber das Dokument darunter ist das
+      XML, das es immer war, und der Editor vergisst das nie. Daraus
+      folgen drei Dinge, und der Rest dieses Teils kommt auf jedes von
+      ihnen zurück.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Dokumenttyp entscheidet</dt>
+<dd class="listitem"><p class="para"><span id="intro-structure-indexterm-1" class="indexterm"></span><span id="intro-structure-indexterm-2" class="indexterm"></span><span id="intro-structure-indexterm-3" class="indexterm"></span>Jeder Befehl wird am Dokumenttyp (der DTD) geprüft, bevor er
+            ausgeführt wird. Ein Befehl, der ein Dokument hinterließe, das
+            die DTD nicht annimmt, wird nicht ausgeführt, und der Editor
+            sagt, warum: welches Element was nicht zulässt und was es
+            stattdessen zuließe. Ein Dokument, das gültig war, als Sie es
+            geöffnet haben, ist nach jedem Tastendruck gültig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Elemente sieht man ohne Tags</dt>
+<dd class="listitem"><p class="para">In welchen Elementen die Schreibmarke steht, sehen Sie als
+            Reihe von Namen unter den Schaltflächen; wo ein Element auf
+            der Seite liegt, sehen Sie als Rahmen, der darüber gezeichnet
+            ist; und die ganze Struktur sehen Sie als Baum neben den
+            Seiten. Elemente werden aus einer Liste dessen gewählt, was
+            das Dokument an der betreffenden Stelle zulässt, und nie als
+            Markup getippt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Dateien bleiben Ihre Dateien</dt>
+<dd class="listitem"><p class="para">Ein Dokument wird in den Dateien gespeichert, aus denen
+            es gelesen wurde: dieselben Zeilen, dieselbe Einrückung,
+            dieselben Kommentare und Entitätsreferenzen, dieselbe
+            Aufteilung in Kapiteldateien. Nur was Sie geändert haben, ist
+            anders; ein Vergleich zweier Fassungen zeigt deshalb Ihre
+            Änderungen und sonst nichts.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="intro-forms" class="section">
+<h2 class="title"><span class="label">1.3. </span>Wo dazy läuft</h2>
+<p class="para">Der Editor läuft in einem Webbrowser. Es gibt ihn in zwei
+      Formen.</p>
+<p class="para"><span id="intro-forms-indexterm-1" class="indexterm"></span><dfn class="firstterm">Die Anwendung</dfn> ist ein kleines Programm, das
+      Sie auf Ihrem Rechner starten. Es liefert die Seite des Editors an
+      einen Browser desselben Rechners aus und liest und schreibt die
+      Dateien der Verzeichnisse, die Sie damit öffnen. Nichts wird
+      hochgeladen und nichts heruntergeladen; das Programm antwortet
+      keinem anderen Rechner. Das ist die Form, die ein Autor benutzt und
+      die der erste Teil dieses Buchs beschreibt.</p>
+<p class="para"><span id="intro-forms-indexterm-2" class="indexterm"></span><dfn class="firstterm">Das Steuerelement</dfn> ist derselbe Editor,
+      eingebaut in eine Seite eines anderen Programms, das ihm ein
+      Dokument gibt, entscheidet, was es um ihn herum zeigt, und das
+      Dokument wieder entgegennimmt. Der letzte Teil dieses Buchs ist für
+      alle, die eine solche Seite bauen.</p>
+</section>
+<section id="intro-book" class="section">
+<h2 class="title"><span class="label">1.4. </span>Wie dieses Buch aufgebaut ist</h2>
+<p class="para">Dies ist das zweite der drei Bücher des
+      <cite class="citetitle">dazy-Buchs</cite>. Wie dazy auf einen Rechner kommt
+      und wonach es dort sucht, ist Thema des ersten (<a class="xref" href="book-install.html">„Installation“</a>); das dritte (<a class="xref" href="book-developer.html">„Entwicklerhandbuch“</a>) sagt allen, die dazy ändern, wie es
+      gemacht ist. Das vorliegende Buch hat vier Teile.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><a class="xref" href="part-editing.html">Auf der Seite bearbeiten (Teil I, Seite )</a> ist für den Autor. Dieser Teil führt
+          durch die Anwendung, vom Starten bis zum Schreiben des PDF, in
+          der Reihenfolge, in der Sie die Dinge voraussichtlich brauchen.
+          Die Beispiele sind DocBook, aber nichts im Editor ist für
+          DocBook allein gebaut.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-docbook.html">DocBook setzen (Teil II, Seite )</a> erklärt, wie die Seiten eines
+          DocBook-Dokuments entstehen: den Dokumenttyp, die Stylesheets
+          und ihre Parameter, wie man sie anpasst und wie aus demselben
+          Buch eine Website in HTML wird.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-setup.html">Einen Dokumenttyp einrichten (Teil III, Seite )</a> ist für alle, die einen eigenen
+          Dokumenttyp für den Editor vorbereiten: die Hinweise, die eine
+          DTD zu ihren Elementen geben kann, die Griffe, die dem Editor
+          sagen, was eine Taste bedeutet, das Stylesheet, das die
+          Anwendung aus einem Dokumenttyp erzeugt, der keines hat, und
+          was ein Stylesheet leisten muss, damit seine Seiten bearbeitet
+          werden können.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-embedding.html">Der Editor in einer eigenen Seite (Teil IV, Seite )</a>
+          beschreibt den Editor als Steuerelement in einer anderen
+          Seite.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Anhänge sind zum Nachschlagen: die Tasten (<a class="xref" href="keys.html">Anhang A</a>), das Vokabular
+      der Hinweise (<a class="xref" href="hints-reference.html">Anhang B</a>), das lokale Programm und seine Optionen (<a class="xref" href="program.html">Anhang C</a>) und eine Liste
+      dessen, was der Editor nicht tut (<a class="xref" href="not-here.html">Anhang D</a>). Das Stichwortverzeichnis (<a class="xref" href="index-index.html"></a>) nennt jede Taste,
+      jeden Parameter der Stylesheets, jede Rolle und jeden Hinweis,
+      jeden Griff und jeden Befehl, den eine einbettende Seite geben
+      kann, jeweils mit der Stelle, an der die Erklärung steht. Namen
+      stehen dort so, wie der Text sie setzt, die meisten in
+      Schreibmaschinenschrift; was nicht so gesetzt ist, ist ein Begriff,
+      und bei ihm sind die Stellen genannt, die ihn erklären. Das
+      Stichwortverzeichnis ist nach der Regel angelegt, die dieses
+      Buch für ein solches gibt (<a class="xref" href="indexing.html#indexing-rule">Abschnitt 11.2</a>).</p>
+</section>
+<section id="intro-conventions" class="section">
+<h2 class="title"><span class="label">1.5. </span>Konventionen</h2>
+<p class="para"><span id="intro-conventions-indexterm-1" class="indexterm"></span><span id="intro-conventions-indexterm-2" class="indexterm"></span>Tasten heißen so wie auf einer PC-Tastatur:
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">S</kbd>. Verwendet ein Mac eine
+      andere Taste, sagt der Text das beim ersten Mal, und <a class="xref" href="keys.html">Anhang A</a> führt beide auf. Als Faustregel gilt: Was
+      <kbd class="keycap">Strg</kbd> mit einem Buchstaben ist, ist auf einem Mac
+      <kbd class="keycap">Befehl</kbd> mit diesem Buchstaben; die Tasten, mit denen
+      eine Pfeiltaste einen größeren Schritt macht, unterscheiden sich
+      stärker und werden in <a class="xref" href="caret.html#caret-moving">Abschnitt 3.2</a> erklärt.</p>
+<p class="para"><span id="intro-conventions-indexterm-3" class="indexterm"></span><span class="quote">„Die andere Taste“</span> des Zeigers ist die, die ein
+      Kontextmenü öffnet: bei den meisten Mäusen die rechte Taste.</p>
+<p class="para">Namen von Elementen und Attributen sind so gesetzt:
+      <code class="code">para</code>, <code class="code">xml:id</code>. Was auf einer Schaltfläche
+      oder in einer Liste des Editors steht, ist so gesetzt:
+      <span class="guibutton">save</span> (speichern).</p>
+<p class="para">Der Editor hat für einige Dinge eigene Wörter, und dieses Buch
+      verwendet sie. Eine <dfn class="firstterm">Auszeichnung</dfn> ist ein
+      Element, das in einer Zeile über Text gelegt ist, wie
+      <code class="code">emphasis</code>. Der <dfn class="firstterm">Katalog</dfn> einer
+      Stelle ist die Liste der Elemente, die das Dokument dort zulässt.
+      Eine <dfn class="firstterm">Karte</dfn> ist das kleine Bedienfeld, das
+      sich für ein einzelnes Element öffnet und dessen Attribute
+      zeigt.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="intro-page-footnote-1" class="footnote" value="1"><p class="para">Die Satzmaschine ist dazzle, eine
+      Implementierung von DSSSL, der Document Style Semantics and
+      Specification Language nach ISO/IEC 10179. Sie hat ein eigenes
+      Buch.</p>
+<a class="footnote-back" href="#intro-page-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-editing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. Auf der Seite bearbeiten</span></a><a rel="next" class="next" href="start.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Anwendung starten</span></a></nav>
+</footer>
+</body>
+</html>

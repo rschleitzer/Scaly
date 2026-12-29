@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Der Baum und seine Schritte – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-document.html" title="Teil II. Das Dokument">
+<link rel="prev" href="part-dev-document.html" title="Teil II. Das Dokument">
+<link rel="next" href="dev-document.html" title="Kapitel 5. Das Dokument, an seiner DTD geprüft">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-tree.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-document.html">Teil II. Das Dokument</a></li><li><span aria-current="page">Kapitel 4. Der Baum und seine Schritte</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-document.html" title="Teil II. Das Dokument"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-document.html" title="Teil II. Das Dokument"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-document.html" title="Kapitel 5. Das Dokument, an seiner DTD geprüft"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-tree.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-tree" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Der Baum und seine Schritte</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-tree.html#dev-tree-package"><span class="label">4.1. </span>Das Paket</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-nodes"><span class="label">4.2. </span>Knoten sind Nummern</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-places"><span class="label">4.3. </span>Eine Stelle ist ein Behälter und ein Offset in Einheiten</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-building"><span class="label">4.4. </span>Bauen außerhalb des Dokuments</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-steps"><span class="label">4.5. </span>Die sechs Schritte</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-steps-inside"><span class="label">4.5.1. </span>Wie ein Schritt ausgeführt wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-tree.html#dev-tree-map"><span class="label">4.6. </span>Eine Stelle, durch einen Schritt mitgeführt</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-xml"><span class="label">4.7. </span>Der Baum, als XML geschrieben</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-memory"><span class="label">4.8. </span>Speicher, und Nummern, die neu vergeben werden</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-load"><span class="label">4.9. </span>Ein Dokument, in den Baum gelesen</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-must"><span class="label">4.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-inverse"><span class="label">4.10.1. </span>Ein Schritt antwortet mit dem Schritt, der ihn zurücknimmt, auf das Zeichen des XML genau</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-refusal"><span class="label">4.10.2. </span>Ein Schritt, der abgelehnt wird, hat nichts geändert</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-numbers"><span class="label">4.10.3. </span>Ein Element behält seine Nummer durch jeden Schritt, ein Text nicht</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-handed"><span class="label">4.10.4. </span>Ein Knoten, der einem Schritt übergeben wurde, gehört von da an dem Verlauf</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-only-steps"><span class="label">4.10.5. </span>Was im Dokument liegt, ändert sich durch einen Schritt und durch nichts sonst</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-normal"><span class="label">4.10.6. </span>Kein Text ist leer, und keine zwei Texte stehen nebeneinander</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-line-ends"><span class="label">4.10.7. </span>Ein Zeilenende der Datei ist im Baum zwei Zeichen und wird als eines geschrieben</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-free"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebenden Knoten ist abgeschlossen</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-mirrored"><span class="label">4.10.9. </span>Die Ereignisarten des Parsers stehen in <code class="classname">Load</code> noch einmal</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-tree.html#dev-tree-tests"><span class="label">4.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-tree-indexterm-1" class="indexterm"></span><span id="dev-tree-indexterm-2" class="indexterm"></span>Eine Satzmaschine, die ein Dokument setzt, liest es und ist damit
+    fertig. Ein Editor behält es und ändert es, tausendmal und wieder
+    zurück. Das Dokument, das er behält, ist der
+    <code class="classname">Tree</code> aus
+    <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Tree<wbr>.scaly</code>: Elemente
+    und Text, geändert nur durch sechs <dfn class="firstterm">Schritte</dfn>,
+    von denen jeder mit dem Schritt antwortet, der ihn zurücknimmt. Alles
+    andere im Paket baut darauf auf. Dieses Kapitel beschreibt den Baum,
+    seine Schritte, wie eine Stelle durch einen Schritt mitgeführt wird,
+    wie der Baum als XML geschrieben wird und wie ein Dokument
+    hineinkommt (<code class="classname">Load</code>, in
+    <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Load<wbr>.scaly</code>). Was
+    entscheidet, ob ein Schritt ausgeführt werden darf, und was die
+    Schritte für das Rückgängigmachen aufbewahrt, ist Sache des nächsten
+    Kapitels (<a class="xref" href="dev-document.html">Kapitel 5</a>).</p>
+<section id="dev-tree-package" class="section">
+<h2 class="title"><span class="label">4.1. </span>Das Paket</h2>
+<p class="para"><span id="dev-tree-package-indexterm-1" class="indexterm"></span><span id="dev-tree-package-indexterm-2" class="indexterm"></span>Die Wurzel des Pakets,
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy<wbr>.scaly</code>, nennt, worauf
+      es aufbaut und woraus es besteht:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> opensp <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/dazzle"</span>
+
+<span class="k">define</span> dazy
+{
+    <span class="k">module</span> Tree
+    <span class="k">module</span> Load
+    <span class="k">module</span> Document
+    <span class="k">module</span> Source
+    <span class="k">module</span> Session
+    <span class="k">module</span> Spell
+    <span class="k">module</span> Check
+}</code></pre>
+<p class="para"><span id="dev-tree-package-indexterm-3" class="indexterm"></span><code class="literal">opensp</code> ist der Parser, die Portierung von
+      OpenSP in dazzle; er liegt unter
+      <code class="filename">packages/<wbr>opensp/</code>, einem Link in eine
+      Arbeitskopie von dazzle (<a class="xref" href="dev-building.html">Kapitel 2</a>). Die
+      Module liegen im Verzeichnis neben der Wurzel, je eine Datei, und
+      jedes baut auf den vorigen auf: <code class="classname">Tree</code> weiß
+      nichts von einer DTD, <code class="classname">Load</code> füllt einen Baum
+      aus dem, was der Parser gelesen hat,
+      <code class="classname">Document</code> prüft einen Baum an der DTD und
+      führt den Verlauf, <code class="classname">Source</code> bewahrt die
+      Dateien auf (<a class="xref" href="dev-source.html">Kapitel 6</a>),
+      <code class="classname">Session</code> ist ein Dokument, das für eine Seite
+      offen gehalten wird (<a class="xref" href="dev-session.html">Kapitel 7</a>),
+      <code class="classname">Spell</code> ein Wörterbuch
+      (<a class="xref" href="dev-spelling.html">Kapitel 8</a>), und <code class="classname">Check</code>
+      enthält die Tests für alle diese Module;
+      <b class="command">scal<span class="nb">y t</span>est</b> führt sie aus
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+<section id="dev-tree-nodes" class="section">
+<h2 class="title"><span class="label">4.2. </span>Knoten sind Nummern</h2>
+<p class="para"><span id="dev-tree-nodes-indexterm-1" class="indexterm"></span>Ein Knoten ist eine Nummer, ein <code class="literal">u32</code>, und was
+      von einem Knoten bekannt ist, steht unter dieser Nummer in den
+      Arrays des Baums. Es gibt kein Objekt für einen Knoten und keinen
+      Zeiger auf einen: Ein Schritt nennt Knoten bei ihren Nummern, die
+      Sitzung übergibt einer Seite Nummern, und eine Nummer bedeutet
+      denselben Knoten, solange dieser Knoten lebt.
+      <code class="constant">NONE</code> (<code class="literal">0xFFFFFFFF</code>) ist kein
+      Knoten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Arrays von <code class="classname">Tree</code></th>
+<th class="entry" scope="col">Was unter der Nummer eines Knotens steht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">kind</code></td>
+<td class="entry">was der Knoten ist: <code class="constant">K_DOCUMENT</code>, <code class="constant">K_ELEMENT</code>, <code class="constant">K_TEXT</code>, <code class="constant">K_FRAGMENT</code> oder <code class="constant">K_FREE</code> für eine Nummer ohne Knoten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">parent</code>, <code class="property">first</code>, <code class="property">last</code>, <code class="property">next</code>, <code class="property">prev</code></td>
+<td class="entry">der Behälter, in dem der Knoten liegt, sein erstes und sein letztes Kind, seine Nachbarn: Die Kinder eines Behälters bilden eine Kette in beiden Richtungen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">name</code>, <code class="property">attributes</code></td>
+<td class="entry">bei einem Element: die Nummer seines Namens in <code class="property">names</code> und der erste Datensatz seiner Attribute</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">text</code>, <code class="property">length</code></td>
+<td class="entry">bei einem Text: ein Puffer von Codepunkten, und wie viele davon dem Text gehören</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-tree-nodes-indexterm-2" class="indexterm"></span>Es gibt vier Arten von Knoten. Das
+      <em class="emphasis">Dokument</em> ist Knoten 0, der einzige Behälter des
+      Dokumentelements; <code class="methodname">Tree.make</code> erzeugt es mit
+      dem Baum. Ein <em class="emphasis">Element</em> hat einen Namen,
+      Attribute in einer bestimmten Reihenfolge und Inhalt. Ein
+      <em class="emphasis">Text</em> besteht aus Zeichen, je ein Codepunkt, im
+      Inhalt eines Behälters. Ein <em class="emphasis">Fragment</em> ist ein
+      Behälter für Inhalt, der in keinem Dokument liegt: Was ein Schritt
+      hereinholt, kommt in einem Fragment, und was er herausnimmt, liegt
+      danach in einem. <code class="methodname">Tree.in_<wbr>document</code> sagt, ob
+      der oberste Knoten über einem Knoten, also der, den nichts mehr
+      hält, Knoten 0 ist (<code class="methodname">Tree.root_of</code>).</p>
+<p class="para"><span id="dev-tree-nodes-indexterm-3" class="indexterm"></span>Namen werden interniert: <code class="methodname">Tree.intern</code>
+      gibt einem Namen seine Nummer, wenn er zum ersten Mal vorkommt, und
+      die Namen von Elementen und von Attributen teilen sich eine einzige
+      Liste. Ein Attribut ist ein Datensatz in drei Arrays
+      (<code class="property">attribute_name</code>,
+      <code class="property">attribute_<wbr>value</code>,
+      <code class="property">attribute_next</code>); die Datensätze eines Elements
+      bilden eine Kette in der Reihenfolge, in der die Attribute
+      geschrieben werden. Ein Wert wird nie an dem Platz im Speicher
+      geändert, an dem sein Datensatz ihn hält: Ein neuer Wert ist eine
+      neue Zeichenkette auf der Speicherseite des Baums. Die
+      Zeichenkette, die ein Schritt in seiner Antwort als den früheren
+      Wert genannt hat, bleibt deshalb, was sie war.</p>
+<p class="para"><span id="dev-tree-nodes-indexterm-4" class="indexterm"></span>Inhalt ist <em class="emphasis">normalisiert</em>: Kein Text in einem
+      Behälter ist leer, und keine zwei Texte stehen nebeneinander.
+      <code class="methodname">Tree.check</code> ist das Urteil des Baums über
+      sich selbst: 0, wenn die Ketten in beiden Richtungen
+      übereinstimmen, jeder Knoten, der einen Elternknoten hat, in dessen
+      Kette steht, nur Elemente und Texte gehalten werden und der Inhalt
+      normalisiert ist; sonst eine negative Zahl, die sagt, was davon
+      zuerst nicht zutraf. Die Tests rufen die Methode nach jedem
+      Schritt auf, den sie zufällig ziehen.</p>
+</section>
+<section id="dev-tree-places" class="section">
+<h2 class="title"><span class="label">4.3. </span>Eine Stelle ist ein Behälter und ein Offset in Einheiten</h2>
+<p class="para"><span id="dev-tree-places-indexterm-1" class="indexterm"></span><span id="dev-tree-places-indexterm-2" class="indexterm"></span>Eine Stelle in einem Dokument ist ein Behälter und ein Offset im
+      Inhalt dieses Behälters, gezählt in
+      <dfn class="firstterm">Einheiten</dfn>: Jedes Zeichen eines Textes, der
+      dem Behälter selbst gehört, zählt als eine Einheit, jedes
+      Kindelement ebenso. Offset 0 liegt vor dem ganzen Inhalt, der Offset
+      <code class="methodname">Tree.units</code> des Behälters dahinter, und
+      zwischen zwei Kindelementen, die sich berühren, gibt es genau einen
+      Offset. Ein Schritt sagt auf dieselbe Weise, wo er wirkt: mit einem
+      Behälter, <code class="property">from</code> und
+      <code class="property">to</code>. <code class="methodname">Tree.offset_of</code>
+      ist der Offset, an dem ein Kind in seinem Elternknoten
+      beginnt.</p>
+<p class="para">Der Absatz
+      <code class="literal">&#60;p&#62;Hello, &#60;b&#62;world&#60;<span class="nb">/b</span>&#62;!&#60;<span class="nb">/p</span>&#62;</code>
+      hat neun Einheiten: sieben Zeichen, das Element
+      <code class="tag">b</code>, ein Zeichen. Die Stelle vor „w“ liegt gar nicht im
+      Absatz; sie ist Offset 0 des Elements <code class="tag">b</code>. Weil ein Offset
+      nie in ein Kind hineinreicht, ist ein Bereich von Einheiten eine
+      Folge aus ganzen Kindern und Stücken vom eigenen Text des
+      Behälters, und etwas anderes bewegt ein Schritt nie.</p>
+<p class="para">Ein Zeichen ist ein Codepunkt. Eine Seite, die in UTF-16 zählt,
+      wie JavaScript es tut, rechnet um, wenn sie einen Offset übergibt;
+      das ist Sache der Bibliothek (<a class="xref" href="dev-core.html">Kapitel 9</a>).</p>
+</section>
+<section id="dev-tree-building" class="section">
+<h2 class="title"><span class="label">4.4. </span>Bauen außerhalb des Dokuments</h2>
+<p class="para"><span id="dev-tree-building-indexterm-1" class="indexterm"></span><span id="dev-tree-building-indexterm-2" class="indexterm"></span>Was in ein Dokument kommen soll, wird zuerst gebaut, losgelöst:
+      <code class="methodname">Tree.element</code> erzeugt aus einem Namen ein
+      Element ohne Inhalt, <code class="methodname">Tree.element_like</code>
+      eines mit dem Namen eines anderen,
+      <code class="methodname">Tree.fragment</code> ein Fragment;
+      <code class="methodname">Tree.add_text</code> (UTF-8),
+      <code class="methodname">Tree.add_<wbr>characters</code> (Codepunkte) und
+      <code class="methodname">Tree.add_node</code> legen Text und Elemente an
+      das Ende eines losgelösten Behälters. Bauen ist kein Schritt. Es
+      antwortet mit keiner Umkehrung, und die drei Methoden, die etwas
+      anfügen, lehnen einen Behälter ab, der im Dokument liegt.
+      <code class="methodname">Tree.add_node</code>
+      lehnt außerdem ein Element ab, das schon gehalten wird, und eines,
+      in dem der Behälter liegt.</p>
+</section>
+<section id="dev-tree-steps" class="section">
+<h2 class="title"><span class="label">4.5. </span>Die sechs Schritte</h2>
+<p class="para"><span id="dev-tree-steps-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-indexterm-2" class="indexterm"></span>Jeder Schritt ändert den Baum und antwortet mit seiner Umkehrung,
+      einem <code class="classname">Step</code>, dessen Ausführung den Baum so
+      hinterlässt, wie er war. Ein Schritt, der nicht ausgeführt werden
+      kann, antwortet mit einer Ablehnung und ändert nichts.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Schritt</th>
+<th class="entry" scope="col">Was er tut</th>
+<th class="entry" scope="col">Seine Umkehrung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">Tree.replace</code><span id="dev-tree-steps-indexterm-3" class="indexterm"></span> (holder, from, to, fragment)</td>
+<td class="entry">Die Einheiten from..to des Behälters und der Inhalt des Fragments tauschen die Plätze. Tippen, Löschen, Einsetzen.</td>
+<td class="entry">ein Ersetzen dessen, was hereinkam, mit demselben Fragment</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Tree.split</code><span id="dev-tree-steps-indexterm-4" class="indexterm"></span> (element, at, second)</td>
+<td class="entry">Der Inhalt des Elements ab <code class="literal">at</code> wandert in <code class="literal">second</code>, ein losgelöstes Element desselben Namens ohne Inhalt, das sein nächster Geschwisterknoten wird.</td>
+<td class="entry">Verbinden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Tree.join</code><span id="dev-tree-steps-indexterm-5" class="indexterm"></span> (element)</td>
+<td class="entry">Der Inhalt des nächsten Geschwisterknotens, eines Elements desselben Namens, wandert an das Ende des Elements; der Geschwisterknoten wird losgelöst, mit seinen Attributen.</td>
+<td class="entry">Teilen, mit diesem Geschwisterknoten als zweitem Element</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Tree.wrap</code><span id="dev-tree-steps-indexterm-6" class="indexterm"></span> (holder, from, to, wrapper)</td>
+<td class="entry">Die Einheiten from..to des Behälters wandern in <code class="literal">wrapper</code>, ein losgelöstes Element ohne Inhalt, das ihren Platz einnimmt.</td>
+<td class="entry">Auflösen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Tree.unwrap</code><span id="dev-tree-steps-indexterm-7" class="indexterm"></span> (element)</td>
+<td class="entry">Der Inhalt des Elements nimmt dessen Platz ein; das Element wird losgelöst, mit seinen Attributen.</td>
+<td class="entry">Umschließen, mit diesem Element als Hülle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Tree.attribute</code><span id="dev-tree-steps-indexterm-8" class="indexterm"></span> (element, name, value oder keiner, index)</td>
+<td class="entry">Setzt, ändert oder entfernt ein Attribut; ein neues kommt an die Stelle <code class="literal">index</code> unter den Attributen des Elements (bei 0 wird es das erste; liegt die Stelle jenseits des letzten, kommt es dahinter).</td>
+<td class="entry">Attribut, mit dem, was vorher galt, und der Stelle, an der es stand</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Teilen, Verbinden, Umschließen und Auflösen sagen nichts, was
+      ein Ersetzen nicht sagen könnte. Eigene Schritte sind sie, weil sie
+      jedem Knoten seine Nummer lassen: Was in einem Absatz stand, bevor
+      er geteilt wurde, ist danach derselbe Knoten, und wer eine Stelle
+      darin hält, oder eine Seite, die ihn bei seiner Nummer kennt, muss
+      nichts Neues erfahren. Ein Ersetzen, das die zweite Hälfte eines
+      Absatzes herausnähme und einen neuen Absatz hineinlegte, hätte aus
+      alledem neue Knoten gemacht.</p>
+<p class="para">Ein Schritt wird, welcher Art auch immer, als ein Datensatz
+      geschrieben, damit er aufbewahrt, weitergereicht und später mit
+      <code class="methodname">Tree.apply</code><span id="dev-tree-steps-indexterm-9" class="indexterm"></span>
+      ausgeführt werden kann:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Step
+(
+    <span class="k">var</span> kind: int        <span class="c">; S_REPLACE ... S_ATTRIBUTE, or S_REFUSED</span>
+    <span class="k">var</span> node: u32        <span class="c">; the holder or the element</span>
+    <span class="k">var</span> from: u32        <span class="c">; an offset; of a refusal, the reason</span>
+    <span class="k">var</span> to: u32
+    <span class="k">var</span> other: u32       <span class="c">; the fragment, the second element, the wrapper</span>
+    <span class="k">var</span> name: u32        <span class="c">; of an attribute</span>
+    <span class="k">var</span> index: u32
+    <span class="k">var</span> has_value: bool
+    <span class="k">var</span> value: String
+)</code></pre>
+<p class="para"><span id="dev-tree-steps-indexterm-10" class="indexterm"></span>Eine Ablehnung ist ein Schritt der Art <code class="constant">S_REFUSED</code>,
+      dessen <code class="property">from</code> sagt, warum:
+      <code class="constant">R_NODE</code> (kein solcher Knoten, oder nicht von
+      der Art, die der Schritt verlangt), <code class="constant">R_RANGE</code>
+      (ein Offset jenseits des Inhalts), <code class="constant">R_ATTACHED</code>
+      (ein Knoten, der losgelöst sein muss, ist es nicht oder hat
+      Inhalt), <code class="constant">R_INSIDE</code> (ein Behälter innerhalb
+      dessen, was in ihn hinein soll), <code class="constant">R_NAME</code> (zwei
+      Elemente, die denselben Namen haben müssen, haben verschiedene),
+      <code class="constant">R_SIBLING</code> (kein nächster Geschwisterknoten zum
+      Verbinden, oder kein Elternknoten) und <code class="constant">R_STEP</code>
+      (kein solcher Schritt). Zu diesen Gründen fügt das Dokument zwei
+      eigene hinzu, für die Gültigkeit und für den Schutz
+      (<a class="xref" href="dev-document.html">Kapitel 5</a>).</p>
+<section id="dev-tree-steps-inside" class="section">
+<h3 class="title"><span class="label">4.5.1. </span>Wie ein Schritt ausgeführt wird</h3>
+<p class="para"><span id="dev-tree-steps-inside-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-inside-indexterm-2" class="indexterm"></span>Alle sechs bestehen aus vier kleinen Prozeduren, die nur von
+        Schritten aufgerufen werden. <code class="methodname">Tree.cut</code>
+        antwortet mit dem Kind eines Behälters, das an einem Offset
+        beginnt, und liegt der Offset in einem Text, schneidet es diesen
+        Text dort entzwei: Das hintere Stück wird zu einem neuen
+        Textknoten.
+        <code class="methodname">Tree.move</code> nimmt eine Folge von
+        Geschwisterknoten aus einem Behälter und legt sie in einen
+        anderen (<code class="methodname">Tree.unlink</code>,
+        <code class="methodname">Tree.link</code>).
+        <code class="methodname">Tree.seam</code> macht einen Text aus zweien,
+        die nebeneinander zu stehen gekommen sind: Der zweite geht in
+        dem davor auf und wird aus der Kette genommen. Ein Ersetzen zum
+        Beispiel prüft seine Argumente, schneidet den Behälter bei
+        <code class="literal">to</code> und bei <code class="literal">from</code>,
+        verschiebt den Bereich an das Ende des Fragments und das, was
+        das Fragment hielt, in die Lücke und vernäht die beiden
+        Nahtstellen. Seine Antwort ist ein Ersetzen im selben Behälter
+        und mit demselben Fragment, von <code class="literal">from</code> bis
+        <code class="literal">from</code> plus der Zahl der Einheiten, die
+        hereinkamen.</p>
+<p class="para">Jeder Schritt prüft alles, worauf er sich verlassen wird,
+        bevor er etwas ändert. Deshalb kann eine Ablehnung versprechen,
+        dass sich nichts geändert hat, und deshalb kann das Dokument,
+        die Schicht darüber, einen Schritt erst ausführen und sich das
+        Ergebnis danach ansehen.</p>
+</section>
+</section>
+<section id="dev-tree-map" class="section">
+<h2 class="title"><span class="label">4.6. </span>Eine Stelle, durch einen Schritt mitgeführt</h2>
+<p class="para"><span id="dev-tree-map-indexterm-1" class="indexterm"></span><span id="dev-tree-map-indexterm-2" class="indexterm"></span>Eine Schreibmarke ist eine Stelle, und eine Stelle muss die
+      Schritte überstehen, die um sie herum ausgeführt werden.
+      <code class="methodname">Tree.map</code> nimmt einen Schritt, wie er
+      verlangt wurde, die Umkehrung, mit der er geantwortet hat, und eine
+      Stelle des Dokuments, wie es <em class="emphasis">vor</em> dem Schritt
+      war, und macht daraus die Stelle, die ihr jetzt entspricht:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> map(<span class="n">this</span>: ref[Tree], s: Step, inverse: Step,
+    <span class="k">mutable</span> node: ref[u32], <span class="k">mutable</span> offset: ref[u32], behind: bool)</code></pre>
+<p class="para">Eine Stelle hinter einem Ersetzen im selben Behälter verschiebt
+      sich um das, was hinzukam und wegfiel; eine in der zweiten Hälfte
+      eines Elements, das geteilt wurde, liegt im zweiten Element, und ihr
+      Offset ist um den der Teilung vermindert; eine in einem Element, das
+      aufgelöst wurde, liegt in dessen Elternknoten. Eine Stelle
+      <em class="emphasis">innerhalb</em> dessen, was ein Ersetzen
+      herausgenommen hat, liegt dort, wo es herausgenommen wurde.</p>
+<p class="para"><span id="dev-tree-map-indexterm-3" class="indexterm"></span>Manche Stellen sind unentschieden: genau dort, wo Inhalt
+      hereinkam, genau dort, wo ein Element geteilt wurde, genau dort, wo
+      eine Hülle ohne Inhalt hingelegt wurde. Über sie entscheidet
+      <code class="literal">behind</code>: Die Stelle bleibt vor dem, was kam, oder
+      geht dahinter. Eine Schreibmarke, die tippt, will hinter ihrem eigenen
+      Text landen; der Anfang einer Auswahl will vor Text bleiben, der
+      dort eingesetzt wird. Die Sitzung bewahrt diese Wahl mit jeder
+      Stelle auf, die sie mitführt
+      (<a class="xref" href="dev-session.html">Kapitel 7</a>).</p>
+<p class="para">Die Umkehrung wird gebraucht, weil ein Schritt nicht alles
+      sagt, was geschah: Wie viele Einheiten mit einem Ersetzen
+      hereinkamen, steht in der Antwort
+      (<code class="literal">inverse.to - inverse.from</code>), und ebenso das
+      zweite Element, das ein Verbinden losgelöst hat. Durch einen
+      Schritt, der zurückgenommen wird, wird eine Stelle auf dieselbe
+      Weise mitgeführt, mit den beiden Datensätzen in umgekehrter
+      Reihenfolge.</p>
+</section>
+<section id="dev-tree-xml" class="section">
+<h2 class="title"><span class="label">4.7. </span>Der Baum, als XML geschrieben</h2>
+<p class="para"><span id="dev-tree-xml-indexterm-1" class="indexterm"></span><span id="dev-tree-xml-indexterm-2" class="indexterm"></span><code class="methodname">Tree.xml</code> schreibt einen Knoten:
+      ein Element mit seinen Attributen in ihrer Reihenfolge und seinem
+      Inhalt, ein Element ohne Inhalt als Leerelement-Tag, einen Text mit
+      <code class="literal">&#38;</code>, <code class="literal">&#60;</code> und
+      <code class="literal">&#62;</code> als Referenzen, von einem Behälter den
+      Inhalt (<code class="methodname">Tree.write</code>,
+      <code class="methodname">Tree.write_open</code>,
+      <code class="methodname">Tree.write_<wbr>close</code>,
+      <code class="methodname">Tree.write_text</code>). Im Wert eines Attributs
+      werden <code class="literal">&#38;</code>, <code class="literal">&#60;</code> und das
+      Anführungszeichen zu Referenzen. Das ist das Dokument, wie die
+      Satzmaschine es zum Setzen bekommt, und das, was jeder Test
+      vergleicht; in Form seiner <em class="emphasis">Dateien</em>, mit den
+      Kommentaren, Entitäten und Zeilenumbrüchen, die der Baum nicht hat,
+      wird das Dokument von <code class="classname">Source</code> mit denselben
+      kleinen Prozeduren geschrieben (<a class="xref" href="dev-source.html">Kapitel 6</a>).</p>
+<p class="para"><span id="dev-tree-xml-indexterm-3" class="indexterm"></span>Eines ist nicht so, wie es aussieht. Das Ende einer Zeile in einer
+      Datei sind für den Parser zwei Zeichen, das Ende eines Datensatzes
+      (<code class="literal">0x0D</code>) und der Anfang des nächsten
+      (<code class="literal">0x0A</code>), und beide stehen im Baum, als zwei
+      Einheiten. <code class="methodname">Tree.write_text</code> schreibt das
+      Paar als das eine Zeilenende, aus dem es gelesen wurde. Steht eines
+      der beiden allein, was in einer Datei nur als Zeichenreferenz
+      vorkommt, wird es wieder als Referenz geschrieben
+      (<code class="literal">&#38;#13;</code>, <code class="literal">&#38;#10;</code>). Wird
+      das Geschriebene wieder gelesen, entsteht so derselbe Baum
+      (<a class="xref" href="dev-tree.html#dev-tree-line-ends">Abschnitt 4.10.7</a>).</p>
+</section>
+<section id="dev-tree-memory" class="section">
+<h2 class="title"><span class="label">4.8. </span>Speicher, und Nummern, die neu vergeben werden</h2>
+<p class="para"><span id="dev-tree-memory-indexterm-1" class="indexterm"></span><span id="dev-tree-memory-indexterm-2" class="indexterm"></span>Alles, was zu einem Baum gehört, liegt auf der Speicherseite, auf der
+      der Baum erzeugt wurde (einer <code class="classname">Page</code> aus Scalys
+      Speicher: einer Region, die nur als Ganzes zurückgegeben wird).
+      Eine lange Sitzung lässt deshalb manches zurück: das hintere Stück,
+      das ein Schnitt erzeugt und ein Vernähen wieder fallen gelassen
+      hat, den Puffer, dem ein Text entwachsen ist, den Datensatz eines
+      Wertes, den ein Attribut hatte, den Inhalt, den ein Schritt vor
+      langer Zeit herausgenommen hat und den kein Rückgängigmachen mehr
+      erreicht. Nichts davon wird einzeln freigegeben.</p>
+<p class="para">Alles verschwindet auf einmal, wenn der Baum auf eine neue
+      Speicherseite kopiert und die alte zurückgegeben wird.
+      <code class="methodname">Tree.copy_to</code> nimmt die neue Speicherseite und eine
+      Liste, die für jede Nummer sagt, ob ihr Knoten lebt. Ein lebender
+      Knoten wird unter derselben Nummer in die Kopie geschrieben, mit
+      seinem Platz in seiner Kette, seinen Attributen und seinen Zeichen.
+      Jede andere Nummer ist in der Kopie frei:
+      <code class="constant">K_FREE</code> in <code class="property">kind</code> und auf
+      der Liste <code class="property">free</code>, aus der
+      <code class="methodname">Tree.node</code> Nummern neu vergibt, bevor es
+      neue erzeugt (<code class="methodname">Tree.free_<wbr>numbers</code> sagt, wie
+      viele warten). Welche Knoten leben, kann der Baum nicht wissen; das
+      Dokument sagt es, anhand seines Verlaufs
+      (<a class="xref" href="dev-document.html#dev-document-long">Abschnitt 5.9</a>).</p>
+</section>
+<section id="dev-tree-load" class="section">
+<h2 class="title"><span class="label">4.9. </span>Ein Dokument, in den Baum gelesen</h2>
+<p class="para"><span id="dev-tree-load-indexterm-1" class="indexterm"></span><span id="dev-tree-load-indexterm-2" class="indexterm"></span><span id="dev-tree-load-indexterm-3" class="indexterm"></span>Der Parser gehört nicht zu dazy. <code class="methodname">Load.parse</code>
+      übergibt dem Parser von dazzle eine Speicherseite, eine SGML-Deklaration
+      (oder keine), den Namen eines Kodierungssystems, wie
+      <code class="envar">SP_ENCODING</code> des Parsers ihn annimmt
+      (<code class="literal">"XML"</code>: was die XML-Deklaration sagt, UTF-8 ohne
+      eine), und den Pfad des Dokuments und bekommt den Zustand des
+      Parsers zurück
+      (<code class="methodname">Parser<wbr>.parse_<wbr>document_<wbr>to_<wbr>state</code>): die
+      Folge der Ereignisse, die er gelesen hat, die DTD, die konkrete
+      Syntax. Was der Parser zum Dokument zu sagen hat, hat er auf der
+      Standardfehlerausgabe gesagt, und <code class="literal">get_n_errors</code>
+      zählt es.</p>
+<p class="para"><span id="dev-tree-load-indexterm-4" class="indexterm"></span><code class="methodname">Load.fill</code> macht aus dieser Folge
+      den Baum. Ein Start-Tag wird zu einem Element, das losgelöst gebaut
+      und an das darüber offene Element angefügt wird; eine Folge von Daten
+      (die Ereignisse der Arten <code class="constant">LEV_DATA</code> und
+      <code class="constant">LEV_SDATA</code>) wird zu Text am Ende des offenen
+      Elements; ein End-Tag schließt es. Das Dokumentelement wird in ein
+      Fragment gelegt und kommt in Knoten 0 durch das einzige Ersetzen, das
+      <code class="methodname">Load.fill</code> ausführt, und zwar nur am Baum:
+      Vom Lesen steht nichts in irgendeinem Verlauf. Bei einem Parserlauf
+      ohne Dokumentelement antwortet die Methode mit falsch.</p>
+<p class="para">Zweierlei am Gelesenen beruht auf einer Entscheidung. Nur die
+      Attribute, die das Dokument <em class="emphasis">angibt</em>, werden zu
+      Attributen des Baums, nicht die von der DTD vorgegebenen: Was wieder
+      geschrieben wird, darf keine Attribute bekommen haben, die niemand
+      geschrieben hat. Und sie werden angefügt, wie der Parser sie
+      auflistet, also in der Reihenfolge ihrer Deklaration und nicht in
+      der des Start-Tags
+      (<a class="xref" href="dev-document.html#dev-document-declared-order">Abschnitt 5.10.15</a>).</p>
+<p class="para"><span id="dev-tree-load-indexterm-5" class="indexterm"></span>Was ein Dokument neben Elementen und Text hat, steht nicht im
+      Baum: Kommentare, Verarbeitungsanweisungen, die markierten
+      Abschnitte und Entitätsreferenzen, aus denen sein Text kam, der
+      Leerraum zwischen einem Tag und seinen Attributen. All das steht in
+      den Dateien, die <code class="classname">Source</code> neben dem Baum
+      aufbewahrt. Eine Art von Verarbeitungsanweisung wird hier trotzdem
+      gelesen:
+      <code class="methodname">Load.hints</code><span id="dev-tree-load-indexterm-6" class="indexterm"></span>
+      sammelt die Anweisungen des Prologs, deren Ziel <code class="literal">ed</code>
+      ist oder mit <code class="literal">ed-</code> beginnt, jede als eine Zeile, bis
+      zum ersten Start-Tag. Sie sind das, was ein Dokumenttyp denen sagt,
+      die seine Dokumente bearbeiten (<a class="xref" href="hints.html">Kapitel 19, „Hinweise: Tipps, Rollen und Symbole“ im Buch <cite>Benutzerhandbuch</cite></a>,
+      <a class="xref" href="dev-hints.html">Kapitel 15</a>).</p>
+<p class="para">Der Zustand des Parsers bleibt auf der Speicherseite, auf der er
+      erzeugt wurde, solange das Dokument offen ist, denn an seiner DTD
+      wird jeder Schritt geprüft. Der Baum liegt auf einer anderen
+      Speicherseite, damit er kopiert und seine Speicherseite
+      zurückgegeben werden kann, ohne dass die DTD sich bewegt
+      (<code class="methodname">Session.open</code>
+      erzeugt beide; <a class="xref" href="dev-session.html">Kapitel 7</a>).</p>
+</section>
+<section id="dev-tree-must" class="section">
+<h2 class="title"><span class="label">4.10. </span>Was gelten muss</h2>
+<section id="dev-tree-inverse" class="section">
+<h3 class="title"><span class="label">4.10.1. </span>Ein Schritt antwortet mit dem Schritt, der ihn zurücknimmt, auf das Zeichen des XML genau</h3>
+<p class="para"><span id="dev-tree-inverse-indexterm-1" class="indexterm"></span><span id="dev-tree-inverse-indexterm-2" class="indexterm"></span>Eine Folge von Schritten und die Folge ihrer Umkehrungen, die
+        letzte zuerst, hinterlassen das Dokument, wie es war: dasselbe
+        XML, und ein Baum, den <code class="methodname">Tree.check</code>
+        unversehrt findet. Und die Umkehrung einer Umkehrung ist wieder
+        der ursprüngliche Schritt. Rückgängigmachen, Wiederherstellen,
+        ein Befehl, der auf halbem Weg aufgibt, und ein Schritt, den die DTD ablehnt,
+        nachdem er ausgeführt wurde: Sie alle beruhen auf nichts
+        anderem.</p>
+<p class="para">Die Antwort eines Schritts muss also alles enthalten, was der
+        Rückweg braucht und der Schritt nicht gesagt hat: den Offset, an
+        dem ein Verbinden verbunden hat, den Knoten, den es losgelöst
+        hat, die Stelle, an der ein Attribut unter den anderen stand,
+        und den Wert, den es hatte. Ein Schritt, der geändert wird, oder
+        ein neuer ist richtig, wenn die Ausführung seiner Antwort das XML
+        von vorher ergibt und die Ausführung der Antwort auf diese
+        Antwort das XML von nachher; ein Attribut, das am Ende der Liste
+        zurückkommt statt dort, wo es stand, führt zu einer Datei, die
+        sich grundlos von der früheren unterscheidet.
+        <code class="function">test_steps</code><span id="dev-tree-inverse-indexterm-3" class="indexterm"></span>
+        prüft jeden Schritt an dem XML, das er hinterlassen muss;
+        <code class="function">test_random_<wbr>steps</code><span id="dev-tree-inverse-indexterm-4" class="indexterm"></span>
+        zieht Schritte zufällig, mit zwanzig Startwerten zu je
+        vierhundert Runden, nimmt jeden zurück und stellt ihn wieder her
+        und kommt dabei wieder zum selben XML, und nimmt am Ende alle zurück bis
+        zu dem Dokument, mit dem es begann.</p>
+</section>
+<section id="dev-tree-refusal" class="section">
+<h3 class="title"><span class="label">4.10.2. </span>Ein Schritt, der abgelehnt wird, hat nichts geändert</h3>
+<p class="para"><span id="dev-tree-refusal-indexterm-1" class="indexterm"></span>Jede Prüfung eines Schritts steht vor seiner ersten Änderung:
+        die Arten der Knoten; dass losgelöst und leer ist, was losgelöst
+        sein muss; dass der Behälter nicht in dem liegt, was in ihn
+        hinein soll; der Bereich. Wer einen Schritt verlangt, muss nicht
+        erst nachsehen, ob er ausgeführt werden kann, und muss nichts
+        reparieren, wenn das nicht möglich war. Eine Prüfung, die hinter
+        einem <code class="methodname">Tree.cut</code> hinzukäme, hinterließe
+        einen entzweigeschnittenen Text, also einen Baum, der nicht
+        normalisiert ist, und das bei einem Schritt, der gemeldet hat,
+        er habe nichts getan.</p>
+</section>
+<section id="dev-tree-numbers" class="section">
+<h3 class="title"><span class="label">4.10.3. </span>Ein Element behält seine Nummer durch jeden Schritt, ein Text nicht</h3>
+<p class="para"><span id="dev-tree-numbers-indexterm-1" class="indexterm"></span>Die Nummer eines Elements gilt, solange das Element im
+        Dokument liegt oder in einem Schritt, der noch zurückgenommen
+        oder wiederhergestellt werden kann. Die Sitzung, die Seite und
+        die Antworten der Satzmaschine nennen allesamt Elemente über
+        Schritte hinweg und verlassen sich darauf. Die Nummer eines
+        <em class="emphasis">Textes</em> taugt über den Augenblick hinaus zu
+        nichts: Ein Schnitt macht aus dem hinteren Stück eines Textes
+        einen neuen Knoten, ein Vernähen lässt einen Knoten fallen, und
+        ein Text, den eine Umkehrung zurückbringt, kann danach ein
+        anderer Knoten sein als vorher. Deshalb ist eine Stelle ein
+        Behälter und ein Offset in Einheiten und nie ein Textknoten und
+        ein Index in dessen Text (<a class="xref" href="dev-tree.html#dev-tree-places">Abschnitt 4.3</a>), und
+        deshalb bewahrt nichts außerhalb der Quelldatei des Baums die
+        Nummer eines Textes auf.</p>
+<p class="para">Ein Schritt, der Elemente neu aufbaute, statt sie zu
+        verschieben, bräche die erste Hälfte der Regel, ohne dass ein
+        Test des XML es bemerkte; an den Stellen und an den
+        Herkunftsangaben einer Seite würde es sich zeigen.
+        <code class="function">test_random_<wbr>places</code><span id="dev-tree-numbers-indexterm-2" class="indexterm"></span>
+        führt Stellen durch zufällig gezogene Schritte mit: Die Stelle
+        ist auch nach dem Schritt eine Stelle des Dokuments; nach einem
+        Schritt, der keinen Text bewegt, steht derselbe Text vor ihr;
+        und durch die Umkehrung zurückgeführt, ist sie wieder die Stelle
+        von vorher, außer bei Stellen, die ein Schritt zu einer einzigen
+        zusammenlegt.</p>
+</section>
+<section id="dev-tree-handed" class="section">
+<h3 class="title"><span class="label">4.10.4. </span>Ein Knoten, der einem Schritt übergeben wurde, gehört von da an dem Verlauf</h3>
+<p class="para"><span id="dev-tree-handed-indexterm-1" class="indexterm"></span>Das Fragment eines Ersetzens hält nach dem Schritt, was der
+        Schritt herausgenommen hat, und die Umkehrung nennt eben dieses
+        Fragment, um es zurückzubringen. Das zweite Element eines
+        Teilens kommt aus einem Verbinden losgelöst zurück, mit seinen
+        Attributen, und wartet in der Antwort auf das nächste Teilen;
+        eine Hülle ebenso. Diese Knoten sind losgelöst, die Prozeduren
+        zum Bauen würden sie also annehmen: An ein solches Fragment
+        lässt sich Text anfügen, an einem solchen Element lässt sich mit
+        <code class="methodname">Tree.attribute</code> direkt ein Attribut
+        setzen. Nichts lehnt das ab, und das nächste Rückgängigmachen
+        legt in das Dokument, was nie darin war.</p>
+<p class="para">Also: Ein Fragment, ein zweites Element oder eine Hülle wird
+        für den Schritt, für den es bestimmt ist, frisch erzeugt, und
+        wer es erzeugt hat, tastet es nicht wieder an. Ein Befehl, der
+        denselben Inhalt zweimal braucht, baut ihn zweimal.</p>
+</section>
+<section id="dev-tree-only-steps" class="section">
+<h3 class="title"><span class="label">4.10.5. </span>Was im Dokument liegt, ändert sich durch einen Schritt und durch nichts sonst</h3>
+<p class="para"><span id="dev-tree-only-steps-indexterm-1" class="indexterm"></span><code class="methodname">Tree.link</code>,
+        <code class="methodname">Tree.unlink</code>,
+        <code class="methodname">Tree.move</code>,
+        <code class="methodname">Tree.put_<wbr>character</code>,
+        <code class="methodname">Tree.cut</code> und
+        <code class="methodname">Tree.seam</code> sind die eigenen Werkzeuge
+        der Schritte und werden von nichts anderem für einen Knoten
+        aufgerufen, der im Dokument liegt; die Prozeduren zum Bauen
+        lehnen einen solchen Behälter von sich aus ab. Eine Änderung an
+        den Schritten vorbei hat keine Umkehrung, steht in keinem
+        Verlauf, wird nicht an der DTD geprüft, und nichts, was dem
+        Dokument folgt, erfährt von ihr: nicht die Stellen, die die
+        Sitzung mitführt, nicht die Wörter, die sie für die
+        Rechtschreibung aufbewahrt, nicht die Dateien, nicht das, was
+        sie der Satzmaschine über eine Änderung sagt
+        (<a class="xref" href="dev-session.html">Kapitel 7</a>). Nur eine Veränderung, die das
+        Paket vornimmt, ist kein Schritt: die Kopie auf eine frische
+        Speicherseite. Für sie sagt die Sitzung von Hand, dass alles
+        anders sein kann (<a class="xref" href="dev-document.html#dev-document-long">Abschnitt 5.9</a>).</p>
+</section>
+<section id="dev-tree-normal" class="section">
+<h3 class="title"><span class="label">4.10.6. </span>Kein Text ist leer, und keine zwei Texte stehen nebeneinander</h3>
+<p class="para"><span id="dev-tree-normal-indexterm-1" class="indexterm"></span>Nur wenn das gilt, gibt es in einem Behälter für jede Stelle
+        genau einen Offset. Zwei Texte nebeneinander würden als dasselbe XML
+        geschrieben und wären doch zwei Kinder, und ein Gang von Kind zu
+        Kind (so wird der Automat eines Inhaltsmodells durchlaufen, so
+        werden Einheiten gezählt, so werden die Dateien geschrieben)
+        träfe zweimal auf Text, während der Parser, der das Dokument erneut
+        liest, einmal auf ihn trifft. Jeder Schritt, der zwei Texte
+        zusammenbringen kann, vernäht beide Nahtstellen, die er erzeugt
+        hat, und ein Schritt, der einen Text leert, lässt keinen Knoten
+        dieses Textes in der Kette.
+        <code class="methodname">Tree.check</code> antwortet mit -2 für einen
+        leeren Text, der gehalten wird, und mit -6 für zwei Texte, die
+        sich berühren.</p>
+</section>
+<section id="dev-tree-line-ends" class="section">
+<h3 class="title"><span class="label">4.10.7. </span>Ein Zeilenende der Datei ist im Baum zwei Zeichen und wird als eines geschrieben</h3>
+<p class="para"><span id="dev-tree-line-ends-indexterm-1" class="indexterm"></span>Ein Text, der aus einer Datei gelesen wurde, in der
+        <code class="literal">one</code>, ein Zeilenende und <code class="literal">two</code>
+        stehen, enthält <code class="literal">0x0D 0x0A</code> zwischen den beiden
+        Wörtern. Ein Offset zählt beide. Wer Zeichen eines Textes
+        außerhalb des Baums zählt, im XML oder auf einer Seite, zählt
+        eines, wo der Baum zwei zählt: Die Sitzung berücksichtigt das bei
+        den Schritten der Schreibmarke, bei der Suche nach einem Text und
+        beim Zählen dessen, was getippt wurde
+        (<a class="xref" href="dev-session.html">Kapitel 7</a>), und ebenso der Scanner, der für
+        das Stichwortverzeichnis Stellen aus dem XML liest
+        (<a class="xref" href="dev-index.html">Kapitel 16</a>). Beim Schreiben muss
+        <code class="methodname">Tree.write_text</code> das Paar als ein
+        Zeilenende schreiben und eines der beiden allein als Referenz;
+        sonst hat ein erneut gelesenes Dokument einen anderen Baum als
+        den, der geschrieben wurde, und jeder Test, der ein geschriebenes
+        Dokument mit einer zweiten Sitzung liest, schlägt fehl.
+        <code class="function">test_line_ends</code><span id="dev-tree-line-ends-indexterm-2" class="indexterm"></span>
+        prüft einen Text mit einem Zeilenende, einem einzelnen
+        <code class="literal">&#38;#13;</code> und einem einzelnen
+        <code class="literal">&#38;#10;</code>: Er wird geschrieben, wie er gelesen
+        wurde, und als derselbe wieder gelesen.</p>
+</section>
+<section id="dev-tree-free" class="section">
+<h3 class="title"><span class="label">4.10.8. </span>Eine Nummer wird nur durch eine Kopie neu vergeben, und die Menge der lebenden Knoten ist abgeschlossen</h3>
+<p class="para"><span id="dev-tree-free-indexterm-1" class="indexterm"></span>Auf ein und derselben Speicherseite wird eine Nummer nie
+        zweimal verwendet: Ein Knoten, der losgelöst wurde, behält seine
+        Nummer für immer, denn irgendwo kann ein Schritt ihn noch nennen. Nur
+        <code class="methodname">Tree.copy_to</code> gibt Nummern frei, nämlich
+        die der Knoten, die sein Aufrufer nicht als lebend genannt hat.
+        Die Liste, die es bekommt, muss
+        <em class="emphasis">abgeschlossen</em> sein: Mit einem Knoten gehören
+        auch sein Elternknoten und alles, was in ihm liegt, dazu. Die Kopie
+        schreibt die Ketten, wie sie sind, und ein lebender Knoten,
+        dessen Nachbar ausgelassen wurde, würde auf eine Nummer zeigen,
+        die frei ist und bald ein anderer Knoten sein wird.</p>
+<p class="para">Für alle, die einen Baum halten, heißt das: Nach einer Kopie
+        steht die Nummer eines Knotens, der weder in einem Dokument noch
+        in einem aufbewahrten Schritt liegt, für nichts mehr und später
+        für etwas anderes. Außerhalb des Verlaufs wird
+        eine Nummer nicht über eine Kopie hinweg aufbewahrt.
+        <code class="function">test_long_<wbr>session</code><span id="dev-tree-free-indexterm-2" class="indexterm"></span>
+        kopiert ein Dokument alle zweihundert Gruppen von Schritten,
+        sechzigmal, prüft die Kopie jedes Mal am Original und sichert,
+        dass die Zahl der lebenden Bytes und die der vergebenen Nummern
+        aufhören zu wachsen.</p>
+</section>
+<section id="dev-tree-mirrored" class="section">
+<h3 class="title"><span class="label">4.10.9. </span>Die Ereignisarten des Parsers stehen in <code class="classname">Load</code> noch einmal</h3>
+<p class="para"><span id="dev-tree-mirrored-indexterm-1" class="indexterm"></span>Eine Konstante eines anderen Pakets wird durch
+        <code class="literal">use</code> nicht verfügbar. <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Load<wbr>.scaly</code>
+        definiert deshalb die Ereignisarten des Parsers, die es liest,
+        unter eigenen Namen (<code class="constant">LEV_START_<wbr>ELEMENT</code> 0,
+        <code class="constant">LEV_END_<wbr>ELEMENT</code> 1,
+        <code class="constant">LEV_DATA</code> 2, <code class="constant">LEV_PI</code> 3,
+        <code class="constant">LEV_SDATA</code> 9), so wie
+        <code class="literal">Event</code> des Parsers sie nummeriert. Ein Parser,
+        der sie anders nummeriert, wird ohne jede Meldung falsch gelesen:
+        Start-Tags werden für Text gehalten, oder es wird gar nichts
+        gelesen. Wenn der für dazzle festgelegte Commit angehoben wird
+        (<a class="xref" href="dev-release.html">Kapitel 24</a>) und sich die Ereignisse von
+        dazzle geändert haben, sind diese fünf Zeilen mitzuändern;
+        <code class="function">test_load</code><span id="dev-tree-mirrored-indexterm-2" class="indexterm"></span>,
+        das einen Brief liest und das XML des Baums an ihm prüft,
+        schlägt sofort fehl, wenn das nicht geschehen ist.</p>
+</section>
+</section>
+<section id="dev-tree-tests" class="section">
+<h2 class="title"><span class="label">4.11. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-tree-tests-indexterm-1" class="indexterm"></span>Die Tests des Baums sind die ersten Funktionen von
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code> und
+      brauchen nichts als das Paket; <code class="filename">tests/<wbr>run.sh</code>
+      führt sie mit allen anderen aus.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_steps</code></dt>
+<dd class="listitem"><p class="para">Ein kleines, von Hand gebautes Dokument
+            (<code class="function">sample</code>), und jede Art von Schritt
+            einmal ausgeführt, an dem XML geprüft, das er hinterlassen
+            muss, und zurückgenommen: Tippen vor einem Element, Löschen
+            über eines hinweg, ein Teilen mitten in einem Text und sein
+            Verbinden, ein Umschließen und sein Auflösen, zwei Attribute
+            gesetzt, eines geändert, eines entfernt. Dann Ablehnungen,
+            die nichts ändern.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_random_<wbr>steps</code></dt>
+<dd class="listitem"><p class="para">Zufällig gezogene Schritte
+            (<code class="function">random_<wbr>steps</code>; <code class="function">draw</code>
+            ist ein Generator, der bei jedem Lauf dieselbe Folge von
+            Zahlen liefert, sodass ein Fehlschlag seinen Startwert und
+            seine Runde nennt und wieder eintritt). Nach jedem Schritt,
+            der ausgeführt wurde, ist der Baum unversehrt, der Schritt
+            wird zurückgenommen und wiederhergestellt und führt wieder
+            zum selben XML, und die Umkehrungen aller Schritte
+            hinterlassen das Dokument, mit dem der Lauf begann. Ein
+            Lauf, in dem weniger als ein Viertel der Schritte
+            ausgeführt wurde, schlägt ebenfalls fehl: Er würde wenig sichern.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_random_<wbr>places</code></dt>
+<dd class="listitem"><p class="para"><code class="methodname">Tree.map</code>, wie unter
+            <a class="xref" href="dev-tree.html#dev-tree-numbers">Abschnitt 4.10.3</a> beschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_load</code>, <code class="function">test_line_ends</code></dt>
+<dd class="listitem"><p class="para">Ein Dokument mit einer DTD in seinem Prolog, in eine
+            Datei geschrieben und vom Parser gelesen: Das XML des Baums
+            ist das Dokument ohne den Leerraum zwischen den Tags seiner
+            Elemente, den der Parser nach der DTD weglassen darf; und
+            Zeilenenden, wie oben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_long_<wbr>session</code>, <code class="function">test_large_copy</code></dt>
+<dd class="listitem"><p class="para">Die Kopie auf eine frische Speicherseite, zusammen mit dem
+            Verlauf, der entscheidet, was lebt; beide gehören ebenso zum
+            Dokument wie zum Baum
+            (<a class="xref" href="dev-document.html#dev-document-tests">Abschnitt 5.11</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Änderung an einem Schritt wird durch diese Tests gesichert
+      und, weiter oben, durch jeden Test, der Schritte über eine Sitzung
+      ausführt; die Zufallstests des nächsten Kapitels ziehen dieselben
+      sechs Schritte und prüfen sie an einer DTD.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-document.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil II. Das Dokument</span></a><a rel="next" class="next" href="dev-document.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Das Dokument, an seiner DTD geprüft</span></a></nav>
+</footer>
+</body>
+</html>

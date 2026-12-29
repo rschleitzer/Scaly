@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Der Pfad, die Karten und der Katalog – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="inline.html" title="Kapitel 4. Auszeichnungen und Elemente in der Zeile">
+<link rel="next" href="structure.html" title="Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../elements.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 5. Der Pfad, die Karten und der Katalog</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="inline.html" title="Kapitel 4. Auszeichnungen und Elemente in der Zeile"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="structure.html" title="Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../elements.html">English</a></nav>
+</header>
+<main id="text">
+<section id="elements" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Der Pfad, die Karten und der Katalog</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="elements.html#elements-path"><span class="label">5.1. </span>Der Pfad</a></li>
+<li class="section"><a href="elements.html#elements-frames"><span class="label">5.2. </span>Rahmen</a></li>
+<li class="section"><a href="elements.html#elements-card"><span class="label">5.3. </span>Die Karte eines Elements</a><ol>
+<li class="section"><a href="elements.html#elements-attributes"><span class="label">5.3.1. </span>Attribute</a></li>
+<li class="section"><a href="elements.html#elements-pointer"><span class="label">5.3.2. </span>Die Karte dort, wo der Zeiger ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="elements.html#elements-catalogue"><span class="label">5.4. </span>Der Katalog</a><ol>
+<li class="section"><a href="elements.html#elements-catalogue-choose"><span class="label">5.4.1. </span>Wählen</a></li>
+<li class="section"><a href="elements.html#elements-catalogue-whole"><span class="label">5.4.2. </span>Was hereinkommt</a></li>
+<li class="section"><a href="elements.html#elements-tips"><span class="label">5.4.3. </span>Tipps</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Die Seite zeigt keine Tags, also müssen die Elemente auf andere
+    Weise zu sehen sein. Dieses Kapitel handelt von der Reihe von Namen
+    unter der Leiste: wie sie zeigt, wo ein Element liegt, wie die Karte
+    eines Elements seine Attribute zeigt und ändert und wie der Katalog
+    jedes Element hereinholt, das das Dokument zulässt.</p>
+<section id="elements-path" class="section">
+<h2 class="title"><span class="label">5.1. </span>Der Pfad</h2>
+<p class="para"><span id="elements-path-indexterm-1" class="indexterm"></span>Unter der Leiste steht eine Reihe von Namen, der
+      <dfn class="firstterm">Pfad</dfn>. Er nennt die Elemente, in denen die
+      Schreibmarke steht, vom Dokumentelement links bis zum innersten
+      rechts:</p>
+<pre class="screen">
+book › chapter › section › itemizedlist › listitem › para › filename</pre>
+<p class="para">Die Reihe folgt der Schreibmarke mit jedem Tastendruck und
+      jedem Klick. Sie ist die schnellste Antwort auf die Frage <span class="quote">„Wo bin
+      ich?“</span> und in einigen Fällen die einzige, denn zwei Stellen
+      können auf der Seite gleich aussehen (<a class="xref" href="caret.html#caret-places">Abschnitt 3.3</a>).</p>
+<p class="para">Ist genau ein Element ausgewählt und sonst nichts, zum Beispiel
+      das <code class="code">filename</code>, das Sie eben über ein Wort gelegt haben,
+      nennt die Reihe auch dieses Element, hinter denen, in denen es
+      liegt. Seine Karte ist dann einen Klick entfernt.</p>
+<p class="para">Hat der Dokumenttyp zu einem Element eine Zeile mit einem Rat,
+      zeigt der Name sie, wenn der Zeiger auf ihm ruht.</p>
+</section>
+<section id="elements-frames" class="section">
+<h2 class="title"><span class="label">5.2. </span>Rahmen</h2>
+<p class="para"><span id="elements-frames-indexterm-1" class="indexterm"></span>Bewegen Sie den Zeiger über einen Namen im Pfad. Auf den Seiten
+      erscheint ein Rahmen um das, was dieses Element dort einnimmt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">für ein Element, das Zeilen für sich hat (einen Absatz,
+          einen Listenpunkt, eine Tabellenzeile, einen Abschnitt), ein
+          Kasten um seine Zeilen, auf jeder Seite, auf die es
+          reicht;</p>
+</li>
+<li class="listitem"><p class="para">für ein Element in der Zeile ein Kasten in jeder Zeile, in
+          der es steht;</p>
+</li>
+<li class="listitem"><p class="para">für einen Verweis ein Rahmen um das, was das Stylesheet an
+          seiner Stelle geschrieben hat.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Rahmen nimmt keinen Raum ein; die Seite darunter ist die
+      Seite, die gedruckt wird. Bewegen Sie den Zeiger von rechts nach
+      links den Pfad entlang, und Sie sehen nacheinander den Absatz, den
+      Listenpunkt, die Liste, den Abschnitt und das Kapitel aufleuchten.
+      Die Zeilen des Baums links tun dasselbe (<a class="xref" href="structure.html#structure-tree">Abschnitt 6.9</a>).</p>
+</section>
+<section id="elements-card" class="section">
+<h2 class="title"><span class="label">5.3. </span>Die Karte eines Elements</h2>
+<p class="para"><span id="elements-card-indexterm-1" class="indexterm"></span>Klicken Sie auf einen Namen im Pfad. Unter ihm öffnet sich eine
+      Karte, und der Rahmen des Elements bleibt auf der Seite, solange die
+      Karte offen ist. Von oben nach unten enthält die Karte:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Name und sein Tipp</dt>
+<dd class="listitem"><p class="para">Der Name des Elements und, wenn der Dokumenttyp eine hat,
+            eine Zeile, die sagt, wozu das Element da ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Seine Attribute</dt>
+<dd class="listitem"><p class="para">Siehe <a class="xref" href="elements.html#elements-attributes">Abschnitt 5.3.1</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">insert before …</span> (davor einfügen …)
+          und <span class="guibutton">insert behind …</span> (dahinter
+          einfügen …)</dt>
+<dd class="listitem"><p class="para">Der Katalog der Stelle vor dem Element und der Stelle
+            hinter ihm: was das Dokument dort zulässt (<a class="xref" href="elements.html#elements-catalogue">Abschnitt 5.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">wrap in …</span> (umschließen mit …) und
+          <span class="guibutton">unwrap</span> (auflösen)</dt>
+<dd class="listitem"><p class="para"><span id="elements-card-indexterm-2" class="indexterm"></span>Der erste Befehl legt ein Element um das Element der
+            Karte, der zweite nimmt dessen Tags weg (<a class="xref" href="structure.html#structure-wrap">Abschnitt 6.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Seine Datei</dt>
+<dd class="listitem"><p class="para">Für ein Element, das eine eigene Datei ist oder eine sein
+            könnte: der Name der Datei und die Befehle, die eine solche
+            Datei anlegen und wieder aufheben (<a class="xref" href="files.html#files-modules">Abschnitt 10.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Karte, die vom Pfad aus geöffnet wird, lässt die Tastatur im
+      Text: Sie tippen und bewegen die Schreibmarke weiter, während sie
+      offen ist, und ein Klick in eines ihrer Felder holt die Tasten
+      dorthin. <kbd class="keycap">Esc</kbd>, ein zweiter Klick auf den Namen oder
+      ein Klick anderswo schließt sie und gibt die Tasten an den Text
+      zurück. Eine Karte schließt sich auch, wenn die Schreibmarke ihr
+      Element verlässt.</p>
+<section id="elements-attributes" class="section">
+<h3 class="title"><span class="label">5.3.1. </span>Attribute</h3>
+<p class="para"><span id="elements-attributes-indexterm-1" class="indexterm"></span>Unter der Überschrift <span class="guilabel">attributes</span>
+        (Attribute) zeigt die Karte ein Feld für jedes Attribut, auf das
+        es im Augenblick ankommt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">diejenigen, die das Element hat;</p>
+</li>
+<li class="listitem"><p class="para">diejenigen, die es nach dem Dokumenttyp haben muss;</p>
+</li>
+<li class="listitem"><p class="para">diejenigen, die das Dokument an anderen Elementen
+            desselben Namens verwendet.</p>
+</li>
+</ul>
+</div>
+<p class="para">Jedes andere Attribut, das für das Element deklariert ist,
+        steht in der Liste <span class="guilabel">an attribute …</span> (ein
+        Attribut …) unter den Feldern. Wählen Sie dort eines, und es
+        bekommt ein Feld. DocBook deklariert für jedes Element etwa
+        zwanzig Attribute; Sie sehen die zwei oder drei, mit denen Ihr
+        Dokument arbeitet.</p>
+<p class="para">Welcher Art ein Feld ist, bestimmt die Deklaration des
+        Attributs:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Bei einem Attribut, das einen aus einer festen Menge von
+            Werten annimmt, ist das Feld eine Liste dieser Werte. Zum
+            Beispiel bietet
+            <code class="code">numeration</code> eines <code class="code">orderedlist</code>
+            <code class="literal">arabic</code>, <code class="literal">loweralpha</code> und
+            die anderen an, jeden mit einer kurzen Erklärung, wenn der
+            Dokumenttyp eine gibt.</p>
+</li>
+<li class="listitem"><p class="para">Bei einem Attribut, das auf eine ID verweist, wie dem
+            <code class="code">linkend</code> eines <code class="code">xref</code>, ist das Feld
+            eine Liste der IDs, die das Dokument hat.</p>
+</li>
+<li class="listitem"><p class="para">Bei einem Attribut, das beliebigen Text annimmt, ist es
+            ein Feld für Text. Es bietet die Werte an, die dieses Attribut
+            anderswo im Dokument schon hat, den häufigsten zuerst. So wird ein
+            <code class="code">emphasis</code> stark gemacht: Klicken Sie im Pfad auf
+            <span class="guibutton">emphasis</span> und wählen Sie für sein
+            <code class="code">role</code> unter den Rollen, die das Dokument kennt,
+            <code class="literal">strong</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Attribut, dessen Wert der Dokumenttyp festlegt, wird
+            gezeigt und kann nicht geändert werden.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Wert wird übernommen, wenn Sie das Feld verlassen oder
+        <kbd class="keycap">Eingabe</kbd> drücken. Leeren Sie ein Feld, wird das
+        Attribut entfernt. Der Dokumenttyp entscheidet hier wie überall:
+        Wird ein Wert nicht angenommen (ein zweites Element mit derselben
+        <code class="code">xml:id</code>, ein verlangtes Attribut, das entfernt wurde),
+        zeigt das Feld wieder, was vorher darin stand, und die Karte sagt
+        <samp class="computeroutput">the document does not take that
+        for</samp> (das Dokument lässt das nicht zu für) und
+        dahinter den Namen des Attributs.</p>
+<p class="para">Die Änderung eines Attributs wird wie jeder andere Befehl als
+        eines rückgängig gemacht.</p>
+</section>
+<section id="elements-pointer" class="section">
+<h3 class="title"><span class="label">5.3.2. </span>Die Karte dort, wo der Zeiger ist</h3>
+<p class="para"><span id="elements-pointer-indexterm-1" class="indexterm"></span>Sie müssen nicht zum Pfad hinaufgehen. Klicken Sie mit der
+        anderen Taste des Zeigers auf die Seite. Die Schreibmarke geht
+        dorthin, und die Karte des innersten Elements an diesem Punkt
+        öffnet sich direkt am Zeiger. Die Tastatur gehört dann dem ersten
+        ihrer Attribute oder, wenn die Karte noch keines zeigt, der Liste
+        <span class="guilabel">an attribute …</span>. Auf einem <code class="code">link</code>
+        mit einer Adresse zum Beispiel klicken Sie mit der anderen Taste,
+        tippen die neue Adresse und drücken
+        <kbd class="keycap">Eingabe</kbd>.</p>
+<p class="para">Von der Tastatur aus öffnet die Menütaste oder
+        <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">F10</kbd> dieselbe Karte an
+        der Schreibmarke.</p>
+<p class="para">Es ist dieselbe Karte, die der Pfad öffnet, mit drei kleinen
+        Unterschieden. Sie öffnet sich nur für das innerste Element; für
+        eines weiter außen nehmen Sie den Pfad. Sie nimmt die Tastatur
+        sofort, was die Karte des Pfads nicht tut. Und auf einem Wort, das
+        als falsch geschrieben markiert ist, öffnet die andere Taste
+        zuerst das Menü dieses Wortes; eine Zeile darin führt weiter zur
+        Karte des Elements (<a class="xref" href="find-spell.html#spell-menu">Abschnitt 9.3.4</a>). Keine
+        der beiden Karten schließt sich, wenn Sie einen Wert übernehmen;
+        schließen Sie sie mit <kbd class="keycap">Esc</kbd> oder einem Klick
+        anderswo.</p>
+</section>
+</section>
+<section id="elements-catalogue" class="section">
+<h2 class="title"><span class="label">5.4. </span>Der Katalog</h2>
+<p class="para"><span id="elements-catalogue-indexterm-1" class="indexterm"></span>Die Leiste bietet die Elemente an, die das Dokument in seinem
+      Text schon verwendet. Der <dfn class="firstterm">Katalog</dfn> bietet
+      alles an: jedes Element, das der Dokumenttyp an einer gegebenen
+      Stelle erlaubt, und nur solche. Er ist keine Liste, die jemand für
+      DocBook geschrieben hat. Der Editor fragt das Inhaltsmodell der DTD,
+      dasselbe, das über jeden Tastendruck entscheidet: Was kann an dieser
+      Stelle stehen, zusammen mit dem, was davor und dahinter
+      steht?</p>
+<p class="para">Die Schaltfläche <span class="guibutton">insert …</span> (einfügen …)
+      am Ende des Pfads öffnet den Katalog der Schreibmarke. Steht die
+      Schreibmarke in einem Absatz eines Abschnitts, hat der Katalog drei
+      Teile:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">at the caret</span> (an der
+          Schreibmarke)</dt>
+<dd class="listitem"><p class="para">Was im Text an der Schreibmarke stehen kann: die Elemente
+            in der Zeile, etwa <code class="code">emphasis</code>, <code class="code">quote</code>
+            oder <code class="code">xref</code>, und, da ein Absatz von DocBook sie
+            enthalten darf, Listen, Anmerkungen und Listings mitten im
+            Absatz.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">before para</span> (vor para)</dt>
+<dd class="listitem"><p class="para">Was vor dem Absatz stehen kann, in dem die Schreibmarke
+            steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">behind para</span> (hinter para)</dt>
+<dd class="listitem"><p class="para">Was hinter ihm stehen kann: ein weiterer Absatz, eine
+            Liste, ein <code class="code">note</code>, ein <code class="code">programlisting</code>,
+            eine Tabelle.</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="elements-catalogue-choose" class="section">
+<h3 class="title"><span class="label">5.4.1. </span>Wählen</h3>
+<p class="para"><span id="elements-catalogue-choose-indexterm-1" class="indexterm"></span>Wenn sich der Katalog öffnet, gehört die Tastatur einem Feld
+        ganz oben. Tippen Sie einige Buchstaben eines Namens, und die
+        Listen schrumpfen auf die Namen, in denen diese Buchstaben
+        vorkommen. Ein
+        Name ist markiert: der beste unter denen, die übrig sind. Ein
+        Name, der das <em class="emphasis">ist</em>, was Sie getippt haben,
+        geht Namen vor, die damit beginnen, und diese gehen Namen vor, die
+        es bloß enthalten; <kbd class="userinput">title</kbd> markiert also
+        <code class="code">title</code> und nicht <code class="code">subtitle</code>.</p>
+<p class="para"><kbd class="keycap">Eingabe</kbd> übernimmt den markierten Namen.
+        <kbd class="keycap">Pfeil unten</kbd> und <kbd class="keycap">Pfeil oben</kbd>
+        markieren einen anderen. Ein Klick auf einen beliebigen Namen
+        übernimmt diesen. <kbd class="keycap">Esc</kbd> schließt den Katalog, ohne
+        etwas zu übernehmen.</p>
+<p class="para">Um zum Beispiel eine Anmerkung hinter den Absatz zu stellen,
+        in dem Sie sind: Klicken Sie auf <span class="guibutton">insert …</span>,
+        tippen Sie <kbd class="userinput">note</kbd> und sehen Sie nach, wo der
+        Name steht. Er erscheint dreimal: unter <span class="guilabel">at the
+        caret</span>, wo er markiert ist, unter <span class="guilabel">before
+        para</span> und unter <span class="guilabel">behind para</span>.
+        <kbd class="keycap">Eingabe</kbd> würde den markierten übernehmen und die
+        Anmerkung mitten in den Absatz legen. Klicken Sie auf den Namen
+        unter <span class="guilabel">behind para</span>, oder gehen Sie mit
+        <kbd class="keycap">Pfeil unten</kbd> dorthin und drücken Sie dann
+        <kbd class="keycap">Eingabe</kbd>.</p>
+</section>
+<section id="elements-catalogue-whole" class="section">
+<h3 class="title"><span class="label">5.4.2. </span>Was hereinkommt</h3>
+<p class="para"><span id="elements-catalogue-whole-indexterm-1" class="indexterm"></span><span id="elements-catalogue-whole-indexterm-2" class="indexterm"></span>Ein Element, das aus dem Katalog gewählt wird, kommt
+        <em class="emphasis">als Ganzes</em> herein: mit dem Mindesten, was es
+        enthalten muss, um gültig zu sein, und mit der Schreibmarke an der
+        ersten Stelle darin, an der Text stehen kann. Ein
+        <code class="code">note</code> kommt mit einem leeren Absatz herein, die
+        Schreibmarke steht in diesem Absatz, und Sie beginnen sofort zu
+        tippen. Lässt ein Inhaltsmodell die Wahl, nimmt der Editor den
+        einfachen Absatz.</p>
+<p class="para">Das Mindeste ist, was die DTD verlangt, und manchmal weniger,
+        als Sie wollen. Eine Tabellenzeile kommt mit einer Zelle herein.
+        Ein <code class="code">section</code>, das aus dem Katalog gewählt wird, kommt
+        mit seinem Titel und nichts darunter herein, die Schreibmarke im
+        Titel. Für Listen, Abschnitte und Tabellen hat die zweite Reihe
+        der Leiste Befehle, die es besser wissen (<a class="xref" href="blocks.html">Kapitel 7</a>).</p>
+<p class="para">Unter <span class="guilabel">at the caret</span> verhält sich ein
+        Element, das Text aufnimmt, wie eine Schaltfläche der Leiste: Es
+        wird über die Auswahl gelegt oder kommt leer herein und wartet auf
+        das, was Sie tippen.</p>
+<p class="para"><span id="elements-catalogue-whole-indexterm-3" class="indexterm"></span>Ein Element, das ein Attribut haben muss, fragt zuerst danach,
+        in derselben Karte: ein <code class="code">xref</code> nach seinem
+        <code class="code">linkend</code>, mit den IDs des Dokuments, aus denen Sie
+        wählen. Füllen Sie das Feld aus und drücken Sie
+        <span class="guibutton">insert</span> (einfügen).</p>
+<p class="para">Einige Namen im Katalog sind grau. Das Dokument lässt sie an
+        dieser Stelle zu, aber der Editor kann sie nicht erzeugen, weil
+        etwas, das sie enthalten müssen, seinerseits ein Attribut haben
+        muss, das niemand angegeben hat. In einem Dokumenttyp, dessen
+        <code class="code">figure</code> ein Bild enthalten muss und dessen Bild seine
+        Datei nennen muss, ist die Abbildung ein solcher Name. Im
+        Dokumenttyp von DocBook sind es drei, in einem Absatz ebenso wie
+        zwischen Absätzen: <code class="code">calloutlist</code>,
+        <code class="code">programlistingco</code> und <code class="code">screenco</code>.</p>
+</section>
+<section id="elements-tips" class="section">
+<h3 class="title"><span class="label">5.4.3. </span>Tipps</h3>
+<p class="para"><span id="elements-tips-indexterm-1" class="indexterm"></span>Zu wissen, dass das Dokument an einer Stelle <code class="code">note</code>,
+        <code class="code">tip</code>, <code class="code">important</code>, <code class="code">caution</code> und
+        <code class="code">warning</code> zulässt, sagt Ihnen nicht, welches Sie nehmen
+        sollen. Ein Dokumenttyp kann das selbst sagen, in einer Zeile für
+        jedes Element, und für DocBook bringt die Anwendung solche Zeilen
+        mit, für etwa hundert Elemente und für die Attribute, die ein
+        Autor setzt; jede sagt, wann ein Element das richtige ist und
+        nicht sein Nachbar. Für
+        <code class="code">note</code>:</p>
+<pre class="screen">
+Something beside the matter that the reader may pass over; what he must not miss is important, what may do harm warning</pre>
+<p class="para">Diesen Tipps begegnen Sie an fünf Stellen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">auf einer Schaltfläche der Leiste und auf einem Namen im
+            Pfad, wenn der Zeiger dort ruht;</p>
+</li>
+<li class="listitem"><p class="para">in einem Katalog, in einer Zeile unter den Namen, für den
+            Namen, der markiert ist oder unter dem Zeiger liegt. Die Zeile
+            bleibt sichtbar, während eine lange Liste gescrollt
+            wird;</p>
+</li>
+<li class="listitem"><p class="para">in der Liste des Feldes <span class="guilabel">element
+            …</span> (Element …), neben jedem Namen;</p>
+</li>
+<li class="listitem"><p class="para">in der Karte eines Elements, unter seinem Namen;</p>
+</li>
+<li class="listitem"><p class="para">neben einem Attribut und neben jedem Wert, den ein
+            Attribut annehmen kann.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Tipp kann davon abhängen, wo das Element steht. Das
+        <code class="code">title</code> eines <code class="code">figure</code> wird als die
+        Bildunterschrift der Abbildung beschrieben, ein
+        <code class="code">listitem</code> in einem <code class="code">varlistentry</code> als das,
+        was über den Begriff gesagt wird.</p>
+<p class="para">Wer einen Dokumenttyp pflegt, schreibt diese Zeilen; <a class="xref" href="hints.html">Kapitel 19</a> sagt, wie.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="inline.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Auszeichnungen und Elemente in der Zeile</span></a><a rel="next" class="next" href="structure.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Die Struktur: zwischen den Elementen, und der Baum</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 22. Die Stylesheets für HTML – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-docbook.html" title="Teil V. DocBook">
+<link rel="prev" href="dev-print.html" title="Kapitel 21. Die Stylesheets für den Druck">
+<link rel="next" href="dev-outfit.html" title="Kapitel 23. Die Ausstattung als Liste und Stempel">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-html.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-docbook.html">Teil V. DocBook</a></li><li><span aria-current="page">Kapitel 22. Die Stylesheets für HTML</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-print.html" title="Kapitel 21. Die Stylesheets für den Druck"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Teil V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-outfit.html" title="Kapitel 23. Die Ausstattung als Liste und Stempel"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-html.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-html" class="chapter">
+<h1 class="title"><span class="label">Kapitel 22. </span>Die Stylesheets für HTML</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-html.html#dev-html-how"><span class="label">22.1. </span>Wie ein Stylesheet HTML schreibt</a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared"><span class="label">22.2. </span>Was Druck und HTML gemeinsam haben</a></li>
+<li class="section"><a href="dev-html.html#dev-html-pages"><span class="label">22.3. </span>Seiten, Namen und Adressen</a></li>
+<li class="section"><a href="dev-html.html#dev-html-entities"><span class="label">22.4. </span>Eine Stilvorlage und ein Skript in einem Stylesheet</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search"><span class="label">22.5. </span>Die Datei der Suche</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code"><span class="label">22.6. </span>Die Farben eines Listings</a></li>
+<li class="section"><a href="dev-html.html#dev-html-rules"><span class="label">22.7. </span>Was gelten muss: Seiten und Adressen</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-option"><span class="label">22.7.1. </span>Von der Satzmaschine wird <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> verlangt</a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared-once"><span class="label">22.7.2. </span>Was Druck und HTML gleich sagen, steht einmal da, in einer Datei, die beide lesen</a></li>
+<li class="section"><a href="dev-html.html#dev-html-beside"><span class="label">22.7.3. </span>Die Satzmaschine wird neben dem Dokument gestartet und bekommt das Verzeichnis genannt</a></li>
+<li class="section"><a href="dev-html.html#dev-html-id-once"><span class="label">22.7.4. </span>Eine <code class="tag">id</code> steht nur einmal auf einer Seite</a></li>
+<li class="section"><a href="dev-html.html#dev-html-names-stay"><span class="label">22.7.5. </span>Wie ein Name erzeugt wird, ist die Adresse jedes veröffentlichten Buchs</a></li>
+<li class="section"><a href="dev-html.html#dev-html-address-from"><span class="label">22.7.6. </span>Jede Adresse wird von einer Seite aus angegeben</a></li>
+<li class="section"><a href="dev-html.html#dev-html-content-model"><span class="label">22.7.7. </span>Das Inhaltsmodell von HTML ist das des Prüfskripts</a></li>
+<li class="section"><a href="dev-html.html#dev-html-classes"><span class="label">22.7.8. </span>Keine Klasse um den Text herum ist eine Klasse in ihm</a></li>
+<li class="section"><a href="dev-html.html#dev-html-copies"><span class="label">22.7.9. </span>Die Satzmaschine kopiert die Bilder, und sie wird zuerst gefragt</a></li>
+<li class="section"><a href="dev-html.html#dev-html-alternates-there"><span class="label">22.7.10. </span>Eine Seite führt nur dann zu einer anderen Sprache, wenn diese Sprache die Seite hat</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-rules-files"><span class="label">22.8. </span>Was gelten muss: die Stilvorlage, das Skript und die Suche</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-entities-hold"><span class="label">22.8.1. </span>Die Stilvorlage und das Skript enthalten nichts, was eine Zeichenkette oder einen Abschnitt beendet</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-no-fetch"><span class="label">22.8.2. </span>Die Datei der Suche ist ein Skript, das eine einzige Variable belegt</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-one-order"><span class="label">22.8.3. </span>Die Einträge der Suche sind die Bäume der Seite mit dem Stichwortverzeichnis, gleich nummeriert</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-kinds"><span class="label">22.8.4. </span>Was einen Eintrag auszeichnet, ist eine Strecke und eine Art, und ein Befehl im Stichwortverzeichnis ist eine Art mehr</a></li>
+<li class="section"><a href="dev-html.html#dev-html-plan-thrice"><span class="label">22.8.5. </span>Wo eine Zeile in einem Namen enden darf, steht an drei Stellen</a></li>
+<li class="section"><a href="dev-html.html#dev-html-wrap-names"><span class="label">22.8.6. </span><code class="literal">overflow<span class="nb">-w</span>rap: anywhere</code> steht allein an den Elementen von Namen</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code-text"><span class="label">22.8.7. </span>Ein farbiges Listing ist sein Text, Zeichen für Zeichen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-tests"><span class="label">22.9. </span>Die Tests, die sie sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-html-indexterm-1" class="indexterm"></span><code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code> ist das Gegenstück
+    zu den Stylesheets für den Druck: Aus denselben Dokumenten wird ein
+    Verzeichnis von HTML-Seiten, mit einer einzigen Stilvorlage, einer
+    Seite mit dem Stichwortverzeichnis, die aus den Stichwörtern erzeugt
+    wird, und einem Suchfeld auf jeder Seite, das in diesem
+    Stichwortverzeichnis sucht. Auch dieses Stylesheet ist DSSSL, ausgeführt von
+    derselben Satzmaschine mit einer anderen Ausgabe, und es liest
+    dieselben Dateien für alles, was auf Papier und auf einem Bildschirm
+    gleich lauten muss.</p>
+<p class="para">Was die Seiten sind und wie jeder Parameter sie ändert, steht im
+    README der Stylesheets unter „HTML“ und, für Benutzer, in
+    <a class="xref" href="html.html">Kapitel 17, „Dasselbe Buch in HTML“ im Buch <cite>Benutzerhandbuch</cite></a>. Dieses Kapitel handelt davon, wie die Dateien
+    gebaut sind: was Druck und HTML gemeinsam haben und auf welche Weise,
+    wie Seiten zu ihren Namen und Adressen kommen, wie eine Stilvorlage
+    und ein Skript in einem Stylesheet mitreisen, die Datei der Suche,
+    die Farben eines Listings. Was <a class="xref" href="dev-print.html">Kapitel 21</a> über SGML,
+    über Namen und über die Sprache der Satzmaschine sagt, gilt hier
+    unverändert und wird nicht wiederholt.</p>
+<section id="dev-html-how" class="section">
+<h2 class="title"><span class="label">22.1. </span>Wie ein Stylesheet HTML schreibt</h2>
+<p class="para"><span id="dev-html-how-indexterm-1" class="indexterm"></span><span id="dev-html-how-indexterm-2" class="indexterm"></span>Die SGML-Transformation der Satzmaschine hat anstelle von
+      Absätzen und Seiten eine Handvoll Flow-Objekte, und
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code> deklariert sie vor
+      allem anderen: <code class="literal">element</code> und
+      <code class="literal">empty-<wbr>element</code> schreiben ein Tag mit seinen
+      Attributen, <code class="literal">document<span class="nb">-t</span>ype</code> die erste Zeile einer
+      Seite, <code class="literal">formatting-<wbr>instruction</code> Text, wie er
+      gegeben ist, unmaskiert, und <code class="literal">entity</code> eine eigene
+      Datei: Was darin erzeugt wird, geht in die Datei, die sein
+      <code class="code">system<span class="nb">-i</span>d:</code> nennt. Zwei weitere stammen von dazzle:
+      <code class="literal">directory</code>, in dem jede Datei unter einem Pfad
+      geschrieben wird, und <code class="literal">file<span class="nb">-c</span>opy</code>, das eine Datei
+      des Rechners neben das Geschriebene legt.</p>
+<p class="para">Die Regeln verwenden sie nicht direkt.
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>lib.dsl</code> hat die kleinen
+      Prozeduren, mit denen alles geschrieben wird:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">h</code>, <code class="function">hb</code>,
+          <code class="function">void</code></dt>
+<dd class="listitem"><p class="para">Ein HTML-Element aus seinem Namen, einer Liste von
+            Attributen und seinem Inhalt. Ein Attribut, dessen Wert
+            <code class="literal">#f</code> ist, wird weggelassen
+            (<code class="function">said<span class="nb">-a</span>ttributes</code>); eine Regel führt also
+            jedes Attribut auf, das sie nennen könnte.
+            <code class="function">hb</code> beendet hinter dem Element die Zeile
+            der Datei: Die Prozedur ist für das da, was zwischen Blöcken
+            steht, nie für etwas in einer Textzeile, wo ein Zeilenende
+            ein Leerzeichen wäre.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">el</code>, <code class="function">elb</code> und
+          ihre Verwandten</dt>
+<dd class="listitem"><p class="para">Das HTML-Element für den aktuellen Knoten, mit dem, was
+            der Knoten jedem Element mitgibt, das aus ihm erzeugt wird
+            (<code class="function">own<span class="nb">-a</span>ttributes</code>): sein Name in den
+            Seiten als <code class="tag">id</code>, der Name des
+            DocBook-Elements und seine Rolle als
+            <code class="tag">class</code>, seine Sprache und seine
+            Schreibrichtung.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> personblurb
+  (<span class="k">if</span> (set-in-line? (parent (current-node)))
+      (el <span class="s">"span"</span> (literal (text-of (current-node))))
+      (elb <span class="s">"div"</span> (process-children))))</code></pre>
+<p class="para">Eine Seite ist ein einziges <code class="literal">entity</code>
+      (<code class="function">html<span class="nb">-p</span>age</code> in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>). Die Regel eines
+      Elements, das eine eigene Seite hat, schreibt diese Datei dort, wo
+      das Element angetroffen wird, über <code class="function">in<span class="nb">-p</span>age</code>,
+      und hinterlässt nichts in der Seite um es herum; das
+      Dokumentelement bekommt seine Seite von der Regel
+      <code class="literal">root</code>.</p>
+</section>
+<section id="dev-html-shared" class="section">
+<h2 class="title"><span class="label">22.2. </span>Was Druck und HTML gemeinsam haben</h2>
+<p class="para"><span id="dev-html-shared-indexterm-1" class="indexterm"></span>Die beiden Spezifikationen, <code class="literal">dazy</code> für Seiten
+      und <code class="literal">html</code> für HTML, lesen elf Dateien gemeinsam,
+      als Entitäten beider Dokumente: die Parameter, die Bibliothek, die
+      aus dem Dokumenttyp erzeugten Namen, die drei Dateien mit Wörtern,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>labels.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>numbers.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>structure.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>references.dsl</code> und
+      <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>. Ein Kapitel hat auf
+      Papier und auf einem Bildschirm dieselbe Nummer, weil eine einzige
+      Prozedur es zählt; ein Verweis hat denselben Wortlaut, ein
+      Stichwortverzeichnis dieselbe Ordnung.</p>
+<p class="para">Wo sich Druck und HTML mitten in etwas Gemeinsamem
+      unterscheiden, ruft die gemeinsame Datei eine Prozedur auf, die
+      beide je für sich definieren. Es sind wenige:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Prozedur</th>
+<th class="entry" scope="col">für den Druck</th>
+<th class="entry" scope="col">für HTML</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">reference<span class="nb">-p</span>age</code></td>
+<td class="entry">die Zahl der Seite, auf der ein Element beginnt,
+              hinter dem Wort dafür</td>
+<td class="entry">nichts: Ein Verweis nennt keine Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">reference-<wbr>posture</code></td>
+<td class="entry">eine Sequenz, kursiv oder wie der Text um sie
+              herum</td>
+<td class="entry">ein <code class="tag">cite</code> um einen Titel oder der Inhalt,
+              wie er ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">links-<wbr>noted?</code>,
+              <code class="function">noted<span class="nb">-l</span>ink?</code></td>
+<td class="entry">ob die Adresse eines Links in einer Fußnote steht,
+              die dann unter den Fußnoten mitgezählt wird</td>
+<td class="entry">nie: Der Link führt dorthin</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">showable?</code></td>
+<td class="entry">ob die Satzmaschine die Datei eines Bildes setzen
+              kann</td>
+<td class="entry">ob ein Browser sie zeigt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Dateien, die nur HTML hat, heißen
+      <code class="filename made">html<span class="nb">-*</span>.dsl</code>, mit
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code> für seine
+      Parameter; das README führt sie nach Themen auf.</p>
+</section>
+<section id="dev-html-pages" class="section">
+<h2 class="title"><span class="label">22.3. </span>Seiten, Namen und Adressen</h2>
+<p class="para"><span id="dev-html-pages-indexterm-1" class="indexterm"></span><span id="dev-html-pages-indexterm-2" class="indexterm"></span><span id="dev-html-pages-indexterm-3" class="indexterm"></span><span id="dev-html-pages-indexterm-4" class="indexterm"></span>Vier Fragen werden einem Knoten immer wieder gestellt, und für
+      jede gibt es eine Prozedur in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>lib.dsl</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Hat er eine eigene Seite?</dt>
+<dd class="listitem"><p class="para"><code class="function">page?</code>: Das Dokumentelement hat
+            eine; dann das, was <code class="code">%html<span class="nb">-p</span>age-<wbr>elements%</code> nennt,
+            in einer Reihe, einem Buch, einem Teil oder einer Referenz,
+            die eine hat; dann Abschnitte bis hinunter zu
+            <code class="code">%html<span class="nb">-s</span>ection-<wbr>page-<wbr>depth%</code>.
+            <code class="function">page<span class="nb">-o</span>f<span class="nb">-n</span>ode</code> ist das Element, auf
+            dessen Seite ein Knoten steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wie heißt er in den Seiten?</dt>
+<dd class="listitem"><p class="para"><code class="function">name<span class="nb">-o</span>f</code>: seine
+            <code class="tag">xml:id</code>; sonst ein Name, der aus
+            der Stelle des Knotens unter dem nächsten Element mit einer
+            ID erzeugt wird (<code class="function">made<span class="nb">-n</span>ame</code>:
+            <code class="literal">tides-<wbr>section<span class="nb">-2</span></code>); für ein Stichwort und
+            eine Fußnote ein kürzerer, durch dieses Element hindurch
+            gezählt (<code class="function">counted<span class="nb">-n</span>ame</code>:
+            <code class="literal">tides-<wbr>indexterm<span class="nb">-4</span></code>). Ein erzeugter Name,
+            der zufällig eine ID des Dokuments ist, bekommt einen
+            Bindestrich dahinter (<code class="function">free<span class="nb">-n</span>ame</code>).
+            <code class="function">id<span class="nb">-o</span>f</code> liefert den Namen nur dann als
+            <code class="tag">id</code> des HTML-Elements, wenn das
+            Dokument eine ID vergeben hat oder das Element eines ist, zu
+            dem etwas führt (welche das sind, steht als Liste in
+            <code class="code">%html<span class="nb">-n</span>amed%</code>): Nicht jeder Absatz braucht
+            eine.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">In welcher Datei und in welchem Verzeichnis?</dt>
+<dd class="listitem"><p class="para"><code class="function">page<span class="nb">-f</span>ile</code> ist der Name der Datei
+            einer Seite, mit dem Zusatz und der Endung, die die Parameter
+            angeben; <code class="function">dir<span class="nb">-o</span>f</code> das Verzeichnis unter
+            dem der Seiten: der Name des Buchs in einer Reihe, deren
+            Bücher eigene Verzeichnisse haben, und überall sonst die
+            leere Zeichenkette.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was führt von hier zu ihm?</dt>
+<dd class="listitem"><p class="para"><code class="function">address<span class="nb">-o</span>f</code> mit dem Ziel und dem
+            Knoten, an dem der Link steht: der Weg zwischen den beiden
+            Verzeichnissen (<code class="function">way</code>), die Datei und
+            hinter einem Nummernzeichen der Name, es sei denn, das Ziel
+            ist das Element der Seite selbst. Das Ziel wird zuerst auf
+            etwas verlegt, das wirklich auf einer Seite steht:
+            <code class="function">shown<span class="nb">-n</span>ode</code> geht von einem Element, das
+            dort nichts ist (ein <code class="tag">colspec</code>, ein Stichwort in
+            einem <code class="tag">info</code>), nach oben, und
+            <code class="function">named<span class="nb">-n</span>ode</code> nach oben bis zum nächsten
+            Element, das eine <code class="tag">id</code>
+            trägt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Datei, die alle Seiten gemeinsam haben – die Stilvorlage,
+      die Skripte, ein Bild –, wird von einer Seite aus über
+      <code class="function">shared-<wbr>address</code> adressiert: Die Prozedur stellt
+      den Weg aus dem Verzeichnis eines Buchs nach oben davor und lässt
+      eine Adresse mit einem Schema, wie sie ist.</p>
+<p class="para">Die Regel <code class="literal">root</code>
+      (<code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>) legt all das
+      in das Verzeichnis, das <code class="code">%html<span class="nb">-d</span>ir%</code> nennt
+      (<code class="function">in<span class="nb">-d</span>irectory</code>): die erste Seite mit jeder
+      Seite unter ihr, die erzeugte Seite mit dem Stichwortverzeichnis,
+      wenn eine verlangt ist, die Stilvorlage, das Skript der Suche und
+      die Datei, die es durchsucht, und die Kopien der Bilder
+      (<code class="function">media-<wbr>copies</code>).</p>
+</section>
+<section id="dev-html-entities" class="section">
+<h2 class="title"><span class="label">22.4. </span>Eine Stilvorlage und ein Skript in einem Stylesheet</h2>
+<p class="para"><span id="dev-html-entities-indexterm-1" class="indexterm"></span><span id="dev-html-entities-indexterm-2" class="indexterm"></span>Die Seiten brauchen zwei Dateien, die kein HTML sind:
+      <code class="filename">docbook/<wbr>dsssl/<wbr>dazy.css</code> und
+      <code class="filename">docbook/<wbr>dsssl/<wbr>dazy-<wbr>search.js</code>. Ein Stylesheet
+      kann keine Datei lesen. Also werden beide als SGML-Entitäten in
+      das Stylesheet hereingeholt, jede in einer Scheme-Zeichenkette,
+      und von einer <code class="literal">formatting-<wbr>instruction</code> in einem
+      <code class="literal">entity</code> der Wurzelregel wieder
+      hinausgeschrieben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-css-text% <span class="s">"&#38;dazy.css;"</span>)
+(<span class="k">define</span> %html-script-text% <span class="s">"&#38;dazy-search.js;"</span>)</code></pre>
+<p class="para">Der Parser ersetzt die Referenz durch den Text der Datei, bevor
+      die Satzmaschine den Ausdruck liest. Damit das eine Zeichenkette
+      ergibt, darf der Text nichts enthalten, was der Parser als Markup
+      liest, und nichts, was die Sprache als Ende einer Zeichenkette
+      liest. Jede Datei beginnt deshalb mit einem Kommentar ihrer eigenen
+      Sprache, der einen markierten Abschnitt mit Zeichendaten öffnet,
+      und endet mit einem, der ihn schließt:</p>
+<pre class="programlisting">
+<code class="language-css"><span class="c">/* &#60;![CDATA[ */</span>
+... the style sheet ...
+<span class="c">/* ]]&#62; */</span></code></pre>
+<p class="para">Innerhalb des Abschnitts liest der Parser Zeichen und sonst
+      nichts; ein Kleiner-als-Zeichen in einem Selektor oder in einem
+      Vergleich ist also ungefährlich. Die beiden Kommentare werden mit
+      dem Rest in die Dateien der Seiten geschrieben und bedeuten dort
+      nichts. Was die Dateien trotzdem nicht enthalten dürfen, steht in
+      <a class="xref" href="dev-html.html#dev-html-entities-hold">Abschnitt 22.8.1</a>. Im Repository sind sie
+      echte Dateien ihrer Art, die ein Editor einfärbt und ein Linter
+      liest, und sie sind Dateien der Ausstattung
+      (<a class="xref" href="dev-outfit.html#dev-outfit-list">Abschnitt 23.1</a>).</p>
+</section>
+<section id="dev-html-search" class="section">
+<h2 class="title"><span class="label">22.5. </span>Die Datei der Suche</h2>
+<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>Das Suchfeld durchsucht eine Datei, die die Stylesheets neben
+      die Seiten schreiben (<code class="code">%html<span class="nb">-s</span>earch<span class="nb">-d</span>ata%</code>,
+      <code class="filename made">dazy<span class="nb">-i</span>ndex.js</code>). Geschrieben wird
+      sie von <code class="function">search<span class="nb">-d</span>ata</code> in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>index.dsl</code>, als Text, Stück
+      für Stück, mit <code class="function">script-<wbr>string</code> für jede
+      Zeichenkette, die aus dem Dokument kommt. Sie ist ein Skript, das
+      eine einzige Variable belegt, <code class="literal">window<wbr>.dazyIndex</code>,
+      ein Objekt mit:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">words</code></dt>
+<dd class="listitem"><p class="para">den Wörtern, die das Suchfeld ausgibt, in der Sprache
+            des Dokuments, aus den eigenen Texten der
+            Stylesheets;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">letters</code>, <code class="literal">signs</code>,
+          <code class="literal">byLetters</code></dt>
+<dd class="listitem"><p class="para">dem Alphabet und den Sonderzeichen aus
+            <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code> und dem
+            Parameter, der nach Buchstaben einordnet, damit das Skript
+            das Getippte so vergleicht, wie das Stichwortverzeichnis
+            eingeordnet ist, ohne eine eigene Tabelle zu
+            brauchen;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">index</code>, <code class="literal">books</code></dt>
+<dd class="listitem"><p class="para">der Adresse der Seite mit dem Stichwortverzeichnis samt
+            dem Anfang der Namen ihrer Einträge, und den Titeln der
+            Bücher einer Reihe;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">kinds</code></dt>
+<dd class="listitem"><p class="para">dem, was einen Text auszeichnen kann, jeweils als
+            HTML-Element mit seiner Klasse
+            (<code class="literal">code.filename</code>);</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">entries</code></dt>
+<dd class="listitem"><p class="para">jedem Eintrag des Stichwortverzeichnisses: seinem Text,
+            seinen Stellen, dem, worauf er verweist, den Einträgen unter
+            ihm und den Stellen, an denen sein Text ausgezeichnet
+            ist;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">titles</code></dt>
+<dd class="listitem"><p class="para">jedem Kapitel und Abschnitt: seiner Beschriftung, seinem
+            Titel, seiner Adresse, seinem Buch.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Skript, <code class="filename">docbook/<wbr>dsssl/<wbr>dazy-<wbr>search.js</code>,
+      hat zwei Klassen, <code class="classname">Folding</code> (ein Text, wie er
+      verglichen wird) und <code class="classname">Index</code> (die gelesene
+      Datei, was zu einem Text gefunden wird, die Stücke eines Eintrags
+      für die Anzeige), und dahinter den Teil, der aus dem Link, den eine
+      Seite ohne Skripte hat, das Suchfeld macht. Wo es kein
+      <code class="literal">document</code> gibt, erzeugt es kein Feld und belegt
+      <code class="literal">dazySearch</code> mit den beiden Klassen: So führt der
+      Test es unter node aus.</p>
+</section>
+<section id="dev-html-code" class="section">
+<h2 class="title"><span class="label">22.6. </span>Die Farben eines Listings</h2>
+<p class="para"><span id="dev-html-code-indexterm-1" class="indexterm"></span>Ein <code class="tag">programlisting</code>, das seine
+      <code class="tag">language</code> nennt, wird von einem
+      kleinen, in DSSSL geschriebenen Leser gelesen,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>code.dsl</code>; er schneidet den
+      Text in Stücke und schreibt jede Art in ein <code class="tag">span</code> mit
+      einer Klasse aus einem Buchstaben: <code class="literal">c</code> ein
+      Kommentar, <code class="literal">s</code> eine Zeichenkette,
+      <code class="literal">k</code> ein Schlüsselwort, <code class="literal">n</code> eine
+      Zahl oder eine Konstante, und für Markup <code class="literal">t</code>,
+      <code class="literal">a</code>, <code class="literal">e</code> und
+      <code class="literal">d</code>. Die Stilvorlage gibt jeder Klasse eine Farbe,
+      hell und dunkel.</p>
+<p class="para">Beim Markup ist <code class="literal">t</code> der Name eines Tags,
+      <code class="literal">a</code> der Name eines Attributs,
+      <code class="literal">e</code> eine Referenz und <code class="literal">d</code> das,
+      was eine Deklaration oder eine Verarbeitungsanweisung öffnet.
+      Hinter dieser Öffnung ist der Leser im Inneren der Deklaration oder
+      der Verarbeitungsanweisung und liest entsprechend. Eine
+      Verarbeitungsanweisung wird wie ein Tag gelesen: Ihre
+      Pseudoattribute sind Attribute, deren Werte Zeichenketten, eine
+      Zahl ist eine Zahl. Eine Deklaration wird nur auf dreierlei hin
+      gelesen: ihre Zeichenketten, die Wörter hinter einem
+      Nummernzeichen (als Schlüsselwörter) und die Referenzen auf
+      Parameterentitäten; was zwischen zwei Paaren von Bindestrichen
+      steht, gilt als Kommentar, und die Namen in der Deklaration bleiben
+      ungefärbt. Eine Dokumenttypdeklaration wird bis dorthin so gelesen,
+      wo ihre eigenen Deklarationen beginnen. Deshalb sind ein Listing mit
+      Hinweisen und ein Listing einer DTD nicht einfarbig;
+      <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code> prüft ein
+      Listing jeder Art Stück für Stück.</p>
+<p class="para">Der Leser kennt keine Grammatik. Eine Sprache ist eine Zeile
+      der Tabelle <code class="code">%html<span class="nb">-c</span>ode-<wbr>languages%</code>: ihre Namen, was
+      einen Kommentar beginnt, der mit seiner Zeile endet, Paare, die
+      einen Kommentar öffnen und schließen, die Zeichen, die eine
+      Zeichenkette einschließen, die Zeichen, die neben Buchstaben und
+      Ziffern zu einem Wort gehören, ihre Schlüsselwörter, ihre
+      Konstanten und die Art, wie sie gelesen wird:
+      <code class="literal">words</code>, <code class="literal">lisp</code>,
+      <code class="literal">markup</code> oder <code class="literal">shell</code>. Eine neue
+      Sprache ist eine Zeile in dieser Tabelle. Ein Listing in einer
+      Sprache ohne Zeile ist sein Text, mit der Sprache als Klasse seines
+      <code class="tag">code</code>.</p>
+<p class="para">Farben hat nur HTML. Auf der gedruckten Seite ist der Text
+      eines Listings der Text des Dokuments selbst und wird an Ort und
+      Stelle bearbeitet; ein Stylesheet, das ihn in farbige Stücke
+      schnitte, schriebe ihn als eigenen Text neu, und die Schreibmarke
+      hätte keine Stelle in ihm
+      (<a class="xref" href="dev-print.html#dev-print-own-paragraph">Abschnitt 21.6.1</a>).</p>
+</section>
+<section id="dev-html-rules" class="section">
+<h2 class="title"><span class="label">22.7. </span>Was gelten muss: Seiten und Adressen</h2>
+<section id="dev-html-option" class="section">
+<h3 class="title"><span class="label">22.7.1. </span>Von der Satzmaschine wird <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> verlangt</h3>
+<p class="para"><span id="dev-html-option-indexterm-1" class="indexterm"></span><span id="dev-html-option-indexterm-2" class="indexterm"></span>Die älteren Ausgabeoptionen der Transformation,
+        <code class="option"><span class="nb">-t s</span>gml</code> und <code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code>,
+        schreiben ein Zeilenende, das unmittelbar hinter einem Start-Tag
+        steht, als Zeichenreferenz auf einen Wagenrücklauf: Ein
+        SGML-Parser würde ein solches Zeilenende verwerfen, also schützt
+        die Option es. HTML behält es, und eine Seite hatte einen
+        Wagenrücklauf am Anfang jedes Absatzes, der im Dokument auf
+        einer eigenen Zeile beginnt, und am Anfang jedes Listings.
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> schreibt das Zeilenende als
+        Zeilenende und unterscheidet sich sonst in nichts. Eine
+        Satzmaschine ohne die Option hält sie für
+        <code class="option"><span class="nb">-t s</span>gml</code> und meldet nichts.</p>
+<p class="para">Zwei kleinere Tatsachen derselben Art. Ein Zeilenende, das in
+        einem Zeichenkettenliteral als Zeilenende geschrieben ist, ist
+        auch in der Seite eines; das nutzt
+        <code class="function">line<span class="nb">-e</span>nd</code>. Eine Zeichenkette, die aus dem
+        Zeichen über seine Nummer gebildet wird,
+        <code class="code">(string #\U<span class="nb">-0</span>00A)</code>, wird vom Backend
+        verworfen.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, das
+        zuerst die Satzmaschine fragt: Es setzt einen Absatz, dessen
+        Inhalt mit einem Zeilenende beginnt, und sieht nach, ob der
+        Absatz in der Seite ohne Zeichenreferenz steht. Mit einer
+        Satzmaschine, die daran scheitert, wird der ganze Teil für HTML
+        namentlich übersprungen.</p>
+</section>
+<section id="dev-html-shared-once" class="section">
+<h3 class="title"><span class="label">22.7.2. </span>Was Druck und HTML gleich sagen, steht einmal da, in einer Datei, die beide lesen</h3>
+<p class="para">Etwas Neues, das zählt, beschriftet, einordnet oder einen
+        Verweis formuliert, kommt in eine der gemeinsamen Dateien, und wo
+        sich Druck und HTML mittendrin unterscheiden müssen, ruft die
+        gemeinsame Datei eine Prozedur auf, die beide je für sich
+        definieren (<a class="xref" href="dev-html.html#dev-html-shared">Abschnitt 22.2</a>). Der andere Weg,
+        je eine Kopie der Prozedur für Druck und HTML, ist an dem Tag
+        richtig, an dem sie geschrieben wird, und nach der ersten
+        Änderung an einer der Kopien falsch: Im gedruckten Buch steht
+        „Abbildung 3.2“ und in seinem HTML „Abbildung 3-2“.</p>
+<p class="para">Zweierlei folgt daraus, wie ein Stylesheet zusammengesetzt
+        ist. Eine Spezifikation kann einen Namen nicht zweimal
+        definieren; was gemeinsam ist, ist deshalb eine Entität beider
+        Dokumente und nie eine dritte Spezifikation, die beide verwenden.
+        Und eine Definition, die aus einer Datei des Drucks in eine
+        gemeinsame Datei verschoben wird, darf an keinem PDF ein Byte
+        ändern: Das ist der Nachweis, dass das Verschieben nur ein
+        Verschieben war. Legen Sie einmal eine Kopie eines Buchs an,
+        setzen Sie es daraus vor und nach der Änderung, und vergleichen
+        Sie die Dateien.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        in seinem Teil <code class="literal">core</code>: Er fragt die Seiten nach
+        Nummern, Beschriftungen und Verweisen, „as the printed pages say
+        them“ (wie die gedruckten Seiten sie angeben), und prüft die
+        Seite mit dem Stichwortverzeichnis an der Ordnung, an der
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> das gedruckte
+        Stichwortverzeichnis prüft.</p>
+</section>
+<section id="dev-html-beside" class="section">
+<h3 class="title"><span class="label">22.7.3. </span>Die Satzmaschine wird neben dem Dokument gestartet und bekommt das Verzeichnis genannt</h3>
+<p class="para">Die Seiten kommen nach <code class="code">%html<span class="nb">-d</span>ir%</code>, das das
+        Stylesheet anlegt; die Satzmaschine wird dort gestartet, wo das
+        Dokument liegt. Nur so ist der Weg von einer Seite zu einem Bild
+        bekannt (<code class="function">media<span class="nb">-b</span>ase</code>: ein Schritt nach oben
+        für jeden Teil des Verzeichnispfads), und nur so findet die
+        Satzmaschine, die eine zu kopierende Datei von dort aus liest,
+        wo sie gestartet wurde, die Bilder unter den Pfaden, mit denen
+        das Dokument sie nennt. Das Rezept, das einfacher aussieht – ein
+        Verzeichnis anlegen, hineinwechseln, das Dokument von dort aus
+        nennen –, führte zu Seiten, deren Bilder ein Verzeichnis zu hoch
+        adressiert waren, und es stand an drei Stellen der
+        Dokumentation, bevor das bemerkt wurde. Jeder Test und jedes
+        Beispiel startet die Satzmaschine neben dem Dokument.</p>
+<p class="para"><code class="literal">directory</code> legt eine einzige Ebene an. Ein
+        Pfad aus mehreren ist ein <code class="code">make directory</code> im anderen
+        (<code class="function">in<span class="nb">-d</span>irectory</code>); bekommt die Satzmaschine ihn
+        als einen einzigen Pfad, meldet sie <samp class="computeroutput">cannot open
+        output file</samp> (die Ausgabedatei lässt sich nicht
+        öffnen). Ein Pfad, der mit einem Schrägstrich beginnt, gilt von
+        der Wurzel des Dateisystems aus, und seine Seiten können den Weg
+        zurück zum Dokument nicht kennen: Sie brauchen
+        <code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code>.</p>
+</section>
+<section id="dev-html-id-once" class="section">
+<h3 class="title"><span class="label">22.7.4. </span>Eine <code class="tag">id</code> steht nur einmal auf einer Seite</h3>
+<p class="para"><span id="dev-html-id-once-indexterm-1" class="indexterm"></span>Ein Titel steht auf seiner Seite und noch einmal im
+        Inhaltsverzeichnis, in der Zeile der Seiten über dem Text, in
+        einem Verweis, im Stichwortverzeichnis. Schriebe jedes Vorkommen
+        die Elemente im Titel so, wie der Text sie schreibt, dann stünde
+        die <code class="tag">id</code> eines Elements mit einer ID
+        zweimal auf einer Seite, und ein Link zu ihm führte ins
+        Inhaltsverzeichnis. Ein Text, der noch einmal gezeigt wird, geht
+        durch den Modus <code class="literal">again</code>, wie im Druck
+        (<a class="xref" href="dev-print.html#dev-print-again">Abschnitt 21.2.2</a>); in HTML schreiben die Regeln
+        dieses Modus ein Element in der Zeile <em class="emphasis">ohne seinen
+        Namen</em>, allein mit seiner Klasse
+        (<code class="function">again</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>inlines.dsl</code>). Eine neue
+        Regel, die einen Titel noch einmal zeigt, verwendet
+        <code class="function">title-<wbr>again</code> oder
+        <code class="code">(with<span class="nb">-m</span>ode again …)</code>.</p>
+<p class="para">Und ein Link muss zu einer <code class="tag">id</code>
+        führen, die es gibt. Ein neues Element, das ein Link nennen darf
+        und das kein HTML-Element erzeugt oder eines ohne
+        <code class="tag">id</code>, wird in
+        <code class="code">%html<span class="nb">-u</span>nshown%</code> aufgenommen (auf einer Seite ist es
+        nichts: Der Link geht zum nächsten Element darüber) oder in
+        <code class="code">%html<span class="nb">-n</span>amed%</code> (es nennt seinen Namen); sonst führt
+        der Link zu einer Stelle, die keine Seite hat.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        für jede Seite jedes Dokuments, das es liest: jede
+        <code class="tag">id</code> einmal auf ihrer Seite, jeder
+        Link zu einer Datei und einer <code class="tag">id</code>,
+        die es gibt. Als die Tests für dieses Kapitel liefen, waren das
+        2260 Links in den 412 erzeugten Dokumenten.</p>
+</section>
+<section id="dev-html-names-stay" class="section">
+<h3 class="title"><span class="label">22.7.5. </span>Wie ein Name erzeugt wird, ist die Adresse jedes veröffentlichten Buchs</h3>
+<p class="para">Der Name einer Seite ist ihre Datei, und der Name einer
+        Stelle ist das, was in jedem Link zu ihr hinter dem
+        Nummernzeichen steht: in der Datei der Suche, in einem
+        Lesezeichen, in einer Seite von jemand anderem. Die Regel, nach
+        der Namen erzeugt werden, darf sich deshalb nicht ändern. Sie
+        wurde so gewählt, dass ein Name bleibt, was er ist, während sich
+        der Text anderswo ändert: Ein erzeugter Name zählt nur innerhalb des
+        nächsten Elements mit einer ID; ihn verschiebt also nur, was
+        innerhalb dieses Elements vor der Stelle hinzukommt oder
+        wegfällt. Ein gezählter Name wird nur vergeben, wenn kein
+        Element dazwischenliegt, das so heißt wie dieser Vorfahr, denn
+        die Satzmaschine zählt vom nächsten Element eines Namens an, und
+        die Nummer wäre die eines anderen.</p>
+<p class="para">Eine Änderung an <code class="function">made<span class="nb">-n</span>ame</code>,
+        <code class="function">counted<span class="nb">-n</span>ame</code>, <code class="function">page<span class="nb">-n</span>ame</code>
+        oder <code class="function">file<span class="nb">-o</span>f</code> ändert Adressen von Büchern,
+        die veröffentlicht sind. Wenn sie sein muss, kommt sie als
+        Parameter, der von Haus aus ausgeschaltet ist. Das sichert der
+        Teil <code class="literal">core</code> von
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>, der die
+        Seiten eines Buchs unter ihrem Namen verlangt.</p>
+</section>
+<section id="dev-html-address-from" class="section">
+<h3 class="title"><span class="label">22.7.6. </span>Jede Adresse wird von einer Seite aus angegeben</h3>
+<p class="para">Da die Bücher einer Reihe eigene Verzeichnisse haben, ist
+        keine Adresse richtig, ohne dass man weiß, von wo aus sie
+        angegeben wird. Ein Link zu einem Element geht über
+        <code class="function">address<span class="nb">-o</span>f</code> mit dem Knoten, an dem er steht;
+        der Name einer Datei, die alle Seiten gemeinsam haben, geht über
+        <code class="function">shared-<wbr>address</code>. Eine Regel, die
+        <code class="literal">dazy.css</code> oder den Namen einer Seite als bloße
+        Zeichenkette schreibt, ist für ein Buch richtig und für jede
+        Seite eines Buchs in einer Reihe falsch. Zwei Dinge sind von
+        Hand geschrieben, weil es für sie keinen Knoten gibt: Die Seite
+        mit dem Stichwortverzeichnis, die für ein Dokument ohne
+        <code class="tag">index</code> erzeugt wird, hat kein Element; die Links zu ihr
+        werden deshalb in <code class="function">index-<wbr>address</code> gebaut und
+        das „next“ (weiter) der letzten Seite in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>.</p>
+<p class="para">Eine Warnung zu den Kosten: <code class="function">books<span class="nb">-o</span>f</code>
+        geht nur durch die Kinder von Reihen. Für jede Seite durch alle
+        Nachkommen des Dokuments zu gehen, verdoppelte die Zeit, die eine
+        Reihe brauchte.</p>
+</section>
+<section id="dev-html-content-model" class="section">
+<h3 class="title"><span class="label">22.7.7. </span>Das Inhaltsmodell von HTML ist das des Prüfskripts</h3>
+<p class="para"><span id="dev-html-content-model-indexterm-1" class="indexterm"></span>Ein Browser repariert stillschweigend, was er liest, und die
+        Seite, die er zeigt, ist dann nicht die Seite, die geschrieben
+        wurde: Ein <code class="tag">p</code> endet am ersten Block in ihm, ein
+        <code class="tag">dd</code> am nächsten <code class="tag">dd</code>. Die Stylesheets müssen
+        schreiben, was keine Reparatur braucht, und darüber urteilt
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>: Das
+        Skript liest jede Seite mit dem Parser von python und prüft sie
+        am Inhaltsmodell, soweit die Stylesheets es verwenden. Die
+        Regeln, die sich daraus ergeben haben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was einen Block enthalten darf, ist ein <code class="tag">div</code>,
+            kein <code class="tag">p</code>; <code class="function">text<span class="nb">-o</span>nly?</code>
+            entscheidet für ein Element, das beides enthalten
+            darf.</p>
+</li>
+<li class="listitem"><p class="para">Ein Teil einer Tabelle enthält nur Teile einer Tabelle.
+            Eine DocBook-Tabelle, die ein <code class="tag">mediaobject</code> und
+            kein <code class="tag">tgroup</code> enthält, ist keine HTML-Tabelle
+            (<code class="function">table-<wbr>in<span class="nb">-h</span>tml?</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine neue Regel lässt man über das Dokument laufen, das für
+        jedes Element erzeugt wird, bevor man sich auf sie verlässt;
+        dieser Lauf fand sechs solche Fehler, als das Prüfskript
+        geschrieben wurde. Eine praktische Falle: Das Skript darf nicht
+        nach einem Modul der Bibliothek von python heißen. Eine Datei
+        <code class="filename made">html.py</code> neben ihm verdeckt das
+        Modul, mit dem das Skript selbst Seiten liest.</p>
+</section>
+<section id="dev-html-classes" class="section">
+<h3 class="title"><span class="label">22.7.8. </span>Keine Klasse um den Text herum ist eine Klasse in ihm</h3>
+<p class="para">Ein Element des Dokuments bekommt den Namen seines
+        DocBook-Elements als Klasse. Was um den Text einer Seite herum
+        steht – der Weg zu den Seiten um sie herum, die Zeile der Seiten,
+        in denen sie steht, der Fuß –, hat ebenfalls Klassen, und keine
+        davon darf je der Name eines DocBook-Elements sein: Die
+        Navigation war einmal <code class="literal">nav.steps</code>, und
+        <code class="literal">steps</code> heißt die Liste der Schritte einer
+        Schrittfolge, sodass eine einzige Regel der Stilvorlage beide
+        gestaltete. Jetzt heißt sie <code class="literal">nav.page-<wbr>steps</code>. Das
+        Prüfskript sichert das für jedes Dokument
+        (<code class="function">classes_of</code>): Keine der Klassen um den Text
+        herum ist unter denen in ihm, ausgenommen das, was ein Titel
+        mitbringt, der in der Zeile der Seiten gezeigt wird.</p>
+</section>
+<section id="dev-html-copies" class="section">
+<h3 class="title"><span class="label">22.7.9. </span>Die Satzmaschine kopiert die Bilder, und sie wird zuerst gefragt</h3>
+<p class="para">Die Bilder, die ein Dokument zeigt, legt das Flow-Objekt
+        <code class="literal">file<span class="nb">-c</span>opy</code> neben die Seiten, jedes unter dem
+        Pfad, mit dem das Dokument es nennt, ohne Schritte nach oben
+        (<code class="function">media-<wbr>place</code>). Eine ältere Satzmaschine hat
+        kein solches Flow-Objekt; das Stylesheet fragt deshalb, auf die
+        Weise, die <a class="xref" href="dev-print.html#dev-print-names-external">Abschnitt 21.4.7</a> beschreibt
+        (<code class="code">%copies-<wbr>media%</code>), und bei der Antwort Nein
+        adressieren die Seiten jedes Bild dort, wo das Dokument es hat.
+        Ein Bild, das es nicht gibt, meldet die Satzmaschine einmal, mit
+        seinem Namen, und die Seiten werden trotzdem geschrieben; der
+        Exit-Status sagt dann, dass etwas misslungen ist. Das Prüfskript
+        stellt der Satzmaschine dieselbe Frage
+        (<b class="command">htmlpages.p<span class="nb">y c</span>opies</b>) und überspringt
+        namentlich, was das Kopieren voraussetzt.</p>
+</section>
+<section id="dev-html-alternates-there" class="section">
+<h3 class="title"><span class="label">22.7.10. </span>Eine Seite führt nur dann zu einer anderen Sprache, wenn diese Sprache die Seite hat</h3>
+<p class="para"><span id="dev-html-alternates-there-indexterm-1" class="indexterm"></span><span id="dev-html-alternates-there-indexterm-2" class="indexterm"></span>Ein Dokument, das es in mehreren Sprachen gibt, hat in jeder
+        dieselben IDs, also hat eine Seite in jeder denselben Namen, und
+        der Sprachwechsel am Kopf einer Seite
+        (<code class="code">nav.languages</code>, geschrieben von
+        <code class="function">language-<wbr>switch</code> aus
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>) führt zur
+        Datei dieses Namens dort, wo nach <code class="code">%html<span class="nb">-a</span>lternates%</code>
+        die andere Sprache liegt. Dass die Seite denselben Namen hätte,
+        heißt nicht, dass es sie gibt: Einer Übersetzung kann ein Kapitel
+        fehlen oder ein ganzes Buch einer Reihe. Der Parameter nennt
+        deshalb für jede Sprache die Seiten, die es dort gibt, und
+        <code class="function">alternates-<wbr>there</code> lässt eine Sprache aus dem
+        Sprachwechsel einer Seite weg, die sie nicht hat. Keine Seite
+        führt zu einer Seite, die es nicht gibt, der Link in ihrem Kopf
+        (<code class="literal">rel="alternate"</code>) so wenig wie der über ihrem
+        Text.</p>
+<p class="para">Die Liste der Seiten wird nicht von Hand geschrieben und
+        entsteht auch nicht dadurch, dass das Dokument auf eine zweite
+        Art gelesen wird: Die Stylesheets geben sie selbst an, in einem
+        Lauf, der nichts schreibt als die Datei jeder Seite, je eine
+        Zeile (<code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>,
+        <code class="function">pages-<wbr>listed</code>). Was eine Seite ist und wie
+        sie heißt, entscheidet eine einzige Regel
+        (<a class="xref" href="dev-html.html#dev-html-names-stay">Abschnitt 22.7.5</a>), und die Liste kommt aus
+        dieser Regel. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> macht einen
+        solchen Lauf für jede andere Sprache, bevor es die Seiten
+        schreibt (<a class="xref" href="dev-books.html#dev-books-languages-switch">Abschnitt 25.10.2</a>).</p>
+<p class="para">Zweierlei folgt daraus für eine Änderung. Die Seite mit dem
+        Stichwortverzeichnis, die für ein Dokument ohne
+        Stichwortverzeichnis erzeugt wird, hat kein Element; ihr
+        Sprachwechsel wird deshalb von Hand angegeben, wie ihre Links
+        (<code class="function">generated-<wbr>index-<wbr>alternates</code>): Was der
+        Sprachwechsel einer Seite bekommt, bekommt die erzeugte Seite
+        dort. Und ohne den Parameter sagt eine Seite nichts von einer
+        anderen Sprache und ist Byte für Byte die Seite, die sie war. Was
+        immer eine Seite für die Sprachen eines Dokuments bekommt, hängt
+        an derselben Frage, nämlich ob der Parameter welche nennt; sonst
+        ändern sich die Seiten jedes veröffentlichten Buchs.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        in seinem Teil <code class="literal">alternates</code>, an einem Buch in
+        zwei Sprachen, bei dem der zweiten ein Kapitel der ersten fehlt:
+        Jede Seite führt zur selben Seite der anderen Sprache, über ihrem
+        Text und in ihrem Kopf; die Seite, die die andere nicht hat, führt
+        nirgendwohin; die Liste, die ein Dokument von seinen Seiten
+        angibt, enthält genau die Seiten, die ein Lauf schreibt; und eine
+        Seite, die ohne den Parameter gesetzt wurde, ist die mit ihm gesetzte
+        Seite ohne die beiden Zeilen des Sprachwechsels.</p>
+</section>
+</section>
+<section id="dev-html-rules-files" class="section">
+<h2 class="title"><span class="label">22.8. </span>Was gelten muss: die Stilvorlage, das Skript und die Suche</h2>
+<section id="dev-html-entities-hold" class="section">
+<h3 class="title"><span class="label">22.8.1. </span>Die Stilvorlage und das Skript enthalten nichts, was eine Zeichenkette oder einen Abschnitt beendet</h3>
+<p class="para"><span id="dev-html-entities-hold-indexterm-1" class="indexterm"></span>Jede der beiden Dateien steht in einer Scheme-Zeichenkette und
+        in einem einzigen markierten Abschnitt. Für den Inhalt beider
+        gilt deshalb viererlei:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">kein Anführungszeichen, das die Zeichenkette beenden
+            würde. Eine Zeichenkette des Skripts steht in Apostrophen,
+            und ein Wert der Stilvorlage ebenso;</p>
+</li>
+<li class="listitem"><p class="para">kein umgekehrter Schrägstrich, der maskieren würde, was
+            auf ihn folgt. Ein Zeichen, das das Skript über seine Nummer
+            braucht, kommt aus den Daten: Die Wörter des Suchfelds sind
+            die Texte der Stylesheets, in die Datei der Suche
+            geschrieben;</p>
+</li>
+<li class="listitem"><p class="para">nichts außerhalb von ASCII, wie in jeder Datei der
+            Stylesheets;</p>
+</li>
+<li class="listitem"><p class="para">kein zweites Ende eines markierten Abschnitts, und nichts
+            vor dem öffnenden oder hinter dem schließenden
+            Kommentar.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was schiefgeht, ist nicht zu übersehen, kommt aber spät: Das
+        Stylesheet lässt sich nicht laden, für kein Dokument, mit einer
+        Meldung über eine Stelle mitten in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code>. Das sichert
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, das die Bytes beider
+        Dateien auf alle vier Punkte hin liest. Der Standard hat eine
+        Prozedur, die eine Entität über ihren Namen liest
+        (<code class="code">read<span class="nb">-e</span>ntity</code>); das sieht nach dem einfacheren Weg
+        aus. Sie löst den Namen aber von dort aus auf, wo die
+        Satzmaschine gestartet wird, nicht von dort, wo das Stylesheet
+        liegt, und eine Kopie der Ausstattung liegt nie dort, wo die
+        Satzmaschine gestartet wird.</p>
+</section>
+<section id="dev-html-search-no-fetch" class="section">
+<h3 class="title"><span class="label">22.8.2. </span>Die Datei der Suche ist ein Skript, das eine einzige Variable belegt</h3>
+<p class="para">Eine Seite, die von einer Platte gelesen wird, durch einen
+        Doppelklick auf eine Datei, darf ein Skript laden und darf nichts
+        holen: Der Browser lehnt eine Anfrage an eine Datei ab. Ein Buch
+        als Verzeichnis von Dateien muss so funktionieren; die Daten der
+        Suche sind deshalb kein JSON, das geholt würde. Sie sind ein
+        Skript, geladen von einem Element <code class="tag">script</code>, das vom
+        Suchfeld hinzugefügt wird, wenn dieses zum ersten Mal benutzt
+        wird, und nicht vorher: Ein Leser, der nie sucht, lädt es nie.</p>
+</section>
+<section id="dev-html-search-one-order" class="section">
+<h3 class="title"><span class="label">22.8.3. </span>Die Einträge der Suche sind die Bäume der Seite mit dem Stichwortverzeichnis, gleich nummeriert</h3>
+<p class="para"><span id="dev-html-search-one-order-indexterm-1" class="indexterm"></span>Die Seite mit dem Stichwortverzeichnis und die Datei der Suche
+        werden beide aus <code class="function">index-<wbr>trees</code> erzeugt, ein
+        Baum für jeden Eintrag mit den Zeilen unter ihm, und ein Eintrag
+        hat in beiden dieselbe Nummer: Die Seite benennt ihre Einträge
+        mit <code class="function">entry<span class="nb">-n</span>ame</code>, dem Namen des
+        Stichwortverzeichnisses und dieser Nummer, und die Datei nennt
+        den Anfang dieser Namen. Was das Suchfeld als „mehr im
+        Stichwortverzeichnis“ zeigt, führt über seine Nummer zu einem
+        Eintrag. Gäbe es zwei Ordnungen oder einen Filter, der nur bei
+        einer der beiden Dateien angewandt wird, führte es zu einem
+        anderen Eintrag.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code>:
+        Jede Stelle, die das Skript als Antwort gibt, führt zu einer
+        <code class="tag">id</code>, die eine Seite hat.</p>
+</section>
+<section id="dev-html-search-kinds" class="section">
+<h3 class="title"><span class="label">22.8.4. </span>Was einen Eintrag auszeichnet, ist eine Strecke und eine Art, und ein Befehl im Stichwortverzeichnis ist eine Art mehr</h3>
+<p class="para"><span id="dev-html-search-kinds-indexterm-1" class="indexterm"></span>Das Skript sucht das Getippte im reinen Text eines Eintrags
+        und zeigt, was es gefunden hat, mit seinen Bezeichnern in der
+        Schreibmaschinenschrift. Die Datei nennt zu jedem Text die
+        Strecken, die ausgezeichnet sind, jede als drei Zahlen: von, bis
+        und eine Art, die eine Stelle in der Liste
+        <code class="literal">kinds</code> ist (<code class="function">marks<span class="nb">-o</span>f</code>,
+        <code class="function">script-<wbr>marks</code>). Die Liste ist
+        <code class="code">%html<span class="nb">-l</span>ine-<wbr>names%</code>, die Tabelle, nach der aus einem
+        Element in der Zeile ein HTML-Element wird; das Suchfeld zeichnet
+        einen Namen also so aus wie die Seite.</p>
+<p class="para">Das beruht auf zwei Einzelheiten. Die Positionen werden in dem
+        Text gezählt, wie <code class="function">text<span class="nb">-o</span>f</code> ihn liefert, mit
+        jeder Leerraumfolge als einem einzigen Leerzeichen: Der Text bis
+        zum Ende eines Elements, zusammengezogen, endet mit dem Text
+        dieses Elements, zusammengezogen, und so findet
+        <code class="function">marks<span class="nb">-o</span>f</code>, wo es steht. Und eine Art steht
+        nicht in der Tabelle: Ein <code class="tag">command</code>, das im Text
+        <code class="tag">b</code> und in einer Zeile des Stichwortverzeichnisses
+        <code class="tag">code</code> ist (<code class="function">line<span class="nb">-n</span>ame<span class="nb">-o</span>f</code>,
+        <code class="function">kind<span class="nb">-o</span>f</code>), hat die Nummer hinter der letzten
+        der Tabelle, und die Datei nennt es als eine Art mehr,
+        <code class="literal">code.command</code>. Das ist die HTML-Form von
+        <a class="xref" href="dev-print.html#dev-print-name-where">Abschnitt 21.8.4</a>; eine weitere Ausnahme
+        dieser Art bekommt ihre Art an derselben Stelle, und das
+        Prüfskript prüft die Nummer an dem Namen, für den sie
+        steht.</p>
+</section>
+<section id="dev-html-plan-thrice" class="section">
+<h3 class="title"><span class="label">22.8.5. </span>Wo eine Zeile in einem Namen enden darf, steht an drei Stellen</h3>
+<p class="para"><span id="dev-html-plan-thrice-indexterm-1" class="indexterm"></span><span id="dev-html-plan-thrice-indexterm-2" class="indexterm"></span>Auf der gedruckten Seite umbricht die Satzmaschine einen langen
+        Namen nach den Merkmalen, die das Stylesheet ihm gibt
+        (<a class="xref" href="dev-print.html#dev-print-name-procedures">Abschnitt 21.8.1</a>). Ein Browser kennt
+        keine solche Regel; die Seite gibt die Stellen deshalb selbst
+        an: ein <code class="tag">wbr</code> an jeder, erzeugt von
+        <code class="function">name<span class="nb">-p</span>lan</code> und
+        <code class="function">name<span class="nb">-s</span>tretch</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>inlines.dsl</code>. Und auch
+        das Suchfeld zeigt Namen, die es als reinen Text bekommt; das
+        Skript hat die Regel also noch einmal
+        (<code class="methodname">Index.plan</code>). Damit steht dieselbe Regel
+        an drei Stellen: in der Satzmaschine, im Stylesheet, im Skript.
+        Eine Änderung an der Bedeutung von
+        <code class="code">%name<span class="nb">-w</span>rap-<wbr>after%</code> oder daran, wie die Mindestzahl von Buchstaben bestimmt wird, wird an
+        allen dreien gemacht.</p>
+<p class="para">Eines muss die Seite tun, was die gedruckte Seite nicht tun
+        muss: Ein Browser beendet eine Zeile hinter
+        <em class="emphasis">jedem</em> Bindestrich und von sich aus sonst
+        nirgends. Wo die Regel hinter einem Bindestrich oder einem
+        Schrägstrich keine Stelle vorsieht, wird das Zeichen in einem
+        <code class="tag">span</code> der Klasse <code class="literal">nb</code> mit dem
+        dahinter zusammengehalten, sonst würde <code class="literal"><span class="nb">-t</span></code>
+        umbrochen. Ein Leerzeichen in einer Option mit ihrem Argument
+        wird auf dieselbe Weise gehalten.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code>,
+        das den Plan des Skripts Name für Name mit dem der Seiten
+        vergleicht.</p>
+</section>
+<section id="dev-html-wrap-names" class="section">
+<h3 class="title"><span class="label">22.8.6. </span><code class="literal">overflow<span class="nb">-w</span>rap: anywhere</code> steht allein an den Elementen von Namen</h3>
+<p class="para"><span id="dev-html-wrap-names-indexterm-1" class="indexterm"></span>Die Eigenschaft lässt ein Wort an beliebiger Stelle
+        umbrechen, wenn nichts anderes hilft, und sie ändert auch, wie
+        schmal eine Zelle einer Tabelle werden darf: Mit ihr schrumpft
+        eine Spalte langer Namen, bis die Tabelle auf ihre Seite passt.
+        Das ist für <code class="tag">code</code>, <code class="tag">samp</code>, <code class="tag">kbd</code> und
+        <code class="tag">var</code> gewollt, und für ein Listing gilt wieder
+        <code class="literal">normal</code>. An einer Zelle selbst würde sie die
+        Wörter der Prosa Buchstabe für Buchstabe umbrechen, sobald es in
+        einer Tabelle eng wird. Breiter als ein Telefon war eine Seite
+        wegen eines Namens auch vorher nie, denn für den Rumpf der Seite
+        gilt <code class="literal">break<span class="nb">-w</span>ord</code>; was die Regel für die Namen
+        geändert hat, sind die Tabellen.</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code>,
+        das die Seiten eines Dokuments voller langer Namen in einem
+        Chrome ohne Fenster öffnet, 390 Pixel breit, und jede Seite
+        fragt, ob sie breiter ist als ihr Fenster; mit
+        <code class="option"><span class="nb">--t</span>ables</code> ist auch eine Tabelle, die in ihrem
+        Kasten scrollt, ein Fehler. Ohne ein Chrome auf dem Rechner wird
+        der Test namentlich übersprungen, und dann sichert nichts die
+        Regel außer ihrem Text in der Stilvorlage.</p>
+</section>
+<section id="dev-html-code-text" class="section">
+<h3 class="title"><span class="label">22.8.7. </span>Ein farbiges Listing ist sein Text, Zeichen für Zeichen</h3>
+<p class="para">Der Leser eines Listings schreibt den Text in Stücken noch
+        einmal. Er muss ihn ganz schreiben und sonst nichts: Eine Seite,
+        die ohne ihre Elemente gelesen wird, hat das Listing so, wie das
+        Dokument es hat. Zweierlei macht das schwerer, als es klingt.
+        Ein Element in einem Listing – die Marke eines Callouts, ein
+        <code class="tag">replaceable</code> – wird von seiner eigenen Regel gesetzt,
+        und hinter ihm wird der Text neu gelesen. Und das Ende einer
+        Zeile im Text eines Dokuments ist das Datensatzende, U+000D,
+        während ein Text, den ein Stylesheet geschrieben hat, U+000A
+        hat: Ein Leser, der einen Kommentar „bis zum Ende seiner Zeile“
+        sucht, sucht nach beiden
+        (<code class="function">line<span class="nb">-e</span>nd?</code>).</p>
+<p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>,
+        das den Text einer Seite mit Farben an derselben Seite prüft,
+        gesetzt mit ausgeschaltetem <code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code>. Die Seiten
+        dieses Buchs sind der größere Test, denn jedes Listing darin
+        nennt seine Sprache (<a class="xref" href="dev-books.html">Kapitel 25</a>); ein Listing
+        ohne eine hat auf der Website keine Farben, und nichts schlägt
+        fehl.</p>
+</section>
+</section>
+<section id="dev-html-tests" class="section">
+<h2 class="title"><span class="label">22.9. </span>Die Tests, die sie sichern</h2>
+<p class="para">Teil 6 von <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, mit einer
+      Satzmaschine, die die Ausgabeoption hat.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Test</th>
+<th class="entry" scope="col">was er sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>,
+              <code class="literal">documents</code></td>
+<td class="entry">jedes Dokument der Tests und eines für jedes Element,
+              ohne Meldung gesetzt; jede Seite wohlgeformt, so wie die
+              Stylesheets HTML schreiben, jede
+              <code class="tag">id</code> einmal, jeder Link führt
+              irgendwohin, die Klassen um den Text herum getrennt von
+              denen in ihm, jedes Bild dort, wo seine Seite es
+              angibt</td>
+</tr>
+<tr class="row"><td class="entry">dasselbe, <code class="literal">core</code></td>
+<td class="entry">was die Seiten zweier Bücher und eigens dafür
+              geschriebener Dokumente sagen müssen: die Seiten, in die
+              ein Buch geteilt wird, und ihre Namen, Köpfe,
+              Inhaltsverzeichnisse, Nummern und Verweise wie im Druck,
+              Fußnoten, Tabellen, Listings, das Stichwortverzeichnis,
+              eingeordnet wie im Druck, jeder Parameter, der Seiten teilt
+              oder benennt</td>
+</tr>
+<tr class="row"><td class="entry">dasselbe, <code class="literal">alternates</code></td>
+<td class="entry">der Sprachwechsel an einem Buch in zwei Sprachen: von
+              jeder Seite ein Link zur selben Seite der anderen Sprache
+              und keiner zu einer, die es nicht gibt, die Liste seiner
+              Seiten, die ein Dokument angibt, die Bytes einer Seite ohne
+              den Parameter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code></td>
+<td class="entry">das Skript unter node an den Dateien, die für es
+              geschrieben wurden: das Vergleichen, die Reihenfolge des
+              Gefundenen, die Bücher einer Reihe, Markup, das gezeigt
+              und nicht durchsucht wird, der Plan eines Namens</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code></td>
+<td class="entry">keine Seite breiter als ein schmales Fenster, keine
+              Tabelle wegen der Namen in ihr breiter als ihre
+              Seite</td>
+</tr>
+<tr class="row"><td class="entry">die Prüfungen, die im Skript selbst stehen</td>
+<td class="entry">die Ausgabeoption; die Parameter von
+              <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code> mit
+              ihren Kommentaren und im README; die Stilvorlage und das
+              Skript tauglich für eine Zeichenkette</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Mit der Satzmaschine des Release, neben dem dieses Kapitel
+      geschrieben wurde:</p>
+<pre class="screen">
+ok    412 documents set as HTML without a message: 449 pages read, each well-formed, every id once on its page, 2260 links that lead to a file and an id that are there, none of the 13 classes around the text among the 368 in it, every picture lying where its page says -- and 0 that are not there said by the engine, the pages written all the same
+ok    15 pages in a window of 390 px, none of them wider than it; 2 listings and tables scroll in boxes of their own
+ok    35 parameters of the pages, each with its comment over it in html-param.dsl and its name in the README of the stylesheets
+ok    the style sheet and the script of the pages can stand in a string of a stylesheet: ASCII, no quotation mark, no backslash, one marked section</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-print.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 21. Die Stylesheets für den Druck</span></a><a rel="next" class="next" href="dev-outfit.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 23. Die Ausstattung als Liste und Stempel</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Verweise und Links – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="blocks.html" title="Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen">
+<link rel="next" href="find-spell.html" title="Kapitel 9. Suchen, Ersetzen und Rechtschreibung">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../links.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 8. Verweise und Links</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="blocks.html" title="Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="find-spell.html" title="Kapitel 9. Suchen, Ersetzen und Rechtschreibung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../links.html">English</a></nav>
+</header>
+<main id="text">
+<section id="links" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Verweise und Links</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="links.html#links-ids"><span class="label">8.1. </span>Einem Element eine ID geben</a></li>
+<li class="section"><a href="links.html#links-xref"><span class="label">8.2. </span>Ein Verweis</a><ol>
+<li class="section"><a href="links.html#links-xref-whole"><span class="label">8.2.1. </span>Ein Verweis ist ein Ganzes</a></li>
+<li class="section"><a href="links.html#links-xref-kept"><span class="label">8.2.2. </span>Verweise bleiben intakt</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-link"><span class="label">8.3. </span>Links mit eigenem Text</a><ol>
+<li class="section"><a href="links.html#links-address"><span class="label">8.3.1. </span>Adressen</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-follow"><span class="label">8.4. </span>Links folgen</a><ol>
+<li class="section"><a href="links.html#links-follow-page"><span class="label">8.4.1. </span>Was das Stylesheet zu einem Link gemacht hat</a></li>
+<li class="section"><a href="links.html#links-follow-document"><span class="label">8.4.2. </span>Wohin ein Text laut Dokument führt</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-not"><span class="label">8.5. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para">Ein technischer Text zeigt ständig auf sich selbst: siehe den
+    Abschnitt über das Installieren, siehe die Tabelle unten. Dieses
+    Kapitel zeigt, wie ein Verweis entsteht und intakt bleibt, wie Links
+    zu Adressen geschrieben werden und wie Sie beiden auf der Seite
+    folgen.</p>
+<section id="links-ids" class="section">
+<h2 class="title"><span class="label">8.1. </span>Einem Element eine ID geben</h2>
+<p class="para"><span id="links-ids-indexterm-1" class="indexterm"></span>Ein Verweis zeigt auf ein Element über dessen ID; das Ziel braucht
+      also zuerst eine ID. Stellen Sie die Schreibmarke in den Abschnitt,
+      klicken Sie im Pfad auf seinen Namen, um seine Karte zu öffnen,
+      wählen Sie in der Liste <span class="guilabel">an attribute …</span> (ein
+      Attribut …) <code class="code">xml:id</code> und tippen Sie die ID:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"install"</span>&#62;
+  &#60;<span class="t">title</span>&#62;Installing&#60;/<span class="t">title</span>&#62;</code></pre>
+<p class="para">Der Dokumenttyp hält IDs auseinander. Ein zweites Element mit
+      derselben ID wird abgelehnt, und die Karte meldet das.</p>
+</section>
+<section id="links-xref" class="section">
+<h2 class="title"><span class="label">8.2. </span>Ein Verweis</h2>
+<p class="para"><span id="links-xref-indexterm-1" class="indexterm"></span><span id="links-xref-indexterm-2" class="indexterm"></span>Stellen Sie die Schreibmarke dorthin, wo der Verweis stehen soll,
+      und öffnen Sie die Liste <span class="guilabel">xref →</span> in der ersten
+      Reihe der Leiste. Sie zeigt jede ID, die das Dokument hat, in der
+      Reihenfolge des Dokuments, jede mit dem Namen ihres Elements:</p>
+<pre class="screen">
+intro (chapter)
+install (section)
+install-unpack (section)</pre>
+<p class="para">Wählen Sie eine. Ein <code class="code">xref</code> mit diesem
+      <code class="code">linkend</code> kommt an der Schreibmarke herein, und die Seite
+      zeigt, was das Stylesheet dafür schreibt, zum Beispiel die Nummer
+      und den Titel des Abschnitts. War etwas ausgewählt, tritt der
+      Verweis an dessen Stelle.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Unpack the archive as &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"install-unpack"</span>/&#62; describes.&#60;/<span class="t">para</span>&#62;</code></pre>
+<section id="links-xref-whole" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>Ein Verweis ist ein Ganzes</h3>
+<p class="para"><span id="links-xref-whole-indexterm-1" class="indexterm"></span><span id="links-xref-whole-indexterm-2" class="indexterm"></span>Der Text eines Verweises steht nicht im Dokument; das Stylesheet
+        erzeugt ihn. Deshalb kann die Schreibmarke nicht hineingehen. Ein
+        Verweis kommt und geht als Ganzes:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">ein Schritt der Schreibmarke überquert ihn;</p>
+</li>
+<li class="listitem"><p class="para">ein Klick darauf wählt ihn aus;</p>
+</li>
+<li class="listitem"><p class="para">die <kbd class="keycap">Rücktaste</kbd> hinter ihm entfernt
+            ihn;</p>
+</li>
+<li class="listitem"><p class="para">kopiert wird der Text, den die Seite für ihn zeigt, als
+            reiner Text und als formatierter Text: Ein Satz, der in ein
+            anderes Programm eingefügt wird, liest sich dort wie auf der
+            Seite. Dieser Text gehört dem Stylesheet und steht nicht im
+            Dokument; wird er wieder in das Dokument eingefügt, ist er
+            deshalb Text und kein Verweis.</p>
+</li>
+</ul>
+</div>
+<p class="para">Um einen Verweis auf etwas anderes zeigen zu lassen, klicken
+        Sie ihn an. Er ist dann ausgewählt, der Pfad nennt ihn, und seine Karte
+        hat das <code class="code">linkend</code> als Liste der IDs des Dokuments. Oder
+        klicken Sie ihn mit der anderen Taste an, um die Karte gleich dort
+        zu öffnen.</p>
+<p class="para">Wenn Sie die Überschrift ändern, die ein Verweis nennt, folgt
+        der Text des Verweises, kurz nachdem Sie aufgehört haben zu
+        tippen.</p>
+</section>
+<section id="links-xref-kept" class="section">
+<h3 class="title"><span class="label">8.2.2. </span>Verweise bleiben intakt</h3>
+<p class="para"><span id="links-xref-kept-indexterm-1" class="indexterm"></span>Ein Verweis verweist immer auf ein Element, das es gibt. Dafür
+        sorgt der Dokumenttyp: Ein Element, auf das ein Verweis zeigt,
+        lässt sich nicht entfernen, solange der Verweis bleibt. Sie können
+        keinen Abschnitt auflösen, auf dessen ID verwiesen wird, und kein
+        Kapitel auswählen und überschreiben, ohne zuerst die Verweise
+        darauf zu entfernen. Die Seite meldet
+        <samp class="computeroutput">something refers to what would
+        go</samp> (etwas verweist auf das, was
+        verschwände).</p>
+</section>
+</section>
+<section id="links-link" class="section">
+<h2 class="title"><span class="label">8.3. </span>Links mit eigenem Text</h2>
+<p class="para"><span id="links-link-indexterm-1" class="indexterm"></span>Soll der Text des Links Ihr eigener sein, hat DocBook dafür
+      <code class="code">link</code>. Wählen Sie die Wörter aus und wählen Sie
+      <code class="code">link</code> im Feld <span class="guilabel">element …</span>
+      (Element …). Weil ein <code class="code">link</code>, das nirgendwohin führt,
+      nutzlos ist und die Stylesheets ein solches nicht einmal setzen,
+      fragt zuerst eine kleine Karte nach seinem <code class="code">linkend</code>,
+      wieder als Liste von IDs. Wählen Sie eine und drücken Sie
+      <span class="guibutton">insert</span> (einfügen).</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">para</span>&#62;First &#60;<span class="t">link</span> <span class="a">linkend</span>=<span class="s">"install"</span>&#62;install the program&#60;/<span class="t">link</span>&#62;.&#60;/<span class="t">para</span>&#62;</code></pre>
+<p class="para"><span id="links-link-indexterm-2" class="indexterm"></span>Bei einem <code class="code">olink</code>, einem Verweis in ein anderes
+      Dokument, wird auf dieselbe Weise nach <code class="code">targetdoc</code>,
+      <code class="code">targetptr</code> und <code class="code">localinfo</code> gefragt.</p>
+<section id="links-address" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>Adressen</h3>
+<p class="para"><span id="links-address-indexterm-1" class="indexterm"></span>Für eine Adresse im Web verwendet DocBook das Attribut
+        <code class="code">xlink:href</code>, meist an einem <code class="code">uri</code> oder
+        einem <code class="code">link</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">uri</span> <span class="a">xlink:href</span>=<span class="s">"https://example.org/manual"</span>&#62;the manual&#60;/<span class="t">uri</span>&#62;</code></pre>
+<p class="para">Legen Sie das Element über die Wörter, klicken Sie es mit der
+        anderen Taste an und setzen Sie <code class="code">xlink:href</code> in seiner
+        Karte.</p>
+<p class="para">Ein Link von einer Webseite, der aus der Zwischenablage eingefügt
+        wird, kommt als <code class="code">link</code> mit seiner Adresse an, und ein
+        Link, der kopiert wird, nimmt seine Adresse mit (<a class="xref" href="caret.html#caret-clipboard">Abschnitt 3.8</a>).</p>
+</section>
+</section>
+<section id="links-follow" class="section">
+<h2 class="title"><span class="label">8.4. </span>Links folgen</h2>
+<p class="para"><span id="links-follow-indexterm-1" class="indexterm"></span>Sie können Links auf der Seite folgen, auf zwei Arten.</p>
+<section id="links-follow-page" class="section">
+<h3 class="title"><span class="label">8.4.1. </span>Was das Stylesheet zu einem Link gemacht hat</h3>
+<p class="para"><span id="links-follow-page-indexterm-1" class="indexterm"></span><span id="links-follow-page-indexterm-2" class="indexterm"></span><span id="links-follow-page-indexterm-3" class="indexterm"></span>Manches auf einer Seite ist ein Link, weil das Stylesheet es dazu
+        gemacht hat; im PDF ist es ebenfalls ein Link. Die Zeile eines
+        Kapitels im Inhaltsverzeichnis ist ein solcher Link. Klicken Sie
+        darauf, und die Schreibmarke geht an den Anfang der Überschrift dieses
+        Kapitels; der Baum links öffnet sich dort. Über einer solchen
+        Zeile wird der Zeiger zu einer Hand.</p>
+<p class="para">Die Seitenzahl in einem Stichwortverzeichnis ist ebenfalls
+        ein Link. Ein einfacher Klick darauf bringt die Schreibmarke auf
+        diese Seite, vor das Wort, für das das Stichwort steht (<a class="xref" href="indexing.html#indexing-printed-click">Abschnitt 11.7.1</a>).</p>
+<p class="para">Auch ein Verweis in einem Absatz ist ein solcher Link, aber
+        ein einfacher Klick darauf muss bleiben, was er ist: der Klick,
+        der den Verweis auswählt. Dort halten Sie deshalb die Befehlstaste
+        (<kbd class="keycap">Strg</kbd>; <kbd class="keycap">Befehl</kbd> auf einem Mac)
+        gedrückt und klicken, wie in einem Editor für Programme.</p>
+</section>
+<section id="links-follow-document" class="section">
+<h3 class="title"><span class="label">8.4.2. </span>Wohin ein Text laut Dokument führt</h3>
+<p class="para">Bei gedrückter Befehlstaste folgt ein Klick auch dem, was das
+        <em class="emphasis">Dokument</em> sagt, gleichgültig, ob das
+        Stylesheet einen Link daraus gemacht hat oder nicht. Drei Dinge
+        zählen, und keines davon ist eine Besonderheit von
+        DocBook:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">ein Attribut, das der Dokumenttyp als Verweis auf eine ID
+            deklariert, etwa <code class="code">linkend</code>, führt zu dem Element
+            mit dieser ID;</p>
+</li>
+<li class="listitem"><p class="para">ein <code class="code">xlink:href</code> führt zu seiner Adresse oder,
+            wenn es mit <code class="literal">#</code> beginnt, zu dem Element mit
+            dieser ID;</p>
+</li>
+<li class="listitem"><p class="para">eine Adresse, die im Text selbst ausgeschrieben ist und
+            mit <code class="literal">http:</code>, <code class="literal">https:</code> oder
+            <code class="literal">mailto:</code> beginnt, führt dorthin.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Editor sieht sich das Zeichen unter dem Zeiger an, das
+        Element, in dem es steht, und die Elemente um dieses herum, das
+        innerste zuerst.</p>
+<p class="para">Solange Sie die Taste gedrückt halten, ist der Zeiger überall
+        dort eine Hand, wo ein Klick irgendwohin führen würde, und eine kleine Zeile
+        daneben sagt, wohin: die Adresse oder ein Pfeil und der Name des
+        Elements.</p>
+<p class="para">Führt ein Link in das Dokument, wird die Schreibmarke an die
+        erste Stelle für Text im Ziel gestellt: bei einem Abschnitt an den
+        Anfang der Überschrift. Führt er zu einer Adresse im Web oder zu
+        einer E-Mail-Adresse, lässt die Anwendung die Adresse vom Browser
+        neben sich öffnen und meldet das in der Leiste. Jede andere
+        Adresse wird nur genannt, nicht geöffnet.</p>
+</section>
+</section>
+<section id="links-not" class="section">
+<h2 class="title"><span class="label">8.5. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="links-not-indexterm-1" class="indexterm"></span>Einem <code class="code">olink</code> wird nicht gefolgt. Wohin es führt, ist
+          nur aus einer Tabelle von Dokumenten bekannt, die außerhalb des
+          Dokuments geführt wird.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="code">uri</code>, dessen Text eine Adresse ohne ihr
+          Schema ist (<code class="literal">example.org</code>), wird nicht als
+          solche erkannt.</p>
+</li>
+<li class="listitem"><p class="para">Einem Element, das verweist, aber unter dem Zeiger keinen
+          eigenen Text zeigt, wird nur gefolgt, wenn das Stylesheet einen
+          Link daraus gemacht hat.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt keinen Weg zurück dorthin, woher die Schreibmarke
+          kam.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="blocks.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Absätze, Listen, Abschnitte, Begriffe und Tabellen</span></a><a rel="next" class="next" href="find-spell.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Suchen, Ersetzen und Rechtschreibung</span></a></nav>
+</footer>
+</body>
+</html>

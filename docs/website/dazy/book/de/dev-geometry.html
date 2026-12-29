@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 11. Die Geometrie der Seiten – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="dev-engine.html" title="Kapitel 10. Die Satzmaschine">
+<link rel="next" href="dev-editor.html" title="Kapitel 12. Der Editor ohne Bildschirm">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-geometry.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 11. Die Geometrie der Seiten</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-engine.html" title="Kapitel 10. Die Satzmaschine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-editor.html" title="Kapitel 12. Der Editor ohne Bildschirm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-geometry.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-geometry" class="chapter">
+<h1 class="title"><span class="label">Kapitel 11. </span>Die Geometrie der Seiten</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-data"><span class="label">11.1. </span>Zeilen, Textläufe, Kanten</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-making"><span class="label">11.2. </span>Wie eine Geometrie entsteht</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-hold"><span class="label">11.3. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-parts"><span class="label">11.3.1. </span>Ein Teil gehört allein der Seite, und was er über die Seite hinaus gefragt hat, wird mit ihm aufbewahrt</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-both"><span class="label">11.3.2. </span>Jede Zeile hat jedes Feld, an beiden Stellen des Codes, an denen eine Zeile erzeugt wird</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-shift"><span class="label">11.3.3. </span>Was ein Element über seinen Index nennt, wird verschoben, wenn Elemente hinzukommen oder wegfallen</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-place"><span class="label">11.3.4. </span><code class="property">place</code> sagt, dass ein Textlauf eine Stelle ist, und Zeilen werden nur für Seiten gefüllt, auf denen sich das geändert hat</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-flows"><span class="label">11.3.5. </span>Die Reihenfolge der Zeilen ist nicht die des Dokuments, wenn Fußnoten am Fuß der Seite stehen</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-made"><span class="label">11.3.6. </span>Ein Absatz ohne Inhalt ist eine Zeile, die die Geometrie erzeugt, so wie die Marke sie angibt</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-lone"><span class="label">11.3.7. </span>Ein Absatz, der in einem Modus für ein Element ohne Inhalt erzeugt wurde, ist die Zeile dieses Elements</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-white"><span class="label">11.3.8. </span>Ein Textlauf aus Leerraum hat keine Textoperation</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-links"><span class="label">11.3.9. </span>Links werden aus den Operationen selbst gelesen</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-rules"><span class="label">11.3.10. </span>Welche Regel ein Stück einer Seite gesetzt hat, steht bei jeder Seite, in Nummern, die nur ihr gehören</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-tests"><span class="label">11.4. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-geometry-indexterm-1" class="indexterm"></span><span id="dev-geometry-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/g</span>eometry.mjs</code> beantwortet die beiden Fragen, die
+    ein Editor an Seiten stellt, die er nicht selbst umbrochen hat: Wo
+    auf den Seiten steht dieses Zeichen des Dokuments, und welches
+    Zeichen steht an diesem Punkt? Das Modul kennt keinen Baum und
+    zeichnet nichts. Es bekommt die Seitenbeschreibung der Satzmaschine
+    (<a class="xref" href="dev-engine.html#dev-engine-description">Abschnitt 10.2</a>) und einige Mengen von
+    Elementen, die nur das Dokument nennen kann, und macht daraus ein
+    einziges Objekt, eine <code class="classname">Geometry</code>, das der
+    Editor befragt, bis die Seiten erneut gesetzt werden. Dieses Kapitel
+    sagt, was dieses Objekt enthält, wie es für jeden Tastendruck mit
+    wenig Aufwand erzeugt wird, und nennt die Regeln, von denen dieser
+    geringe Aufwand abhängt.</p>
+<section id="dev-geometry-data" class="section">
+<h2 class="title"><span class="label">11.1. </span>Zeilen, Textläufe, Kanten</h2>
+<p class="para">Die Satzmaschine meldet eine Seite als Zeilen und eine Zeile
+      als Textläufe: so und so viele eigene Zeichen eines Elements, an
+      dem und dem x, gezeichnet von der und der Textoperation. Die
+      Geometrie behält diese Form bei und fügt hinzu, was sich daraus
+      ausrechnen lässt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Zeile</dt>
+<dd class="listitem"><p class="para">Ein Objekt, das jedes Feld hat, ob es das Feld braucht
+            oder nicht:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ page, line, x, top, width, height, baseline,   <span class="c">// as the engine says it; line -1: made here</span>
+  runs, others, literal,                         <span class="c">// the runs that are places, and what is no place</span>
+  paragraph, made_for_paragraph, moded,          <span class="c">// the element its paragraph was made for</span>
+  empty, at,                                     <span class="c">// the element without content whose one edge it holds</span>
+  made, made_for, beside, sized, shape, over,    <span class="c">// a line the engine did not make</span>
+  bare, stood, lone, note }                      <span class="c">// why it holds an empty element; its footnote</span></code></pre>
+<p class="para"><code class="property">lines</code> einer Geometrie enthält alle
+            Zeilen aller Seiten in der Reihenfolge, in der die
+            Satzmaschine sie gesetzt hat, und „eine Zeile“ ist in jeder
+            Antwort ein Index in dieses Array, nicht die Nummer der
+            Zeile auf ihrer Seite (das ist das Feld
+            <code class="property">line</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Textlauf</dt>
+<dd class="listitem"><p class="para"><code class="literal">{ element, own, count, line, local, x, width,
+            op, char, mode, again, xs, taken, place }</code>.
+            <code class="property">xs</code> ist das x jeder der
+            <code class="property">count</code> + 1 Kanten seiner Zeichen,
+            ausgerechnet aus den Vorschüben seiner Textoperation, wenn
+            der Textlauf zum ersten Mal als Stelle genommen wird.
+            <code class="property">op</code> ist <code class="literal">null</code> bei
+            einem Textlauf aus Leerraum, den keine Operation zeichnet:
+            Seine Kanten sind gleichmäßig über seine Breite
+            verteilt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Kante</dt>
+<dd class="listitem"><p class="para"><span id="dev-geometry-data-indexterm-1" class="indexterm"></span>Die Antwort auf jede Frage nach einem Zeichen:
+            <code class="literal">{ page, line, x, element, own, side }</code>,
+            die linke oder die rechte Seite eines eigenen Zeichens eines
+            Elements. Ein Absatz ohne Inhalt hat eine einzige Kante,
+            <code class="literal">{ page, line, x, element, empty: true }</code>.
+            Der Editor macht aus einer Kante eine Stelle des Baums
+            (<code class="methodname">Core.own_<wbr>place</code>) und aus einer
+            Stelle eine Kante (<code class="methodname">Core.edge</code>, dann
+            <code class="methodname">Geometry.left</code> oder
+            <code class="methodname">Geometry<wbr>.right</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nicht alles auf einer Seite ist eine Stelle, und nicht jedes
+      Zeichen hat eine. Text, den das Dokument nicht hat (die Nummer
+      eines Listenpunkts, eine Seitenzahl, der Trennstrich eines
+      getrennten Wortes, das Zeichen, das ein Stylesheet dort setzt, wo
+      es eine Zeile eines Listings umbricht), steht in
+      <code class="property">others</code> einer Zeile, und darin liegt nie eine
+      Kante. Ein Zeichen, das kein Textlauf setzt (der Leerraum, an dem
+      eine Zeile umbrochen wurde, ein weiches Trennzeichen, Leerraum,
+      den der Umbruch zusammengezogen hat), hat keine Kante:
+      <code class="methodname">Geometry.left</code> und
+      <code class="methodname">Geometry<wbr>.right</code> antworten
+      <code class="literal">null</code>, und wer gefragt hat, geht zu einem
+      Nachbarn.</p>
+<p class="para">Neben den Zeilen hält eine Geometrie Zuordnungen von einem
+      Element zu dem, was von ihm bekannt ist:
+      <code class="property">runs</code> (seine Textläufe, in der Reihenfolge
+      seiner eigenen Zeichen), <code class="property">marks</code> (wo es
+      beginnt), <code class="property">within</code> (die Zeile, in der es
+      beginnt), <code class="property">empties</code> (die Zeile eines Absatzes
+      ohne Inhalt), <code class="property">block_<wbr>lines</code> (die Zeilen seines
+      Absatzes), <code class="property">notes</code> und
+      <code class="property">calls</code> (Fußnoten),
+      <code class="property">rows</code> und <code class="property">row_of</code>
+      (Absätze nebeneinander) und <code class="property">moded</code> (Elemente,
+      deren Absatz in einem Modus erzeugt wurde).</p>
+</section>
+<section id="dev-geometry-making" class="section">
+<h2 class="title"><span class="label">11.2. </span>Wie eine Geometrie entsteht</h2>
+<p class="para">Eine Geometrie wird nach jedem Setzen neu erzeugt, auch nach
+      dem Setzen eines einzigen Tastendrucks in einem Buch von
+      fünfhundert Seiten. Das kostet wenig, weil sie in zwei Schichten
+      erzeugt wird.</p>
+<p class="para"><span id="dev-geometry-making-indexterm-1" class="indexterm"></span>Die erste Schicht ist die Seite.
+      <code class="function">part_of</code> rechnet aus, was eine Seite für sich
+      allein hergibt: ihre Zeilen, die Textläufe darin, welche Elemente
+      auf ihr gezeigt werden (<code class="property">shown</code>), wo Elemente
+      beginnen (<code class="property">begins</code>,
+      <code class="property">starts</code>), die Absätze, die auf einer Höhe
+      beginnen (<code class="property">begun</code>), ihre Fußnotenaufrufe. Das
+      Ergebnis, ein <em class="emphasis">Teil</em>, wird in einer
+      <code class="classname">WeakMap</code> unter dem Seitenobjekt aufbewahrt
+      (<code class="constant">PARTS</code>). Eine Satzmaschine, die ihre Seiten
+      aufbewahrt, ersetzt nur die Seitenobjekte, die sich geändert
+      haben (<a class="xref" href="dev-editor.html#dev-editor-paths">Abschnitt 12.5.2</a>); für einen Tastendruck
+      wird also ein Teil ausgerechnet, und alle anderen werden so
+      genommen, wie sie waren. Die Zähler <code class="property">worked</code>
+      und <code class="property">kept</code> sagen, wie viele es jeweils
+      waren.</p>
+<p class="para">Die zweite Schicht ist das, was sich nur über Seiten hinweg
+      sagen lässt, und sie wird jedes Mal aus den Teilen neu
+      entschieden: die Zeilen in einem einzigen Array, die
+      Tabellenzeilen einer Tabelle, welche Zeile ein leeres Element
+      hält, wenn mehrere es könnten, und vor allem, welches Vorkommen
+      eines Textes seine Stelle ist.</p>
+<p class="para"><span id="dev-geometry-making-indexterm-2" class="indexterm"></span>Ein Titel steht in seiner Überschrift, im Inhaltsverzeichnis, in
+      einem Kolumnentitel und in einem Verweis auf ihn, und die
+      Satzmaschine meldet für jedes davon einen Textlauf. Das Dokument
+      hat den Text einmal; also ist eines der Vorkommen die Stelle, und
+      die anderen sind wie Text, den das Dokument nicht hat. Ein
+      Vorkommen besteht aus den Textläufen eines Elements, solange
+      dessen eigene Zeichen fortlaufen; wo sie von vorn beginnen,
+      beginnt ein weiteres Vorkommen.
+      <code class="methodname">Geometry.#place</code> wählt, in dieser
+      Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">kein Vorkommen in einer Zeile, die noch einmal gesetzt
+          wird (eine Kopfzeile, der Tabellenkopf auf einer späteren
+          Seite), wenn es ein anderes gibt;</p>
+</li>
+<li class="listitem"><p class="para">von den übrigen dasjenige, das nicht in einem Modus
+          gesetzt ist, wenn das für genau eines gilt;</p>
+</li>
+<li class="listitem"><p class="para">sonst dasjenige, das dort steht, wo das Dokument es hat:
+          hinter dem Beginn des Elements vor ihm und vor dem Beginn des
+          nächsten Elements hinter ihm, wie die Marken es angeben;
+          steht dort keines, dann dasjenige, das diesen Nachbarn am
+          nächsten liegt.</p>
+</li>
+</ol>
+</div>
+<p class="para">Dass ein Textlauf in einem Modus gesetzt wurde, sagt für sich
+      allein nichts: Ein Stylesheet kann den ersten Absatz eines
+      Listenpunkts in einem Modus setzen und nirgends sonst. Die
+      Zählwerte in <code class="property">found</code> (<code class="property">once</code>,
+      <code class="property">again</code>, <code class="property">plain</code>,
+      <code class="property">between</code>, <code class="property">nearest</code>)
+      sagen, wie die Stelle jedes Elements gefunden wurde;
+      <code class="filename">tests/<wbr>web/<wbr>book.mjs</code> sichert, dass jedes
+      Zeichen eines Buchs mit Inhaltsverzeichnis, Kolumnentiteln und
+      Verweisen an seiner einen Stelle steht.</p>
+<p class="para">Die Fragen zu beantworten ist dann nur noch ein Nachschlagen.
+      <code class="methodname">Geometry.hit</code> findet die Zeile einer
+      Seite, die einem Punkt am nächsten liegt
+      (<code class="methodname">Geometry<wbr>.line_at</code>), und darin die Kante,
+      die dem x am nächsten liegt
+      (<code class="methodname">Geometry<wbr>.edge_at</code>);
+      <code class="methodname">Geometry<wbr>.line_<wbr>vertical</code> die Zeile über
+      oder unter einer Zeile für eine Schreibmarke, die ihre Spalte
+      hält; <code class="methodname">Geometry<wbr>.extent</code> die Rechtecke, die
+      ein Element auf den Seiten einnimmt;
+      <code class="methodname">Geometry.gap</code>, wo eine Stelle zwischen
+      Elementen Raum hat: im Weißraum zwischen der letzten Zeile, die
+      vor der Stelle etwas zeigt, und der ersten, die hinter ihr etwas
+      zeigt, und zwar um so viele Teilstücke nach unten, wie von allen
+      Tags zwischen diesen beiden Zeilen vor der Stelle stehen.
+      <code class="methodname">Geometry.made</code>,
+      <code class="methodname">Geometry<wbr>.written</code> und
+      <code class="methodname">Geometry<wbr>.made_at</code> betreffen Text, den ein
+      Stylesheet dorthin geschrieben hat, wo ein Element ohne Zeichen
+      beginnt (den Text eines Verweises).</p>
+<p class="para">Absätze nebeneinander, die Zellen einer Tabellenzeile,
+      beginnen auf einer Höhe und an verschiedenen x; die Marken geben
+      das an. Ein Punkt im Band einer solchen Tabellenzeile gehört zu
+      dem Absatz, in dessen Spalte er liegt, gleichgültig, wie viele
+      Zeilen die Nachbarn dieses Absatzes haben, und ein Schritt um eine
+      Zeile nach oben oder unten bleibt in der Spalte
+      (<code class="property">rows</code>,
+      <code class="methodname">Geometry.#cell</code>).</p>
+</section>
+<section id="dev-geometry-hold" class="section">
+<h2 class="title"><span class="label">11.3. </span>Was gelten muss</h2>
+<section id="dev-geometry-parts" class="section">
+<h3 class="title"><span class="label">11.3.1. </span>Ein Teil gehört allein der Seite, und was er über die Seite hinaus gefragt hat, wird mit ihm aufbewahrt</h3>
+<p class="para"><span id="dev-geometry-parts-indexterm-1" class="indexterm"></span>Ein Teil darf nur dann wieder genommen werden, wenn beim Ausrechnen
+        dasselbe herauskäme. Das meiste an ihm hängt allein vom
+        Seitenobjekt ab, und dieses Objekt ist der Schlüssel. Für drei
+        Dinge gilt das nicht: ob ein Element ein Absatz ohne Inhalt ist
+        (<code class="property">bare</code>), welches leere Element im Absatz eines anderen gezeigt wird
+        (<code class="property">stood</code>) und ob dieses leere Element seine
+        Stelle schon auf einer früheren Seite hatte. Das weiß das
+        Dokument, nicht die Seite. <code class="function">part_of</code> fragt
+        deshalb danach über drei kleine Funktionen, die jede Frage und
+        ihre Antwort in <code class="property">asked</code> des Teils schreiben,
+        als Tripel aus einer Art (0, 1, 2), einem Element und der
+        Antwort; und <code class="function">still</code> stellt sie alle noch
+        einmal, bevor ein Teil genommen wird. Ein Teil wird auch
+        verworfen, wenn seine Seite eine andere Nummer hat oder die
+        Schriften andere Einheiten haben.</p>
+<p class="para">Die Regel für eine Änderung: Alles, was
+        <code class="function">part_of</code> künftig liest und was nicht in
+        seiner Seite steht, geht durch eine solche Funktion. Eine
+        Abhängigkeit, die direkt gelesen wird, ist in jedem Test
+        richtig, der das ganze Dokument setzt, und falsch nach dem
+        nächsten Tastendruck, wenn sich die Antwort geändert hat und der Teil nicht.
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> vergleicht die Geometrie
+        des Editors nach jedem Befehl mit einer, die mit
+        <code class="literal">{ fresh: true }</code> erzeugt wurde, die also jede
+        Seite ausrechnet und nichts aufbewahrt; dieser Vergleich ist es,
+        der eine fehlende Frage findet.</p>
+<p class="para">Eine zweite Folge wird leicht übersehen: Die Zeilen und
+        Textläufe einer Seite, die geblieben ist, sind in der nächsten
+        Geometrie dieselben Objekte, und der Konstruktor schreibt
+        erneut in sie hinein (<code class="property">paragraph</code>,
+        <code class="property">empty</code>, <code class="property">at</code>,
+        <code class="property">runs</code>, <code class="property">line</code> eines
+        Textlaufs). Eine früher erzeugte Geometrie darf deshalb nicht
+        mehr befragt werden, sobald es die nächste gibt. Der Editor hat
+        eine einzige Geometrie. Eine zweite daneben, zum Vergleich, wird
+        mit <code class="property">fresh</code> erzeugt.</p>
+</section>
+<section id="dev-geometry-both" class="section">
+<h3 class="title"><span class="label">11.3.2. </span>Jede Zeile hat jedes Feld, an beiden Stellen des Codes, an denen eine Zeile erzeugt wird</h3>
+<p class="para"><code class="function">part_of</code> erzeugt Zeilen an zwei Stellen:
+        in <code class="function">put</code> für einen Absatz, für den die
+        Satzmaschine keine Zeile erzeugt hat, und in der Schleife über
+        die Zeilen der Seite. Beide schreiben dieselben Felder in
+        derselben Reihenfolge, mit <code class="literal">undefined</code>, -1
+        oder <code class="literal">false</code> für das, was nicht zutrifft. Ein
+        neues Feld kommt an beiden Stellen hinzu. Der Konstruktor setzt
+        für jede Geometrie an jeder Zeile die Felder zurück, über die er
+        entscheidet (<code class="property">paragraph</code>,
+        <code class="property">empty</code>, <code class="property">at</code>), weil eine
+        aufbewahrte Zeile das trägt, was die vorige
+        Geometrie in sie geschrieben hat; ein Feld, das nur dort belegt
+        wird, wo es zutrifft, behält einen veralteten Wert an den
+        Zeilen, an denen es nicht mehr zutrifft.</p>
+<p class="para">Ein neues Feld, das den Index eines Elements hält, kommt
+        außerdem in <code class="constant">LINE_ELEMENTS</code>
+        (<a class="xref" href="dev-geometry.html#dev-geometry-shift">Abschnitt 11.3.3</a>).</p>
+</section>
+<section id="dev-geometry-shift" class="section">
+<h3 class="title"><span class="label">11.3.3. </span>Was ein Element über seinen Index nennt, wird verschoben, wenn Elemente hinzukommen oder wegfallen</h3>
+<p class="para"><span id="dev-geometry-shift-indexterm-1" class="indexterm"></span><span id="dev-geometry-shift-indexterm-2" class="indexterm"></span>Nach einer Änderung, bei der Elemente hinzugekommen oder
+        weggefallen sind, meldet die Satzmaschine nur die Seiten, die
+        jetzt etwas anderes zeigen als vorher
+        (<a class="xref" href="dev-engine.html#dev-engine-shift">Abschnitt 10.4.3</a>). Die Seiten, die sie nicht
+        meldet, werden mit ihren Teilen aufbewahrt, und jeder Index
+        darin an oder hinter der Änderung ist um
+        <code class="literal">now - was</code> falsch.
+        <code class="function">shift_page</code> verschiebt sie: in der Seite
+        selbst die Marken, Fußnoten, Aufrufe, Zeilen, Textläufe und die
+        Links, die ein Element nennen; im Teil die Felder aus
+        <code class="constant">LINE_ELEMENTS</code> an jeder Zeile, das Element
+        jedes Textlaufs, die Schlüssel von <code class="property">shown</code>
+        und <code class="property">begins</code>, die Zellen von
+        <code class="property">begun</code>, <code class="property">starts</code>,
+        <code class="property">calls</code> und die Elemente in
+        <code class="property">asked</code>. Eine Seite, auf der ein
+        weggefallenes Element noch genannt wird, verliert ihren Teil
+        und wird neu ausgerechnet.</p>
+<p class="para"><code class="methodname">Editor.#take</code> ruft diese Funktion für
+        jede Seite auf, die in der Antwort nicht gemeldet ist, und
+        verschiebt, was der Editor selbst unter einem Index aufbewahrt,
+        nämlich <code class="property">blocks_told</code>
+        (<a class="xref" href="dev-editor.html#dev-editor-take">Abschnitt 12.5.4</a>). Die Regel ist ein einziger
+        Satz: Was von einem Setzen zum nächsten unter dem Index eines
+        Elements gehalten wird, wird an einer dieser beiden Stellen
+        verschoben, oder es ist nach dem nächsten Druck auf die
+        Eingabetaste falsch.
+        Ein neues Feld eines Teils kommt in
+        <code class="function">shift_page</code>; eine neue Menge oder Zuordnung
+        des Editors in <code class="methodname">Editor.#take</code>.</p>
+<p class="para"><span id="dev-geometry-shift-indexterm-3" class="indexterm"></span><code class="function">shift_page</code> überspringt eine Seite, die kein
+        Element an oder hinter der Änderung nennt, und das ist in einem
+        Buch jede Seite vor dem Absatz, der geteilt wurde. Das weiß sie
+        aus <code class="constant">HIGHEST</code>, dem höchsten Index, den die
+        Seite nannte, als sie zuletzt durchgesehen wurde. Was sonst
+        noch einen Index in ein Seitenobjekt schreibt, geht also
+        entweder durch <code class="function">shift_page</code> oder verwirft
+        den Eintrag der Seite in <code class="constant">HIGHEST</code>; sonst
+        wird die Seite übersprungen, obwohl ein Index in ihr steht, der
+        hätte verschoben werden müssen.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> prüft nach jedem von
+        einigen hundert Befehlen, darunter die Eingabetaste und ihre
+        Rücknahme, die Stellen des Editors, der aufbewahrt, an einer neu
+        erzeugten Geometrie und an dem Editor, der das ganze Dokument
+        setzt.</p>
+</section>
+<section id="dev-geometry-place" class="section">
+<h3 class="title"><span class="label">11.3.4. </span><code class="property">place</code> sagt, dass ein Textlauf eine Stelle ist, und Zeilen werden nur für Seiten gefüllt, auf denen sich das geändert hat</h3>
+<p class="para">Ein Buch hat Hunderttausende von Textläufen, und sie für
+        einen Tastendruck alle durchzugehen, war der größte Teil dessen,
+        was ein Tastendruck kostete. Welche Textläufe Stellen sind, wird
+        deshalb bei den Textläufen aufbewahrt, in
+        <code class="property">place</code>, und <code class="property">runs</code> und
+        <code class="property">others</code> einer Zeile werden nur für einen
+        Teil neu gefüllt, der neu ist (<code class="property">fresh</code>) oder
+        dessen Seite in <code class="property">dirty</code> steht.</p>
+<p class="para">Drei Dinge sorgen dafür, dass das stimmt.
+        <code class="methodname">Geometry.#place</code> ändert
+        <code class="property">place</code> nur über seine Hilfsfunktion
+        <code class="function">be</code>, die die Seite des Textlaufs in
+        <code class="property">dirty</code> aufnimmt, wenn sich der Wert ändert;
+        wer einen Textlauf auf einem zweiten Weg zur Stelle macht und
+        das Feld dabei direkt schreibt, hinterlässt Zeilen mit den
+        Textläufen von vorher. Das andere Feld,
+        <code class="property">taken</code>, ist nur ein Stempel der Geometrie,
+        die den Textlauf in diesem Durchgang genommen hat, und sagt danach nichts mehr. Und was eine Seite
+        über die Vorkommen eines Elements herausgefunden hat, das nur
+        auf ihr steht, wird am Array der Textläufe des Elements aufbewahrt
+        (<code class="property">placed</code>, mit
+        <code class="property">settled</code>, wenn ein Vorkommen genommen
+        wurde): Dieses Ergebnis wird gelöscht, wenn das Element auch auf
+        einer zweiten Seite zu stehen kommt (<code class="property">joined</code>),
+        und ein neuer Weg, ein Vorkommen zu wählen, löscht
+        <code class="property">settled</code> dort, wo seine Wahl anders
+        ausfallen kann.</p>
+<p class="para"><code class="property">filled</code> zählt die Seiten, deren Zeilen
+        gefüllt wurden; <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> sichert,
+        dass es bei einem Tastendruck in einem Buch aus fünfzig Dateien
+        eine oder zwei sind, und
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> prüft das Ergebnis an
+        einer neu erzeugten Geometrie.</p>
+</section>
+<section id="dev-geometry-flows" class="section">
+<h3 class="title"><span class="label">11.3.5. </span>Die Reihenfolge der Zeilen ist nicht die des Dokuments, wenn Fußnoten am Fuß der Seite stehen</h3>
+<p class="para"><span id="dev-geometry-flows-indexterm-1" class="indexterm"></span><span id="dev-geometry-flows-indexterm-2" class="indexterm"></span>Eine Satzmaschine, die Fußnoten am Fuß der Seite setzt, stellt
+        die Zeilen einer Fußnote auf ihrer Seite hinter Text, der im
+        Dokument erst nach der Stelle kommt, an der die Fußnote
+        aufgerufen wird. Die Zeilen liegen deshalb in
+        <em class="emphasis">Flüssen</em>: Der Text der Seiten ist einer,
+        jede Fußnote ein eigener, und eine Fußnote, die die Seite nicht
+        fassen konnte, geht am Fuß der nächsten weiter. Eine Zeile nennt
+        ihren Fluss in <code class="property">note</code> (das Element, für das
+        die Fußnote erzeugt wurde, <code class="literal">undefined</code> für den
+        Text); <code class="methodname">Geometry<wbr>.note_of</code>,
+        <code class="methodname">Geometry<wbr>.line_on</code> (die nächste Zeile
+        desselben Flusses), <code class="methodname">Geometry.call</code>,
+        <code class="methodname">Geometry<wbr>.note_<wbr>start</code> und
+        <code class="methodname">Geometry<wbr>.note_end</code> beantworten die
+        Fragen dazu.</p>
+<p class="para">Was gelten muss, folgt aus dieser einen Tatsache:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Wer zwei Kanten nach <code class="property">line</code> und
+            <code class="property">x</code> vergleicht, um zu sagen, welche
+            zuerst kommt, fragt zuerst, ob beide in einem Fluss liegen
+            (<code class="literal">note_of(a.line) === note_of(b.line)</code>).
+            Über Flüsse hinweg entscheidet das Dokument, und der Editor
+            fragt es (<a class="xref" href="dev-editor.html#dev-editor-flow">Abschnitt 12.6.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Wer „die nächste Zeile“ oder „die Zeilen zwischen
+            diesen beiden“ durchläuft, tut das mit
+            <code class="methodname">Geometry<wbr>.line_on</code>, nicht mit
+            <code class="methodname">Geometry<wbr>.line_<wbr>beside</code>, es sei denn,
+            gemeint ist die Seite, wie man sie sieht.
+            <code class="methodname">Geometry<wbr>.line_<wbr>vertical</code> geht über
+            <code class="methodname">Geometry.#beyond</code>: von der letzten
+            Zeile des Textes einer Seite zur ersten des Textes der
+            nächsten Seite, nicht in die Fußnoten darunter, und aus
+            einer Fußnote heraus so, wie das Dokument weitergeht.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Geometry.gap</code> bekommt den Fluss
+            der Schreibmarke (<code class="property">note</code>) und sieht nur
+            dessen Zeilen an; <code class="methodname">Geometry<wbr>.extent</code>
+            erzeugt für die Zeilen einer Fußnote ein eigenes Rechteck;
+            <code class="function">part_of</code> stellt einen Absatz ohne
+            Inhalt, der zu einer Fußnote gehört, zwischen die Zeilen
+            dieser Fußnote (<code class="varname">waiting_<wbr>notes</code>);
+            <code class="methodname">Geometry.#place</code> nimmt als Nachbarn
+            eines Vorkommens nur Elemente, die im selben Fluss
+            beginnen.</p>
+</li>
+<li class="listitem"><p class="para">Die Elemente in <code class="property">notes</code> und
+            <code class="property">calls</code> einer Seite sind Indizes wie
+            alle anderen: Position 0 eines jeden Eintrags wird von
+            <code class="function">shift_page</code> verschoben, und
+            <code class="property">note</code> steht in
+            <code class="constant">LINE_ELEMENTS</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">All das ist toter Code auf Seiten, die keine
+        <code class="property">notes</code> melden: Jeder solche Zweig beginnt
+        mit <code class="literal">this.notes.size === 0</code> oder vergleicht
+        zwei Werte, die beide <code class="literal">undefined</code> sind, und ein
+        Host, dessen Stylesheets keine Fußnoten am Fuß der Seite
+        erzeugen, behält die Zahlen, die er hatte. Was in der Geometrie
+        neu hinzukommt und mit „die Zeile davor“ oder „zwischen diesen
+        beiden Zeilen“ arbeitet, wird ebenso geschrieben und ebenso
+        gesichert: <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> gibt seine
+        Tastendrücke einmal in das Buch ohne Fußnoten ein und einmal in
+        das Buch von <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code>, wobei die
+        Hälfte der Klicks in eine Fußnote geht, und
+        <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> geht Schritt für
+        Schritt durch dieses Buch und zurück.</p>
+<p class="para">Auch ein Stylesheet hat seinen Anteil daran. Zeigt es einen
+        Titel noch einmal (im Inhaltsverzeichnis, in einem
+        Kolumnentitel), muss es die Fußnote dort weglassen; sonst wird
+        die Fußnote bei jedem Vorkommen aufgerufen, und die Seiten
+        nennen einen Aufruf für ein Element, das keinen hat
+        (<a class="xref" href="dev-print.html">Kapitel 21</a>).</p>
+</section>
+<section id="dev-geometry-made" class="section">
+<h3 class="title"><span class="label">11.3.6. </span>Ein Absatz ohne Inhalt ist eine Zeile, die die Geometrie erzeugt, so wie die Marke sie angibt</h3>
+<p class="para"><span id="dev-geometry-made-indexterm-1" class="indexterm"></span>Für einen Absatz, der nichts enthält, wird nichts gesetzt, also hat
+        die Satzmaschine keine Zeile für ihn; sie hat eine Marke mit
+        <code class="property">paragraph</code> 1. Eine Schreibmarke muss
+        trotzdem in diesem Absatz stehen können. <code class="function">part_of</code>
+        erzeugt eine Zeile für jede solche Marke, deren Element nach
+        Auskunft des Dokuments keinen Inhalt hat
+        (<code class="function">put</code>): am x und y der Marke, ohne Breite,
+        mit <code class="property">made</code> wahr und dem Element in
+        <code class="property">empty</code>. Sie wird vor die erste Zeile
+        eines Absatzes gestellt, der im Dokument hinter dem leeren
+        Absatz kommt.</p>
+<p class="para">Wie hoch diese Zeile ist, hängt davon ab, was die
+        Satzmaschine mit der Marke meldet, und drei Satzmaschinen sind
+        in Gebrauch (<a class="xref" href="dev-engine.html#dev-engine-ages">Abschnitt 10.4.11</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Marke hat</th>
+<th class="entry" scope="col">Die erzeugte Zeile</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">sechs Zahlen</td>
+<td class="entry">ist so hoch wie die Zeile neben ihr, und das kann die einer Überschrift sein; der Editor sucht dann nach einer Zeile eines gleichartigen Absatzes (<a class="xref" href="dev-editor.html#dev-editor-caret">Abschnitt 12.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">zehn: Größe, Grundlinie, wie gesetzt wird, und die Höhe der Zeile</td>
+<td class="entry">hat diese Höhe und Grundlinie, in <code class="property">sized</code> wahr und in <code class="property">shape</code> <code class="literal">{ size, baseline, how }</code> für den Strich der Schreibmarke</td>
+</tr>
+<tr class="row"><td class="entry">eine elfte, 1</td>
+<td class="entry">hat in <code class="property">over</code> wahr: Die Zeile hat auf dieser Seite keinen Raum, und ein getipptes Zeichen beginnt die nächste Seite. Die Satzmaschine meldet das, wenn der Absatz ohne Inhalt eine Seitenfolge auf einer vollen Seite beendet und wenn er vor etwas steht, das niedriger als eine Zeile ist und für das die Seite noch Raum hat; sie erzeugt für den Absatz keine Seite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Daraus folgen drei Dinge, bei denen man sich leicht irrt.
+        Das y der Marke liegt dort, wo die erste Zeile des Absatzes
+        <em class="emphasis">beginnen würde</em>: über dem, was folgt, und
+        auf der Seite davor, wenn das Folgende auf die nächste gegangen
+        ist; eine erzeugte Zeile kann also auf einer anderen Seite
+        liegen als der Block hinter ihr. Eine erzeugte Zeile nimmt
+        keinen Raum ein: <code class="methodname">Geometry<wbr>.line_at</code> gibt
+        ihr einen Abstand, der um eins größer ist als der einer echten
+        Zeile, sodass ein Punkt nur dann in ihr liegt, wenn keine Zeile
+        mit Text näher ist, und
+        <code class="methodname">Geometry<wbr>.in_text</code> zählt sie nicht mit.
+        Und eine Zeile mit <code class="property">over</code> liegt mit Absicht
+        unter der letzten Zeile, im Rand: Die Schreibmarke wird dort
+        gezeichnet, und <code class="methodname">Editor<wbr>.caret</code> meldet
+        <code class="literal">over: true</code> für eine Ansicht, die sie anders
+        zeigen will.</p>
+<p class="para">Zwei weitere Arten leerer Elemente haben eine Zeile, ohne
+        dass eine erzeugt wird. Ein Absatz ohne Inhalt, für den das
+        Stylesheet etwas gesetzt hat (die Nummer eines Listenpunkts),
+        hat eine Zeile der Satzmaschine; die Schreibmarke steht an
+        deren Ende (<code class="property">bare</code>). Und wird im Absatz
+        eines Elements ein leeres Element gezeigt, das in ihm liegt –
+        bei einer Anmerkung, die einen einzigen leeren Absatz
+        enthält –, so steht dieses innere Element am Ende der letzten
+        Zeile des äußeren (<code class="property">stood</code>).
+        <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code> prüft die erzeugte
+        Zeile an der Zeile, die die Satzmaschine erzeugt, sobald ein
+        Zeichen hineingetippt ist (Oberkante, Höhe, Grundlinie, die
+        Form der Schreibmarke), für jede der drei Satzmaschinen.</p>
+</section>
+<section id="dev-geometry-lone" class="section">
+<h3 class="title"><span class="label">11.3.7. </span>Ein Absatz, der in einem Modus für ein Element ohne Inhalt erzeugt wurde, ist die Zeile dieses Elements</h3>
+<p class="para"><span id="dev-geometry-lone-indexterm-1" class="indexterm"></span>Der erste Absatz eines Listenpunkts wird von der Regel des
+        Listenpunkts gesetzt, hinter dessen Aufzählungszeichen; eine
+        Überschrift von der Regel ihres Abschnitts. Beide werden von
+        der Regel eines <em class="emphasis">anderen</em> Elements erzeugt,
+        wobei das Element selbst in einem Modus verarbeitet wird. Für
+        ein solches Element schreibt die Satzmaschine keine Marke; sie
+        nennt das Element bei der Zeile, an Position 8. Solange das
+        Element Text hat, sagen seine Textläufe, wo es ist. Solange es
+        keinen hat, sagt das nur diese Position, und die Zeile enthält
+        ein Aufzählungszeichen oder eine Nummer und kein Zeichen des
+        Dokuments. <code class="property">lone</code> ist die Menge solcher
+        Elemente, die keinen Inhalt haben, und die Zeile gehört ihnen,
+        mit einer einzigen Kante hinter dem, was das Stylesheet dort
+        gesetzt hat.</p>
+<p class="para">Drei Dinge sind einzuhalten:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Ob eine Zeile ein Kandidat ist, ergibt sich allein aus
+            der Seite (<code class="property">paragraph</code> unter 0,
+            <code class="property">moded</code> mindestens 0, nicht noch einmal
+            gesetzt, kein Textlauf des Dokuments); ob ihr Element
+            Inhalt hat, kann nur der Kern sagen. Die Frage steht also
+            mit den anderen in <code class="property">asked</code> des Teils,
+            und die Menge <code class="property">lone</code> in
+            <code class="property">blocks_told</code> des Editors wird in
+            <code class="methodname">Editor.#take</code> verschoben und anhand
+            aller Seiten bereinigt
+            (<a class="xref" href="dev-editor.html#dev-editor-take">Abschnitt 12.5.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Hat ein Element mehrere solche Zeilen, seine Überschrift
+            und seine Zeile im Inhaltsverzeichnis, so wird die erste
+            genommen, die an oder hinter der Stelle liegt, an der das
+            Element <em class="emphasis">vor</em> ihm beginnt: Das
+            Inhaltsverzeichnis steht vor dem Text. Ein Vorkommen eines
+            leeren Elements in einem Modus
+            <em class="emphasis">hinter</em> dem Text (ein
+            Abbildungsverzeichnis am Ende) würde fälschlich genommen;
+            die Seite sagt nicht mehr, als sie sagt.</p>
+</li>
+<li class="listitem"><p class="para">Eine solche Zeile geht einer Zeile vor, die für das
+            Element dort <em class="emphasis">erzeugt</em> wurde, wo ein
+            umgebendes Element beginnt: Die erzeugte Zeile stand nur da,
+            weil die andere fehlte.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> zeigt rund ein
+        Dutzend Mal eine Schreibmarke in einem Element ohne Inhalt
+        (einer Überschrift, dem ersten Absatz von Listenpunkten, die
+        Absätze enthalten), mit DocBooks eigenem Dokumenttyp und mit
+        dem der Testvorlage.</p>
+</section>
+<section id="dev-geometry-white" class="section">
+<h3 class="title"><span class="label">11.3.8. </span>Ein Textlauf aus Leerraum hat keine Textoperation</h3>
+<p class="para">Leerraum zwischen Wörtern ist ein Textlauf mit
+        <code class="property">op</code> <code class="literal">null</code>: Er hat eine
+        Breite und eine Anzahl, aber weder Schrift noch Größe noch
+        Grundlinie. Wer liest, wie ein Textlauf gesetzt ist
+        (<code class="methodname">Editor.#ink</code> für die Form der
+        Schreibmarke), fragt nach einem Textlauf, der eine Operation
+        hat, und geht sonst zu einem Nachbarn. Eine Schreibmarke, die
+        hinter einem Leerzeichen stand und dessen Textlauf las, hatte
+        gar keine Form.</p>
+</section>
+<section id="dev-geometry-links" class="section">
+<h3 class="title"><span class="label">11.3.9. </span>Links werden aus den Operationen selbst gelesen</h3>
+<p class="para"><span id="dev-geometry-links-indexterm-1" class="indexterm"></span>Die Links, die ein Stylesheet erzeugt, sind Operationen der
+        Seite. <code class="methodname">Geometry<wbr>.link_at</code> filtert sie
+        einmal je Seitenobjekt heraus (<code class="constant">LINKS</code>) und
+        behält die Operationen selbst, keine Kopien: Ein Link, der sein
+        Ziel über ein Element nennt (<code class="literal">#e:</code> und der
+        Index), wird von <code class="function">shift_page</code> an Ort und
+        Stelle umgeschrieben, und eine Kopie würde weiter den alten
+        Index nennen. Ein Link über eine ID (<code class="literal">#</code> und
+        die ID) muss nicht verschoben werden; der Editor löst ihn mit
+        <code class="methodname">Core.with_id</code> auf, wenn ihm gefolgt
+        wird.</p>
+<p class="para">Von mehreren Links über einem Punkt wird der letzte
+        genommen, den die Seite meldet, also der innerste.
+        <code class="methodname">Geometry<wbr>.in_text</code> sagt, ob der Punkt in
+        einer Zeile liegt, die Text des Dokuments enthält, und das
+        entscheidet, ob ein einfacher Klick dem Link folgt oder die
+        Schreibmarke dorthin stellt
+        (<a class="xref" href="dev-view.html#dev-view-links">Abschnitt 13.5.9</a>). Die Stylesheets der
+        Testvorlagen erzeugen keine Links;
+        <code class="filename">tests/<wbr>web/<wbr>links.mjs</code> schreibt ein Stylesheet,
+        das Links erzeugt, in eigene Dateien und folgt einem Link,
+        nachdem vor dessen Ziel Elemente hinzugekommen sind.</p>
+</section>
+<section id="dev-geometry-rules" class="section">
+<h3 class="title"><span class="label">11.3.10. </span>Welche Regel ein Stück einer Seite gesetzt hat, steht bei jeder Seite, in Nummern, die nur ihr gehören</h3>
+<p class="para"><span id="dev-geometry-rules-indexterm-1" class="indexterm"></span>Eine Satzmaschine, deren <code class="option"><span class="nb">--o</span>rigins</code> die Regeln
+        nennt, gibt einer Seite drei weitere Arrays.
+        <code class="property">rules</code> führt die Konstruktionsregeln auf,
+        die die Seite nennt, jede als
+        <code class="literal">[file, line, character, mode, kind, within]</code>;
+        <code class="property">taken</code> führt jeden Weg auf, auf dem eine
+        Regel erreicht wurde, als <code class="literal">[rule, under]</code>: ein
+        Eintrag von <code class="property">rules</code> und der Eintrag von
+        <code class="property">taken</code>, von dem aus sie erreicht wurde;
+        <code class="property">by</code> ist <code class="literal">[lines, marks,
+        runs]</code>, je ein Eintrag von <code class="property">taken</code> für
+        jede Zeile, für jede Marke und für jeden Textlauf, den eine
+        andere Regel gesetzt hat als die seiner Zeile.</p>
+<p class="para"><code class="methodname">Geometry<wbr>.rules_of</code> nennt für ein
+        Element die Regeln, die es dort gesetzt haben, wo es steht,
+        jede mit ihrer Kette bis zur Wurzel: die Regel, die seinen
+        Absatz erzeugt hat, die Regel, die seinen Text in einer Zeile
+        gesetzt hat, wenn das eine andere ist, und die Regel, die im
+        Anfangsmodus für das Element genommen wurde, wenn das wiederum
+        eine andere ist. <code class="methodname">Geometry<wbr>.set_by</code> antwortet
+        in der Gegenrichtung: Für ein Prädikat über Regeln nennt sie die
+        Rechtecke und Elemente, die von einer Regel gesetzt wurden, auf
+        die es zutrifft. <code class="property">says_rules</code> ist falsch bei einer
+        Satzmaschine, die nichts davon meldet, und beide Methoden
+        antworten dann nichts.</p>
+<p class="para">Was hier einzuhalten ist, betrifft die Nummern. Eine
+        Seite nennt ihre Regeln mit eigenen Nummern, damit eine Seite,
+        die ohne die anderen noch einmal gesetzt wird und dieselbe
+        geblieben ist, auch denselben Text ergibt. Nichts in diesen
+        drei Arrays ist der Index eines Elements, also hat
+        <code class="function">shift_page</code> darin nichts zu verschieben;
+        und nichts darf unter diesen Nummern über Seiten hinweg
+        aufbewahrt werden, weil Eintrag 3 der
+        <code class="property">rules</code> einer Seite auf der nächsten eine
+        andere Regel bezeichnet. Beide Methoden gehen deshalb Seite für Seite
+        vor und machen aus jeder Nummer die Regel selbst
+        (<code class="literal">{ file, line, character, mode, kind, within }</code>),
+        bevor sie vergleichen oder antworten. Die Datei ist so
+        angegeben, wie der Parser der Satzmaschine die Entität
+        aufgelöst hat, und die Zeile ist eine Zeile des Textes, den die
+        Satzmaschine bekommen hat; was ein Bedienfeld neben den Seiten
+        daraus macht, steht in <a class="xref" href="dev-sheet.html">Kapitel 17</a>.
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> sichert beide
+        Richtungen: Der Test tippt in das Stylesheet, ändert das
+        Dokument und prüft einen Editor, der seine Seiten aufbewahrt, an
+        einem, der alles setzt.</p>
+</section>
+</section>
+<section id="dev-geometry-tests" class="section">
+<h2 class="title"><span class="label">11.4. </span>Die Tests</h2>
+<p class="para"><span id="dev-geometry-tests-indexterm-1" class="indexterm"></span><span id="dev-geometry-tests-indexterm-2" class="indexterm"></span><span id="dev-geometry-tests-indexterm-3" class="indexterm"></span>Kein Test importiert die Geometrie allein; sie wird über den
+      Editor geprüft, denn so werden ihre Antworten verwendet.
+      <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code> prüft jede Kante des
+      Briefs am Dokument, in beiden Richtungen.
+      <code class="filename">tests/<wbr>web/<wbr>book.mjs</code> sichert die eine Stelle
+      von mehrfach gezeigtem Text und gibt aus, wie jede gefunden
+      wurde:</p>
+<pre class="screen">
+dazy-book: PASS (5 pages, 540 runs, 1375 characters shown, the 1165 of the document among them each at its one place (1165 looked at closely); 7 elements shown more than once: 4 beside lines set again, 0 beside a mode, 3 between their neighbours, 0 nearest to them)</pre>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> ist der Test für
+      alles, was von einem Setzen zum nächsten aufbewahrt wird, und
+      derjenige, der nach jeder Änderung an
+      <code class="function">part_of</code>, <code class="function">shift_page</code>
+      oder <code class="methodname">Geometry.#place</code> laufen muss; seine
+      Zeile endet mit „the places of 1525 pages taken as they
+      were kept and of 475 worked out, each time what every page worked
+      out anew says“ (die Stellen von 1525 Seiten so genommen,
+      wie sie aufbewahrt waren, und die von 475 ausgerechnet, jedes Mal
+      das, was sich ergibt, wenn jede Seite neu ausgerechnet wird).
+      <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>links.mjs</code> und
+      <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> sichern die Abschnitte
+      oben, in denen sie genannt sind. Jeder Test wird so ausgeführt, wie
+      <code class="filename">tests/<wbr>web.sh</code> ihn ausführt:</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/book.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/notes.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/exact.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-engine.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. Die Satzmaschine</span></a><a rel="next" class="next" href="dev-editor.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Der Editor ohne Bildschirm</span></a></nav>
+</footer>
+</body>
+</html>

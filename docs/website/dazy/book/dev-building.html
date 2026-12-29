@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-overview.html" title="Chapter 1. What dazy Is Made Of">
 <link rel="next" href="dev-testing.html" title="Chapter 3. The Tests">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-building.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Building It</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What dazy Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-building.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-building" class="chapter">
@@ -48,7 +50,8 @@
 <li class="section"><a href="dev-building.html#dev-building-lists"><span class="label">2.10.4. </span>A new module is named in every list that copies modules</a></li>
 <li class="section"><a href="dev-building.html#dev-building-outfit-quiet"><span class="label">2.10.5. </span>A build without the outfit says one line and goes on</a></li>
 <li class="section"><a href="dev-building.html#dev-building-help-quiet"><span class="label">2.10.6. </span>A build without the handbooks says one line and goes on</a></li>
-<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.10.7. </span>The tool is started at the root of the tree</a></li>
+<li class="section"><a href="dev-building.html#dev-building-help-whole"><span class="label">2.10.7. </span>A build has the handbooks in every language of the tree, or it has none</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.10.8. </span>The tool is started at the root of the tree</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.11. </span>The Tests That Hold It</a></li>
@@ -395,9 +398,10 @@ dazy: http://127.0.0.1:61318/</pre>
       lies beside it (<a class="xref" href="dev-books.html#dev-books-languages">Section 25.10</a>), whose
       pages go into a directory of the language's name under it. Then
       it writes <code class="filename made">page<span class="nb">/h</span>elp/<wbr>help.json</code>
-      with the languages it set, and says</p>
+      with the languages it set, and says of each how many pages lie
+      where -- here of a tree that has the books in German too:</p>
 <pre class="screen">
-app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en)</pre>
+app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en), <var class="replaceable">n</var> pages under page/help/de (de)</pre>
 <p class="para">The script that sets the books wants the engine as a program.
       The build has the engine as a module for WebAssembly, and takes
       one of two:</p>
@@ -432,7 +436,11 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
       of the machine. On the machine this chapter was run on the
       program set the 77 pages of the three books in three and a half
       seconds and the module under node in five; the rest of a build
-      whose parts the tool has in its cache takes one. Whoever builds
+      whose parts the tool has in its cache takes one. With the books
+      in two languages the engine runs four times in place of once:
+      each set is read once more for the names of its pages, to
+      which the pages of the other lead
+      (<a class="xref" href="dev-books.html#dev-books-languages-switch">Section 25.10.2</a>). Whoever builds
       again and again and does not look at the help leaves it out
       with <code class="envar">DAZY_HELP</code>:</p>
 <pre class="programlisting">
@@ -450,11 +458,13 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
         <code class="envar">DAZY_HELP_PDFS</code> is the address up to the name of
         a book; <code class="literal"><span class="nb">-i</span>nstall.pdf</code>,
         <code class="literal"><span class="nb">-u</span>ser.pdf</code> and
-        <code class="literal"><span class="nb">-d</span>eveloper.pdf</code> are put behind it:</p>
+        <code class="literal"><span class="nb">-d</span>eveloper.pdf</code> are put behind it, and for
+        the pages of another language the same with that language
+        before the ending, <code class="literal"><span class="nb">-u</span>ser.de.pdf</code>:</p>
 <pre class="programlisting">
 <code class="language-sh">DAZY_HELP_PDFS=https://example.org/books/dazy app/build.sh ~/dazy</code></pre>
 <p class="para"><code class="filename">tools/<wbr>release.sh</code> sets it to the
-        address the three files of its own release will have, so the
+        address the books of its own release will have, so the
         handbooks of an installed application lead to the books of
         exactly that application; it does not set it for a trial,
         whose files hang nowhere. Without the variable no page names
@@ -469,12 +479,25 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
         <code class="filename">book<span class="nb">/s</span>tyle/<wbr>dazy-<wbr>book-<wbr>html.dsl</code>; <a class="xref" href="dev-books.html#dev-books-html">Section 25.6.3</a>), so a release, whose files are
         named after it, defines nothing of the stylesheet again. As it
         comes a file is <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>.
-        <code class="filename">tools/<wbr>release.sh</code> still looks for the three
+        <code class="filename">tools/<wbr>release.sh</code> still looks for the
         addresses in the first page it built and stops without them:
         a parameter renamed in the stylesheet and not in the script
-        would lead the pages to files that do not exist. The PDFs of
-        a set in another language are named by no build yet; where a
-        release hangs those is not decided.</p>
+        would lead the pages to files that do not exist.</p>
+<p class="para">The pages of a set in another language lead to the books
+        in that language. Their files lie where the English ones lie
+        and say the language before their ending,
+        <code class="filename made">dazy<span class="nb">-u</span>ser<wbr>.de.pdf</code> beside
+        <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>: for such a set
+        the build hands the script the same two variables and a
+        third, <code class="envar">SET_PDF_<wbr>SUFFIX</code>, a dot and the language
+        (<code class="code">%book<span class="nb">-p</span>df-<wbr>suffix%</code> in the stylesheet).
+        <code class="filename">tests/<wbr>app.sh</code> tells its build an address
+        that leads nowhere, so that
+        <code class="filename">tests/<wbr>help.mjs</code> holds what is written
+        into the pages: the first page of each language leads to a
+        file for each of its books, the first page of a book to its
+        own, and the addresses of two languages differ in nothing but
+        the language before the ending.</p>
 </section>
 </section>
 <section id="dev-building-variables" class="section">
@@ -620,7 +643,7 @@ app: the handbooks are NOT in this build -- no engine to set them with: DAZZLE n
         Such a build writes
         <code class="filename made">page<span class="nb">/h</span>elp/<wbr>help.json</code> with no
         language in it, its page shows no entry for help
-        (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.30</a>), and
+        (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.31</a>), and
         <code class="filename">tests/<wbr>help.mjs</code> skips by name what needs
         the pages. A directory <code class="filename made">page<span class="nb">/h</span>elp/</code>
         of a build before is taken away first, so that an application
@@ -632,8 +655,51 @@ app: the handbooks are NOT in this build -- no engine to set them with: DAZZLE n
         address fails the build with status 1: that is a mistake of
         whoever called it, not a state of the tree.</p>
 </section>
+<section id="dev-building-help-whole" class="section">
+<h3 class="title"><span class="label">2.10.7. </span>A build has the handbooks in every language of the tree, or it has none</h3>
+<p class="para"><span id="dev-building-help-whole-indexterm-1" class="indexterm"></span>Where the tree has the books in two languages, the build
+        sets both, and where one of the two is not set it has neither:
+        the directory <code class="filename made">page<span class="nb">/h</span>elp/</code> is
+        taken away, <code class="filename made">page<span class="nb">/h</span>elp/<wbr>help.json</code>
+        says no language, and the one line says what the script
+        said and, behind it, the first error of the engine, which
+        names the file -- here of a German chapter with a paragraph
+        that does not end:</p>
+<pre class="screen">
+app: the handbooks are NOT in this build -- the books are not set (en): <var class="replaceable">what the script said</var> -- chapters/de/intro.xml:160:5:E: document type does not allow element "para" here; ...</pre>
+<p class="para">The reason is on the pages themselves. Where two sets lie
+        in <code class="filename">book/</code>, every page is written with a
+        way to the same page of the other language
+        (<a class="xref" href="dev-books.html#dev-books-languages-switch">Section 25.10.2</a>), and the script that
+        sets one set reads the other to know which pages it has --
+        which is why the line above says the English books were not
+        set, of a fault in a German chapter. An application with the
+        English pages and without the German
+        ones would lead a reader to nothing from the head of every
+        page; and English pages set as if there were no second
+        language would be an application that says less than its
+        tree, which nobody would see until a reader asked for the
+        German books. So there is no half: a German chapter that does
+        not parse costs a build its English handbooks too, and the
+        line says where to look. A release stops at that line as at
+        every build without handbooks
+        (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>).</p>
+<p class="para">The loop over the sets in
+        <code class="filename">app<span class="nb">/b</span>uild.sh</code> ends at the first that
+        fails, and <code class="filename made">help.json</code> is
+        written only behind it. A set is the English document, or
+        <code class="filename made">book<span class="nb">/d</span>azy-<wbr>book<wbr>.<var class="replaceable">language</var>.xml</code>
+        for a language of small letters, as
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> reads them: a
+        file named otherwise beside them is no set, and is passed
+        over. <code class="filename">tests/<wbr>help.mjs</code> holds that a build
+        the suite made itself has the handbooks in exactly the
+        languages the tree has a set in, and that every language
+        <code class="filename made">help.json</code> names has its
+        first page, its style sheet and its search.</p>
+</section>
 <section id="dev-building-root" class="section">
-<h3 class="title"><span class="label">2.10.7. </span>The tool is started at the root of the tree</h3>
+<h3 class="title"><span class="label">2.10.8. </span>The tool is started at the root of the tree</h3>
 <p class="para"><span id="dev-building-root-indexterm-1" class="indexterm"></span>The packages <code class="literal">dazy</code>,
         <code class="literal">dazyhost</code> and <code class="literal">opensp</code> are
         found under <code class="filename">packages/</code> of the directory the

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 24. Die Ansicht und ihre Bedienfelder – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite">
+<link rel="prev" href="editor-api.html" title="Kapitel 23. Der Editor ohne Bildschirm">
+<link rel="next" href="host.html" title="Kapitel 25. Dokumente, Regeln und Dateien eines Hosts">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../view-api.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-embedding.html">Teil IV. Der Editor in einer eigenen Seite</a></li><li><span aria-current="page">Kapitel 24. Die Ansicht und ihre Bedienfelder</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="editor-api.html" title="Kapitel 23. Der Editor ohne Bildschirm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-embedding.html" title="Teil IV. Der Editor in einer eigenen Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="host.html" title="Kapitel 25. Dokumente, Regeln und Dateien eines Hosts"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../view-api.html">English</a></nav>
+</header>
+<main id="text">
+<section id="view-api" class="chapter">
+<h1 class="title"><span class="label">Kapitel 24. </span>Die Ansicht und ihre Bedienfelder</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="view-api.html#view-make"><span class="label">24.1. </span>Eine Ansicht erzeugen</a></li>
+<li class="section"><a href="view-api.html#view-listen"><span class="label">24.2. </span>Worauf eine Seite lauscht</a><ol>
+<li class="section"><a href="view-api.html#view-links"><span class="label">24.2.1. </span>Links folgen</a></li>
+</ol>
+</li>
+<li class="section"><a href="view-api.html#view-keys"><span class="label">24.3. </span>Die Tasten, die die Ansicht entgegennimmt</a></li>
+<li class="section"><a href="view-api.html#view-bars"><span class="label">24.4. </span>Zwei Leisten</a></li>
+<li class="section"><a href="view-api.html#view-path"><span class="label">24.5. </span>Der Pfad</a></li>
+<li class="section"><a href="view-api.html#view-tree"><span class="label">24.6. </span>Der Baum, das Menü eines Wortes, die Suchleiste</a></li>
+<li class="section"><a href="view-api.html#view-hints"><span class="label">24.7. </span>Hinweise, Tipps und Symbole</a></li>
+<li class="section"><a href="view-api.html#view-reader"><span class="label">24.8. </span>Für Programme, die den Bildschirm vorlesen</a></li>
+</ol>
+</nav>
+<p class="para"><code class="code">View</code> bringt einen Editor auf einen Bildschirm: die
+    Seiten auf Canvas-Elementen, darüber die Schreibmarke und die Auswahl.
+    Tasten und Zeiger werden in Befehle verwandelt. Um die Ansicht herum stehen
+    Bedienfelder, die eine Seite verwenden oder weglassen kann. Dieses
+    Kapitel führt auf, was eine Ansicht bekommt, was sie einer Seite
+    mitteilt, die zuhört, und jedes Bedienfeld mit dem, was es
+    braucht.</p>
+<section id="view-make" class="section">
+<h2 class="title"><span class="label">24.1. </span>Eine Ansicht erzeugen</h2>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> view = <span class="k">new</span> View(editor, container, { scale, bytes_of, label, page_label, announce, roles, blocks_wait, patience, near, leaves });
+<span class="k">await</span> view.refresh();</code></pre>
+<p class="para"><span id="view-make-indexterm-1" class="indexterm"></span><code class="code">container</code> ist ein Element Ihrer Seite. Die Ansicht
+      legt hinein: für jede Seite des Dokuments einen Rahmen mit einem
+      Canvas darin, die Schreibmarke, das Textfeld, das die Tasten
+      entgegennimmt, und ein Element, das vorgelesen wird, wenn es sich
+      ändert. Ist der Container nicht positioniert, positioniert sie ihn.
+      <code class="code">refresh()</code> zeichnet; danach hält die Ansicht den
+      Bildschirm von selbst auf dem neuesten Stand, nach jedem Befehl, der
+      über <code class="code">run</code> gegeben wird.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">scale</code></td>
+<td class="entry">Wie groß eine Seite gezeichnet wird: 1 ist die Größe des Papiers bei 96 Pixeln je Zoll; ohne Angabe 1.5.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">bytes_of</code></td>
+<td class="entry">Eine Funktion, die zu einem Pfad die Bytes einer Schrift- oder Bilddatei liefert, die die Seiten nennen, oder null. Das Canvas zeichnet mit der Datei, mit der die Satzmaschine gesetzt hat; ohne sie nimmt es als Schrift, was der Browser unter deren Namen hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">label</code>, <code class="code">page_label</code></td>
+<td class="entry">Der Name des Textfelds und der einer Seite (eine Funktion der Seitenzahl und der Anzahl der Seiten), für Programme, die den Bildschirm vorlesen. Ohne Angabe <span class="quote">„Document“</span> und <span class="quote">„Page 2 of 7“</span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">announce</code></td>
+<td class="entry">Eine Funktion, die zum Vorlesen in Worte fasst, was nur das Aussehen der Seite verrät; mit null bleibt es still. Siehe <a class="xref" href="view-api.html#view-reader">Abschnitt 24.8</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">roles</code></td>
+<td class="entry">Was Elemente sind, soweit die Seiten es nicht sagen: <code class="literal">{ title: { heading: 1 } }</code>, wie in den Griffen (<a class="xref" href="handles.html#handles-screen">Abschnitt 20.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">blocks_wait</code></td>
+<td class="entry">Wie viele Millisekunden, nachdem eine Seite gesetzt wurde, ihr Text für Screenreader neben sie geschrieben wird; ohne Angabe 300; 0 heißt sofort.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">patience</code></td>
+<td class="entry">Wie viele Millisekunden eine Folge von Befehlen, auf die nicht gewartet wird, andauern darf, bevor die Seiten gesetzt werden und der Bildschirm auf den neuesten Stand gebracht wird: Das geschieht nach dem letzten Befehl der Folge und, in einer Folge, die nicht endet (eine gedrückt gehaltene Taste), von Zeit zu Zeit; dann wird auch <code class="code">on_change</code> aufgerufen. Ohne Angabe 0: Nach jedem Befehl ist der Bildschirm auf dem neuesten Stand, und <code class="code">on_change</code> wird aufgerufen. Die Anwendung verwendet 1500.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">near</code></td>
+<td class="entry">Welche Seiten gezeichnet und neben ihrem Canvas beschrieben werden. Ohne Angabe jede Seite. <code class="literal">true</code>: die Seiten nahe dem, was das Fenster zeigt, während die anderen ihren Raum behalten; ein Element: die Seiten nahe dem, was dieses Element zeigt, für Seiten, die in ihm scrollen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">leaves</code></td>
+<td class="entry">Ob <kbd class="keycap">Alt</kbd> mit dem Pfeil nach oben oder unten (auf einem Mac <kbd class="keycap">Wahl</kbd> und <kbd class="keycap">Befehl</kbd>) die Schreibmarke aus dem Element, in dem sie steht, an die Stelle zwischen Elementen führt. Ohne Angabe nicht, und die Tasten sind die einfachen Pfeiltasten: Eine Seite, die keine solche Stelle zeigt, kann damit nichts anfangen.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="view-make-indexterm-2" class="indexterm"></span>Von der Ansicht selbst verwendet eine Seite:
+      <code class="code">run(command)</code> (<a class="xref" href="editor-api.html#editor-api-order">Abschnitt 23.12</a>),
+      <code class="code">refresh()</code>, <code class="code">input</code> (das Textfeld: Geben Sie
+      ihm den Fokus zurück, nachdem eine Ihrer Schaltflächen einen Klick
+      bekommen hat, mit
+      <code class="code">view.input<wbr>.focus({ preventScroll: true })</code>),
+      <code class="code">frames</code> (ein Eintrag je Seite, jeder mit seinem Element
+      <code class="code">frame</code> und seinem <code class="code">canvas</code>),
+      <code class="code">scale</code>, <code class="code">waiting</code> (wie viele Befehle noch
+      nicht gelaufen sind) und <code class="code">busy</code> (das Promise des
+      letzten). Ein geändertes <code class="code">scale</code> oder
+      <code class="code">view.stale = true</code> zeichnet beim nächsten Zug jede Seite
+      neu.</p>
+</section>
+<section id="view-listen" class="section">
+<h2 class="title"><span class="label">24.2. </span>Worauf eine Seite lauscht</h2>
+<p class="para"><span id="view-listen-indexterm-1" class="indexterm"></span>Jeder dieser Listener ist eine Eigenschaft der Ansicht, die eine
+      Seite mit einer Funktion belegt. Anfangs sind alle null, und bei den
+      meisten überlässt die Ansicht die Taste oder den Klick dem Browser,
+      solange niemand zuhört.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Listener</th>
+<th class="entry" scope="col">Aufgerufen</th>
+<th class="entry" scope="col">Ohne ihn</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">on_change(view)</code><span id="view-listen-indexterm-2" class="indexterm"></span></td>
+<td class="entry">nach jedem Befehl, wenn der Bildschirm auf dem neuesten Stand ist</td>
+<td class="entry">nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_refused({ reason, detail, node, missed, name })</code><span id="view-listen-indexterm-3" class="indexterm"></span></td>
+<td class="entry">wenn das Dokument einen Befehl abgelehnt hat; <code class="code">name</code> ist das Element, das im Weg war</td>
+<td class="entry">eine Ablehnung bleibt stumm</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_unset({ messages, back })</code><span id="view-listen-indexterm-4" class="indexterm"></span></td>
+<td class="entry">wenn ein Befehl ein Dokument hinterlassen hat, das die Satzmaschine nicht gesetzt hat; die Ansicht hat ihn zurückgenommen (<code class="code">back</code>) und übergibt die Meldungen der Satzmaschine</td>
+<td class="entry">der Fehler geht an die Konsole, und die Seite behält ihre alten Seiten über einem geänderten Dokument</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_find(selected)</code><span id="view-listen-indexterm-5" class="indexterm"></span></td>
+<td class="entry">bei <kbd class="keycap">Strg</kbd>+<kbd class="keycap">F</kbd>, mit dem Text, der ausgewählt ist</td>
+<td class="entry">die Taste gehört dem Browser</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_misspelled({ word, suggestions, x, y, keyboard })</code><span id="view-listen-indexterm-6" class="indexterm"></span></td>
+<td class="entry">beim Kontextmenü auf einem falsch geschriebenen Wort, das dann ausgewählt ist</td>
+<td class="entry">das Menü gehört dem Browser</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_atom({ node, x, y, keyboard })</code><span id="view-listen-indexterm-7" class="indexterm"></span></td>
+<td class="entry">bei einem einfachen Klick auf ein Element, das als Ganzes kommt und geht, und bei <kbd class="keycap">F2</kbd> oder <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Eingabe</kbd> an einem solchen</td>
+<td class="entry">der Klick wählt es aus, mehr nicht; die Tasten tun nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_context({ x, y, keyboard })</code><span id="view-listen-indexterm-8" class="indexterm"></span></td>
+<td class="entry">beim Kontextmenü an jeder anderen Stelle einer Seite; die Schreibmarke wurde dorthin gestellt</td>
+<td class="entry">das Menü gehört dem Browser</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_between({ holder, at, within, before, behind, x, y, keyboard, typed })</code><span id="view-listen-indexterm-9" class="indexterm"></span></td>
+<td class="entry">bei <kbd class="keycap">Eingabe</kbd>, wenn die Schreibmarke zwischen Elementen steht, und mit <code class="code">typed</code> bei Text, der dort getippt wird</td>
+<td class="entry"><kbd class="keycap">Eingabe</kbd> beginnt dort einen Absatz; Text wird abgelehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">on_address({ address, x, y })</code><span id="view-listen-indexterm-10" class="indexterm"></span></td>
+<td class="entry">wenn ein Link, dem gefolgt wurde, aus dem Dokument hinausführt; die Ansicht selbst öffnet nichts</td>
+<td class="entry">nichts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="code">x</code> und <code class="code">y</code> sind ein Punkt im Fenster, an
+      dem ein Menü oder eine Karte erscheinen kann; <code class="code">keyboard</code>
+      sagt, dass das Menü oder die Karte mit einer Taste verlangt wurde;
+      was sich öffnet, sollte dann die Tasten entgegennehmen.</p>
+<p class="para">Drei von ihnen werden von Bedienfeldern belegt, wenn Sie diese
+      verwenden:
+      <code class="code">words</code> belegt <code class="code">on_misspelled</code>,
+      <code class="code">finder</code> belegt <code class="code">on_find</code>, und
+      <code class="code">path_bar</code> belegt <code class="code">on_between</code>.
+      <code class="code">on_unset</code>, <code class="code">on_context</code> und
+      <code class="code">on_address</code> kamen für die Seite der Anwendung hinzu;
+      eine Seite, die sie nicht belegt, hat die Ansicht, wie sie zuvor
+      war.</p>
+<section id="view-links" class="section">
+<h3 class="title"><span class="label">24.2.1. </span>Links folgen</h3>
+<p class="para"><span id="view-links-indexterm-1" class="indexterm"></span>Eine Ansicht folgt Links nur, wenn es ihr gesagt wird:</p>
+<pre class="programlisting">
+<code class="language-javascript">view.links = <span class="n">true</span>;
+view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_blank'</span>, <span class="s">'noopener'</span>); };</code></pre>
+<p class="para">Dann führt ein Klick mit der Befehlstaste dorthin, wohin der
+        Link an diesem Punkt nach Angabe der Seite oder des Dokuments führt
+        (<code class="code">leads_at</code>), und ein einfacher Klick folgt einem Link,
+        den das Stylesheet erzeugt hat, wenn der Punkt in keiner Zeile
+        mit Text des Dokuments liegt. Der Zeiger wird zu einer Hand, wo
+        ein Klick einem Link folgen würde, und solange die Befehlstaste
+        gedrückt gehalten wird, sagt eine Zeile am Zeiger, wohin. Ohne
+        <code class="code">links</code> ist ein Klick ein Klick.</p>
+</section>
+</section>
+<section id="view-keys" class="section">
+<h2 class="title"><span class="label">24.3. </span>Die Tasten, die die Ansicht entgegennimmt</h2>
+<p class="para"><span id="view-keys-indexterm-1" class="indexterm"></span>Die Ansicht nimmt an ihrem Textfeld die Tasten aus <a class="xref" href="keys.html">Anhang A</a> entgegen: die Pfeile mit ihren größeren Schritten,
+      <kbd class="keycap">Pos1</kbd>, <kbd class="keycap">Ende</kbd>, die Bildtasten,
+      <kbd class="keycap">Rücktaste</kbd>, <kbd class="keycap">Entf</kbd>,
+      <kbd class="keycap">Eingabe</kbd>, in einer Tabelle und in einem Listenpunkt
+      <kbd class="keycap">Tab</kbd>, alles auswählen, rückgängig machen und
+      wiederherstellen, dazu <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd>,
+      <kbd class="keycap">I</kbd> und <kbd class="keycap">U</kbd>, wenn der Editor eine
+      Auszeichnung namens <code class="literal">bold</code>,
+      <code class="literal">italic</code> oder <code class="literal">underline</code> hat.
+      Kopieren, Ausschneiden und Einfügen sind die Ereignisse des Browsers
+      am Textfeld, und die Ansicht beantwortet sie.</p>
+<p class="para">Jede andere Taste gehört Ihnen: Die Ansicht hält sie nicht an,
+      und ein Listener Ihrer Seite bekommt sie. So kommt in der Anwendung
+      das Speichern hinzu, und so gibt eine Seite ihren eigenen Griffen
+      Tasten. Eine Ihrer Tasten führt ihren Befehl über
+      <code class="code">view.run</code> aus. Eine Warnung, die Lehrgeld gekostet hat:
+      Der Kern antwortet innerhalb desselben Tasks. Was der Listener
+      einer Taste anstößt, ist also beendet, bevor die Taste zum nächsten
+      Listener weitergegangen ist. Eine Taste, die etwas öffnet, sollte
+      dort angehalten werden (<code class="code">event<wbr>.stopPropagation()</code>), sonst bekommt
+      das, was sie geöffnet hat, dieselbe Taste.</p>
+</section>
+<section id="view-bars" class="section">
+<h2 class="title"><span class="label">24.4. </span>Zwei Leisten</h2>
+<p class="para"><span id="view-bars-indexterm-1" class="indexterm"></span>Beide sind Funktionen, die ein Element Ihrer Seite mit
+      Schaltflächen füllen und eine Funktion an <code class="code">told</code>
+      anhängen; diese hält den Zustand der Schaltflächen auf dem neuesten
+      Stand, wenn Ihr <code class="code">on_change</code> sie aufruft (<a class="xref" href="pieces.html#pieces-second">Abschnitt 22.6</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">bar(element, editor, view, handles, told, { history })</code><span id="view-bars-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Leiste aus den Griffen (<code class="filename">bar.mjs</code>):
+            eine Schaltfläche für jede Auszeichnung, eine Liste für die
+            Auszeichnungen aus <code class="literal">inline</code>, die Liste der Verweise,
+            Abschnitte, Begriffe, die Listen, die Attribute von Absätzen
+            und die Tabelle, unter den Namen, die die Griffe ihnen geben,
+            und jedes nur, wenn es seinen Griff gibt. Mit
+            <code class="code">history: false</code> lässt sie
+            <span class="guibutton">undo</span> (rückgängig) und
+            <span class="guibutton">redo</span> (wiederherstellen) weg. Das ist
+            die Leiste für eine Seite, die den Dokumenttyp nicht sehen
+            lässt. Sie blieb, wie sie ist, als die Anwendung eine eigene
+            Leiste bekam.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">element_<wbr>bar(element, editor, view, told, { handles, history, path, tips, icons })</code><span id="view-bars-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Leiste aus dem Dokumenttyp
+            (<code class="filename">elements.mjs</code>): die Elemente, die das
+            Dokument im Text verwendet, als Schaltflächen, ein Feld für
+            alle anderen und darunter das, was mit Absätzen geschieht,
+            wobei jede Schaltfläche das Element nennt, das kommt. Bekommt sie
+            das Objekt, das ein <code class="code">path_bar</code> zurückgegeben hat,
+            öffnet sie die Karten dieses Pfads für Elemente, bei denen
+            nach Attributen gefragt wird; bekommt sie <code class="code">tips</code>
+            und <code class="code">icons</code> (siehe unten), zeigt sie diese. Die
+            Leiste kam für die Anwendung hinzu.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nötig ist keine von beiden. Eine eigene Leiste besteht aus
+      ein paar Schaltflächen, die
+      <code class="code">view.run(() =&#62; editor<wbr>.toggle('bold'))</code> aufrufen und in
+      <code class="code">told</code> <code class="code">editor<wbr>.marks_now()</code> lesen;
+      unterbinden Sie an einer Schaltfläche das Standardverhalten von
+      <code class="literal">mousedown</code>, sonst nimmt sie dem Text den
+      Fokus.</p>
+</section>
+<section id="view-path" class="section">
+<h2 class="title"><span class="label">24.5. </span>Der Pfad</h2>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips });</code></pre>
+<p class="para"><span id="view-path-indexterm-1" class="indexterm"></span><span id="view-path-indexterm-2" class="indexterm"></span>Der Pfad ist die Reihe, die die Elemente nennt, in denen die
+      Schreibmarke steht, vom Dokumentelement abwärts, mit
+      <span class="guibutton">insert …</span> (einfügen …) für den Katalog der
+      Schreibmarke (<code class="filename">path.mjs</code>). Steht der Zeiger über einem
+      Namen, wird auf den Seiten gezeichnet, wie weit dieses Element reicht;
+      ein Klick öffnet seine Karte: seine Attribute, jedes so, wie seine
+      Deklaration es zulässt, was vor und hinter dem Element hereinkommt
+      und was darum herum gelegt werden kann. Zwischen Elementen endet
+      die Reihe mit den
+      beiden Tags der Stelle, und der Katalog der Stelle wird an der
+      Schreibmarke gezeigt. Das Modul bringt seine eigene Stilvorlage für
+      die Reihe und die Karten mit.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">asked</code><span id="view-path-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="literal">{ element: [attribute, …] }</code>: Attribute, nach denen bei einem Element gefragt wird, wenn es hereinkommt, obwohl seine Deklaration sie nicht verlangt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">used</code></td>
+<td class="entry">In einer Karte hat ein Attribut, das das Dokument an Elementen dieses Namens verwendet, sofort sein Feld und bietet die Werte an, die es im Dokument hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">selected</code></td>
+<td class="entry">Ist genau ein Element alles, was ausgewählt ist, nennt die Reihe es hinter denen, in denen es liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">over</code></td>
+<td class="entry">Ein Element, das Text aufnimmt und bei dem nach Attributen gefragt wird, wird samt diesen Attributen in einem Schritt über das Ausgewählte gelegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">tips</code></td>
+<td class="entry">Die Tipps des Dokumenttyps, aus <code class="code">tips_of</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="code">used</code>, <code class="code">selected</code>, <code class="code">over</code>
+      und <code class="code">tips</code> kamen für die Anwendung hinzu und sind ohne
+      Angabe ausgeschaltet; die Beispielseite gibt allein
+      <code class="code">asked</code> an. <span id="view-path-indexterm-4" class="indexterm"></span>Was die Funktion zurückgibt,
+      ist für die Seite bestimmt: <code class="code">asks(name)</code>,
+      <code class="code">take(anchor, name)</code>, <code class="code">here()</code> und
+      <code class="code">card_at({ x, y })</code>, das die Karte des Elements an der
+      Schreibmarke dort öffnet, wo der Zeiger ist. Die Anwendung belegt
+      damit das <code class="code">on_context</code> der Ansicht:</p>
+<pre class="programlisting">
+<code class="language-javascript">view.on_context = at =&#62; path.card_at(at);</code></pre>
+</section>
+<section id="view-tree" class="section">
+<h2 class="title"><span class="label">24.6. </span>Der Baum, das Menü eines Wortes, die Suchleiste</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">tree_panel(element, editor, view, told, { most, hands })</code><span id="view-tree-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Struktur, Ebene für Ebene
+            (<code class="filename">tree.mjs</code>): eine Zeile je Element mit dem
+            Anfang seines Textes (höchstens <code class="code">most</code> Zeichen,
+            48), die Stellen zwischen Elementen und ein Menü an einer
+            Zeile. Der Baum folgt der Schreibmarke und fragt nur nach den
+            Zeilen, die offen sind; so kostet ein Buch nicht mehr als ein
+            Brief. <code class="code">hands</code> steht für das, was die Seite für
+            Dateien tut und was der Editor nicht kann,
+            <code class="literal">{ include(holder, at, name), candidates() }</code>;
+            fehlt es, bietet das Menü nichts dergleichen an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">words(menu, editor, view, { learned, more })</code><span id="view-tree-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Menü eines falsch geschriebenen Wortes
+            (<code class="filename">words.mjs</code>) in einem Ihrer Elemente, das
+            dort gezeigt wird, wo nach dem Wort gefragt wurde.
+            <code class="code">learned(word)</code> wird aufgerufen, wenn der Benutzer
+            ein Wort für richtig erklärt, für eine Seite, die solche
+            Wörter aufbewahrt; <code class="code">more({ word, x, y })</code> kann
+            eigene Zeilen hinzufügen,
+            <code class="literal">[{ label, open }]</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">finder(element, editor, view)</code><span id="view-tree-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Leiste zum Suchen und Ersetzen
+            (<code class="filename">find.mjs</code>) in einem Ihrer Elemente, das
+            bis <kbd class="keycap">Strg</kbd>+<kbd class="keycap">F</kbd> verborgen
+            ist.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="view-hints" class="section">
+<h2 class="title"><span class="label">24.7. </span>Hinweise, Tipps und Symbole</h2>
+<p class="para"><span id="view-hints-indexterm-1" class="indexterm"></span><code class="filename">hints.mjs</code> liest die Hinweise eines
+      Dokumenttyps aus einem Kern, der das Dokument geöffnet hat; <a class="xref" href="hints-reference.html">Anhang B</a> enthält das Vokabular.</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">await</span> core.open(<span class="s">'memo.xml'</span>, { declaration: <span class="s">'xml.dcl'</span> });
+<span class="k">const</span> hints = <span class="k">await</span> hints_of(core);          <span class="c">// { version, own, handles, left, errors, warnings, … }</span>
+<span class="k">const</span> tips = tips_of(hints);                 <span class="c">// tips.element(name, parent), tips.attribute(element, name), tips.value(element, name, value)</span>
+<span class="k">const</span> icons = icons_of(hints, handles);      <span class="c">// of icons.mjs</span></code></pre>
+<p class="para"><code class="code">hints<wbr>.handles</code> sind Optionen für einen
+      <code class="code">Editor</code>; <code class="code">tips</code> geht an
+      <code class="code">path_bar</code> und <code class="code">element_bar</code>,
+      <code class="code">icons</code> an <code class="code">element_bar</code>.
+      <code class="code">hints_<wbr>of(core, { under })</code> legt Hinweise unter einen
+      Dokumenttyp, der keine hat: <code class="code">under</code> sind die Zeilen
+      einer Datei mit Hinweisen; <code class="code">lines_<wbr>of(text)</code> schneidet
+      diese Zeilen aus dem Text der Datei. <code class="code">read_hints</code> und
+      <code class="code">handles_of</code> sind die beiden Schritte von
+      <code class="code">hints_of</code> für ein Programm, das die Deklarationen von
+      anderswo hat, und <code class="code">catalogue_<wbr>of(core)</code> liefert jedes
+      Element des Dokumenttyps mit seiner Deklaration, seinen Tipps und
+      seinen Rollen in einem einzigen Objekt. All das kam für die
+      Anwendung hinzu; die Leiste aus den Griffen und der Pfad ohne
+      Optionen kennen keine Hinweise.</p>
+</section>
+<section id="view-reader" class="section">
+<h2 class="title"><span class="label">24.8. </span>Für Programme, die den Bildschirm vorlesen</h2>
+<p class="para"><span id="view-reader-indexterm-1" class="indexterm"></span>Ein Canvas sagt einem Screenreader nichts. Die Ansicht gibt das
+      Dokument daneben auf drei Arten wieder.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Textfeld, das niemand sieht, enthält den Absatz, in dem
+          die Schreibmarke steht, als reinen Text, und seine Auswahl ist
+          die des Editors. Seine Zeilen sind die Zeilen der
+          Seite. Ein Screenreader liest Zeichen, Wörter und die Auswahl
+          aus ihm wie aus jedem Textfeld.</p>
+</li>
+<li class="listitem"><p class="para">Was nur das Aussehen einer Seite verrät, wird aus einem
+          Element vorgelesen, das angesagt wird, wenn es sich ändert:
+          dass die Schreibmarke in einen gesperrten Teil gekommen ist
+          oder ihn verlassen hat, dass sie an einem Element steht, das
+          als Ganzes kommt und geht, dass sie in einem falsch
+          geschriebenen Wort steht, dass sie auf eine andere Seite
+          gekommen ist, und zwischen welchen Elementen sie steht. Die
+          Worte sind englisch und kommen aus der Funktion
+          <code class="code">announced(kind, details)</code>, die das Modul
+          exportiert; geben Sie der Option <code class="code">announce</code> für eine
+          andere Sprache eine eigene Funktion. Die Arten sind
+          <code class="literal">'page'</code>, <code class="literal">'locked'</code>,
+          <code class="literal">'unlocked'</code>, <code class="literal">'atom'</code>,
+          <code class="literal">'misspelled'</code> und
+          <code class="literal">'between'</code>, und eine Art, die einen leeren
+          Text bekommt, wird nicht angesagt.</p>
+</li>
+<li class="listitem"><p class="para">Neben jedem Canvas steht der Text seiner Seite als
+          Elemente, die niemand sieht: Absätze in Lesereihenfolge,
+          Überschriften, soweit <code class="code">roles</code> sie nennt, die
+          Listenpunkte der Listen des Editors als Liste, die Zellen
+          seiner Tabelle als Tabelle. Das Canvas selbst ist vor dem
+          Screenreader verborgen.</p>
+</li>
+</ul>
+</div>
+<p class="para">All das ist unter node an einem Stellvertreter für die Elemente
+      des Browsers getestet. Vorgelesen hat es noch kein Screenreader
+      (<a class="xref" href="limits.html#limits-yet-reader">Abschnitt 12.2.5</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="editor-api.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 23. Der Editor ohne Bildschirm</span></a><a rel="next" class="next" href="host.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 25. Dokumente, Regeln und Dateien eines Hosts</span></a></nav>
+</footer>
+</body>
+</html>

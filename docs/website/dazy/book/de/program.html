@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang C. Das lokale Programm – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="hints-reference.html" title="Anhang B. Die Hinweise: eine Referenz">
+<link rel="next" href="not-here.html" title="Anhang D. Was nicht enthalten ist">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../program.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang C. Das lokale Programm</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="hints-reference.html" title="Anhang B. Die Hinweise: eine Referenz"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="not-here.html" title="Anhang D. Was nicht enthalten ist"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../program.html">English</a></nav>
+</header>
+<main id="text">
+<section id="program" class="appendix">
+<h1 class="title"><span class="label">Anhang C. </span>Das lokale Programm</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="program.html#program-arguments"><span class="label">C.1. </span>Argumente und Optionen</a><ol>
+<li class="section"><a href="program.html#program-running"><span class="label">C.1.1. </span>Wenn schon ein Programm läuft</a></li>
+</ol>
+</li>
+<li class="section"><a href="program.html#program-files"><span class="label">C.2. </span>Die Dateien, die es liest und aufbewahrt</a></li>
+<li class="section"><a href="program.html#program-address"><span class="label">C.3. </span>Die Adresse der Seite</a></li>
+<li class="section"><a href="program.html#program-safety"><span class="label">C.4. </span>Was es beantwortet und worauf es zugreift</a></li>
+</ol>
+</nav>
+<p class="para"><span id="program-indexterm-1" class="indexterm"></span><span id="program-indexterm-2" class="indexterm"></span>Die Anwendung ist eine Seite und ein kleines Programm, das sie
+    ausliefert und für sie auf die Verzeichnisse zugreift, die Sie
+    öffnen. Dieser Anhang ist die Referenz für dieses Programm: seine
+    Argumente und Optionen, was ein zweiter Start tut, während schon ein
+    Programm läuft, die Dateien, die es liest und aufbewahrt, die Parameter der
+    Adresse der Seite, und was es beantwortet und worauf es
+    zugreift.</p>
+<p class="para"><span id="program-indexterm-3" class="indexterm"></span><span id="program-indexterm-4" class="indexterm"></span>Wie das Programm auf einen Rechner kommt, ist Gegenstand eines
+    eigenen Buchs: <a class="xref" href="install-application.html">Kapitel 2, „Die Anwendung installieren“ im Buch <cite>Installation</cite></a> nennt die
+    Zeile, die es installiert, und sagt, was diese Zeile tut; <a class="xref" href="install-working.html">Kapitel 3, „Ein erstes Verzeichnis, und was dazy auf Ihrem Rechner vorfindet“ im Buch <cite>Installation</cite></a> sagt, was es dann auf Ihrem Rechner
+    vorfindet; <a class="xref" href="install-keeping.html">Kapitel 4, „Ein neueres Release, und dazy wieder entfernen“ im Buch <cite>Installation</cite></a> behandelt ein neueres
+    Release und den Weg zurück. Wie es aus seinen Quellen gebaut wird und
+    woraus ein Release besteht, steht für alle, die es ändern, in <a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a> und <a class="xref" href="dev-release.html">Kapitel 24, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<section id="program-arguments" class="section">
+<h2 class="title"><span class="label">C.1. </span>Argumente und Optionen</h2>
+<pre class="screen">
+<kbd class="userinput">dazy [--port <var class="replaceable">n</var>] [--fonts <var class="replaceable">directory</var>]... [--no-fonts]
+     [--dictionary <var class="replaceable">language</var>=<var class="replaceable">path</var>]... [--hyphenation <var class="replaceable">directory</var>]...
+     [--page <var class="replaceable">directory</var>]
+     [<var class="replaceable">directory</var> [<var class="replaceable">document</var> [<var class="replaceable">stylesheet</var> [<var class="replaceable">declaration</var>]]]]</kbd></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><var class="replaceable">Verzeichnis</var></dt>
+<dd class="listitem"><p class="para"><span id="ix.progargs" class="indexterm"></span><span id="program-arguments-indexterm-2" class="indexterm"></span>Das Verzeichnis, das geöffnet wird. Ohne Verzeichnis startet
+            das Programm mit der Seite, die zeigt, was sich öffnen
+            lässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><var class="replaceable">Dokument</var>,
+          <var class="replaceable">Stylesheet</var>,
+          <var class="replaceable">Deklaration</var></dt>
+<dd class="listitem"><p class="para">Das Dokument, das geöffnet wird, das Stylesheet, das es
+            setzt, und eine SGML-Deklaration, die vor dem Dokument
+            gelesen wird: Pfade vom Verzeichnis aus. Was hier genannt
+            wird, geht den eigenen Einstellungen des Verzeichnisses vor
+            (<a class="xref" href="program.html#program-files">Abschnitt C.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--p</span>ort</code><span id="program-arguments-indexterm-3" class="indexterm"></span> <var class="replaceable">n</var></dt>
+<dd class="listitem"><p class="para">Auf diesem Port lauschen. Ohne die Option wählt das
+            System einen freien. Ein Programm, das einen eigenen Port
+            bekommt, steht für sich: Es übergibt sein Verzeichnis keinem
+            Programm, das schon läuft, und es ist auch nicht das
+            Programm, dem spätere Starts ihr Verzeichnis
+            übergeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--f</span>onts</code><span id="program-arguments-indexterm-4" class="indexterm"></span> <var class="replaceable">Verzeichnis</var></dt>
+<dd class="listitem"><p class="para"><span id="program-arguments-indexterm-5" class="indexterm"></span>Die Schriftdateien dieses Verzeichnisses nehmen, anstelle
+            derer, die dort liegen, wo das System seine Schriften
+            aufbewahrt. Kann mehrfach angegeben werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code><span id="program-arguments-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Keine Schriftdateien ausliefern. Die Seiten werden mit
+            den Standardschriften gesetzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--d</span>ictionary</code><span id="program-arguments-indexterm-7" class="indexterm"></span>
+          <var class="replaceable">Sprache</var>=<var class="replaceable">Pfad</var></dt>
+<dd class="listitem"><p class="para"><span id="program-arguments-indexterm-8" class="indexterm"></span>Ein Wörterbuch für die Rechtschreibung einer Sprache:
+            <var class="replaceable">Pfad</var> ohne seine Endungen, sodass
+            <code class="literal">de=<span class="nb">/d</span>ictionaries<span class="nb">/d</span>e_DE</code> die Dateien
+            <code class="filename"><span class="nb">/d</span>ictionaries/<wbr>de_<wbr>DE.aff</code> und
+            <code class="filename"><span class="nb">/d</span>ictionaries/<wbr>de_<wbr>DE.dic</code> liest. Kann
+            mehrfach angegeben werden; das erste ist das Wörterbuch für
+            Text, der keine Sprache angibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--h</span>yphenation</code><span id="program-arguments-indexterm-9" class="indexterm"></span>
+          <var class="replaceable">Verzeichnis</var></dt>
+<dd class="listitem"><p class="para">Ein Verzeichnis mit Trennmustern, nach denen Wörter am
+            Ende einer Zeile getrennt werden, wenn das Stylesheet es
+            verlangt:
+            <code class="filename">hyph-<var class="replaceable">Sprache</var><wbr>.pat.txt</code>
+            und die Datei <code class="filename">.hyp.txt</code> daneben, wie die
+            Satzmaschine sie von der Kommandozeile aus liest (<a class="xref" href="parameters.html#parameters-hyphenation">Abschnitt 15.11</a>). Kann mehrfach angegeben
+            werden; von zwei Dateien gleichen Namens gilt die des zuerst
+            genannten Verzeichnisses.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Zwei weitere Optionen betreffen kein Verzeichnis.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--v</span>ersion</code></dt>
+<dd class="listitem"><p class="para"><span id="program-arguments-indexterm-10" class="indexterm"></span>Ausgeben, was dieses Programm ist, und enden. Ausgegeben wird
+            die erste Zeile der Datei <code class="filename">VERSION</code> neben
+            ihm, die ein Archiv eines Release enthält, oder dass es aus
+            seinen Quellen gebaut wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--p</span>age</code> <var class="replaceable">Verzeichnis</var></dt>
+<dd class="listitem"><p class="para">Die Dateien der Seite. Ohne die Option nimmt das Programm
+            das Verzeichnis <code class="filename">page</code>, das neben ihm
+            liegt; gebraucht wird die Option also nur, wenn die beiden
+            nicht mehr beieinanderliegen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="program-arguments-indexterm-11" class="indexterm"></span>Eine Option, die das Programm nicht kennt, wird nicht für den
+      Namen eines Verzeichnisses gehalten, und ebenso wenig eine, hinter
+      der die zugehörige Angabe fehlt: <code class="option"><span class="nb">--p</span>ort</code> ohne etwas
+      dahinter. Das Programm nennt die Option, sagt, wie es gestartet
+      wird, und endet mit dem Status 2; geöffnet wird nichts:</p>
+<pre class="screen">
+<samp class="computeroutput">dazy: --prot is no option
+usage: dazy-serve [--port n] ...</samp></pre>
+<p class="para">Ein Verzeichnis, dessen eigener Name mit zwei Bindestrichen
+      beginnt, wird mit einem Pfad genannt:
+      <code class="literal">.<span class="nb">/--d</span>rafts</code>.</p>
+<p class="para">Das Programm selbst ist <b class="command">dazy<span class="nb">-s</span>erve</b> (unter
+      Windows <code class="filename">dazy<span class="nb">-s</span>erve.exe</code>);
+      <b class="command">dazy</b> ist ein Startskript von wenigen Zeilen, das
+      es mit seiner Seite aufruft (unter Windows
+      <code class="filename">dazy.cmd</code>), und nimmt dieselben
+      Argumente.</p>
+<p class="para">Das Programm gibt die Adresse aus, die zu öffnen ist, und
+      läuft, bis es beendet wird:<span id="program-arguments-indexterm-12" class="indexterm"></span></p>
+<pre class="screen">
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
+<section id="program-running" class="section">
+<h3 class="title"><span class="label">C.1.1. </span>Wenn schon ein Programm läuft</h3>
+<p class="para"><span id="program-running-indexterm-1" class="indexterm"></span>Ein Programm, das ohne <code class="option"><span class="nb">--p</span>ort</code> gestartet
+        wurde, schreibt auf, wo es lauscht, und nur Sie können das lesen.
+        Ein späteres <b class="command">dazy</b>, ebenfalls ohne
+        <code class="option"><span class="nb">--p</span>ort</code>, findet es. Bekommt es ein Verzeichnis,
+        übergibt es dieses dem laufenden Programm, gibt die Adresse aus,
+        die das Verzeichnis dort hat, und endet. Bekommt es keines, gibt
+        es die Adresse aus, unter der die Seite des laufenden Programms
+        zeigt, was sich öffnen lässt, und endet.</p>
+</section>
+</section>
+<section id="program-files" class="section">
+<h2 class="title"><span class="label">C.2. </span>Die Dateien, die es liest und aufbewahrt</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">.dazy<span class="nb">/s</span>ettings.json</code> in einem
+          geöffneten Verzeichnis</dt>
+<dd class="listitem"><p class="para"><span id="program-files-indexterm-1" class="indexterm"></span><span id="program-files-indexterm-2" class="indexterm"></span>Womit das Verzeichnis geöffnet wird:
+            <code class="literal">document</code>, <code class="literal">stylesheet</code>,
+            <code class="literal">declaration</code>, jedes ein Pfad vom
+            Verzeichnis aus. Gelesen bei jedem Öffnen; geschrieben, wenn
+            auf der Seite ein Stylesheet gewählt oder ein aus dem
+            Dokumenttyp erzeugtes behalten wird. Allein das Programm
+            liest und schreibt diese Datei, und sie gehört nicht zu den
+            Dateien, die aus einem Verzeichnis an die Seite ausgeliefert
+            werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">dazy.json</code><span id="program-files-indexterm-3" class="indexterm"></span> neben einem Dokument</dt>
+<dd class="listitem"><p class="para">Griffe für die Dokumente dort (<a class="xref" href="handles.html">Kapitel 20</a>). Von der Seite gelesen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">dazy.words</code><span id="program-files-indexterm-4" class="indexterm"></span> in einem geöffneten Verzeichnis</dt>
+<dd class="listitem"><p class="para">Die Wörter, die Sie für richtig erklärt haben, ein Wort
+            je Zeile. Von der Seite gelesen und, wenn es die Datei gibt,
+            von ihr geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">settings.json</code> in Ihrem
+          Konfigurationsverzeichnis</dt>
+<dd class="listitem"><p class="para"><span id="program-files-indexterm-5" class="indexterm"></span><span id="program-files-indexterm-6" class="indexterm"></span>Ihre eigenen Einstellungen, vom Programm gelesen:
+            <code class="literal">{"dictionaries": {"de": "<span class="nb">/p</span>ath<span class="nb">/t</span>o<span class="nb">/d</span>e_DE"}, "hyphenation": ["<span class="nb">/p</span>ath<span class="nb">/t</span>o/<wbr>patterns"]}</code>
+            nennt Wörterbücher des Rechners und Verzeichnisse mit
+            Trennmustern; sie stehen jeweils hinter denen, die beim Start
+            genannt wurden. <code class="literal">"hyphenation"</code> kann auch
+            ein einzelner Pfad sein. Das Konfigurationsverzeichnis ist
+            <code class="filename">dazy</code> unter <code class="code">XDG_CONFIG_HOME</code>,
+            wenn diese Variable gesetzt ist; sonst unter Windows
+            <code class="filename">%APPDATA%\dazy</code> und unter macOS und Linux
+            <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">directories</code> und
+          <code class="filename">instance</code> in Ihrem
+          Konfigurationsverzeichnis</dt>
+<dd class="listitem"><p class="para"><span id="program-files-indexterm-7" class="indexterm"></span>Vom Programm aufbewahrt: die zwanzig zuletzt geöffneten
+            Verzeichnisse, und wo das laufende Programm lauscht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Schriften des Rechners</dt>
+<dd class="listitem"><p class="para"><span id="program-files-indexterm-8" class="indexterm"></span>Gelesen, nie geschrieben, von dort, wo jedes System sie
+            aufbewahrt. Unter macOS:
+            <code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+            <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code> und
+            <code class="filename">~<span class="nb">/L</span>ibrary/<wbr>Fonts</code>. Unter Linux:
+            <code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+            <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>,
+            <code class="filename">~<span class="nb">/.</span>fonts</code> und
+            <code class="filename">~<span class="nb">/.</span>local/<wbr>share/<wbr>fonts</code>. Unter Windows:
+            <code class="filename">Fonts</code> unter <code class="code">%WINDIR%</code> und
+            <code class="filename">Microsoft\Windows\Fonts</code> unter
+            <code class="code">%LOCALAPPDATA%</code>, wo Schriften liegen, die für ein
+            einzelnes Benutzerkonto installiert sind. Die Seiten werden
+            mit den üblichen Schriftfamilien gesetzt, wenn der Rechner
+            sie hat (Times New Roman, Arial, Courier New oder Liberation
+            und DejaVu), sonst mit den Standardschriften eines PDF
+            (<a class="xref" href="files.html#files-fonts">Abschnitt 10.5.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="program-address" class="section">
+<h2 class="title"><span class="label">C.3. </span>Die Adresse der Seite</h2>
+<p class="para"><span id="program-address-indexterm-1" class="indexterm"></span>Die Adresse, die das Programm ausgibt, kann Parameter bekommen,
+      hinter einem Fragezeichen und mit <code class="literal">&#38;</code>
+      verbunden:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">d=</code><var class="replaceable">Schlüssel</var></dt>
+<dd class="listitem"><p class="para">Das geöffnete Verzeichnis, in dem die Seite arbeitet,
+            benannt mit dem Schlüssel, den das Programm ihm gegeben hat.
+            Ohne ihn: das Verzeichnis, mit dem das Programm gestartet
+            wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">document=</code>,
+          <code class="literal">stylesheet=</code>,
+          <code class="literal">declaration=</code></dt>
+<dd class="listitem"><p class="para">Ein anderes Dokument, ein anderes Stylesheet oder eine
+            andere Deklaration als die, mit denen das Programm gestartet
+            wurde oder die das Verzeichnis nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">handles=</code><var class="replaceable">Datei</var></dt>
+<dd class="listitem"><p class="para">Eine Griffdatei des Verzeichnisses anstelle von
+            <code class="filename">dazy.json</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">bar=handles</code></dt>
+<dd class="listitem"><p class="para">Die Leiste aus den Griffen (<span class="quote">„bold“</span>,
+            <span class="quote">„bullets“</span>) anstelle der Leiste aus dem
+            Dokumenttyp. Ein Dokument, neben dem eine
+            <code class="filename">dazy.json</code> liegt, hat diese Leiste
+            ohnehin.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fonts=standard</code></dt>
+<dd class="listitem"><p class="para">Mit den Standardschriften setzen, nicht mit denen des
+            Rechners.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation=none</code></dt>
+<dd class="listitem"><p class="para">Ohne die Trennmuster setzen, mit denen das Programm
+            gestartet wurde: jedes Wort ungetrennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">language=</code><var class="replaceable">Sprache</var></dt>
+<dd class="listitem"><p class="para">Für die Rechtschreibung: die Sprache von Text, der selbst
+            keine angibt. Ohne diesen Parameter: die Sprache des ersten
+            Wörterbuchs.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="program-safety" class="section">
+<h2 class="title"><span class="label">C.4. </span>Was es beantwortet und worauf es zugreift</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="program-safety-indexterm-1" class="indexterm"></span>Das Programm lauscht allein auf 127.0.0.1 und beantwortet nur
+          eine Anfrage, die diesen Rechner unter dieser Adresse nennt.
+          Eine Seite einer anderen Website bekommt keine Antwort, auch
+          dann nicht, wenn sie einen eigenen Namen auf diesen Rechner
+          auflösen lässt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei schreibt es nur für seine eigene Seite.</p>
+</li>
+<li class="listitem"><p class="para">Es greift auf die Dateien unter einem geöffneten
+          Verzeichnis zu, über Pfade, die nicht aus ihm hinausführen.
+          Ausgenommen ist alles, dessen eigener Name mit einem Punkt
+          beginnt oder das unter einem Verzeichnis mit einem solchen Namen
+          liegt.</p>
+</li>
+<li class="listitem"><p class="para">Ausgeliefert wird der Seite die Datei selbst. Eine Datei
+          gleichen Namens mit <code class="filename">.gz</code> oder
+          <code class="filename">.br</code> dahinter, die neben ihr liegt, ist
+          eine andere Datei Ihres Verzeichnisses und tritt nie an ihre
+          Stelle.</p>
+</li>
+<li class="listitem"><p class="para">Unter Windows lehnt es eine Anfrage ab, deren Pfad dieses
+          System anders lesen würde, als er geschrieben ist: einen Pfad
+          mit einem umgekehrten Schrägstrich oder einem Doppelpunkt
+          darin, mit einem Namen, der auf einen Punkt oder ein
+          Leerzeichen endet, oder mit einem Kurznamen
+          (<code class="literal">GIT~1</code> ist dort
+          <code class="filename">.git</code>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei, die es gibt, wird nur als diese Datei
+          geschrieben. Eine neue Datei wird nur angelegt, wo keine
+          liegt: ein Teil eines Dokuments, der eine eigene Datei geworden
+          ist, und ein PDF neben seinem Dokument. Umbenannt wird eine
+          Datei nur in einen Namen, den keine Datei hat. Keine Datei
+          wird gelöscht.</p>
+</li>
+<li class="listitem"><p class="para">Über seinen Pfad wird ein Verzeichnis nur für eines Ihrer
+          Programme geöffnet: eines, das ein Geheimnis kennt, welches
+          das laufende Programm in eine Datei geschrieben hat, die nur
+          Sie lesen können. Eine Seite kann um den Dialog des Systems
+          bitten (<a class="xref" href="start.html#start-switch">Abschnitt 2.7</a>),
+          in dem Sie wählen, oder den Schlüssel eines Verzeichnisses
+          nennen, das schon einmal geöffnet wurde; einen Pfad kann sie
+          nicht nennen.</p>
+</li>
+<li class="listitem"><p class="para">Schriftdateien und Wörterbücher werden von dort gelesen,
+          wo der Rechner sie aufbewahrt, und nie geschrieben.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="hints-reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang B. Die Hinweise: eine Referenz</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang D. Was nicht enthalten ist</span></a></nav>
+</footer>
+</body>
+</html>

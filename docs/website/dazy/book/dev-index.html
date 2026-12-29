@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type">
 <link rel="next" href="dev-sheet.html" title="Chapter 17. The Stylesheet Beside Its Pages">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-index.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 16. The Index of a Book</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-sheet.html" title="Chapter 17. The Stylesheet Beside Its Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-index.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-index" class="chapter">
@@ -412,7 +414,15 @@
         <code class="filename">web<span class="nb">/f</span>iling.mjs</code>. The script says it a
         third time, with the same names, in
         <code class="filename">tools/<wbr>index.py</code>. None of the three reads
-        another.</p>
+        another. What the alphabet does with a letter no English word
+        has is part of that order and said in all three: a letter with
+        a mark is filed as its plain letter and under that letter's
+        heading, the plain one first where nothing else tells two
+        entries apart, and the German sharp s is two s
+        (<code class="code">%index-<wbr>doubled%</code>, <code class="constant">DOUBLED</code> in
+        the module and in the script). That is the order of a German
+        dictionary, and it holds for a book in any language: a text
+        without such letters is filed as it was.</p>
 <p class="para">The reason is what each can run in: the engine compares
         two texts only by the rules of a language a stylesheet
         defines, so the stylesheets carry an alphabet of their own;
@@ -435,8 +445,12 @@
         output against <code class="function">index_<wbr>lines</code> line for
         line; that half is SKIPPED by name without a python3. The
         stylesheets and the script are never compared with each
-        other: the module stands between them. A new rule of filing
-        gets its case in the book of that test.</p>
+        other: the module stands between them. A second book, which
+        says it is German, is held the same way: its order is written
+        out in the test, said by <code class="function">index_of</code>, read off
+        the pages under the heading of that language, and said by the
+        script. A new rule of filing gets its case in one of the two
+        books.</p>
 </section>
 <section id="dev-index-measures" class="section">
 <h3 class="title"><span class="label">16.6.2. </span>A Measure Is Written Twice, Kind by Kind and Word for Word</h3>

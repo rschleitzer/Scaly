@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-print.html" title="Chapter 21. The Stylesheets for Print">
 <link rel="next" href="dev-outfit.html" title="Chapter 23. The Outfit as a List and a Stamp">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-html.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-docbook.html">Part V. DocBook</a></li><li><span aria-current="page">Chapter 22. The Stylesheets for HTML</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-print.html" title="Chapter 21. The Stylesheets for Print"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-outfit.html" title="Chapter 23. The Outfit as a List and a Stamp"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-html.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-html" class="chapter">
@@ -45,6 +47,7 @@
 <li class="section"><a href="dev-html.html#dev-html-content-model"><span class="label">22.7.7. </span>HTML's Content Model Is the Checker's</a></li>
 <li class="section"><a href="dev-html.html#dev-html-classes"><span class="label">22.7.8. </span>No Class Around the Text Is a Class in It</a></li>
 <li class="section"><a href="dev-html.html#dev-html-copies"><span class="label">22.7.9. </span>A Picture Is Copied by the Engine, Which Is Asked First</a></li>
+<li class="section"><a href="dev-html.html#dev-html-alternates-there"><span class="label">22.7.10. </span>A Page Leads to Another Language Only Where That Language Has the Page</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-html.html#dev-html-rules-files"><span class="label">22.8. </span>What Must Hold: The Style Sheet, the Script and the Search</a><ol>
@@ -609,6 +612,52 @@
         (<b class="command">htmlpages.p<span class="nb">y c</span>opies</b>) and skips by name what
         needs the copy.</p>
 </section>
+<section id="dev-html-alternates-there" class="section">
+<h3 class="title"><span class="label">22.7.10. </span>A Page Leads to Another Language Only Where That Language Has the Page</h3>
+<p class="para"><span id="dev-html-alternates-there-indexterm-1" class="indexterm"></span><span id="dev-html-alternates-there-indexterm-2" class="indexterm"></span>A document that is there in several languages has the same
+        IDs in each, so a page has the same name in each, and the switch
+        at the head of a page (<code class="code">nav.languages</code>, written by
+        <code class="function">language-<wbr>switch</code> of
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>) leads to the
+        file of that name where <code class="code">%html<span class="nb">-a</span>lternates%</code> says the
+        other language lies. That the page would have the same name does
+        not say that it is there: a translation may lack a chapter, or a
+        whole book of a set. So the parameter names, for each language,
+        the pages that are there, and
+        <code class="function">alternates-<wbr>there</code> leaves a language out of
+        the switch of a page it has not. No page leads to a page that is
+        not there, the link in its head
+        (<code class="literal">rel="alternate"</code>) no more than the one over
+        its text.</p>
+<p class="para">The list of the pages is not written by hand, and not made
+        by reading the document a second way: the stylesheets say it
+        themselves, in a run that writes nothing but the file of every
+        page, a line each (<code class="code">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>,
+        <code class="function">pages-<wbr>listed</code>). What is a page and how it is
+        named is decided by one rule
+        (<a class="xref" href="dev-html.html#dev-html-names-stay">Section 22.7.5</a>), and the list comes
+        from that rule. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> makes
+        such a run for every other language before it writes the pages
+        (<a class="xref" href="dev-books.html#dev-books-languages-switch">Section 25.10.2</a>).</p>
+<p class="para">Two things follow for a change. The index page that is made
+        for a document without an index has no element, so its switch
+        is named by hand, as its links are
+        (<code class="function">generated-<wbr>index-<wbr>alternates</code>): what the
+        switch of a page gets, that page gets there. And without the
+        parameter a page says nothing of another language and is byte
+        for byte the page it was. Whatever a page gets for the languages
+        of a document stands behind the same question, whether the
+        parameter names any, or the pages of every published book
+        change.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        in its part <code class="literal">alternates</code>, on a book in two
+        languages whose second lacks a chapter of the first: every page
+        leads to the same page of the other language, over its text and
+        in its head; the page the other has not leads nowhere; the list
+        a document says of its pages is the pages a run writes; and a
+        page set without the parameter is the page set with it less the
+        two lines of the switch.</p>
+</section>
 </section>
 <section id="dev-html-rules-files" class="section">
 <h2 class="title"><span class="label">22.8. </span>What Must Hold: The Style Sheet, the Script and the Search</h2>
@@ -793,6 +842,13 @@
               names, heads, contents, numbers and references as in print,
               footnotes, tables, listings, the index filed as print files
               it, each parameter that divides or names pages</td>
+</tr>
+<tr class="row"><td class="entry">the same, <code class="literal">alternates</code></td>
+<td class="entry">the switch between languages on a book in two of
+              them: every page leads to the same page of the other
+              language and to none that is not there, the list of its
+              pages a document says, the bytes of a page without the
+              parameter</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code></td>
 <td class="entry">the script under node against the files written for

@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 18. Das Programm – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-app.html" title="Teil IV. Die Anwendung">
+<link rel="prev" href="part-dev-app.html" title="Teil IV. Die Anwendung">
+<link rel="next" href="dev-app-page.html" title="Kapitel 19. Die Seite der Anwendung">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-server.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-app.html">Teil IV. Die Anwendung</a></li><li><span aria-current="page">Kapitel 18. Das Programm</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-app.html" title="Teil IV. Die Anwendung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-app.html" title="Teil IV. Die Anwendung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-app-page.html" title="Kapitel 19. Die Seite der Anwendung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-server.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-server" class="chapter">
+<h1 class="title"><span class="label">Kapitel 18. </span>Das Programm</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>Eine Datei, ein Datensatz, ein Router</a></li>
+<li class="section"><a href="dev-server.html#dev-server-routes"><span class="label">18.2. </span>Die Routen</a></li>
+<li class="section"><a href="dev-server.html#dev-server-serve-file"><span class="label">18.3. </span>Was das Paket mit einer Datei tut</a></li>
+<li class="section"><a href="dev-server.html#dev-server-directories"><span class="label">18.4. </span>Verzeichnisse und ihre Schlüssel</a></li>
+<li class="section"><a href="dev-server.html#dev-server-kept"><span class="label">18.5. </span>Was für den Benutzer aufbewahrt wird</a></li>
+<li class="section"><a href="dev-server.html#dev-server-who"><span class="label">18.6. </span>Wer eine Antwort bekommt</a></li>
+<li class="section"><a href="dev-server.html#dev-server-files"><span class="label">18.7. </span>Die Dateien eines Verzeichnisses</a></li>
+<li class="section"><a href="dev-server.html#dev-server-machine"><span class="label">18.8. </span>Schriften, Trennmuster und Wörterbücher</a></li>
+<li class="section"><a href="dev-server.html#dev-server-systems"><span class="label">18.9. </span>Ein Quelltext für drei Systeme</a></li>
+<li class="section"><a href="dev-server.html#dev-server-must"><span class="label">18.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-server.html#dev-server-compiled"><span class="label">18.10.1. </span>Nichts im Programm wird beim Kompilieren entschieden</a></li>
+<li class="section"><a href="dev-server.html#dev-server-host-c"><span class="label">18.10.2. </span>Was ein System auf seine Weise beantwortet, hat zwei C-Dateien, und die für Windows deklariert, was sie aufruft</a></li>
+<li class="section"><a href="dev-server.html#dev-server-slashes"><span class="label">18.10.3. </span>Ein Pfad wird mit einem Schrägstrich zwischen seinen Namen geschrieben, und Windows bekommt nichts vorgelegt, was es anders liest</a></li>
+<li class="section"><a href="dev-server.html#dev-server-guard"><span class="label">18.10.4. </span>Jede Route liegt hinter guard, und jeder Pfad eines Verzeichnisses wird reachable vorgelegt</a></li>
+<li class="section"><a href="dev-server.html#dev-server-rooted"><span class="label">18.10.5. </span>Ein Handler eines Verzeichnisses fragt rooted, und seine Route hat beide Formen</a></li>
+<li class="section"><a href="dev-server.html#dev-server-threads"><span class="label">18.10.6. </span>Die Threads, die Anfragen beantworten, teilen nichts, was sich ändert, außer den Dateien</a></li>
+<li class="section"><a href="dev-server.html#dev-server-key"><span class="label">18.10.7. </span>Der Schlüssel eines Verzeichnisses wird aus seinem Pfad errechnet und aus nichts sonst</a></li>
+<li class="section"><a href="dev-server.html#dev-server-turn"><span class="label">18.10.8. </span>Was erst gelesen und dann wieder geschrieben wird, schreibt nur, wer am Zug ist</a></li>
+<li class="section"><a href="dev-server.html#dev-server-instance"><span class="label">18.10.9. </span>Die Datei mit dem Geheimnis gehört dem Benutzer allein, bevor etwas in ihr steht</a></li>
+<li class="section"><a href="dev-server.html#dev-server-writes"><span class="label">18.10.10. </span>Eine Datei, die es gibt, wird nur als diese Datei geschrieben, und angelegt wird eine nur, wo keine liegt</a></li>
+<li class="section"><a href="dev-server.html#dev-server-secret"><span class="label">18.10.11. </span>Eine Anfrage, die etwas ändert, trägt das Feld der Seite, und ein Pfad wird nur mit dem Geheimnis angenommen</a></li>
+<li class="section"><a href="dev-server.html#dev-server-listed"><span class="label">18.10.12. </span>Vom Rechner wird nichts gelesen außer einer Datei aus einer beim Start angelegten Liste</a></li>
+<li class="section"><a href="dev-server.html#dev-server-dialog"><span class="label">18.10.13. </span>Der Dialog des Systems wartet in einem eigenen Thread, und immer nur einer</a></li>
+<li class="section"><a href="dev-server.html#dev-server-beside"><span class="label">18.10.14. </span>Das Programm findet seine Seite und seine Version neben sich</a></li>
+<li class="section"><a href="dev-server.html#dev-server-started"><span class="label">18.10.15. </span>Das Verzeichnis, mit dem ein Programm gestartet wurde, ist dort offen, was auch aus der Liste geworden ist</a></li>
+<li class="section"><a href="dev-server.html#dev-server-options"><span class="label">18.10.16. </span>Ein Argument, das wie eine Option geschrieben ist, ist eine Option: bekannt oder abgelehnt</a></li>
+<li class="section"><a href="dev-server.html#dev-server-page-files"><span class="label">18.10.17. </span>Was die Seite mitbringt, ist eine Datei unter dem Verzeichnis der Seite und hat keine Route</a></li>
+<li class="section"><a href="dev-server.html#dev-server-config-tests"><span class="label">18.10.18. </span>Wer das Programm für einen Test startet, nennt das Konfigurationsverzeichnis und die Antwort des Dialogs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-server.html#dev-server-tests"><span class="label">18.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-server-indexterm-1" class="indexterm"></span>Die Anwendung ist eine Seite und ein Programm. Das Programm,
+    <code class="filename made">dazy<span class="nb">-s</span>erve</code>, liefert die Seite an
+    einen Browser des Rechners aus, auf dem es läuft, und greift für
+    diese Seite auf die geöffneten Verzeichnisse zu: Es sagt, welche
+    Dateien in einem liegen, liefert sie aus und schreibt eine zurück,
+    wenn die Seite sie speichert. Es ist eine einzige Scaly-Datei,
+    <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>, die auf dem Paket
+    <code class="literal">http</code> aufsetzt, das Scaly mitbringt, und neben
+    ihm liegt ein kleines Paket in C,
+    <code class="filename">packages/<wbr>dazyhost/</code>,
+    für das, was drei Systeme jedes auf seine Weise beantworten. Was das
+    Programm für den tut, der es startet – seine Argumente, die Dateien,
+    die es aufbewahrt, die Adresse, die es ausgibt, was es beantwortet
+    und worauf es zugreift –, steht in <a class="xref" href="program.html">Anhang C, „Das lokale Programm“ im Buch <cite>Benutzerhandbuch</cite></a>. Dieses
+    Kapitel sagt, wie es gebaut ist und was eine Änderung an ihm wahren
+    muss. Die Seite, die es ausliefert, ist Gegenstand von
+    <a class="xref" href="dev-app-page.html">Kapitel 19</a>, das Bauen der beiden von
+    <a class="xref" href="dev-building.html">Kapitel 2</a>.</p>
+<section id="dev-server-shape" class="section">
+<h2 class="title"><span class="label">18.1. </span>Eine Datei, ein Datensatz, ein Router</h2>
+<p class="para"><span id="dev-server-shape-indexterm-1" class="indexterm"></span>Alles geschieht in <code class="function">main</code>, in dieser
+      Reihenfolge: Die Argumente werden in einer eigenen Schleife
+      gelesen, die Seite wird gesucht, <code class="option"><span class="nb">--v</span>ersion</code> wird
+      beantwortet, ein Programm, das schon läuft, wird gebeten, das
+      Verzeichnis an seiner Stelle zu öffnen, auf dem Port wird
+      gelauscht, die eigenen Einstellungen des Benutzers werden gelesen,
+      die Schriften des Rechners werden aufgelistet, der Datensatz
+      <code class="classname">Desk</code> wird angelegt, das Verzeichnis kommt
+      unter die zuletzt geöffneten, die Routen werden einem
+      <code class="classname">Router</code> des Pakets übergeben, der Server
+      wird gestartet, und die Adresse wird ausgegeben:
+      <code class="literal">dazy: http:<span class="nb">//1</span>27.0.0.1:</code><var class="replaceable">Port</var><code class="literal">/</code>.
+      Nach dieser Zeile beantwortet das Programm nur noch
+      Anfragen.</p>
+<p class="para">Das Programm endet auf fünf Arten vorzeitig, jede mit einer
+      Zeile und einem Status: bei mehr als vier Namen, bei einem
+      Wörterbuch, das nicht als Sprache und Pfad angegeben ist, oder
+      wenn es keine Seite auszuliefern gibt, mit der Aufrufzeile und 2;
+      bei einer Option, die es nicht kennt, oder einer, der fehlt, was
+      sie nennt, mit einer Zeile, die sagt, welche es ist, der
+      Aufrufzeile und 2 (<a class="xref" href="dev-server.html#dev-server-options">Abschnitt 18.10.16</a>); bei
+      einem ersten Argument, das kein Verzeichnis ist, mit 1; bei einem
+      Port, auf dem es nicht lauschen kann, mit 1; und mit 0, nachdem es
+      sein Verzeichnis einem laufenden Programm übergeben hat
+      (<a class="xref" href="dev-server.html#dev-server-kept">Abschnitt 18.5</a>). Auf die Zeile mit der Adresse
+      warten alle, die das Programm starten: wer das Startskript
+      benutzt, <code class="filename">tests/<wbr>app.sh</code> und die Tests, die das
+      Programm selbst starten. Deshalb wird sie geschrieben, sobald der
+      Server läuft, und gleich dahinter wird der Ausgabepuffer
+      geleert.</p>
+<p class="para"><span id="dev-server-shape-indexterm-2" class="indexterm"></span>Neben das Programm schreibt ein Build ein Startskript,
+      <code class="filename made">dazy</code>: unter macOS und Linux ein
+      Shell-Skript von einer Zeile, das
+      <code class="filename made">dazy<span class="nb">-s</span>erve</code> mit
+      <code class="option"><span class="nb">--p</span>age</code> und dem Verzeichnis
+      <code class="filename made">page</code> neben sich startet, unter
+      Windows eine Befehlsdatei, die das Programm unter seinem Namen
+      startet und ihm nichts mitgibt, weil das Programm seine Seite
+      selbst findet (<a class="xref" href="dev-server.html#dev-server-beside">Abschnitt 18.10.14</a>).</p>
+<p class="para"><span id="dev-server-shape-indexterm-3" class="indexterm"></span>Womit das Programm gestartet wurde, ist ein einziger Datensatz,
+      einmal angelegt und nie geändert:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 75%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Feld von <code class="classname">Desk</code></th>
+<th class="entry" scope="col">Was es enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">root</code>, <code class="property">key</code></td>
+<td class="entry">das beim Start genannte Verzeichnis, wie das System
+              es nennt, und sein Schlüssel; beide leer, wenn keines
+              genannt wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">page</code></td>
+<td class="entry">das Verzeichnis mit den Dateien der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">document</code>,
+              <code class="property">stylesheet</code>,
+              <code class="property">declaration</code></td>
+<td class="entry">was hinter dem Verzeichnis genannt wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">port</code></td>
+<td class="entry">der Port, auf dem das Programm lauscht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">languages</code>,
+              <code class="property">dictionaries</code></td>
+<td class="entry">die Sprachen, für die es ein Wörterbuch gibt, hinter
+              jeder ein Leerzeichen, und die Pfade der Wörterbücher ohne
+              ihre Endungen, je eine Zeile, in derselben
+              Reihenfolge</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">fonts</code>,
+              <code class="property">patterns</code></td>
+<td class="entry">die Pfade der Schriftdateien und der
+              Trennmusterdateien, je eine Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">kept</code></td>
+<td class="entry">das Konfigurationsverzeichnis, leer, wenn das System
+              keines nennt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">secret</code></td>
+<td class="entry">zweiunddreißig Hexadezimalziffern, für diesen Lauf
+              gezogen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">system</code></td>
+<td class="entry"><code class="constant">MACOS</code>, <code class="constant">LINUX</code>
+              oder <code class="constant">WINDOWS</code>, wie das Paket
+              <code class="literal">dazyhost</code> es meldet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Liste in diesem Datensatz ist ein Text mit einer Zeile je
+      Eintrag, und ein Handler geht die Zeilen durch. Das ist Absicht.
+      Der Datensatz und seine Texte werden auf einer Speicherseite
+      angelegt, die so lange lebt wie das Programm
+      (<code class="literal">String^home(...)</code> in
+      <code class="function">main</code>), nichts in ihnen ändert sich, sobald
+      der Server läuft, und deshalb darf jeder Thread sie lesen, ohne
+      jemanden zu fragen.</p>
+<p class="para">Damit steht auch fest: Was das Programm vom Rechner weiß, ist
+      der Stand des Augenblicks, in dem es gestartet wurde. Die
+      Kommandozeile, die
+      <code class="filename made">settings.json</code> des Benutzers, die
+      Schriften, die Trennmuster und die Wörterbücher werden einmal
+      gelesen: Eine Schrift, die installiert wird, während das Programm
+      läuft, steht erst in seiner Liste, wenn es neu gestartet wird. Was
+      zu einem Verzeichnis gehört, wird gelesen, wann immer danach
+      gefragt wird: seine Dateien, seine eigenen Einstellungen und die
+      Liste der zuletzt geöffneten Verzeichnisse, die ein anderes
+      Programm inzwischen geschrieben haben kann.</p>
+<p class="para"><span id="dev-server-shape-indexterm-4" class="indexterm"></span>An den Datensatz kommt man über <code class="function">desk</code>.
+      Eine veränderliche globale Variable von Scaly gehört einem Thread
+      allein; eine globale Variable, die den Datensatz hielte, wäre
+      also in jedem Thread leer außer in dem, der sie gefüllt hat. Die
+      Adresse des Datensatzes steht in einer Speicherzelle, die sich die
+      Threads teilen, und wird dort eingetragen, bevor der Server seine
+      Threads startet:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">shared</span> <span class="k">atomic</span> desk_at: u64 <span class="n">0</span>
+
+<span class="k">procedure</span> desk() <span class="k">returns</span> ref[Desk]
+    (scaly_atomic_load_u64(&#38;desk_at) <span class="k">as</span> size_t) <span class="k">as</span> ref[Desk]</code></pre>
+<p class="para">Die Handler sind einfache Prozeduren, die die Anfrage und die
+      Antwort des Pakets <code class="literal">http</code> entgegennehmen. Einer, der
+      eine Datei ausliefert, mit <code class="function">serve_file</code> des
+      Pakets oder mit <code class="function">file_itself</code> des Programms,
+      trägt hinter seiner Signatur die Klausel
+      <code class="literal">mutable static_<wbr>cache</code>, wie
+      <code class="function">serve_file</code> selbst: Eine Prozedur von Scaly
+      nennt die globalen Variablen, die sie schreibt, selbst oder durch
+      das, was sie aufruft, und das Paket bewahrt in einer solchen auf,
+      was es von einer Datei gelesen hat.</p>
+</section>
+<section id="dev-server-routes" class="section">
+<h2 class="title"><span class="label">18.2. </span>Die Routen</h2>
+<p class="para"><span id="dev-server-routes-indexterm-1" class="indexterm"></span><span id="dev-server-routes-indexterm-2" class="indexterm"></span>Alle Routen werden am Ende von
+      <code class="function">main</code> registriert. Bevor eine von ihnen
+      läuft, sieht sich <code class="function">guard</code> die Anfrage an
+      (<a class="xref" href="dev-server.html#dev-server-who">Abschnitt 18.6</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 24%"><col style="width: 47%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Route</th>
+<th class="entry" scope="col">Handler</th>
+<th class="entry" scope="col">Was sie antwortet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET /</code></td>
+<td class="entry"><code class="function">page_index</code></td>
+<td class="entry">die Seite: <code class="filename made">index.html</code>
+              im Verzeichnis der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/d</span>esk</code></td>
+<td class="entry"><code class="function">desk_said</code></td>
+<td class="entry">was sich öffnen lässt: der Schlüssel des beim Start
+              genannten Verzeichnisses, ob auf diesem System nach einem
+              Verzeichnis gefragt werden kann, und die zuletzt
+              geöffneten Verzeichnisse, die es noch gibt, jedes mit
+              seinem Schlüssel und seinem Pfad</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/o</span>pen</code></td>
+<td class="entry"><code class="function">directory_open</code></td>
+<td class="entry">öffnet ein Verzeichnis: das im Dialog des Systems
+              gewählte oder, bei einer Anfrage mit dem Geheimnis, das
+              von <code class="literal">?path=</code> genannte. 200 mit Schlüssel
+              und Pfad; 204: nichts gewählt; 501: hier gibt es keinen
+              Dialog; 409: ein Dialog ist offen; 404: kein Verzeichnis;
+              403: nicht erlaubt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/c</span>onfig</code></td>
+<td class="entry"><code class="function">config</code></td>
+<td class="entry">womit das Verzeichnis geöffnet wird: Dokument,
+              Stylesheet und Deklaration – was beim Start genannt wurde,
+              geht dem vor, was die eigenen Einstellungen des
+              Verzeichnisses sagen –, Schlüssel und Pfad des
+              Verzeichnisses und die Sprachen der Wörterbücher</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/s</span>ettings</code></td>
+<td class="entry"><code class="function">settings_<wbr>write</code></td>
+<td class="entry">schreibt die
+              <code class="filename made">.dazy<span class="nb">/s</span>ettings.json</code> des
+              Verzeichnisses: was die Anfrage nennt, jedes eine Datei
+              des Verzeichnisses, die es gibt, und den Rest, wie er
+              war</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/t</span>ree</code></td>
+<td class="entry"><code class="function">tree</code></td>
+<td class="entry">die Dateien des Verzeichnisses, jede mit ihrer Größe
+              und der Zeit, zu der sie geschrieben wurde, in
+              Millisekunden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ile/</code><var class="replaceable">Pfad</var></td>
+<td class="entry"><code class="function">file_read</code></td>
+<td class="entry">eine Datei</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/f</span>ile/</code><var class="replaceable">Pfad</var></td>
+<td class="entry"><code class="function">file_write</code></td>
+<td class="entry">schreibt eine Datei, die es gibt: Der Rumpf ist die
+              Datei. 404, wenn es keine gibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/n</span>ew/</code><var class="replaceable">Pfad</var></td>
+<td class="entry"><code class="function">file_new</code></td>
+<td class="entry">legt eine Datei an, die es nicht gibt, mit den
+              Verzeichnissen über ihr. 409, wenn dort eine liegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/m</span>ove/</code><var class="replaceable">Pfad</var><code class="literal">?from=</code></td>
+<td class="entry"><code class="function">file_move</code></td>
+<td class="entry">benennt eine Datei um, in einen Namen, den keine
+              Datei hat. 409, wenn dort eine liegt, 404, wenn es die
+              erste nicht gibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/p</span>df/</code><var class="replaceable">Pfad</var><code class="literal">?at=</code></td>
+<td class="entry"><code class="function">pdf_write</code></td>
+<td class="entry">schreibt ein Stück des PDF des Dokuments
+              <var class="replaceable">Pfad</var> neben das Dokument, unter
+              dessen Namen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>onts</code>,
+              <code class="literal">GET <span class="nb">/f</span>ont/</code><var class="replaceable">n</var></td>
+<td class="entry"><code class="function">fonts_list</code>,
+              <code class="function">font_read</code></td>
+<td class="entry">die Schriftdateien des Rechners, jede mit Name und
+              Größe, und eine von ihnen nach ihrer Stelle in dieser
+              Liste</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/h</span>yphenation</code>,
+              <code class="literal">GET <span class="nb">/h</span>yphenation/</code><var class="replaceable">Name</var></td>
+<td class="entry"><code class="function">patterns_list</code>,
+              <code class="function">pattern_read</code></td>
+<td class="entry">die Trennmusterdateien, und eine von ihnen nach ihrem
+              Namen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/d</span>ictionary/</code><var class="replaceable">Sprache</var><code class="literal">.aff</code>,
+              <code class="literal">.dic</code></td>
+<td class="entry"><code class="function">dictionary</code></td>
+<td class="entry">eine der beiden Dateien eines Wörterbuchs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /</code><var class="replaceable">Pfad</var></td>
+<td class="entry"><code class="function">page_file</code></td>
+<td class="entry">jede andere Datei der Seite, darunter die Ausstattung
+              und die Handbücher in ihren Verzeichnissen; zuletzt
+              registriert, damit sie nimmt, was keine andere Route
+              nimmt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-server-routes-indexterm-3" class="indexterm"></span>Die acht Routen von <code class="literal"><span class="nb">/c</span>onfig</code> bis
+      <code class="literal"><span class="nb">/p</span>df</code> gelten einem einzelnen Verzeichnis, und
+      jede ist zweimal registriert: so, wie sie in der Tabelle steht,
+      für das beim Start genannte Verzeichnis, und unter
+      <code class="literal"><span class="nb">/d</span>/</code><var class="replaceable">Schlüssel</var><code class="literal">/</code>
+      für das Verzeichnis mit diesem Schlüssel. Beide Formen führen zum
+      selben Handler. Was dem Rechner gehört – Schriften, Trennmuster,
+      Wörterbücher, <code class="literal"><span class="nb">/d</span>esk</code>, <code class="literal"><span class="nb">/o</span>pen</code> –,
+      hat eine Form und keinen Schlüssel.</p>
+<p class="para"><span id="dev-server-routes-indexterm-4" class="indexterm"></span>Was die Seite mitbringt, braucht keine eigene Route.
+      <code class="function">page_file</code> liefert alles, was unter dem
+      Verzeichnis der Seite liegt, unter seinem Pfad aus: die Module,
+      die Griffe, die Ausstattung für DocBook unter
+      <code class="filename made">outfit/<wbr>docbook/</code> und die
+      Handbücher unter <code class="filename made">help/</code>, das
+      sind etwa achtzig Seiten, eine Stilvorlage und zwei Skripte.
+      <code class="function">serve_file</code> des Pakets gibt nach der Endung
+      an, was jede Datei ist, sodass eine Seite der Handbücher als Seite
+      kommt und das Skript ihrer Suche als Skript, und es lehnt einen
+      Pfad ab, der aus dem Verzeichnis hinausführt
+      (<a class="xref" href="dev-server.html#dev-server-serve-file">Abschnitt 18.3</a>,
+      <a class="xref" href="dev-server.html#dev-server-page-files">Abschnitt 18.10.17</a>).</p>
+<p class="para">Ein Handler eines Verzeichnisses beginnt wie dieser, der ein
+      Stück eines PDF schreibt. Die Reihenfolge ist in allen dieselbe:
+      Darf die Anfrage etwas ändern; der Pfad, dekodiert; das
+      Verzeichnis, aus der Anfrage; und eine einzige Ablehnung für
+      einen Pfad, auf den nicht zugegriffen werden darf, einen leeren
+      oder einen Schlüssel, der keiner ist.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> pdf_write(req: ref[Request], <span class="k">mutable</span> res: ref[Response])
+{
+    <span class="k">if</span> may_write(req) = <span class="n">false</span>
+    {
+        refuse(res, <span class="n">403</span>)
+        <span class="k">return</span>
+    }
+    <span class="k">let</span> decoded percent_decode(req.param(<span class="s">"path"</span>), <span class="n">false</span>)
+    <span class="k">let</span> rel decoded.as_slice()
+    <span class="k">let</span> root rooted(req)
+    <span class="k">if</span> reachable(rel) = <span class="n">false</span> <span class="k">or</span> rel.length = <span class="n">0</span> <span class="k">or</span> root.get_length() = <span class="n">0</span>
+    {
+        refuse(res, <span class="n">404</span>)
+        <span class="k">return</span>
+    }
+    <span class="k">var</span> document joined(root, rel)</code></pre>
+<p class="para">Eine Antwort ohne Rumpf ist <code class="function">refuse</code> mit
+      dem Status, auch wenn nichts abgelehnt wird: Eine geschriebene
+      Datei ist <code class="literal">refuse(res, 204)</code>. Eine Antwort mit
+      Rumpf ist JSON, von Hand in einem
+      <code class="classname">StringBuilder</code> zusammengesetzt, mit
+      <code class="function">quoted</code> für jeden Text, der vom Rechner
+      kommt – ein Pfad kann ein Anführungszeichen enthalten.</p>
+</section>
+<section id="dev-server-serve-file" class="section">
+<h2 class="title"><span class="label">18.3. </span>Was das Paket mit einer Datei tut</h2>
+<p class="para"><span id="dev-server-serve-file-indexterm-1" class="indexterm"></span><span id="dev-server-serve-file-indexterm-2" class="indexterm"></span>Sechs Handler liefern eine Datei aus. Zwei tun es mit
+      <code class="function">serve_file</code> des Pakets
+      <code class="literal">http</code>: <code class="function">page_file</code> und
+      <code class="function">page_index</code>, für die Seite. Vier tun es mit
+      <code class="function">file_itself</code> aus
+      <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>:
+      <code class="function">file_read</code> für eine Datei eines
+      Verzeichnisses, <code class="function">font_read</code>,
+      <code class="function">pattern_read</code> und
+      <code class="function">dictionary</code> für das, was dem Rechner gehört.
+      Jeder übergibt die Anfrage oder ihren Pfad, die Antwort, ein
+      Verzeichnis und einen Pfad darunter. Die beiden Wege unterscheiden
+      sich in einem Punkt, dem gepackten Zwilling, und
+      <code class="function">file_itself</code> ist aus den eigenen Teilen des
+      Pakets gebaut (<code class="function">safe_relative</code>,
+      <code class="function">static_<wbr>entry</code>,
+      <code class="function">media_type</code>), damit sie sich in nichts sonst
+      unterscheiden. So verhält sich Version 0.2.1 des Pakets, die ein
+      installiertes Scaly 0.2.38 mitbringt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Pfad</dt>
+<dd class="listitem"><p class="para">Er muss die eine Schreibweise einer Datei unter dem
+            Verzeichnis sein: nicht leer, nicht mit einem Schrägstrich
+            beginnend, und kein Name zwischen zwei Schrägstrichen, der
+            leer, <code class="literal">.</code> oder <code class="literal">..</code> ist.
+            Jeder andere wird mit 404 ohne Rumpf beantwortet. Mehr weiß
+            das Paket von einem Pfad nicht; was ein System anders liest,
+            als es geschrieben ist, muss das Programm ablehnen
+            (<a class="xref" href="dev-server.html#dev-server-slashes">Abschnitt 18.10.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Typ</dt>
+<dd class="listitem"><p class="para">Nach dem, was hinter dem letzten Punkt des Namens
+            steht, aus einer Tabelle des Pakets:
+            <code class="literal">html</code> und <code class="literal">htm</code>,
+            <code class="literal">css</code>, <code class="literal">js</code> und
+            <code class="literal">mjs</code>, <code class="literal">json</code>,
+            <code class="literal">svg</code>, <code class="literal">png</code>,
+            <code class="literal">jpg</code> und <code class="literal">jpeg</code>,
+            <code class="literal">gif</code>, <code class="literal">webp</code>,
+            <code class="literal">ico</code>, <code class="literal">woff</code> und
+            <code class="literal">woff2</code>, <code class="literal">txt</code>,
+            <code class="literal">xml</code>, <code class="literal">wasm</code> und
+            <code class="literal">pdf</code>. Jede andere Endung – ein
+            Stylesheet, ein Dokumenttyp, die Hinweise, eine Schrift des
+            Rechners – ist <code class="literal">application/<wbr>octet-<wbr>stream</code>.
+            Die Seite nimmt die Bytes dessen, wonach sie fragt, und
+            sieht den Typ nicht an. Ein Browser dagegen richtet sich
+            nach ihm bei allem, was er selbst lädt, einer Seite, einem
+            Modul, einer Stilvorlage; deshalb brauchen die Handbücher
+            nichts als ihre Endungen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zuerst ein gepackter Zwilling – allein für die Seite</dt>
+<dd class="listitem"><p class="para">Nur <code class="function">serve_file</code>. Sagt die Anfrage in
+            <code class="literal">Accept-<wbr>Encoding</code>, dass sie brotli oder
+            gzip nimmt, sucht das Paket neben der Datei eine gleichen
+            Namens mit <code class="filename made">.br</code> oder
+            <code class="filename made">.gz</code> dahinter, und liegt
+            dort eine, sendet es <em class="emphasis">diese</em>, unter dem
+            Typ der Datei, nach der gefragt wurde, und mit der
+            Kodierung, die es in <code class="literal">Content-<wbr>Encoding</code>
+            nennt. Von den beiden versucht es zuerst die, die die
+            Anfrage höher gewichtet, und brotli, wenn sie beide gleich
+            gewichtet. Das Paket packt selbst nichts. Jede Antwort von
+            <code class="function">serve_file</code>, die eine Datei ist, sagt
+            <code class="literal">Vary: Accept-<wbr>Encoding</code>.
+            <code class="function">file_itself</code> fragt nach keinem Zwilling
+            und nennt keine Kodierung: Die Datei wird gesendet, wie sie
+            daliegt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Keine Datei</dt>
+<dd class="listitem"><p class="para">404, ohne Rumpf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was gelesen wurde, wird aufbewahrt und an der Platte geprüft</dt>
+<dd class="listitem"><p class="para">Der Inhalt einer Datei wird für jeden Thread
+            aufbewahrt, der Anfragen beantwortet. Jede Anfrage fragt das
+            System, was die Datei jetzt ist – ihre Größe, die Zeit, zu
+            der sie geschrieben wurde, ihre Nummer im Dateisystem –,
+            und eine Datei, die nicht mehr dieselbe ist, wird neu
+            gelesen, bevor sie gesendet wird. Eine Datei, die geschrieben
+            wurde, kommt schon bei der nächsten Anfrage neu, und eine,
+            die gelöscht wurde, wird mit 404 beantwortet. Die globale
+            Variable, in der das aufbewahrt wird, ist der
+            <code class="literal">static_<wbr>cache</code>, den jeder der sechs Handler nennt, und
+            <code class="function">file_itself</code> mit ihnen
+            (<a class="xref" href="dev-server.html#dev-server-shape">Abschnitt 18.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Anfrage nach dem Kopf</dt>
+<dd class="listitem"><p class="para">Der Router beantwortet <code class="literal">HEAD</code> mit der
+            Route von <code class="literal">GET</code> und lässt den Rumpf weg:
+            Status, Typ und Länge sind die der Datei. So fragt die
+            Seite, ob sie den Sprachserver für DSSSL hat, und
+            <code class="filename">tests/<wbr>fresh.mjs</code>, ob die Handbücher für
+            jede Stelle eine Seite haben.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Zwilling ist der Teil, den man kennen muss, denn ein
+      Browser sagt bei jeder Anfrage, dass er gzip nimmt, und eine Seite
+      kann ihn nicht dazu bringen, etwas anderes zu sagen. Für die
+      eigenen Dateien der Seite ist das so, wie es sein soll: Ein Build
+      kann ein Modul neben seine gepackte Form legen, und der Browser
+      bekommt die kleinere. Für eine Datei eines geöffneten
+      Verzeichnisses war es ein Fehler. Eine Datei
+      <code class="filename made">chapter<wbr>.xml.gz</code> neben
+      <code class="filename made">chapter.xml</code> ist eine andere Datei
+      dieses Verzeichnisses, ein Export oder eine Kopie, die jemand
+      aufgehoben hat, und nichts sagt, dass sie das gepackte Kapitel
+      ist; von <code class="function">serve_file</code> ausgeliefert, war sie
+      das, was ein Browser für
+      <code class="filename made">chapter.xml</code> bekam, vom Browser
+      ausgepackt, und die Seite hielt sie für das Kapitel und hätte sie
+      als das Kapitel zurückgeschrieben. Dasselbe gilt für ein
+      Wörterbuch, eine Trennmusterdatei und eine Schrift, die in
+      Verzeichnissen liegen, die das Programm nicht füllt. Deshalb fragt
+      keiner der vier nach einem Zwilling.</p>
+<p class="para">Ein neuer Handler, der eine Datei ausliefert, die das
+      Programm nicht selbst dorthin gelegt hat, geht über
+      <code class="function">file_itself</code>; nur was der Build hingelegt
+      hat, geht über <code class="function">serve_file</code>. Gesichert wird das
+      durch <code class="filename">tests/<wbr>app.mjs</code>: Der Test fragt, wie ein
+      Browser fragt, nach einer Datei des Verzeichnisses, einem
+      Wörterbuch, einer Trennmusterdatei und einer Schrift, neben denen
+      jeweils eine <code class="filename made">.gz</code> und eine
+      <code class="filename made">.br</code> anderen Inhalts liegen, und
+      jede kommt mit ihren eigenen Bytes und ohne Kodierung. Der
+      umgekehrte Fall hat keinen Test: Kein Build legt eine gepackte
+      Datei in das Verzeichnis der Seite, und was das Paket dort mit einer tut, ist im Paket
+      nachzulesen (<a class="xref" href="dev-server.html#dev-server-page-files">Abschnitt 18.10.17</a>).</p>
+</section>
+<section id="dev-server-directories" class="section">
+<h2 class="title"><span class="label">18.4. </span>Verzeichnisse und ihre Schlüssel</h2>
+<p class="para"><span id="dev-server-directories-indexterm-1" class="indexterm"></span><span id="dev-server-directories-indexterm-2" class="indexterm"></span><span id="dev-server-directories-indexterm-3" class="indexterm"></span>Eine Seite arbeitet in einem Verzeichnis, und ein Programm
+      bedient so viele, wie geöffnet wurden: zwei Fenster eines
+      Browsers, zwei Verzeichnisse. Jedes geöffnete Verzeichnis hat
+      einen Schlüssel, sechzehn Hexadezimalziffern, und was eine Seite
+      von ihrem Verzeichnis verlangt, verlangt sie unter diesem
+      Schlüssel. Der Schlüssel ist keine Zahl, die das Programm
+      hochzählt. Er ist aus dem Pfad des Verzeichnisses errechnet
+      (<code class="function">key_of</code>): zwei laufende Summen über dessen
+      Bytes, jede modulo einer Primzahl unter 2<sup class="superscript">31</sup>
+      genommen, einmal durchmischt, damit zwei Pfade, die sich nur am Ende
+      unterscheiden, Schlüssel haben, die einander nicht gleichen, und
+      als je acht Ziffern geschrieben.</p>
+<p class="para"><span id="dev-server-directories-indexterm-4" class="indexterm"></span><span id="dev-server-directories-indexterm-5" class="indexterm"></span>Der Weg zurück, von einem Schlüssel zu seinem Verzeichnis, ist
+      <code class="function">root_of</code>: Kein Schlüssel, oder der Schlüssel
+      des beim Start genannten Verzeichnisses, ist dieses Verzeichnis;
+      jeder andere Schlüssel wird unter den zuletzt geöffneten
+      Verzeichnissen gesucht, indem zu jedem ihrer Pfade der
+      Schlüssel neu errechnet wird. Die Liste der zuletzt geöffneten
+      Verzeichnisse <em class="emphasis">ist</em> also die Tabelle der
+      Schlüssel. Sie ist eine Datei
+      (<a class="xref" href="dev-server.html#dev-server-kept">Abschnitt 18.5</a>), sie wird für jede Anfrage
+      mit einem Schlüssel gelesen, und ein Verzeichnis ist unter seinem
+      Schlüssel genau so lange zu erreichen, wie es unter den zwanzig
+      (<code class="constant">LAST</code>) zuletzt geöffneten ist. Ein Handler
+      ruft <code class="function">root_of</code> nie selbst auf: Er fragt
+      <code class="function">rooted</code>, das den Schlüssel der Anfrage
+      entnimmt.</p>
+<p class="para">Deshalb wird der Schlüssel abgeleitet. Eine Tabelle der
+      geöffneten Verzeichnisse im Speicher würden sich die Threads
+      teilen, die Anfragen beantworten, und sie wäre verloren, wenn das
+      Programm neu gestartet wird; eine Adresse mit einem abgeleiteten
+      Schlüssel darin gilt, solange das Verzeichnis auf der Liste steht,
+      gleich welches Programm antwortet.</p>
+<p class="para"><span id="dev-server-directories-indexterm-6" class="indexterm"></span><span id="dev-server-directories-indexterm-7" class="indexterm"></span>Ein Verzeichnis kommt auf drei Wegen auf die Liste, und alle
+      drei enden in <code class="function">remembered</code>: Es wird beim Start
+      des Programms genannt; der Benutzer wählt es im Dialog des
+      Systems, um den die Seite mit <code class="literal">PUT <span class="nb">/o</span>pen</code>
+      bittet; oder ein zweites Programm, in einem Terminal mit einem
+      Verzeichnis gestartet, übergibt es dem laufenden mit
+      <code class="literal">PUT <span class="nb">/o</span>pen?path=</code>. Jeder Pfad, der
+      ankommt, wird zuerst durch den ersetzt, mit dem das System das
+      Verzeichnis benennt (<code class="function">directory_<wbr>named</code>, über
+      <code class="function">dazy_host_real</code>: Jedem Link wird gefolgt, und
+      unter Windows gilt der lange Name), damit ein Verzeichnis genau
+      einen Pfad hat und mit ihm genau einen Schlüssel.</p>
+<p class="para"><span id="dev-server-directories-indexterm-8" class="indexterm"></span><span id="dev-server-directories-indexterm-9" class="indexterm"></span>Der Dialog ist ein anderes Programm:
+      <b class="command">osascript</b> auf einem Mac,
+      <b class="command">zenity</b> oder <b class="command">kdialog</b> unter
+      Linux, der Dialog von PowerShell für ein Verzeichnis unter
+      Windows (<code class="function">dialog_<wbr>command</code>). Sein Befehl wird
+      von der Shell des Systems ausgeführt, und was er ausgibt, ist das
+      gewählte Verzeichnis. Ob es überhaupt einen Dialog gibt, sagt
+      <code class="function">dialog_here</code>: unter Linux nur mit einem
+      Display und wenn eines der beiden Programme installiert ist, und
+      <code class="literal">GET <span class="nb">/d</span>esk</code> teilt es der Seite mit, die dann
+      sagt, dass das Verzeichnis in einem Terminal zu nennen ist. Hat
+      die Umgebung <code class="envar">DAZY_DIALOG</code>, wird kein Dialog
+      gezeigt: Der Wert der Variablen ist die Antwort oder nennt eine
+      Datei, deren erste Zeile die Antwort ist – ein Test, der ein
+      Verzeichnis öffnet und dann ein anderes, schreibt diese Datei
+      zwischen den beiden.</p>
+</section>
+<section id="dev-server-kept" class="section">
+<h2 class="title"><span class="label">18.5. </span>Was für den Benutzer aufbewahrt wird</h2>
+<p class="para"><span id="dev-server-kept-indexterm-1" class="indexterm"></span><span id="dev-server-kept-indexterm-2" class="indexterm"></span><code class="function">kept_directory</code> sagt, wo:
+      <code class="filename made">dazy</code> unter
+      <code class="envar">XDG_CONFIG_HOME</code>, wenn diese Variable gesetzt ist,
+      auf jedem System; unter Windows sonst unter
+      <code class="envar">APPDATA</code>; sonst
+      <code class="filename made">.config<span class="nb">/d</span>azy</code> unter
+      <code class="envar">HOME</code>. Dort liegen drei Dateien, und zwei davon
+      schreibt das Programm.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">directories</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-3" class="indexterm"></span><span id="dev-server-kept-indexterm-4" class="indexterm"></span>Die Pfade der zuletzt geöffneten Verzeichnisse, je eine
+            Zeile, das letzte zuerst. <code class="function">remembered</code>
+            stellt einen Pfad an den Anfang, streicht ihn dort, wo er
+            stand, und behält zwanzig. <code class="function">last_read</code>
+            liest die Datei; nichts hält sie im Speicher.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">instance</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-5" class="indexterm"></span>Zwei Zeilen: der Port, auf dem das laufende Programm
+            lauscht, und sein Geheimnis. So findet ein Programm, das
+            gestartet wird, das laufende, und so zeigt es, dass es ein
+            Programm dieses Benutzers ist. Das Geheimnis sind sechzehn
+            Bytes, die das System zieht
+            (<code class="function">secret_<wbr>drawn</code>); zieht das System
+            keine, ist das Geheimnis leer, und kein Verzeichnis wird je
+            über seinen Pfad geöffnet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">settings.json</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-6" class="indexterm"></span>Beim Start gelesen, nie geschrieben: die Wörterbücher und
+            die Verzeichnisse mit Trennmustern dieses Rechners, jeweils
+            hinter denen, die auf der Kommandozeile genannt wurden. Eine
+            Datei, die kein JSON ist, wird in einer Zeile gemeldet und
+            übergangen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-server-kept-indexterm-7" class="indexterm"></span><span id="dev-server-kept-indexterm-8" class="indexterm"></span>Ein Programm, das ohne <code class="option"><span class="nb">--p</span>ort</code> gestartet wird,
+      liest <code class="filename made">instance</code>, bevor es
+      lauscht. Mit einem Verzeichnis richtet es an den dort genannten
+      Port die Anfrage <code class="literal">PUT <span class="nb">/o</span>pen?path=</code>, mit dem
+      Geheimnis; die Antwort enthält den Schlüssel, und das Programm
+      gibt die Adresse des laufenden mit <code class="literal">?d=</code> und
+      diesem Schlüssel aus und endet. Ohne Verzeichnis stellt es die
+      Anfrage <code class="literal">GET <span class="nb">/d</span>esk</code> und gibt, wenn sie
+      beantwortet wird, die Adresse mit <code class="literal">?open</code> aus.
+      Die Anfrage wird von Hand über einen <code class="classname">TcpStream</code> geschrieben
+      (<code class="function">asked_<wbr>of_<wbr>running</code>), und nur eine Antwort,
+      die 200 sagt, zählt (<code class="function">body_of</code>). Eine Datei,
+      die ein beendetes Programm zurückgelassen hat, kostet nichts:
+      Niemand antwortet, und das Programm lauscht dann selbst und
+      schreibt die Datei neu. Ein Programm, das mit
+      <code class="option"><span class="nb">--p</span>ort</code> gestartet wird, ist eine Instanz für
+      sich: Es fragt kein laufendes Programm und schreibt
+      <code class="filename made">instance</code> nicht.</p>
+<p class="para"><span id="dev-server-kept-indexterm-9" class="indexterm"></span>Womit ein Verzeichnis geöffnet wird, steht nicht hier,
+      sondern im Verzeichnis selbst, in
+      <code class="filename made">.dazy<span class="nb">/s</span>ettings.json</code>
+      (<code class="function">settings_read</code>,
+      <code class="function">settings_<wbr>write</code>), und wird bei jedem
+      <code class="literal">GET <span class="nb">/c</span>onfig</code> neu gelesen. Was beim Start
+      genannt wurde, geht dem vor, allein für das beim Start genannte
+      Verzeichnis.</p>
+</section>
+<section id="dev-server-who" class="section">
+<h2 class="title"><span class="label">18.6. </span>Wer eine Antwort bekommt</h2>
+<p class="para"><span id="dev-server-who-indexterm-1" class="indexterm"></span><span id="dev-server-who-indexterm-2" class="indexterm"></span><a class="xref" href="program.html#program-safety">Abschnitt C.4, „Was es beantwortet und worauf es zugreift“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, was das Programm
+      verspricht. Vier Prozeduren halten das Versprechen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">guard</code></dt>
+<dd class="listitem"><p class="para">Läuft vor jeder Route. Es antwortet mit 403, wenn das
+            Feld <code class="literal">Host</code> der Anfrage nicht
+            <code class="literal">127.0.0.1</code> oder
+            <code class="literal">localhost</code> mit dem Port des Programms ist
+            (<code class="function">is_here</code>): Eine Seite einer anderen
+            Website, deren Name auf diesen Rechner aufgelöst wird,
+            sendet dort ihren eigenen Namen. Unter Windows antwortet es
+            außerdem mit 404 auf einen Pfad, den
+            <code class="function">as_written</code> ablehnt
+            (<a class="xref" href="dev-server.html#dev-server-slashes">Abschnitt 18.10.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">may_write</code><span id="dev-server-who-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wird von jedem Handler gefragt, der etwas ändert. Die
+            Anfrage muss das Feld <code class="literal">X<span class="nb">-D</span>azy</code> tragen, und
+            ihr <code class="literal">Origin</code>, wenn sie einen hat, muss
+            dieser Server sein. Eine Seite einer anderen Website kann
+            kein eigenes Feld senden, ohne vorher zu fragen, und diese
+            Frage, ein Preflight, hat keine Route und wird nicht
+            beantwortet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">reachable</code><span id="dev-server-who-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wird zu jedem Pfad eines Verzeichnisses gefragt.
+            <code class="function">safe_relative</code> des Pakets lehnt einen
+            Pfad ab, der hinausführt; <code class="function">reachable</code>
+            lehnt darüber hinaus jeden Namen ab, der mit einem Punkt
+            beginnt, auf der obersten Ebene oder darunter. Die eigenen
+            Dateien des Repositorys bleiben dem Repository vorbehalten,
+            und <code class="filename made">.dazy/</code> bleibt dem
+            Programm vorbehalten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">das Geheimnis, in <code class="function">directory_open</code></dt>
+<dd class="listitem"><p class="para">Ein Pfad wird nur aus einer Anfrage angenommen, die das
+            Geheimnis in <code class="literal">X<span class="nb">-D</span>azy-<wbr>Secret</code> trägt und
+            überhaupt keinen <code class="literal">Origin</code>. Eine Seite hat
+            die Datei nicht gelesen, in der das Geheimnis steht, und
+            eine Anfrage, die eine Seite sendet, sagt, woher sie
+            kommt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-server-files" class="section">
+<h2 class="title"><span class="label">18.7. </span>Die Dateien eines Verzeichnisses</h2>
+<p class="para"><span id="dev-server-files-indexterm-1" class="indexterm"></span><code class="function">tree</code> geht das Verzeichnis mit
+      <code class="function">listed</code> durch: Namen, die mit einem Punkt
+      beginnen, werden übergangen, und die Liste reicht nicht tiefer als
+      <code class="constant">TREE_DEPTH</code> (24) Verzeichnisse und enthält
+      nicht mehr als <code class="constant">TREE_FILES</code> (20000) Dateien.
+      Jeder Eintrag ist der Pfad, die Größe und die Zeit, zu der die
+      Datei zuletzt geschrieben wurde. Die Seite vergleicht die letzten beiden, um zu
+      sehen, dass eine Datei eine andere ist als die, die sie gelesen
+      hat (<a class="xref" href="dev-app-page.html#dev-app-page-watch">Abschnitt 19.6</a>).</p>
+<p class="para">Die drei Handler, die eine Datei schreiben, unterscheiden
+      sich darin, was dort liegen muss. <code class="function">file_write</code>
+      schreibt nur eine Datei, die es gibt.
+      <code class="function">file_new</code> legt nur eine Datei an, die es
+      nicht gibt, mit den Verzeichnissen über ihr
+      (<code class="function">above_made</code>); auf diesem Weg kommen ein Teil
+      eines Dokuments, der eine eigene Datei geworden ist, ein
+      erzeugtes Stylesheet und die Dateien der Ausstattung in ein
+      Verzeichnis. <code class="function">file_move</code> gibt einer Datei
+      einen Namen, den keine Datei hat. Es gibt keine Route, die eine
+      Datei löscht.</p>
+<p class="para"><span id="dev-server-files-indexterm-2" class="indexterm"></span><code class="function">pdf_write</code> ist der einzige Handler, der seine
+      Datei selbst benennt: Der Pfad der Anfrage ist das
+      <em class="emphasis">Dokument</em>, das es geben muss, und geschrieben
+      wird die Datei seines Namens mit
+      <code class="filename made">.pdf</code> an der Stelle seiner
+      Endung. Das PDF eines Buchs ist größer, als das Paket in einer
+      Anfrage annimmt, also kommt es in Stücken:
+      <code class="literal">at=0</code> beginnt die Datei, und ein späteres Stück
+      wird nur angehängt, wenn <code class="literal">at</code> die Größe ist, die
+      die Datei jetzt hat. Ein Stück, das nicht dort fortsetzt, wo die
+      Datei endet, wird mit 409 beantwortet, und die Seite bricht
+      ab.</p>
+<p class="para"><code class="function">settings_<wbr>write</code> entnimmt seine drei Namen
+      dem Abfrageteil der Adresse, prüft jeden am Verzeichnis
+      (<code class="function">settled</code>: es darf auf ihn zugegriffen
+      werden, es gibt ihn, und er ist eine Datei), übernimmt aus den
+      bestehenden Einstellungen, was die Anfrage nicht nennt, und
+      schreibt die Datei als Ganzes.</p>
+</section>
+<section id="dev-server-machine" class="section">
+<h2 class="title"><span class="label">18.8. </span>Schriften, Trennmuster und Wörterbücher</h2>
+<p class="para"><span id="dev-server-machine-indexterm-1" class="indexterm"></span><span id="dev-server-machine-indexterm-2" class="indexterm"></span><span id="dev-server-machine-indexterm-3" class="indexterm"></span>Sie liegen dort, wo der Rechner sie aufbewahrt, nicht in einem
+      geöffneten Verzeichnis, und die Seite braucht sie: Sie setzt mit
+      den Schriften, mit denen eine auf diesem Rechner gestartete
+      Satzmaschine setzen würde (<a class="xref" href="files.html#files-fonts">Abschnitt 10.5.1, „Schriften“ im Buch <cite>Benutzerhandbuch</cite></a>). Alle
+      drei werden einmal aufgelistet, in <code class="function">main</code>, und
+      die Listen sind Felder des Datensatzes.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Schriften</dt>
+<dd class="listitem"><p class="para"><code class="function">fonts_<wbr>of_<wbr>machine</code> ruft
+            <code class="function">fonts_<wbr>under</code> für jeden Ort auf, an dem
+            ein System Schriften aufbewahrt
+            (<a class="xref" href="program.html#program-files">Abschnitt C.2, „Die Dateien, die es liest und aufbewahrt“ im Buch <cite>Benutzerhandbuch</cite></a> nennt sie), jeden bis zu
+            einer eigenen Tiefe; eine Datei zählt nach ihrer Endung,
+            <code class="filename made">.ttf</code> oder
+            <code class="filename made">.otf</code>. Mit
+            <code class="option"><span class="nb">--f</span>onts</code> treten die genannten Verzeichnisse
+            an die Stelle derer des Rechners, mit
+            <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code> ist die Liste leer.
+            <code class="literal">GET <span class="nb">/f</span>onts</code> nennt Name und Größe jeder
+            Datei; <code class="literal">GET <span class="nb">/f</span>ont/</code><var class="replaceable">n</var>
+            liefert die aus, die an dieser Stelle der Liste
+            steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Trennmuster</dt>
+<dd class="listitem"><p class="para"><code class="function">patterns_<wbr>under</code> nimmt aus einem
+            Verzeichnis, nicht aus denen darunter, die Dateien
+            <code class="filename made">hyph<span class="nb">-*</span>.pat.txt</code> und
+            <code class="filename made">hyph<span class="nb">-*</span>.hyp.txt</code>, außer bei
+            einem Namen, der schon aufgelistet ist. Die Verzeichnisse
+            von <code class="option"><span class="nb">--h</span>yphenation</code> kommen zuerst, dann die
+            der Einstellungen des Benutzers, sodass von zwei Dateien
+            gleichen Namens die des zuerst genannten Verzeichnisses
+            gilt – die Reihenfolge, in der die Satzmaschine selbst die
+            Verzeichnisse durchsucht, die sie bekommt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wörterbücher</dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">--d</span>ictionary</code> nennt eine Sprache und
+            einen Pfad ohne Endung; die Einstellungen des Benutzers
+            fügen die der Sprachen hinzu, die die Kommandozeile nicht
+            genannt hat. <code class="function">dictionary</code> sucht die
+            Sprache der Anfrage in <code class="property">languages</code>,
+            nimmt die Zeile derselben Nummer aus
+            <code class="property">dictionaries</code> und liefert diesen Pfad
+            mit der verlangten Endung aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-server-systems" class="section">
+<h2 class="title"><span class="label">18.9. </span>Ein Quelltext für drei Systeme</h2>
+<p class="para"><span id="dev-server-systems-indexterm-1" class="indexterm"></span><span id="dev-server-systems-indexterm-2" class="indexterm"></span>Das Programm ist unter macOS, Linux und Windows dasselbe. In
+      einem Quelltext von Scaly lässt sich <span class="quote">„unter Windows“</span>
+      nicht sagen: Es gibt keine bedingte Kompilierung, und was der
+      Compiler aus einem Quelltext macht, ist für jedes System dasselbe,
+      für das dann gebaut wird. Was die Systeme verschieden tun, wird
+      also entweder gefragt, während das Programm läuft, oder es ist
+      nicht Scaly. Die zweite Art ist C, und ein Programm – eine
+      Datei – kann kein C mitlinken; ein Paket kann es.
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost<wbr>.scaly</code>
+      ist dieses Paket, und es hat zwei C-Dateien,
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host.c</code> für
+      macOS und Linux und
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host_<wbr>windows.c</code>
+      für Windows. Das Scaly-Werkzeug nimmt die, deren Name zu dem
+      System passt, für das es baut. Das Programm deklariert die fünf
+      Prozeduren selbst, als <code class="literal">extern</code>, neben dem, was
+      es von der C-Bibliothek verlangt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 36%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Prozedur</th>
+<th class="entry" scope="col">macOS und Linux</th>
+<th class="entry" scope="col">Windows</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>system</code><span id="dev-server-systems-indexterm-3" class="indexterm"></span></td>
+<td class="entry">1 oder 2, nach den eigenen Namen des Compilers für
+              die Systeme</td>
+<td class="entry">3</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_run</code></td>
+<td class="entry">ein Befehl, von <b class="command"><span class="nb">/b</span>in<span class="nb">/s</span>h</b> ausgeführt
+              (<code class="function">popen</code>); was er ausgibt, wird
+              gelesen</td>
+<td class="entry">dasselbe mit <b class="command">cmd.exe</b>, als Bytes
+              gelesen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_real</code><span id="dev-server-systems-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="function">realpath</code>: jedem Link
+              gefolgt</td>
+<td class="entry">der vollständige Pfad von etwas, das es gibt, ein
+              Kurzname zum langen gemacht, <code class="literal">\</code> zu
+              <code class="literal">/</code>, kein Schrägstrich am Ende außer bei
+              einem Laufwerk</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>replace</code></td>
+<td class="entry"><code class="function">rename</code>, das eine Datei an die
+              Stelle einer anderen legt</td>
+<td class="entry">ein Verschieben mit der Anweisung, zu ersetzen:
+              Das <code class="function">rename</code> des Systems lehnt
+              ab, wenn eine Datei des neuen Namens dort liegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>private</code></td>
+<td class="entry">die Datei wird allein für ihren Benutzer lesbar
+              gemacht</td>
+<td class="entry">nichts: Was unter dem Profil eines Benutzers liegt,
+              gehört diesem Benutzer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Alles andere, was sich unterscheidet, wird entschieden,
+      während das Programm läuft. <code class="function">dialog_<wbr>command</code>
+      und <code class="function">dialog_here</code> fragen
+      <code class="property">system</code>. <code class="function">kept_directory</code>
+      fragt die Umgebung, und das System nur für
+      <code class="envar">APPDATA</code>. <code class="function">fonts_<wbr>of_<wbr>machine</code>
+      fragt gar nicht: Es sieht an den Orten aller drei Systeme nach,
+      und ein Ort, den es nicht gibt, trägt nichts zur Liste bei.
+      <code class="function">program_<wbr>folder</code>, das vom eigenen Pfad des
+      Programms den Namen abteilt, nimmt beide Zeichen zwischen Namen
+      an, weil dieser Pfad die eigene Antwort des Systems ist.</p>
+</section>
+<section id="dev-server-must" class="section">
+<h2 class="title"><span class="label">18.10. </span>Was gelten muss</h2>
+<section id="dev-server-compiled" class="section">
+<h3 class="title"><span class="label">18.10.1. </span>Nichts im Programm wird beim Kompilieren entschieden</h3>
+<p class="para"><span id="dev-server-compiled-indexterm-1" class="indexterm"></span>Ein Release baut das Programm für sechs Systeme aus der einen
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>
+        (<a class="xref" href="dev-release.html">Kapitel 24</a>), und keine Zeile davon kann für
+        eines von ihnen allein gelten. Eine Konstante oder ein Pfad, die
+        für das System stimmen, auf dem sie geschrieben wurden, stehen
+        deshalb auch im Programm jedes anderen Systems. Was sich
+        unterscheidet, wird zur Laufzeit von
+        <code class="function">dazy_host_<wbr>system</code> erfragt – dem
+        <code class="property">system</code> des Datensatzes –, von der Umgebung
+        oder vom Dateisystem. Eine Änderung, die einen Aufruf braucht,
+        den eine C-Bibliothek hat und eine andere nicht, deklariert
+        diesen Aufruf nicht in <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>:
+        Das Linken scheitert auf dem System, dem er fehlt, und nur
+        dort. Er gehört in das Paket
+        (<a class="xref" href="dev-server.html#dev-server-host-c">Abschnitt 18.10.2</a>). Die Suite des Programms
+        läuft auf jedem System eines Release gegen das ausgepackte
+        Archiv, und das sichert diese Regel; auf dem Rechner eines
+        Entwicklers wird sie von nichts gesichert.</p>
+</section>
+<section id="dev-server-host-c" class="section">
+<h3 class="title"><span class="label">18.10.2. </span>Was ein System auf seine Weise beantwortet, hat zwei C-Dateien, und die für Windows deklariert, was sie aufruft</h3>
+<p class="para"><span id="dev-server-host-c-indexterm-1" class="indexterm"></span>Etwas Neues, das die Systeme verschieden beantworten, ist eine
+        Prozedur mit demselben Namen und derselben Signatur in
+        <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host.c</code> und
+        in
+        <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host_<wbr>windows.c</code>
+        und eine Deklaration mit <code class="literal">extern</code> im Programm.
+        Eine Anzahl geht als <code class="literal">unsigned long long</code>
+        hinüber, eine Antwort, die scheitern kann, als
+        <code class="literal">long long</code> oder <code class="literal">int</code>:
+        Diese Typen sind auf jedem System gleich breit,
+        <code class="literal">long</code> und <code class="literal">size_t</code> sind es
+        nicht. Die Windows-Datei bindet keinen
+        Header ein. Sie deklariert jede Funktion der C-Bibliothek und
+        des Systems, die sie aufruft, wie der Header es täte; so lässt
+        sie sich auf einem Rechner kompilieren, der keine Header von
+        Windows hat, mit <b class="command">clang</b> und
+        <code class="option"><span class="nb">--t</span>arget=x86_64-<wbr>pc-<wbr>windows<span class="nb">-m</span>svc</code>, und ein
+        Fehler in ihr wird gesehen, bevor ein Release sie baut. Ein
+        Aufruf, der dort ohne seine Deklaration hinzukommt, lässt sich
+        nirgends kompilieren.</p>
+</section>
+<section id="dev-server-slashes" class="section">
+<h3 class="title"><span class="label">18.10.3. </span>Ein Pfad wird mit einem Schrägstrich zwischen seinen Namen geschrieben, und Windows bekommt nichts vorgelegt, was es anders liest</h3>
+<p class="para"><span id="dev-server-slashes-indexterm-1" class="indexterm"></span><span id="dev-server-slashes-indexterm-2" class="indexterm"></span>Das Programm bewahrt jeden Pfad mit <code class="literal">/</code>
+        zwischen seinen Namen auf, vergleicht ihn so und gibt ihn so
+        aus, auf jedem System: Windows nimmt einen solchen Pfad an, und
+        <code class="function">dazy_host_real</code> gibt einen solchen zurück.
+        Die Schlüssel hängen davon ab – ein Verzeichnis muss genau einen
+        Pfad haben –, und ebenso jede Stelle, die einen Pfad durchläuft und
+        nach dem Byte 47 sucht. Aber <code class="function">safe_relative</code>
+        und <code class="function">reachable</code> wissen, was ein Pfad auf
+        einem System bedeutet, das ihn liest, wie er geschrieben ist.
+        Windows tut das nicht: Auch ein <code class="literal">\</code> trennt
+        Namen, ein <code class="literal">:</code> nennt ein Laufwerk oder einen
+        zweiten Datenstrom einer Datei, ein Punkt oder ein Leerzeichen
+        am Ende eines Namens fällt weg, sodass <code class="literal">.. </code>
+        das Verzeichnis darüber ist, und ein Kurzname wie
+        <code class="literal">GIT~1</code> ist
+        <code class="filename made">.git</code>.
+        <code class="function">as_written</code> lehnt alle vier ab, und
+        <code class="function">guard</code> ruft diese Prozedur unter Windows bei
+        jeder Anfrage auf, vor jeder Route. Eine Prüfung, die stattdessen einem
+        einzelnen Handler hinzugefügt würde, ließe die anderen offen.
+        <code class="filename">tests/<wbr>fresh.mjs</code> fragt das Programm auf
+        jedem System nach solchen Pfaden und erwartet keine Antwort.</p>
+</section>
+<section id="dev-server-guard" class="section">
+<h3 class="title"><span class="label">18.10.4. </span>Jede Route liegt hinter guard, und jeder Pfad eines Verzeichnisses wird reachable vorgelegt</h3>
+<p class="para"><span id="dev-server-guard-indexterm-1" class="indexterm"></span><code class="function">guard</code> wird einmal registriert, für das
+        leere Präfix; eine neue Route liegt also dahinter, ohne dass
+        etwas zu tun wäre. Der Rest ist Sache des Handlers: Er dekodiert
+        den Pfad (<code class="function">percent_<wbr>decode</code>), fragt
+        <code class="function">reachable</code> und hängt ihn erst dann an das
+        Verzeichnis; ein Handler, der etwas ändert, fragt zuerst
+        <code class="function">may_write</code>. Ein Handler, der aus dem ersten
+        Pfad einen zweiten ableitet, fragt noch einmal –
+        <code class="function">pdf_write</code> fragt
+        <code class="function">reachable</code> nach dem Namen des PDF ebenso
+        wie nach dem des Dokuments, und <code class="function">file_move</code>
+        nach seinen beiden Pfaden. <code class="filename">tests/<wbr>app.mjs</code>
+        beginnt mit dem, was der Server ablehnt: einem Namen, der mit
+        einem Punkt beginnt, einem Pfad, der hinausführt, einer
+        schreibenden Anfrage ohne das Feld der Seite oder von einem
+        anderen Ursprung, einer Anfrage, die als Host einen anderen Namen
+        nennt.</p>
+</section>
+<section id="dev-server-rooted" class="section">
+<h3 class="title"><span class="label">18.10.5. </span>Ein Handler eines Verzeichnisses fragt rooted, und seine Route hat beide Formen</h3>
+<p class="para"><span id="dev-server-rooted-indexterm-1" class="indexterm"></span><code class="property">root</code> im Datensatz ist das beim Start
+        genannte Verzeichnis, und für eine Anfrage mit einem Schlüssel
+        ist es das falsche. Ein Handler, der
+        <code class="literal">desk().root</code> liest, funktioniert in jedem
+        Test, der das Programm mit einem Verzeichnis startet, und
+        schreibt aus dem zweiten Fenster in die Dateien des ersten. Ein
+        Handler nimmt sein Verzeichnis von <code class="function">rooted</code>,
+        antwortet mit 404, wenn das leer ist – ein Schlüssel, der keiner
+        ist, oder ein Programm, das ohne Verzeichnis gestartet wurde –,
+        und ist als <code class="literal"><span class="nb">/x</span></code> und als
+        <code class="literal"><span class="nb">/d</span><span class="nb">/{</span>key}<span class="nb">/x</span></code> registriert.
+        <code class="filename">tests/<wbr>open.mjs</code> hat zwei Verzeichnisse
+        zugleich offen und sichert, dass unter jedem nur seine eigenen
+        Dateien zu erreichen sind und dass eine Datei, die unter dem
+        einen Schlüssel angelegt wird, im anderen nicht angelegt
+        ist.</p>
+</section>
+<section id="dev-server-threads" class="section">
+<h3 class="title"><span class="label">18.10.6. </span>Die Threads, die Anfragen beantworten, teilen nichts, was sich ändert, außer den Dateien</h3>
+<p class="para"><span id="dev-server-threads-indexterm-1" class="indexterm"></span>Anfragen werden in mehreren Threads beantwortet. Der Datensatz
+        wird geschrieben, bevor sie starten; die eine Speicherzelle, die
+        sich danach ändert, <code class="varname">dialog_open</code>, ist atomar.
+        Im Programm gibt es keine Sperre, und eine veränderliche globale
+        Variable hätten die Threads nicht einmal gemeinsam. Etwas Neues,
+        das sich das Programm von einer Anfrage zur nächsten merken
+        muss, kommt also in eine Datei, wie die zuletzt geöffneten
+        Verzeichnisse, oder es wird abgeleitet, wann immer danach
+        gefragt wird, wie die Schlüssel. Dasselbe gilt zwischen zwei
+        Programmen: Was das eine geschrieben hat, liest das andere aus
+        der Datei.</p>
+</section>
+<section id="dev-server-key" class="section">
+<h3 class="title"><span class="label">18.10.7. </span>Der Schlüssel eines Verzeichnisses wird aus seinem Pfad errechnet und aus nichts sonst</h3>
+<p class="para"><span id="dev-server-key-indexterm-1" class="indexterm"></span>Eine Adresse mit einem Schlüssel darin wird außerhalb des
+        Programms aufbewahrt: im Verlauf des Browsers, in einem
+        Lesezeichen und von der Seite, die unter dem Schlüssel
+        aufbewahrt, was sich dieser Browser von einem Verzeichnis merkt
+        (<a class="xref" href="dev-app-page.html#dev-app-page-memory">Abschnitt 19.16</a>). All das gilt nur,
+        solange derselbe Pfad denselben Schlüssel ergibt, in jedem
+        Programm und nach jedem Start. Eine Änderung an
+        <code class="function">key_of</code> macht jede solche Adresse auf einen
+        Schlag ungültig; ein Schlüssel, der von irgendetwas des Laufs
+        abhinge – einem Zähler, der Zeit, dem Geheimnis –, machte sie
+        mit jedem Start ungültig. Aus demselben Grund erreicht ein Pfad
+        <code class="function">key_of</code> nur so, wie
+        <code class="function">directory_<wbr>named</code> ihn zurückgegeben hat.
+        <code class="filename">tests/<wbr>open.mjs</code> öffnet ein Verzeichnis
+        zweimal und erwartet denselben Schlüssel.</p>
+</section>
+<section id="dev-server-turn" class="section">
+<h3 class="title"><span class="label">18.10.8. </span>Was erst gelesen und dann wieder geschrieben wird, schreibt nur, wer am Zug ist</h3>
+<p class="para"><span id="dev-server-turn-indexterm-1" class="indexterm"></span><span id="dev-server-turn-indexterm-2" class="indexterm"></span><code class="function">remembered</code> liest die Liste, ändert sie und
+        schreibt sie wieder. Von zwei Programmen, die zusammen gestartet
+        wurden, hatten beide sie gelesen, bevor eines schrieb; das
+        zweite legte seine Liste über die des ersten, und das
+        Verzeichnis des ersten war verschwunden. Deshalb gibt es für die
+        Liste einen Zug: ein Verzeichnis
+        <code class="filename made">directories.turn</code> neben ihr,
+        mit <code class="function">mkdir</code> angelegt, was ein System nur für
+        einen von zweien tut, die zugleich fragen. Der andere wartet,
+        jeweils fünf Millisekunden, und liest, was der erste geschrieben
+        hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> turn kept_file(<span class="s">"directories.turn"</span>)
+<span class="k">var</span> mine mkdir(turn.to_c_string(), <span class="n">448</span>) = <span class="n">0</span>
+<span class="k">let</span> began scaly_eio_wall_ns()
+<span class="k">var</span> waited: i64 <span class="n">0</span>
+<span class="k">while</span> mine = <span class="n">false</span> <span class="k">and</span> waited &#62;= <span class="n">0</span> <span class="k">and</span> waited &#60; TURN_WAITED_NS
+{
+    <span class="k">if</span> turn_left(turn)
+        turn_cleared(turn)
+    <span class="k">else</span>
+        scaly_eio_sleep_us(<span class="n">5000</span>)
+    mine := mkdir(turn.to_c_string(), <span class="n">448</span>) = <span class="n">0</span>
+    waited := scaly_eio_wall_ns() - began
+}
+<span class="k">let</span> all last_read()
+<span class="c">; ... the list is written ...</span>
+<span class="k">if</span> mine
+    rmdir(turn.to_c_string())</code></pre>
+<p class="para"> Die neue Liste wird neben die alte geschrieben und an
+        deren Stelle gelegt (<code class="function">dazy_host_<wbr>replace</code>),
+        sodass, wer sie liest, die eine oder die andere liest, als
+        Ganzes; dann wird der Zug mit <code class="function">rmdir</code>
+        zurückgegeben.</p>
+<p class="para"><span id="dev-server-turn-indexterm-3" class="indexterm"></span><span id="dev-server-turn-indexterm-4" class="indexterm"></span>Zwei Regeln sorgen dafür, dass der Zug einem Programm allein
+        gehört. Die erste: Den Zug gibt das Programm zurück, das ihn
+        hat, und kein anderes (<code class="literal">if mine</code>). Ein
+        Programm, das vergeblich gewartet hatte und den Zug dann
+        trotzdem wegnahm, nahm den eines anderen weg, und ein drittes
+        kam neben dem herein, das am Zug war. Die zweite: Einen Zug,
+        den ein Programm zurückgelassen hat, das mit ihm endete,
+        erkennt man an seinem Alter, nicht daran, wie lange jemand
+        gewartet hat. <code class="function">turn_left</code> fragt das System,
+        wann das Verzeichnis angelegt wurde, und eines, das älter als
+        zwei Sekunden ist (<code class="constant">TURN_LEFT_NS</code>), ist ein
+        zurückgelassenes – kein Programm hat den Zug länger, als es
+        dauert, eine Datei von zwanzig Zeilen zu lesen und zu
+        schreiben. <code class="function">turn_cleared</code> nimmt einen
+        solchen Zug weg, und zwar auf eine Weise, die auch dann sicher
+        ist, wenn mehrere ihn im selben Augenblick finden: Es benennt
+        das Verzeichnis in einen eigenen Namen um, was das System nur
+        für einen von ihnen tut, sieht es sich dort noch einmal an und
+        legt es zurück, wenn es ein frisches ist, das ein anderes
+        Programm zwischen dem Blick und dem Wegnehmen angelegt hat.
+        Wer ihn weggeräumt hat, bittet dann um den Zug wie jeder
+        andere. Ein Programm, das vier Sekunden lang
+        (<code class="constant">TURN_WAITED_NS</code>) um einen Zug gebeten
+        hat, der immer der eines anderen war, schreibt die Liste ohne
+        Zug und lässt den Zug, wo er liegt. Die vier Sekunden sind die
+        der Uhr, keine Zahl von Versuchen: Eine Pause von fünf
+        Millisekunden ist so lang, wie ein ausgelasteter Rechner sie
+        macht, und ein in Pausen gezähltes Warten dauerte auf einem
+        solchen mehr als doppelt so lange, länger, als ein Test darauf
+        wartet, dass ein Programm seine Adresse ausgibt.</p>
+<p class="para">Was künftig sonst noch im Konfigurationsverzeichnis erst
+        gelesen und dann wieder geschrieben wird, braucht denselben Zug
+        und gibt ihn zurück.
+        <code class="function">directory_made</code>, das das
+        Konfigurationsverzeichnis anlegt, sieht noch einmal nach, wenn
+        das Anlegen scheitert: Ein anderes Programm kann es inzwischen
+        angelegt haben. <code class="filename">tests/<wbr>open.mjs</code> startet
+        sechs Programme im selben Augenblick, fünfmal, und sichert,
+        dass jedes Verzeichnis genau einmal unter den zuletzt geöffneten
+        steht und dass im Konfigurationsverzeichnis nichts liegt außer
+        <code class="filename made">directories</code>,
+        <code class="filename made">instance</code> und
+        <code class="filename made">settings.json</code>. Der Test startet
+        sechs weitere neben einem Zug, der vor einer Minute
+        zurückgelassen wurde, und sichert dasselbe; und eines neben
+        einem Zug, den der Test selbst hat und frisch hält: Dieses
+        muss auf ihn warten und darf ihn nicht wegnehmen.</p>
+</section>
+<section id="dev-server-instance" class="section">
+<h3 class="title"><span class="label">18.10.9. </span>Die Datei mit dem Geheimnis gehört dem Benutzer allein, bevor etwas in ihr steht</h3>
+<p class="para"><span id="dev-server-instance-indexterm-1" class="indexterm"></span><code class="filename made">instance</code> wird leer
+        geschrieben, privat gemacht
+        (<code class="function">dazy_host_<wbr>private</code>) und erst dann gefüllt:
+        In einem Schritt geschrieben, enthielte sie das Geheimnis einen
+        Augenblick lang mit den Rechten, die eine neue Datei hat. Nur
+        ein Programm ohne <code class="option"><span class="nb">--p</span>ort</code> schreibt sie, und nur
+        dieses wird von einem späteren <b class="command">dazy</b> gefragt;
+        ein Programm mit eigenem Port darf nicht an die Stelle des
+        laufenden treten. <code class="filename">tests/<wbr>open.mjs</code> liest die
+        Zugriffsrechte der Datei und startet ein Programm mit einem Port neben
+        einem ohne.</p>
+</section>
+<section id="dev-server-writes" class="section">
+<h3 class="title"><span class="label">18.10.10. </span>Eine Datei, die es gibt, wird nur als diese Datei geschrieben, und angelegt wird eine nur, wo keine liegt</h3>
+<p class="para"><span id="dev-server-writes-indexterm-1" class="indexterm"></span><span id="dev-server-writes-indexterm-2" class="indexterm"></span><span id="dev-server-writes-indexterm-3" class="indexterm"></span>Die drei schreibenden Handler überschneiden sich nicht:
+        <code class="function">file_write</code> antwortet mit 404, wenn dort
+        keine Datei liegt, <code class="function">file_new</code> und
+        <code class="function">file_move</code> antworten mit 409, wenn dort eine
+        liegt. Darauf ist die Seite gebaut. Sie speichert eine Datei,
+        indem sie überschreibt, was sie gelesen hat, und nimmt eine Ablehnung
+        von <code class="literal"><span class="nb">/n</span>ew</code> als Zeichen dafür, dass eine andere
+        Hand eine Datei dieses Namens angelegt hat, die sie dann
+        unangetastet lässt (<a class="xref" href="dev-app-page.html#dev-app-page-texts">Abschnitt 19.5</a>). Eine
+        Route, die schreibt, ob dort eine Datei liegt oder nicht, nähme
+        dieses Zeichen weg, und eine Route, die eine Datei entfernt,
+        gäbe der Seite die Möglichkeit, zu verlieren, was sie nicht
+        zurückholen kann. Der einzige Handler, der eine Datei
+        überschreiben darf, ohne dass sie gelesen wurde, ist
+        <code class="function">pdf_write</code>, und er wählt den Namen
+        selbst.</p>
+</section>
+<section id="dev-server-secret" class="section">
+<h3 class="title"><span class="label">18.10.11. </span>Eine Anfrage, die etwas ändert, trägt das Feld der Seite, und ein Pfad wird nur mit dem Geheimnis angenommen</h3>
+<p class="para"><span id="dev-server-secret-indexterm-1" class="indexterm"></span>Zweierlei darf eine Seite einer anderen Website nicht können:
+        eine Datei schreiben und einen Pfad nennen. Das erste lehnt
+        <code class="function">may_write</code> in jedem Handler ab, der mit
+        <code class="literal">put</code> registriert ist; ein neuer ruft diese
+        Prozedur in seiner ersten Zeile auf. Das zweite wird in
+        <code class="function">directory_open</code> abgelehnt, der einzigen
+        Stelle, an der ein Pfad von außen kommt: Das Geheimnis muss das
+        des Laufs sein, es darf nicht leer sein, und die Anfrage darf
+        keinen <code class="literal">Origin</code> haben. Für einen neuen Weg,
+        dem Programm einen Pfad des Rechners zu übergeben – eine Datei
+        zum Importieren, ein Verzeichnis mit Schriften –, gelten
+        dieselben drei Bedingungen.
+        <code class="filename">tests/<wbr>open.mjs</code> fragt ohne das Geheimnis,
+        mit einem anderen, mit dem richtigen von einer Seite aus und
+        mit dem Geheimnis eines anderen Programms.</p>
+</section>
+<section id="dev-server-listed" class="section">
+<h3 class="title"><span class="label">18.10.12. </span>Vom Rechner wird nichts gelesen außer einer Datei aus einer beim Start angelegten Liste</h3>
+<p class="para"><span id="dev-server-listed-indexterm-1" class="indexterm"></span>Schriften, Trennmuster und Wörterbücher liegen außerhalb jedes
+        geöffneten Verzeichnisses, also schützt
+        <code class="function">reachable</code> nicht, was um sie herum liegt.
+        Die Handler nehmen überhaupt keinen Pfad an: Eine Schrift wird
+        mit einer Nummer verlangt, eine Trennmusterdatei mit einem
+        Namen, der einer der Liste sein muss, ein Wörterbuch mit einer
+        Sprache, die eine von denen sein muss, mit denen das Programm
+        gestartet wurde. Jeder liefert dann den Pfad aus, den er im
+        Datensatz hat. Eine Route, die einen Namen der Anfrage an ein
+        Verzeichnis des Rechners hängte, läse, was immer dort liegt.
+        Und weil eine Schrift eine Nummer ist, darf sich die Liste
+        nicht ändern, solange das Programm läuft: Die Seite fragt
+        einmal nach der Liste und danach nach den Dateien über ihre
+        Stellen darin. <code class="filename">tests/<wbr>app.mjs</code> fragt nach
+        einer Schrift jenseits der Liste, nach einer Trennmusterdatei,
+        die die Liste nicht hat, und nach einem Wörterbuch einer
+        Sprache, die nicht genannt wurde.</p>
+</section>
+<section id="dev-server-dialog" class="section">
+<h3 class="title"><span class="label">18.10.13. </span>Der Dialog des Systems wartet in einem eigenen Thread, und immer nur einer</h3>
+<p class="para"><span id="dev-server-dialog-indexterm-1" class="indexterm"></span>Der Dialog wartet auf den Benutzer, vielleicht minutenlang.
+        <code class="function">command_said</code> führt seinen Befehl deshalb
+        über <code class="function">command_<wbr>worker</code> in einem eigenen
+        Thread aus (<code class="literal">Io.offload</code>), und das Programm
+        beantwortet währenddessen andere Anfragen – die Seite, die
+        gefragt hat, sucht weiter nach geänderten Dateien.
+        <code class="varname">dialog_open</code> lässt einen einzigen Dialog
+        offen sein; eine zweite Anfrage wird mit 409 beantwortet, und
+        die Seite sagt das. Ein anderer Befehl, der lange dauern kann,
+        wird auf dieselbe Weise ausgeführt, nie unmittelbar in einem
+        Handler.</p>
+<p class="para"><code class="function">directory_open</code> fragt, ob ein Dialog
+        offen ist, und sagt, dass einer offen ist, in einem einzigen
+        Schritt (<code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code>: Die
+        Speicherzelle wird nur dann 1, wenn sie 0 ist, und was sie war,
+        ist die Antwort). Würde sie erst gelesen und dann
+        geschrieben, könnten zwei Anfragen in zwei Threads beide 0 lesen
+        und beide einen Dialog öffnen. Ein Flag, das sich die Threads teilen, die
+        Anfragen beantworten, wird so genommen, nie erst angesehen und
+        dann gesetzt. <code class="filename">tests/<wbr>open.mjs</code> sendet
+        sechzehn Anfragen zugleich und sichert, dass jede mit 200 oder
+        409 beantwortet wird, mindestens eine davon mit 200, und dass
+        der Dialog danach wieder frei ist. Die zwei Dialoge selbst kann
+        der Test nicht prüfen: Der Dialog eines Tests
+        (<code class="envar">DAZY_DIALOG</code>) antwortet sofort, also ist keiner
+        lange genug offen, dass eine zweite Anfrage auf ihn
+        träfe.</p>
+</section>
+<section id="dev-server-beside" class="section">
+<h3 class="title"><span class="label">18.10.14. </span>Das Programm findet seine Seite und seine Version neben sich</h3>
+<p class="para"><span id="dev-server-beside-indexterm-1" class="indexterm"></span><span id="dev-server-beside-indexterm-2" class="indexterm"></span>Ohne <code class="option"><span class="nb">--p</span>age</code> gestartet, nimmt das Programm das
+        Verzeichnis <code class="filename made">page</code> neben seiner
+        eigenen Datei (<code class="function">program_<wbr>folder</code>), und
+        <code class="option"><span class="nb">--v</span>ersion</code> gibt die erste Zeile der Datei
+        <code class="filename made">VERSION</code> dort aus, die ein
+        Archiv eines Release hat. Zweierlei beruht darauf. Das
+        Startskript unter Windows besteht allein aus dem Namen des
+        Programms, und ein Installationsskript startet das Programm mit
+        <code class="option"><span class="nb">--v</span>ersion</code>, bevor es irgendetwas an seinen Ort
+        legt (<a class="xref" href="dev-release.html">Kapitel 24</a>). Deshalb muss
+        <code class="option"><span class="nb">--v</span>ersion</code> ohne Seite antworten, ohne Port und
+        ohne etwas zu schreiben: Die Option wird behandelt, bevor der
+        Aufruf geprüft und bevor das Konfigurationsverzeichnis
+        angetastet wird. <code class="filename">tests/<wbr>fresh.mjs</code> prüft
+        beides an einem installierten Programm.</p>
+</section>
+<section id="dev-server-started" class="section">
+<h3 class="title"><span class="label">18.10.15. </span>Das Verzeichnis, mit dem ein Programm gestartet wurde, ist dort offen, was auch aus der Liste geworden ist</h3>
+<p class="para">Die Liste teilen sich alle Programme des Benutzers, und sie
+        enthält zwanzig Pfade; ein Programm, das einen Tag lang läuft,
+        kann erleben, dass sein eigenes Verzeichnis von ihr verdrängt
+        wurde.
+        <code class="function">root_of</code> beantwortet den Schlüssel des beim
+        Start genannten Verzeichnisses deshalb aus dem Datensatz, bevor
+        es die Liste liest, und <code class="function">desk_said</code> stellt
+        dieses Verzeichnis an den Anfang, wenn die Liste es verloren
+        hat. Sonst würde eine Seite <span class="quote">„kein Verzeichnis“</span> für
+        eben das melden, in dem sie arbeitet.
+        <code class="filename">tests/<wbr>open.mjs</code> startet ein Programm,
+        überschreibt die Liste und fragt.</p>
+</section>
+<section id="dev-server-options" class="section">
+<h3 class="title"><span class="label">18.10.16. </span>Ein Argument, das wie eine Option geschrieben ist, ist eine Option: bekannt oder abgelehnt</h3>
+<p class="para"><span id="dev-server-options-indexterm-1" class="indexterm"></span><span id="dev-server-options-indexterm-2" class="indexterm"></span>Die Schleife über die Argumente kennt ihre Optionen beim Namen;
+        alles andere hielt sie früher für einen Namen: das Verzeichnis, das
+        Dokument, das Stylesheet, die Deklaration. Eine falsch
+        geschriebene Option war deshalb ein Verzeichnis, das es nicht
+        gibt, und wurde als solches gemeldet; und eine Option, die
+        etwas nennt und an letzter Stelle stand, ohne dass es folgte –
+        <code class="option"><span class="nb">--p</span>ort</code> und nichts dahinter –, war der Name
+        eines <em class="emphasis">Dokuments</em>, und das Programm startete
+        und bediente ein Verzeichnis mit einem Dokument dieses Namens.
+        Jetzt ist ein Argument, das mit zwei Bindestrichen beginnt
+        und dahinter noch etwas hat
+        (<code class="function">option_like</code>), eine Option. Eine, die die
+        Schleife nicht kennt, und eine, der fehlt, was sie nennt, gehen
+        an <code class="function">not_taken</code>, das sagt, welcher der beiden
+        Fälle es ist und wie das Programm gestartet wird, und der
+        Status ist 2. Eine neue Option wird der Schleife
+        <em class="emphasis">vor</em> diesem letzten Zweig hinzugefügt, und
+        eine, die einen Wert nimmt, verlangt ihn so, wie die anderen es
+        tun, sonst wird sie als unbekannt abgelehnt. Ein Verzeichnis,
+        dessen Name mit zwei Bindestrichen beginnt, wird mit einem
+        Pfad genannt (<code class="literal">.<span class="nb">/--n</span>ame</code>). Gesichert wird
+        das durch <code class="filename">tests/<wbr>open.mjs</code>: eine unbekannte
+        Option allein, eine hinter einem Verzeichnis,
+        <code class="option"><span class="nb">--p</span>ort</code> hinter einem Verzeichnis, aber ohne
+        Zahl, und <code class="option"><span class="nb">--d</span>ictionary</code> ohne Wert – jedes Mal
+        der Status 2, die Zeile, die Aufrufzeile, und nichts
+        geöffnet.</p>
+</section>
+<section id="dev-server-page-files" class="section">
+<h3 class="title"><span class="label">18.10.17. </span>Was die Seite mitbringt, ist eine Datei unter dem Verzeichnis der Seite und hat keine Route</h3>
+<p class="para"><span id="dev-server-page-files-indexterm-1" class="indexterm"></span>Die Handbücher kamen ohne eine Zeile von
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code> in die Anwendung: Der
+        Build legt sie unter das Verzeichnis der Seite, und die Route,
+        die die Module der Seite ausliefert, liefert auch sie aus. Das
+        ist der Weg für alles, was für jedes Verzeichnis und jeden
+        Benutzer dasselbe ist – die Ausstattung ging zuvor denselben
+        Weg. Ein Handler, der für so etwas geschrieben würde, wäre
+        eine zweite Stelle, die einen Pfad aus einer Anfrage nimmt und
+        die falschen ablehnen muss, und eines mehr, das auf drei
+        Systemen nachzuweisen ist; <code class="function">page_file</code>
+        liegt schon hinter <code class="function">guard</code>, liest nur und
+        kennt kein geöffnetes Verzeichnis.</p>
+<p class="para">Daraus folgt dreierlei für alle, die dort etwas Neues hinlegen.
+        Ein Verzeichnis der Seite darf nicht den ersten Namen einer
+        Route tragen – <code class="literal">file</code>, <code class="literal">new</code>,
+        <code class="literal">d</code>, <code class="literal">fonts</code> und die anderen
+        der Tabelle –, denn die Route wird zuerst gefragt, und die
+        Dateien wären nie zu erreichen. Und das Verzeichnis der Seite
+        und ein geöffnetes Verzeichnis sind zwei Dinge mit Pfaden, die
+        sich gleichen können: Eine Datei
+        <code class="filename made">help<span class="nb">/i</span>ndex.html</code> eines
+        geöffneten Verzeichnisses gehört diesem Verzeichnis und wird
+        unter <code class="literal"><span class="nb">/f</span>ile<span class="nb">/h</span>elp/<wbr>index.html</code> gelesen, und
+        <code class="literal"><span class="nb">/h</span>elp<span class="nb">/i</span>ndex.html</code> ist die der Seite. Und
+        dort wird keine Datei hingelegt, deren Name der einer anderen
+        Datei mit <code class="filename made">.br</code> oder
+        <code class="filename made">.gz</code> dahinter ist, es sei
+        denn, sie ist diese Datei, gepackt: Ein Browser bekommt sie
+        anstelle der anderen. Das gilt allein für das Verzeichnis der
+        Seite; eine Datei eines geöffneten Verzeichnisses wird als sie
+        selbst ausgeliefert
+        (<a class="xref" href="dev-server.html#dev-server-serve-file">Abschnitt 18.3</a>).
+        <code class="filename">tests/<wbr>help.mjs</code> startet das Programm mit
+        einem Verzeichnis, das eine eigene
+        <code class="filename made">help<span class="nb">/i</span>ndex.html</code> hat, und
+        fragt nach beiden; der Test prüft außerdem die Typen, mit denen
+        die Handbücher ausgeliefert werden, und dass ein Pfad, der aus
+        ihnen hinausführt, nicht beantwortet wird.</p>
+</section>
+<section id="dev-server-config-tests" class="section">
+<h3 class="title"><span class="label">18.10.18. </span>Wer das Programm für einen Test startet, nennt das Konfigurationsverzeichnis und die Antwort des Dialogs</h3>
+<p class="para"><span id="dev-server-config-tests-indexterm-1" class="indexterm"></span><span id="dev-server-config-tests-indexterm-2" class="indexterm"></span>Ein Programm, das ohne <code class="envar">XDG_CONFIG_HOME</code> gestartet
+        wird, schreibt in das Konfigurationsverzeichnis dessen, der
+        den Test laufen lässt: Sein Verzeichnis kommt auf die Liste
+        dieser Person, und ohne <code class="option"><span class="nb">--p</span>ort</code> fragt oder
+        ersetzt es das Programm, das diese Person laufen hat. Und
+        <code class="literal">PUT <span class="nb">/o</span>pen</code> ohne <code class="envar">DAZY_DIALOG</code>
+        öffnet den wirklichen Dialog und wartet auf einen Klick, der
+        nie kommt. <code class="filename">tests/<wbr>app.sh</code>,
+        <code class="filename">tests/<wbr>open.mjs</code>,
+        <code class="filename">tests/<wbr>outfit.mjs</code>,
+        <code class="filename">tests/<wbr>help.mjs</code> und
+        <code class="filename">tests/<wbr>fresh.mjs</code> setzen die erste Variable
+        jeweils auf ein eigenes Verzeichnis – unter Windows
+        <code class="envar">APPDATA</code>, wenn es im Test darum geht, wo etwas
+        aufbewahrt wird –, und <code class="filename">tests/<wbr>open.mjs</code>
+        nimmt <code class="envar">DAZY_DIALOG</code> aus der Umgebung jedes
+        Programms, dem der Test die Variable nicht mitgibt. Ein neuer Test
+        tut dasselbe.</p>
+</section>
+</section>
+<section id="dev-server-tests" class="section">
+<h2 class="title"><span class="label">18.11. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-server-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>app.sh</code> baut die Anwendung oder
+      nimmt die, die <code class="envar">DAZY_APP</code> nennt, startet das Programm
+      mit einer Kopie von <code class="filename">tests<span class="nb">/d</span>ata/</code> und mit
+      Schriften, Trennmustern und einem Wörterbuch, die dem Test
+      gehören, und lässt vier Dateien unter node laufen. Keine von
+      ihnen braucht einen Browser: Jede fragt das Programm, wie die
+      Seite es tut, über das eigene Modul der Seite,
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code>, und wie ein Programm in
+      einem Terminal es tut. <a class="xref" href="dev-testing.html">Kapitel 3</a> sagt, was
+      die Suite braucht und wie lange sie läuft.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>app.mjs</code><span id="dev-server-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Was der Server ablehnt; die Schriften und die
+            Trennmusterdateien, mit denen er gestartet wurde,
+            aufgelistet und gelesen, die Datei eines Namens aus dem
+            zuerst genannten Verzeichnis genommen; eine Datei
+            geschrieben, angelegt und umbenannt, und keines der drei,
+            wo es nicht sein darf; eine Datei, ein Wörterbuch, eine
+            Trennmusterdatei und eine Schrift, jede als sie selbst
+            ausgeliefert, während eine gepackte Datei ihres Namens
+            daneben liegt (<a class="xref" href="dev-server.html#dev-server-serve-file">Abschnitt 18.3</a>);
+            das PDF in Stücken, und für kein Dokument, das es nicht
+            gibt. Der größere Teil der Datei sichert den Anteil der
+            Seite am Speichern
+            (<a class="xref" href="dev-app-page.html#dev-app-page-tests">Abschnitt 19.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>open.mjs</code><span id="dev-server-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Startet das Programm selbst, mehrmals: ohne
+            Verzeichnis, mit einem zweiten, von einem
+            <span class="quote">„Terminal“</span> aus, mit einem eigenen Port. Der Test
+            sichert die Schlüssel, die Liste der zuletzt geöffneten
+            Verzeichnisse, den Dialog über seinen Stellvertreter und
+            sechzehn Anfragen nach ihm zugleich, das Geheimnis, die
+            Einstellungen eines Verzeichnisses, die Wörterbücher aus
+            den Einstellungen des Benutzers, eine Option, die keine ist
+            (<a class="xref" href="dev-server.html#dev-server-options">Abschnitt 18.10.16</a>), und den Zug: sechs
+            Programme zugleich, sechs neben einem zurückgelassenen
+            Zug, eines neben einem Zug, den jemand hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-server-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Ausstattung, über <code class="literal"><span class="nb">/n</span>ew</code> und
+            <code class="literal"><span class="nb">/f</span>ile</code> in ein Verzeichnis gelegt; was das
+            Programm angeht, sichert der Test, dass diese beiden Routen
+            genügen und
+            dass das Konfigurationsverzeichnis danach nichts Neues
+            enthält.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>help.mjs</code><span id="dev-server-tests-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Handbücher, aus dem Verzeichnis der Seite
+            ausgeliefert: eine Seite, die Stilvorlage und die Skripte,
+            jedes als das, was es ist, ein Pfad, der hinausführt,
+            nicht beantwortet, eine Datei gleichen Namens im
+            geöffneten Verzeichnis weiterhin die dieses Verzeichnisses.
+            Der Rest der Datei ist der Anteil der Seite
+            (<a class="xref" href="dev-app-page.html#dev-app-page-tests">Abschnitt 19.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-server-tests-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Nicht Teil von <code class="filename">tests/<wbr>app.sh</code>: das
+            Programm, wie ein Installationsskript es hinterlassen hat,
+            auf einem Rechner, der nichts gebaut hat.
+            <code class="option"><span class="nb">--v</span>ersion</code>, ein Start mit einem leeren
+            Verzeichnis ohne Port, die Seite, ihre Module und ihre
+            Handbücher geholt, ein Pfad, den das System anders lesen
+            würde, als er geschrieben ist, abgelehnt, ein Buch
+            begonnen, gespeichert und als PDF geschrieben, und was das
+            Programm aufbewahrt hat, liegt dort, wo dieses System so
+            etwas aufbewahrt. Ein Release lässt den Test auf jedem
+            System laufen (<a class="xref" href="dev-release.html">Kapitel 24</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-app.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil IV. Die Anwendung</span></a><a rel="next" class="next" href="dev-app-page.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 19. Die Seite der Anwendung</span></a></nav>
+</footer>
+</body>
+</html>

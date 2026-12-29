@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 16. Das Stichwortverzeichnis eines Buches – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="dev-hints.html" title="Kapitel 15. Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet">
+<link rel="next" href="dev-sheet.html" title="Kapitel 17. Das Stylesheet neben seinen Seiten">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-index.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 16. Das Stichwortverzeichnis eines Buches</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-hints.html" title="Kapitel 15. Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-sheet.html" title="Kapitel 17. Das Stylesheet neben seinen Seiten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-index.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-index" class="chapter">
+<h1 class="title"><span class="label">Kapitel 16. </span>Das Stichwortverzeichnis eines Buches</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-index.html#dev-index-parts"><span class="label">16.1. </span>Drei Module, ein Skript und die Stylesheets</a></li>
+<li class="section"><a href="dev-index.html#dev-index-data"><span class="label">16.2. </span>Ein Stichwort, ein Teil, eine Zeile</a></li>
+<li class="section"><a href="dev-index.html#dev-index-terms"><span class="label">16.3. </span>Stichwörter, gelesen, angelegt und geändert</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk"><span class="label">16.4. </span>Wo es sonst noch steht</a></li>
+<li class="section"><a href="dev-index.html#dev-index-panel"><span class="label">16.5. </span>Das Bedienfeld und die Karte</a></li>
+<li class="section"><a href="dev-index.html#dev-index-hold"><span class="label">16.6. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-order"><span class="label">16.6.1. </span>Die Ordnung eines Stichwortverzeichnisses steht an drei Stellen, und alle drei ändern sich gemeinsam</a></li>
+<li class="section"><a href="dev-index.html#dev-index-measures"><span class="label">16.6.2. </span>Eine Kennzahl steht zweimal da, Art für Art und Wort für Wort</a></li>
+<li class="section"><a href="dev-index.html#dev-index-where-rule"><span class="label">16.6.3. </span>Die Regel, wo die Wörter eines Eintrags stehen, steht an drei Stellen</a></li>
+<li class="section"><a href="dev-index.html#dev-index-text"><span class="label">16.6.4. </span>Ein Stichwort wird nach seinem Text eingeordnet, gefunden und gemessen; nur die Anzeige und eine Kennzahl sehen auf das Markup</a></li>
+<li class="section"><a href="dev-index.html#dev-index-runs"><span class="label">16.6.5. </span>Ein Teil wird durch eine einzige Methode aus seinen Stücken geschrieben, und ein Befehl, der Stichwörtern einen neuen Wortlaut gibt, reicht die Stücke weiter</a></li>
+<li class="section"><a href="dev-index.html#dev-index-one-step"><span class="label">16.6.6. </span>Ein Befehl ist ein Schritt des Verlaufs, und einer, der scheitert, nimmt nur zurück, was er ausgeführt hat</a></li>
+<li class="section"><a href="dev-index.html#dev-index-valid"><span class="label">16.6.7. </span>Jeder Zustand zwischen zwei Schritten ist gültig: Teile gehen vom Ende her und kommen vom Anfang her</a></li>
+<li class="section"><a href="dev-index.html#dev-index-host"><span class="label">16.6.8. </span>Was in einem Stichwort ist, wird als Host geschrieben; das Stichwort selbst kommt und geht als Autor</a></li>
+<li class="section"><a href="dev-index.html#dev-index-before"><span class="label">16.6.9. </span>Ein Stichwort wird von der Stelle aus wiedergefunden, an die die Schreibmarke gestellt wurde, als sie zu ihm gebracht wurde</a></li>
+<li class="section"><a href="dev-index.html#dev-index-switch"><span class="label">16.6.10. </span>Der Schalter, der die Stichwörter zeigt, ist eine Definition neben dem Stylesheet, nie ein geschriebenes Stylesheet</a></li>
+<li class="section"><a href="dev-index.html#dev-index-same-object"><span class="label">16.6.11. </span>Das Stichwortverzeichnis ist dasselbe Objekt, solange sich an den Stichwörtern nichts geändert hat</a></li>
+<li class="section"><a href="dev-index.html#dev-index-behind"><span class="label">16.6.12. </span>Das Bedienfeld liest hinter den Befehlen, einen Augenblick nachdem die Hand ruht, und nur, solange es zu sehen ist</a></li>
+<li class="section"><a href="dev-index.html#dev-index-rows"><span class="label">16.6.13. </span>Was das Bedienfeld über ein Lesen hinweg behält, wird an Texten festgehalten, nie an einer Nummer oder einem Element der Seite</a></li>
+<li class="section"><a href="dev-index.html#dev-index-units"><span class="label">16.6.14. </span>Die Stellen des Gangs werden gezählt, wie der Kern schreibt, und taugen nur für den Text, aus dem sie gelesen wurden</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk-list"><span class="label">16.6.15. </span>Die Liste der Stellen gehört während des Gangs dem Bedienfeld und folgt dem Dokument</a></li>
+<li class="section"><a href="dev-index.html#dev-index-field"><span class="label">16.6.16. </span>Ein Feld der Karte legt nur das Element an, das gewählt wurde</a></li>
+<li class="section"><a href="dev-index.html#dev-index-names"><span class="label">16.6.17. </span>Ein Element zeichnet einen Namen nur aus, wenn es in einer festen Liste steht und der Dokumenttyp es in einem Haupteintrag zulässt</a></li>
+<li class="section"><a href="dev-index.html#dev-index-standin"><span class="label">16.6.18. </span>Der Test des Bedienfelds hat eine eigene Seite, mit nur dem, was das Bedienfeld verwendet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-index.html#dev-index-tests"><span class="label">16.7. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para">Die Anwendung hilft einem Autor, das Stichwortverzeichnis eines
+    Buches anzulegen: Sie zeigt das Stichwortverzeichnis, wie die
+    Stylesheets es einordnen werden, ohne dass eine Seite gesetzt wird,
+    sagt, was an ihm als Stichwortverzeichnis nicht stimmt, legt in
+    einer Karte Stichwörter an und ändert sie, und findet die Stellen,
+    an denen die Wörter eines Eintrags stehen, aber keines seiner
+    Stichwörter. <a class="xref" href="indexing.html">Kapitel 11, „Das Stichwortverzeichnis anlegen“ im Buch <cite>Benutzerhandbuch</cite></a> beschreibt all das aus der
+    Sicht des Autors. Dieses Kapitel sagt, wie es gebaut ist: drei
+    Module einer Seite, ein Skript, das in einem Terminal nach
+    denselben Regeln über die Dateien Auskunft gibt, und die
+    Stylesheets als die dritte Stelle, an der die Ordnung eines
+    Stichwortverzeichnisses niedergeschrieben ist. Nichts davon gehört
+    einem Host: Eine Seite, die den Editor einbettet, hat keines dieser
+    Module, solange sie es nicht selbst hinzunimmt, und nichts hier ändert,
+    was eine solche Seite hat (<a class="xref" href="dev-editor.html#dev-editor-host">Abschnitt 12.5.1</a>).</p>
+<section id="dev-index-parts" class="section">
+<h2 class="title"><span class="label">16.1. </span>Drei Module, ein Skript und die Stylesheets</h2>
+<p class="para"><span id="dev-index-parts-indexterm-1" class="indexterm"></span>Die Arbeit ist danach aufgeteilt, was ein Baustein braucht, um zu laufen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Baustein</th>
+<th class="entry" scope="col">Was er liefert</th>
+<th class="entry" scope="col">Was er braucht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/f</span>iling.mjs</code></td>
+<td class="entry">das aus Stichwörtern erzeugte Stichwortverzeichnis
+              (<code class="function">index_of</code>): seine Zeilen in ihrer
+              Ordnung, was an ihm nicht stimmt, die Zeilen, die zu
+              etwas Getipptem passen
+              (<code class="function">found</code>, <code class="function">offers</code>),
+              und wo die Wörter eines Eintrags in einem Text stehen
+              (<code class="function">sought</code>, <code class="function">stands</code>,
+              <code class="function">sentence_of</code>)</td>
+<td class="entry">nichts: kein Dokument, keinen Editor, keinen
+              Bildschirm</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-3" class="indexterm"></span><code class="filename">web<span class="nb">/t</span>erms.mjs</code></td>
+<td class="entry">die Klasse <code class="classname">Terms</code>: Sie liest
+              die Stichwörter des Dokuments, legt ein Stichwort an,
+              ändert und entfernt es, führt die Befehle für eine Zeile
+              des Stichwortverzeichnisses aus und findet die Stellen
+              eines Eintrags, die kein Stichwort haben</td>
+<td class="entry">einen Editor und seinen Kern; keinen Bildschirm</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-4" class="indexterm"></span><code class="filename">web<span class="nb">/i</span>ndex.mjs</code></td>
+<td class="entry"><code class="function">index_<wbr>panel</code>: das Bedienfeld
+              neben den Seiten und die Karte eines Stichworts</td>
+<td class="entry">einen Editor, eine Ansicht, ein Element der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>index.py</code></td>
+<td class="entry">dasselbe Stichwortverzeichnis, dieselben Kennzahlen
+              und dieselben Stellen, mit regulären Ausdrücken aus
+              XML-Dateien gelesen
+              (<a class="xref" href="indexing.html#indexing-terminal">Abschnitt 11.6, „Dieselben Kennzahlen in einem Terminal“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+<td class="entry">python3 und seine Standardbibliothek</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-6" class="indexterm"></span><code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code></td>
+<td class="entry">die Einträge des gedruckten Stichwortverzeichnisses
+              und des Stichwortverzeichnisses in HTML: wonach ein
+              Stichwort eingeordnet wird, die Ordnung zweier
+              Stichwörter, und welche Stichwörter zusammen einen
+              einzigen Eintrag bilden</td>
+<td class="entry">die Satzmaschine (<a class="xref" href="dev-print.html">Kapitel 21</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Anwendung baut die Module in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> in ihre Seite ein (<a class="xref" href="dev-app-page.html">Kapitel 19</a>): Sie erzeugt das Bedienfeld nur, wenn
+      <code class="methodname">Terms.able</code> antwortet, dass der
+      Dokumenttyp Stichwörter deklariert, gibt ihm die Schaltflächen
+      <span class="guibutton">index</span> (Stichwortverzeichnis) und
+      <span class="guibutton">index this</span> (dies als Stichwort aufnehmen)
+      und den Schalter, der die Stichwörter zeigt, wo sie stehen, sowie
+      die Tasten
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">X</kbd>
+      und <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">I</kbd>.
+      Die Namen der Elemente und Attribute sind die von DocBook
+      (<code class="tag">indexterm</code>, <code class="tag">primary</code>, <code class="tag">secondary</code>,
+      <code class="tag">tertiary</code>, <code class="tag">see</code>, <code class="tag">seealso</code>;
+      <code class="tag">class</code>,
+      <code class="tag">startref</code>,
+      <code class="tag">significance</code>,
+      <code class="tag">zone</code>,
+      <code class="tag">sortas</code>); das Attribut, das ein
+      Stichwort benennt, ist dasjenige, das in seiner Deklaration als ID
+      ausgewiesen ist, sodass ein älteres DocBook mit
+      <code class="tag">id</code> ebenso funktioniert wie eines mit
+      <code class="tag">xml:id</code>.</p>
+<p class="para">Ein Befehl nimmt diesen Weg. Die Karte bittet
+      <code class="methodname">View.run</code> um einen Zug (<a class="xref" href="dev-view.html#dev-view-turn">Abschnitt 13.5.1</a>); in ihm führt eine Methode von
+      <code class="classname">Terms</code> ihre Schritte im Kern aus und lässt
+      dann den Editor die Seiten setzen, wie es jeder Befehl des
+      Editors tut. Die Ansicht teilt mit, was sie nach jedem Befehl
+      mitteilt; das Bedienfeld wird benachrichtigt, wartet, bis die Hand
+      ruht, und liest die Stichwörter hinter den Befehlen neu.</p>
+</section>
+<section id="dev-index-data" class="section">
+<h2 class="title"><span class="label">16.2. </span>Ein Stichwort, ein Teil, eine Zeile</h2>
+<p class="para"><span id="dev-index-data-indexterm-1" class="indexterm"></span>Alle Bausteine reichen drei Arten von Datensätzen herum. Ein
+      <em class="emphasis">Stichwort</em> ist, was
+      <code class="function">term_of</code> aus einem <code class="tag">indexterm</code>
+      macht, wie der Kern es schreibt:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ primary, secondary, tertiary,   <span class="c">// each null or a part</span>
+  see, seealso,                   <span class="c">// a text or null; texts</span>
+  kind,                           <span class="c">// '' | 'startofrange' | 'endofrange'</span>
+  id, startref,                   <span class="c">// of a range</span>
+  preferred,                      <span class="c">// significance="preferred"</span>
+  zone, <span class="k">type</span>,                     <span class="c">// the IDs it names; its type or null</span>
+  node }                          <span class="c">// its element, added by Terms.read</span></code></pre>
+<p class="para"><span id="dev-index-data-indexterm-2" class="indexterm"></span>Ein <em class="emphasis">Teil</em> ist
+      <code class="literal">{ text, sortas, runs, shape }</code>.
+      <code class="property">text</code> ist der Teil ohne sein Markup und
+      mit zusammengezogenem Leerraum (<code class="function">squeezed</code>).
+      <code class="property">runs</code> ist derselbe Text Stück für Stück,
+      jedes Stück mit den Elementen, die es umgeben, von außen nach innen:
+      <code class="literal">[{ text, wraps: [[name, { attribute: value }]] }]</code>
+      (<code class="function">runs_in</code>). <code class="property">shape</code> ist
+      der Teil, wie er geschrieben ist, ohne die Attribute seines
+      Markups; hat er kein Markup, ist es sein Text
+      (<code class="function">shape_of</code>);
+      <code class="function">mark_of</code> nennt das eine Element, das um den
+      ganzen Teil liegt, wenn es eines gibt. Ein gelesener Teil hat
+      außerdem <code class="property">wraps</code>, die Elemente um seinen Text,
+      wenn er aus einem einzigen Stück besteht, und null, wenn er aus
+      mehreren besteht: eine ältere Form, die noch gelesen wird, wenn ein Teil
+      übergeben wird.</p>
+<p class="para"><span id="dev-index-data-indexterm-3" class="indexterm"></span>Eine <em class="emphasis">Zeile</em> ist eine Zeile des
+      Stichwortverzeichnisses, wie <code class="function">index_of</code> sie
+      einordnet:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ level,            <span class="c">// 0 a primary, 1, 2</span>
+  texts,            <span class="c">// what it is filed under, the primary first</span>
+  head,             <span class="c">// on the first line under a new letter: the letter,</span>
+                    <span class="c">// 'Symbols', 'Numbers'; else null</span>
+  terms,            <span class="c">// the terms that stand for the line itself</span>
+  places, ranges, preferred,
+  sees, seealsos,
+  <span class="k">of</span>, under,        <span class="c">// the line it stands under (-1); how many stand under it</span>
+  wrong,            <span class="c">// the kinds of what is wrong with it</span>
+  part, shapes }    <span class="c">// its own text as a term writes it; the ways its terms do</span></code></pre>
+<p class="para">Ein Haupteintrag, der nur Untereinträge hat, ist eine Zeile
+      ohne eigene Stichwörter. <code class="function">index_of</code> antwortet
+      <code class="literal">{ lines, wrong, counts, terms, by_letters }</code>;
+      ein Eintrag von <code class="property">wrong</code> ist
+      <code class="literal">{ kind, line, said }</code>, mit
+      <code class="property">line</code> -1 für das, was sich auf keine Zeile
+      bezieht (das Ende eines Bereichs, der nie beginnt).</p>
+<p class="para"><span id="dev-index-data-indexterm-4" class="indexterm"></span>Die Ordnung kommt von <code class="function">filing_key</code>, das
+      aus einem Text fünf Angaben gewinnt: die Plätze seiner Buchstaben
+      und Ziffern im Alphabet (<code class="constant">ALPHABET</code>, eine Gruppe
+      für jeden Platz), den Platz eines jeden Buchstabens unter denen, die
+      sich diesen Platz teilen (der einfache Buchstabe vor dem mit
+      diakritischem Zeichen), ob er klein oder groß ist, die
+      Sonderzeichen des Textes und die Überschrift, unter der der Text
+      steht. Zwei Schlüssel werden in
+      dieser Reihenfolge verglichen
+      (<code class="function">keys_compared</code>); die Sonderzeichen
+      unterscheiden also nur, was bis auf sie gleich ist. Ist
+      <code class="property">by_letters</code> falsch, ist ein Sonderzeichen ein
+      eigener Platz vor jedem Buchstaben, wie die Stylesheets mit
+      <code class="code">%index-<wbr>file-<wbr>by-<wbr>letters%</code> <code class="literal">#f</code>
+      einordnen. Ein Teil wird nach dem eingeordnet, was er als seine
+      Einordnung angibt, wenn er eine angibt, sonst nach seinem Text.
+      <code class="function">arranged</code> sortiert nach dem Haupteintrag, die
+      Einträge eines Haupteintrags nach dem Untereintrag, die eines
+      Untereintrags nach dem Unteruntereintrag; gleich eingeordnete
+      Einträge bleiben in der Reihenfolge des Dokuments, die mit
+      demselben Text beieinander.</p>
+</section>
+<section id="dev-index-terms" class="section">
+<h2 class="title"><span class="label">16.3. </span>Stichwörter, gelesen, angelegt und geändert</h2>
+<p class="para"><span id="dev-index-terms-indexterm-1" class="indexterm"></span>Ein <code class="classname">Terms</code> wird mit einem Editor
+      erzeugt und fragt dessen Kern. Was es liest:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.able</code></dt>
+<dd class="listitem"><p class="para">Was der Dokumenttyp von einem Stichwortverzeichnis
+            kennt; es wird nur einmal erfragt: null ohne <code class="tag">indexterm</code> und
+            <code class="tag">primary</code>, sonst <code class="literal">{ id, range, preferred,
+            zone, sortas, parts, names }</code>. Die Karte zeigt ein
+            Feld nur für das, was es gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.read</code>, <code class="methodname">Terms<wbr>.index</code></dt>
+<dd class="listitem"><p class="para">Die Stichwörter in der Reihenfolge des Dokuments,
+            jedes aus <code class="methodname">Core.xml</code> seines Elements
+            gelesen, und das aus ihnen erzeugte Stichwortverzeichnis.
+            Beide antworten mit den Objekten, mit denen sie zuletzt
+            geantwortet haben, solange sich an den Stichwörtern nichts
+            geändert hat (<a class="xref" href="dev-index.html#dev-index-same-object">Abschnitt 16.6.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.here</code></dt>
+<dd class="listitem"><p class="para">Was <span class="guibutton">index this</span> erfragt: der
+            ausgewählte Text oder das Wort an der Schreibmarke, seine
+            beiden Enden in der Reihenfolge des Dokuments, ob er über
+            mehr als einen Absatz reicht, das Element eines Namens, in
+            dem er ganz liegt
+            (<code class="property">mark</code>), und das Stichwort, in dem oder
+            an dem die Schreibmarke steht (<code class="property">term</code>);
+            dieses wird dann geöffnet, statt dass ein zweites angelegt
+            wird. Um das Wort zu finden, wählt die Methode es im Kern
+            aus und stellt die Auswahl wieder her: Lesen ändert
+            nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms<wbr>.at_<wbr>caret</code>, <code class="methodname">Terms<wbr>.within</code>, <code class="methodname">Terms<wbr>.term_at</code>, <code class="methodname">Terms<wbr>.other_end</code>, <code class="methodname">Terms<wbr>.section_here</code></dt>
+<dd class="listitem"><p class="para">Die Stichwörter, an denen die Schreibmarke steht; das
+            Stichwort, in dem sie steht; das Stichwort eines Knotens,
+            wie es jetzt dasteht; das andere Ende eines Bereichs; der
+            Abschnitt um die Schreibmarke mit dem Anfang seines ersten
+            Absatzes und dem Ende seines letzten, für einen Bereich
+            über den ganzen Abschnitt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-index-terms-indexterm-2" class="indexterm"></span>Und was es ändert: <code class="methodname">Terms.make</code> (ein
+      Stichwort unmittelbar vor einer Stelle oder ein Bereich von
+      einer Stelle zu einer anderen),
+      <code class="methodname">Terms<wbr>.change</code>,
+      <code class="methodname">Terms<wbr>.remove</code> (ein Bereich mit seinem
+      anderen Ende) und für eine Zeile des Stichwortverzeichnisses
+      <code class="methodname">Terms<wbr>.reword</code> (ein anderer Wortlaut in
+      jedem Stichwort der Zeile), <code class="methodname">Terms<wbr>.merge</code>
+      (zwei Einträge zu einem vereint),
+      <code class="methodname">Terms<wbr>.under</code> (die Stellen eines
+      Haupteintrags werden zu einem Untereintrag eines anderen) und
+      <code class="methodname">Terms<wbr>.remove_all</code>. Jede Methode
+      antwortet, ob der Befehl ausgeführt wurde, oder wie viele Stichwörter sie
+      geändert hat, sonst -1; <code class="property">why</code> sagt, warum
+      nicht, in Worten, die die Karte zeigt, und
+      <code class="property">made</code> ist der Knoten des Stichworts, das
+      <code class="methodname">Terms.make</code> angelegt hat.</p>
+<p class="para">Alle sieben gehen durch eine einzige private Methode,
+      <code class="methodname">Terms.#command</code>. Sie schließt ab, was
+      zuvor getippt wurde (<code class="methodname">Core.group</code>),
+      übergibt dem Befehl einen Zähler für seine Schritte und tut
+      danach, was ein Befehl des Editors tut: Sie verwirft, was der
+      Editor für den nächsten Tastendruck aufbewahrt hat, legt den
+      Anker dorthin, wo der Fokus ist, und setzt die Seiten oder lässt
+      sie veraltet stehen, wenn schon ein anderer Befehl wartet
+      (<code class="property">hurry</code>). Die Regeln, die sie einhält, sind
+      <a class="xref" href="dev-index.html#dev-index-one-step">Abschnitt 16.6.6</a> und die drei Abschnitte, die
+      darauf folgen.</p>
+</section>
+<section id="dev-index-walk" class="section">
+<h2 class="title"><span class="label">16.4. </span>Wo es sonst noch steht</h2>
+<p class="para"><span id="dev-index-walk-indexterm-1" class="indexterm"></span>Der Gang führt die Absätze auf, in denen die Wörter eines
+      Eintrags stehen, aber kein Stichwort des Eintrags. Er besteht aus
+      zwei Hälften, die einander nicht kennen.</p>
+<p class="para">Die erste steht in <code class="filename">web<span class="nb">/f</span>iling.mjs</code> und
+      arbeitet mit reinem Text. <code class="function">sought</code> macht aus
+      einer Zeile des Stichwortverzeichnisses das, wonach gesucht
+      wird: einen Teil für den Haupteintrag und einen für jede Ebene
+      bis hinab zur Zeile. Jeder Teil ist entweder ein
+      <em class="emphasis">Name</em> (in seinem Stichwort ausgezeichnet: Er
+      wird genau so gesucht und nur innerhalb eines Elements dieses
+      Namens) oder <em class="emphasis">Wörter</em> (ein Begriff: Gesucht
+      werden ganze Wörter hintereinander, jedes in den Formen, die
+      <code class="function">forms_of</code> aus ihm bildet, und nicht dort, wo
+      der Text einen Namen auszeichnet). Die Funktion antwortet null,
+      wenn der Haupteintrag nichts hat, wonach sich suchen ließe, also
+      nur aus Sonderzeichen besteht. <code class="function">stands</code> findet
+      die Stellen im Text eines Absatzes und bekommt dazu eine Funktion, die sagt, ob
+      ein Offset dieses Textes in einem Element eines Namens liegt.
+      Für eine Zeile unter einem Haupteintrag findet die Funktion eine
+      Stelle je Satz: die, an der der Haupteintrag steht, wenn im selben
+      Satz auch jedes aussagekräftige Wort aus dem eigenen Wortlaut der
+      Zeile steht (<code class="function">sentence_at</code>).
+      <code class="function">sentence_of</code> schneidet den Satz um eine
+      Stelle heraus, damit er gezeigt werden kann. Die Regel selbst
+      steht in <a class="xref" href="indexing.html#indexing-panel-commands">Abschnitt 11.5.2, „Was sich mit einer Zeile tun lässt“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<p class="para"><span id="dev-index-walk-indexterm-2" class="indexterm"></span>Die zweite steht in <code class="filename">web<span class="nb">/t</span>erms.mjs</code> und
+      kennt das Dokument. <code class="function">paragraphs_in</code> liest das
+      ganze Dokument, wie <code class="methodname">Core.xml</code> es
+      schreibt, und antwortet mit seinen Absätzen und den Stellen, an
+      denen seine Stichwörter stehen. Ein Absatz ist ein Element, das
+      Text aufnimmt und in einem Element liegt, das keinen aufnimmt; was
+      in einer seiner Zeilen steht, ist ebenfalls sein Text, und was in ihm
+      liegt, aber nicht sein Text ist (ein Element ohne Text, Text, der seine
+      Zeilen behält, der eigene Absatz einer Fußnote), hinterlässt ein
+      Zeichen U+FFFC. Jeder Absatz hat seinen
+      <code class="property">text</code>, seine <code class="property">pieces</code>
+      (<code class="literal">{ start, text, frame, at }</code>: der Offset im
+      Text, das Element, in dem das Stück unmittelbar liegt, die
+      Einheit im Inhalt dieses Elements, an der es beginnt), seine
+      <code class="property">order</code> in der Folge der Absätze und
+      Stichwörter und
+      <code class="property">skip</code> für das, was kein Stichwort bekommt:
+      eine Überschrift, Text, der seine Zeilen behält, und das, was im
+      <code class="tag">info</code> eines Textes über ihn gesagt wird. Ein
+      <em class="emphasis">Rahmen</em> ist ein Element, wie es gelesen
+      wurde: seine Nummer in der Reihenfolge des Dokuments, sein Name,
+      sein Elternelement, wie viele Einheiten es enthält, seine ID,
+      seine Überschrift.</p>
+<p class="para"><span id="dev-index-walk-indexterm-3" class="indexterm"></span><code class="methodname">Terms<wbr>.unindexed</code> fügt die Hälften
+      zusammen. Die Methode lässt einen Absatz aus, wenn darin ein
+      Stichwort des Eintrags oder einer Zeile unter dem Eintrag steht,
+      wenn er zwischen den beiden Enden eines Bereichs des Eintrags liegt
+      oder wenn er in einem Element liegt, das von einem Stichwort des
+      Eintrags genannt wird (<code class="tag">zone</code>). Von
+      jedem anderen Absatz, in dem die Wörter stehen, nennt sie eine
+      Stelle, die erste:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ <span class="k">from</span>, to,   <span class="c">// what is selected there: the words found</span>
+  at,         <span class="c">// where a term is laid: before them, and before the</span>
+              <span class="c">// element a name stands in</span>
+  said,       <span class="c">// its sentence, [[text, found]]</span>
+  more,       <span class="c">// how often it stands in the paragraph beyond that</span>
+  heading,    <span class="c">// the heading of the section it is in</span>
+  key }       <span class="c">// what it is known by while the document is the same</span></code></pre>
+<p class="para"><code class="property">from</code>, <code class="property">to</code> und
+      <code class="property">at</code> sind Stellen des Dokuments: ein Behälter
+      und eine Einheit. <code class="methodname">Terms<wbr>.unindexed_take</code>
+      legt bei <code class="property">at</code> ein Stichwort des Eintrags an und
+      schreibt jeden Teil so, wie das Stichwortverzeichnis ihn
+      schreibt. Den Rest tut das Bedienfeld
+      (<code class="function">walk_begin</code>, <code class="function">walk_look</code>,
+      <code class="function">walk_to</code>, <code class="function">walk_take</code>):
+      Es zeigt die Stellen anstelle seiner Liste, wählt die
+      Wörter einer Stelle mit
+      <code class="methodname">Editor<wbr>.select_<wbr>between</code> auf der Seite aus
+      und geht zur nächsten weiter, wenn eine ihr Stichwort bekommen
+      hat.</p>
+</section>
+<section id="dev-index-panel" class="section">
+<h2 class="title"><span class="label">16.5. </span>Das Bedienfeld und die Karte</h2>
+<p class="para"><span id="dev-index-panel-indexterm-1" class="indexterm"></span><code class="function">index_<wbr>panel</code> bekommt ein Element, den
+      Editor, die Ansicht und das Array der Funktionen, die die Seite
+      nach jedem Befehl aufruft, und füllt das Element mit einem Feld, um
+      im Stichwortverzeichnis zu suchen, den Zahlen, der Liste, der Leiste
+      und der Liste des Gangs und einer Zeile, die sagt, was getan
+      wurde. Die Funktion antwortet mit einem Objekt, das enthält, was
+      die Schaltflächen und Tasten der Seite aufrufen:
+      <code class="function">term</code> (die Karte für das, was
+      <code class="methodname">Terms.here</code> sagt),
+      <code class="function">card</code> und <code class="function">card_at</code> (die
+      Karte eines Stichworts, das schon da ist),
+      <code class="function">term_within</code>,
+      <code class="function">shown</code> (das Bedienfeld ist zu sehen oder
+      nicht mehr), <code class="function">where_else</code>,
+      <code class="function">go</code>, <code class="function">read</code>,
+      <code class="function">focus</code>, <code class="function">close</code>.</p>
+<p class="para">Die Liste wird aus dem erzeugt, was
+      <code class="function">found</code> zum Inhalt des Feldes liefert:
+      dreihundert Listenzeilen auf einmal (<code class="constant">ROWS</code>) und
+      mehr, wenn gescrollt wird. Ein
+      Klick auf eine Listenzeile ruft <code class="function">go</code> auf, das
+      die Schreibmarke mit <code class="methodname">Editor.land</code> zum
+      nächsten Stichwort der Zeile bringt und sagt, auf welcher Seite
+      es steht. Die Befehle einer Zeile öffnen eine Karte, die fragt
+      (<code class="function">ask</code>), und der Befehl läuft über
+      <code class="function">done_of</code> in einem Zug der Ansicht.</p>
+<p class="para">Die Karte eines Stichworts wird von
+      <code class="function">fill_term</code> gefüllt. Jeder Teil ist ein
+      <code class="function">field</code>: ein Eingabefeld, daneben das
+      Element, mit dem sein Name ausgezeichnet ist, und die Angabe, als
+      was der Teil eingeordnet wird, und darunter die Einträge, die das
+      Stichwortverzeichnis für das Getippte schon hat
+      (<code class="function">offers</code>). Ein Feld antwortet mit
+      <code class="literal">{ input, as, value, sortas, mark, touched, form }</code>;
+      die letzten drei entscheiden, wie der Teil geschrieben wird
+      (<a class="xref" href="dev-index.html#dev-index-field">Abschnitt 16.6.16</a>).</p>
+</section>
+<section id="dev-index-hold" class="section">
+<h2 class="title"><span class="label">16.6. </span>Was gelten muss</h2>
+<p class="para">Jede dieser Regeln hält der Code heute ein, und eine Änderung
+      bricht sie, ohne dass ein eigener Test fehlschlägt, es sei denn,
+      die Regel nennt den Test, der sie sichert.</p>
+<section id="dev-index-order" class="section">
+<h3 class="title"><span class="label">16.6.1. </span>Die Ordnung eines Stichwortverzeichnisses steht an drei Stellen, und alle drei ändern sich gemeinsam</h3>
+<p class="para"><span id="dev-index-order-indexterm-1" class="indexterm"></span><span id="dev-index-order-indexterm-2" class="indexterm"></span>Die Stylesheets ordnen das Stichwortverzeichnis ein, mit dem ein
+        Buch gedruckt wird, und zwar mit <code class="code">%index-<wbr>alphabet%</code>,
+        <code class="code">filing<span class="nb">-k</span>ey</code>, <code class="code">keys<span class="nb">-c</span>ompared</code> und
+        <code class="code">arranged</code> aus
+        <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>, die für das
+        gedruckte Stichwortverzeichnis ebenso verwendet werden wie für
+        das in HTML. Das Bedienfeld gibt dieselbe Ordnung wieder, ohne
+        dass eine Seite gesetzt wird; dazu dienen
+        <code class="constant">ALPHABET</code>,
+        <code class="function">filing_key</code>,
+        <code class="function">keys_compared</code> und
+        <code class="function">arranged</code> aus
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code>. Ein drittes Mal
+        steht sie, mit denselben Namen, im Skript
+        <code class="filename">tools/<wbr>index.py</code>. Keine der drei Stellen
+        liest eine andere. Was das Alphabet mit einem Buchstaben tut,
+        den kein englisches Wort hat, gehört zu dieser Ordnung und
+        steht an allen dreien: Ein Buchstabe mit diakritischem Zeichen
+        wird als sein einfacher Buchstabe und unter dessen Überschrift
+        eingeordnet, der einfache zuerst, wenn nichts anderes zwei
+        Einträge unterscheidet, und das deutsche scharfe s zählt als zwei s
+        (<code class="code">%index-<wbr>doubled%</code>, <code class="constant">DOUBLED</code> im
+        Modul und im Skript). Das ist die Ordnung eines deutschen
+        Wörterbuchs, und sie gilt für ein Buch in jeder Sprache: Ein
+        Text ohne solche Buchstaben wird eingeordnet wie zuvor.</p>
+<p class="para">Der Grund liegt in der Umgebung, in der jede der drei
+        Fassungen laufen kann: Die
+        Satzmaschine vergleicht zwei Texte nur nach den Regeln einer
+        Sprache, die ein Stylesheet definiert, also führen die
+        Stylesheets ein eigenes Alphabet mit; das Bedienfeld darf kein
+        Buch setzen, um ein Stichwortverzeichnis zu zeigen; das Skript
+        muss dort laufen, wo es kein node und keine Satzmaschine gibt.</p>
+<p class="para">Eine Regel, die nur an einer Stelle geändert wird, gibt
+        einem Autor ein Bedienfeld, das eine andere Ordnung zeigt als
+        das gedruckte Buch, und nichts meldet das, während die
+        Anwendung läuft. <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code>
+        hält die drei Stellen in zwei Paaren zusammen. Der Test lässt die
+        Satzmaschine ein Buch mit jedem Fall der Einordnung
+        (Sonderzeichen vor einem Buchstaben, Großbuchstaben,
+        diakritische Zeichen, Ziffern,
+        <code class="tag">sortas</code>, drei Ebenen, Verweise,
+        ein Bereich, ausgezeichnete Teile) mit
+        <code class="filename">docbook/<wbr>dsssl/<wbr>dazy.dsl</code> setzen, liest die
+        Zeilen des Stichwortverzeichnisses Spalte für Spalte von den
+        Seiten ab und prüft sie an den Zeilen von
+        <code class="function">index_of</code>, einmal nach Buchstaben
+        eingeordnet und einmal mit den Sonderzeichen zuerst. Dann
+        lässt er das Skript mit <code class="option"><span class="nb">--i</span>ndex</code> und mit
+        <code class="option"><span class="nb">--b</span>y<span class="nb">-s</span>igns</code> mit derselben Datei laufen und
+        prüft dessen Ausgabe Zeile für Zeile an
+        <code class="function">index_<wbr>lines</code>; diese Hälfte wird ohne ein
+        python3 namentlich übersprungen. Die Stylesheets und das
+        Skript werden nie miteinander verglichen: Das Modul steht
+        zwischen ihnen. Ein zweites Buch, das sich als deutsch
+        ausweist, wird auf dieselbe Weise geprüft: Seine Ordnung ist
+        im Test ausgeschrieben, wird von
+        <code class="function">index_of</code> geliefert, unter der Überschrift
+        dieser Sprache von den Seiten abgelesen und vom Skript
+        ausgegeben.
+        Eine neue Regel der Einordnung bekommt ihren Fall in einem der
+        beiden Bücher.</p>
+</section>
+<section id="dev-index-measures" class="section">
+<h3 class="title"><span class="label">16.6.2. </span>Eine Kennzahl steht zweimal da, Art für Art und Wort für Wort</h3>
+<p class="para"><span id="dev-index-measures-indexterm-1" class="indexterm"></span><span id="dev-index-measures-indexterm-2" class="indexterm"></span>Von dem, was an einem Stichwortverzeichnis als
+        Stichwortverzeichnis nicht stimmt, gibt es neun Arten:
+        <code class="literal">many</code>, <code class="literal">crowded</code>,
+        <code class="literal">alone</code>, <code class="literal">beside</code>,
+        <code class="literal">both</code>, <code class="literal">alike</code>,
+        <code class="literal">nowhere</code>, <code class="literal">range</code>,
+        <code class="literal">marked</code> (<a class="xref" href="indexing.html#indexing-panel-look">Abschnitt 11.5.3, „Was anzusehen ist“ im Buch <cite>Benutzerhandbuch</cite></a>). Die zweite Hälfte von
+        <code class="function">index_of</code> in
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code> findet sie, und
+        <code class="function">index_of</code> in
+        <code class="filename">tools/<wbr>index.py</code> findet sie noch einmal;
+        die Grenzen <code class="constant">MOST_PLACES</code> und
+        <code class="constant">MOST_SECONDARIES</code> stehen in beiden. Was
+        eine Art einem Leser sagt, steht für das Bedienfeld in
+        <code class="constant">WRONG</code> und für das Skript im Dictionary
+        <code class="literal">said</code> seiner Funktion
+        <code class="function">main</code>.</p>
+<p class="para">Der Test prüft <code class="function">wrong_<wbr>lines</code> eines Buchs
+        mit jedem Fall an dem, was das Skript mit
+        <code class="option"><span class="nb">--w</span>rong</code> ausgibt (die Art, einen Tabulator und
+        das, worauf sie sich bezieht), Zeile für Zeile, und er prüft, dass
+        jeder Schlüssel von <code class="constant">WRONG</code> seinen Fall in
+        diesem Buch hat. Eine neue Kennzahl besteht also aus fünf
+        Dingen: der Art in beiden <code class="function">index_of</code>, ihrem
+        Satz in <code class="constant">WRONG</code>, ihrem Titel in
+        <code class="literal">said</code> und einem Fall im gemessenen Buch des
+        Tests. Fehlt eines davon, schlägt der Test fehl; der Satz für
+        einen Autor in <a class="xref" href="indexing.html#indexing-panel-look">Abschnitt 11.5.3, „Was anzusehen ist“ im Buch <cite>Benutzerhandbuch</cite></a> wird durch
+        nichts gesichert.</p>
+</section>
+<section id="dev-index-where-rule" class="section">
+<h3 class="title"><span class="label">16.6.3. </span>Die Regel, wo die Wörter eines Eintrags stehen, steht an drei Stellen</h3>
+<p class="para"><span id="dev-index-where-rule-indexterm-1" class="indexterm"></span>Der Kopf von <code class="filename">web<span class="nb">/f</span>iling.mjs</code> sagt die
+        Regel in Worten, und <code class="function">forms_of</code>,
+        <code class="function">looked_for</code>, <code class="function">sought</code>,
+        <code class="function">stands</code> und
+        <code class="function">sentence_at</code> führen sie aus, mit den
+        Listen <code class="constant">NAMES</code> (die Elemente, mit denen ein
+        Name ausgezeichnet wird), <code class="constant">STOPS</code> (Wörter,
+        die nichts sagen) und <code class="constant">GERMAN_<wbr>ENDINGS</code>. In
+        der Datei <code class="filename">README.md</code> steht sie für jeden, der
+        die Aufstellung dessen liest, was der Editor tut.
+        <code class="filename">tools/<wbr>index.py</code> hat Funktionen und Listen
+        mit denselben Namen und ein eigenes
+        <code class="function">paragraphs_in</code> für
+        <code class="option"><span class="nb">--w</span>here</code>.</p>
+<p class="para">Die beiden Programme lesen ein Dokument nicht auf dieselbe
+        Weise. Das Modul liest, was der Kern schreibt, und weiß aus dem
+        Dokumenttyp, welche Elemente Text aufnehmen; das Skript liest
+        Dateien mit regulären Ausdrücken und nimmt an, dass ein
+        Element Text aufnimmt, wenn es irgendwo in den Dateien eigenen
+        Text hat. Das Modul übernimmt die Elemente, die ihre Zeilen
+        behalten, vom Editor (<code class="property">verbatim</code>) und die
+        Überschriften aus <code class="property">titles</code> von
+        <code class="classname">Terms</code>; das Skript hat die festen Mengen
+        <code class="constant">VERBATIM</code> und <code class="constant">TITLES</code>.
+        Auch die Muster sind nicht wörtlich dieselben: Die des Moduls
+        sind für das Flag <code class="literal">u</code> mit
+        <code class="literal">\p{L}</code> geschrieben, die des Skripts mit dem, was
+        <code class="literal">re</code> in python bietet.</p>
+<p class="para">Wird eine Form, ein Stoppwort oder ein Name aus
+        <code class="constant">NAMES</code> an einer Stelle geändert, gehört die
+        Änderung an alle drei; sonst ist die Liste, durch die ein
+        Autor in der Anwendung geht, eine andere als die, die das
+        Skript für dasselbe Buch ausgibt.
+        <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> prüft die Formen
+        eines Wortes, einen Begriff, einen Namen und eine Zeile unter
+        einem Haupteintrag für sich, und dann ein Buch mit jedem Fall
+        (ein Bereich, eine Zone, eine Fußnote, ein Listing, was über
+        das Buch gesagt wird): Für fünf Einträge werden die Stellen, die
+        <code class="methodname">Terms<wbr>.unindexed</code> nennt, geschrieben,
+        wie <code class="function">where_line</code> sie schreibt, und Zeile für
+        Zeile an dem geprüft, was das Skript mit
+        <code class="option"><span class="nb">--w</span>here</code> ausgibt.</p>
+<p class="para">Eine Falle gibt es nur im Modul. Die Formen werden aus
+        dem Eintrag erzeugt und in einen regulären Ausdruck
+        eingesetzt; <code class="function">escaped</code> macht einen Text
+        dafür sicher und darf den Bindestrich nicht maskieren, weil
+        ein regulärer Ausdruck mit dem Flag <code class="literal">u</code> ein
+        <code class="literal">\-</code> außerhalb einer Klasse ablehnt und einen
+        Fehler wirft, wenn ein Eintrag einen Bindestrich hat.</p>
+</section>
+<section id="dev-index-text" class="section">
+<h3 class="title"><span class="label">16.6.4. </span>Ein Stichwort wird nach seinem Text eingeordnet, gefunden und gemessen; nur die Anzeige und eine Kennzahl sehen auf das Markup</h3>
+<p class="para"><span id="dev-index-text-indexterm-1" class="indexterm"></span>Ein Teil darf ausgezeichnet sein, sodass ein Bezeichner im
+        Stichwortverzeichnis steht, wie der Text ihn schreibt:
+        <code class="literal">&#60;primary&#62;&#60;function&#62;element&#60;<span class="nb">/f</span>unction&#62; (flow object class)&#60;<span class="nb">/p</span>rimary&#62;</code>.
+        Dieser Teil und derselbe Text ohne Markup ergeben eine einzige
+        Zeile. Der
+        Schlüssel einer Zeile, was <code class="function">found</code> und
+        <code class="function">offers</code> vergleichen, was
+        <code class="function">folded</code> für <code class="literal">alike</code> aus
+        ihm macht, der Name, den ein Bereich bekommt: Grundlage von
+        alledem ist <code class="property">text</code>. Zwei Dinge brauchen mehr. Der
+        <code class="property">part</code> der Zeile ist das, womit eine
+        Listenzeile und ein Angebot gezeigt werden: der Teil des
+        ersten Stichworts mit diesem Text oder, wenn eines davon Markup
+        hat, des ersten mit Markup. Und <code class="property">shapes</code> führt
+        die Weisen auf, in denen die Stichwörter einer Zeile sie
+        schreiben; gibt es mehr als eine, ist das die Kennzahl
+        <code class="literal">marked</code>.</p>
+<p class="para">Die Gestalt lässt die Attribute des Markups aus, also haben
+        zwei <code class="tag">tag</code> mit verschiedenem
+        <code class="tag">class</code> dieselbe Gestalt und ergeben
+        keine Warnung. <code class="function">shape</code> des Skripts sagt dasselbe,
+        und die Stylesheets setzen eine Zeile mit dem ersten
+        Stichwort, das Markup hat (<code class="code">shown<span class="nb">-t</span>erm</code>). Nach der
+        Gestalt einzuordnen oder Gestalten mit ihren Attributen zu
+        vergleichen, würde Einträge aufteilen, die im gedruckten
+        Stichwortverzeichnis eine einzige Zeile bilden; das gemessene Buch des
+        Tests hat die drei Fälle (mit und ohne Markup, in zwei
+        Elementen, gleich bis auf ein Attribut).</p>
+</section>
+<section id="dev-index-runs" class="section">
+<h3 class="title"><span class="label">16.6.5. </span>Ein Teil wird durch eine einzige Methode aus seinen Stücken geschrieben, und ein Befehl, der Stichwörtern einen neuen Wortlaut gibt, reicht die Stücke weiter</h3>
+<p class="para"><span id="dev-index-runs-indexterm-1" class="indexterm"></span>Was immer einen Teil schreibt, geht durch
+        <code class="methodname">Terms.#write</code>, das Stücke an das Ende
+        eines Elements legt: für jedes Stück die Elemente, die es
+        umgeben, deren Attribute, dann den Text.
+        <code class="methodname">Terms.#rewrite</code> leert den Teil zuerst
+        und schreibt ihn als Ganzes, wenn er andere Stücke bekommen soll;
+        ein Teil wird nie an Ort und Stelle geflickt. Welche Stücke
+        ein übergebener Teil bekommt, wird an einer einzigen Stelle
+        entschieden, <code class="methodname">Terms.#runs</code>: die
+        <code class="property">runs</code>, die er angibt; sonst die des
+        Elements, das er in <code class="property">mark</code> nennt
+        (<code class="function">runs_of</code>: ein Element um den Namen, und
+        was hinter dem Namen in Klammern steht, außerhalb davon);
+        sonst, für einen neu getippten Wortlaut, die Form des Teils,
+        an dessen Stelle er tritt (<code class="function">runs_like</code>);
+        und reiner Text für einen neuen Teil, der keines von beiden
+        angibt.</p>
+<p class="para">Daraus folgt die Regel für einen neuen Befehl: Einer, der
+        Stichwörtern einen neuen Wortlaut gibt, reicht
+        <code class="property">runs</code> aus dem <code class="property">part</code> der
+        Zeile weiter, nie den Text allein.
+        <code class="methodname">Terms<wbr>.reword</code> erzeugt einen Teil für
+        alle Stichwörter einer Zeile, in der Form des Eintrags, der
+        den neuen Wortlaut schon hat, oder in der eigenen der Zeile;
+        <code class="methodname">Terms<wbr>.merge</code> und
+        <code class="methodname">Terms<wbr>.under</code> nehmen die Stücke der
+        Zeile, die bleibt; <code class="methodname">Terms<wbr>.unindexed_take</code>
+        nimmt sie Ebene für Ebene. Ein Befehl, der den Text
+        weiterreichte, nähme in einem Schritt das Markup aus jedem
+        Stichwort eines Eintrags, und das Einzige, was das hinterher
+        meldet, ist die Kennzahl <code class="literal">marked</code>, wenn
+        einige Stichwörter nicht angetastet wurden.
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> prüft die Stücke nach
+        jedem dieser Befehle, darunter einen Namen in seinem
+        Element.</p>
+</section>
+<section id="dev-index-one-step" class="section">
+<h3 class="title"><span class="label">16.6.6. </span>Ein Befehl ist ein Schritt des Verlaufs, und einer, der scheitert, nimmt nur zurück, was er ausgeführt hat</h3>
+<p class="para"><span id="dev-index-one-step-indexterm-1" class="indexterm"></span>Ein Befehl von <code class="classname">Terms</code> besteht aus
+        vielen Schritten des Kerns: Ein anderer Wortlaut in einem
+        Eintrag mit vierzehn Stellen leert und schreibt vierzehn
+        Teile. Sie werden als eines zurückgenommen, weil
+        <code class="methodname">Terms.#command</code> mit
+        <code class="methodname">Core.group</code> beginnt und nichts im
+        Befehl diese Methode noch einmal aufruft; der nächste Befehl, von wem
+        auch immer, beginnt eine eigene Gruppe.</p>
+<p class="para">Ein Befehl, der nicht zu Ende kommt, weil der Dokumenttyp
+        einen Schritt ablehnt, ruft
+        <code class="methodname">Core.revoke</code> auf, das die Gruppe
+        zurücknimmt und nichts zum Wiederherstellen übrig lässt. Er
+        tut das nur, wenn der Zähler sagt, dass er einen Schritt
+        ausgeführt hat. Ohne ausgeführten Schritt gibt es keine Gruppe
+        dieses Befehls, und <code class="methodname">Core.revoke</code> nähme
+        stattdessen den letzten Befehl des Autors zurück. Jeder
+        Schritt eines Befehls geht deshalb durch den Zähler, der ihm
+        übergeben wird
+        (<code class="literal">step(core<wbr>.insert_<wbr>element(...))</code>); von einem
+        Schritt, der am Zähler vorbeigeht, weiß der Befehl nicht, dass
+        er ihn ausgeführt hat.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> nimmt jeden Befehl
+        einmal zurück und prüft, dass die Datei wieder so ist, wie sie
+        war; nach einem abgelehnten Befehl prüft der Test, dass die Datei
+        unverändert ist und der Schritt davor noch immer derjenige
+        ist, der als nächster zurückgenommen wird.</p>
+</section>
+<section id="dev-index-valid" class="section">
+<h3 class="title"><span class="label">16.6.7. </span>Jeder Zustand zwischen zwei Schritten ist gültig: Teile gehen vom Ende her und kommen vom Anfang her</h3>
+<p class="para"><span id="dev-index-valid-indexterm-1" class="indexterm"></span>Der Kern prüft jeden Schritt am Dokumenttyp, und diese
+        Befehle gehen nicht durch Ungültiges. Die Reihenfolge der
+        Schritte gehört also zum Befehl.
+        <code class="methodname">Terms.#change</code> entfernt zuerst, was
+        wegfällt, vom Ende des Stichworts her: die <code class="tag">seealso</code> vom
+        letzten an, das <code class="tag">see</code>, den Unteruntereintrag, den
+        Untereintrag. Ein Untereintrag, der vor seinem
+        Unteruntereintrag herausgenommen würde, ließe einen
+        Unteruntereintrag ohne Untereintrag zurück. Dann
+        schreibt die Methode vom Anfang her, was bleibt oder hinzukommt:
+        Haupteintrag, Untereintrag, Unteruntereintrag,
+        <code class="tag">see</code>, jedes <code class="tag">seealso</code> am Ende.
+        <code class="methodname">Terms<wbr>.under</code> schreibt den Untereintrag
+        neu und legt den bisherigen als Unteruntereintrag
+        dahinter.</p>
+<p class="para"><span id="dev-index-valid-indexterm-2" class="indexterm"></span>Ein Bereich besteht aus zwei Stichwörtern, und das zweite
+        verweist auf das erste
+        (<code class="tag">startref</code>).
+        <code class="methodname">Terms.make</code> legt zuerst den Anfang mit
+        seinem Namen an und danach das Ende;
+        <code class="methodname">Terms.#drop</code> entfernt zuerst das Ende.
+        Der Anfang kommt vor der Stelle ins Dokument, an der das Ende
+        stehen soll, also verschiebt sich diese Stelle:
+        <code class="methodname">Terms.make</code> bewahrt sie in einem Fach
+        des Kerns auf (<code class="methodname">Core.keep</code>), das eine
+        Stelle durch jeden Schritt mitführt, liest sie zurück, sobald
+        der Anfang angelegt ist, und vergisst sie. Das Fach ist 7
+        (<code class="constant">TO</code>); <code class="constant">FROM</code>, 6, ist
+        daneben benannt. Der Editor hat die Fächer 0 bis 3 (<a class="xref" href="dev-session.html">Kapitel 7</a>), und wer ein weiteres Fach braucht,
+        nimmt weder 6 noch 7.</p>
+<p class="para">Der Name eines Bereichs wird aus dem Text gebildet, unter
+        dem er eingeordnet ist (<code class="literal">ix.second-<wbr>items</code>),
+        mit einer Nummer dahinter, bis
+        <code class="methodname">Core.with_id</code> kein Element dieses
+        Namens findet.</p>
+</section>
+<section id="dev-index-host" class="section">
+<h3 class="title"><span class="label">16.6.8. </span>Was in einem Stichwort ist, wird als Host geschrieben; das Stichwort selbst kommt und geht als Autor</h3>
+<p class="para"><span id="dev-index-host-indexterm-1" class="indexterm"></span>Solange die Seiten nichts von einem Stichwort zeigen, ist
+        es für den Autor ein Ganzes: Der Kern lehnt einen Schritt in
+        das Stichwort hinein ab (<a class="xref" href="dev-editor.html#dev-editor-shown">Abschnitt 12.6.9</a>). Die Teile eines Stichworts
+        werden von diesen Befehlen dennoch geschrieben, also gibt
+        jeder Schritt innerhalb eines Stichworts an, dass der Host ihn
+        ausführt, und zwar mit dem letzten Argument
+        <code class="literal">true</code> von
+        <code class="methodname">Core.insert_<wbr>element</code>,
+        <code class="methodname">Core.set_<wbr>attribute</code>,
+        <code class="methodname">Core.remove_<wbr>attribute</code> und
+        <code class="methodname">Core.replace_text</code>.</p>
+<p class="para">Das Stichwort selbst wird ohne dieses Argument angelegt
+        und entfernt, in <code class="methodname">Terms.#place</code> und
+        <code class="methodname">Terms.#drop</code>, und beide fragen zuerst
+        <code class="methodname">Core.locked</code>. Eine Stelle, die der
+        Autor nicht ändern darf, nimmt deshalb kein Stichwort auf, und
+        ein Stichwort dort kann nicht entfernt werden. Ein neuer
+        Befehl, der das Stichwort als Host anlegte, würde Text als
+        Stichwort aufnehmen, den die Seite gesperrt hat; einer, der
+        einen Teil als Autor schreibt, wird abgelehnt, sobald das
+        Stichwort ein Ganzes ist, also immer, außer während der
+        Schalter die Stichwörter zeigt. Die letzte Runde von
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> sperrt ein Element
+        und prüft, dass kein Stichwort in einen Absatz darin
+        kommt.</p>
+<p class="para">Liegt die Stelle in einem Element, das kein Stichwort
+        zulässt (einem Stück Code), versucht es
+        <code class="methodname">Terms.#place</code> vor diesem Element und
+        geht bis zum Absatz hinauf; darüber hinaus gibt die Methode
+        auf und sagt das.</p>
+</section>
+<section id="dev-index-before" class="section">
+<h3 class="title"><span class="label">16.6.9. </span>Ein Stichwort wird von der Stelle aus wiedergefunden, an die die Schreibmarke gestellt wurde, als sie zu ihm gebracht wurde</h3>
+<p class="para"><span id="dev-index-before-indexterm-1" class="indexterm"></span>Die Schreibmarke kann nicht in einem Stichwort stehen, das
+        die Seiten auslassen. <code class="methodname">Editor.land</code>
+        stellt sie neben das Stichwort (<a class="xref" href="dev-editor.html#dev-editor-land">Abschnitt 12.6.10</a>): hinter das Stichwort und die
+        gleichartigen, die unmittelbar folgen, sodass sie vor dem Wort
+        gezeigt wird, für das das Stichwort da ist; vor das Stichwort,
+        wenn ihm in seinem Absatz nichts folgt; und an den Anfang des
+        Absatzes dahinter, wenn das Stichwort zwischen zwei Absätzen
+        steht.</p>
+<p class="para"><code class="methodname">Terms.#before</code> ist die andere
+        Hälfte dieser Abmachung, und
+        <code class="methodname">Terms<wbr>.at_<wbr>caret</code> und
+        <code class="methodname">Terms.here</code> gehen durch diese Methode.
+        Sie liest die Einheiten unmittelbar vor einer Stelle und
+        sammelt die Stichwörter, die dort nebeneinander stehen, das
+        nächstgelegene zuerst; liegt die Stelle ganz am Anfang ihres
+        Behälters, geht sie hinauf und sieht vor dem Behälter nach,
+        höchstens acht Ebenen weit. So findet sie das Stichwort im
+        ersten und im dritten Fall. Für den zweiten, ein Stichwort,
+        das seinen Absatz beendet, mit der Schreibmarke davor, sieht
+        sie in die andere Richtung: Steht unmittelbar vor der Stelle
+        nichts, liest sie von der Stelle bis zum Ende ihres Behälters,
+        und folgen dort nur Stichwörter, sind das die Stichwörter. Ein
+        Stichwort mit Text dahinter wird so nicht gefunden; die
+        Schreibmarke vor einem Wort steht an diesem Wort und an keinem
+        Stichwort.</p>
+<p class="para">Die beiden Methoden ändern sich gemeinsam. Stellt
+        <code class="methodname">Editor.land</code> die Schreibmarke
+        anderswohin, ist die Listenzeile des Stichworts, an dem die
+        Schreibmarke steht, im Bedienfeld nicht mehr markiert, und
+        <span class="guibutton">index this</span> an einem Stichwort legt ein
+        zweites an, statt das erste zu öffnen.
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> prüft alle drei Wege:
+        ein Stichwort in einer Zeile, eines zwischen einer Überschrift
+        und einem Absatz und ein und zwei Stichwörter, die ihren
+        Absatz beenden; ein Stichwort, das Text hinter sich hat, ist
+        der Fall, der nicht gefunden werden darf.
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> prüft, was das
+        Bedienfeld daraus macht: Die Listenzeile ist nach der Taste
+        <kbd class="keycap">Eingabe</kbd> im Feld markiert, und an einem
+        Stichwort, das seinen Absatz beendet, ist die Listenzeile
+        markiert, und <span class="guibutton">index this</span> öffnet dieses
+        Stichwort.</p>
+<p class="para"><span id="dev-index-before-indexterm-2" class="indexterm"></span>Noch ein Stichwort hat im Bedienfeld keine eigene Zeile:
+        dasjenige, das einen Bereich beendet. Eine Zeile des
+        Stichwortverzeichnisses wird aus dem Stichwort erzeugt, mit
+        dem ein Bereich beginnt. Soll das Bedienfeld sagen, an welcher
+        Listenzeile die Schreibmarke steht, führt es deshalb das Ende
+        eines Bereichs auf seinen Anfang zurück
+        (<code class="methodname">Terms<wbr>.term_at</code>,
+        <code class="methodname">Terms<wbr>.other_end</code>) und markiert diese
+        Listenzeile; <span class="guibutton">index this</span> öffnet dort den
+        Bereich. Das sichert
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>.</p>
+</section>
+<section id="dev-index-switch" class="section">
+<h3 class="title"><span class="label">16.6.10. </span>Der Schalter, der die Stichwörter zeigt, ist eine Definition neben dem Stylesheet, nie ein geschriebenes Stylesheet</h3>
+<p class="para"><span id="dev-index-switch-indexterm-1" class="indexterm"></span><span id="dev-index-switch-indexterm-2" class="indexterm"></span>Die Stylesheets der Ausstattung lassen ein Stichwort dort
+        aus, wo es steht, es sei denn,
+        <code class="code">%show<span class="nb">-i</span>ndexterms%</code> ist wahr (<a class="xref" href="indexing.html#indexing-shown">Abschnitt 11.3, „Die Stichwörter sehen“ im Buch <cite>Benutzerhandbuch</cite></a>). Der Schalter der Anwendung gibt
+        der Satzmaschine diese Definition als Argument:
+        <code class="option"><span class="nb">-V</span></code> und die Form, beide aufbewahrt in
+        <code class="constant">TERMS_<wbr>SHOWN</code> von
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>. Das Argument wird in
+        <code class="property">more</code> des Editors gelegt und durch
+        Vergleich mit diesen beiden Zeichenketten wieder
+        herausgenommen, und das Dokument wird als Ganzes gesetzt.
+        Keine Datei ändert sich. Vier Dinge in diesem Code gehen
+        leicht verloren:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das PDF wird geschrieben, wie das Stylesheet es sagt:
+            Die Seite nimmt die Argumente für
+            <code class="methodname">Editor.pdf</code> heraus und legt sie
+            zurück und ruft vorher
+            <code class="methodname">Editor<wbr>.fresh</code> auf, weil ein
+            veraltetes Dokument sonst mit den Argumenten gesetzt
+            würde, die in diesem Augenblick vorgefunden
+            werden.</p>
+</li>
+<li class="listitem"><p class="para">Ein Fehler der Satzmaschine wird innerhalb des Zugs
+            der Ansicht abgefangen und das Dokument mit den Argumenten,
+            die es hatte, noch einmal gesetzt. Gelangte der Fehler
+            aus dem Zug hinaus, hielte die Seite ihn für einen Befehl,
+            den das Stylesheet nicht setzt, und nähme den letzten
+            Befehl des Autors zurück (<a class="xref" href="dev-editor.html#dev-editor-unset">Abschnitt 12.5.8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">sheet_<wbr>setting</code> ist währenddessen
+            wahr, damit das Setzen nicht als Änderung des Dokuments
+            mitgeteilt wird.</p>
+</li>
+<li class="listitem"><p class="para">Ob die Stichwörter ein Ganzes sind, wird noch einmal
+            abgefragt, nachdem die Seiten gesetzt wurden
+            (<code class="methodname">Editor<wbr>.whole_<wbr>unless_<wbr>shown</code>):
+            Wird ein Stichwort gezeigt, ist es kein Ganzes mehr, und die
+            Schreibmarke geht in seine Teile.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> bedient den
+        Schalter, wie die Seite es tut, mit einem Stylesheet, das den
+        Parameter kennt: Wird ein Stichwort gezeigt, ist es kein Ganzes,
+        und was in einen Teil getippt wird, steht dort; ist der Schalter
+        ausgeschaltet, ist es wieder ein Ganzes, und die Datei ist so,
+        wie sie war. Die vier Punkte oben sind Sache der Seite und werden nur
+        gesichert, wenn die Anwendung in einem Browser gesteuert wird
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+<section id="dev-index-same-object" class="section">
+<h3 class="title"><span class="label">16.6.11. </span>Das Stichwortverzeichnis ist dasselbe Objekt, solange sich an den Stichwörtern nichts geändert hat</h3>
+<p class="para"><span id="dev-index-same-object-indexterm-1" class="indexterm"></span><code class="methodname">Terms.read</code> fragt den Kern jedes Mal
+        nach jedem Stichwort und seinem Text, was in einem Buch mit
+        zweitausend Stichwörtern Millisekunden kostet, und vergleicht
+        die Antwort, die Knoten samt ihren Texten, mit der vorigen
+        Antwort des Kerns. Unterscheidet sich nichts, antwortet die
+        Methode mit dem Array von Stichwörtern, mit dem sie zuvor
+        geantwortet hat, und <code class="methodname">Terms<wbr>.index</code>
+        antwortet dann mit dem Stichwortverzeichnis, das schon aus
+        diesem Array erzeugt wurde. Wer das Stichwortverzeichnis zeigt,
+        vergleicht nach Identität: Das Bedienfeld erzeugt seine Liste
+        nur neu, wenn <code class="literal">next !== index</code>.</p>
+<p class="para">Zweierlei folgt daraus. Ein Aufrufer darf ein
+        Stichwortverzeichnis oder seine Stichwörter nicht ändern: Der
+        nächste Aufrufer bekommt dieselben Objekte. Und die Nummer
+        einer Zeile taugt nur für das Stichwortverzeichnis, aus dem
+        sie genommen wurde; die Befehle nehmen das
+        Stichwortverzeichnis mit der Zeile entgegen
+        (<code class="literal">terms<wbr>.reword(index, line, ...)</code>) und lesen
+        die Stichwörter daraus, und
+        <code class="methodname">Terms<wbr>.unindexed</code> lehnt ein
+        Stichwortverzeichnis ab, das eine andere Zahl von Stichwörtern
+        hat als das Dokument.
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> prüft, dass erneutes
+        Fragen ohne geändertes Stichwort dasselbe Stichwortverzeichnis
+        ergibt, und <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>, dass ein
+        Bedienfeld, das nicht zu sehen ist, nicht neu erzeugt
+        wird.</p>
+</section>
+<section id="dev-index-behind" class="section">
+<h3 class="title"><span class="label">16.6.12. </span>Das Bedienfeld liest hinter den Befehlen, einen Augenblick nachdem die Hand ruht, und nur, solange es zu sehen ist</h3>
+<p class="para"><span id="dev-index-behind-indexterm-1" class="indexterm"></span>Was die Seite nach einem Befehl aufruft, läuft innerhalb
+        des Zugs der Ansicht (<a class="xref" href="dev-view.html#dev-view-told">Abschnitt 13.5.2</a>), noch
+        während des Tastendrucks. Die Funktion des Bedienfelds startet dort
+        einen Timer und sonst nichts: 120 ms, wenn sich nur die
+        Schreibmarke bewegt hat, 300 ms, wenn sich das Dokument
+        geändert hat, unterschieden an einem Stempel aus den drei
+        Zählern des Editors (<code class="function">stamp_now</code>:
+        <code class="property">settings</code>,
+        <code class="property">keys</code>, <code class="property">changes</code>).
+        Läuft der Timer ab, wird <code class="function">look</code> hinter das
+        gestellt, was die Ansicht gerade tut: Die Funktion wird an
+        <code class="property">busy</code> der Ansicht gehängt, ohne
+        <code class="methodname">View.run</code>, sodass niemand davon
+        erfährt und sie sich nicht selbst wieder starten kann. Sie
+        fragt nichts, solange weder das Bedienfeld zu sehen noch eine
+        Karte offen ist.</p>
+<p class="para">Ein Befehl ist der andere Fall und geht durch
+        <code class="methodname">View.run</code>: das Bestätigen einer Karte,
+        ein Befehl einer Zeile, <code class="function">go</code>. Liefe das
+        Lesen durch <code class="methodname">View.run</code>, würde es als
+        Befehl mitgeteilt, und es würde ohne Ende wieder gelesen; hinge
+        ein Befehl hinter <code class="property">busy</code>, änderte er das
+        Dokument und teilte es niemandem mit.
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> hat eine eigene
+        Ansicht, die einen Befehl nach dem anderen ausführt und jeden
+        mitteilt, und der Test prüft am Ende, dass in keinem Zug etwas
+        schiefging.</p>
+</section>
+<section id="dev-index-rows" class="section">
+<h3 class="title"><span class="label">16.6.13. </span>Was das Bedienfeld über ein Lesen hinweg behält, wird an Texten festgehalten, nie an einer Nummer oder einem Element der Seite</h3>
+<p class="para">Die Liste wird neu erzeugt, wann immer sich das
+        Stichwortverzeichnis geändert hat, auch unter einer offenen
+        Karte. Drei Dinge verlassen sich darauf, dass das harmlos ist.
+        Eine Listenzeile wird aus ihrer Zeile erzeugt, wenn die Liste
+        erzeugt wird, und enthält nur die Nummer der Zeile
+        (<code class="tag">data<span class="nb">-l</span>ine</code>); die Markierung der
+        Zeile, an der die Schreibmarke steht, und die Markierung der
+        Pfeiltasten werden nach jedem Erzeugen anhand dieser Nummer
+        angebracht. Wohin eine Zeile zuletzt geführt hat, damit ein
+        weiterer Klick zur nächsten ihrer Stellen geht, wird in
+        <code class="literal">stops_at</code> an dem festgehalten, worunter die
+        Zeile eingeordnet ist (<code class="function">key_of</code>), nicht an
+        ihrer Nummer, die sich ändert, sobald vor ihr ein Eintrag
+        hinzukommt. Und der Anker einer Karte, die über die Schaltfläche
+        einer Listenzeile geöffnet wird, ist der Punkt, an dem die
+        Schaltfläche war. Er wird ermittelt, wenn sich die Karte öffnet: Die
+        Schaltfläche selbst ist mit dem nächsten Lesen
+        verschwunden.</p>
+<p class="para">Der Gang verfährt ebenso: Seine Zeile hält er an den
+        Texten fest, unter denen sie eingeordnet ist, und findet sie in
+        jedem neuen Stichwortverzeichnis wieder; seine Listenzeile hält
+        er am <code class="property">key</code> der Stelle fest.</p>
+</section>
+<section id="dev-index-units" class="section">
+<h3 class="title"><span class="label">16.6.14. </span>Die Stellen des Gangs werden gezählt, wie der Kern schreibt, und taugen nur für den Text, aus dem sie gelesen wurden</h3>
+<p class="para"><span id="dev-index-units-indexterm-1" class="indexterm"></span><code class="function">paragraphs_in</code> ist ein Scanner für den
+        Text, mit dem <code class="methodname">Core.xml</code> antwortet, und
+        macht aus Offsets dieses Textes Stellen des Dokuments. Er
+        zählt also wie der Schreiber (<a class="xref" href="dev-core.html#dev-core-xml">Abschnitt 9.3.8</a>). Eine Einheit im Inhalt eines
+        Behälters ist ein Zeichen seines eigenen Textes oder ein
+        Element darin. Der Kern schreibt die beiden Zeichen eines
+        Zeilenendes der Datei als einen Zeilenvorschub, der deshalb
+        als zwei Einheiten zählt; ein Zeichen jenseits der ersten Ebene
+        besteht in der Zeichenkette aus zwei Codeeinheiten und zählt als
+        eine Einheit; ein Wagenrücklauf oder ein Zeilenvorschub allein
+        wird als Zeichenreferenz geschrieben und zählt als eine Einheit
+        (<code class="function">units_of</code>). Der Scanner kennt die drei
+        Referenzen für Text, die der Kern schreibt, diese beiden
+        Zeichenreferenzen und Tags, deren Attribute zwischen doppelten
+        Anführungszeichen stehen; ein anders geschriebenes Tag lehnt
+        er mit einem Fehler ab. Eine Änderung daran, wie
+        <code class="methodname">Core.xml</code> Text schreibt, wird nicht
+        abgelehnt: Die Stellen liegen dann hinter dem ersten
+        Zeilenende um eine Einheit daneben, und nichts meldet
+        das.</p>
+<p class="para">Die Elemente werden an ihrer Nummer wiedergefunden:
+        <code class="methodname">Core.element_node</code> liefert den Knoten zum
+        Index eines Rahmens, und <code class="methodname">Terms.#node</code>
+        prüft ihn am Namen und an den Einheiten des Rahmens. Eine Stelle
+        taugt nur für den Text, aus dem sie gelesen wurde.
+        <code class="methodname">Terms.#paragraphs</code> bewahrt den Text
+        mit den Absätzen auf und liest nur neu, wenn der Kern einen
+        anderen schreibt; in diesem Fall lehnt
+        <code class="methodname">Terms<wbr>.unindexed_take</code> eine Stelle
+        ab.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> wählt eine
+        Stelle in einem Absatz aus, der in seiner Datei in Zeilen
+        umbrochen ist, und prüft den ausgewählten Text;
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> legt an einer Stelle
+        ein Stichwort an und prüft, dass eine zuvor gelesene Stelle dann
+        abgelehnt wird und dass die anderen, wenn sie neu gelesen
+        werden, so sind, wie sie waren.</p>
+</section>
+<section id="dev-index-walk-list" class="section">
+<h3 class="title"><span class="label">16.6.15. </span>Die Liste der Stellen gehört während des Gangs dem Bedienfeld und folgt dem Dokument</h3>
+<p class="para"><span id="dev-index-walk-list-indexterm-1" class="indexterm"></span>Solange ein Gang offen ist, ruft <code class="function">look</code>
+        <code class="function">walk_look</code> auf, wann immer der Stempel von
+        dem des Gangs abweicht oder die Seiten des Editors
+        veraltet sind, und die Liste wird neu gelesen. Eine Stelle,
+        die ihr Stichwort auf anderem Weg bekommen hat, ist
+        verschwunden, eine, deren Stichwort zurückgenommen wurde, ist
+        wieder da. Vier Dinge sorgen dafür, dass man das nicht
+        spürt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Der Gang bleibt bei der Stelle, bei der er war, wenn es
+            sie noch gibt; erkannt wird sie an ihrem Schlüssel. Sonst
+            steht er bei der ersten von denen, die ihr folgten.</p>
+</li>
+<li class="listitem"><p class="para">Wie viele Stellen aufgenommen wurden, wird aus dem Dokument
+            gezählt: was <code class="methodname">Terms<wbr>.unindexed</code>
+            jetzt als aufgenommen nennt, abzüglich dessen, was es
+            nannte, als der Gang begann
+            (<code class="literal">got.indexed - walk.began</code>). Ein eigener
+            Zähler würde keine abziehen, wenn der Autor ein Stichwort
+            zurücknimmt.</p>
+</li>
+<li class="listitem"><p class="para">Die Listenzeilen werden neu erzeugt, und die
+            Listenzeile, die die Tasten hatte, ist mit ihnen
+            verschwunden: Waren die Tasten in der Liste, gehen sie an
+            die Listenzeile über, die jetzt markiert ist. Ohne das wirken
+            die Pfeiltasten nach der ersten aufgenommenen Stelle nicht
+            mehr.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">walk_to</code> wählt die Wörter mit
+            <code class="methodname">Editor<wbr>.select_<wbr>between</code> aus, das
+            mit falsch antwortet, wenn es die Stelle nicht mehr gibt;
+            der Gang liest dann neu und geht noch einmal hin.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>index.mjs</code> geht durch eine
+        Liste, nimmt eine Stelle mit der Taste auf und eine mit der
+        Schaltfläche ihrer Listenzeile, nimmt eine zurück und prüft
+        jedes Mal danach den Zählwert, die markierte Listenzeile und das
+        Element, das die Tasten hat.</p>
+</section>
+<section id="dev-index-field" class="section">
+<h3 class="title"><span class="label">16.6.16. </span>Ein Feld der Karte legt nur das Element an, das gewählt wurde</h3>
+<p class="para"><span id="dev-index-field-indexterm-1" class="indexterm"></span>Neben einem Teil zeigt die Karte das Element, mit dem sein
+        Name ausgezeichnet ist. Diese Wahl kann dreierlei zeigen: was der
+        Teil hat, was ein Eintrag mit demselben Wortlaut hat oder was der
+        Autor von Hand eingestellt hat. <code class="function">touched</code>
+        sagt, ob sie von Hand eingestellt oder aus dem Text mitgenommen
+        wurde, was ebenfalls als gewählt zählt; <code class="function">form</code>
+        ist der Teil, dessen Schreibweise die Wahl zeigt. Wird die
+        Karte bestätigt, entscheidet sich in dieser Reihenfolge, was ein
+        Teil als seine Stücke bekommt: das von Hand gewählte Element;
+        sonst, wenn der Text unverändert ist, nichts, sodass
+        <code class="classname">Terms</code> den Teil behält, wie er
+        geschrieben ist; sonst die Stücke des Eintrags, der den neuen
+        Text auf dieser Ebene hat; sonst die Stücke der Form oder der
+        Wortlaut in der Schreibweise der Form
+        (<code class="function">runs_like</code>).</p>
+<p class="para">Die Falle ist ein Feld, das ein Element zeigt und es
+        anlegt, obwohl niemand es gewählt hat: Ein Teil, der in
+        mehreren Stücken geschrieben ist, zeigt <span class="guilabel">as
+        written</span> (wie geschrieben) und muss so bleiben, und
+        ein Eintrag, der Buchstabe für Buchstabe ausgetippt wird, muss
+        so geschrieben werden, wie dieser Eintrag geschrieben ist,
+        nicht wie die Wahl zuvor stand. Ein neues Feld oder eine neue
+        Verwendung von <code class="function">field</code> fragt
+        <code class="function">touched</code> ab, bevor
+        <code class="function">mark</code> genommen wird, wie es der Befehl für
+        einen anderen Wortlaut tut. <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>
+        geht einen aus dem Text mitgenommenen Namen durch, einen
+        Eintrag, der aus den angebotenen übernommen wird, ein
+        weggenommenes Element und ein überschriebenes Stichwort, das
+        sein Element behält.</p>
+</section>
+<section id="dev-index-names" class="section">
+<h3 class="title"><span class="label">16.6.17. </span>Ein Element zeichnet einen Namen nur aus, wenn es in einer festen Liste steht und der Dokumenttyp es in einem Haupteintrag zulässt</h3>
+<p class="para"><span id="dev-index-names-indexterm-1" class="indexterm"></span><code class="constant">NAMES</code> aus
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code> führt die Elemente auf,
+        mit denen ein Name in einem Text und in dessen
+        Stichwortverzeichnis ausgezeichnet wird.
+        <code class="methodname">Terms.able</code> liefert als
+        <code class="property">names</code> diejenigen aus der Liste, die in der
+        Deklaration von <code class="tag">primary</code> stehen. Beide Bedingungen
+        sind nötig: Die Liste allein würde ein Element anbieten, das
+        der Dokumenttyp in einem Teil ablehnt, und die Deklaration
+        allein würde <code class="tag">emphasis</code> anbieten. Im Dokumenttyp der
+        Testvorlage lässt ein <code class="tag">primary</code> <code class="tag">option</code> und
+        <code class="tag">literal</code> zu, also ist <code class="tag">code</code> dort kein Name
+        und in DocBook einer.</p>
+<p class="para">Steht die Schreibmarke in einem solchen Element, antwortet
+        <code class="methodname">Terms.here</code> mit dem ganzen Namen als
+        Text, seinem Element als <code class="property">mark</code> und als
+        Stelle mit der Einheit vor diesem Element in dessen
+        Elternelement: Ein Stichwort steht nicht innerhalb des Namens.
+        Ist ein Stück des Namens ausgewählt, antwortet die Methode mit
+        diesem Stück und einer Stelle im Element, und
+        <code class="methodname">Terms.#place</code> geht dann hinauf. Der
+        Gang tut dasselbe für einen Namen, den er findet
+        (<code class="property">at</code> einer Stelle). Das Skript hat
+        dieselbe Liste, und ein Name, der der einen hinzugefügt wird,
+        wird der anderen hinzugefügt (<a class="xref" href="dev-index.html#dev-index-where-rule">Abschnitt 16.6.3</a>).</p>
+</section>
+<section id="dev-index-standin" class="section">
+<h3 class="title"><span class="label">16.6.18. </span>Der Test des Bedienfelds hat eine eigene Seite, mit nur dem, was das Bedienfeld verwendet</h3>
+<p class="para"><span id="dev-index-standin-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>web/<wbr>index.mjs</code> lässt das Bedienfeld
+        unter node mit Elementen laufen, die nicht die eines Browsers
+        sind: eine Klasse mit Attributen, Kindern, Listenern und einem
+        Text, Ereignisse, die den Baum hinab und hinauf gehen, wie
+        eine Seite sie meldet, Fokus und Verlust des Fokus und ein
+        globales <code class="literal">Option</code>. Das ist nicht der
+        Stellvertreter der anderen Tests (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Eine Methode des DOM, die das
+        Bedienfeld neu verwendet, wird dieser Klasse hinzugefügt,
+        sonst schlägt der Test an einer Stelle fehl, die mit der
+        Änderung nichts zu tun hat. Und was nur ein Browser entscheidet
+        (wohin eine Karte gelegt wird, welches Element scrollt), wird
+        dort gar nicht gesichert.</p>
+</section>
+</section>
+<section id="dev-index-tests" class="section">
+<h2 class="title"><span class="label">16.7. </span>Die Tests</h2>
+<p class="para"><span id="dev-index-tests-indexterm-1" class="indexterm"></span><span id="dev-index-tests-indexterm-2" class="indexterm"></span>Drei Tests von <code class="filename">tests/<wbr>web.sh</code> sichern
+      diesen Baustein (zur Suite <a class="xref" href="dev-testing.html">Kapitel 3</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code></dt>
+<dd class="listitem"><p class="para">Ein Schlüssel für sich; das Stichwortverzeichnis,
+            geprüft an den Seiten, die die Stylesheets setzen, und am
+            Skript; die
+            neun Kennzahlen, und dass das Skript dasselbe sagt; was zu
+            etwas Getipptem passt; die Formen eines Wortes; die
+            Stellen eines Eintrags, und dass das Skript dasselbe sagt.
+            Die Teile mit dem Skript werden ohne ein python3
+            namentlich übersprungen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code></dt>
+<dd class="listitem"><p class="para">Jeder Befehl von <code class="classname">Terms</code>, viermal
+            ausgeführt: mit dem Dokumenttyp der Testvorlage, der ein
+            Stichwort durch <code class="tag">id</code> benennt,
+            und mit <code class="filename">docbook/<wbr>dazy.dtd</code>, jeweils mit
+            einer Satzmaschine, die neu setzt, und einer, die
+            aufbewahrt. Nach jedem Befehl ist das Dokument gültig,
+            wird geschrieben wie seine Datei, wird von einem zweiten
+            Kern als dasselbe Dokument gelesen, und die Seiten der
+            Datei sind die gezeigten Seiten; und jeder Befehl wird mit
+            einem Schritt zurückgenommen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>index.mjs</code></dt>
+<dd class="listitem"><p class="para">Das Bedienfeld und die Karte auf der
+            Stellvertreter-Seite: die Liste, das Feld, eine Zeile, zu
+            der gegangen wird, jeder Befehl einer Zeile, ein
+            Stichwort, in der Karte angelegt und geändert, der
+            Gang.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein einzelner dieser Tests wird mit Bausteinen
+      ausgeführt, die einmal gebaut wurden (<a class="xref" href="dev-building.html">Kapitel 2</a>): mit dem Verzeichnis, das
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> geschrieben hat, und dem der
+      Satzmaschine.</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/filing.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> docbook tools/index.py python3
+node --no-warnings tests/web/terms.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json kept docbook/dazy.dtd
+node --no-warnings tests/web/index.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+<p class="para">Die letzten beiden Argumente der zweiten Zeile sind die
+      beiden Wahlmöglichkeiten; ohne sie werden der Dokumenttyp der
+      Testvorlage und eine Satzmaschine, die neu setzt, genommen.
+      Jeder Test endet mit einer Zeile:</p>
+<pre class="screen">
+dazy-filing: PASS (58 checks: ...)
+dazy-terms: PASS (434 checks, 72 rounds, DocBook as it is declared, an engine that keeps: ...)
+dazy-index: PASS (95 checks: ...)</pre>
+<p class="para">Das Skript wird am Buch selbst erprobt, dessen Kapitel ein
+      Text mit einigen tausend Stichwörtern sind:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tools/index.py --wrong book/chapters
+python3 tools/index.py --where <span class="s">'index terms'</span> book/chapters</code></pre>
+<p class="para">Was die Tests nicht sichern, ist das, was nur ein Browser
+      zeigt: wohin eine Karte gelegt wird und dass sie im Fenster
+      bleibt, dass die Liste zur markierten Listenzeile gescrollt ist,
+      dass die Seite an der Schreibmarke in Sicht gebracht wird, die
+      Tasten
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">X</kbd>
+      und <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">I</kbd>
+      und die vier Punkte aus <a class="xref" href="dev-index.html#dev-index-switch">Abschnitt 16.6.10</a>. Das
+      wird in der Anwendung angesehen, die in einem Browser ohne
+      Fenster gesteuert wird.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 15. Hinweise, und das aus einem Dokumenttyp erzeugte Stylesheet</span></a><a rel="next" class="next" href="dev-sheet.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 17. Das Stylesheet neben seinen Seiten</span></a></nav>
+</footer>
+</body>
+</html>

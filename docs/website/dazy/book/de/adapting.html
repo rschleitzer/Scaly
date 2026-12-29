@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 16. Ein eigenes Stylesheet – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="prev" href="parameters.html" title="Kapitel 15. Die Parameter der Stylesheets">
+<link rel="next" href="html.html" title="Kapitel 17. Dasselbe Buch in HTML">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../adapting.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-docbook.html">Teil II. DocBook setzen</a></li><li><span aria-current="page">Kapitel 16. Ein eigenes Stylesheet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="parameters.html" title="Kapitel 15. Die Parameter der Stylesheets"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="html.html" title="Kapitel 17. Dasselbe Buch in HTML"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../adapting.html">English</a></nav>
+</header>
+<main id="text">
+<section id="adapting" class="chapter">
+<h1 class="title"><span class="label">Kapitel 16. </span>Ein eigenes Stylesheet</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="adapting.html#adapting-own"><span class="label">16.1. </span>Drei Dinge, die ein Stylesheet neu bestimmt</a></li>
+<li class="section"><a href="adapting.html#adapting-language"><span class="label">16.2. </span>Gerade genug von der Sprache</a></li>
+<li class="section"><a href="adapting.html#adapting-keep"><span class="label">16.3. </span>Was eine eigene Regel bewahren muss</a><ol>
+<li class="section"><a href="adapting.html#adapting-keep-match"><span class="label">16.3.1. </span>Zur Regel unter der eigenen weitergehen</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-mode"><span class="label">16.3.2. </span>Eigene Zeilen in einem Modus schreiben</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-place"><span class="label">16.3.3. </span>Jedes Element seinen Text selbst erzeugen lassen</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-pages"><span class="label">16.4. </span>Neben den Seiten schreiben</a><ol>
+<li class="section"><a href="adapting.html#adapting-pages-panel"><span class="label">16.4.1. </span>Das Bedienfeld</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-follow"><span class="label">16.4.2. </span>Die Seiten folgen</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-rules"><span class="label">16.4.3. </span>Von der Seite zur Regel und zurück</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-save"><span class="label">16.4.4. </span>Speichern</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-refuses"><span class="label">16.5. </span>Wenn ein Stylesheet ein Dokument nicht setzt</a></li>
+<li class="section"><a href="adapting.html#adapting-book"><span class="label">16.6. </span>Ein kleines Beispiel: das Stylesheet dieses Buchs</a></li>
+<li class="section"><a href="adapting.html#adapting-others"><span class="label">16.7. </span>Zwei größere Beispiele</a></li>
+<li class="section"><a href="adapting.html#adapting-not"><span class="label">16.8. </span>Was es nicht gibt</a></li>
+</ol>
+</nav>
+<p class="para"><span id="adapting-indexterm-1" class="indexterm"></span>Reicht ein Parameter nicht aus, werden die Stylesheets angepasst: Ein
+    kleines eigenes Stylesheet wird über die dazy-Stylesheets für DocBook
+    gelegt und bestimmt neu, was es anders haben will. Dreierlei kann es
+    neu bestimmen: einen Parameter, eine Prozedur der Stylesheets und die
+    Regel eines Elements. Dieses Kapitel zeigt jedes davon am
+    Hafenführer des vorigen Kapitels, mit so viel von der Sprache der
+    Stylesheets, wie die Beispiele brauchen. Es sagt, was eine eigene
+    Regel bewahren muss, damit sich ihre Seiten weiter bearbeiten lassen,
+    und zeigt dann, wo ein solches Stylesheet am besten geschrieben wird:
+    in der Anwendung, neben den Seiten, die es erzeugt. All das
+    betrifft die gedruckten Seiten. Ein Stylesheet über dem HTML-Teil
+    der Ausstattung wird genauso geschrieben und hat einen eigenen
+    Abschnitt (<a class="xref" href="html.html#html-own">Abschnitt 17.7</a>).</p>
+<p class="para">Die hier abgedruckten Ausgaben sind das, was die Beispiele unter
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>15-<wbr>adapting</code> bei ihrem letzten Lauf
+    ausgegeben haben; eine Zeile, die länger ist, als die Seite breit
+    ist, wird in der nächsten fortgesetzt, weiter eingerückt.</p>
+<section id="adapting-own" class="section">
+<h2 class="title"><span class="label">16.1. </span>Drei Dinge, die ein Stylesheet neu bestimmt</h2>
+<p class="para"><span id="adapting-own-indexterm-1" class="indexterm"></span><span id="adapting-own-indexterm-2" class="indexterm"></span>Dies ist <code class="filename">own.dsl</code>. Es liegt neben
+      <code class="filename">guide.xml</code> und ist das Stylesheet des
+      Verzeichnisses (<a class="xref" href="parameters.html#parameters-where">Abschnitt 15.2</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY dazy.dsl SYSTEM <span class="s">"docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use=<span class="s">"dazy"</span>&#62;
+&#60;style-specification-body&#62;
+
+<span class="c">;; ---- parameters</span>
+
+(<span class="k">define</span> %paper-type% <span class="s">"A5"</span>)
+(<span class="k">define</span> %bf-size% <span class="n">10pt</span>)
+
+<span class="c">;; ---- a procedure of the stylesheets, defined again</span>
+
+<span class="c">;; The word over a note: with a colon behind it.</span>
+(<span class="k">define</span> (admonition-word nd)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> %admon-font-family%
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">font-size:</span> (* %bf-size% %smaller-size-factor%)
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    (literal (element-word nd) <span class="s">":"</span>)))
+
+<span class="c">;; ---- rules</span>
+
+<span class="c">;; A command in the typewriter face, bold.</span>
+(<span class="k">element</span> command (mono-bold))
+
+<span class="c">;; A sidebar that is an entry of the harbour's log (role="log"): stood</span>
+<span class="c">;; in, under a line that says so. Any other sidebar is set by the rule</span>
+<span class="c">;; under this one.</span>
+(<span class="k">element</span> sidebar
+  (<span class="k">if</span> (equal? (attr <span class="s">"role"</span>) <span class="s">"log"</span>)
+      (<span class="k">make</span> display-group
+        <span class="a">space-before:</span> %block-sep%
+        <span class="a">space-after:</span> %block-sep%
+        <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">2em</span>)
+        (<span class="k">with-mode</span> log-line (process-node-list (current-node)))
+        (process-children))
+      (next-match)))
+
+<span class="c">;; The line is one the stylesheet writes: made in a mode, so that the</span>
+<span class="c">;; sidebar, which holds paragraphs, is not a paragraph itself.</span>
+(<span class="k">mode</span> log-line
+  (<span class="k">default</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> %title-font-family%
+      <span class="a">font-size:</span> (* %bf-size% <span class="n">0.8</span>)
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal <span class="s">"FROM THE LOG"</span>))))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id=<span class="s">"dazy"</span> document=<span class="s">"dazy.dsl"</span>&#62;
+&#60;/style-sheet&#62;</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Parameter</dt>
+<dd class="listitem"><p class="para">Das Papier und die Größe des Textes, neu definiert wie im
+            vorigen Kapitel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Prozedur der Stylesheets</dt>
+<dd class="listitem"><p class="para">Die dazy-Stylesheets sind als viele kleine Prozeduren
+            geschrieben, von denen jede eine Sache erzeugt, und in ihren
+            Dateien steht bei jeder, was sie erzeugt. <code class="code">admonition<span class="nb">-w</span>ord</code>
+            erzeugt die Zeile über einer Anmerkung, die keinen Titel hat:
+            das Wort <span class="quote">„Note“</span> (Anmerkung). Definiert ein
+            Stylesheet eine Prozedur dieses Namens, so rufen die Regeln,
+            die schon da sind, sie anstelle der ursprünglichen auf. Hier
+            bekommt die Zeile einen Doppelpunkt. Die Definition folgt der
+            in <code class="filename">docbook/<wbr>dsssl/<wbr>blocks.dsl</code>, gekürzt und
+            um den Doppelpunkt ergänzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Regeln</dt>
+<dd class="listitem"><p class="para"><code class="code">(element command (mono<span class="nb">-b</span>old))</code> ist eine ganze
+            Regel: das Element, und was aus ihm erzeugt wird. Das Erzeugen
+            übernimmt wieder eine Prozedur der Stylesheets. Für Text in
+            der Zeile haben sie <code class="code">plain</code>, <code class="code">italic</code>,
+            <code class="code">bold</code>, <code class="code">mono</code>,
+            <code class="code">mono<span class="nb">-i</span>talic</code>, <code class="code">mono<span class="nb">-b</span>old</code> und
+            <code class="code">gui</code>, und eine Regel, die eine davon verwendet,
+            hat alles, was eine Regel für ein solches Element braucht –
+            auch den Link um das Element, wenn es auf etwas verweist.</p>
+<p class="para"><span id="adapting-own-indexterm-3" class="indexterm"></span><span id="adapting-own-indexterm-4" class="indexterm"></span>Die Regel für <code class="code">sidebar</code> ist ausgeschrieben. Sie
+            sieht sich ein Attribut an: Ein Kastentext mit
+            <code class="code">role="log"</code> wird unter einer eigenen Zeile
+            eingerückt, und bei jedem anderen gibt
+            <code class="code">(next<span class="nb">-m</span>atch)</code> das Element an die Regel weiter,
+            die unter dieser liegt: die der Stylesheets selbst. Eine
+            Regel, die nur für einige der Elemente eines Namens gedacht
+            ist, sollte immer so enden.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Mit diesem Stylesheet gesetzt, liest sich der Abschnitt des
+      Hafenführers wie folgt; jede Zeile mit ihren Schriftschnitten und
+      Größen, ihrem Abstand von der linken Kante und der Angabe, ob ihr Text der des
+      Dokuments ist oder vom Stylesheet geschrieben wurde:</p>
+<pre class="screen">
+set by own.dsl: status 0, 3 pages
+the paper: 148 x 210 mm
+"A table is read with tides:" -- Times-Roman 10 pt, Courier-Bold 9 pt, 25 mm
+    from the left edge, the document's
+"Note:" -- Helvetica-Bold 9 pt, 30.6 mm from the left edge, the stylesheet's
+"The west port falls dry at low water." -- Times-Roman 10 pt, 30.6 mm from the
+    left edge, the document's
+"FROM THE LOG" -- Helvetica 8 pt, 32.1 mm from the left edge, the stylesheet's
+"12 March: high water at 06:12, low water at 12:31." -- Times-Roman 10 pt,
+    32.1 mm from the left edge, the document's
+"The east port is closed in winter." -- Times-Roman 9 pt, 27.8 mm from the
+    left edge, the document's</pre>
+<p class="para">Der Befehl steht jetzt in Schreibmaschinenschrift, die
+      Anmerkung hat ihren Doppelpunkt, der Eintrag des Logbuchs steht
+      eingerückt unter seiner Zeile, und der zweite Kastentext ist, wie
+      er war: kleiner und weniger weit eingerückt.</p>
+</section>
+<section id="adapting-language" class="section">
+<h2 class="title"><span class="label">16.2. </span>Gerade genug von der Sprache</h2>
+<p class="para"><span id="adapting-language-indexterm-1" class="indexterm"></span>Die Stylesheets sind in DSSSL geschrieben, dessen Ausdrücke die
+      der Programmiersprache Scheme sind: Alles ist ein Klammerpaar, in
+      dem zuerst steht, was getan wird, und dahinter, womit es getan
+      wird. Das Buch, das zur Satzmaschine gehört, das dazzle-Buch, lehrt
+      die Sprache von Anfang an. Um eine Regel zu lesen und zu ändern,
+      genügt Folgendes:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Geschrieben</th>
+<th class="entry" scope="col">Bedeutet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">(define %name% 12pt)</code></td>
+<td class="entry">ein Name für einen Wert; die Prozentzeichen sind bei
+              Parametern eine Gewohnheit und nichts weiter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(define (name nd) …)</code></td>
+<td class="entry">eine Prozedur, hier mit einem Argument</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(element name …)</code></td>
+<td class="entry">die Regel für die Elemente dieses Namens</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(element (note para) …)</code></td>
+<td class="entry">die Regel für ein <code class="code">para</code> unmittelbar in
+              einem <code class="code">note</code>; sie geht einer Regel für jedes
+              beliebige <code class="code">para</code> vor</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(make paragraph … )</code></td>
+<td class="entry">ein Absatz auf der Seite; <code class="code">sequence</code> ist
+              ein Stück einer Zeile, <code class="code">display-<wbr>group</code> eine
+              Gruppe von Absätzen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">font<span class="nb">-s</span>ize: 9pt</code></td>
+<td class="entry">in einem <code class="code">make</code>: wie das Erzeugte aussieht.
+              Der Name endet mit einem Doppelpunkt, der Wert folgt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(process-<wbr>children)</code></td>
+<td class="entry">an dieser Stelle das, was das Element enthält, jeder
+              Teil davon nach seiner eigenen Regel</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(literal "Note")</code></td>
+<td class="entry">ein Text, den das Stylesheet schreibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(attr "role")</code></td>
+<td class="entry">der Wert eines Attributs des Elements, oder
+              <code class="code">#f</code>, wenn es keines hat (eine Prozedur der
+              dazy-Stylesheets)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(if a b c)</code></td>
+<td class="entry"><code class="code">b</code>, wenn <code class="code">a</code> gilt, sonst
+              <code class="code">c</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(next<span class="nb">-m</span>atch)</code></td>
+<td class="entry">was die nächste Regel für dieses Element erzeugt: die,
+              über der diese Regel steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(mode name …)</code>,
+              <code class="code">(with<span class="nb">-m</span>ode name …)</code></td>
+<td class="entry">Regeln, die nur gelten, wenn sie angefordert werden,
+              und die Anforderung</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="adapting-language-indexterm-2" class="indexterm"></span>Die Datei selbst wird als SGML gelesen, und das hat drei Folgen
+      für das, was Sie zwischen die Klammern tippen. Hier sind sie am
+      kleinen Buch aus <a class="xref" href="pages.html">Kapitel 14</a> ausprobiert:</p>
+<pre class="screen">
+a string that holds "&#60;/b&#62;": not set -- over.dsl:8:31:E: end tag for element
+    "B" which is not open
+a string that holds "&#38;b;": not set -- over.dsl:8:29:W: cannot generate system
+    identifier for general entity "b"
+the less-than sign and the ampersand by their numbers: "&#60;/b&#62; &#38;b; Its
+    paragraph."</pre>
+<p class="para">Ein Kleiner-als-Zeichen vor einem Buchstaben, einem
+      Schrägstrich, einem Ausrufezeichen oder einem Fragezeichen ist der
+      Anfang von Markup, auch in einer Zeichenkette, und ebenso ein
+      Et-Zeichen vor einem Buchstaben. Schreiben Sie die beiden mit ihren
+      Nummern, <code class="code">\U<span class="nb">-0</span>03C;</code> und <code class="code">\U<span class="nb">-0</span>026;</code>, wie es
+      die letzte Zeile tut. Jedes andere Zeichen lässt sich auf dieselbe
+      Weise mit seiner Nummer schreiben, und so kommen die
+      dazy-Stylesheets in ihren eigenen Dateien mit ASCII aus.</p>
+</section>
+<section id="adapting-keep" class="section">
+<h2 class="title"><span class="label">16.3. </span>Was eine eigene Regel bewahren muss</h2>
+<p class="para"><span id="ix.keep" class="indexterm"></span>Die dazy-Stylesheets sind für eine Seite geschrieben, die
+      bearbeitet wird. Bei den Elementen, die ein Stylesheet über ihnen
+      selbst setzt, kann die Bearbeitbarkeit verloren gehen. <a class="xref" href="stylesheet.html">Kapitel 21</a> sagt vollständig, was der Editor von einer
+      Seite abliest; für eine Regel, die über diese Stylesheets gelegt
+      wird, läuft es auf drei Gewohnheiten hinaus.</p>
+<section id="adapting-keep-match" class="section">
+<h3 class="title"><span class="label">16.3.1. </span>Zur Regel unter der eigenen weitergehen</h3>
+<p class="para"><span id="adapting-keep-match-indexterm-1" class="indexterm"></span>Die Regeln der Stylesheets tun mehr, als man zunächst sieht.
+        Die Nummer eines Listenpunkts wird von der Regel seines ersten
+        Absatzes erzeugt, damit der Absatz seine Stelle hinter der Nummer
+        schon hat, während er noch leer ist. Eine eigene Regel für jedes
+        <code class="code">para</code>, die nur einen Absatz erzeugt, nimmt die
+        Nummern weg:</p>
+<pre class="screen">
+the stylesheets as they are: "1. First of two.", "2. Second of two."
+a rule of one's own for every paragraph: "First of two.", "Second of two."
+the same for one role, any other paragraph left to the rule under it: "1.
+    First of two.", "2. Second of two."</pre>
+<p class="para">In der dritten Zeile ist die Regel so geschrieben wie oben die
+        des Kastentexts: Sie setzt die Absätze, für die sie gedacht ist, und
+        endet mit <code class="code">(next<span class="nb">-m</span>atch)</code>.</p>
+</section>
+<section id="adapting-keep-mode" class="section">
+<h3 class="title"><span class="label">16.3.2. </span>Eigene Zeilen in einem Modus schreiben</h3>
+<p class="para"><span id="adapting-keep-mode-indexterm-1" class="indexterm"></span>Für den Editor ist ein Element ein Absatz, wenn eine Regel
+        einen Absatz dafür erzeugt hat (<a class="xref" href="stylesheet.html#stylesheet-paragraphs">Abschnitt 21.7</a>). Der Kastentext enthält
+        Absätze und darf nicht selbst einer werden. Deshalb wird die
+        Zeile <span class="quote">„FROM THE LOG“</span> (aus dem Logbuch) nicht mit
+        <code class="code">(make paragraph …)</code> in der Regel des Kastentexts
+        erzeugt. Die Regel verarbeitet den Kastentext noch einmal in
+        einem Modus, <code class="code">log<span class="nb">-l</span>ine</code>, und die eine Regel dieses
+        Modus erzeugt die Zeile. Die Seiten zeigen den Unterschied. Dies
+        sind die Elemente im letzten Abschnitt des Hafenführers, die die
+        Seiten als Absätze nennen, zuerst mit
+        <code class="filename">own.dsl</code>, wie es ist, und dann, wenn die
+        Zeile in der eigenen Regel des Kastentexts erzeugt wird:</p>
+<pre class="screen">
+the paragraphs of the section, as the pages name them: title para
+    programlisting para para para para
+with the line made in the rule of the sidebar itself: title para
+    programlisting para sidebar para para para</pre>
+<p class="para">Die Stylesheets tun das für jede Zeile, die sie selbst
+        schreiben, mit einem Modus für jede Art von Zeile, und
+        <code class="filename">scaly.dsl</code> und
+        <code class="filename">standard.dsl</code> neben ihnen tun es für die
+        ihren.</p>
+</section>
+<section id="adapting-keep-place" class="section">
+<h3 class="title"><span class="label">16.3.3. </span>Jedes Element seinen Text selbst erzeugen lassen</h3>
+<p class="para">Die Regel für den Kastentext erzeugt eine Gruppe und
+        überlässt die Absätze darin ihrer eigenen Regel:
+        <code class="code">(process-<wbr>children)</code>. Deshalb wird der Eintrag des
+        Logbuchs bearbeitet wie jeder Absatz. Ein Klick auf die Zeile,
+        die das Stylesheet geschrieben hat, führt zum nächstgelegenen
+        Text des Dokuments. Die Taste <kbd class="keycap">Eingabe</kbd>, hinter dem
+        Eintrag gedrückt, erzeugt im Kastentext einen zweiten Absatz, der
+        seine Stelle auf der Seite hat, bevor etwas hineingetippt wird:</p>
+<pre class="screen">
+a click on "FROM THE LOG": the caret is in book &#62; chapter &#62; section &#62; note &#62;
+    para
+Enter behind the entry: book &#62; chapter &#62; section &#62; sidebar &#62; para | a place on
+    the page
+typed: &#60;sidebar role="log"&#62;&#60;para&#62;12 March: high water at 06:12, low water at
+    12:31.&#60;/para&#62;&#60;para&#62;13 March: fog.&#60;/para&#62;&#60;/sidebar&#62;
+valid: true</pre>
+<p class="para">Eine Regel, die den Text ihres Elements selbst nimmt und als
+        eine einzige Zeichenkette ausgibt, ergibt dieselbe Seite, und der
+        Text darauf ist dann der des Stylesheets, nicht der des
+        Dokuments:<span id="adapting-keep-place-indexterm-1" class="indexterm"></span></p>
+<pre class="screen">
+a paragraph written out as one string: "Its paragraph." is the stylesheet's; a
+    click on it puts the caret into book &#62; chapter &#62; title</pre>
+</section>
+</section>
+<section id="adapting-pages" class="section">
+<h2 class="title"><span class="label">16.4. </span>Neben den Seiten schreiben</h2>
+<p class="para"><span id="adapting-pages-indexterm-1" class="indexterm"></span>Ein Stylesheet lässt sich in jedem Texteditor schreiben: Die
+      Anwendung bemerkt eine Datei, die sich im Verzeichnis geändert hat,
+      und setzt das Dokument neu (<a class="xref" href="files.html#files-outside">Abschnitt 10.4</a>).
+      Besser schreibt man es in der Anwendung selbst. Die Schaltfläche
+      <span class="guibutton">stylesheet</span> in der ersten Reihe des Fensters
+      zeigt neben den Seiten des geöffneten Dokuments das Stylesheet, das
+      es setzt; die Seiten werden dazu passend verkleinert. Dort wird das
+      Stylesheet mit dem bearbeitet, was ein Editor für Programme bietet,
+      und mit etwas, das kein solcher Editor hat: dem Dokument. Mit dem,
+      was Sie in eine Regel tippen, werden die Seiten einen Augenblick
+      später gesetzt.</p>
+<p class="para"><span id="adapting-pages-indexterm-2" class="indexterm"></span>Die Schaltfläche ist da, wenn die Anwendung mit dem Sprachserver
+      der Satzmaschine für DSSSL gebaut wurde (<a class="xref" href="dev-building.html">Kapitel 2, „dazy bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+<section id="adapting-pages-panel" class="section">
+<h3 class="title"><span class="label">16.4.1. </span>Das Bedienfeld</h3>
+<p class="para"><span id="adapting-pages-panel-indexterm-1" class="indexterm"></span>Über dem Text steht eine Reihe mit einer Liste der Dateien,
+        einem Pfeil zurück, einer Gliederung, <span class="guibutton">save</span>
+        (speichern) und <span class="guibutton">on the pages</span> (auf den
+        Seiten); unter der Reihe eine Zeile, in der das Bedienfeld sagt,
+        was es getan hat; unter dem Text, wenn es etwas aufzulisten gibt,
+        die Probleme des Stylesheets und die Regeln für ein
+        Element.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Dateien</dt>
+<dd class="listitem"><p class="para">Die Liste enthält jede Datei, aus der das Stylesheet
+              besteht: zuerst die Hauptdatei, dann die Dateien, die sie
+              einbindet, und die Stylesheets, die sie verwendet. Bei
+              <code class="filename">own.dsl</code> sind das die Datei selbst und
+              die Dateien der dazy-Stylesheets; eine ihrer Regeln ist
+              also mit einer einzigen Wahl in der Liste erreicht. Eine
+              Datei mit Änderungen, die nicht gespeichert sind, hat einen
+              Punkt vor ihrem Namen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Text</dt>
+<dd class="listitem"><p class="para">Jede Art von Dingen hat ihre Farbe: Kommentare,
+              Zeichenketten und Zahlen, die Formen der Sprache, die
+              Klassen dessen, was erzeugt wird, die Namen von Merkmalen,
+              die Namen von Elementen, was das Stylesheet definiert und
+              was die Satzmaschine mitbringt. Wo ein Name definiert wird,
+              ist er kräftiger. Tippen, Auswählen, die Zwischenablage
+              und die Tasten Ihres Systems funktionieren wie in jedem
+              Textfeld. <kbd class="keycap">Eingabe</kbd> beginnt eine Zeile dort,
+              wo sie in dieser Sprache beginnen soll, und
+              <kbd class="keycap">Tab</kbd> rückt die ausgewählten Zeilen auf ihre
+              Tiefe ein. Das Stylesheet hat sein eigenes Rückgängig und
+              Wiederherstellen, für jede Datei für sich und getrennt von
+              dem des Dokuments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was hier stehen kann</dt>
+<dd class="listitem"><p class="para">Während ein Name getippt wird, und mit
+              <kbd class="keycap">Strg</kbd>+<kbd class="keycap">Leertaste</kbd>, bietet
+              eine Liste an, was an der Schreibmarke stehen kann: hinter
+              <code class="code">(element </code> die Elemente des Dokumenttyps des
+              geöffneten Dokuments, hinter <code class="code">(make </code> die
+              Klassen, hinter einer Klasse ihre Merkmale, überall die
+              Namen, die das Stylesheet und die Satzmaschine definieren.
+              Die Pfeiltasten wählen, <kbd class="keycap">Eingabe</kbd> oder
+              <kbd class="keycap">Tab</kbd> übernimmt. Eine Zeile über dem Text
+              zeigt den Aufruf, in dem die Schreibmarke steht, und darin
+              fett das Argument, das gerade geschrieben wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Woher ein Name kommt</dt>
+<dd class="listitem"><p class="para"><kbd class="keycap">F12</kbd> oder ein Klick mit der
+              Befehlstaste führt dorthin, wo der Name an der Schreibmarke
+              definiert ist, in welcher Datei auch immer, und
+              <kbd class="keycap">Alt</kbd>+<kbd class="keycap">←</kbd> oder die
+              Pfeilschaltfläche führt zurück.
+              <kbd class="keycap">Umschalt</kbd>+<kbd class="keycap">F12</kbd> listet jede
+              Stelle auf, an der der Name steht. Ruht der Zeiger auf
+              einem Namen, sagt er, was der Name ist.
+              <kbd class="keycap">F2</kbd> ersetzt den Namen in jeder Datei des
+              Stylesheets durch einen anderen und lehnt das mit Angabe des
+              Grundes ab, wenn sich dadurch ändern würde, was ein Name
+              bedeutet.
+              Die Gliederung listet auf, was die Datei definiert, und
+              ihre Regeln, die Regeln eines Modus unter ihrem
+              Modus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Suchen</dt>
+<dd class="listitem"><p class="para"><span id="adapting-pages-panel-indexterm-2" class="indexterm"></span>Gehören die Tasten dem Stylesheet, öffnet die Befehlstaste
+              mit <kbd class="keycap">F</kbd> die eigene Leiste des Bedienfelds.
+              Damit wird ein Text in der gezeigten Datei gesucht: Jede
+              Fundstelle wird markiert und gezählt,
+              <kbd class="keycap">Eingabe</kbd> geht zur nächsten, mit
+              <kbd class="keycap">Umschalt</kbd> zur vorigen. Die Leiste ersetzt
+              auch, eine Fundstelle nach der anderen oder alle in der
+              Datei in einem Schritt, der sich zurücknehmen lässt; sie
+              nimmt ein Muster entgegen, wenn das eingeschaltet ist; und
+              <span class="guibutton">in all files</span> (in allen Dateien)
+              listet die Fundstellen in jeder Datei des Stylesheets auf;
+              aus dieser Liste können Sie zu ihnen gehen und in ihr
+              ersetzen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Korrigieren</dt>
+<dd class="listitem"><p class="para">Hat der Sprachserver für ein Problem eine Korrektur,
+              steht hinter dem Ende der Zeile des Problems
+              <span class="guilabel">fix</span> (Korrektur), und ebenso an seinem
+              Eintrag in der Liste unter dem Text. Ein Klick dort oder
+              die Befehlstaste mit dem Punkt und dann
+              <kbd class="keycap">Eingabe</kbd> korrigiert es. Eine Korrektur ist
+              ein Schritt, der sich zurücknehmen lässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Einklappen</dt>
+<dd class="listitem"><p class="para">Ein Zeichen vor der ersten Zeile einer Regel, einer
+              Definition, eines Modus oder eines Blocks von
+              Kommentarzeilen klappt ein, was auf diese Zeile folgt, und
+              klappt es wieder aus; die Zeile sagt, wie viele Zeilen
+              eingeklappt sind. <span class="guibutton">fold rules</span> (Regeln
+              einklappen) klappt jede Regel der Datei auf ihre erste
+              Zeile ein. Ein Sprung in Eingeklapptes klappt es wieder
+              aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="adapting-pages-panel-indexterm-3" class="indexterm"></span>Die Schaltflächen <span class="guibutton">undo</span> (rückgängig) und
+        <span class="guibutton">redo</span> (wiederherstellen) des Fensters
+        gehören dem Dokument oder dem Stylesheet, je nachdem, wer von
+        beiden die Tasten hat, und sagen, wem sie gehören.</p>
+<p class="para">Was das Bedienfeld vom Stylesheet des Hafenführers weiß, ohne
+        Bildschirm abgefragt:</p>
+<pre class="screen">
+the files of the specification: the first own.dsl, docbook/dsssl/dazy.dsl,
+    docbook/dsssl/param.dsl; more than twenty (true), all but the first under
+    docbook/dsssl/ (true)
+errors and warnings in them: 0
+behind "(element ": the elements of the document type, among them sidebar,
+    command
+behind "(define %show-": %show-annotations% %show-comments% %show-indexterms%
+    %show-ulinks%
+"%bf-sise%" defined: 0 errors; the server says "nothing in this specification
+    uses this definition"
+the pointer on mono-bold: "(define (mono-bold) ...)"
+mono-bold is defined in docbook/dsssl/inlines.dsl
+element-word is defined in docbook/dsssl/text.dsl</pre>
+<p class="para">Die fünfte Zeile ist die Antwort auf einen falsch
+        geschriebenen Parameter (<a class="xref" href="parameters.html#parameters-where">Abschnitt 15.2</a>):
+        kein Fehler, denn einen eigenen Namen zu definieren ist erlaubt,
+        aber ein Hinweis unter dem Namen, dass er nirgends verwendet
+        wird.</p>
+</section>
+<section id="adapting-pages-follow" class="section">
+<h3 class="title"><span class="label">16.4.2. </span>Die Seiten folgen</h3>
+<p class="para"><span id="adapting-pages-follow-indexterm-1" class="indexterm"></span>Hat Ihre Hand knapp eine Sekunde geruht, wird das Dokument mit
+        dem Stylesheet, wie es dasteht, neu gesetzt, und die Zeile unter
+        den Schaltflächen meldet das und nennt die Zeit, die es gedauert
+        hat.
+        Ändern Sie <code class="code">(mono<span class="nb">-b</span>old)</code> in
+        <code class="filename">own.dsl</code> zu <code class="code">(mono)</code>:</p>
+<pre class="screen">
+the command on the page: Courier-Bold 9 pt; settings so far: 1
+"(mono-bold)" typed over with "(mono)": the document is set again (own.dsl);
+    the command on the page: Courier 9 pt; settings: 2</pre>
+<p class="para">Gespeichert wurde dafür nichts. Die Seiten zeigen das
+        Stylesheet, wie es getippt wird; die Datei im Verzeichnis ändert
+        sich, wenn Sie sie speichern.</p>
+<p class="para"><span id="adapting-pages-follow-indexterm-2" class="indexterm"></span>Ein Fehler wird an einer von zwei Stellen abgefangen. Die
+        meisten findet der Sprachserver, während Sie tippen: einen Namen,
+        der nirgends definiert ist, eine Klammer zu wenig. Die Stelle wird im
+        Text markiert, das Problem steht mit Datei und Zeile in der Liste
+        unter dem Text, die Zeile unter den Schaltflächen nennt es, und
+        die Satzmaschine wird gar nicht erst gefragt:</p>
+<pre class="screen">
+"(mono-bolt)": 1 error -- own.dsl:27 "\"mono-bolt\" is not defined: no file of
+    this specification defines it, and the engine has no procedure of this
+    name" at "mono-bolt"
+the engine is not asked; the command on the page: Courier 9 pt; settings: 2</pre>
+<p class="para">Einige wenige kann nur die Satzmaschine beurteilen, darunter
+        einen Wert der falschen Art für ein Merkmal. Dann setzt die
+        Satzmaschine das Dokument nicht mit dem Stylesheet, und die
+        Seiten bleiben, wie sie sind. Die Meldung der Satzmaschine steht
+        an ihrer Stelle im Text und als Erstes in der Liste, und die
+        Zeile sagt, dass die Seiten mit dem Stylesheet gesetzt sind, das
+        die Satzmaschine zuletzt angenommen hat. Das Dokument lässt sich
+        währenddessen bearbeiten wie zuvor:</p>
+<pre class="screen">
+font-size: "small": the server finds 0 errors
+the engine does not set the document with it: own.dsl:48 "invalid value for
+    \"font-size\" characteristic"
+the pages are as they were
+typed into the note meanwhile: The west port falls dry quite at low water.
+put right: set again; "FROM THE LOG" in 7 pt; errors: 0</pre>
+</section>
+<section id="adapting-pages-rules" class="section">
+<h3 class="title"><span class="label">16.4.3. </span>Von der Seite zur Regel und zurück</h3>
+<p class="para"><span id="adapting-pages-rules-indexterm-1" class="indexterm"></span>Zwei Schaltflächen verbinden die beiden Hälften des Fensters,
+        und beide sagen, was die Satzmaschine getan hat, nicht, was ein
+        Leser des Stylesheets von ihr erwarten würde.</p>
+<p class="para"><span class="guibutton">its rules</span> (seine Regeln) in der ersten
+        Reihe des Fensters sagt, welche Regel das Element, in dem die
+        Schreibmarke steht, dort gesetzt hat, wo es auf seiner Seite
+        steht, und zeigt diese Regel im Text: in ihrer Datei, an ihrer
+        Zeile. Darunter stehen, Zeile für Zeile, die Regeln, von denen
+        aus sie erreicht wurde: die Regel dessen, worin das Element
+        steht, und so weiter bis hinauf zur Wurzel. Hat eine Regel einen
+        Modus angefordert, steht auch der Modus da. Dahinter führt die
+        Liste die Regeln auf, die für das Element gelten
+        <em class="emphasis">können</em>: die, deren Muster es dort erfüllt, wo es
+        steht. Dieselbe Liste gibt es als Eintrag im Menü eines falsch
+        geschriebenen Wortes (<a class="xref" href="find-spell.html#spell-menu">Abschnitt 9.3.4</a>). Ohne Bildschirm abgefragt, für den
+        Befehl des Hafenführers:</p>
+<pre class="screen">
+the command -- what set this command on its page, and from which rule that was
+    come to -- then the 2 rules that can be for it here:
+  its text set by: own.dsl:27: the rule of command
+    &#60;- from docbook/dsssl/blocks.dsl: the rule of para
+      &#60;- from docbook/dsssl/sections.dsl: the rule of section
+        &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+          &#60;- from docbook/dsssl/book.dsl: the rule of book
+            &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: own.dsl:27: (element command (mono-bold))
+  can be: docbook/dsssl/inlines.dsl: (element command (if (in-index-term?)
+      (mono) (name-bold)))</pre>
+<p class="para">Den Text des Befehls hat die Regel aus
+        <code class="filename">own.dsl</code> gesetzt, erreicht von der Regel des
+        Absatzes aus, in dem er steht. Bei einem Element, das einen
+        Absatz erzeugt, steht in der ersten Zeile <span class="quote">„set by“</span>
+        (gesetzt von). Hier sind die beiden Absätze in den Kastentexten
+        des Hafenführers:</p>
+<pre class="screen">
+the entry of the log -- what set this para on its page, and from which rule
+    that was come to -- then the rule that can be for it here:
+  set by: docbook/dsssl/blocks.dsl: the rule of para
+    &#60;- from own.dsl:32: the rule of sidebar
+      &#60;- from docbook/dsssl/sections.dsl: the rule of section
+        &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+          &#60;- from docbook/dsssl/book.dsl: the rule of book
+            &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: docbook/dsssl/blocks.dsl: (element para (text-paragraph))
+the paragraph of the other sidebar -- what set this para on its page, and from
+    which rule that was come to -- then the rule that can be for it here:
+  set by: docbook/dsssl/blocks.dsl: the rule of para
+    &#60;- from docbook/dsssl/blocks.dsl: the rule of sidebar
+      &#60;- from own.dsl:32: the rule of sidebar
+        &#60;- from docbook/dsssl/sections.dsl: the rule of section
+          &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+            &#60;- from docbook/dsssl/book.dsl: the rule of book
+              &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: docbook/dsssl/blocks.dsl: (element para (text-paragraph))</pre>
+<p class="para">Beide werden von der Regel der Stylesheets für
+        <code class="code">para</code> gesetzt. Verschieden ist der Weg dorthin, und er
+        zeigt, was <code class="code">(next<span class="nb">-m</span>atch)</code> tut: Zum Eintrag des Logbuchs führte
+        allein die Regel aus <code class="filename">own.dsl</code>, die einen
+        Kastentext mit <code class="code">role="log"</code> selbst setzt; beim anderen
+        Kastentext hat diese Regel an die der Stylesheets selbst
+        weitergegeben, und beide stehen in der Kette. Sieht eine Seite
+        nicht so aus, wie Sie es gemeint haben, sehen Sie zuerst in
+        dieser Liste nach: Sie nennt die Regel, die zu ändern ist, und
+        sie zeigt es, wenn eine eigene Regel nie erreicht wurde.</p>
+<p class="para">Die Liste rät nicht. Ein Titel in einem Abschnitt wird von
+        einer Regel eines Modus gesetzt, eine Tabellenzelle ohne eigene
+        Regel von der Regel ihrer Tabellenzeile, und die Liste sagt das.
+        Hat keine Regel gepasst und wurde verarbeitet, was das Element
+        enthält, sagt sie <span class="quote">„no rule“</span> (keine Regel).</p>
+<p class="para">Die Schaltfläche <span class="guibutton">on the pages</span> im
+        Bedienfeld geht den umgekehrten Weg. Sie markiert auf den Seiten,
+        was die Regel an der Schreibmarke wirklich gesetzt hat: die
+        Zeilen der Absätze, die sie erzeugt hat, und, wenn sie Text in
+        einer Zeile im Absatz einer anderen Regel gesetzt hat, diesen
+        Text. Die erste Markierung wird ins Fenster geholt, die Zeile des
+        Bedienfelds sagt, wie viele Teile auf wie vielen Seiten markiert
+        sind, und die Schaltfläche, noch einmal gedrückt, nimmt die
+        Markierungen weg. Abgefragt für
+        die beiden Regeln aus <code class="filename">own.dsl</code>:</p>
+<pre class="screen">
+what the rule of command in own.dsl set: 1 part of the pages, of 1 element;
+    taken for 1
+what the rule of sidebar in own.dsl set: 0 parts of the pages, of 0 elements;
+    taken for 2</pre>
+<p class="para">Die Regel von <code class="code">command</code> hat ein Stück einer Zeile
+        gesetzt. Die Regel von <code class="code">sidebar</code> hat selbst keine
+        Zeile gesetzt: Sie erzeugt eine Gruppe, und was darin steht,
+        haben die Regeln der Absätze gesetzt. Das Bedienfeld sagt dann,
+        die Regel <span class="quote">„set no line of the pages itself: it was taken
+        for 2 elements“</span> (hat selbst keine Zeile der Seiten
+        gesetzt: sie wurde für 2 Elemente genommen). Eine Regel, die
+        passen kann, aber nie verwendet wurde, hat nichts gesetzt, und
+        auch das meldet das Bedienfeld. Die Markierungen folgen den
+        Seiten nach einem Tastendruck, nach einer Änderung des Dokuments
+        oder wenn mit dem Stylesheet neu gesetzt wurde.</p>
+<p class="para">Mit einer Satzmaschine, die nicht sagt, welche Regel was
+        gesetzt hat, weil sie gebaut wurde, bevor es das gab, leisten
+        beide Schaltflächen weniger: <span class="guibutton">its rules</span>
+        listet die Regeln auf, die für das Element gelten können, und
+        <span class="guibutton">on the pages</span> markiert jedes Element, für
+        das die Regel gelten kann.</p>
+</section>
+<section id="adapting-pages-save" class="section">
+<h3 class="title"><span class="label">16.4.4. </span>Speichern</h3>
+<p class="para"><span id="adapting-pages-save-indexterm-1" class="indexterm"></span><span id="adapting-pages-save-indexterm-2" class="indexterm"></span>Das Stylesheet wird mit der Schaltfläche
+        <span class="guibutton">save</span> des Bedienfelds gespeichert, die die
+        geänderten Dateien zählt, oder mit der Befehlstaste und
+        <kbd class="keycap">S</kbd>, solange die Tasten dem Stylesheet gehören.
+        Jede geänderte Datei wird so geschrieben, wie ihr Text dasteht, mit
+        den Zeilenenden, die sie hatte:</p>
+<pre class="screen">
+changed and not saved: own.dsl
+saved: own.dsl; the file in the directory says "(element command (mono))":
+    true; changed and not saved: 0</pre>
+<p class="para">Eine Datei, die von anderer Hand geschrieben wurde, seit sie
+        gelesen wurde, wird nicht überschrieben. Das Bedienfeld sagt das,
+        der Text bleibt hier, wie er ist, und Sie entscheiden mit einer
+        von zwei Schaltflächen: <span class="guibutton">take what lies there</span> (nehmen,
+        was dort liegt) oder <span class="guibutton">write over it</span>
+        (überschreiben). Eine Datei, die von anderer Hand geschrieben
+        wurde und hier nicht geändert ist, wird übernommen, und die
+        Seiten werden mit ihr gesetzt. Eine Datei, die nicht UTF-8 ist
+        oder deren Zeilen auf mehr als eine Art enden, wird gezeigt und
+        lässt sich nicht ändern. Wer die Seite mit einem geänderten
+        Stylesheet verlässt, wird zuerst gefragt, wie bei einem
+        geänderten Dokument.</p>
+<p class="para">Das PDF wird mit dem Stylesheet geschrieben, mit dem die
+        Seiten zuletzt gesetzt wurden, ob es gespeichert ist oder
+        nicht.</p>
+</section>
+</section>
+<section id="adapting-refuses" class="section">
+<h2 class="title"><span class="label">16.5. </span>Wenn ein Stylesheet ein Dokument nicht setzt</h2>
+<p class="para"><span id="adapting-refuses-indexterm-1" class="indexterm"></span>Dass ein Stylesheet ein Dokument nicht setzt, ist etwas
+      anderes als ein Fehler im Stylesheet. Ein Stylesheet ganz
+      ohne Fehler kann bei einem Dokument anhalten, das der
+      Dokumenttyp zulässt, und der Editor nimmt dann den Befehl
+      zurück, der dorthin geführt hat (<a class="xref" href="pages.html#pages-refused">Abschnitt 14.7</a>).
+      Die dazy-Stylesheets sind so geschrieben und getestet, dass sie das
+      nicht tun: Ein Verweis auf nichts wird als <span class="quote">„???“</span>
+      gesetzt, ein Bild ohne Datei gar nicht, und ein Element ohne
+      eigene Regel geht an eine Regel für alles Übrige. Eine Regel von
+      Ihnen hält es ebenso, wenn sie nicht auf etwas besteht, das einem
+      Dokument fehlen darf: Fragen Sie ein Attribut mit
+      <code class="code">(attr "role")</code> ab und vergleichen Sie, wie es die Regel
+      des Kastentexts tut, und setzen Sie nie voraus, dass ein Kind, ein
+      Titel oder ein Ziel da ist.</p>
+</section>
+<section id="adapting-book" class="section">
+<h2 class="title"><span class="label">16.6. </span>Ein kleines Beispiel: das Stylesheet dieses Buchs</h2>
+<p class="para"><span id="adapting-book-indexterm-1" class="indexterm"></span>Dieses Buch wird mit einem eigenen Stylesheet gesetzt,
+      <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> in seinem Verzeichnis. Es
+      vereint alle drei Dinge in wenigen Zeilen: zwei Parameter, neu
+      bestimmte Prozeduren der Stylesheets und eine Regel.</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY dazy.dsl SYSTEM <span class="s">"../docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;!--
+    <span class="a">dazy-book.dsl:</span> the stylesheet The dazy Book is set with, a stylesheet
+    over the dazy stylesheets for DocBook. It says again the few things
+    these books want otherwise, <span class="k">and</span> nothing else. The document is a set
+    of three books, <span class="k">and</span> each is set to a file of its own by naming it
+    for the <span class="a">run:</span>
+      dazzle -t pdf -V '(<span class="k">define</span> %set-book% <span class="s">"book-user"</span>)' -d style/dazy-book.dsl ...
+--&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use=<span class="s">"dazy"</span>&#62;
+&#60;style-specification-body&#62;
+
+<span class="c">;; The contents name chapters and their sections, not what is in those:</span>
+<span class="c">;; the books have some five hundred sections.</span>
+(<span class="k">define</span> %toc-section-depth% <span class="n">1</span>)
+
+<span class="c">;; The front of a title page says what kind of book this is, the back</span>
+<span class="c">;; what it is about; both lists in the order they are written here, and</span>
+<span class="c">;; the title page of the set as that of each of its books.</span>
+(<span class="k">define</span> %titlepage-in-info-order% <span class="n">#f</span>)
+(<span class="k">define</span> (book-titlepage-recto-elements)
+  '(<span class="s">"title"</span> <span class="s">"subtitle"</span> <span class="s">"releaseinfo"</span>))
+(<span class="k">define</span> (book-titlepage-verso-elements)
+  '(<span class="s">"title"</span> <span class="s">"abstract"</span>))
+(<span class="k">define</span> (set-titlepage-recto-elements) (book-titlepage-recto-elements))
+(<span class="k">define</span> (set-titlepage-verso-elements) (book-titlepage-verso-elements))
+
+<span class="c">;; A key is set as keys are lettered: upright, heavy, in the face of the</span>
+<span class="c">;; headings, a little smaller than the text around it. The rule makes a</span>
+<span class="c">;; sequence of its own and processes its children, so the caret in a</span>
+<span class="c">;; keycap has its shape and its place like in any other element.</span>
+(<span class="k">element</span> keycap
+  (<span class="k">make</span> sequence
+    <span class="a">font-family-name:</span> %title-font-family%
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">font-posture:</span> 'upright
+    <span class="a">font-size:</span> (* (inherited-font-size) %smaller-size-factor%)
+    (process-children)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id=<span class="s">"dazy"</span> document=<span class="s">"dazy.dsl"</span>&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para"><span id="adapting-book-indexterm-2" class="indexterm"></span>Die beiden Listen bestimmen, wie eine Titelseite zusammengestellt
+      wird: Was ein <code class="code">info</code> enthält, wird auf der Vorder- oder
+      auf der Rückseite gesetzt, je nachdem, welche Liste es nennt. Ist
+      <code class="code">%titlepage-<wbr>in-<wbr>info-<wbr>order%</code> ausgeschaltet, gilt dabei
+      die Reihenfolge der Listen. Dieses Buch ist eines der drei Bücher
+      einer Reihe, die zusammen ein Dokument bilden; die Titelseite der
+      Reihe wird wie die eines Buchs zusammengestellt, deshalb sind ihre
+      beiden Listen dieselben wie die des Buchs. Der Kommentar am
+      Kopf der Datei nennt den Parameter, mit dem ein Buch der
+      Reihe in eine eigene Datei gesetzt wird (<a class="xref" href="parameters.html#param-a-set-of-books">Abschnitt 15.3.6</a>). Die letzte Regel setzt die
+      Tasten, die Sie in diesem Buch lesen:
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd>.</p>
+<p class="para">Ein eigenes Stylesheet liegt neben dem Dokument, wie es das
+      Skript sagt, das die Ausstattung in ein Verzeichnis legt. Das
+      Stylesheet dieses Buchs liegt in einem eigenen Verzeichnis und nennt
+      die Hauptdatei mit dem Pfad von dort aus. Der Grund ist eine Falle,
+      die man kennen sollte:</p>
+<pre class="screen">
+a stylesheet beside a catalog that names the declaration for XML: not set --
+    unknown declaration type "element"
+the same stylesheet in a directory of its own, style/: set, 4 pages
+a stylesheet beside a catalog that names no declaration: set</pre>
+<p class="para"><span id="adapting-book-indexterm-3" class="indexterm"></span><span id="adapting-book-indexterm-4" class="indexterm"></span>Die Satzmaschine liest jede Datei mit dem Katalog, den sie neben
+      dieser Datei findet: der Datei namens <code class="filename">catalog</code>
+      im selben Verzeichnis. Nennt ein Katalog eine SGML-Deklaration
+      (<code class="literal">SGMLDECL</code>), gilt sie für alles, was neben ihm
+      gelesen wird, auch für ein Stylesheet, und ein Stylesheet, das als
+      XML gelesen wird, scheitert an seiner ersten Zeile. Der Katalog der
+      Ausstattung selbst nennt aus diesem Grund zwar den Dokumenttyp, aber
+      keine Deklaration; die Deklaration wird der
+      Satzmaschine als Datei übergeben, vor dem Dokument. Die Regel
+      lautet also: kein <code class="literal">SGMLDECL</code> in einem Katalog, der
+      neben einem Stylesheet liegt. Ein Buch, das für anderes einen
+      eigenen Katalog hat, lässt die Deklaration darin weg oder legt
+      seine Stylesheets ein Verzeichnis weiter ab.</p>
+<p class="para">Dieses Buch tut das Zweite. In sein Verzeichnis werden auch die
+      DocBook DSSSL Stylesheets 1.79 gelegt, für die beiden Beispiele,
+      die an ihnen geprüft werden (<a class="xref" href="pages.html#pages-others">Abschnitt 14.9</a>), und
+      sie bringen auf der obersten Ebene des Verzeichnisses einen
+      Katalog mit, der die
+      Deklaration nennt, mit der sie gelesen werden.</p>
+</section>
+<section id="adapting-others" class="section">
+<h2 class="title"><span class="label">16.7. </span>Zwei größere Beispiele</h2>
+<p class="para"><span id="adapting-others-indexterm-1" class="indexterm"></span>Zwei Stylesheets über dem Haupt-Stylesheet liegen den
+      dazy-Stylesheets bei, in <code class="filename">docbook/<wbr>dsssl/</code> jeder
+      Kopie, und sind zum Lesen gedacht:
+      <code class="filename">scaly.dsl</code>, das Aussehen eines Buchs über eine
+      Programmiersprache, und <code class="filename">standard.dsl</code>, das
+      Aussehen einer internationalen Norm. Beide machen den Hauptteil
+      eines Buchs zu einem einzigen Fluss, nennen ein Kapitel allein bei
+      seiner Nummer und schreiben eigene Zeilen in Modi; das zweite zeigt
+      eine Regel für einen Absatz in einer Anmerkung, die <span class="quote">„NOTE
+      1“</span> in die erste Zeile des Absatzes setzt. Der Hafenführer,
+      gesetzt mit der Hauptdatei und mit jedem der beiden:</p>
+<pre class="screen">
+docbook/dsssl/dazy.dsl: status 0, the engine said nothing; "Chapter 1. Tides"
+    and "1.1. Tide Tables" on page 3; the note: "Note" over "The west port
+    falls dry at low water."
+docbook/dsssl/scaly.dsl: status 0, the engine said nothing; "1 Tides" and "1.1
+    Tide Tables" on page 3; the note: "NOTE 1" over "The west port falls dry
+    at low water."
+docbook/dsssl/standard.dsl: status 0, the engine said nothing; "1 Tides" and
+    "1.1 Tide Tables" on page 3; the note: "NOTE 1 The west port falls dry at
+    low water."</pre>
+</section>
+<section id="adapting-not" class="section">
+<h2 class="title"><span class="label">16.8. </span>Was es nicht gibt</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Auskunft darüber, welche Regel gesetzt hat, was ein
+          Stylesheet zusätzlich zum Text des Dokuments schreibt – eine
+          Nummer vor einer Überschrift, ein Aufzählungszeichen, einen
+          Kolumnentitel: Die Markierungen einer Regel zeigen die Zeilen
+          und den Text, die sie gesetzt hat, und eine Zeile, in der kein Element des Dokuments eine Stelle hat,
+          findet man von ihrer Regel aus, nicht durch einen Klick auf
+          sie. Ebenso wenig eine Auskunft darüber, welcher Ausdruck in
+          einer Regel einen Teil erzeugt hat und welche Prozeduren eine
+          Regel auf ihrem Weg aufruft: Genannt wird die Regel, mit ihrer
+          ersten Zeile (<a class="xref" href="adapting.html#adapting-pages-rules">Abschnitt 16.4.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Im Bedienfeld: eine Auskunft darüber, wer eine Prozedur
+          aufruft, mehrere Schreibmarken und eine neue Datei. Eine
+          Datei eines Stylesheets wird in einem anderen Editor begonnen
+          und hier geöffnet; für einen Dokumenttyp ohne Stylesheet
+          erzeugt die Anwendung das erste (<a class="xref" href="stylesheet.html#stylesheet-kept">Abschnitt 21.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei des Stylesheets, die außerhalb des Verzeichnisses
+          liegt, wird nicht gezeigt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Umbenennung wird Datei für Datei zurückgenommen, und
+          das Rückgängig des Dokuments nimmt nicht zurück, was in ein
+          Stylesheet getippt wird.</p>
+</li>
+<li class="listitem"><p class="para">Ein Parameter für eine einzelne Arbeitssitzung: Die
+          Anwendung setzt mit dem Stylesheet des Verzeichnisses (<a class="xref" href="parameters.html#parameters-once">Abschnitt 15.2.1</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="parameters.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 15. Die Parameter der Stylesheets</span></a><a rel="next" class="next" href="html.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 17. Dasselbe Buch in HTML</span></a></nav>
+</footer>
+</body>
+</html>

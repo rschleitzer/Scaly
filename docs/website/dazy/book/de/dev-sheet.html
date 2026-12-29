@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 17. Das Stylesheet neben seinen Seiten – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="dev-index.html" title="Kapitel 16. Das Stichwortverzeichnis eines Buches">
+<link rel="next" href="part-dev-app.html" title="Teil IV. Die Anwendung">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-sheet.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 17. Das Stylesheet neben seinen Seiten</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-index.html" title="Kapitel 16. Das Stichwortverzeichnis eines Buches"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-app.html" title="Teil IV. Die Anwendung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-sheet.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-sheet" class="chapter">
+<h1 class="title"><span class="label">Kapitel 17. </span>Das Stylesheet neben seinen Seiten</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-modules"><span class="label">17.1. </span>Fünf Module und ein Server</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface"><span class="label">17.2. </span>Die Textfläche: ein Textfeld über seinen Farben</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-folds"><span class="label">17.3. </span>Eingeklappte Zeilen</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-texts"><span class="label">17.4. </span>Die Texte, und was der Server über sie sagt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-coupled"><span class="label">17.5. </span><code class="classname">Coupled</code>: die Texte und das Dokument</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-panel"><span class="label">17.6. </span>Das Bedienfeld</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-key"><span class="label">17.7. </span>Ein Tastendruck im Stylesheet, bis zu neuen Seiten</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold"><span class="label">17.8. </span>Was gelten muss: die Textfläche</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-own-history"><span class="label">17.8.1. </span>Das Zurücknehmen ist Sache der Textfläche selbst, und ein Stück wird mit <code class="code">setRangeText</code> eingesetzt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-input-inside"><span class="label">17.8.2. </span><code class="property">on_input</code> wird innerhalb des Aufrufs aufgerufen, der den Text geändert hat</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-caret-change"><span class="label">17.8.3. </span>Eine Änderung zwischen gleichen Buchstaben wird dort gemeldet, wo die Schreibmarke sie vorgenommen hat</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-offsets"><span class="label">17.8.4. </span>Jeder Offset ist einer des wirklichen Textes</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-junction"><span class="label">17.8.5. </span>Das eine Zeilenende, das vor eingeklappten Zeilen gezeigt wird, sind zwei Zeilenenden</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-reached"><span class="label">17.8.6. </span>Was eine Änderung erreicht, wird zuerst wieder ausgeklappt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-step-peeks"><span class="label">17.8.7. </span>Eine Frage schließt keinen Schritt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-kept"><span class="label">17.8.8. </span>Ein Text, der nicht gezeigt wird, wird mit <code class="methodname">change_kept</code> geändert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold-texts"><span class="label">17.9. </span>Was gelten muss: die Texte und das Dokument</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface-first"><span class="label">17.9.1. </span>Der Text der Textfläche ist der Text, und <code class="classname">Sheets</code> folgt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-apply-catches"><span class="label">17.9.2. </span><code class="methodname">Coupled<wbr>.apply</code> fängt die Ablehnung der Satzmaschine innerhalb des Zugs der Ansicht ab und gibt der Satzmaschine zurück, was sie zuletzt angenommen hat</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-engine-said"><span class="label">17.9.3. </span>Was die Satzmaschine über einen Text gesagt hat, gilt nur für diesen Text</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-stands"><span class="label">17.9.4. </span>Eine Stelle, die die Satzmaschine nennt, ist eine Stelle in dem Text, den sie angenommen hat</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rule-again"><span class="label">17.9.5. </span>Eine Regel wird an ihrem Namen, ihrem Modus und ihrer Nummer unter diesen wiedererkannt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rows"><span class="label">17.9.6. </span>Eine Listenzeile wird aus ihrer Stelle erzeugt, sooft die Liste gezeigt wird</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-asked-behind"><span class="label">17.9.7. </span>Was eine Änderung der Seiten neu erfragt, wird hinter den Befehlen erfragt, nie über den Zug der Ansicht</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-turn-holds-nothing"><span class="label">17.9.8. </span>Der Zug des Bedienfelds hält nichts, während der Editor gefragt wird</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixes-version"><span class="label">17.9.9. </span>Eine Korrektur wird für eine Version eines Textes angeboten</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-files-told"><span class="label">17.9.10. </span>Eine Datei, die sich unter der Seite ändert, wird dreimal mitgeteilt</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixed"><span class="label">17.9.11. </span>Eine Datei, die sich nicht Byte für Byte zurückschreiben lässt, wird gezeigt und nicht geändert</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-server-again"><span class="label">17.9.12. </span>Einem Server, der stehen geblieben ist, wird erneut mitgeteilt, was ihm mitgeteilt wurde</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-keys"><span class="label">17.9.13. </span>Die Tasten gehören dem, der den Fokus hat</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-no-server"><span class="label">17.9.14. </span>Ohne den Sprachserver gibt es kein Bedienfeld, und die Tests sagen das namentlich</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-tests"><span class="label">17.10. </span>Die Tests</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-browser"><span class="label">17.11. </span>In einem Browser ausprobieren</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-sheet-indexterm-1" class="indexterm"></span><span id="dev-sheet-indexterm-2" class="indexterm"></span>Die
+    Anwendung zeigt das Stylesheet, das das geöffnete Dokument setzt,
+    neben den Seiten, die es erzeugt, und dort wird das Stylesheet
+    bearbeitet: Was in eine Regel getippt wird, ist das, womit die Seiten
+    einen Augenblick später gesetzt werden. Was ein Autor davon sieht,
+    steht in <a class="xref" href="adapting.html#adapting-pages">Abschnitt 16.4, „Neben den Seiten schreiben“ im Buch <cite>Benutzerhandbuch</cite></a>. Dieses Kapitel handelt
+    davon, wie es gebaut ist: eine Textfläche, die aus dem eigenen
+    Textfeld des Browsers über einer Schicht farbigen Textes besteht, die
+    Texte einer Spezifikation mit dem, was dazzles Sprachserver für
+    DSSSL über sie sagt, und der Baustein, der diese Texte an das
+    Dokument koppelt, das mit ihnen gesetzt wird.</p>
+<p class="para">Das alles gehört der Anwendung. Der Editor eines Hosts
+    (<a class="xref" href="dev-editor.html#dev-editor-host">Abschnitt 12.5.1</a>) hat keines dieser Module, und
+    nichts in ihnen wird von <code class="filename">web<span class="nb">/e</span>ditor.mjs</code> oder
+    <code class="filename">web<span class="nb">/v</span>iew.mjs</code> aufgerufen: Was zum Stylesheet
+    gehört, fragt den Editor und die Ansicht über Aufrufe, die jede
+    Seite hat.</p>
+<section id="dev-sheet-modules" class="section">
+<h2 class="title"><span class="label">17.1. </span>Fünf Module und ein Server</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Modul</th>
+<th class="entry" scope="col">Was es ist</th>
+<th class="entry" scope="col">Braucht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/c</span>ode.mjs</code></td>
+<td class="entry"><code class="classname">Surface</code>: ein Text aus Code auf
+              einem Bildschirm. Weiß nichts von DSSSL, von einem Server
+              oder von einem Dokument.</td>
+<td class="entry">ein Element der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heets.mjs</code></td>
+<td class="entry"><code class="classname">Sheets</code>: die geöffneten Texte
+              und das Gespräch mit dem Sprachserver über sie, ohne
+              Bildschirm. Außerdem <code class="function">matches</code> und
+              <code class="function">replaced</code> (Suchen in einem Text),
+              <code class="function">sheet_over</code>,
+              <code class="function">path_from</code> und
+              <code class="function">defined_<wbr>again</code> (ein eigenes Stylesheet
+              über einem anderen).</td>
+<td class="entry">einen Server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet.mjs</code></td>
+<td class="entry"><code class="classname">Coupled</code>: die Texte mit der
+              Satzmaschine und dem Editor, ohne Bildschirm;
+              <code class="function">sheet_<wbr>panel</code>: der Bildschirm;
+              <code class="function">rule_lines</code>: die Liste „its rules“
+              (seine Regeln) als Zeilen.</td>
+<td class="entry">einen Server, eine Satzmaschine, einen Editor; das
+              Bedienfeld ein Element</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet-<wbr>server.mjs</code></td>
+<td class="entry"><code class="classname">ServerBeside</code>: der Server in
+              einem Worker; er wird ebenso gehalten wie dazzles
+              <code class="classname">Server</code> in der Seite selbst.</td>
+<td class="entry">das Modul des Servers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet-<wbr>worker.mjs</code></td>
+<td class="entry">der Worker: dazzles
+              <code class="filename made">dssslls.mjs</code> mit einem
+              eigenen <code class="classname">MemoryFiles</code>.</td>
+<td class="entry"><code class="filename made">dssslls.wasm</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-sheet-modules-indexterm-1" class="indexterm"></span><span id="dev-sheet-modules-indexterm-2" class="indexterm"></span>Der
+      Server ist dazzles Programm <b class="command">dssslls</b>, als
+      Bibliothek gebaut: <code class="filename made">dssslls.wasm</code>
+      mit <code class="filename made">dssslls.mjs</code>, dessen Klasse
+      <code class="classname">Server</code> dem Modul jeweils eine Nachricht des
+      Language Server Protocol übergibt und liest, was es geschrieben
+      hat. Er wird in dazzle gebaut
+      (<b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b>) und liegt neben der
+      Satzmaschine in dem Verzeichnis, das <code class="envar">DAZZLE_WEB</code>
+      nennt (<a class="xref" href="dev-building.html">Kapitel 2</a>).
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> und
+      <code class="filename">app<span class="nb">/b</span>uild.sh</code> kopieren die fünf Module von
+      dazy, wie sie sind.</p>
+<p class="para">Die Tests unter node nehmen <code class="classname">Server</code>
+      unmittelbar, im selben Thread. Die Anwendung nimmt
+      <code class="classname">ServerBeside</code>, das dieselben Aufrufe hat
+      (<code class="methodname">tell</code>, <code class="methodname">request</code>,
+      <code class="methodname">notify</code>, <code class="methodname">start</code>,
+      <code class="methodname">open</code>, <code class="methodname">change</code>,
+      <code class="methodname">close</code>,
+      <code class="methodname">files_<wbr>changed</code>, die Zuordnung
+      <code class="property">problems</code>, den Listener
+      <code class="property">said</code> und <code class="property">files</code> mit
+      <code class="methodname">write</code>): Eine Spezifikation aus hundert
+      Dateien zu beurteilen hält dann weder die Tasten noch das Fenster
+      auf. <code class="classname">Sheets</code> und
+      <code class="classname">Coupled</code> wissen nicht, welchen der beiden
+      sie bekommen haben.</p>
+</section>
+<section id="dev-sheet-surface" class="section">
+<h2 class="title"><span class="label">17.2. </span>Die Textfläche: ein Textfeld über seinen Farben</h2>
+<p class="para"><span id="dev-sheet-surface-indexterm-1" class="indexterm"></span><span id="dev-sheet-surface-indexterm-2" class="indexterm"></span>Das
+      Textfeld ist der Editor. Die Schreibmarke, die Auswahl, das Tippen
+      in jeder Eingabemethode, die Zwischenablage und ein Screenreader
+      sind Sache des Browsers, für einen Text jeder Länge. Die
+      Buchstaben des Textfelds haben keine Farbe; zu sehen ist eine
+      Schicht darunter
+      mit demselben Text in derselben Schrift an denselben Stellen, in
+      den Farben, die ein Aufrufer angibt (<code class="property">paint</code>);
+      was falsch ist, ist darin unterstrichen
+      (<code class="property">wrong</code>), und was markiert ist, unterlegt
+      (<code class="property">marked</code>). Von der Schicht werden nur die
+      sichtbaren Zeilen erzeugt und zehn weitere darüber und darunter
+      (<code class="methodname">Surface.draw</code>): Ein Text von fünftausend
+      Zeilen besteht aus einem Textfeld von fünftausend Zeilen und etwa
+      fünfzig Zeilen farbiger Spans.</p>
+<p class="para">Textfeld und Schicht müssen jeden Buchstaben an derselben
+      Stelle zeigen; deshalb legen die Stilangaben des Moduls eine
+      Schrift fester Zeichenbreite fest, eine Größe, eine Zeilenhöhe von
+      19 Pixeln, keine Ligaturen und Tabulatoren von acht Zeichen. Die
+      Breite eines Buchstabens wird gemessen
+      (<code class="property">pitch</code>), und was die Textfläche in
+      Spalten zählt – <code class="methodname">Surface<wbr>.place</code> (wo ein
+      Offset im Fenster liegt) und <code class="methodname">Surface.at</code>
+      (der Buchstabe unter einem Punkt) –, stimmt hinter einem
+      Buchstaben nicht mehr, der breiter ist als die Zeichenbreite.</p>
+<p class="para">Was die Textfläche hält:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">text</code>,
+          <code class="property">starts</code></dt>
+<dd class="listitem"><p class="para">Der wirkliche Text und die Stellen, an denen seine
+            Zeilen beginnen (<code class="function">lines_of</code>; die Zeile
+            eines Offsets ist <code class="function">line_at</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">shown</code>,
+          <code class="property">shown_<wbr>starts</code>,
+          <code class="property">folds</code></dt>
+<dd class="listitem"><p class="para">Der Text, den das Textfeld hält und dem die
+            eingeklappten Zeilen fehlen, und diese Zeilen
+            (<a class="xref" href="dev-sheet.html#dev-sheet-folds">Abschnitt 17.3</a>). Ohne Einklappung ist
+            <code class="property">shown</code> gleich
+            <code class="property">text</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">history</code>,
+          <code class="property">together</code></dt>
+<dd class="listitem"><p class="para">Was sich in dem Text, der gezeigt wird, zurücknehmen und
+            wiederherstellen lässt, und der Schritt, der offen ist,
+            während mehrere Änderungen als eine eingesetzt werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">areas</code>, <code class="property">key</code></dt>
+<dd class="listitem"><p class="para">Die Textfelder der zuvor gezeigten Texte, jedes unter
+            dem Schlüssel, mit dem es gezeigt wurde (dem Pfad einer
+            Datei), mit seinem Verlauf, seinen Einklappungen, seiner
+            Auswahl und der Stelle, bis zu der es gescrollt war;
+            höchstens zwei Dutzend.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was immer den Text ändert, endet in
+      <code class="methodname">Surface.#typed</code>: Der
+      <code class="literal">input</code>-Listener des Textfelds ruft es nach einem
+      Tastendruck auf, und <code class="methodname">Surface.#apply</code> ruft
+      es auf, nachdem es ein Stück eingesetzt hat. Die so aufgerufene
+      Methode vergleicht den Wert des Textfelds mit
+      <code class="property">shown</code>, macht aus dem Unterschied eine
+      Änderung (<code class="function">changed</code>: das eine
+      Stück des alten Textes, das verschwunden ist, und was jetzt dort
+      steht), rechnet sie in den wirklichen Text um, zeichnet sie auf
+      und ruft <code class="property">on_input</code> auf:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ <span class="k">from</span>, to, text, line, went, again }
+<span class="c">// the text from `from` to `to`, as it was, is now `text`;</span>
+<span class="c">// `line`: the line the change begins in; `went`: how many line ends went;</span>
+<span class="c">// `again`: taken back or taken again, not typed</span></code></pre>
+<p class="para"><span id="dev-sheet-surface-indexterm-3" class="indexterm"></span>Ein
+      Schritt des Verlaufs ist eine Liste solcher Änderungen mit dem,
+      was verschwunden ist:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ changes: [{ <span class="k">from</span>, gone, text }], time, typing }</code></pre>
+<p class="para"><code class="methodname">Surface.#record</code> entscheidet, was ein
+      Schritt ist. Buchstaben, die innerhalb von 1,2 Sekunden einer
+      hinter dem anderen getippt werden, sind ein Schritt, bis hinter
+      Leerraum ein Wort beginnt; Buchstaben, die einer vor dem anderen
+      gelöscht werden, sind ein Schritt; alles andere ist ein Schritt
+      für sich. <code class="methodname">Surface<wbr>.group</code> macht einen
+      Schritt aus allem, was eine Funktion einsetzt,
+      <code class="methodname">Surface.join</code> fügt es dem Schritt davor
+      hinzu (den Leerraum einer eben begonnenen Zeile zu dem
+      Zeilenende, das sie begonnen hat), und eine Komposition der
+      Eingabemethode ist von ihrem Anfang bis zu ihrem Ende ein Schritt.
+      <code class="methodname">Surface.undo</code> und
+      <code class="methodname">Surface.redo</code> setzen die Änderungen eines
+      Schritts rückwärts oder vorwärts über
+      <code class="methodname">#apply</code> ein (dabei ist
+      <code class="property">replaying</code> eingeschaltet), wählen aus, was
+      zurückgekommen ist, und rufen <code class="property">on_history</code>
+      auf.</p>
+<p class="para"><code class="methodname">Surface.set</code> zeigt einen anderen Text.
+      Mit einem Schlüssel wird das Textfeld des zuvor gezeigten Textes
+      unter dessen Schlüssel aufbewahrt. Wird ein Text unter einem
+      Schlüssel wieder gezeigt und stimmt er mit dem überein, den sein
+      Textfeld hielt, so bekommt er dieses Textfeld zurück, mit seinem
+      Verlauf, seinen Einklappungen, seiner Auswahl und seiner Stelle im
+      Fenster. Weicht er von dem ab, was sein Textfeld hielt, bekommt er
+      ein neues Textfeld und einen leeren Verlauf.
+      <code class="methodname">Surface.put</code> ersetzt ein Stück, als wäre
+      es getippt worden, <code class="methodname">Surface.go</code> legt die
+      Auswahl fest und bringt sie in Sicht.</p>
+</section>
+<section id="dev-sheet-folds" class="section">
+<h2 class="title"><span class="label">17.3. </span>Eingeklappte Zeilen</h2>
+<p class="para"><span id="dev-sheet-folds-indexterm-1" class="indexterm"></span>Zeilen,
+      die eingeklappt sind, stehen nicht im Textfeld. Eine Einklappung
+      ist ein Datensatz <code class="literal">{ from, to }</code> aus Offsets des
+      wirklichen Textes: <code class="property">from</code> ist die Stelle, an
+      der die erste eingeklappte Zeile beginnt, <code class="property">to</code>
+      die, an der die Zeile hinter der letzten von ihnen beginnt.
+      Einklappungen umfassen ganze Zeilen, liegen in der Reihenfolge des
+      Textes und berühren einander nie. Die Zeile vor einer Einklappung
+      bleibt, mit ihrem Zeilenende, und sagt hinter ihrem Ende, wie
+      viele Zeilen eingeklappt sind.</p>
+<p class="para">Zwei private Funktionen rechnen jeden Offset um:
+      <code class="methodname">Surface.#inner</code> macht aus einem Offset
+      des Gezeigten den Offset des Textes, und
+      <code class="methodname">Surface.#outer</code> umgekehrt. Wo eine
+      Einklappung beginnt, fallen für die beiden Texte zwei Stellen in
+      einer zusammen: Der Anfang der gezeigten Zeile hinter der
+      Einklappung liegt im Textfeld bei <code class="property">from</code>, im
+      Text bei <code class="property">to</code>.
+      <code class="methodname">#inner</code> nimmt ihn als die Stelle hinter
+      dem Eingeklappten; <code class="methodname">#outer</code> bringt jede
+      eingeklappte Stelle auf eben diesen Punkt.
+      <code class="methodname">Surface.#reshow</code> erzeugt den Wert des
+      Textfelds neu aus <code class="property">text</code> und
+      <code class="property">folds</code> und legt die Auswahl fest, die in
+      Offsets des Textes angegeben wird.</p>
+<p class="para">Ein Aufrufer sagt, was sich einklappen lässt
+      (<code class="property">foldable</code>, eine Zuordnung von der ersten
+      Zeile eines Bereichs zu seiner letzten), und bekommt ein Zeichen
+      vor jeder solchen Zeile;
+      <code class="methodname">Surface.fold</code>,
+      <code class="methodname">Surface<wbr>.unfold</code>,
+      <code class="methodname">Surface<wbr>.fold_all</code> und
+      <code class="methodname">Surface<wbr>.unfold_all</code> klappen ein und aus,
+      und <code class="property">on_fold</code> wird aufgerufen. Eine Einklappung,
+      die um Einklappungen gelegt wird, nimmt sie in sich auf; eine,
+      deren eigene erste Zeile eingeklappt ist, wird abgelehnt. Die
+      Wörter hinter dem Ende einer Zeile – die Zeilenzahl einer
+      Einklappung und was ein Aufrufer in <code class="property">badges</code>
+      legt – werden in der Schicht gezeichnet; auf einen Klick
+      antworten sie über <code class="property">on_badge</code>.</p>
+</section>
+<section id="dev-sheet-texts" class="section">
+<h2 class="title"><span class="label">17.4. </span>Die Texte, und was der Server über sie sagt</h2>
+<p class="para"><span id="dev-sheet-texts-indexterm-1" class="indexterm"></span><span id="dev-sheet-texts-indexterm-2" class="indexterm"></span>Ein
+      DSSSL-Stylesheet besteht aus mehreren Dateien, die zusammen eine
+      Spezifikation bilden. <code class="classname">Sheets</code> hält die
+      geöffneten in <code class="property">texts</code>, einer Zuordnung vom Pfad
+      einer Datei im Verzeichnis zu</p>
+<pre class="programlisting">
+<code class="language-javascript">{ text, starts, version, lying, there }
+<span class="c">// the text as it stands, where its lines begin, its number for the server,</span>
+<span class="c">// the text as it lies in the directory, and -- where another hand wrote</span>
+<span class="c">// the file while it is changed here -- the text that lies there now</span></code></pre>
+<p class="para">Eine Stelle ist ein Offset in einem Text, gezählt, wie
+      JavaScript eine Zeichenkette zählt; die Zeilen und Zeichen des
+      Servers werden hier aus Offsets gebildet
+      (<code class="methodname">Sheets<wbr>.position</code>,
+      <code class="methodname">Sheets<wbr>.offset</code>) und nirgends sonst.
+      <code class="methodname">Sheets<wbr>.begin</code> startet den Server für das
+      Verzeichnis mit dem Dokument und seiner Deklaration, damit der
+      Server die Namen des Dokumenttyps kennt, und öffnet die
+      Hauptdatei; <code class="methodname">Sheets<wbr>.files</code> fragt, welche
+      Dateien die Spezifikation ausmachen.
+      <code class="methodname">Sheets.edit</code> ändert ein Stück eines
+      Textes, hebt seine Version an und teilt dem Server dieses Stück
+      mit; <code class="methodname">Sheets<wbr>.replace</code> gibt ihm einen ganzen
+      Text.</p>
+<p class="para">Was der Server ungefragt sagt, die Probleme einer Datei,
+      bewahrt er selbst auf (<code class="property">problems</code> des Servers,
+      nach URI); <code class="classname">Sheets</code> lauscht nur, um
+      <code class="property">on_problems</code> aufzurufen. Alles andere ist eine
+      Anfrage, deren Antwort in Offsets umgerechnet wird:
+      <code class="methodname">colours</code> (mit der Version des Textes, zu
+      dem sie gehören), <code class="methodname">hover</code>,
+      <code class="methodname">signature</code>,
+      <code class="methodname">completion</code>,
+      <code class="methodname">definition</code>,
+      <code class="methodname">references</code>,
+      <code class="methodname">same</code>, <code class="methodname">outline</code>,
+      <code class="methodname">rules</code>, <code class="methodname">fixes</code>,
+      <code class="methodname">folds</code>, <code class="methodname">around</code>,
+      <code class="methodname">indentation</code>,
+      <code class="methodname">begun</code>, <code class="methodname">rename</code>.</p>
+<p class="para">Auch die Satzmaschine meldet sich, aber nur, wenn sie das
+      Dokument setzt. <code class="methodname">Sheets<wbr>.said_<wbr>by_<wbr>engine</code>
+      liest ihre Meldungen, je Zeile eine mit Datei, Zeile und Spalte,
+      und bewahrt sie nach Dateien geordnet in
+      <code class="property">engine</code> auf.
+      <code class="methodname">Sheets<wbr>.problems</code> liefert für eine Datei
+      beides: die Probleme, die der Server für den Text hat, wie er
+      dasteht, und die der Satzmaschine, mit der Quelle
+      <code class="literal">dazzle</code> und an dem Wort, auf das die
+      Satzmaschine gezeigt hat.
+      <code class="methodname">Sheets<wbr>.severe</code> liefert den ersten Fehler,
+      den der Server in irgendeinem geöffneten Text gefunden hat.</p>
+<p class="para">Den Abgleich mit dem Verzeichnis übernehmen diese Methoden:
+      <code class="methodname">Sheets<wbr>.changed</code> nennt die Texte, die von
+      dem abweichen, was dort liegt, <code class="methodname">Sheets<wbr>.saved</code>
+      erfährt von einer geschriebenen Datei, und
+      <code class="methodname">Sheets.lies</code> erfährt, dass dort eine Datei
+      mit einem anderen Text liegt. Die Antwort darauf ist
+      <code class="literal">taken</code>, wenn der Text hier unverändert war und
+      nun durch den neuen ersetzt ist, und <code class="literal">held</code>, wenn
+      er auch hier geändert ist: Dann bleibt er stehen, der andere Text
+      wird in <code class="property">there</code> aufbewahrt, und die
+      Entscheidung fällt mit <code class="methodname">Sheets<wbr>.take_<wbr>theirs</code>
+      oder mit einem Speichern, das angewiesen ist, den anderen Text zu
+      überschreiben.</p>
+</section>
+<section id="dev-sheet-coupled" class="section">
+<h2 class="title"><span class="label">17.5. </span><code class="classname">Coupled</code>: die Texte und das Dokument</h2>
+<p class="para"><span id="dev-sheet-coupled-indexterm-1" class="indexterm"></span><span id="dev-sheet-coupled-indexterm-2" class="indexterm"></span><code class="classname">Coupled</code>
+      leistet, was nur ein Editor kann, der auch das Dokument setzt, und
+      wird mit dem Server erzeugt und mit dem, was die Seite darum herum
+      tut:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">new</span> Coupled(server, { root, lying, engine, editor, run, read, write, wrote })
+<span class="c">// lying(path): the bytes of a file as the page has them</span>
+<span class="c">// run(fn):     how the editor is asked -- a page gives its view's turn</span>
+<span class="c">// read, write: the directory; wrote(path, bytes): told of a file written</span></code></pre>
+<p class="para">Es erzeugt das <code class="classname">Sheets</code> selbst
+      (<code class="property">sheets</code>) und führt daneben zwei Zuordnungen.
+      <code class="property">forms</code> sagt, wie jede Datei geschrieben wird:
+      mit Zeilen, die auf CR LF enden, mit einer
+      Bytereihenfolge-Markierung, oder <code class="property">fixed</code>, mit
+      dem Grund, wenn die Datei nicht UTF-8 ist oder ihre Zeilen auf
+      mehr als eine Art enden. <code class="property">given</code> hält zu jeder
+      Datei den Text, der der Satzmaschine zuletzt gegeben wurde, wenn
+      er von dem abweicht, was im Verzeichnis liegt.
+      <code class="methodname">Coupled<wbr>.pending</code> nennt die Texte, die
+      von dem abweichen, was die Satzmaschine hat.</p>
+<p class="para"><code class="methodname">Coupled<wbr>.apply</code> setzt das Dokument mit
+      dem Stylesheet, wie es dasteht, und antwortet mit einem von vier
+      Dingen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ held }</code></dt>
+<dd class="listitem"><p class="para">Der Server findet einen Fehler in einem geöffneten Text
+            (<code class="methodname">Sheets<wbr>.severe</code>). Die Satzmaschine
+            wird nicht gefragt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ same }</code></dt>
+<dd class="listitem"><p class="para">Nichts steht aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ set, paths }</code></dt>
+<dd class="listitem"><p class="para">Die ausstehenden Texte wurden in die Dateien der
+            Satzmaschine geschrieben,
+            <code class="methodname">Editor<wbr>.restyle</code> hat das Dokument als
+            Ganzes gesetzt, und diese Texte gelten nun als die, die der
+            Satzmaschine gegeben wurden
+            (<code class="property">given</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ failed, message }</code></dt>
+<dd class="listitem"><p class="para">Die Satzmaschine hat das Stylesheet nicht angenommen.
+            Die Seiten sind, wie sie waren, und was die Satzmaschine
+            gemeldet hat, wird an den Stellen aufbewahrt, für die es
+            gilt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="methodname">Coupled.save</code> schreibt jeden
+      geänderten Text in seine Datei, es sei denn, die Datei ist nicht
+      mehr so, wie sie beim Lesen war; für eine solche Datei lautet die
+      Antwort <code class="literal">refused</code>.
+      <code class="methodname">Coupled.lies</code> erfährt von Dateien, die von
+      anderer Hand geschrieben wurden, und reicht jede an
+      <code class="methodname">Sheets.lies</code> weiter.</p>
+<p class="para"><span id="dev-sheet-coupled-indexterm-3" class="indexterm"></span>Welche
+      Regel was erzeugt hat, wird bei den Seiten erfragt, in beiden
+      Richtungen. Was eine Seite sagt und wie
+      <code class="classname">Geometry</code> antwortet
+      (<code class="methodname">rules_of</code>,
+      <code class="methodname">set_by</code>,
+      <code class="property">says_rules</code>), steht in
+      <a class="xref" href="dev-geometry.html#dev-geometry-rules">Abschnitt 11.3.10</a>; hier steht, was aus den
+      Antworten gemacht wird. <code class="methodname">Coupled<wbr>.set_for</code>
+      fragt in dem Zug, der ihm gegeben wird, nach den Regeln, die ein
+      Element dort gesetzt haben, wo es steht;
+      <code class="methodname">Coupled<wbr>.placed</code> ordnet jeder Regel aus
+      deren Ketten ihre Stelle in den Texten zu, wie sie dastehen, und
+      öffnet dazu die Datei; <code class="methodname">Coupled<wbr>.made_for</code>
+      tut beides. <code class="methodname">Coupled<wbr>.made_by</code> führt von einer
+      Stelle in einer Regel oder von der <code class="literal">id</code>, die eine
+      frühere Antwort geliefert hat, zu den Rechtecken und Elementen,
+      die diese Regel gesetzt hat. Bei einer Satzmaschine, die die
+      Regeln nicht nennt, liefert <code class="methodname">made_for</code>
+      nichts, und <code class="methodname">made_by</code> sagt
+      <code class="literal">known: false</code>; das Bedienfeld greift dann auf
+      das zurück, was der Server weiß: die Regeln, die für ein Element
+      dieses Namens gelten können.</p>
+</section>
+<section id="dev-sheet-panel" class="section">
+<h2 class="title"><span class="label">17.6. </span>Das Bedienfeld</h2>
+<p class="para"><span id="dev-sheet-panel-indexterm-1" class="indexterm"></span><code class="function">sheet_<wbr>panel</code>
+      füllt ein Element mit den Dateien, unter denen zu wählen ist, der
+      Gliederung, den Schaltflächen, einer Zeile, die etwas mitteilt,
+      dem Aufruf, in dem die Schreibmarke steht, der Textfläche und
+      einer Liste: was falsch ist, und darüber eine Liste von Stellen,
+      nach der gefragt wurde. Die Funktion ist eine einzige Closure, und
+      vier Dinge darin tragen den Rest:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">run</code></dt>
+<dd class="listitem"><p class="para">Der eigene Zug des Bedienfelds: eine Kette von Promises.
+            Was immer den Server fragt, wird hier eingereiht, damit die
+            Frage dem Text gilt, wie er dann ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">current</code>, <code class="literal">colours</code></dt>
+<dd class="listitem"><p class="para">Der Pfad der gezeigten Datei und ihre Farben nach
+            Zeilen, mit der Version des Textes, für die sie genannt
+            wurden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">found</code></dt>
+<dd class="listitem"><p class="para">Die Liste von Stellen, die gezeigt wird:
+            <code class="literal">{ title, where, again }</code>; dabei ist
+            <code class="property">again</code> der Weg, auf dem die Liste neu
+            erfragt wird, oder null.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fixes</code></dt>
+<dd class="listitem"><p class="para">Was der Server für die Probleme der gezeigten Datei
+            anbietet: <code class="literal">{ path, version, by }</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Seite gibt dem Bedienfeld, was sie darum herum tut:
+      <code class="property">on_edit</code> nach jeder Änderung eines Textes,
+      <code class="property">save</code>, <code class="property">on_rule</code> für „on
+      the pages“ (auf den Seiten), <code class="property">on_history</code> nach
+      einem Schritt, der zurückgenommen oder wiederhergestellt wurde,
+      und <code class="property">own</code>, eine Schaltfläche der Seite zwischen
+      denen des Bedienfelds. Was die Funktion zurückgibt, ist das, was
+      die Seite vom Bedienfeld verlangt: <code class="methodname">show</code>,
+      <code class="methodname">refresh</code>, <code class="methodname">rules_for</code>,
+      <code class="methodname">again</code>, <code class="property">listed</code>,
+      <code class="methodname">focused</code>, <code class="methodname">undo</code>,
+      <code class="methodname">redo</code>, <code class="methodname">can_undo</code>,
+      <code class="methodname">can_redo</code>,
+      <code class="methodname">settled</code> und die Befehle seiner Tasten.
+      Der Anteil der Seite – der Timer, der das Dokument setzt, die
+      Markierungen auf den Seiten und die Schaltflächen der Leiste –
+      steht in <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>
+      (<a class="xref" href="dev-app-page.html">Kapitel 19</a>).</p>
+<p class="para">Hat ein Verzeichnis kein Stylesheet, setzt die Seite das
+      Dokument mit einem, das sie erzeugt hat
+      (<a class="xref" href="dev-hints.html">Kapitel 15</a>) und das noch keine Datei ist. Das
+      Bedienfeld zeigt es wie jedes andere, denn sein Text liegt dort,
+      wo <code class="property">lying</code> ihn findet; die Seite gibt ein
+      <code class="property">write</code> mit, das für ein erzeugtes, noch nicht
+      behaltenes Stylesheet die Datei anlegt (ohne je eine zu
+      überschreiben, die schon da ist) und sie als das Stylesheet nennt,
+      mit dem das Verzeichnis gesetzt wird. Wer dann im Bedienfeld
+      speichert, behält damit zugleich das erzeugte Stylesheet.</p>
+</section>
+<section id="dev-sheet-key" class="section">
+<h2 class="title"><span class="label">17.7. </span>Ein Tastendruck im Stylesheet, bis zu neuen Seiten</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Der Browser setzt den Buchstaben in das Textfeld ein und
+          löst <code class="literal">input</code> aus.
+          <code class="methodname">Surface.#typed</code> bildet die Änderung,
+          rechnet sie in den Text um, zeichnet sie auf und ruft
+          <code class="property">on_input</code> auf.</p>
+</li>
+<li class="listitem"><p class="para">Der Listener des Bedienfelds verschiebt, noch innerhalb
+          dieses Ereignisses, die Offsets dessen, was es zeigt (die
+          aufgelisteten Stellen, die Farben der Zeile), verwirft die
+          Etiketten und reiht in seinen Zug ein:
+          <code class="methodname">Sheets.edit</code>, dann
+          <code class="function">painted</code>, das die Farben erfragt, die
+          Probleme und die Bereiche holt, die sich einklappen lassen,
+          und dann zeichnet; danach die Einrückung einer eben begonnenen
+          Zeile oder das, was an der Schreibmarke stehen kann. Der
+          Listener ruft <code class="property">on_edit</code> der Seite
+          auf.</p>
+</li>
+<li class="listitem"><p class="para">Einen Augenblick nach den Farben werden die Korrekturen
+          für die Probleme erfragt
+          (<code class="function">look_for_<wbr>fixes</code>).</p>
+</li>
+<li class="listitem"><p class="para">Die Seite startet mit jedem <code class="property">on_edit</code>
+          einen Timer von 0,7 Sekunden neu. Hat die Hand geruht, ruft
+          die Seite <code class="methodname">Coupled<wbr>.apply</code> auf, sagt in der
+          Zeile des Bedienfelds, was daraus geworden ist, und lässt das
+          Bedienfeld <code class="methodname">refresh</code> ausführen.</p>
+</li>
+<li class="listitem"><p class="para">Innerhalb des Zugs der Ansicht setzt der Editor das
+          Dokument als Ganzes mit den Dateien der Satzmaschine, wie sie
+          nun sind, und die Ansicht ruft
+          <code class="methodname">on_change</code> auf; der Listener der
+          Seite sieht dort eine andere Geometrie und fragt, hinter den
+          Befehlen, nach den Markierungen einer Regel und nach der
+          Liste „its rules“, wie sie jetzt sind.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-sheet-hold" class="section">
+<h2 class="title"><span class="label">17.8. </span>Was gelten muss: die Textfläche</h2>
+<section id="dev-sheet-own-history" class="section">
+<h3 class="title"><span class="label">17.8.1. </span>Das Zurücknehmen ist Sache der Textfläche selbst, und ein Stück wird mit <code class="code">setRangeText</code> eingesetzt</h3>
+<p class="para"><span id="dev-sheet-own-history-indexterm-1" class="indexterm"></span>Die
+        Textfläche überlässt das Zurücknehmen nie dem Browser und ändert
+        den Text nie mit <code class="code">document<wbr>.execCommand</code>. Die Tasten
+        (die Befehlstaste mit Z, mit Umschalt und Z, Strg und Y) werden
+        in <code class="literal">keydown</code> abgefangen, und
+        <code class="literal">beforeinput</code> mit
+        <code class="literal">historyUndo</code> oder <code class="literal">historyRedo</code>
+        wird unterbunden und von
+        <code class="methodname">Surface.undo</code> und
+        <code class="methodname">Surface.redo</code> beantwortet.
+        <code class="methodname">Surface.#apply</code> ändert das Textfeld mit
+        <code class="code">setRangeText</code>, das nicht über den Stack des Browsers
+        geht, und ruft <code class="methodname">#typed</code> selbst auf, da
+        kein <code class="literal">input</code>-Ereignis darauf folgt.</p>
+<p class="para">Der Grund: Der Browser hat für die ganze Seite einen
+        einzigen Stack dessen, was sich zurücknehmen lässt. Jede Datei
+        eines Stylesheets behält ihr Textfeld, während eine andere
+        gezeigt wird; wer in der sichtbaren Datei mit einer Taste
+        zurücknahm, nahm deshalb in einem Textfeld zurück, das nicht
+        sichtbar war. Auch ein Stück, das mit
+        <code class="code">execCommand</code> eingesetzt wird, wäre ein Schritt
+        dieses einen Stacks. Mit einem eigenen Verlauf der Textfläche
+        hat jeder Text seine Schritte, und keiner wird in einem anderen
+        zurückgenommen.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code> sichert die
+        Schritte, die Tasten und <code class="literal">beforeinput</code>; der
+        Test sichert auch, dass ein Zurücknehmen im Text unter einem
+        Schlüssel nichts im Text unter einem anderen zurücknimmt.</p>
+</section>
+<section id="dev-sheet-input-inside" class="section">
+<h3 class="title"><span class="label">17.8.2. </span><code class="property">on_input</code> wird innerhalb des Aufrufs aufgerufen, der den Text geändert hat</h3>
+<p class="para"><code class="methodname">Surface.put</code>,
+        <code class="methodname">undo</code>, <code class="methodname">redo</code>
+        und <code class="methodname">group</code> haben
+        <code class="property">on_input</code> für jede Änderung aufgerufen,
+        bevor sie zurückkehren, und ein Tastendruck hat es aufgerufen,
+        bevor sein <code class="literal">input</code>-Ereignis vorüber ist. Was
+        immer also fragt „hat das etwas geändert“ oder „ist der Text
+        noch der, zu dem der Server gefragt wurde“, nimmt den Text, wie
+        er <em class="emphasis">vor</em> dem Aufruf war, und vergleicht
+        damit. Code, der erst nach dem Aufruf verglich, und zwar mit
+        einem Text, den der Listener schon auf den neuesten Stand
+        gebracht hatte, schloss daraus, dass sich nichts geändert habe,
+        und eine Vervollständigung wurde zweimal eingesetzt.
+        <code class="methodname">Surface.#typed</code> selbst vergleicht den
+        Wert des Textfelds mit <code class="property">shown</code>, dem Text, wie
+        er war.</p>
+<p class="para">Zwei Stellen in <code class="filename">web<span class="nb">/s</span>heet.mjs</code> zeigen
+        das Muster: <code class="function">sync</code> nimmt
+        <code class="literal">surface.text</code>, bevor es die Unterschiede
+        einsetzt, und schaltet <code class="literal">quiet</code> ein, damit der
+        eigene Listener des Bedienfelds dem Server nicht mitteilt, was
+        der Server schon hat; <code class="function">indent</code> entscheidet vor
+        seinem ersten <code class="methodname">put</code>, ob die Hand
+        weitergetippt hat (<code class="literal">stale</code>).</p>
+</section>
+<section id="dev-sheet-caret-change" class="section">
+<h3 class="title"><span class="label">17.8.3. </span>Eine Änderung zwischen gleichen Buchstaben wird dort gemeldet, wo die Schreibmarke sie vorgenommen hat</h3>
+<p class="para"><code class="function">changed</code> findet den kleinsten
+        Unterschied zweier Texte, und zwischen gleichen Buchstaben ist
+        dieser Unterschied mehrdeutig: Ein Leerzeichen, das zwischen
+        Leerzeichen getippt wird, oder ein Zeilenende, das am Ende einer
+        Zeile getippt wird, auf die eine leere Zeile folgt, wird beim
+        letzten der gleichen Zeichen gefunden.
+        <code class="methodname">Surface.#typed</code>
+        verschiebt deshalb, was eingesetzt wurde, dorthin, wo es laut
+        Schreibmarke eingesetzt wurde (die Schreibmarke steht hinter dem,
+        was hereingekommen ist), und was gelöscht wurde, an die
+        Schreibmarke, wenn der Text zwischen den beiden Stellen gleich
+        lautet.</p>
+<p class="para">Sonst wird ein Zeilenende, das am Ende einer Zeile getippt
+        wurde, als das Zeilenende der Zeile darunter aufgezeichnet. Wird
+        es zurückgenommen, steht die Schreibmarke dort, eine Zeile
+        unter der Stelle, an der die Taste gedrückt wurde.
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> tippt ein Leerzeichen
+        zwischen Leerzeichen und sichert, wo es gemeldet wird und wo
+        die Schreibmarke steht, wenn es zurückgenommen wird.</p>
+</section>
+<section id="dev-sheet-offsets" class="section">
+<h3 class="title"><span class="label">17.8.4. </span>Jeder Offset ist einer des wirklichen Textes</h3>
+<p class="para"><span id="dev-sheet-offsets-indexterm-1" class="indexterm"></span><code class="property">text</code>,
+        <code class="property">starts</code>, <code class="property">caret</code>,
+        <code class="property">selection</code>, <code class="methodname">put</code>,
+        <code class="methodname">go</code>, <code class="methodname">place</code>,
+        <code class="methodname">at</code>, <code class="property">wrong</code>,
+        <code class="property">marked</code>, <code class="property">foldable</code>,
+        eine gemeldete Änderung und ein aufbewahrter Schritt zählen alle
+        im wirklichen Text. Nur die Textfläche selbst liest
+        <code class="literal">area.selectionStart</code>,
+        <code class="literal">area.selectionEnd</code> oder
+        <code class="literal">area.value</code>, und nur über
+        <code class="methodname">#inner</code> und
+        <code class="methodname">#outer</code>.</p>
+<p class="para">Code außerhalb der Textfläche, der das Textfeld unmittelbar
+        liest, arbeitet richtig, bis die erste Zeile eingeklappt wird;
+        dann ist jeder Offset
+        hinter der Einklappung um die Länge des Eingeklappten zu klein:
+        Eine Vervollständigung ersetzt das falsche Stück, ein Problem
+        wird einige Zeilen zu hoch unterstrichen. Das Bedienfeld braucht
+        das Textfeld für nichts außer
+        <code class="literal">readOnly</code>.</p>
+<p class="para">Die zweite Hälfte von <code class="filename">tests/<wbr>web/<wbr>code.mjs</code>
+        sichert es: Dieselben zufällig gezogenen Befehle werden einer
+        Textfläche gegeben, die einklappt, und einer, die es nicht tut;
+        nach jedem Befehl haben beide denselben Text und dieselbe
+        Schreibmarke, die gemeldeten Änderungen ergeben zusammen diesen
+        Text, und das Textfeld hält genau den Text ohne die
+        eingeklappten Zeilen.</p>
+</section>
+<section id="dev-sheet-junction" class="section">
+<h3 class="title"><span class="label">17.8.5. </span>Das eine Zeilenende, das vor eingeklappten Zeilen gezeigt wird, sind zwei Zeilenenden</h3>
+<p class="para">Sind Zeilen eingeklappt, ist das Zeilenende am Ende der
+        Zeile vor ihnen auf dem Bildschirm zugleich das Zeilenende vor
+        der Zeile hinter ihnen. Im Text sind das zwei: das bei
+        <code class="literal">from - 1</code> und das bei
+        <code class="literal">to - 1</code>. Eine Taste, die dieses eine gezeigte
+        Zeichen löscht, meint eines der beiden Zeilenenden, und welches,
+        hängt von der Taste ab: Die Taste, die rückwärts löscht, am
+        Anfang der Zeile dahinter gedrückt, meint das zweite; die Taste, die
+        vorwärts löscht, am Ende der Zeile davor gedrückt, meint das
+        erste. Der Unterschied der beiden Texte kann das nicht sagen;
+        deshalb bewahrt der <code class="literal">beforeinput</code>-Listener den
+        <code class="literal">inputType</code> des Ereignisses in
+        <code class="property">erasing</code> auf, und
+        <code class="methodname">#typed</code> liest ihn. Einfach über
+        <code class="methodname">#inner</code> umgerechnet, würde die Änderung
+        von <code class="literal">from - 1</code> bis <code class="property">to</code>
+        reichen und jede eingeklappte Zeile löschen.</p>
+<p class="para">In beiden Fällen wird die Einklappung wieder ausgeklappt,
+        und die Zeile, die verbunden wird, ist der richtige Nachbar
+        dessen, was der Autor gesehen hat. Die Hand eines Tests muss
+        <code class="literal">beforeinput</code> auslösen, bevor sie löscht, wie
+        ein Browser es tut; <code class="literal">backspace</code> und
+        <code class="literal">erase_<wbr>forward</code> in
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> tun es.</p>
+</section>
+<section id="dev-sheet-reached" class="section">
+<h3 class="title"><span class="label">17.8.6. </span>Was eine Änderung erreicht, wird zuerst wieder ausgeklappt</h3>
+<p class="para"><code class="methodname">Surface.#reached</code> nennt die
+        Einklappungen, die eine Änderung berührt: eine, bei der das
+        Zeilenende vor ihr oder irgendetwas von ihr in dem Stück liegt,
+        und eine, unmittelbar vor die ein Zeilenende eingesetzt wird.
+        <code class="methodname">#apply</code> nimmt diese aus
+        <code class="property">folds</code> heraus und zeigt den Text neu,
+        <em class="emphasis">bevor</em> es das Stück einsetzt, damit
+        <code class="methodname">#outer</code> in ein Textfeld umrechnet, das
+        die Zeilen hat; <code class="methodname">#typed</code> nimmt sie nach
+        einem Tastendruck heraus und zeigt den Text dann neu.
+        Einklappungen hinter der Änderung verschieben sich um deren
+        Länge. Ein Buchstabe, der am Ende der Zeile vor einer
+        Einklappung oder am Anfang der Zeile dahinter getippt wird,
+        erreicht nichts, und die Zeilen bleiben eingeklappt.</p>
+<p class="para">Eine Auswahl, die eine Einklappung ganz überdeckt und
+        gelöscht oder überschrieben wird, nimmt die Zeilen mit, wie sie
+        mitnimmt, was zu sehen ist: Das in den Text umgerechnete Stück
+        beginnt vor diesen Zeilen und endet hinter ihnen. Dasselbe muss
+        für Kopieren und Ausschneiden gelten, die der Browser allein mit
+        dem Wert des Textfelds ausführen würde: Die Listener von
+        <code class="literal">copy</code> und <code class="literal">cut</code> geben der
+        Zwischenablage das Stück des wirklichen Textes. Ein Sprung
+        (<code class="methodname">go</code>) in eingeklappte Zeilen und eine
+        Schreibmarke, die der Methode <code class="methodname">put</code> für
+        eine Stelle darin mitgegeben wird, klappen diese Zeilen über
+        <code class="methodname">Surface.#open</code> wieder aus.</p>
+<p class="para">Ein neuer Weg, den Text zu ändern, der nicht über
+        <code class="methodname">#apply</code> oder
+        <code class="methodname">#typed</code> führt, hinterlässt
+        Einklappungen, deren Offsets nicht mehr an einem Zeilenanfang
+        liegen. <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> prüft nach jedem
+        Befehl, dass jede Einklappung aus ganzen Zeilen besteht und dass
+        Einklappungen getrennt liegen.</p>
+</section>
+<section id="dev-sheet-step-peeks" class="section">
+<h3 class="title"><span class="label">17.8.7. </span>Eine Frage schließt keinen Schritt</h3>
+<p class="para"><code class="methodname">Surface.step</code> liefert, was der
+        letzte Schritt, der sich zurücknehmen lässt, geändert hat.
+        Während mehrere Änderungen als eine eingesetzt werden, liefert
+        es die bisherigen, aus <code class="property">together</code>, und lässt
+        die Gruppe offen.</p>
+<p class="para">Die Seite stellt diese Frage nach jeder Änderung über
+        <code class="methodname">can_undo</code> des Bedienfelds, um
+        anzuzeigen, ob ihre Schaltfläche zum Zurücknehmen aktiv ist. Als
+        die Frage die offene Gruppe noch schloss, wurde bei einem
+        Ersetzen an neunzehn Stellen neunzehnmal mittendrin gefragt, und
+        aus dem Ersetzen wurden neunzehn Schritte. Unter node fragt
+        nichts zwischendurch, es sei denn, ein Test sorgt dafür:
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> fragt aus
+        <code class="property">on_input</code> heraus, während drei Stücke
+        eingesetzt werden, und sichert, dass sie weiterhin ein Schritt
+        sind.</p>
+</section>
+<section id="dev-sheet-kept" class="section">
+<h3 class="title"><span class="label">17.8.8. </span>Ein Text, der nicht gezeigt wird, wird mit <code class="methodname">change_kept</code> geändert</h3>
+<p class="para">Eine Korrektur, ein Ersetzen in allen Dateien und das
+        Umbenennen eines Namens ändern Dateien, die nicht zu sehen
+        sind. <code class="methodname">Surface<wbr>.change_kept</code> nimmt den
+        Schlüssel eines solchen Textes, den Text, wie er ist, und die
+        Änderungen entgegen, jede bezogen auf den Text, wie die vorige
+        ihn hinterlassen hat, und macht aus ihnen einen Schritt im
+        Verlauf dieses Textes, der sich zurücknehmen lässt, wenn der
+        Text gezeigt wird. Was darin eingeklappt war, wird wieder
+        ausgeklappt, da seine Zeilen nicht mehr dieselben sind, und der
+        Wert des aufbewahrten Textfelds wird neu belegt, damit
+        <code class="methodname">Surface.set</code> den Text findet, den es
+        erwartet, und den Verlauf behält. Für den Text, der gezeigt
+        wird, setzt derselbe Aufruf die Änderungen als eine Gruppe
+        ein.</p>
+<p class="para">Das Bedienfeld tut das in <code class="function">change_<wbr>files</code>
+        und meldet jede Änderung einer Datei, die nicht gezeigt wird,
+        selbst an <code class="methodname">Sheets.edit</code>; für die gezeigte
+        Datei geschieht es durch <code class="property">on_input</code> der
+        Textfläche. Wer
+        nur <code class="classname">Sheets</code> ändert, lässt dem
+        aufbewahrten Textfeld den alten Text: Wird die Datei gezeigt,
+        sieht <code class="methodname">set</code> einen anderen Text und
+        erzeugt ein neues Textfeld, und die Änderung lässt sich dort
+        nicht mehr zurücknehmen.
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> sichert es für einen
+        Text, der zuvor gezeigt wurde, und für einen, der nie gezeigt
+        wurde.</p>
+</section>
+</section>
+<section id="dev-sheet-hold-texts" class="section">
+<h2 class="title"><span class="label">17.9. </span>Was gelten muss: die Texte und das Dokument</h2>
+<section id="dev-sheet-surface-first" class="section">
+<h3 class="title"><span class="label">17.9.1. </span>Der Text der Textfläche ist der Text, und <code class="classname">Sheets</code> folgt</h3>
+<p class="para"><span id="dev-sheet-surface-first-indexterm-1" class="indexterm"></span>Ein
+        Tastendruck ändert die Textfläche sofort und reiht
+        <code class="methodname">Sheets.edit</code> in den Zug des Bedienfelds
+        ein. Bis dieser Zug an der Reihe war, ist
+        <code class="methodname">Sheets.text</code> der ältere Text, und eine
+        Antwort des Servers gilt dem älteren Text. Daraus folgt: Was das
+        Bedienfeld den Server fragt, fragt es innerhalb von
+        <code class="function">run</code>, hinter den Änderungen, die davor
+        eingereiht wurden; was es in den Text einsetzt, prüft es an
+        <code class="literal">surface.text</code>; und eine Antwort wird
+        verworfen, wenn die gezeigte Datei oder die Version bei ihrem
+        Eintreffen eine andere ist (<code class="function">painted</code>
+        vergleicht die Version, für die die Farben genannt wurden,
+        <code class="function">complete</code> und <code class="function">around</code>
+        die Schreibmarke).</p>
+<p class="para">Die Einrückung einer eben begonnenen Zeile zeigt, wozu das
+        dient: Die Änderungen des Servers gelten dem Text, den er hatte,
+        eine Hand kann weitergetippt haben, und
+        <code class="function">indent</code> setzt nur die Änderungen ein, die
+        noch Leerraum am Anfang einer Zeile im Text der Textfläche
+        ersetzen, und überlässt die Schreibmarke der Hand, wenn die
+        beiden Texte sich unterscheiden.</p>
+</section>
+<section id="dev-sheet-apply-catches" class="section">
+<h3 class="title"><span class="label">17.9.2. </span><code class="methodname">Coupled<wbr>.apply</code> fängt die Ablehnung der Satzmaschine innerhalb des Zugs der Ansicht ab und gibt der Satzmaschine zurück, was sie zuletzt angenommen hat</h3>
+<p class="para">Der Aufruf von <code class="methodname">Editor<wbr>.restyle</code> steht
+        in einem <code class="literal">try</code> innerhalb der Funktion, die
+        <code class="property">run</code> übergeben wird, nicht darum herum. Die
+        Anwendung lauscht auf <code class="property">on_unset</code>
+        (<a class="xref" href="dev-editor.html#dev-editor-unset">Abschnitt 12.5.8</a>), und ein Fehler, der dort
+        den Zug der Ansicht verlässt, wird so verstanden, dass der
+        letzte Befehl des Dokuments ein Dokument erzeugt hat, das das
+        Stylesheet nicht setzt: Die Ansicht würde wegen eines Fehlers im
+        Stylesheet einen Schritt des Dokuments zurücknehmen.</p>
+<p class="para">Nach einer Ablehnung enthalten die Dateien der Satzmaschine
+        ein Stylesheet, das sie nicht laden kann, und auch der nächste
+        Tastendruck im Dokument würde scheitern. Deshalb schreibt
+        <code class="methodname">apply</code> die Texte, die zuvor gegeben
+        wurden (<code class="property">given</code>; sonst die, die im
+        Verzeichnis liegen), in die Dateien der Satzmaschine zurück und
+        ruft <code class="methodname">renew</code> der Satzmaschine auf, damit
+        sie diese Texte liest (<a class="xref" href="dev-engine.html#dev-engine-restyle">Abschnitt 10.4.8</a>). Die
+        abgelehnten Texte stehen weiter aus; sind sie richtig getippt,
+        werden sie erneut angewandt.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> gibt der
+        Satzmaschine einen Wert, den nur sie beurteilen kann, und
+        sichert, dass die Seiten sind, wie sie waren, dass die Meldung
+        der Satzmaschine an ihrer Stelle steht, dass ein Tastendruck im
+        Dokument danach gesetzt wird und dass der abgelehnte Text
+        weiterhin von dem abweicht, was die Satzmaschine hat.</p>
+</section>
+<section id="dev-sheet-engine-said" class="section">
+<h3 class="title"><span class="label">17.9.3. </span>Was die Satzmaschine über einen Text gesagt hat, gilt nur für diesen Text</h3>
+<p class="para"><code class="methodname">Sheets.edit</code> und
+        <code class="methodname">Sheets<wbr>.replace</code> löschen, was die
+        Satzmaschine über die Datei gesagt hat, die sie ändern, und ein
+        Setzen, das gelingt, löscht alle ihre Meldungen. Die
+        Satzmaschine nennt eine Zeile und eine Spalte des Textes, den
+        sie gelesen hat; einen Tastendruck später steht dort ein anderes
+        Wort, und eine aufbewahrte Meldung würde etwas unterstreichen,
+        auf das sie sich nie bezogen hat.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> sichert, dass das
+        Problem der Satzmaschine mit der ersten Änderung seiner Datei
+        verschwunden ist.</p>
+</section>
+<section id="dev-sheet-stands" class="section">
+<h3 class="title"><span class="label">17.9.4. </span>Eine Stelle, die die Satzmaschine nennt, ist eine Stelle in dem Text, den sie angenommen hat</h3>
+<p class="para">Eine Regel, die die Seiten nennen, hat eine Datei, eine
+        Zeile und ein Zeichen, gezählt in dem Text, mit dem die
+        Satzmaschine das Dokument gesetzt hat. In die Texte kann seither
+        getippt worden sein. <code class="methodname">Coupled.#stands</code>
+        rechnet die Stelle in den Text um, der der Satzmaschine gegeben
+        wurde (<code class="property">given</code>), sonst in den, der im
+        Verzeichnis liegt (<code class="property">lying</code>), und verschiebt
+        sie um das eine Stück, in dem sich dieser Text und der Text, wie
+        er dasteht, unterscheiden. Wer eine Stelle der Satzmaschine
+        liest, nimmt diesen Weg; <code class="methodname">placed</code> und
+        <code class="methodname">made_by</code> tun es. Würde die Stelle
+        unmittelbar in dem Text gesucht, wie er dasteht, läge sie nach
+        dem ersten Druck der Eingabetaste oberhalb von ihr um eine Zeile
+        daneben, und „its rules“ führte zu der Regel über derjenigen,
+        die das Element gesetzt hat.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> tippt Zeilen über
+        einer Regel ein, ohne das Dokument zu setzen, und sichert, dass
+        die Regel, die ein Element gesetzt hat, dort gefunden wird, wo
+        sie jetzt steht, und dass sie gesetzt hat, was sie gesetzt
+        hat.</p>
+</section>
+<section id="dev-sheet-rule-again" class="section">
+<h3 class="title"><span class="label">17.9.5. </span>Eine Regel wird an ihrem Namen, ihrem Modus und ihrer Nummer unter diesen wiedererkannt</h3>
+<p class="para">Die Markierungen von „on the pages“ folgen den Seiten: Nach
+        jedem Setzen wird nach derselben Regel erneut gefragt. Ihr
+        Offset taugt nicht als Name für sie, da sich der Text um sie
+        herum ändert. <code class="methodname">Sheets<wbr>.form_at</code> liefert die
+        Regel, in der eine Stelle liegt, mit <code class="property">nth</code>:
+        der wievielte Eintrag dieses Namens in diesem Modus sie
+        ist; <code class="methodname">Sheets<wbr>.form_<wbr>again</code> findet sie
+        anhand von Name, Modus und dieser Nummer;
+        <code class="methodname">Coupled<wbr>.made_by</code> gibt die drei mit dem
+        Pfad als <code class="literal">id</code> zurück und nimmt sie anstelle
+        eines Offsets entgegen.</p>
+<p class="para">Eine Form wird an dem Wort erkannt, mit dem sie beginnt
+        (<code class="literal">element</code>, <code class="literal">default</code>,
+        <code class="literal">root</code>, <code class="literal">id</code>). Dieses Wort
+        wird aus dem Text gelesen, da eine Prozedur
+        <code class="literal">root</code> heißen darf.
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> findet die Regel
+        einer Tabellenzeile anhand dessen wieder, was sie ist, nachdem
+        mit einem Stylesheet gesetzt wurde, das eine Regel mehr hat.</p>
+</section>
+<section id="dev-sheet-rows" class="section">
+<h3 class="title"><span class="label">17.9.6. </span>Eine Listenzeile wird aus ihrer Stelle erzeugt, sooft die Liste gezeigt wird</h3>
+<p class="para">Die Liste von Stellen bewahrt
+        <code class="literal">{ path, from, to }</code> auf, nicht die Zeile, die
+        dort gelesen wurde. <code class="function">found_rows</code> liest die
+        Zeile und ihre Nummer jedes Mal, wenn die Liste erzeugt wird,
+        und <code class="property">on_input</code> des Bedienfelds verschiebt die
+        Stellen hinter einer Änderung um deren Länge. Eine Liste, die
+        ihre Zeilen als Text aufbewahrte, zeigte nach dem ersten
+        Tastendruck darüber eine veraltete Zeile und eine veraltete
+        Nummer, und ein Klick führte dorthin, wo die Stelle gewesen
+        war.</p>
+</section>
+<section id="dev-sheet-asked-behind" class="section">
+<h3 class="title"><span class="label">17.9.7. </span>Was eine Änderung der Seiten neu erfragt, wird hinter den Befehlen erfragt, nie über den Zug der Ansicht</h3>
+<p class="para">Der Listener der Seite für eine Änderung
+        (<code class="function">rules_told</code>, einer von denen, die die
+        Ansicht in <code class="methodname">on_change</code> aufruft) läuft
+        innerhalb des Zugs der Ansicht
+        (<a class="xref" href="dev-view.html#dev-view-told">Abschnitt 13.5.2</a>). Er fragt dort nichts. Er
+        stellt fest, dass <code class="literal">editor<wbr>.geometry</code> ein anderes
+        Objekt oder der Maßstab ein anderer ist als beim letzten Mal, und fragt,
+        von einem Timer ausgelöst, über eine Funktion, die sich ohne
+        <code class="methodname">View.run</code> an
+        <code class="literal">view.busy</code> hängt:
+        <code class="methodname">Coupled<wbr>.made_by</code> und
+        <code class="methodname">Coupled<wbr>.set_for</code> nehmen dafür den Weg,
+        auf dem sie fragen, als Option <code class="literal">run</code>
+        entgegen.</p>
+<p class="para"><code class="methodname">View.run</code> bringt den Bildschirm auf
+        den neuesten Stand und ruft <code class="methodname">on_change</code>
+        auf, wenn sein Befehl fertig ist. Wer von
+        <code class="methodname">on_change</code> aufgerufen wurde und auf
+        demselben Weg fragt, gerät deshalb in eine Schleife: von einer
+        Änderung erfahren, fragen, von einer Änderung erfahren. Und die
+        Liste wird nur neu erfragt, solange das Bedienfeld zu sehen ist;
+        bei verborgenem Bedienfeld fragte jeder Tastendruck im Dokument
+        die Seiten und den Server nach einer Liste, die niemand
+        las.</p>
+</section>
+<section id="dev-sheet-turn-holds-nothing" class="section">
+<h3 class="title"><span class="label">17.9.8. </span>Der Zug des Bedienfelds hält nichts, während der Editor gefragt wird</h3>
+<p class="para">Zwei Züge können aufeinander warten. Die Seite wartet aus
+        dem Zug der Ansicht heraus auf <code class="methodname">refresh</code>
+        des Bedienfelds, wenn Dateien des Verzeichnisses übernommen
+        wurden. Hielte der Zug des Bedienfelds in diesem Augenblick eine
+        Frage an den Editor, die den Zug der Ansicht braucht
+        (<a class="xref" href="dev-view.html#dev-view-turn">Abschnitt 13.5.1</a>), würde keiner von beiden
+        enden.</p>
+<p class="para">Deshalb ist die Reihenfolge in
+        <code class="function">sheet_<wbr>panel</code> festgelegt.
+        <code class="methodname">rules_for</code> fragt, was die Seiten sagen
+        (<code class="literal">made(false)</code>), <em class="emphasis">bevor</em> es
+        <code class="function">run</code> betritt; der Weg, auf dem eine Liste
+        neu erfragt wird, tut dasselbe und reiht erst dann die Liste
+        ein. <code class="methodname">refresh</code> reiht seine eigene Arbeit
+        ein, gibt dieses Promise zurück und beginnt das erneute Fragen
+        dahinter, ohne darauf zu warten. Ein neuer Befehl des
+        Bedienfelds, der sowohl den Server als auch den Editor braucht,
+        fragt zuerst den Editor, außerhalb von
+        <code class="function">run</code>.</p>
+</section>
+<section id="dev-sheet-fixes-version" class="section">
+<h3 class="title"><span class="label">17.9.9. </span>Eine Korrektur wird für eine Version eines Textes angeboten</h3>
+<p class="para"><span id="dev-sheet-fixes-version-indexterm-1" class="indexterm"></span>Die
+        Antwort des Protokolls auf „was lässt sich hier korrigieren“
+        sagt nicht, für welches Problem eine Aktion gedacht ist. Deshalb
+        fragt <code class="function">look_for_<wbr>fixes</code> Problem für Problem
+        (<code class="methodname">Sheets<wbr>.fixes</code>, jedes mit seiner einen
+        Diagnose), das schwerste zuerst und nicht mehr als
+        hundertfünfzig, einen Augenblick nach den Farben, und gibt auf,
+        sobald die gezeigte Datei oder ihre Version eine andere ist. Was
+        es gefunden hat, wird mit dieser Version aufbewahrt, und
+        <code class="function">fixes_of</code> liefert für jede andere nichts:
+        Die Änderungen einer Korrektur sind in Offsets des Textes
+        angegeben, für den sie angeboten wurde. Die erste Änderung des
+        Textes verwirft auch die Etiketten hinter den Zeilen. Wird die
+        Schaltfläche einer Listenzeile angeklickt, nachdem der Text
+        weitergeschrieben wurde, sagt sie das und tut nichts.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> sichert, was der
+        Server für jede Falle eines Stylesheets anbietet, und dass die
+        eingesetzten Änderungen kein Problem übrig lassen; dass eine
+        veraltete Korrektur nicht eingesetzt wird, ist Sache des
+        Bedienfelds, und keine Suite sichert es.</p>
+</section>
+<section id="dev-sheet-files-told" class="section">
+<h3 class="title"><span class="label">17.9.10. </span>Eine Datei, die sich unter der Seite ändert, wird dreimal mitgeteilt</h3>
+<p class="para">Der Server liest die Dateien der Spezifikation aus einem
+        eigenen Dateisystem, wie die Satzmaschine. Übernimmt die Seite
+        Dateien, die ein anderes Programm geschrieben hat, legt sie diese
+        dem Server vor (<code class="literal">files<wbr>.write</code> des
+        <code class="classname">ServerBeside</code>; sie reisen mit der nächsten
+        Nachricht), teilt dem Server mit, dass sie sich geändert haben
+        (<code class="methodname">files_<wbr>changed</code>), und ruft
+        <code class="methodname">Coupled.lies</code> auf, das jeden geöffneten
+        Text übernimmt, der hier unverändert ist, und jeden festhält,
+        der geändert ist. Nach einem Speichern tut die Seite die ersten
+        beiden Dinge für das, was geschrieben wurde
+        (<code class="property">wrote</code>). Bei einem neuen Weg, auf dem sich
+        eine Datei des Verzeichnisses unter der Seite ändert, sind alle
+        drei fällig; sonst beurteilt der Server eine Spezifikation, die
+        die Satzmaschine nicht mehr hat, und ein späteres Speichern
+        schreibt einen alten Text über eine neue Datei.</p>
+<p class="para">Ein Text, der festgehalten wird, wurde der Satzmaschine so
+        vorgelegt, wie die andere Hand ihn geschrieben hat; deshalb
+        vermerkt <code class="methodname">Coupled.lies</code> diesen Text als
+        <code class="property">given</code>: Was hier steht, steht dann aus, und
+        die Seite wendet es erneut an.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> prüft eine
+        übernommene Datei, eine festgehaltene und nicht überschriebene
+        Datei und dass zuletzt übernommen wird, was dort liegt.</p>
+</section>
+<section id="dev-sheet-fixed" class="section">
+<h3 class="title"><span class="label">17.9.11. </span>Eine Datei, die sich nicht Byte für Byte zurückschreiben lässt, wird gezeigt und nicht geändert</h3>
+<p class="para">Eine Datei wird als Text bearbeitet und mit den Bytes
+        geschrieben, aus denen sie bestand: Eine
+        Bytereihenfolge-Markierung und Zeilen, die auf CR LF enden,
+        werden in <code class="property">forms</code> vermerkt und wieder
+        geschrieben. Eine Datei, die nicht UTF-8 ist oder deren Zeilen
+        auf mehr als eine Art enden, hat keine solche Form.
+        <code class="methodname">Coupled<wbr>.fixed</code> liefert den Grund, das
+        Bedienfeld macht das Textfeld schreibgeschützt, und
+        <code class="methodname">pending</code>, <code class="methodname">save</code>
+        und <code class="function">change_<wbr>files</code> übergehen sie. Ein Befehl,
+        der in mehrere Dateien schreibt, muss
+        <code class="methodname">fixed</code> für jede fragen, wie
+        <code class="function">change_<wbr>files</code> es tut, und die nennen, die
+        er übergangen hat. <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>
+        prüft beide Arten von Dateien.</p>
+</section>
+<section id="dev-sheet-server-again" class="section">
+<h3 class="title"><span class="label">17.9.12. </span>Einem Server, der stehen geblieben ist, wird erneut mitgeteilt, was ihm mitgeteilt wurde</h3>
+<p class="para">Ein Aufruf, der das Modul des Servers beendet, lässt vom
+        Server nichts übrig. dazzles <code class="classname">Server</code>
+        erzeugt mit der nächsten Nachricht eine neue Instanz. Aus den
+        Nachrichten, die es aufbewahrt hat, teilt es ihr zuerst mit, wie
+        der Server gestartet wurde, und übergibt ihr jeden geöffneten
+        Text mit seiner Version. Deshalb führen
+        <code class="classname">Sheets</code> und das Bedienfeld keine eigene
+        Liste, die noch einmal abzuspielen wäre, und deshalb geht
+        alles über die Nachrichten:
+        <code class="classname">ServerBeside</code> reicht sie nur weiter, eine
+        nach der anderen, jede mit den Dateien, die seit der letzten
+        geschrieben wurden. Ein Zustand des Servers, der durch etwas
+        anderes als eine Nachricht entsteht, ginge mit dem ersten Trap
+        verloren. <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> verwirft
+        die Instanz und sichert, dass die nächste Frage beantwortet wird
+        und die Probleme die der Texte sind, wie sie dastehen.</p>
+</section>
+<section id="dev-sheet-keys" class="section">
+<h3 class="title"><span class="label">17.9.13. </span>Die Tasten gehören dem, der den Fokus hat</h3>
+<p class="para"><span id="dev-sheet-keys-indexterm-1" class="indexterm"></span>Das
+        Dokument hat einen Verlauf und jede Datei des Stylesheets ihren
+        eigenen, und eine Taste nimmt dort zurück, wo die Tasten sind,
+        nie im anderen Verlauf. Ein gemeinsamer Verlauf für beide wurde
+        erwogen und nicht gebaut: Was eine Taste zurücknimmt, hinge dann
+        von der Reihenfolge der Arbeit zweier Hände ab, nicht davon, wohin der
+        Autor schaut.</p>
+<p class="para">Der Anteil der Module daran ist klein und muss es bleiben.
+        Der <code class="literal">keydown</code>-Listener der Textfläche hängt an
+        ihrem Textfeld und fragt <code class="property">on_key</code>, bevor der
+        Browser handelt; die Suchleiste hat einen eigenen
+        <code class="literal">keydown</code>-Listener, der die Befehlstaste mit F
+        daran hindert, zum Suchen im Dokument weiterzugehen. Das
+        Bedienfeld gibt <code class="methodname">focused</code>,
+        <code class="methodname">undo</code>, <code class="methodname">redo</code>,
+        <code class="methodname">can_undo</code> und
+        <code class="methodname">can_redo</code> zurück und ruft
+        <code class="property">on_history</code> auf. Damit ordnet die Seite ihre
+        beiden Schaltflächen dem zu, der die Tasten hat, fragt bei
+        <code class="literal">focusin</code> erneut und sagt, was wo zurückgenommen
+        wurde (<a class="xref" href="dev-app-page.html">Kapitel 19</a>). Eine Taste des
+        Bedienfelds, die auch die Listener des Dokuments kennen, muss im
+        Bedienfeld aufgehalten werden, und eine Schaltfläche der
+        Seite, die auf „den Text“ wirkt, muss zuerst
+        <code class="methodname">focused</code> fragen.</p>
+</section>
+<section id="dev-sheet-no-server" class="section">
+<h3 class="title"><span class="label">17.9.14. </span>Ohne den Sprachserver gibt es kein Bedienfeld, und die Tests sagen das namentlich</h3>
+<p class="para">Das Verzeichnis einer Satzmaschine, das aus einem älteren
+        dazzle gebaut wurde, hat kein
+        <code class="filename made">dssslls.wasm</code>. Die Anwendung
+        fragt einmal nach der Datei und zeigt die Schaltfläche
+        „stylesheet“ nur, wenn sie da ist (die Schaltfläche „its rules“
+        erscheint, wenn das Bedienfeld gestartet ist); nichts anderes
+        auf der Seite hängt davon ab.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> und
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> geben dann eine Zeile
+        aus, die mit ihrem Namen und <code class="literal">SKIP</code> beginnt,
+        und enden erfolgreich. Ein Test, der dort fehlschlägt oder aber
+        besteht, ohne zu sagen, dass er nichts gesichert hat, verbirgt
+        einen fehlenden Baustein des Builds
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> hat einen zweiten
+        solchen Fall: Bei einer Satzmaschine, deren Seiten die Regeln
+        nicht nennen, sichert der Test, dass nichts geantwortet wird und
+        die Liste so ausfällt, wie der Server allein sie ergibt, und
+        sagt das in seiner letzten Zeile.</p>
+</section>
+</section>
+<section id="dev-sheet-tests" class="section">
+<h2 class="title"><span class="label">17.10. </span>Die Tests</h2>
+<p class="para"><span id="dev-sheet-tests-indexterm-1" class="indexterm"></span><span id="dev-sheet-tests-indexterm-2" class="indexterm"></span><span id="dev-sheet-tests-indexterm-3" class="indexterm"></span>Drei
+      Tests von <code class="filename">tests/<wbr>web.sh</code> sichern den Baustein,
+      alle unter node.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code></dt>
+<dd class="listitem"><p class="para">Die Textfläche allein, mit den Stellvertreter-Elementen
+            aus <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code>, mit dem,
+            was eine Textfläche darüber hinaus verlangt, in einer
+            eigenen Klasse des Tests (<code class="code">setRangeText</code>,
+            <code class="code">replaceWith</code>, ein Buchstabe acht breit und eine
+            Zeile neunzehn hoch), und mit einer Uhr, die der Test
+            stellt.
+            Eine gemeldete Änderung; Schritte; jeder Text mit eigenem
+            Verlauf; 4000 zufällig gezogene Änderungen in drei Texten,
+            alle zurückgenommen und wiederhergestellt; eingeklappte
+            Zeilen Fall für Fall; dann 3000 Befehle derselben Hand an
+            einer Textfläche, die einklappt, und an einer, die es nicht
+            tut; was gezeichnet wird. Ein neuer Weg, auf dem sich der
+            Text ändert oder die Schreibmarke bewegt, gehört in diese
+            Hand; sonst sichert ihn nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Sheets</code> und
+            <code class="classname">Coupled</code> mit dem Server, einem echten
+            Editor und einer echten Satzmaschine: das Buch der
+            Testvorlage, dessen Stylesheet auf zwei Dateien aufgeteilt
+            wurde, die zusammen eine Spezifikation bilden. Alles, was der
+            Server antwortet; das Dokument, gesetzt mit dem Stylesheet, wie es
+            getippt wird, und eines, das die Satzmaschine ablehnt; die
+            Fallen eines Stylesheets und ihre Korrekturen; Suchen und
+            Ersetzen; ein eigenes Stylesheet über einem anderen;
+            Speichern, eine Datei, die von anderer Hand geschrieben
+            wurde, eine Datei, die nicht geändert werden darf; ein
+            Server, der stehen geblieben ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></dt>
+<dd class="listitem"><p class="para">Welche Regel was gesetzt hat, in beiden Richtungen, mit
+            <code class="function">rule_lines</code>; noch einmal, wenn in das
+            Stylesheet getippt, aber nicht damit gesetzt wurde, wenn mit
+            einer Regel mehr gesetzt wurde, und nach Tastendrücken im
+            Dokument, wobei ein Editor, dessen Satzmaschine ihre Seiten
+            aufbewahrt, an einem geprüft wird, der alles setzt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Jeder läuft für sich mit den einmal gebauten Bausteinen und
+      dem Verzeichnis einer Satzmaschine:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/code.mjs ~/core
+node --no-warnings tests/web/sheets.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/rules.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data</code></pre>
+<p class="para">Mit der Satzmaschine des Release geben sie aus, jeder in einer
+      langen Zeile, die so beginnt:</p>
+<pre class="screen">
+dazy-code: PASS (74 checks: the text surface without a browser -- ...
+dazy-sheets: PASS (116 checks: a stylesheet of two files with the language server for DSSSL kept as a page keeps it -- ...
+dazy-rules: PASS (55 checks: which rule of a stylesheet of two files set what -- ...</pre>
+<p class="para">und mit dem Verzeichnis einer Satzmaschine, das keinen
+      Sprachserver hat:</p>
+<pre class="screen">
+dazy-sheets: SKIP (no language server beside the engine: dssslls.wasm and dssslls.mjs of dazzle's web/build.sh dssslls)
+dazy-rules: SKIP (no language server beside the engine: dssslls.wasm and dssslls.mjs of dazzle's web/build.sh dssslls)</pre>
+<p class="para">Keine Suite führt <code class="function">sheet_<wbr>panel</code> aus: Seine
+      Leiste, seine Listen und seine Tasten brauchen den Fokus, das
+      Layout und die Ereignisse eines Browsers, und vom Bedienfeld ist
+      nur <code class="function">rule_lines</code> eine Funktion ohne Bildschirm.
+      Was oben über den Zug des Bedienfelds, über veraltete Korrekturen
+      und über die Tasten gesagt ist, wird durch Lesen und durch
+      Ausprobieren gesichert.</p>
+</section>
+<section id="dev-sheet-browser" class="section">
+<h2 class="title"><span class="label">17.11. </span>In einem Browser ausprobieren</h2>
+<p class="para">Wie ein Browser ohne Fenster gesteuert wird, steht in
+      <a class="xref" href="dev-testing.html">Kapitel 3</a>. Vier Dinge sind diesem Bedienfeld
+      eigen.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Seite merkt sich, dass das Bedienfeld offen war (der
+          Eintrag <code class="literal">dazy<span class="nb">-s</span>heet</code> im lokalen Speicher des
+          Browsers), und öffnet es in einem breiten Fenster von selbst.
+          Ein Treiber klickt die Schaltfläche „stylesheet“ nur an, wenn
+          das Element mit der ID <code class="literal">sheet</code> verborgen
+          ist.</p>
+</li>
+<li class="listitem"><p class="para">Eine Seite, die mit einem geänderten Stylesheet oder
+          Dokument verlassen wird, fragt nach
+          (<code class="literal">beforeunload</code>). Navigiert der Treiber
+          darüber hinweg, hängt jede seiner späteren Fragen, bis der
+          Dialog beantwortet ist: Lauschen Sie auf
+          <code class="literal">Page.javascriptDialogOpening</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">Input<wbr>.dispatchKeyEvent</code> tippt eine
+          Eingabetaste nur mit <code class="literal">text: "\r"</code> in das
+          Textfeld. Die Tasten, die einklappen, werden an ihrer Lage auf
+          der Tastatur erkannt, da eine solche Taste mit der Wahltaste
+          ein anderes Zeichen schreibt:
+          <code class="literal">code: 'BracketLeft'</code>, mit den Zusatztasten
+          5 auf einem Mac (Wahltaste und Befehlstaste).</p>
+</li>
+<li class="listitem"><p class="para">Das eigene Zurücknehmen des Browsers aus einem Menü
+          erreicht die Textfläche nur als
+          <code class="literal">beforeinput</code>; die Tasten erreichen sie
+          immer. Ein Treiber, der sehen will, wie der Schritt eines
+          Textes zurückgenommen wird, schickt die Tasten.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was ein Browser zeigt und node nicht: zwei Dateien, in die
+      abwechselnd getippt wird und von denen jede für sich
+      zurückgenommen wird; die Schaltflächen zum Zurücknehmen, die den
+      Besitzer wechseln, wenn der Fokus von den Seiten zum Bedienfeld
+      geht; ein Ersetzen in allen Dateien, gefolgt von je einem
+      Tastendruck zum Zurücknehmen in jeder Datei; ein Zeilenende, das
+      am Ende einer Zeile getippt und zurückgenommen wird, wobei die
+      Schreibmarke in dieser Zeile steht.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 16. Das Stichwortverzeichnis eines Buches</span></a><a rel="next" class="next" href="part-dev-app.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil IV. Die Anwendung</span></a></nav>
+</footer>
+</body>
+</html>

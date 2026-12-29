@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil II. Das Dokument – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-testing.html" title="Kapitel 3. Die Tests">
+<link rel="next" href="dev-tree.html" title="Kapitel 4. Der Baum und seine Schritte">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-document.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil II. Das Dokument</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html" title="Kapitel 3. Die Tests"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-tree.html" title="Kapitel 4. Der Baum und seine Schritte"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-document.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-document" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil II. </span>Das Dokument</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-tree.html"><span class="label">Kapitel 4. </span>Der Baum und seine Schritte</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-package"><span class="label">4.1. </span>Das Paket</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-nodes"><span class="label">4.2. </span>Knoten sind Nummern</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-places"><span class="label">4.3. </span>Eine Stelle ist ein Behälter und ein Offset in Einheiten</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-building"><span class="label">4.4. </span>Bauen außerhalb des Dokuments</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-steps"><span class="label">4.5. </span>Die sechs Schritte</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-map"><span class="label">4.6. </span>Eine Stelle, durch einen Schritt mitgeführt</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-xml"><span class="label">4.7. </span>Der Baum, als XML geschrieben</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-memory"><span class="label">4.8. </span>Speicher, und Nummern, die neu vergeben werden</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-load"><span class="label">4.9. </span>Ein Dokument, in den Baum gelesen</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-must"><span class="label">4.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-tests"><span class="label">4.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-document.html"><span class="label">Kapitel 5. </span>Das Dokument, an seiner DTD geprüft</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-valid"><span class="label">5.1. </span>Was gültig hier bedeutet</a></li>
+<li class="section"><a href="dev-document.html#dev-document-automaton"><span class="label">5.2. </span>Der Automat des Parsers</a></li>
+<li class="section"><a href="dev-document.html#dev-document-step"><span class="label">5.3. </span>Ein Schritt am Dokument</a></li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue"><span class="label">5.4. </span>Der Katalog</a></li>
+<li class="section"><a href="dev-document.html#dev-document-around"><span class="label">5.5. </span>Was um Elemente gelegt werden kann</a></li>
+<li class="section"><a href="dev-document.html#dev-document-loose"><span class="label">5.6. </span>Befehle, die durch Ungültiges gehen</a></li>
+<li class="section"><a href="dev-document.html#dev-document-rules"><span class="label">5.7. </span>Die Schutzregeln</a></li>
+<li class="section"><a href="dev-document.html#dev-document-history"><span class="label">5.8. </span>Zurück und wieder vor</a></li>
+<li class="section"><a href="dev-document.html#dev-document-long"><span class="label">5.9. </span>Eine lange Sitzung</a></li>
+<li class="section"><a href="dev-document.html#dev-document-must"><span class="label">5.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-document.html#dev-document-tests"><span class="label">5.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-source.html"><span class="label">Kapitel 6. </span>Die Dateien, aus denen ein Dokument gelesen wurde</a><ol>
+<li class="section"><a href="dev-source.html#dev-source-idea"><span class="label">6.1. </span>Der Baum bleibt, wie er ist, die Dateien werden ein zweites Mal gelesen</a></li>
+<li class="section"><a href="dev-source.html#dev-source-fragments"><span class="label">6.2. </span>Fragmente</a></li>
+<li class="section"><a href="dev-source.html#dev-source-nodes"><span class="label">6.3. </span>Ein Knoten, wie er gelesen wurde</a></li>
+<li class="section"><a href="dev-source.html#dev-source-writing"><span class="label">6.4. </span>Eine Datei schreiben</a></li>
+<li class="section"><a href="dev-source.html#dev-source-modules"><span class="label">6.5. </span>Eine Datei, die ein Element ist</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again"><span class="label">6.6. </span>Eine Datei mehr, eine Datei weniger</a></li>
+<li class="section"><a href="dev-source.html#dev-source-touched"><span class="label">6.7. </span>In welche Datei ein Schritt geschrieben wird</a></li>
+<li class="section"><a href="dev-source.html#dev-source-anew"><span class="label">6.8. </span>Was neu geschrieben wird</a></li>
+<li class="section"><a href="dev-source.html#dev-source-calls"><span class="label">6.9. </span>Worauf eine Seite zugreift</a></li>
+<li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-session.html"><span class="label">Kapitel 7. </span>Die Sitzung</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-what"><span class="label">7.1. </span>Was eine Sitzung hält</a></li>
+<li class="section"><a href="dev-session.html#dev-session-places"><span class="label">7.2. </span>Stellen und die Fächer, in denen sie aufbewahrt werden</a></li>
+<li class="section"><a href="dev-session.html#dev-session-origins"><span class="label">7.3. </span>Elemente nach Index, Zeichen nach ihrem eigenen Offset</a></li>
+<li class="section"><a href="dev-session.html#dev-session-moving"><span class="label">7.4. </span>Ein Schritt der Schreibmarke</a></li>
+<li class="section"><a href="dev-session.html#dev-session-steps"><span class="label">7.5. </span>Schritte, und was jeder Schritt durchläuft</a></li>
+<li class="section"><a href="dev-session.html#dev-session-marks"><span class="label">7.6. </span>Auszeichnungen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-made"><span class="label">7.7. </span>Der Platz für das, was als Nächstes getippt wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo"><span class="label">7.8. </span>Gruppen, zurück und wieder vor</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changed"><span class="label">7.9. </span>Was ein Schritt als geändert meldet</a></li>
+<li class="section"><a href="dev-session.html#dev-session-copied"><span class="label">7.10. </span>Die Auswahl als Text und als Tokens</a></li>
+<li class="section"><a href="dev-session.html#dev-session-finding"><span class="label">7.11. </span>Suchen und Ersetzen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-files"><span class="label">7.12. </span>Dateien, nach Nummer und nach Name erfragt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-must"><span class="label">7.13. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-spelling.html"><span class="label">Kapitel 8. </span>Rechtschreibung</a><ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-dictionary"><span class="label">8.1. </span>Ein gelesenes Wörterbuch</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-word"><span class="label">8.2. </span>Ob ein Wort richtig ist</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-suggest"><span class="label">8.3. </span>Was gemeint sein könnte</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-words"><span class="label">8.4. </span>Die Wörter eines Dokuments</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-kept"><span class="label">8.5. </span>Die aufbewahrten Wörter</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-given"><span class="label">8.6. </span>Wie ein Wörterbuch dorthin kommt</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-must"><span class="label">8.7. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-tests"><span class="label">8.8. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Die Tests</span></a><a rel="next" class="next" href="dev-tree.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Der Baum und seine Schritte</span></a></nav>
+</footer>
+</body>
+</html>

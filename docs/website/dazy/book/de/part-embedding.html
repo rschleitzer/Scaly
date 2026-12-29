@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil IV. Der Editor in einer eigenen Seite – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="stylesheet.html" title="Kapitel 21. Was ein Stylesheet leisten muss">
+<link rel="next" href="pieces.html" title="Kapitel 22. Die Bausteine">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-embedding.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Teil IV. Der Editor in einer eigenen Seite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="stylesheet.html" title="Kapitel 21. Was ein Stylesheet leisten muss"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="pieces.html" title="Kapitel 22. Die Bausteine"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-embedding.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-embedding" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil IV. </span>Der Editor in einer eigenen Seite</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="pieces.html"><span class="label">Kapitel 22. </span>Die Bausteine</a><ol>
+<li class="section"><a href="pieces.html#pieces-overview"><span class="label">22.1. </span>Zwei Bibliotheken und einige Module</a></li>
+<li class="section"><a href="pieces.html#pieces-build"><span class="label">22.2. </span>Die Bausteine beschaffen</a></li>
+<li class="section"><a href="pieces.html#pieces-files"><span class="label">22.3. </span>Die Dateien eines Dokuments</a></li>
+<li class="section"><a href="pieces.html#pieces-page"><span class="label">22.4. </span>Die kleinste Seite</a></li>
+<li class="section"><a href="pieces.html#pieces-engines"><span class="label">22.5. </span>Eine Satzmaschine, die ihre Seiten aufbewahrt</a></li>
+<li class="section"><a href="pieces.html#pieces-second"><span class="label">22.6. </span>Eine zweite Seite: Hinweise, eine Leiste, der Pfad</a></li>
+<li class="section"><a href="pieces.html#pieces-larger"><span class="label">22.7. </span>Zwei größere Beispiele</a></li>
+<li class="section"><a href="pieces.html#pieces-stable"><span class="label">22.8. </span>Worauf Sie sich verlassen können</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="editor-api.html"><span class="label">Kapitel 23. </span>Der Editor ohne Bildschirm</a><ol>
+<li class="section"><a href="editor-api.html#editor-api-node"><span class="label">23.1. </span>Ein Editor unter node</a></li>
+<li class="section"><a href="editor-api.html#editor-api-make"><span class="label">23.2. </span>Einen Editor erzeugen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-set"><span class="label">23.3. </span>Öffnen und Setzen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-caret"><span class="label">23.4. </span>Die Schreibmarke und die Auswahl</a></li>
+<li class="section"><a href="editor-api.html#editor-api-text"><span class="label">23.5. </span>Tippen, Löschen, die Eingabetaste</a></li>
+<li class="section"><a href="editor-api.html#editor-api-marks"><span class="label">23.6. </span>Auszeichnungen und Attribute von Absätzen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-blocks"><span class="label">23.7. </span>Listen, Abschnitte, Begriffe, Tabellen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-structure"><span class="label">23.8. </span>Die Struktur</a></li>
+<li class="section"><a href="editor-api.html#editor-api-links"><span class="label">23.9. </span>Verweise und Links</a></li>
+<li class="section"><a href="editor-api.html#editor-api-find"><span class="label">23.10. </span>Suchen und Rechtschreibung</a></li>
+<li class="section"><a href="editor-api.html#editor-api-refusals"><span class="label">23.11. </span>Ablehnungen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-order"><span class="label">23.12. </span>Ein Befehl nach dem anderen</a></li>
+<li class="section"><a href="editor-api.html#editor-api-files"><span class="label">23.13. </span>Dateien</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="view-api.html"><span class="label">Kapitel 24. </span>Die Ansicht und ihre Bedienfelder</a><ol>
+<li class="section"><a href="view-api.html#view-make"><span class="label">24.1. </span>Eine Ansicht erzeugen</a></li>
+<li class="section"><a href="view-api.html#view-listen"><span class="label">24.2. </span>Worauf eine Seite lauscht</a></li>
+<li class="section"><a href="view-api.html#view-keys"><span class="label">24.3. </span>Die Tasten, die die Ansicht entgegennimmt</a></li>
+<li class="section"><a href="view-api.html#view-bars"><span class="label">24.4. </span>Zwei Leisten</a></li>
+<li class="section"><a href="view-api.html#view-path"><span class="label">24.5. </span>Der Pfad</a></li>
+<li class="section"><a href="view-api.html#view-tree"><span class="label">24.6. </span>Der Baum, das Menü eines Wortes, die Suchleiste</a></li>
+<li class="section"><a href="view-api.html#view-hints"><span class="label">24.7. </span>Hinweise, Tipps und Symbole</a></li>
+<li class="section"><a href="view-api.html#view-reader"><span class="label">24.8. </span>Für Programme, die den Bildschirm vorlesen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="host.html"><span class="label">Kapitel 25. </span>Dokumente, Regeln und Dateien eines Hosts</a><ol>
+<li class="section"><a href="host.html#host-example"><span class="label">25.1. </span>Eine Mitteilung mit Feldern</a></li>
+<li class="section"><a href="host.html#host-rules"><span class="label">25.2. </span>Regeln: gesperrt und als Ganzes</a></li>
+<li class="section"><a href="host.html#host-fields"><span class="label">25.3. </span>Felder</a></li>
+<li class="section"><a href="host.html#host-islands"><span class="label">25.4. </span>Inseln</a></li>
+<li class="section"><a href="host.html#host-prolog"><span class="label">25.5. </span>Was vor dem Dokumentelement steht</a></li>
+<li class="section"><a href="host.html#host-files"><span class="label">25.6. </span>Die Dateien</a></li>
+<li class="section"><a href="host.html#host-long"><span class="label">25.7. </span>Lange Sitzungen</a></li>
+<li class="section"><a href="host.html#host-stable"><span class="label">25.8. </span>Worauf sich ein Host verlassen kann</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="stylesheet.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 21. Was ein Stylesheet leisten muss</span></a><a rel="next" class="next" href="pieces.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 22. Die Bausteine</span></a></nav>
+</footer>
+</body>
+</html>

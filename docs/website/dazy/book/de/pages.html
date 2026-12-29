@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 14. Wie eine Seite entsteht – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="prev" href="outfit.html" title="Kapitel 13. Die Ausstattung für DocBook">
+<link rel="next" href="parameters.html" title="Kapitel 15. Die Parameter der Stylesheets">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../pages.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-docbook.html">Teil II. DocBook setzen</a></li><li><span aria-current="page">Kapitel 14. Wie eine Seite entsteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="outfit.html" title="Kapitel 13. Die Ausstattung für DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="parameters.html" title="Kapitel 15. Die Parameter der Stylesheets"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../pages.html">English</a></nav>
+</header>
+<main id="text">
+<section id="pages" class="chapter">
+<h1 class="title"><span class="label">Kapitel 14. </span>Wie eine Seite entsteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="pages.html#pages-three"><span class="label">14.1. </span>Das Dokument, das Stylesheet und die Satzmaschine</a></li>
+<li class="section"><a href="pages.html#pages-small"><span class="label">14.2. </span>Ein kleines Buch auf seinen Seiten</a></li>
+<li class="section"><a href="pages.html#pages-whose"><span class="label">14.3. </span>Ihr Text, der Text des Stylesheets, und Ihr Text zweimal</a></li>
+<li class="section"><a href="pages.html#pages-paragraphs"><span class="label">14.4. </span>Was ein Absatz ist</a></li>
+<li class="section"><a href="pages.html#pages-pause"><span class="label">14.5. </span>Warum manches erst folgt, wenn Sie innehalten</a></li>
+<li class="section"><a href="pages.html#pages-breaks"><span class="label">14.6. </span>Zeilen und Seiten</a></li>
+<li class="section"><a href="pages.html#pages-refused"><span class="label">14.7. </span>Wenn das Stylesheet ein Dokument nicht setzt</a></li>
+<li class="section"><a href="pages.html#pages-older"><span class="label">14.8. </span>Mit einer älteren Satzmaschine</a></li>
+<li class="section"><a href="pages.html#pages-others"><span class="label">14.9. </span>Andere Stylesheets: die DocBook DSSSL Stylesheets 1.79</a></li>
+</ol>
+</nav>
+<p class="para">Die Seite im Editor ist das Werk einer Satzmaschine, die das
+    Dokument und ein Stylesheet liest und Zeilen und Seiten umbricht;
+    dieselbe Satzmaschine schreibt das PDF. Dieses Kapitel begleitet ein
+    kleines Buch auf diesem Weg, damit Sie wissen, warum die Seite so
+    aussieht, wie sie aussieht, was darauf Ihnen gehört und was dem
+    Stylesheet, und warum manches erst folgt, wenn Sie aufhören zu
+    tippen.</p>
+<p class="para"><span id="pages-indexterm-1" class="indexterm"></span>Die Seiten dieses Kapitels, und dieses Buchs, stammen von den
+    dazy-Stylesheets für DocBook, den Stylesheets, die der Editor
+    mitbringt und die für Seiten geschrieben wurden, die bearbeitet werden
+    (<a class="xref" href="outfit.html">Kapitel 13</a>). Es sind nicht die einzigen, die
+    funktionieren: Der letzte Abschnitt setzt dasselbe Buch mit den
+    DocBook DSSSL Stylesheets 1.79.</p>
+<section id="pages-three" class="section">
+<h2 class="title"><span class="label">14.1. </span>Das Dokument, das Stylesheet und die Satzmaschine</h2>
+<p class="para"><span id="pages-three-indexterm-1" class="indexterm"></span><span id="pages-three-indexterm-2" class="indexterm"></span><span id="pages-three-indexterm-3" class="indexterm"></span>Ihr Dokument sagt, was die Dinge <em class="emphasis">sind</em>:
+      Dies ist ein Kapitel, dies sein Titel, dies ein Absatz, dies der
+      Name einer Datei. Es sagt nichts darüber, wie irgendetwas davon
+      aussieht. Das <dfn class="firstterm">Stylesheet</dfn> ist eine Menge von
+      Regeln, je eine für ein Element, und jede sagt, was aus dem Element
+      auf einer Seite wird: aus einem Titel eine Überschrift von
+      bestimmter Größe mit Abstand darüber, aus dem Namen einer Datei ein
+      Stück Text in Schreibmaschinenschrift. Die
+      <dfn class="firstterm">Satzmaschine</dfn> liest beides, macht aus Ihren
+      Elementen, was die Regeln sagen, bricht die Absätze in Zeilen und
+      die Zeilen in Seiten um und schreibt das Ergebnis: als PDF <span id="pages-three-indexterm-4" class="indexterm"></span>oder als
+      Beschreibung der Seiten, die der Editor zeichnet.</p>
+<p class="para">Beides entsteht mit ein und derselben Satzmaschine und ein und
+      demselben Stylesheet. Die
+      Seite, die Sie bearbeiten, ist deshalb keine Vorschau und keine
+      Nachahmung: Sie ist die Seite des PDF, mit jedem Zeichen dort, wo
+      der Umbruch es hingestellt hat. (Mit einem anderen Stylesheet
+      schreibt dieselbe Satzmaschine etwas Drittes, HTML-Seiten, die
+      gelesen und nicht bearbeitet werden: <a class="xref" href="html.html">Kapitel 17</a>.)</p>
+<p class="para"><span id="pages-three-indexterm-5" class="indexterm"></span>Für das Bearbeiten folgt daraus, womit dieses Buch begonnen hat.
+      Sie wählen keine Größe für eine Überschrift; Sie sagen, dass ein
+      Absatz der Titel eines Abschnitts ist, und die Überschrift
+      erscheint so, wie das Stylesheet solche Titel setzt. Sollen alle
+      Überschriften anders aussehen, wird das Stylesheet geändert (<a class="xref" href="parameters.html">Kapitel 15</a>, <a class="xref" href="adapting.html">Kapitel 16</a>).</p>
+</section>
+<section id="pages-small" class="section">
+<h2 class="title"><span class="label">14.2. </span>Ein kleines Buch auf seinen Seiten</h2>
+<p class="para">Nehmen Sie dieses Buch aus zwei Kapiteln:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">book</span> <span class="a">xml:id</span>=<span class="s">"small"</span>&#62;
+&#60;<span class="t">title</span>&#62;A Small Book&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"one"</span>&#62;
+&#60;<span class="t">title</span>&#62;The First Chapter&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;A paragraph, and a reference to &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"two-more"</span>/&#62;.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">orderedlist</span>&#62;
+&#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;First of two.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+&#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;Second of two.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+&#60;/<span class="t">orderedlist</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"two"</span>&#62;
+&#60;<span class="t">title</span>&#62;The Second Chapter&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;Its paragraph.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"two-more"</span>&#62;
+&#60;<span class="t">title</span>&#62;More of It&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;A paragraph in a section.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
+<p class="para">Die Stylesheets machen daraus vier Seiten: eine Titelseite, ein
+      Inhaltsverzeichnis und eine Seite für jedes Kapitel, denn mit einem
+      Kapitel beginnt eine Seite. Dies sind ihre Zeilen, wie die
+      Satzmaschine sie meldet; bei jeder Seite steht die Zahl in der
+      Fußzeile zuerst, und bei jeder Zeile steht, wessen Text sie
+      ist:</p>
+<pre class="screen">
+-- page 1: 0 links
+i   [the stylesheet's, set again]
+A Small Book   [the document's]
+-- page 2: 3 links
+ii   [the stylesheet's, set again]
+Table of Contents   [the stylesheet's]
+Chapter 1. The First Chapter ... 1   [the stylesheet's and the document's]
+Chapter 2. The Second Chapter ... 2   [the stylesheet's and the document's]
+2.1. More of It ... 2   [the stylesheet's and the document's]
+-- page 3: 1 links
+1   [the stylesheet's, set again]
+Chapter 1. The First Chapter   [the stylesheet's and the document's]
+A paragraph, and a reference to Section 2.1.   [the document's and the stylesheet's]
+1. First of two.   [the stylesheet's and the document's]
+2. Second of two.   [the stylesheet's and the document's]
+-- page 4: 0 links
+2   [the stylesheet's, set again]
+Chapter 2. The Second Chapter   [the stylesheet's and the document's]
+Its paragraph.   [the document's]
+2.1. More of It   [the stylesheet's and the document's]
+A paragraph in a section.   [the document's]</pre>
+<p class="para"><span id="pages-small-indexterm-1" class="indexterm"></span>Die Seiten werden zweimal gezählt. Auf der Titelseite und dem
+      Inhaltsverzeichnis stehen i und ii, und das erste Kapitel beginnt
+      bei 1: Die Seiten des Textes sind für sich nummeriert, durch die
+      Kapitel hindurch, und das Inhaltsverzeichnis nennt sie mit diesen
+      Zahlen (<a class="xref" href="parameters.html#parameters-numbers">Abschnitt 15.5</a>). Auf der Seite, die
+      in der Ausgabe <span class="quote">„page 3“</span> heißt, der dritten des Buchs,
+      steht 1.</p>
+<p class="para">Vergleichen Sie das mit dem Dokument, und es zeigen sich drei
+      Arten von Text.</p>
+</section>
+<section id="pages-whose" class="section">
+<h2 class="title"><span class="label">14.3. </span>Ihr Text, der Text des Stylesheets, und Ihr Text zweimal</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Text des Dokuments, einmal gezeigt</dt>
+<dd class="listitem"><p class="para"><span class="quote">„Its paragraph.“</span> Jedes Zeichen auf der Seite
+            ist ein Zeichen Ihrer Datei. Die Schreibmarke steht in diesem
+            Text, Sie wählen ihn aus und überschreiben ihn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text, den das Stylesheet erzeugt</dt>
+<dd class="listitem"><p class="para"><span id="pages-whose-indexterm-1" class="indexterm"></span>Das Wort <span class="quote">„Chapter“</span> mit den Nummern der Kapitel,
+            die Nummer des Abschnitts, die Nummern der Listenpunkte,
+            <span class="quote">„Table of Contents“</span>, die Seitenzahlen
+            <span class="quote">„i“</span> und <span class="quote">„ii“</span>, <span class="quote">„1“</span> und
+            <span class="quote">„2“</span>, die Punkte und Seitenzahlen des
+            Inhaltsverzeichnisses und <span class="quote">„Section 2.1“</span>: Das
+            Dokument hat dort ein <code class="code">xref</code>, ein Element ohne
+            Inhalt, und das Stylesheet schreibt, worauf es verweist.
+            Nichts davon steht in Ihrer Datei; die Schreibmarke steht
+            deshalb nie darin, und auswählen lässt sich dieser Text nicht.
+            Ein Klick darauf führt zum nächstgelegenen Text, der Ihnen
+            gehört. Um den Text des Stylesheets zu ändern, ändern Sie,
+            woraus er entsteht: die
+            Reihenfolge der Kapitel, das Ziel des Verweises oder das
+            Stylesheet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text des Dokuments, mehrfach gezeigt</dt>
+<dd class="listitem"><p class="para"><span id="pages-whose-indexterm-2" class="indexterm"></span><span class="quote">„The First Chapter“</span> steht in der Überschrift und
+            im Inhaltsverzeichnis, und ein Kapitel von mehr als einer
+            Seite hat seinen Titel in der Kopfzeile jeder Seite nach
+            seiner ersten. Der Text hat trotzdem nur eine Stelle: die, an
+            der ihn das Dokument hat, in der Überschrift. Dort steht die
+            Schreibmarke in ihm. Eine Suche findet ihn einmal. Und was
+            Sie dort tippen, ändert im selben Augenblick jede Stelle, an
+            der er gezeigt wird.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Zeilen des Inhaltsverzeichnisses sind Links, die das
+      Stylesheet erzeugt hat: Ein Klick auf eine von ihnen bringt die
+      Schreibmarke zur Überschrift (<a class="xref" href="links.html#links-follow">Abschnitt 8.4</a>).</p>
+</section>
+<section id="pages-paragraphs" class="section">
+<h2 class="title"><span class="label">14.4. </span>Was ein Absatz ist</h2>
+<p class="para"><span id="pages-paragraphs-indexterm-1" class="indexterm"></span>Das Stylesheet entscheidet auch, was ein Absatz ist: Ein
+      Element ist einer, wenn eine Regel dafür einen Absatz erzeugt
+      hat. Deshalb ist ein Titel für die Taste <kbd class="keycap">Eingabe</kbd>
+      und für einen dritten Klick ein eigener Absatz, obwohl DocBook nur
+      <code class="code">para</code> einen Absatz nennt, und deshalb steht der erste
+      Absatz eines Listenpunkts hinter dessen Nummer in derselben Zeile:
+      Das Stylesheet setzt sie so.</p>
+<p class="para"><span id="pages-paragraphs-indexterm-2" class="indexterm"></span><span id="pages-paragraphs-indexterm-3" class="indexterm"></span>Ein einfacher Absatz, der noch leer ist, nimmt auf der Seite
+      keinen Raum ein. Die Schreibmarke steht trotzdem in ihm, dort, wo
+      seine erste Zeile sein wird, und die Seite schafft mit dem ersten
+      Zeichen Raum. Ein neuer Listenpunkt hat seine Nummer sofort, und
+      die Schreibmarke steht hinter der Nummer, wo das erste Zeichen
+      stehen wird. In einer neuen Tabelle hat jede Zelle ihre Stelle,
+      bevor etwas in sie getippt wird. Die Schreibmarke in einem leeren
+      Absatz ist so hoch wie eine Zeile des nächstgelegenen gleichartigen
+      Absatzes, auch wenn die Zeile neben ihr die einer Überschrift
+      ist:</p>
+<pre class="screen">
+Enter at the end of a paragraph: book &#62; chapter &#62; para | a place on the page
+Enter at the end of a list item: book &#62; chapter &#62; orderedlist &#62; listitem &#62;
+    para | a place on the page
+a character typed: a place on the page | &#60;orderedlist&#62;&#60;listitem&#62;&#60;para&#62;First of
+    two.&#60;/para&#62;&#60;/listitem&#62;&#60;listitem&#62;&#60;para&#62;Typed.&#60;/para&#62;&#60;/listitem&#62;&#60;listitem&#62;&#60;p
+    ara&#62;Second of two.&#60;/para&#62;&#60;/listitem&#62;&#60;/orderedlist&#62;
+a new table of three columns, the caret in each cell of its first row: a place
+    on the page | a place on the page | a place on the page
+a new paragraph before the heading of a section: a line of a paragraph is
+    13.65 pt high, a line of the heading 19.696 pt, the caret in the empty
+    paragraph 13.65 pt</pre>
+</section>
+<section id="pages-pause" class="section">
+<h2 class="title"><span class="label">14.5. </span>Warum manches erst folgt, wenn Sie innehalten</h2>
+<p class="para"><span id="pages-pause-indexterm-1" class="indexterm"></span>Ein ganzes Buch zu setzen, kostet die Satzmaschine auf einem
+      neueren Laptop einige Zehntelsekunden für hundert Seiten und mehr.
+      Das ist zu lang, um es in einem langen Buch zwischen zwei
+      Tastendrücken zu tun; während Sie tippen, verlangt der Editor
+      deshalb weniger:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Nach einem Tastendruck, der Text ändert, wird aus den Seiten
+          gesetzt, die die Satzmaschine aufbewahrt hat: Der neue Text
+          kommt überall dorthin, wo der alte gezeigt wurde, die Zeilen
+          werden neu umbrochen, und die Seiten, die sich dadurch
+          geändert haben, werden gezeichnet.</p>
+</li>
+<li class="listitem"><p class="para">Bei einer Änderung der Struktur (ein Absatz wird geteilt, eine
+          Hervorhebung angelegt, ein Abschnitt begonnen) arbeitet das
+          Stylesheet an dem einen Absatz oder Abschnitt um die Änderung
+          herum, und der Rest bleibt erhalten.</p>
+</li>
+<li class="listitem"><p class="para">Wenn Ihre Hand einen Augenblick geruht hat, wird das ganze
+          Buch so gesetzt, wie das Stylesheet es setzt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Dazwischen kann die Seite zurückliegen, und zwar bei dem, was
+      das Stylesheet <em class="emphasis">anderswo</em> aus Ihrer Änderung
+      macht. Zwei Beispiele aus dem kleinen Buch.</p>
+<p class="para">Tippen Sie <span class="quote">„ Still“</span> hinter <span class="quote">„More of
+      It“</span>. Die Überschrift und die Zeile des Inhaltsverzeichnisses
+      ändern sich beide mit jedem Tastendruck: Beide zeigen den Titel
+      selbst.</p>
+<p class="para">Machen Sie nun <span class="quote">„Its paragraph.“</span> zur Überschrift
+      eines neuen Abschnitts. Auf der Seite wird daraus sofort
+      <span class="quote">„2.1. Its paragraph.“</span>, während der Abschnitt dahinter
+      sich weiterhin <span class="quote">„2.1. More of It Still“</span> nennt und das
+      Inhaltsverzeichnis keine Zeile für den neuen hat. Einen Augenblick
+      später ist das ganze Buch gesetzt, und auf den Seiten steht
+      <span class="quote">„2.2. More of It Still“</span>, mit beiden Abschnitten im
+      Inhaltsverzeichnis, und der Verweis im ersten Kapitel lautet
+      <span class="quote">„Section 2.2“</span>. Das Beispiel gibt zu jedem der drei
+      Zeitpunkte die Zeilen aus, die die Nummer eines Abschnitts
+      enthalten, jede mit der Seite, auf der sie steht, von der
+      Titelseite an gezählt (die Zeile des Inhaltsverzeichnisses endet
+      mit der Zahl, die auf jener Seite steht):</p>
+<pre class="screen">
+typed behind "More of It": settings 1 keys 1 changes 0 loose true
+   ["2: 2.1. More of It Still ... 2","4: 2.1. More of It Still"]
+"Its paragraph." the heading of a new section: true settings 2 keys 1 changes
+    1 loose true
+   ["2: 2.1. More of It Still ... 2","3: A paragraph, and a reference to
+       Section 2.1.","4: 2.1. Its paragraph.","4: 2.1. More of It Still"]
+the whole book set: settings 3 keys 1 changes 1 loose false
+   ["2: 2.1. Its paragraph. ... 2","2: 2.2. More of It Still ... 2","3: A
+       paragraph, and a reference to Section 2.2.","4: 2.1. Its
+       paragraph.","4: 2.2. More of It Still"]</pre>
+<p class="para">Am Dokument ist in diesem Augenblick nichts falsch, und nichts
+      geht verloren, wenn Sie weitertippen. Nur die Nummern, das
+      Inhaltsverzeichnis und die Texte der Verweise sind die von eben.
+      Das PDF wird immer aus dem Dokument geschrieben, wie es
+      dasteht.</p>
+</section>
+<section id="pages-breaks" class="section">
+<h2 class="title"><span class="label">14.6. </span>Zeilen und Seiten</h2>
+<p class="para"><span id="pages-breaks-indexterm-1" class="indexterm"></span><span id="pages-breaks-indexterm-2" class="indexterm"></span>Die Satzmaschine umbricht die Zeilen, wie das Stylesheet es
+      verlangt, und ebenso die Seiten: Das Stylesheet sagt, was mit dem
+      folgenden Absatz zusammengehalten wird und wo eine neue Seite
+      beginnt. Von Hand umbrechen Sie weder Zeilen noch Seiten. Ein Tastendruck, der einen
+      Absatz um eine Zeile länger macht, kann eine Zeile auf die nächste
+      Seite schieben, und diese Zeile kann eine weitere schieben: Der
+      Editor zeichnet jede Seite neu, die sich dadurch ändert, und die
+      Schreibmarke bleibt bei ihrem Text. <span id="pages-breaks-indexterm-3" class="indexterm"></span><span id="pages-breaks-indexterm-4" class="indexterm"></span>In einem langen Kapitel
+      kostet ein Tastendruck dabei am meisten (<a class="xref" href="not-here.html#not-here-setting">Abschnitt D.3</a>).</p>
+<p class="para">Eine Seite endet nicht immer dort, wo sie voll ist. Die
+      Stylesheets halten zusammen, was zusammengehört: Eine Überschrift
+      bleibt bei dem Absatz unter ihr und geht eher auf die nächste
+      Seite, als dass sie die letzte Zeile einer Seite wäre; eine
+      Abbildung hat ihren Titel auf ihrer Seite; ein Absatz, der mit
+      einem Doppelpunkt endet, bleibt bei dem Listing, der Liste oder der
+      Tabelle, die er ankündigt; und ein Listing wird nur geteilt, wenn
+      vor und hinter der Teilung je drei Zeilen oder mehr stehen, ein kurzes also gar
+      nicht. Deshalb kann eine Zeile, die nahe am Fuß einer Seite getippt
+      wird, einen Absatz mit seinem Listing oder eine Überschrift mit
+      ihrem ersten Absatz auf die nächste Seite schicken und dort, wo sie
+      standen, Raum leer lassen. Das ist die Seite, wie sie gedruckt
+      wird. Was bei einem Listing und bei dem Absatz davor
+      zusammengehalten wird, bestimmen Parameter (<a class="xref" href="parameters.html#parameters-together">Abschnitt 15.6</a>).</p>
+<p class="para"><span id="pages-breaks-indexterm-5" class="indexterm"></span>Ein Wort, das nicht in seine Zeile passt, geht als Ganzes in die
+      nächste. Die Stylesheets können Wörter nach den Trennmustern ihrer
+      Sprache trennen lassen. Die Anwendung trennt sie auf ihren Seiten,
+      wenn sie mit diesen Trennmustern gestartet wurde, und sonst
+      nicht (<a class="xref" href="parameters.html#parameters-hyphenation">Abschnitt 15.11</a>).</p>
+<p class="para">Die Schriften sind die, die das Stylesheet nennt; sie werden
+      von Ihrem Rechner genommen (<a class="xref" href="files.html#files-fonts">Abschnitt 10.5.1</a>).</p>
+</section>
+<section id="pages-refused" class="section">
+<h2 class="title"><span class="label">14.7. </span>Wenn das Stylesheet ein Dokument nicht setzt</h2>
+<p class="para"><span id="pages-refused-indexterm-1" class="indexterm"></span>Ein Dokument kann gültig sein, und trotzdem hält ein Stylesheet
+      bei ihm an. Die dazy-Stylesheets sind so geschrieben, dass
+      sie es nicht tun: Was immer der Dokumenttyp zulässt, setzen sie;
+      ein Verweis, der auf nichts zeigt, wird als <span class="quote">„???“</span>
+      gesetzt. Andere Stylesheets halten durchaus an, und eine eigene
+      Regel kann es auch (<a class="xref" href="adapting.html#adapting-refuses">Abschnitt 16.5</a>). Der Editor lässt Sie dann nicht mit
+      den Seiten eines anderen Dokuments zurück. Der Befehl wird
+      zurückgenommen, und die Leiste sagt, was die Satzmaschine gemeldet
+      hat (<a class="xref" href="inline.html#inline-unset">Abschnitt 4.7.1</a>).</p>
+</section>
+<section id="pages-older" class="section">
+<h2 class="title"><span class="label">14.8. </span>Mit einer älteren Satzmaschine</h2>
+<p class="para"><span id="pages-older-indexterm-1" class="indexterm"></span>Vieles von dem, was dieses Kapitel über eine Seite gesagt hat,
+      verlangen die Stylesheets von der Satzmaschine: Blöcke, die auf
+      einer Seite zusammengehalten werden, Seiten, die durch die Kapitel
+      hindurch weitergezählt werden, Fußnoten am Fuß und, mit ihren
+      Parametern, Rahmen, Unterlegungen, Spalten und getrennte Wörter
+      (<a class="xref" href="parameters.html">Kapitel 15</a>). Die Anwendung, wie sie
+      veröffentlicht wird, bringt eine Satzmaschine mit, die das alles
+      kann. Wer die Satzmaschine als Programm laufen lässt oder sie in
+      einer eigenen Seite hat, arbeitet vielleicht mit einer älteren. Die
+      Stylesheets fragen nicht, welche Satzmaschine sie liest, und eine
+      ältere setzt dieselben Dokumente ohne ein Wort. Was sie anstelle
+      jedes dieser Dinge setzt, sagen die Stylesheets in der
+      <code class="filename">README.md</code>, die in einer Kopie der Ausstattung
+      neben ihnen liegt:</p>
+<pre class="screen">
+With an older engine (before 2026-12-24) the same stylesheets set the same
+documents, and nothing is said: a listing is divided where the page ends and
+a heading or a paragraph with a colon may be the last of its page, a frame
+is not drawn and a shade lies behind each paragraph by itself, there is one
+column, the pages behind the first chapter count on from where they are in
+the book only with %page-numbers-begin-with-text% #f (with #t the first
+chapter begins at 1 and the next at its place in the book), a page is said
+as often as terms stand on it, no word is parted, and a listing with numbers
+or marks that is longer than a page runs off it – %linenumber-max-lines% 45
+sets such a one without them. A broken line of a listing has no sign and
+goes on at the margin (such an engine takes asis-wrap-char: and
+asis-wrap-indent: and does nothing with them), and a paragraph is not kept
+with a row that is divided. One before page-footnote wants bop-footnotes #f
+too. An engine before 2026-12-25 takes break-after-chars:,
+break-before-chars: and word-wrap-char: without a word and does nothing with
+them: a name is a word – it goes to the next line whole or is broken behind
+a hyphen between two letters, however short the piece (ed-), and one wider
+than its line is parted where the line ends without a sign. And one that
+knows the three but not the places of last resort breaks a short name behind
+its hyphen (line- and height) whatever %name-wrap-min% says. One that does
+nothing with inhibit-line-breaks?: lets a line end at the blank of an option
+written with its argument, and keeps a heading with a block but not with
+columns that begin behind it: %index-new-page% #t, the default, is for that
+one. And an engine that cannot lay a file beside what it writes (before the
+flow object file-copy, a dazzle of 2026-12-25) copies no picture beside the
+pages of HTML: the stylesheets ask it first, say nothing, and the pages
+address each picture where the document has it, as with %html-copy-media%
+#f.</pre>
+<p class="para">Nichts davon verliert ein Zeichen des Dokuments. Die Seiten
+      sind dann andere als die dieses Buchs, und drei Parameter sind dazu
+      da, sie in Ordnung zu bringen:
+      <code class="code">%page<span class="nb">-n</span>umbers-<wbr>begin-<wbr>with<span class="nb">-t</span>ext%</code> für die Seitenzahlen,
+      <code class="code">%linenumber-<wbr>max-<wbr>lines%</code> für ein langes Listing mit
+      nummerierten Zeilen und <code class="code">bop<span class="nb">-f</span>ootnotes</code> für die Fußnoten
+      (<a class="xref" href="parameters.html#parameters-numbers">Abschnitt 15.5</a>, <a class="xref" href="parameters.html#parameters-numbered">Abschnitt 15.6.1</a>, <a class="xref" href="parameters.html#parameters-footnotes">Abschnitt 15.10</a>).</p>
+</section>
+<section id="pages-others" class="section">
+<h2 class="title"><span class="label">14.9. </span>Andere Stylesheets: die DocBook DSSSL Stylesheets 1.79</h2>
+<p class="para"><span id="pages-others-indexterm-1" class="indexterm"></span>Der Editor verlangt von einem Stylesheet nichts Besonderes
+      (<a class="xref" href="stylesheet.html">Kapitel 21</a>), ein DocBook-Dokument lässt sich
+      also auch auf den Seiten anderer DSSSL-Stylesheets bearbeiten. Die
+      Stylesheets, mit denen viele Jahre lang die meisten DocBook-Bücher
+      gesetzt wurden, sind die DocBook DSSSL Stylesheets, Version 1.79,
+      für den Druck. Ein Verzeichnis, das sie enthält, nennt als sein
+      Stylesheet deren <code class="filename">print/<wbr>docbook.dsl</code> oder eine
+      eigene Anpassung, die darüber gelegt ist. Dies ist das kleine Buch
+      auf den Seiten dieser Stylesheets, jede Zeile mit ihrer Seite, dann
+      drei der Tastendrücke dieses Kapitels und eine Fußnote:</p>
+<pre class="screen">
+opened: 0 | pages: 4
+1: A Small Book
+2: A Small Book
+3: iii
+3: Table of Contents
+3: 1 The First Chapter ... 4
+3: 2 The Second Chapter ... 4
+3: 2.1 More of It ... 4
+4: 4
+4: 1 The First Chapter
+4: A paragraph, and a reference to Section 2.1.
+4: 1. First of two.
+4: 2. Second of two.
+4: 2 The Second Chapter
+4: Its paragraph.
+4: 2.1 More of It
+4: A paragraph in a section.
+Enter at the end of a list item: book &#62; chapter &#62; orderedlist &#62; listitem &#62;
+    para | a place on the page
+a new table of three columns, the caret in each cell of its first row: a place
+    on the page | no place on the page | no place on the page
+"Its paragraph." the heading of a new section: true
+the whole book set: ["3: 2.1 Its paragraph. ... 4","3: 2.2 More of It ...
+    4","4: A paragraph, and a reference to Section 2.2.","4: 2.1 Its
+    paragraph.","4: 2.2 More of It"]
+a footnote behind "section": taken; its number in the line: yes; its text: on
+    no page</pre>
+<p class="para">Die Seiten unterscheiden sich, wie sich zwei Gestaltungen
+      unterscheiden: eine zweite Seite mit dem Titel, beide Kapitel auf
+      einer Seite, <span class="quote">„1“</span>, wo die dazy-Stylesheets
+      <span class="quote">„Chapter 1.“</span> schreiben. Alles, was dieses Kapitel über
+      den Editor gesagt hat, gilt auch auf jenen Seiten. Beim Bearbeiten
+      liegt der Unterschied darin, dass jene Stylesheets nicht für eine
+      Seite geschrieben wurden, die bearbeitet wird; er zeigt sich in
+      der einen Zeile der Ausgabe, die anders lautet: Eine leere Zelle
+      hinter der ersten Zelle einer Tabellenzeile hat auf ihrer Seite
+      keine Stelle, bis etwas in sie getippt wird, sodass sie mit
+      <kbd class="keycap">Tab</kbd> erreicht wird und nicht mit einem Klick. Jene
+      Stylesheets wissen auch nichts von dem, was DocBook nach Version 4
+      bekommen hat: Ein Element, das später kam, wird als sein Text
+      gesetzt, in Rot. Und sie halten bei einigen Dokumenten an, die der
+      Dokumenttyp annimmt, darunter bei einem Element <code class="code">link</code>,
+      das nirgendwohin führt. <span id="pages-others-indexterm-2" class="indexterm"></span>Die letzte Zeile der Ausgabe ist eher ein
+      Verlust als ein Unterschied: So, wie die Satzmaschine mit jenen
+      Stylesheets setzt, hat eine Fußnote ihre Nummer in der Zeile und
+      ihren Text auf keiner Seite. Ein Buch mit Fußnoten ist ein Buch für
+      die dazy-Stylesheets (<a class="xref" href="blocks.html#blocks-footnotes">Abschnitt 7.8</a>).</p>
+<p class="para">Die Parameter jener Stylesheets tragen die Namen, die die
+      dazy-Stylesheets beibehalten haben (<a class="xref" href="parameters.html#parameters-179">Abschnitt 15.12</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="outfit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 13. Die Ausstattung für DocBook</span></a><a rel="next" class="next" href="parameters.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 15. Die Parameter der Stylesheets</span></a></nav>
+</footer>
+</body>
+</html>

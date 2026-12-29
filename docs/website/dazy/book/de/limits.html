@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 12. Was es nicht gibt – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="indexing.html" title="Kapitel 11. Das Stichwortverzeichnis anlegen">
+<link rel="next" href="part-docbook.html" title="Teil II. DocBook setzen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../limits.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 12. Was es nicht gibt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="indexing.html" title="Kapitel 11. Das Stichwortverzeichnis anlegen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-docbook.html" title="Teil II. DocBook setzen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../limits.html">English</a></nav>
+</header>
+<main id="text">
+<section id="limits" class="chapter">
+<h1 class="title"><span class="label">Kapitel 12. </span>Was es nicht gibt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="limits.html#limits-design"><span class="label">12.1. </span>Was fehlt, weil der Editor ist, was er ist</a></li>
+<li class="section"><a href="limits.html#limits-yet"><span class="label">12.2. </span>Noch nicht gebaut</a><ol>
+<li class="section"><a href="limits.html#limits-yet-elements"><span class="label">12.2.1. </span>Elemente</a></li>
+<li class="section"><a href="limits.html#limits-yet-caret"><span class="label">12.2.2. </span>Schreibmarke, Auswahl und Zwischenablage</a></li>
+<li class="section"><a href="limits.html#limits-yet-files"><span class="label">12.2.3. </span>Dateien</a></li>
+<li class="section"><a href="limits.html#limits-yet-words"><span class="label">12.2.4. </span>Wörter</a></li>
+<li class="section"><a href="limits.html#limits-yet-reader"><span class="label">12.2.5. </span>Den Bildschirm vorlesen</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="ix.limits" class="indexterm"></span>Ein ehrliches Handbuch sagt, wo sein Gegenstand endet. Manches
+    fehlt dem Editor, weil er ist, was er ist; anderes ist schlicht noch
+    nicht gebaut. Dieses Kapitel sammelt beides für den Autor, jeweils mit
+    einem Verweis auf die Stelle, an der es erwähnt wurde; die
+    vollständige Liste steht in <a class="xref" href="not-here.html">Anhang D</a>.</p>
+<section id="limits-design" class="section">
+<h2 class="title"><span class="label">12.1. </span>Was fehlt, weil der Editor ist, was er ist</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Tags im Text</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-1" class="indexterm"></span>Die Seite bleibt die Seite, die gedruckt wird. Elemente
+            werden durch den Pfad, durch Rahmen, durch den Baum und durch
+            die beiden Tags gezeigt, die neben der Schreibmarke stehen,
+            wenn sie zwischen Elementen steht. Es gibt keine Ansicht der Seite
+            mit Tags darin und keine Ansicht des XML, in die man tippen
+            könnte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Formatierung</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-2" class="indexterm"></span>Der Editor hat keine eigene Formatierung: Für eine Schrift,
+            eine Größe oder einen Abstand gibt es keinen Befehl, es sei
+            denn, der Dokumenttyp hat dafür ein Element oder ein Attribut.
+            Wie ein Element aussieht, ist Sache des Stylesheets. Im Editor
+            wählen Sie, was ein Stück Text <em class="emphasis">ist</em>; der
+            zweite Teil dieses Buchs handelt davon, was die Seite daraus
+            macht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein ungültiges Dokument</dt>
+<dd class="listitem"><p class="para">Der Dokumenttyp entscheidet nach jedem Schritt, und ein
+            Befehl, der ihn verletzen würde, wird nicht ausgeführt. Sie
+            können ein Dokument nicht halb richtig zurücklassen, um es
+            später zu reparieren.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Alles jenseits Ihres Rechners und des geöffneten Verzeichnisses</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-3" class="indexterm"></span>Nichts wird hochgeladen oder heruntergeladen, das Programm
+            antwortet nur Ihrem eigenen Rechner, und von Ihren Texten
+            greift es nur auf die Dateien der Verzeichnisse zu, die Sie
+            geöffnet haben. Eine neue Datei schreibt es nur, wo keine
+            liegt, und es löscht nie eine.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="limits-yet" class="section">
+<h2 class="title"><span class="label">12.2. </span>Noch nicht gebaut</h2>
+<section id="limits-yet-elements" class="section">
+<h3 class="title"><span class="label">12.2.1. </span>Elemente</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="limits-yet-elements-indexterm-1" class="indexterm"></span><span id="limits-yet-elements-indexterm-2" class="indexterm"></span>Bilder und Gleichungen werden gezeigt und lassen sich als
+            Ganzes entfernen, aber es gibt keinen Befehl, der eine
+            Abbildung oder eine Gleichung anlegt oder ändert.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt keinen Befehl, der einer Tabelle, einer Anmerkung
+            oder einer Abbildung ihren Titel gibt. Auch eine Fußnote hat
+            keine Schaltfläche; sie kommt aus dem Katalog und wird am Fuß
+            ihrer Seite bearbeitet (<a class="xref" href="blocks.html#blocks-footnotes">Abschnitt 7.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Tabellen haben keine verbundenen Zellen und keine
+            Spaltenbreiten, und eine Auswahl über Zellen hinweg lässt sich
+            nicht aus jeder von ihnen entfernen (<a class="xref" href="blocks.html#blocks-tables-not">Abschnitt 7.6.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Was der Katalog hereinholt, ist das Mindeste, was der
+            Dokumenttyp verlangt, nicht das, was Sie sich wünschen würden:
+            eine Tabellenzeile mit einer Zelle, ein Abschnitt ohne Titel
+            (<a class="xref" href="elements.html#elements-catalogue-whole">Abschnitt 5.4.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Zum Umschließen einer Auswahl wird ein einzelnes Element
+            angeboten, nicht zwei zugleich: keine Liste samt ihren
+            Listenpunkten, um Absätze zu umschließen (<a class="xref" href="structure.html#structure-wrap">Abschnitt 6.8</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-caret" class="section">
+<h3 class="title"><span class="label">12.2.2. </span>Schreibmarke, Auswahl und Zwischenablage</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Klick auf die Seite stellt die Schreibmarke nie
+            zwischen Elemente (<a class="xref" href="structure.html#structure-there">Abschnitt 6.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Von Elementen wird ihr Text kopiert, und kein Element
+            lässt sich mit seinen Tags einfügen; es gibt also kein
+            Ausschneiden und Einfügen eines Abschnitts (<a class="xref" href="caret.html#caret-clipboard">Abschnitt 3.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Nachdem man einem Link gefolgt ist, gibt es keinen Weg
+            zurück dorthin, wo die Schreibmarke war (<a class="xref" href="links.html#links-not">Abschnitt 8.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Schritt, der hinter einer Fußnote wiederhergestellt
+            wird, lässt die Schreibmarke in der Zeile stehen, die die
+            Fußnote aufruft, nicht im Text der Fußnote (<a class="xref" href="blocks.html#blocks-footnotes">Abschnitt 7.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">In einem Fenster, das schmaler ist als eine Seite, werden
+            die Seiten passend verkleinert, bis auf sieben Zehntel; ist es
+            noch schmaler oder steht die Struktur neben ihnen in einem
+            Fenster von etwa 800 Punkt, scrollt das Fenster ein wenig
+            seitwärts.</p>
+</li>
+<li class="listitem"><p class="para">An zwei Stellen, deren Text gleich gesetzt wird, sieht die
+            Schreibmarke gleich aus (<a class="xref" href="caret.html#caret-places">Abschnitt 3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Der Baum nimmt keine Tasten an und zeigt die Auswahl
+            nicht.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-files" class="section">
+<h3 class="title"><span class="label">12.2.3. </span>Dateien</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Wurde eine Datei im Editor und auf der Platte in denselben
+            Zeilen geändert, gewinnt die Platte, und was Sie in diesen
+            Zeilen getippt haben, wird nirgends aufbewahrt. Und sobald
+            eine Datei des Dokuments übernommen wurde, lassen sich
+            frühere Schritte nicht mehr rückgängig machen (<a class="xref" href="files.html#files-outside">Abschnitt 10.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein neues Element, das Text enthält, wird in eine einzige
+            Zeile geschrieben (<a class="xref" href="files.html#files-diff">Abschnitt 10.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Dokumente, deren Dateien sich nicht erhalten lassen,
+            werden überhaupt nicht gespeichert (<a class="xref" href="files.html#files-held">Abschnitt 10.2.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Linux ohne <b class="command">zenity</b> oder
+            <b class="command">kdialog</b> hat keinen Dialog, um ein
+            Verzeichnis zu wählen. Ein Verzeichnis lässt sich nicht von
+            der Liste der zuletzt geöffneten nehmen, und welches Dokument
+            und welches Stylesheet ein Verzeichnis hat, lässt sich nicht
+            aus einem Dokument heraus ändern (<a class="xref" href="start.html#start-switch">Abschnitt 2.7</a>,
+            <a class="xref" href="start.html#start-settings">Abschnitt 2.8</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-words" class="section">
+<h3 class="title"><span class="label">12.2.4. </span>Wörter</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Rechtschreibprüfung kennt keine Grammatik (<a class="xref" href="find-spell.html#spell-not">Abschnitt 9.3.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="limits-yet-words-indexterm-1" class="indexterm"></span>Wörter werden am Zeilenende nur getrennt, wenn das Programm
+            die Trennmuster ihrer Sprache bekommen hat, und eine geöffnete
+            Seite bemerkt keine Trennmuster, die erst danach auf den
+            Rechner kommen (<a class="xref" href="parameters.html#parameters-hyphenation">Abschnitt 15.11</a>).</p>
+</li>
+<li class="listitem"><p class="para">Einem <code class="code">olink</code> wird nicht gefolgt, und eine
+            Adresse ohne ihr Schema wird nicht erkannt (<a class="xref" href="links.html#links-not">Abschnitt 8.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Buch hat ein Stichwortverzeichnis, nicht mehrere, nach
+            Art getrennt, und das Stichwortverzeichnis neben den Seiten
+            ist nicht zusammen mit der Struktur zu sehen (<a class="xref" href="indexing.html#indexing-not">Abschnitt 11.9</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-reader" class="section">
+<h3 class="title"><span class="label">12.2.5. </span>Den Bildschirm vorlesen</h3>
+<p class="para"><span id="limits-yet-reader-indexterm-1" class="indexterm"></span><span id="limits-yet-reader-indexterm-2" class="indexterm"></span>Die Seiten sind Bilder, und ein Bild sagt einem Programm
+        nichts, das seinem Benutzer den Bildschirm vorliest. Der Editor
+        sagt deshalb als Text, was die Seiten zeigen: den Absatz, in dem
+        die Schreibmarke steht, die Seiten als Absätze, Überschriften,
+        Listen und Tabellen, und in Worten, was nur das Aussehen der Seite
+        verrät, etwa die Stelle der Schreibmarke zwischen zwei Elementen.
+        All das ist gebaut, aber noch mit keinem Screenreader
+        erprobt.<span id="limits-yet-reader-indexterm-3" class="indexterm"></span></p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="indexing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 11. Das Stichwortverzeichnis anlegen</span></a><a rel="next" class="next" href="part-docbook.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. DocBook setzen</span></a></nav>
+</footer>
+</body>
+</html>

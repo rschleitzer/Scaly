@@ -13,6 +13,7 @@
 <link rel="prev" href="part-dev-release.html" title="Part VI. Releases and the Books">
 <link rel="next" href="dev-books.html" title="Chapter 25. How These Books Are Made">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-release.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-release.html">Part VI. Releases and the Books</a></li><li><span aria-current="page">Chapter 24. A Release</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 25. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-release.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-release" class="chapter">
@@ -44,8 +46,10 @@
 <li class="section"><a href="dev-release.html#dev-release-web-names"><span class="label">24.6.7. </span>The Web Archive Is Flat and Its Names Stay</a></li>
 <li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">24.6.8. </span>What Is the Same Bytes, and What Is Not</a></li>
 <li class="section"><a href="dev-release.html#dev-release-book"><span class="label">24.6.9. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
-<li class="section"><a href="dev-release.html#dev-release-pages-start"><span class="label">24.6.10. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</a></li>
-<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">24.6.11. </span>The Programs Are Not Signed</a></li>
+<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">24.6.10. </span>The Books Are Named One by One, the Languages Are Found</a></li>
+<li class="section"><a href="dev-release.html#dev-release-patterns"><span class="label">24.6.11. </span>The Books of Another Language Are Set With Every Word Whole Unless the Machine Has Patterns</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pages-start"><span class="label">24.6.12. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">24.6.13. </span>The Programs Are Not Signed</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-release.html#dev-release-site"><span class="label">24.7. </span>The Pages to Try It On</a></li>
@@ -55,7 +59,7 @@
 <p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>A release of dazy is a set of files that hang on a tag of the
     repository: the application for six systems, the editor for a web
     page as one archive, and The dazy Book as a PDF for each of its three
-    books, each file with its checksum beside it. Whoever installs dazy gets one of them
+    books, in English and in German, each file with its checksum beside it. Whoever installs dazy gets one of them
     (<a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>). This chapter says how they are
     made: the one script that builds every archive, the two commits a
     release is built with beside its own, the workflow that runs the
@@ -79,7 +83,7 @@
             engine, the language server for DSSSL, the editor's modules,
             the handles, the outfit for DocBook, and under
             <code class="filename made">help/</code> the handbooks, these
-            three books as pages of HTML:
+            three books as pages of HTML, in English and in German:
             <a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>), four licences, and a
             file <code class="filename made">VERSION</code>. The systems
             are <code class="literal">darwin-<wbr>arm64</code>,
@@ -106,6 +110,16 @@
 <dd class="listitem"><p class="para">The dazy Book, a file for each of its three books, set
             with the outfit of the tree by the engine of the
             release.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>install<wbr>.de.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.de.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code></dt>
+<dd class="listitem"><p class="para">The same books in German, set from the German set of
+            the tree as the English ones are. The file of a book in
+            another language says the language before its ending
+            (<a class="xref" href="dev-release.html#dev-release-languages">Section 24.6.10</a>).</p>
 </dd>
 </div>
 </dl>
@@ -149,7 +163,8 @@ tools/release.sh --page-from application [outdir]
           (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>), a release does
           not. The first page of the handbooks must lead to the three
           PDFs of this release, by the address they will have once they
-          hang on it; for a trial it must name no PDF at all, and no
+          hang on it, and the first page of the handbooks in German to
+          the German ones; for a trial it must name no PDF at all, and no
           PDF may lie among the pages
           (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Section 2.8.1</a>). Checked:
           <code class="filename">tests/<wbr>run.sh</code>, and
@@ -176,7 +191,9 @@ tools/release.sh --page-from application [outdir]
           of the set to a PDF at a copy of <code class="filename">book/</code>
           with a fresh copy of the outfit laid beside it
           (<a class="xref" href="dev-books.html">Chapter 25</a>,
-          <a class="xref" href="dev-release.html#dev-release-book">Section 24.6.9</a>).</p>
+          <a class="xref" href="dev-release.html#dev-release-book">Section 24.6.9</a>): once for the English
+          set, and once for the set of every other language the tree
+          has (<a class="xref" href="dev-release.html#dev-release-languages">Section 24.6.10</a>).</p>
 </li>
 </ol>
 </div>
@@ -225,6 +242,12 @@ tools/release.sh --page-from application [outdir]
 <td class="entry">the program that sets the books, which also sets the
               handbooks of the page where it is named, and a pattern
               one of the fonts of each book must match</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>BOOK_<wbr>PATTERNS</code></td>
+<td class="entry">a directory with the patterns words are parted by
+              in the books of a language other than English; without
+              it they are set with every word whole
+              (<a class="xref" href="dev-release.html#dev-release-patterns">Section 24.6.11</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -284,7 +307,7 @@ pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
             checksum, installs the Liberation and DejaVu fonts, builds
             the program <b class="command">dazzle</b> of the pinned commit,
             and runs <b class="command">tools/<wbr>release.s<span class="nb">h --p</span>age</b> with it:
-            the page, the web archive, the three books, with the package's tests
+            the page, the web archive, the three books in each language, with the package's tests
             and the editor's under node on the way.</p>
 </dd>
 </div>
@@ -390,7 +413,10 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
       search; that the PDFs their first page names are the three of
       this release, by the address of its files, where
       <code class="filename made">VERSION</code> says a release, and
-      that it names none where it says a trial; that "begin a book
+      that it names none where it says a trial; the same of the
+      handbooks in every other language the application says it has,
+      whose first page must say the language and lead to the PDFs of
+      that language; that "begin a book
       here" lays the outfit
       and makes the book; that the book is opened by the core and set by
       the engine with its copy; that a sentence typed into its paragraph
@@ -617,8 +643,105 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         looked for. <a class="xref" href="dev-books.html#dev-books-adding">Section 25.9</a> has the places
         outside a release.</p>
 </section>
+<section id="dev-release-languages" class="section">
+<h3 class="title"><span class="label">24.6.10. </span>The Books Are Named One by One, the Languages Are Found</h3>
+<p class="para"><span id="dev-release-languages-indexterm-1" class="indexterm"></span>A release lays out the books of every language the tree has
+        a set in: the English one, and one more for each
+        <code class="filename made">book<span class="nb">/d</span>azy-<wbr>book<wbr>.<var class="replaceable">language</var>.xml</code>
+        at the top of <code class="filename">book/</code>
+        (<a class="xref" href="dev-books.html#dev-books-languages">Section 25.10</a>). The file of a book
+        in another language says the language before its ending,
+        <code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>user<wbr>.de.pdf</code>;
+        the English files keep the names they had, which addresses
+        outside the repository name.</p>
+<p class="para">The books stand in a list on purpose
+        (<a class="xref" href="dev-release.html#dev-release-book">Section 24.6.9</a>); the languages do not. A
+        set in a language is one document of the tree, there or not
+        there, and three scripts find it by one rule, small letters
+        between <code class="literal">dazy<span class="nb">-b</span>ook.</code> and
+        <code class="literal">.xml</code>: <code class="filename">tools/<wbr>release.sh</code>
+        for the files (<code class="varname">LANGUAGES</code>),
+        <code class="filename">app<span class="nb">/b</span>uild.sh</code> for the handbooks of the
+        page, and <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>, which
+        holds such a set against the English one. A list of languages
+        in the script would be one more place to forget; and a tree
+        without a second set must give the release it gave before,
+        which it does because nothing names a language it has not.
+        Which books a language has is read from its set
+        (<code class="function">books_in</code>): one that holds fewer than
+        the English set gets as many files, and each must be a book
+        of the list.</p>
+<p class="para">What can go wrong is a page that leads to a file the
+        release has not. The handbooks of a language lead to the PDFs
+        of that language, by names the build of the page makes up
+        from the address it is told
+        (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Section 2.8.1</a>), and the files get
+        their names here. So the script looks into the first page of
+        the handbooks of every language for the address of every book
+        of that language before it packs anything, and stops where
+        one is missing, or where the page has no handbooks in a
+        language the tree has. The rest of the way follows the same
+        rule and no list of its own: the job
+        <code class="literal">publish</code> takes the three English books by
+        name and, for each of them, every file named like it with a
+        language before its ending;
+        <code class="filename">tests/<wbr>fresh.mjs</code> asks for the handbooks in
+        every language the installed application says it has and
+        looks for the PDFs of that language in their first page; and
+        <code class="filename">tools/<wbr>site.sh</code> finds the languages by the
+        names of the files in <code class="envar">SITE_BOOKS</code>.</p>
+<p class="para">Two places have words for a language and are written by
+        hand when a third one comes: what the books are called on the
+        start page of the pages to try dazy on
+        (<code class="function">title_in</code> in
+        <code class="filename">tools/<wbr>site.sh</code>), and the sentence about
+        them in the text of a release, in the job
+        <code class="literal">publish</code>.</p>
+</section>
+<section id="dev-release-patterns" class="section">
+<h3 class="title"><span class="label">24.6.11. </span>The Books of Another Language Are Set With Every Word Whole Unless the Machine Has Patterns</h3>
+<p class="para"><span id="dev-release-patterns-indexterm-1" class="indexterm"></span><span id="dev-release-patterns-indexterm-2" class="indexterm"></span>The stylesheets part no word as they come
+        (<a class="xref" href="parameters.html#parameters-hyphenation">Section 15.11, “Words Parted at the End of a Line” in <cite>User's Guide</cite></a>), and the English
+        books are set so: ragged at the right, a word that does not
+        fit goes to the next line whole. German has longer words, and
+        a line that ends early before one shows more. But the engine
+        parts a word only by the patterns of its language, and those
+        are somebody's work under a licence of their own: none is in
+        this repository, and none comes with the engine
+        (<a class="xref" href="install-working.html#install-hyphenation">Section 3.5, “Patterns for Parting Words” in <cite>Installation</cite></a>).</p>
+<p class="para">So the script asks the machine it runs on.
+        <code class="envar">RELEASE_<wbr>BOOK_<wbr>PATTERNS</code> names a directory, and
+        where that has
+        <code class="filename made">hyph-<var class="replaceable">language</var><wbr>.pat.txt</code>
+        for a language other than English, the books of that language
+        are set with <code class="code">%hyphenation%</code> defined for the run
+        and the engine told the directory
+        (<code class="envar">DAZZLE_<wbr>HYPHENATION</code>). Where it has not, the
+        script says in a line of its own that the books of that
+        language are set without parted words, and sets them so. The
+        English books are never parted, whatever the machine has:
+        their pages must not become others because a build machine
+        got a file.</p>
+<p class="para">The workflow names no patterns, so the German books of a
+        release are set as the English ones are: every word whole,
+        and a short line where a long word went to the next. To
+        change that, the machine of the job <code class="literal">page</code>
+        needs the file before the script runs, under the name the
+        engine asks for -- <code class="filename made">hyph<span class="nb">-d</span>e<wbr>.pat.txt</code>
+        for a text that says <code class="literal">de</code>, where TeX's
+        collection names its German patterns by the year of a
+        spelling --, the variable in the step that calls the script,
+        and somebody who reads the three books set that way before
+        a release goes out with them. A PDF holds where its lines
+        end and nothing of the patterns, so their licence does not
+        reach the files of a release. Nothing but the line of the
+        script holds this. Tried with a file of a few patterns made up for
+        the trial, the books of the second language came out with
+        other line ends, and the English ones byte for byte as
+        without it.</p>
+</section>
 <section id="dev-release-pages-start" class="section">
-<h3 class="title"><span class="label">24.6.10. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</h3>
+<h3 class="title"><span class="label">24.6.12. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</h3>
 <p class="para">A release made with the token of a workflow starts no other
         workflow: that is the platform's guard against loops. And a
         workflow triggered by the event of a release would run at the
@@ -629,7 +752,7 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
         says so, and the pages are started by hand.</p>
 </section>
 <section id="dev-release-unsigned" class="section">
-<h3 class="title"><span class="label">24.6.11. </span>The Programs Are Not Signed</h3>
+<h3 class="title"><span class="label">24.6.13. </span>The Programs Are Not Signed</h3>
 <p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>No certificate says who built the programs. The checksum
         beside an archive says only that it is the file the workflow
         published. Installed by the scripts, the program starts, because
@@ -692,7 +815,12 @@ gh workflow run release -f publish=<span class="n">true</span>     <span class="
           <code class="filename made">dazy<span class="nb">-d</span>eveloper.pdf</code></dt>
 <dd class="listitem"><p class="para">the three books of the release, where
             <code class="envar">SITE_BOOKS</code> names the directory they lie
-            in.</p>
+            in; and beside them
+            <code class="filename made">dazy<span class="nb">-i</span>nstall<wbr>.de.pdf</code> and
+            its two fellows, the books in German, where that
+            directory has them too. The start page then says a line
+            for the language behind the one for the English
+            books.</p>
 </dd>
 </div>
 </dl>

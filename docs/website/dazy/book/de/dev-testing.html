@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Die Tests – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-building.html" title="Kapitel 2. dazy bauen">
+<link rel="next" href="part-dev-document.html" title="Teil II. Das Dokument">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-testing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 3. Die Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html" title="Kapitel 2. dazy bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-document.html" title="Teil II. Das Dokument"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-testing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Die Tests</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.1. </span>Die Suiten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-package"><span class="label">3.2. </span>Die Tests des Pakets</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.3. </span>Die Testvorlagen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-web"><span class="label">3.4. </span>Die Tests unter node</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin"><span class="label">3.5. </span>Elemente, die nicht die eines Browsers sind</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-application"><span class="label">3.6. </span>Die Tests der Anwendung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-browser"><span class="label">3.7. </span>Ein Browser, ohne Fenster gesteuert</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-engines"><span class="label">3.8. </span>Satzmaschinen verschiedenen Alters</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counted"><span class="label">3.9. </span>Tests, die Arbeit zählen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-kept"><span class="label">3.10. </span>Ein Editor, der aufbewahrt, geprüft an einem, der es nicht tut</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-choosing"><span class="label">3.11. </span>Einen Test für etwas Neues wählen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-node-not-page"><span class="label">3.12.1. </span>Ein Test unter node wartet jeden Aufruf ab und sieht nicht, was eine Seite sieht</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-copy"><span class="label">3.12.2. </span>Ein gesteuerter Browser arbeitet an einer Kopie mit eigenem Repository</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-chrome"><span class="label">3.12.3. </span>Ein Treiber steuert den Browser, den er gestartet hat</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-config-home"><span class="label">3.12.4. </span>Wer das Programm startet, legt fest, wo es seine Dinge aufbewahrt, und verlangt keinen Dialog</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip-named"><span class="label">3.12.5. </span>Was nicht getestet wird, wird namentlich übersprungen, und eine Satzmaschine, die etwas können muss und es nicht tut, ist ein Fehler</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin-methods"><span class="label">3.12.6. </span>Die Stellvertreter-Elemente haben, was die Ansicht bisher benutzt hat, und nicht mehr</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counts-not-times"><span class="label">3.12.7. </span>Ein Test sichert einen Zählwert, nie eine Zeit</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-constants"><span class="label">3.12.8. </span>Die Satzmaschine darf eine Seitenzahl ändern, die an einer Konstante geprüft wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-seeds"><span class="label">3.12.9. </span>Was zufällig gezogen wird, wird aus einem Startwert gezogen, der im Test steht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.13. </span>Was die Tests sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>Nichts in dazy wird von einem Framework getestet. Eine Suite ist
+    ein Shell-Skript, das baut, was es braucht, und Programme ausführt;
+    ein Test ist ein Programm, das eine Zeile ausgibt –
+    <code class="literal">PASS</code> mit dem, was es gezählt hat, oder das, was
+    fehlgeschlagen ist – und mit Status 0 endet oder nicht. Dieses
+    Kapitel ist die Landkarte: welche Suiten es gibt, was jede sichert
+    und braucht, wie lange sie läuft und was sie überspringt. Danach
+    geht es um die Gedanken, die den Tests gemeinsam sind, und darum,
+    wie man einen Test für etwas Neues wählt. Die Kapitel über die
+    Bausteine nennen zu jeder Regel den Test, der sie sichert.</p>
+<section id="dev-testing-suites" class="section">
+<h2 class="title"><span class="label">3.1. </span>Die Suiten</h2>
+<p class="para">Die Zeiten stammen von einem einzelnen Lauf auf einem Laptop,
+      bei dem die Satzmaschine schon gebaut war
+      (<code class="envar">DAZZLE_WEB</code>), die Anwendung für die Beispiele
+      ebenfalls (<code class="envar">DAZY_APP</code>) und der Cache des Werkzeugs
+      gefüllt war; sie stehen hier, um zu zeigen, was eine Sache von
+      Sekunden ist und was eine von Minuten. Alle zusammen brauchen zehn
+      Minuten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 26%"><col style="width: 12%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">Was sie sichert</th>
+<th class="entry" scope="col">Braucht</th>
+<th class="entry" scope="col">Läuft</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-1" class="indexterm"></span></td>
+<td class="entry">das Paket: fünfundfünfzig Tests des Baums, des Dokuments, der Sitzung, der Dateien und der Rechtschreibung</td>
+<td class="entry">Scaly, den Link zum Parser</td>
+<td class="entry">5 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web.sh</code><span id="dev-testing-suites-indexterm-2" class="indexterm"></span></td>
+<td class="entry">den Kern als Bibliothek, den Editor, die Ansicht und die Bedienfelder unter node, mit der Satzmaschine: dreiunddreißig Zeilen</td>
+<td class="entry">außerdem node, ein wasi-sdk, eine Satzmaschine; python3 für drei Teile</td>
+<td class="entry">4 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>app.sh</code><span id="dev-testing-suites-indexterm-3" class="indexterm"></span></td>
+<td class="entry">die Anwendung: das Programm, mit einer Kopie der Testvorlagen gestartet und so befragt, wie seine Seite es befragt; geöffnete Verzeichnisse; die Ausstattung, in eines davon gelegt; die Handbücher seiner Seite</td>
+<td class="entry">dasselbe, oder nur <code class="envar">DAZY_APP</code> und node</td>
+<td class="entry">14 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-4" class="indexterm"></span></td>
+<td class="entry">den Dokumenttyp von DocBook, am Schema geprüft, die Stylesheets für den Druck und für HTML, die Ausstattung und ihren Stempel (<a class="xref" href="dev-dtd.html">Kapitel 20</a> bis <a class="xref" href="dev-outfit.html">Kapitel 23</a>)</td>
+<td class="entry">python3, <b class="command">xmllint</b>; für Teile das Schema, die Satzmaschine als Programm, node und einen Browser</td>
+<td class="entry">2 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-5" class="indexterm"></span></td>
+<td class="entry">jedes Beispiel, das diese Bücher abdrucken, noch einmal ausgeführt und an dem geprüft, was aufgezeichnet wurde (<a class="xref" href="dev-books.html">Kapitel 25</a>)</td>
+<td class="entry">die Bausteine und die Anwendung, gebaut oder genannt; für Teile einen Browser, <b class="command">curl</b>, <b class="command">tar</b></td>
+<td class="entry">2 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-testing-suites-indexterm-6" class="indexterm"></span></td>
+<td class="entry">ein installiertes dazy, vom Befehl bis zu einem Satz, der in einem Buch gespeichert ist, und zum PDF des Buchs (<a class="xref" href="dev-release.html">Kapitel 24</a>)</td>
+<td class="entry">node und eine installierte oder ausgepackte Anwendung; nichts Gebautes</td>
+<td class="entry">in einem Release</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die drei Suiten unter <code class="filename">tests/</code> bekommen das
+      Werkzeug als ihr einziges Argument; fehlt es, nehmen sie
+      <code class="envar">SCALY</code>, sonst das <b class="command">scaly</b> im
+      <code class="envar">PATH</code>. Die Satzmaschine nehmen sie so, wie die
+      Builds es tun (<a class="xref" href="dev-building.html#dev-building-engine">Abschnitt 2.5</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh
+DAZZLE_WEB=~/engine tests/web.sh
+DAZZLE_WEB=~/engine tests/app.sh</code></pre>
+<p class="para">Nach einer Änderung am Paket ist die erste fällig, nach einer
+      Änderung unter <code class="filename">web/</code> die zweite, nach einer
+      Änderung unter <code class="filename">app/</code> die dritte; nach einer
+      Änderung an der Sitzung sind alle drei fällig, denn alles baut
+      auf ihr auf. Was nach einer Änderung an der Ausstattung, an einem
+      Buch oder an einem Release fällig ist, steht in
+      <a class="xref" href="dev-change.html">Kapitel 26</a>.</p>
+</section>
+<section id="dev-testing-package" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die Tests des Pakets</h2>
+<p class="para"><span id="dev-testing-package-indexterm-1" class="indexterm"></span>Die Tests stehen im Modul
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>:
+      fünfundfünfzig Prozeduren, deren Namen mit
+      <code class="literal">test_</code> beginnen und von denen jede mit 0
+      antwortet oder mit der Nummer der Prüfung, die fehlgeschlagen ist.
+      <code class="filename">tests/<wbr>run.sh</code> ruft
+      <b class="command">scal<span class="nb">y t</span>est</b> mit der Wurzel des Pakets auf und
+      meldet</p>
+<pre class="screen">
+dazy: PASS (55 passed)</pre>
+<p class="para">Ein einzelner Test wird mit seinem Namen ausgeführt; das dauert
+      zwei Sekunden, und so arbeitet man an einer Routine:</p>
+<pre class="screen">
+<kbd class="userinput">scaly test packages/dazy/0.1.0/dazy.scaly test_catalogue</kbd>
+test Check.test_catalogue ... 253 places, 1252 elements offered at them, 1060 made and taken back
+ok
+1 passed</pre>
+<p class="para">Es gibt zwei Arten von Tests. Die einen gehen eine Sache Fall
+      für Fall durch: jeden Schritt, geprüft an dem XML, das er
+      hinterlassen muss (<code class="function">test_steps</code>), jeden
+      Befehl, wie eine Hand ihn gibt, an einem kleinen Dokument. Die
+      anderen ziehen
+      zufällig (<code class="function">test_random_<wbr>steps</code>,
+      <code class="function">test_random_<wbr>valid</code>,
+      <code class="function">test_random_undo</code>,
+      <code class="function">test_random_<wbr>docbook</code>,
+      <code class="function">test_spell_kept</code>): Tausende von Schritten oder
+      Befehlen, und nach jedem wird eine Invariante abgefragt – das
+      Dokument ist gültig; die zurückgenommenen Schritte hinterlassen das
+      XML, das vorher da war; was aufbewahrt wird, stimmt mit dem
+      überein, was neu gefunden würde. Die Zahlen kommen aus einem
+      Generator mit einem Startwert, der im Test steht (<code class="function">draw</code>); ein
+      Lauf, der fehlschlägt, schlägt deshalb wieder fehl, in derselben
+      Runde.</p>
+<p class="para">Die Dokumente werden im Test aufgebaut oder aus einem Text
+      darin geparst; das Buch in der Gestalt von DocBook, an dem die
+      Zufallstests arbeiten, ist
+      <code class="filename">tests/<wbr>data/<wbr>docbook.xml</code> mit seinem kleinen
+      Dokumenttyp. Ein Test, der den Parser braucht, schreibt seinen Text
+      in eine temporäre Datei und liest ihn mit opensp, wie eine Seite es
+      täte.</p>
+</section>
+<section id="dev-testing-fixtures" class="section">
+<h2 class="title"><span class="label">3.3. </span>Die Testvorlagen</h2>
+<p class="para"><span id="dev-testing-fixtures-indexterm-1" class="indexterm"></span><code class="filename">tests<span class="nb">/d</span>ata/</code> enthält drei Dokumente, jedes
+      mit einem Dokumenttyp und einem Stylesheet, die das Repository
+      selbst mitbringt, und <code class="filename">tests/<wbr>data/<wbr>README.md</code>
+      sagt, wozu jedes da ist.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Brief</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>letter.xml</code>: eine Seite,
+            fünf Absätze, Griffe und ein Wörterbuch mit wenigen Wörtern
+            (<code class="filename">tests/<wbr>data/<wbr>letter.dic</code>). Die
+            Beispielseite zeigt ihn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Buch</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>book.xml</code>: ein Stylesheet,
+            das einen Text mehrfach zeigt – einen Titel auf der
+            Titelseite, im Inhaltsverzeichnis, in der Kopfzeile jeder
+            Seite, in einem Verweis – und Text in einem Modus
+            setzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Buch in der Gestalt von DocBook</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>docbook.xml</code>: drei
+            Dutzend der Elemente von DocBook mit dem Inhalt, den DocBook
+            ihnen gibt, geschrieben, wie eine Hand eine Datei
+            schreibt, und ein Stylesheet, das seine Seiten so erzeugt,
+            wie die Stylesheets für DocBook die ihren erzeugen. Die
+            meisten Tests des Editors arbeiten daran, und viele ein
+            zweites Mal mit <code class="filename">docbook/<wbr>dazy.dtd</code>,
+            DocBook, wie es deklariert ist, anstelle des kleinen
+            Dokumenttyps.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Diese Stylesheets erzeugen keine Links und keine Fußnoten am
+      Fuß der Seite. Ein Test, der so etwas braucht, schreibt es in
+      seine eigene Kopie der Dateien:
+      <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code><span id="dev-testing-fixtures-indexterm-2" class="indexterm"></span>
+      ist kein Test, sondern das Buch mit fünf Fußnoten und sein
+      Stylesheet; <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> und
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> importieren beides. Im
+      Repository liegen keine Schrift, kein Wörterbuch einer Sprache und keine
+      Trennmuster: Die Tests setzen mit den Standardschriften der
+      Satzmaschine oder mit den beiden synthetischen Schriften unter
+      <code class="filename">tests/<wbr>fonts/</code> und schreiben die wenigen
+      Trennmuster, die sie brauchen, selbst.</p>
+</section>
+<section id="dev-testing-web" class="section">
+<h2 class="title"><span class="label">3.4. </span>Die Tests unter node</h2>
+<p class="para"><span id="dev-testing-web-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>web.sh</code> baut den Kern in ein temporäres
+      Verzeichnis (<code class="filename">web<span class="nb">/b</span>uild.sh</code>), nimmt die
+      Satzmaschine und führt die Dateien von
+      <code class="filename">tests<span class="nb">/w</span>eb/</code> nacheinander aus; jede bekommt das
+      Verzeichnis des Kerns, das Verzeichnis der Satzmaschine,
+      <code class="filename">tests<span class="nb">/d</span>ata/</code> und was sie sonst noch braucht.
+      Jede von ihnen lässt sich auf dieselbe Weise allein ausführen, mit
+      einem einmal gebauten Kern:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node tests/web/keys.mjs ~/core ~/engine tests/data app/handles/docbook.json</code></pre>
+<p class="para">Ein Test lädt die Module aus dem Verzeichnis des Kerns, wie
+      eine Seite sie importieren würde; er testet also, was gebaut wurde,
+      nicht die Dateien unter <code class="filename">web/</code>: Nach einer
+      Änderung an einem Modul wird das Verzeichnis des Kerns neu gebaut
+      oder das Modul dorthin kopiert.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 64%"><col style="width: 12%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei unter <code class="filename">tests<span class="nb">/w</span>eb/</code></th>
+<th class="entry" scope="col">Was sie sichert</th>
+<th class="entry" scope="col">Läuft</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>probe.mjs</code></td>
+<td class="entry">die Seite, am Dokument geprüft: Jeder Textlauf jeder Seite besteht aus den Zeichen, die der Kern an dieser Stelle hat; ein Klick, eine Änderung, ein zurückgenommener Schritt</td>
+<td class="entry">3 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>book.mjs</code></td>
+<td class="entry">mehrfach gezeigter Text hat eine einzige Stelle</td>
+<td class="entry">unter 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>files.mjs</code></td>
+<td class="entry">ein Dokument, geschrieben als die Dateien, aus denen es gelesen wurde (der Kern allein)</td>
+<td class="entry">unter 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code></td>
+<td class="entry">die Ansicht mit Elementen, die nicht von einem Browser stammen: ihr Textfeld, nach jedem Tastendruck am Absatz der Schreibmarke geprüft; was die Seiten Block für Block sagen</td>
+<td class="entry">1 s, 2 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code></td>
+<td class="entry">eine Ansicht, die keine der Optionen der Anwendung angibt, ist die Ansicht, die ein Host hat</td>
+<td class="entry">1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code></td>
+<td class="entry">jeden Befehl der Griffe von DocBook über den Editor; nach jedem ist das Dokument gültig, wird geschrieben und von einem zweiten Kern als dasselbe gelesen. Viermal: mit dem kleinen Dokumenttyp und mit dem von DocBook, mit einer Satzmaschine, die neu setzt, und mit einer, die aufbewahrt</td>
+<td class="entry">2 s, 18 s, 2 s, 15 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code></td>
+<td class="entry">vierhundert zufällig gezogene Befehle für zwei Editoren – die Satzmaschine des einen bewahrt auf, die des anderen nicht –, deren Dokumente und Seiten aneinander geprüft werden; noch einmal im Buch mit Fußnoten</td>
+<td class="entry">7 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>far.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>work.mjs</code></td>
+<td class="entry">einen Tastendruck mitten in einem langen Buch: wie viele Seiten die Satzmaschine dafür meldet und was die Seite dafür tut, gezählt</td>
+<td class="entry">1 s, 3 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>changes.mjs</code></td>
+<td class="entry">Änderungen, die mehr sind als Text, rund hundert hintereinander, und auf keine wird gewartet: Der Speicher der Satzmaschine reicht</td>
+<td class="entry">1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>names.mjs</code></td>
+<td class="entry">die aus dem Dokumenttyp erzeugte Leiste (<code class="filename">web<span class="nb">/e</span>lements.mjs</code>)</td>
+<td class="entry">unter 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>links.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code></td>
+<td class="entry">Links einer Seite, denen gefolgt wird; Fußnoten, am Fuß ihrer Seiten bearbeitet; ein Element, das nur so lange ein Ganzes ist, wie die Seiten nichts von ihm zeigen</td>
+<td class="entry">je unter 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>walked.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code></td>
+<td class="entry">die Schalter des Editors der Anwendung, jeder an einem Editor ohne ihn geprüft; jede Stelle eine eigene</td>
+<td class="entry">je 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>index.mjs</code></td>
+<td class="entry">das Stichwortverzeichnis in der Ordnung, die es bekommen wird, an den Seiten und an <code class="filename">tools/<wbr>index.py</code> geprüft; Stichwörter, angelegt und geändert (viermal, wie <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>); das Bedienfeld mit Stellvertreter-Elementen</td>
+<td class="entry">2 s; 2, 2, 14, 11 s; 18 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>plain.mjs</code></td>
+<td class="entry">die Hinweise eines Dokumenttyps, gelesen und an ihm geprüft; ein aus einem Dokumenttyp erzeugtes Stylesheet: Es wird gesetzt, der Sprachserver findet darin kein Problem, und auf seinen Seiten wird getippt</td>
+<td class="entry">unter 1 s; 43 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></td>
+<td class="entry">die Textfläche, in die ein Stylesheet getippt wird; das Stylesheet neben seinem Dokument, mit dem Sprachserver; welche Regel was gesetzt hat</td>
+<td class="entry">je unter 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code></td>
+<td class="entry">den Editor mit den Stylesheets der Ausstattung: Jedes Element des Katalogs, das Text aufnimmt, kommt herein, nimmt getippten Text auf, wird geleert und entfernt. Zweimal: mit einer Satzmaschine, die neu setzt, und mit einer, die aufbewahrt</td>
+<td class="entry">64 s, 29 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Vier Dateien des Verzeichnisses sind keine Tests der Suite.
+      <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> ist der Stellvertreter
+      für die Elemente eines Browsers
+      (<a class="xref" href="dev-testing.html#dev-testing-standin">Abschnitt 3.5</a>),
+      <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code> eine Testvorlage.
+      <code class="filename">tests/<wbr>web/<wbr>long.mjs</code><span id="dev-testing-web-indexterm-2" class="indexterm"></span>
+      gibt aus, was ein Tastendruck in Briefen von zehn bis tausend
+      Absätzen mit einer Satzmaschine kostet, die das ganze Dokument
+      setzt, und wo die Zeit bleibt;
+      <code class="filename">tests/<wbr>web/<wbr>spell.mjs</code><span id="dev-testing-web-indexterm-3" class="indexterm"></span>
+      prüft Wortlisten an einem eigenen Wörterbuch
+      (<a class="xref" href="dev-spelling.html#dev-spelling-held">Abschnitt 8.7.9</a>). Beide sind Werkzeuge zum
+      Messen und werden von Hand ausgeführt.</p>
+<p class="para">Die Kapitel von <a class="xref" href="part-dev-page.html">Teil III</a> sagen zu jedem
+      Modul, was sein Test steuert und wie.</p>
+</section>
+<section id="dev-testing-standin" class="section">
+<h2 class="title"><span class="label">3.5. </span>Elemente, die nicht die eines Browsers sind</h2>
+<p class="para"><span id="dev-testing-standin-indexterm-1" class="indexterm"></span><span id="dev-testing-standin-indexterm-2" class="indexterm"></span>Der Editor (<code class="filename">web<span class="nb">/e</span>ditor.mjs</code>) braucht
+      keinen Bildschirm und läuft unter node, wie er ist. Die Ansicht
+      und die Bedienfelder verlangen von einem Browser Elemente, und
+      unter node bekommen sie
+      <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code>: eine Klasse
+      <code class="classname">Element</code> von fünfzig Zeilen, die das hat,
+      was die Ansicht von einem Element verlangt, und nicht mehr – ein
+      Textfeld besteht aus seinem Text und seiner Auswahl, ein Element
+      aus seinen Attributen, seinen Listenern und dem, was ihm angehängt
+      wurde. Wer
+      die Datei importiert, legt ein <code class="literal">document</code> aus
+      solchen Elementen dorthin, wo die Ansicht das des Browsers sucht.
+      Ein Test meldet ein Ereignis mit
+      <code class="methodname">Element.tell</code> und liest, was die Ansicht
+      geschrieben hat; zwei Zähler, <code class="property">given</code> und
+      <code class="property">replaced</code>, sagen, wie oft ein Textfeld
+      seinen Text neu bekommen hat und ein Element seine Kinder – so
+      sichert <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>, dass einem
+      Screenreader ein Absatz nicht zweimal mitgeteilt wird.</p>
+<p class="para">Tests eines Bedienfelds, das mehr braucht, haben einen eigenen
+      Stellvertreter, der darauf aufsetzt oder daneben steht:
+      <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> für die Textfläche
+      (<code class="methodname">setRangeText</code>),
+      <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> für das Bedienfeld des
+      Stichwortverzeichnisses (Ereignisse, die aufsteigen, Fokus und
+      Fokusverlust).</p>
+</section>
+<section id="dev-testing-application" class="section">
+<h2 class="title"><span class="label">3.6. </span>Die Tests der Anwendung</h2>
+<p class="para"><span id="dev-testing-application-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>app.sh</code> baut die Anwendung (oder nimmt
+      <code class="envar">DAZY_APP</code>), kopiert die Testvorlagen in ein
+      temporäres Verzeichnis, schreibt Schriften, Trennmuster und eine
+      Einstellungsdatei dorthin, startet das Programm auf einem Port, den
+      das System vergibt, und liest die Adresse, die es meldet. Dann
+      folgen vier Programme unter node:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>app.mjs</code><span id="dev-testing-application-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Seite hinter dem Programm, ohne Browser: Der Test
+            importiert die eigenen Module der Seite
+            (<code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code>,
+            <code class="filename">app<span class="nb">/p</span>age/<wbr>merge.mjs</code>) und befragt das
+            Programm, wie sie es tun – was abgelehnt wird, ein Brief,
+            der gelesen, durch Tippen geändert und gespeichert wird, eine
+            Datei, die von anderer Hand geschrieben wurde, ein Kapitel,
+            das zu einer eigenen Datei gemacht wird, das PDF.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>open.mjs</code><span id="dev-testing-application-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Startet selbst Programme: ohne Verzeichnis, mit einem
+            zweiten, sechs im selben Augenblick; die zuletzt geöffneten
+            Verzeichnisse; das Geheimnis des laufenden Programms.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-testing-application-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Ausstattung, von der Seite in ein leeres Verzeichnis
+            gelegt, an einer neueren geprüft, ein leeres Buch begonnen;
+            namentlich übersprungen, wenn der Build keine Ausstattung
+            hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>help.mjs</code><span id="dev-testing-application-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Handbücher neben der Seite
+            (<a class="xref" href="dev-app-page.html#dev-app-page-help">Abschnitt 19.15</a>). Die Tabelle dazu, wo
+            man sich befindet, wird an den Büchern des Quellbaums
+            geprüft: Jede Zeile nennt ein Buch, einen Teil, ein Kapitel oder
+            einen Anhang, und der Abschnitt, den sie nennt, steht in der
+            Datei dieses Kapitels; und das Benutzerhandbuch verweist
+            dort, wo es seinem Leser von der Hilfe erzählt, auf jede
+            Zeile der Tabelle – dasselbe gilt für jede Buchreihe in
+            einer anderen Sprache, die der Quellbaum hat. Geprüft wird
+            auch, welche Stelle und welche Sprache das Modul der Seite
+            anhand dessen nennt, was eine Seite und ein Browser angeben
+            können. Die Seiten des Builds, in jeder Sprache, in der er
+            sie hat: eine erste Seite, die zu
+            den Büchern führt, für jede Zeile der Tabelle eine Seite,
+            auf der ihr Abschnitt steht, die Stilvorlage und die Suche,
+            kein PDF, und die Adressen der PDFs, zu denen die Seiten
+            führen – diese Adressen werden dem Build der Suite genannt
+            (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Abschnitt 2.8.1</a>). Das Programm: Es
+            liefert die Handbücher als Seite, als Stilvorlage und als
+            Skripte aus, in jeder Sprache, beantwortet keinen Pfad, der
+            aus ihnen hinausführt, und hält eine gleichnamige Datei in
+            einem geöffneten Verzeichnis davon getrennt; eine Seite ohne
+            Handbücher und eine, die sie in einer zweiten Sprache hat,
+            in der eine Seite fehlt
+            (<a class="xref" href="dev-app-page.html#dev-app-page-help-language">Abschnitt 19.17.30</a>). Was auf die
+            Seiten der Handbücher angewiesen ist, wird namentlich
+            übersprungen, wenn der Build keine hat
+            (<a class="xref" href="dev-building.html#dev-building-help-quiet">Abschnitt 2.10.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Lauf endet mit einer Zeile für jedes der vier,</p>
+<pre class="screen">
+dazy-app: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-open: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-outfit: PASS (<var class="replaceable">n</var> checks: ...)
+dazy-help: PASS (<var class="replaceable">n</var> checks: the table of where one is, held against the books; the handbooks of the build (en, de) -- a page for every line of the table, handed out by the program as pages, a style sheet and scripts; a page without them has no entry; in a second language under the same names, and in English where that language has no page)</pre>
+<p class="para">und jede Zeile sagt in Worten, was geprüft wurde, die letzte
+      außerdem, in welchen Sprachen der Build die Handbücher hat.
+      <a class="xref" href="dev-server.html#dev-server-tests">Abschnitt 18.11</a> und
+      <a class="xref" href="dev-app-page.html#dev-app-page-tests">Abschnitt 19.18</a> sagen, welche Regel jedes der
+      vier Programme sichert.</p>
+</section>
+<section id="dev-testing-browser" class="section">
+<h2 class="title"><span class="label">3.7. </span>Ein Browser, ohne Fenster gesteuert</h2>
+<p class="para"><span id="dev-testing-browser-indexterm-1" class="indexterm"></span><span id="dev-testing-browser-indexterm-2" class="indexterm"></span>Was nur ein Browser zeigt, wird in einem Browser ausprobiert,
+      den niemand sieht: ein Chrome oder Chromium, gestartet mit
+      <code class="option"><span class="nb">--h</span>eadless=new</code>, einem eigenen Profil in einem
+      temporären Verzeichnis und einem Debugging-Port, und von node aus
+      über den WebSocket dieses Ports gesteuert – navigieren, einen
+      Ausdruck der Seite auswerten, Maus- und Tastenereignisse, ein Bild
+      des Fensters zum Ansehen. Ein Paket braucht es dafür nicht. Das
+      Repository hat einen solchen Treiber an zwei Stellen:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code>, mit dem die
+      Beispiele der Bücher ihre Seiten und die Anwendung öffnen
+      (<code class="function">open</code>, <code class="function">application</code>),
+      und <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code>, das die
+      HTML-Seiten in einem Fenster prüft, das so breit ist wie ein
+      Telefon. Beide verlangen Port 0 und lesen den Port, den der
+      Browser genommen hat, aus der Datei
+      <code class="filename made">DevToolsActivePort</code> in seinem
+      Profil.</p>
+<p class="para">Die Suiten unter <code class="filename">tests/</code> steuern keinen
+      Browser. Eine Änderung an der Ansicht, an einem Bedienfeld oder an
+      der Seite der Anwendung wird von Hand in einem Browser angesehen,
+      mit einem Skript, das auf diesem Treiber aufsetzt, und was dort
+      gefunden wurde und sich ohne Browser sagen lässt, kommt in einen Test unter
+      node.</p>
+<p class="para">Was ein Treiber über Chrome wissen muss:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">Input<wbr>.dispatchKeyEvent</code> nimmt die
+          Zusatztasten als Summe: Alt 1, Strg 2, Meta 4, Umschalt 8. Die
+          Taste für die Befehle ist auf einem Mac Meta; „aus einem
+          Element heraus“ ist dort die Wahltaste mit der Befehlstaste,
+          also 5. Eine Taste wird mit ihrem <code class="literal">code</code> benannt
+          (<code class="literal">KeyX</code>, <code class="literal">BracketLeft</code>), und
+          die Eingabetaste tippt nur mit
+          <code class="literal">text: "\r"</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Schreibmarke wird vor dem ersten Klick nur mit
+          <code class="literal">Emulation<wbr>.setFocusEmulationEnabled</code>
+          gezeichnet.</p>
+</li>
+<li class="listitem"><p class="para">Eine Seite mit etwas Ungespeichertem fragt, bevor sie
+          verlassen wird; nach einem <code class="literal">Page.navigate</code>,
+          das sich darüber hinwegsetzt, bleibt jede spätere Anfrage des
+          Treibers hängen, bis er auf
+          <code class="literal">Page.javascriptDialogOpening</code>
+          antwortet.</p>
+</li>
+<li class="listitem"><p class="para">Die Seite der Anwendung merkt sich im Speicher des
+          Browsers, was geöffnet war (das Bedienfeld des Stylesheets,
+          „not now“ (nicht jetzt) bei einer neueren Ausstattung): Ein
+          Treiber sieht nach, was da ist, bevor er einen Schalter
+          anklickt, und ein frisches Profil beginnt ohne all das. Die
+          Seite hält ihren Kern, ihren Editor und ihre Ansicht in einem
+          einzigen Objekt, das ein Treiber befragen kann
+          (<a class="xref" href="dev-app-page.html#dev-app-page-begin">Abschnitt 19.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 -m h</span>ttp.server</b> verliert
+          Anfragen, wenn eine Seite wieder und wieder geöffnet wird –
+          Module werden mit Status 0 beantwortet, die Seite bleibt bei
+          „loading“ (lädt) stehen. Ein Treiber liefert das Verzeichnis
+          selbst aus, wie
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code> es in zehn
+          Zeilen node tut.</p>
+</li>
+<li class="listitem"><p class="para">Ein Treiber, den ein Zeitlimit beendet, lässt seine Seite
+          weiterarbeiten; die nächste Messung beginnt mit einem neu
+          gestarteten Browser. Und wenn ein Befehl langsam ist, kommt
+          ein Profil vor einer Vermutung:
+          <code class="literal">Profiler<wbr>.start</code> und
+          <code class="literal">Profiler.stop</code> um zwanzig Tastendrücke herum
+          nennen die Funktion, in der die Zeit bleibt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-testing-engines" class="section">
+<h2 class="title"><span class="label">3.8. </span>Satzmaschinen verschiedenen Alters</h2>
+<p class="para"><span id="dev-testing-engines-indexterm-1" class="indexterm"></span><span id="dev-testing-engines-indexterm-2" class="indexterm"></span>Die Satzmaschine stammt aus einem anderen Repository, und eine Seite
+      kann eine ältere bekommen als die, für die der Quelltext
+      geschrieben wurde: Ein Host behält die Satzmaschine, die er hat,
+      und <code class="envar">DAZZLE_WEB</code> nennt irgendein Verzeichnis, das
+      gerade vorhanden ist. Der Editor erkennt deshalb an den Antworten
+      einer Satzmaschine, was sie kann, nie an einer Version – ob sie
+      eine Methode hat (<code class="methodname">set</code>,
+      <code class="methodname">type</code>, <code class="methodname">change</code>),
+      ob eine Seite <code class="literal">notes</code> sagt, wie viele Zahlen eine
+      Marke hat –, und die Tests tun dasselbe (die Liste steht in
+      <a class="xref" href="dev-engine.html">Kapitel 10</a>). Ein Test für etwas, das eine ältere
+      Satzmaschine nicht kann, überspringt diesen Teil und sagt das in
+      einer eigenen Zeile, mit dem Namen dessen, was übersprungen wurde,
+      und der Angabe, womit es ginge:
+      <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> meldet
+      <code class="literal">SKIPPED</code> und dazu, dass die Satzmaschine keine
+      Fußnoten am Fuß der Seite setzt und von welchem Datum an ein
+      dazzle eine Satzmaschine hat, die es tut.</p>
+<p class="para">Dasselbe gilt für das, was einem Rechner fehlt: kein python3
+      (gebraucht für das Werkzeug für das Stichwortverzeichnis, das am
+      Bedienfeld geprüft wird, und für die Dokumente, eines für jedes
+      Element von DocBook), kein Sprachserver
+      neben der Satzmaschine (<code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code>), keine Ausstattung im
+      Build, kein Browser, kein Schema von DocBook. Eine Suite ohne node
+      oder ohne wasi-sdk gibt <code class="literal">SKIP</code> mit dem Grund aus
+      und endet mit Status 0. Deshalb liest man die letzten Zeilen eines
+      Laufs, nicht nur seinen Status: Ein Lauf, der bestanden hat, hat
+      vielleicht nur die Hälfte dessen gesichert, was er anderswo
+      sichert.</p>
+</section>
+<section id="dev-testing-counted" class="section">
+<h2 class="title"><span class="label">3.9. </span>Tests, die Arbeit zählen</h2>
+<p class="para"><span id="dev-testing-counted-indexterm-1" class="indexterm"></span><span id="dev-testing-counted-indexterm-2" class="indexterm"></span>Es ist wichtig, wie schnell ein Tastendruck auf dem Bildschirm ist,
+      aber ein Test kann keine Zeit sichern: Sie ist auf jedem Rechner
+      eine andere und unter Last auch auf demselben Rechner. Gesichert wird
+      die Arbeit. <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> erzeugt ein
+      Buch von rund sechzig Seiten in fünfzig Dateien, hält es so, wie
+      die Anwendung es tut – eine Satzmaschine, die aufbewahrt, eine
+      Ansicht, die zeichnet, was in der Nähe ist, die Texte von
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code> –, und zählt für ein
+      Zeichen, für die Eingabetaste, für den Tastendruck danach, für
+      zwei Absätze, die zu einem verbunden werden, für einen
+      zurückgenommenen Schritt: die Seiten, die die Satzmaschine meldet,
+      die Seiten, die die Geometrie ausrechnet, die Dateien, die der
+      Kern schreibt, um zu sagen, welche sich geändert haben, die
+      gezeichneten Canvas-Elemente, die Seiten, die für einen Screenreader
+      gelesen werden. Jedes davon ist eine kleine Zahl, die nicht mit
+      dem Buch wächst, und eine Änderung, nach der die Webseite für einen
+      Tastendruck alle Seiten durchsieht, lässt den Test auf jedem
+      Rechner fehlschlagen.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>far.mjs</code> zählt die Seiten, die
+      die Satzmaschine für einen Tastendruck in einem Buch von 168
+      Seiten meldet, und <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code>, wie
+      oft die vorläufigen Seiten nach einem Tastendruck schon mit denen
+      des ganzen Dokuments übereinstimmen – eine Zahl, die nur im
+      Vergleich mit demselben Lauf vor einer Änderung etwas sagt. Die Zeiten, die das
+      README nennt, wurden in einem Browser von Hand gemessen und sind
+      dort als Messwerte angegeben.</p>
+</section>
+<section id="dev-testing-kept" class="section">
+<h2 class="title"><span class="label">3.10. </span>Ein Editor, der aufbewahrt, geprüft an einem, der es nicht tut</h2>
+<p class="para"><span id="dev-testing-kept-indexterm-1" class="indexterm"></span>Ein Editor hat zwei Wege zu seinen Seiten
+      (<a class="xref" href="pieces.html#pieces-engines">Abschnitt 22.5, „Eine Satzmaschine, die ihre Seiten aufbewahrt“ im Buch <cite>Benutzerhandbuch</cite></a>): mit einer Satzmaschine, die
+      für jede Änderung das ganze Dokument setzt, und mit einer, die
+      aufbewahrt, was sie erzeugt hat, und einen Tastendruck daraus
+      setzt. Der zweite ist in einem Buch rund hundertmal schneller und
+      bietet jede Gelegenheit für Fehler: eine Seite, die nicht noch
+      einmal gemeldet wird, der Index eines Elements, der nicht
+      verschoben wird, eine Stelle, die aus einer Geometrie aufbewahrt
+      wurde, die es nicht mehr gibt. Der erste ist langsam und kann auf
+      diese Weise nicht falsch sein. Also ist der erste der Maßstab für
+      den zweiten: <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> gibt beiden
+      dieselben Befehle und vergleicht nach jedem Befehl Dokumente,
+      Seiten und Schreibmarken, und die Tests der Befehle laufen ein
+      zweites Mal mit <code class="literal">kept</code> als Argument. Gibt es
+      einen neuen Weg durch <code class="methodname">Editor.set</code>, etwas
+      Neues, das der Editor von einem Setzen zum nächsten aufbewahrt,
+      oder eine neue Art von Befehl, so kommen die zugehörigen Befehle
+      zu denen hinzu, die der Test zieht.</p>
+<p class="para">Derselbe Gedanke gilt auch anderswo: Eine Geometrie, die die
+      Teile von Seiten aufbewahrt, die geblieben sind, wird an einer
+      frisch erzeugten geprüft (<code class="literal">{ fresh: true }</code>);
+      ebenso die als falsch geschrieben aufbewahrten Wörter an allen
+      Wörtern, die dafür neu geprüft werden
+      (<code class="function">test_spell_kept</code>), eine Textfläche
+      mit eingeklappten Zeilen an einer ohne
+      (<code class="filename">tests/<wbr>web/<wbr>code.mjs</code>) und die als geändert
+      aufbewahrten Dateien an allen Dateien, die dafür geschrieben
+      werden (<code class="filename">tests/<wbr>web/<wbr>work.mjs</code>). Für alles, was
+      aufbewahrt wird, um Arbeit zu sparen, gibt es einen Test, der die
+      Arbeit tut und vergleicht.</p>
+</section>
+<section id="dev-testing-choosing" class="section">
+<h2 class="title"><span class="label">3.11. </span>Einen Test für etwas Neues wählen</h2>
+<p class="para"><span id="dev-testing-choosing-indexterm-1" class="indexterm"></span>Gewählt wird danach, wo die Sache zu Hause ist, von unten nach oben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was die Sitzung mit dem Dokument tut, wird in
+          <code class="classname">Check</code> getestet, in Scaly, wo eine Runde
+          Mikrosekunden kostet: der Befehl Fall für Fall, und sein Name
+          kommt unter die Befehle, die ein Zufallstest zieht.</p>
+</li>
+<li class="listitem"><p class="para">Was der Editor auf den Seiten daraus macht, prüft ein Test
+          unter node mit der Satzmaschine; ein Befehl, wie eine Hand ihn
+          in DocBook gibt, bekommt seine Zeile in
+          <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>, das ihn dann mit
+          beiden Dokumenttypen und beiden Arten von Satzmaschine
+          ausführt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Option, die die Anwendung hat und ein Host nicht,
+          wird zweimal gesichert: einmal mit ihr und einmal ohne sie –
+          dann verhält sich der Editor oder die Ansicht wie zuvor
+          (<code class="filename">tests/<wbr>web/<wbr>walked.mjs</code>,
+          <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code>).</p>
+</li>
+<li class="listitem"><p class="para">Was die Ansicht oder ein Bedienfeld mit Ereignissen tut,
+          wird mit den Stellvertreter-Elementen ausprobiert und einmal
+          in einem Browser angesehen.</p>
+</li>
+<li class="listitem"><p class="para">Was das Programm antwortet, prüft eine Anfrage in
+          <code class="filename">tests/<wbr>app.mjs</code> oder
+          <code class="filename">tests/<wbr>open.mjs</code>.</p>
+</li>
+<li class="listitem"><p class="para">Was ein Buch seinen Leser tun lässt, wird ein Beispiel des
+          Buchs, und das Buch führt dieses Beispiel noch einmal aus
+          (<a class="xref" href="dev-books.html">Kapitel 25</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Und ein Test endet mit einer Zeile, die in Worten sagt, was er
+      gesichert hat, mit seinen Zählwerten. Wer einen Lauf liest, sieht,
+      was geprüft wurde, und ein Zählwert, der sinkt, wirft eine Frage
+      auf.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.12. </span>Was gelten muss</h2>
+<section id="dev-testing-node-not-page" class="section">
+<h3 class="title"><span class="label">3.12.1. </span>Ein Test unter node wartet jeden Aufruf ab und sieht nicht, was eine Seite sieht</h3>
+<p class="para"><span id="dev-testing-node-not-page-indexterm-1" class="indexterm"></span>Ein Test fragt den Editor, wartet auf die Antwort und fragt
+        wieder. Eine Seite tut das nicht: Ein zweiter Tastendruck kommt,
+        während der erste Befehl zwischen zwei Fragen an den Kern steht,
+        ein Listener beginnt etwas, das fertig ist, bevor die Taste zum
+        nächsten Listener weitergegangen ist, der Fokus ist in einer
+        Karte und nicht im Textfeld, der Zeiger ruht auf einer Zeile,
+        die unter ihm neu erzeugt wird. Jedes davon war einmal unter
+        node richtig und in einem Browser falsch. Eine Änderung an der
+        Reihenfolge, in der eine Seite fragt – alles in
+        <code class="filename">web<span class="nb">/v</span>iew.mjs</code>, ein Bedienfeld, die Seite der
+        Anwendung –, ist deshalb nicht fertig, wenn ihr Test bestanden
+        ist: Man öffnet die Seite damit in einem Browser und benutzt sie
+        (<a class="xref" href="dev-testing.html#dev-testing-browser">Abschnitt 3.7</a>,
+        <a class="xref" href="dev-view.html">Kapitel 13</a>). Und an die Regel, die die Seite
+        dafür einhält – ein Befehl nach dem anderen durch
+        <code class="methodname">View.run</code> –, hält sich auch die Hand
+        eines Tests: Ein Szenario, das innerhalb des Zugs der
+        Ansicht fragt, darf nicht auf <code class="property">busy</code> warten,
+        denn das ist der Zug, in dem es sich befindet – der Lauf hängt
+        bis zu seinem Zeitlimit.</p>
+</section>
+<section id="dev-testing-copy" class="section">
+<h3 class="title"><span class="label">3.12.2. </span>Ein gesteuerter Browser arbeitet an einer Kopie mit eigenem Repository</h3>
+<p class="para"><span id="dev-testing-copy-indexterm-1" class="indexterm"></span>Die Anwendung schreibt Dateien: Ein Tastendruck und das
+        Speichern, das darauf folgt, ändern das Buch, mit dem sie
+        gestartet wurde. Ein Szenario läuft deshalb nie in einer
+        Arbeitskopie oder mit einem Buch, an dem einem liegt, sondern in
+        einer Kopie des Verzeichnisses, in der
+        <b class="command">gi<span class="nb">t i</span>nit</b> und ein erster Commit ausgeführt
+        wurden, sodass <b class="command">gi<span class="nb">t d</span>iff</b> hinterher genau sagt,
+        was die Anwendung geschrieben hat – und das ist oft der
+        Befund.</p>
+</section>
+<section id="dev-testing-own-chrome" class="section">
+<h3 class="title"><span class="label">3.12.3. </span>Ein Treiber steuert den Browser, den er gestartet hat</h3>
+<p class="para"><span id="dev-testing-own-chrome-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--r</span>emote-<wbr>debugging<span class="nb">-p</span>ort</code> mit einer Nummer bindet
+        eine einzige Adresse des Rechners, und an der anderen kann ein
+        anderer Browser auf demselben Port lauschen: Ein Treiber, der
+        <code class="literal">127.0.0.1</code> nach einem Browser fragt, der an
+        die Loopback-Adresse von IPv6 gebunden ist, steuert irgendeinen
+        Browser, der dort antwortet, und zwar so lange, bis es jemand
+        bemerkt. Entweder wird Port 0 verlangt und der wirkliche Port aus
+        dem Profil gelesen, wie es die Treiber des Repositorys tun, oder
+        der Browser wird mit
+        <code class="option"><span class="nb">--r</span>emote-<wbr>debugging-<wbr>address=127.0.0.1</code> auf einem
+        Port gestartet, auf dem nichts lauscht, und der Treiber
+        verweigert die Arbeit, wenn der lauschende Prozess nicht der ist,
+        den er gestartet hat. Eine erste Ausgabezeile, die die
+        Größe des Fensters nennt, zeigt einen fremden Browser sofort.</p>
+</section>
+<section id="dev-testing-config-home" class="section">
+<h3 class="title"><span class="label">3.12.4. </span>Wer das Programm startet, legt fest, wo es seine Dinge aufbewahrt, und verlangt keinen Dialog</h3>
+<p class="para"><span id="dev-testing-config-home-indexterm-1" class="indexterm"></span><span id="dev-testing-config-home-indexterm-2" class="indexterm"></span>Das Programm bewahrt die zuletzt geöffneten Verzeichnisse
+        sowie Port und Geheimnis der laufenden Instanz unter
+        <code class="envar">XDG_CONFIG_HOME</code> auf, sonst in der eigenen
+        Konfiguration des Benutzers (<a class="xref" href="program.html#program-files">Abschnitt C.2, „Die Dateien, die es liest und aufbewahrt“ im Buch <cite>Benutzerhandbuch</cite></a>).
+        Ein Test, der es startet, ohne die Variable zu setzen, schreibt
+        in die eigene Liste des Entwicklers und übergibt sein
+        Verzeichnis womöglich dem Editor, den der Entwickler geöffnet
+        hat. Und eine Anfrage, ein Verzeichnis über den Dialog des
+        Systems zu öffnen, öffnet den echten Dialog, der auf einen Klick
+        wartet, der nie kommt: Ein Test setzt
+        <code class="envar">DAZY_DIALOG</code>, und das ist die Antwort des Dialogs.
+        <code class="filename">tests/<wbr>app.sh</code>,
+        <code class="filename">tests/<wbr>open.mjs</code> und
+        <code class="function">application</code> aus
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code> tun beides;
+        <code class="filename">tests/<wbr>open.mjs</code> sichert, dass im
+        Konfigurationsverzeichnis hinterher nichts liegt außer den drei
+        Dateien, die das Programm aufbewahrt.
+        <a class="xref" href="dev-server.html#dev-server-config-tests">Abschnitt 18.10.18</a> sagt dasselbe aus der
+        Sicht des Programms, mit dem, was unter Windows anders
+        ist.</p>
+</section>
+<section id="dev-testing-skip-named" class="section">
+<h3 class="title"><span class="label">3.12.5. </span>Was nicht getestet wird, wird namentlich übersprungen, und eine Satzmaschine, die etwas können muss und es nicht tut, ist ein Fehler</h3>
+<p class="para"><span id="dev-testing-skip-named-indexterm-1" class="indexterm"></span>Ein Teil, der nicht laufen kann, meldet
+        <code class="literal">SKIPPED</code> und sagt dazu, was übersprungen
+        wird und warum; nichts wird wortlos ausgelassen. Aber ein Überspringen darf keinen
+        Fehlschlag verschlucken. Die Tests der Fußnoten fragen die
+        Seiten, ob die Satzmaschine Fußnoten am Fuß setzt
+        (<code class="function">at_the_foot</code> aus
+        <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code>): Haben die Seiten
+        keine, so ist die Satzmaschine eine ältere, und der Teil wird mit
+        dem Satz <code class="constant">NO_FOOT</code> übersprungen – es sei
+        denn, das eigene Modul dieser Satzmaschine behandelt die
+        Fußnoten einer Seite; dann bedeuten Seiten ohne Fußnoten, dass
+        ein Fluss von Fußnoten verloren ging, und der Test wirft einen
+        Fehler. Übersprungen wird nur, was sich nicht sichern lässt:
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> tippt seine Runde im
+        Buch mit Fußnoten auch mit einer älteren Satzmaschine,
+        sichert jeden Befehl dieser Runde und lässt nur die letzte
+        Prüfung aus, nämlich dass in einer Fußnote am Fuß getippt wurde.
+        Ein neues
+        Überspringen für eine ältere Satzmaschine wird genauso
+        geschrieben: anhand dessen, was die Satzmaschine aus einem
+        Dokument gemacht hat, das die Sache braucht, mit einem zweiten
+        Blick, der „kann es nicht“ von „hat es nicht getan“
+        unterscheidet.</p>
+</section>
+<section id="dev-testing-standin-methods" class="section">
+<h3 class="title"><span class="label">3.12.6. </span>Die Stellvertreter-Elemente haben, was die Ansicht bisher benutzt hat, und nicht mehr</h3>
+<p class="para"><span id="dev-testing-standin-methods-indexterm-1" class="indexterm"></span><code class="classname">Element</code> aus
+        <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> hat
+        <code class="methodname">appendChild</code> und kein
+        <code class="methodname">append</code>,
+        <code class="methodname">replaceChildren</code> und kein
+        <code class="property">innerHTML</code>. Baut eine Ansicht oder ein
+        Bedienfeld ein Element mit einer Methode auf, die der
+        Stellvertreter nicht hat, dann schlägt jede Suite fehl, die
+        diese Ansicht oder dieses Bedienfeld importiert – darunter
+        <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>
+        und <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code>, die dieses
+        Element nie ansehen. Entweder benutzt der Code, was da ist, oder
+        die Methode kommt in derselben Änderung zum Stellvertreter hinzu
+        (und zu den Stellvertretern von
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> und
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>, wenn das Bedienfeld zu
+        ihnen gehört). Die Datei ist kein Test von
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code>, auch wenn ihr Name das
+        sagt: Dieser Test heißt <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>.
+        Bevor man eine neue Testdatei schreibt, sieht man nach, ob es
+        unter ihrem Namen schon eine Datei gibt.</p>
+</section>
+<section id="dev-testing-counts-not-times" class="section">
+<h3 class="title"><span class="label">3.12.7. </span>Ein Test sichert einen Zählwert, nie eine Zeit</h3>
+<p class="para"><span id="dev-testing-counts-not-times-indexterm-1" class="indexterm"></span>Kein Test einer Suite schlägt fehl, weil etwas zu lange
+        gedauert hat. Kommt es auf die Kosten einer Sache an, zählt der
+        Test, was dafür getan wird
+        (<a class="xref" href="dev-testing.html#dev-testing-counted">Abschnitt 3.9</a>); die Millisekunden, die
+        ein Test in seiner Zeile ausgibt, werden genannt, nicht
+        verlangt. Ein Test, der eine Zeit zusicherte, würde auf einem
+        langsameren Rechner fehlschlagen, ebenso auf einem, der vier
+        Suiten zugleich ausführt, und man würde ihn abschalten.</p>
+</section>
+<section id="dev-testing-constants" class="section">
+<h3 class="title"><span class="label">3.12.8. </span>Die Satzmaschine darf eine Seitenzahl ändern, die an einer Konstante geprüft wird</h3>
+<p class="para"><span id="dev-testing-constants-indexterm-1" class="indexterm"></span>Wo eine Zeile umbricht und auf welcher Seite eine Überschrift
+        steht, entscheiden die Satzmaschine und das Stylesheet, und eine
+        neuere Satzmaschine erfüllt mehr von dem, was ein Stylesheet schon
+        immer verlangt hat: Eine Überschrift, die mit dem Text hinter
+        ihr zusammengehalten wird, geht auf die nächste Seite, ein
+        Rahmen braucht Raum, ein Wort wird getrennt. Ein Test sichert,
+        was der Editor tut: Er prüft die Stelle eines Zeichens am
+        Dokument, einen Editor an einem anderen. Prüft er doch eine
+        Seitenzahl oder eine Anzahl von Zeilen an einer Konstante, so
+        wird ein Fehlschlag mit einer neuen Satzmaschine zuerst als „die
+        Seiten sind jetzt andere“ gelesen, und man sieht sich die
+        Konstante an. Die Tests unter node setzen ohne
+        Trennmuster und mit den Standardschriften, damit ihre Seiten auf
+        jedem Rechner dieselben sind.</p>
+</section>
+<section id="dev-testing-seeds" class="section">
+<h3 class="title"><span class="label">3.12.9. </span>Was zufällig gezogen wird, wird aus einem Startwert gezogen, der im Test steht</h3>
+<p class="para"><span id="dev-testing-seeds-indexterm-1" class="indexterm"></span>Die Zufallstests des Pakets
+        (<code class="function">draw</code>) und die von
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> und
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> benutzen einen kleinen
+        eigenen Generator mit festem Startwert, nicht den des Systems.
+        Ein Fehlschlag ist dann im nächsten Lauf derselbe Fehlschlag,
+        mit der Nummer der Runde in seiner Meldung, und es lässt sich an
+        ihm arbeiten. Der Preis ist, dass ein Lauf jedes Mal dieselben
+        Befehle ausprobiert: Eine neue Art von Befehl wird dem
+        hinzugefügt, was gezogen wird, und wer mehr ausprobieren will,
+        tut es von Hand, über die Anzahl der Runden oder einen zweiten
+        Startwert.</p>
+</section>
+</section>
+<section id="dev-testing-tests" class="section">
+<h2 class="title"><span class="label">3.13. </span>Was die Tests sichert</h2>
+<p class="para">Ein Release. <code class="filename">tools/<wbr>release.sh</code> führt
+      <code class="filename">tests/<wbr>run.sh</code> und
+      <code class="filename">tests/<wbr>web.sh</code> mit dem aus, was es gebaut hat,
+      packt das Archiv aus, das es gepackt hat, und führt
+      <code class="filename">tests/<wbr>app.sh</code> damit aus; der Workflow
+      installiert dann jedes Archiv auf einem Rechner, der nichts gebaut
+      hat, und führt dort <code class="filename">tests/<wbr>fresh.mjs</code> aus, auf
+      sechs Systemen (<a class="xref" href="dev-release.html">Kapitel 24</a>). Es gibt keinen
+      Dienst, der die Suiten für jeden Commit ausführt: Wer die Änderung
+      macht, führt sie aus, bevor er den Commit anlegt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. dazy bauen</span></a><a rel="next" class="next" href="part-dev-document.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Das Dokument</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 13. Die Ansicht – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite">
+<link rel="prev" href="dev-editor.html" title="Kapitel 12. Der Editor ohne Bildschirm">
+<link rel="next" href="dev-panels.html" title="Kapitel 14. Die Bedienfelder">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-view.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-page.html">Teil III. Der Editor in einer Seite</a></li><li><span aria-current="page">Kapitel 13. Die Ansicht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-editor.html" title="Kapitel 12. Der Editor ohne Bildschirm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-page.html" title="Teil III. Der Editor in einer Seite"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-panels.html" title="Kapitel 14. Die Bedienfelder"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-view.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-view" class="chapter">
+<h1 class="title"><span class="label">Kapitel 13. </span>Die Ansicht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-view.html#dev-view-makes"><span class="label">13.1. </span>Was eine Ansicht erzeugt</a></li>
+<li class="section"><a href="dev-view.html#dev-view-run"><span class="label">13.2. </span>Der Zug: <code class="methodname">View.run</code> und <code class="methodname">View.refresh</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-input"><span class="label">13.3. </span>Das Textfeld</a></li>
+<li class="section"><a href="dev-view.html#dev-view-given"><span class="label">13.4. </span>Was eine Ansicht nur auf Verlangen tut</a></li>
+<li class="section"><a href="dev-view.html#dev-view-hold"><span class="label">13.5. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-turn"><span class="label">13.5.1. </span>Was der Editor gefragt wird, geht eines nach dem anderen durch <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-told"><span class="label">13.5.2. </span>Was bei <code class="property">on_change</code> aufgerufen wird, läuft innerhalb des Zugs</a></li>
+<li class="section"><a href="dev-view.html#dev-view-busy"><span class="label">13.5.3. </span>Eine Frage, die kein Befehl ist, geht an <code class="property">busy</code> hinter die Befehle, nicht durch <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-said"><span class="label">13.5.4. </span>Was das Textfeld enthält, wird mit dem verglichen, was zuletzt in ihm gesehen wurde</a></li>
+<li class="section"><a href="dev-view.html#dev-view-focus"><span class="label">13.5.5. </span>Das Textfeld hat eine einzige Stelle zwischen den Elementen</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stale"><span class="label">13.5.6. </span>Drei Dinge sagen, was neu gezeichnet wird, und sie sind nicht ein einziges Flag</a></li>
+<li class="section"><a href="dev-view.html#dev-view-options"><span class="label">13.5.7. </span>Eine Ansicht, die nichts angibt, hat, was sie hatte</a></li>
+<li class="section"><a href="dev-view.html#dev-view-blocks"><span class="label">13.5.8. </span>Die Blöcke einer Seite brauchen die Seite davor und die dahinter</a></li>
+<li class="section"><a href="dev-view.html#dev-view-links"><span class="label">13.5.9. </span>Ein Klick folgt einem Link nur, wenn es der Ansicht gesagt wurde</a></li>
+<li class="section"><a href="dev-view.html#dev-view-refused"><span class="label">13.5.10. </span>Auf <code class="property">on_refused</code> wird gewartet, und der Befehl wird ihm nur genannt, wenn er sich selbst genannt hat</a></li>
+<li class="section"><a href="dev-view.html#dev-view-pages"><span class="label">13.5.11. </span>„Eine Seite nach oben“ zählt die Zeilen der vollsten Seite</a></li>
+<li class="section"><a href="dev-view.html#dev-view-keys"><span class="label">13.5.12. </span>Bei einer Taste, die die Ansicht nimmt, wird das Standardverhalten unterbunden, und eine, die etwas öffnet, endet dort</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stand-in"><span class="label">13.5.13. </span>Die Stellvertreter-Elemente der Tests haben nur, was die Ansicht benutzt</a></li>
+<li class="section"><a href="dev-view.html#dev-view-browser"><span class="label">13.5.14. </span>Eine Seite in einem echten Browser zeigt, was node nicht zeigt</a></li>
+<li class="section"><a href="dev-view.html#dev-view-counted"><span class="label">13.5.15. </span>Was ein Tastendruck die Seite tun lässt, wird gezählt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-view.html#dev-view-tests"><span class="label">13.6. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-view-indexterm-1" class="indexterm"></span><span id="dev-view-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/v</span>iew.mjs</code> bringt einen Editor auf einen
+    Bildschirm: Es zeigt seine Seiten auf Canvas-Elementen und darüber
+    eine Schreibmarke, und es verwandelt die Tasten und Klicks einer Hand
+    in die Befehle des Editors. Es ist das einzige Modul, das über die
+    Zeit bestimmt. Alles unter ihm antwortet, wenn es gefragt wird; die Ansicht
+    entscheidet, was wann gefragt wird und in welcher Reihenfolge, und
+    diese Reihenfolge ist die Regel, von der der größte Teil dieses
+    Kapitels handelt. Was eine Seite einer Ansicht gibt und von ihr
+    erfährt, führt <a class="xref" href="view-api.html">Kapitel 24, „Die Ansicht und ihre Bedienfelder“ im Buch <cite>Benutzerhandbuch</cite></a> auf.</p>
+<section id="dev-view-makes" class="section">
+<h2 class="title"><span class="label">13.1. </span>Was eine Ansicht erzeugt</h2>
+<p class="para">Bekommt eine Ansicht einen Editor und ein Element der Seite
+      (den <code class="property">container</code>), erzeugt sie diese Elemente
+      und sonst nichts:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Element (Klasse)</th>
+<th class="entry" scope="col">Was es ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-p</span>age</code>, eines je Seite</td>
+<td class="entry">eine Gruppe mit einem Namen; sie enthält das Canvas der Seite (vor einem Screenreader verborgen) und <code class="literal">dazy<span class="nb">-b</span>locks</code>: was die Seite sagt, als Elemente, die niemand sieht. <code class="property">frames</code> hat für jede Seite <code class="literal">{ frame, canvas, text, said, drawn }</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-i</span>nput</code></td>
+<td class="entry">ein Textfeld, das niemand sieht; es steht dort, wo die Schreibmarke ist, hat den Fokus und enthält den Absatz der Schreibmarke</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-c</span>aret</code>; <code class="literal">dazy<span class="nb">-g</span>ap</code> mit <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-l</span>ine</code> und <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-t</span>ags</code></td>
+<td class="entry">die Schreibmarke im Text; die Schreibmarke zwischen Elementen, eine Linie quer über die Seite mit den beiden Tags, zwischen denen sie steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-s</span>election</code>, <code class="literal">dazy<span class="nb">-m</span>isspelled</code>, <code class="literal">dazy<span class="nb">-e</span>xtent</code>, <code class="literal">dazy<span class="nb">-m</span>atched</code></td>
+<td class="entry">Rechtecke, die über eine Seite gelegt werden: was ausgewählt ist, ein falsch geschriebenes Wort, das Element, auf das gezeigt wird, markierte Elemente</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-l</span>ive</code></td>
+<td class="entry">was nur das Aussehen der Seite verrät, in Worten; es wird vorgelesen, wenn es sich ändert</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Canvas-Elemente werden von
+      <code class="filename made">pages.mjs</code> aus dazzle gezeichnet,
+      das jedes Zeichen dorthin stellt, wohin die Vorschübe der Satzmaschine es
+      stellen; die Ansicht misst nie Text. Längen der Beschreibung sind
+      Tausendstel eines Punkts, und ein einziger privater Getter rechnet
+      sie mit dem <code class="property">scale</code> der Ansicht in CSS-Pixel
+      um.</p>
+</section>
+<section id="dev-view-run" class="section">
+<h2 class="title"><span class="label">13.2. </span>Der Zug: <code class="methodname">View.run</code> und <code class="methodname">View.refresh</code></h2>
+<p class="para"><span id="dev-view-run-indexterm-1" class="indexterm"></span><span id="dev-view-run-indexterm-2" class="indexterm"></span>Eine Ansicht hat ein einziges Promise, <code class="property">busy</code>,
+      und alles, was der Editor gefragt wird, wird daran angehängt. Über
+      <code class="methodname">View.run</code> kommen die Befehle
+      dorthin:</p>
+<pre class="programlisting">
+<code class="language-javascript">run(command) {
+  <span class="k">this</span>.waiting++;
+  <span class="c">// ... `command` wrapped for on_refused and on_unset ...</span>
+  <span class="k">this</span>.busy = <span class="k">this</span>.busy.then(kept).<span class="k">finally</span>(() =&#62; { <span class="k">this</span>.waiting--; }).then(() =&#62; {
+    <span class="k">if</span> (<span class="k">this</span>.waiting &#62; <span class="n">0</span> &#38;&#38; Date.now() - <span class="k">this</span>.shown_at &#60; <span class="k">this</span>.patience) <span class="k">return</span> <span class="n">undefined</span>;
+    <span class="k">return</span> <span class="k">this</span>.refresh().then(() =&#62; { <span class="k">this</span>.shown_at = Date.now(); <span class="k">return</span> <span class="k">this</span>.on_change?.(<span class="k">this</span>); });
+  }).<span class="k">catch</span>(error =&#62; { console.error(error); });
+  <span class="k">return</span> <span class="k">this</span>.busy;
+}</code></pre>
+<p class="para">Ein <em class="emphasis">Zug</em> ist also: der Befehl; dann
+      <code class="methodname">View.refresh</code>, das den Bildschirm auf den
+      neuesten Stand bringt; dann <code class="property">on_change</code>, auf
+      dessen Promise gewartet wird. Der nächste Befehl beginnt, wenn alle
+      drei fertig sind. Eine Taste, die gedrückt wird, während eine Seite
+      gesetzt wird, wartet, bis sie am Zug ist.</p>
+<p class="para"><code class="methodname">View.refresh</code> erledigt in dieser
+      Reihenfolge: die Canvas-Elemente, die neu zu zeichnen sind
+      (<a class="xref" href="dev-view.html#dev-view-stale">Abschnitt 13.5.6</a>); die Rechtecke der Auswahl, des
+      Elements, auf das gezeigt wird, und dessen, was falsch geschrieben
+      ist; das, was kopiert würde – es wird jetzt gelesen, weil ein
+      Kopierereignis seine Antwort sofort haben will; ob die Schreibmarke
+      in einer Tabelle oder einem Listenpunkt steht (die Tabulatortaste);
+      Text und Auswahl des Textfelds
+      (<code class="methodname">View.#say</code>); die Schreibmarke: Das
+      Textfeld wird zu ihr verschoben, und sie selbst wird in Sicht
+      gebracht, wenn sie sich bewegt hat; und was in Worten
+      gesagt wird (<code class="methodname">View.#tell</code>). Jedes davon
+      fragt den Editor, und deshalb geschieht das alles innerhalb des
+      Zugs.</p>
+<p class="para">Um einen Befehl liegen zwei Hüllen. Gibt es einen Listener
+      <code class="property">on_refused</code>, fragt die Ansicht vorher und
+      nachher ab, wie viele Ablehnungen der Kern gezählt hat, und nennt
+      dem Listener den Grund, wenn der Befehl mit falsch geantwortet hat.
+      Gibt es einen Listener <code class="property">on_unset</code>, merkt sich
+      die Ansicht die Auswahl von vorher, fängt einen Fehler ab, der mit „the
+      engine did not set“ (die Satzmaschine hat nicht gesetzt) beginnt,
+      nimmt den Befehl mit <code class="methodname">Editor<wbr>.revoke</code> zurück
+      und übergibt dem Listener die Meldungen der Satzmaschine
+      (<a class="xref" href="dev-editor.html#dev-editor-unset">Abschnitt 12.5.8</a>).</p>
+</section>
+<section id="dev-view-input" class="section">
+<h2 class="title"><span class="label">13.3. </span>Das Textfeld</h2>
+<p class="para"><span id="dev-view-input-indexterm-1" class="indexterm"></span><span id="dev-view-input-indexterm-2" class="indexterm"></span>Einem Programm, das seinem Benutzer den Bildschirm vorliest, sagt
+      ein Canvas nichts, und eine Eingabemethode nimmt ein Canvas nicht an.
+      Deshalb gehen die Tasten an ein echtes Textfeld, und dieses
+      Textfeld enthält den Absatz der Schreibmarke als reinen Text mit
+      der Auswahl des Editors darin
+      (<code class="methodname">Editor<wbr>.reading</code>). Ein Screenreader liest
+      es Zeichen für Zeichen und Wort für Wort; eine Eingabemethode
+      bildet in ihm ihre Zeichen; ein Diktat schreibt hinein.</p>
+<p class="para">Als getippt gilt also nicht, was das Textfeld enthält, sondern
+      was sich in ihm <em class="emphasis">geändert</em> hat, seit es seinen Text
+      bekommen hat. <code class="property">said</code> ist, was es bekommen hat
+      (<code class="literal">{ text, start, end, backward, breaks }</code>);
+      <code class="function">difference</code> vergleicht das mit dem, was das
+      Textfeld enthält, und antwortet mit
+      <code class="literal">{ before, after, text }</code>: Der Text tritt an die
+      Stelle dessen, was ausgewählt war, samt der jeweils angegebenen
+      Zahl von Zeichen davor und dahinter. Diese Antwort geht an
+      <code class="methodname">Editor<wbr>.retype</code>. Eine Auswahl, die das
+      Textfeld nicht von der Ansicht bekommen hat, sondern von anderer
+      Hand, von einem Screenreader oder einer Taste des Browsers, wird
+      zur Auswahl des Editors (<code class="methodname">View.#chosen</code>,
+      <code class="methodname">Editor<wbr>.select</code>).</p>
+<p class="para">Die Zeilen des Texts sind die Zeilen der Seite: Wo die Seite
+      eine Zeile des Absatzes umbrochen hat, hat der Text einen
+      Zeilenvorschub, den das Dokument nicht hat, und
+      <code class="property">breaks</code> sagt, wo diese Zeilenvorschübe stehen,
+      damit sie nie als Zeichen gezählt werden.
+      <code class="function">carried</code> verschiebt sie, wenn sich der Text ändert.</p>
+<p class="para">Was die Seiten einem Leser sagen, der andere Tasten benutzt als
+      die der Schreibmarke, steht neben jedem Canvas als Elemente
+      (<code class="filename">web<span class="nb">/b</span>locks.mjs</code>): eine Seite als Absätze in
+      der Reihenfolge, in der sie gelesen wird, mit Überschriften, den
+      Listenpunkten von Listen und den Zellen von Tabellen, soweit die
+      <code class="property">roles</code> der Ansicht oder die Griffe des Editors
+      sie nennen. <code class="function">page_blocks</code> erzeugt die Blöcke
+      allein aus der Seitenbeschreibung und kennt keinen Editor;
+      <code class="function">write_<wbr>blocks</code> schreibt sie als Elemente. Sie
+      werden einen Augenblick nach dem Setzen einer Seite auf den
+      neuesten Stand gebracht (<code class="property">blocks_wait</code>, ohne
+      Angabe 300 Millisekunden), nicht bei jedem Tastendruck, und nur für
+      eine Seite, die etwas anderes sagt als zuvor.</p>
+</section>
+<section id="dev-view-given" class="section">
+<h2 class="title"><span class="label">13.4. </span>Was eine Ansicht nur auf Verlangen tut</h2>
+<p class="para"><span id="dev-view-given-indexterm-1" class="indexterm"></span>Eine Ansicht, die nichts bekommt als einen Editor und einen
+      Container, verhält sich, wie Ansichten es taten, bevor es die
+      Anwendung gab. Alles, was seither hinzugekommen ist, steht in
+      dieser Tabelle und ist ausgeschaltet oder nicht belegt, solange
+      eine Seite nichts anderes angibt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option, Feld oder Listener</th>
+<th class="entry" scope="col">Damit</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Option <code class="property">near</code></td>
+<td class="entry">nur die Seiten nahe dem, was zu sehen ist, werden gezeichnet und neben ihrem Canvas wiedergegeben (<code class="literal">true</code>: nahe dem, was das Fenster zeigt; ein Element: wenn die Seiten in ihm scrollen)</td>
+</tr>
+<tr class="row"><td class="entry">Option <code class="property">patience</code></td>
+<td class="entry">in einer Folge von Befehlen, die nicht abreißt, werden die Seiten nach dem letzten Befehl und jedes Mal nach so vielen Millisekunden gesetzt, und ebenso oft wird der Bildschirm auf den neuesten Stand gebracht, nicht zwischen je zwei Befehlen</td>
+</tr>
+<tr class="row"><td class="entry">Option <code class="property">leaves</code></td>
+<td class="entry">Alt mit dem Pfeil nach oben oder unten (auf einem Mac die Wahltaste und die Befehlstaste) führt die Schreibmarke aus dem heraus, worin sie steht</td>
+</tr>
+<tr class="row"><td class="entry">Option <code class="property">tab_stays</code></td>
+<td class="entry">ist die Tabulatortaste kein Befehl, tut sie nichts, und die Tasten bleiben im Text</td>
+</tr>
+<tr class="row"><td class="entry">Felder <code class="property">links</code>, <code class="property">lands</code></td>
+<td class="entry">ein Klick folgt einem Link (<a class="xref" href="dev-view.html#dev-view-links">Abschnitt 13.5.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">Listener <code class="property">on_unset</code>, <code class="property">on_refused</code>, <code class="property">on_context</code>, <code class="property">on_address</code>, <code class="property">on_between</code>, <code class="property">on_find</code></td>
+<td class="entry">was in <a class="xref" href="view-api.html#view-listen">Abschnitt 24.2, „Worauf eine Seite lauscht“ im Buch <cite>Benutzerhandbuch</cite></a> bei jedem beschrieben ist; ohne den Listener gehört die Taste oder das Ereignis dem Browser, oder der Fehler bleibt ein Fehler</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Anwendung und die Beispielseite in
+      <code class="filename">web<span class="nb">/a</span>pp/</code> belegen <code class="property">near</code>
+      und <code class="property">leaves</code> und geben
+      <code class="property">patience</code> den Wert 1500.</p>
+</section>
+<section id="dev-view-hold" class="section">
+<h2 class="title"><span class="label">13.5. </span>Was gelten muss</h2>
+<section id="dev-view-turn" class="section">
+<h3 class="title"><span class="label">13.5.1. </span>Was der Editor gefragt wird, geht eines nach dem anderen durch <code class="methodname">View.run</code></h3>
+<p class="para"><span id="dev-view-turn-indexterm-1" class="indexterm"></span>Ein Befehl besteht aus vielen Fragen an den Kern, und jede wird
+        abgewartet (<a class="xref" href="dev-core.html#dev-core-order">Abschnitt 9.3.2</a>). Laufen
+        zwei Befehle zugleich, greifen sie ineinander: Der zweite findet
+        die Schreibmarke noch nicht dort, wo der erste sie hinstellt,
+        dazu eine halb verschobene Auswahl und ein Dokument, zu dem die
+        Seiten nicht passen. Deshalb wird alles, was eine Seite vom
+        Editor verlangt und was ihn ändert oder seine Schreibmarke
+        bewegt, als Funktion an <code class="methodname">View.run</code>
+        übergeben, ob es von einer Schaltfläche einer Leiste kommt, von
+        einer Zeile eines Bedienfelds, von einem Menü oder von einem
+        Timer, der die Seiten endgültig setzt.</p>
+<p class="para">Dasselbe gilt für das Lesen, nur weniger offensichtlich. Ein
+        Bedienfeld, das den Editor nach dem Pfad der Schreibmarke fragt,
+        während ein Befehl läuft, bekommt eine Antwort mitten aus diesem
+        Befehl. Was gelesen wird, um gezeigt zu werden, wird in
+        <code class="property">on_change</code> gelesen
+        (<a class="xref" href="dev-view.html#dev-view-told">Abschnitt 13.5.2</a>) oder hinter den Befehlen
+        (<a class="xref" href="dev-view.html#dev-view-busy">Abschnitt 13.5.3</a>).</p>
+<p class="para">Kein Test unter node sichert das, weil ein Test jeden Aufruf
+        abwartet. Gesichert wird es, indem der Code gelesen wird, der
+        hinzukommt: Zu suchen ist in den Listenern nach einem Aufruf von
+        <code class="literal">editor.</code> oder <code class="literal">core.</code>, der
+        nicht innerhalb einer Funktion steht, die
+        <code class="methodname">View.run</code> übergeben wird.</p>
+</section>
+<section id="dev-view-told" class="section">
+<h3 class="title"><span class="label">13.5.2. </span>Was bei <code class="property">on_change</code> aufgerufen wird, läuft innerhalb des Zugs</h3>
+<p class="para"><span id="dev-view-told-indexterm-1" class="indexterm"></span>Der Listener wird am Ende eines Zugs aufgerufen, und der Zug
+        wartet auf das Promise, das er zurückgibt. Während der Listener
+        läuft, ruht der Editor und darf direkt gefragt werden: nach dem
+        Zustand jeder Schaltfläche, dem Pfad, der Struktur. Dafür ist er da.</p>
+<p class="para">Zweierlei darf ein Listener nicht tun. Er darf nicht auf
+        <code class="methodname">View.run</code> oder
+        <code class="property">busy</code> warten: Beide warten auf den Zug, in
+        dem der Listener sich befindet, und die Seite antwortet nicht
+        mehr – jeder Tastendruck steht von da an hinter einem Promise an,
+        das nie erfüllt werden kann. Und er darf auch kein
+        <code class="methodname">View.run</code> beginnen, ohne darauf zu
+        warten, um „später noch einmal zu fragen“: Dieser Zug endet
+        wieder in <code class="property">on_change</code>, und die Seite läuft in
+        einer Schleife, die nie ruht. Was ein Listener später fragen
+        will, fragt er hinter den Befehlen, mit einem Timer
+        (<a class="xref" href="dev-view.html#dev-view-busy">Abschnitt 13.5.3</a>).</p>
+<p class="para">Eine Seite, die nicht mehr antwortet, wird in dieser
+        Reihenfolge untersucht. Bleibt <code class="property">waiting</code> über
+        null, während nichts läuft, dann wartet ein Zug auf sich selbst,
+        wegen eines der beiden Fehler oben. Antwortet eine Seite auf jeden
+        Tastendruck langsam und zeigt keine Änderung, dann führt jeder
+        Tastendruck zu einem Gesamtsatz, der scheitert, und wird
+        zurückgenommen: Die Meldung der Satzmaschine steht in dem, was
+        <code class="property">on_unset</code> übergeben wurde, und die übliche
+        Ursache ist eine Satzmaschine, der der Speicher ausgegangen ist
+        (<a class="xref" href="dev-engine.html#dev-engine-whole">Abschnitt 10.4.4</a>).</p>
+<p class="para">Ein Szenario, das für einen von außen gesteuerten Browser
+        geschrieben ist, stößt auf den ersten dieser Fehler: Ein Skript,
+        das innerhalb einer Funktion fragt, die
+        <code class="methodname">View.run</code> übergeben wurde, und dort auf
+        <code class="property">busy</code> wartet, hängt bis zu seinem eigenen
+        Zeitlimit.</p>
+</section>
+<section id="dev-view-busy" class="section">
+<h3 class="title"><span class="label">13.5.3. </span>Eine Frage, die kein Befehl ist, geht an <code class="property">busy</code> hinter die Befehle, nicht durch <code class="methodname">View.run</code></h3>
+<p class="para"><code class="methodname">View.run</code> tut nach der Funktion, die
+        es bekommt, zweierlei: Es bringt den Bildschirm auf den neuesten
+        Stand und ruft <code class="property">on_change</code> auf. Eine
+        Frage, die nur liest, braucht keines von beiden und bezahlt für
+        beides; wird sie oft gestellt oder aus
+        <code class="property">on_change</code> heraus, darf sie keines von beiden
+        auslösen. Das Muster dafür verwendet die Ansicht selbst:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">this</span>.busy = <span class="k">this</span>.busy.then(() =&#62; <span class="k">this</span>.#extent()).<span class="k">catch</span>(error =&#62; { console.error(error); });</code></pre>
+<p class="para">Diesen Weg gehen <code class="methodname">View.point_at</code> und
+        <code class="methodname">View.mark_<wbr>elements</code>, das Schreiben der
+        Blöcke neben die Seiten und ebenso
+        <code class="methodname">View.#lead</code>, das bei einem Zeiger, der
+        sich <em class="emphasis">bewegt</em>, sagt, wohin ein Klick führen
+        würde: Höchstens eine Frage wartet, und sie liest die Seiten, wie
+        sie sind, ohne sie zu setzen. Ein Bedienfeld, das hinter den
+        Befehlen liest, tut dasselbe von außen
+        (<code class="literal">view.busy.then(...)</code>) und liest nichts,
+        solange <code class="property">waiting</code> über null ist, sofern es
+        warten kann, bis wieder Ruhe ist.</p>
+</section>
+<section id="dev-view-said" class="section">
+<h3 class="title"><span class="label">13.5.4. </span>Was das Textfeld enthält, wird mit dem verglichen, was zuletzt in ihm gesehen wurde</h3>
+<p class="para">Ein zweiter Tastendruck kann eintreffen, bevor der Befehl des
+        ersten gelaufen ist. Vergliche die Ansicht das Textfeld mit dem,
+        was es <em class="emphasis">bekommen</em> hat, fände der zweite
+        Vergleich beide Zeichen und tippte das erste zweimal. Deshalb
+        ersetzt <code class="methodname">View.#heard</code>
+        <code class="property">said</code> durch das, was das Textfeld in diesem
+        Augenblick enthält, bevor die Methode den Befehl einreiht: Von da
+        an werden Änderungen an diesem Stand gemessen.</p>
+<p class="para">Die umgekehrte Regel schützt den eigenen Zustand des
+        Browsers: <code class="methodname">View.#say</code> schreibt nur dann
+        in das Textfeld, wenn kein Befehl wartet und keine Eingabemethode
+        Zeichen bildet, prüft beides noch einmal, nachdem es den Editor
+        gefragt hat, und schreibt den Wert und die Auswahl nur, wenn sie
+        abweichen. Solange eine Hand weitertippt und solange eine
+        Eingabemethode Zeichen bildet, bleibt das Textfeld, wie der
+        Browser es hat: Was dann in ihm steht, ändert allein der Browser,
+        und der Zug des letzten Befehls gibt dem Textfeld den Absatz neu.
+        <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> meldet der Ansicht
+        Tasten, Getipptes und eine Komposition, wie ein Browser sie
+        meldet, und prüft, was beim Editor ankommt.</p>
+</section>
+<section id="dev-view-focus" class="section">
+<h3 class="title"><span class="label">13.5.5. </span>Das Textfeld hat eine einzige Stelle zwischen den Elementen</h3>
+<p class="para">Das Textfeld muss bei der Schreibmarke stehen, auf welcher
+        Seite sie auch ist, weil eine Eingabemethode dort ihr Fenster
+        öffnet. Trotzdem wird es ein einziges Mal angehängt, an den
+        Container, und nur über seine Koordinaten verschoben. Ein
+        Element, das im Dokument an eine andere Stelle gebracht wird,
+        verliert den Fokus und mit ihm die Tasten, und das darf einer
+        Schreibmarke, die auf die nächste Seite geht, nicht geschehen.
+        Wer bei der Schreibmarke ein Element braucht, platziert es über
+        Koordinaten oder hängt ein anderes Element an, nie das
+        Textfeld.</p>
+<p class="para">Aus demselben Grund verschiebt ein Klick auf eine Seite den
+        Fokus nicht: Das <code class="literal">mousedown</code> des Rahmens
+        unterbindet das Standardverhalten und gibt dem Textfeld mit
+        <code class="literal">preventScroll</code> den Fokus. Ein Bedienfeld,
+        dessen Schaltflächen die Tasten im Text lassen sollen,
+        unterbindet an ihnen das Standardverhalten von
+        <code class="literal">mousedown</code> auf dieselbe Weise.</p>
+</section>
+<section id="dev-view-stale" class="section">
+<h3 class="title"><span class="label">13.5.6. </span>Drei Dinge sagen, was neu gezeichnet wird, und sie sind nicht ein einziges Flag</h3>
+<p class="para"><code class="methodname">View.refresh</code> zeichnet
+        Canvas-Elemente nur, wenn eines von drei Dingen es sagt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">stale</code></dt>
+<dd class="listitem"><p class="para">Belegt von dem, der geändert hat,
+              <em class="emphasis">womit</em> die Seiten gezeichnet werden:
+              eine Schrift, die eingetroffen ist, oder sonst etwas, das
+              die Ansicht nicht sehen kann. Jede Seite wird neu gezeichnet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ein <code class="property">scale</code>, das von <code class="property">drawn_<wbr>scale</code> abweicht</dt>
+<dd class="listitem"><p class="para">Das sieht die Ansicht selbst. Jede Seite wird neu
+              gezeichnet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">reset</code></dt>
+<dd class="listitem"><p class="para">Belegt vom <code class="property">on_set</code> des Editors:
+              Der Editor hat Seiten gesetzt, seit der Bildschirm zuletzt
+              auf den neuesten Stand gebracht wurde. Gezeichnet werden
+              nur die Seiten im <code class="property">changed</code> des Editors
+              (<a class="xref" href="dev-editor.html#dev-editor-changed">Abschnitt 12.5.5</a>), und die Ansicht
+              hinterlässt dort eine leere Menge.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Früher waren die drei ein einziges Flag, mit der Folge, dass
+        eine Seite, die <code class="property">stale</code> belegte, um alles neu
+        zeichnen zu lassen, nur die Seiten bekam, die der Editor gerade
+        nannte, und das sind ohne Änderung keine. Eine Seite, die den
+        Maßstab ändert, belegt den Maßstab; eine Seite, die sonst etwas
+        geändert hat, wovon das Zeichnen abhängt, belegt
+        <code class="property">stale</code>; und nichts außer dem
+        <code class="property">on_set</code> des Editors belegt
+        <code class="property">reset</code>.
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> sichert: „Werden in
+        einem Befehl der Maßstab und <code class="property">stale</code> belegt,
+        wird jede Seite in diesem Maßstab neu gezeichnet;
+        <code class="property">stale</code> allein lässt sie ebenfalls neu
+        zeichnen“.</p>
+<p class="para">Der Rahmen einer Seite behält seinen Raum, ob sie gezeichnet
+        ist oder nicht: Die CSS-Größe des Canvas wird aus der
+        Beschreibung bestimmt, und mit <code class="property">near</code> gibt
+        eine ferne Seite ihr Bild zurück (ein Canvas ohne Pixel) und wird
+        wieder gezeichnet, wenn sie in die Nähe kommt.</p>
+</section>
+<section id="dev-view-options" class="section">
+<h3 class="title"><span class="label">13.5.7. </span>Eine Ansicht, die nichts angibt, hat, was sie hatte</h3>
+<p class="para"><span id="dev-view-options-indexterm-1" class="indexterm"></span>Das ist die Regel aus <a class="xref" href="dev-editor.html#dev-editor-host">Abschnitt 12.5.1</a>, auf die
+        Ansicht angewandt. Eine Seite, die ihre Ansicht erzeugt hat, bevor es
+        Optionen gab, und seither nichts geändert hat, darf keinen
+        Unterschied sehen: Jede Seite wird gezeichnet und neben ihrem
+        Canvas wiedergegeben, was auch immer in Sicht ist; nach
+        <em class="emphasis">jedem</em> Befehl werden die Seiten gesetzt, der
+        Bildschirm auf den neuesten Stand gebracht und
+        <code class="property">on_change</code> aufgerufen, ein Aufruf je Befehl;
+        ein Pfeil mit Alt ist dieselbe Taste wie ohne Alt; und die
+        Tabulatortaste bleibt in einem Absatz, der weder Zelle noch
+        Listenpunkt ist, dem Browser überlassen, der mit ihr zum Nächsten
+        auf der Seite weitergeht, das Tasten entgegennimmt.</p>
+<p class="para"><code class="property">near</code>, <code class="property">patience</code>,
+        <code class="property">leaves</code> und <code class="property">tab_stays</code>
+        sind das, was eine Seite für ein Buch stattdessen verlangt. Etwas
+        Neues, das die Ansicht für ein Buch tut, wird die nächste Option
+        dieser Art: ohne Angabe ausgeschaltet und mit einer eigenen Runde
+        in <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> gegen eine Ansicht
+        ohne sie. Dieser Test lässt die Ansicht mit Elementen laufen, die
+        nicht die eines Browsers sind, mit einem
+        <code class="filename made">pages.mjs</code>, das zählt, was es
+        zeichnen soll, und einem Beobachter dessen, was in Sicht ist, den
+        der Test selbst benachrichtigt, sodass eine Ansicht auffällt, die
+        beobachtet hat, ohne dass es verlangt war:</p>
+<pre class="screen">
+dazy-hosted: PASS (25 checks: a view that says nothing of what a page for a book asks for -- every one of 5 pages drawn and said beside its canvas whatever is in sight; a scale set and stale said in a command, every page anew; on_change told and the pages set after every command of a run that is not ...)</pre>
+<p class="para"><code class="property">patience</code> hat eine zweite Hälfte im
+        Editor: Die Ansicht belegt <code class="property">hurry</code>, und mit
+        patience 0 antwortet diese Funktion immer mit falsch, sodass der
+        Editor eines Hosts seine Seiten nach jedem Befehl setzt wie zuvor
+        (<a class="xref" href="dev-editor.html#dev-editor-stale">Abschnitt 12.5.6</a>).</p>
+</section>
+<section id="dev-view-blocks" class="section">
+<h3 class="title"><span class="label">13.5.8. </span>Die Blöcke einer Seite brauchen die Seite davor und die dahinter</h3>
+<p class="para"><span id="dev-view-blocks-indexterm-1" class="indexterm"></span><span id="dev-view-blocks-indexterm-2" class="indexterm"></span><span id="dev-view-blocks-indexterm-3" class="indexterm"></span>Mit <code class="property">near</code> fragt die Ansicht
+        <code class="function">page_blocks</code> nur nach den Seiten nahe dem,
+        was zu sehen ist (<code class="property">only</code>), und bei einem Buch
+        ist das der Unterschied zwischen einigen wenigen gelesenen Seiten
+        und fünfhundert. Die Blöcke einer Seite ergeben sich aber nicht
+        aus ihr allein: Ein Absatz, der von der Seite davor
+        herüberreicht, wird als fortgesetzt bezeichnet, ein Wort, das am
+        Fuß einer Seite getrennt ist, wird mit seinem Anfang gelesen, und Text, der in
+        einem Modus ein zweites Mal gesetzt ist, wird nur weggelassen,
+        wenn bekannt ist, dass er anderswo ohne Modus gesetzt ist.
+        <code class="function">pages_for</code> nimmt deshalb zu jeder gewünschten
+        Seite die Seite davor und die Seite dahinter hinzu, und die
+        Ansicht fragt nach den Rollen genau dieser Seiten
+        (<code class="methodname">View.#roles</code>).</p>
+<p class="para">Was sich mit <code class="property">only</code> ändert, steht im
+        Quelltext und ist wenig: Ein Absatz, der von noch weiter vorn
+        herüberreicht als von der Seite davor und auf dieser keine Zeile
+        hat, wird nicht als fortgesetzt bezeichnet.
+        <code class="property">blocks_<wbr>worked</code> zählt die gelesenen Seiten;
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> sichert, dass bei einem
+        Tastendruck nur die nahen Seiten und die zwei daneben gezählt
+        werden, und alle Seiten bei einer Ansicht, von der nicht verlangt
+        war, nur zu zeichnen, was nahe ist.
+        <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code> prüft, was gelesen
+        wird: Zeilen, die an Leerraum, an weichen Trennstrichen und vom
+        Dokument umbrochen sind, ein Kolumnentitel, Listen und eine
+        Tabelle.</p>
+</section>
+<section id="dev-view-links" class="section">
+<h3 class="title"><span class="label">13.5.9. </span>Ein Klick folgt einem Link nur, wenn es der Ansicht gesagt wurde</h3>
+<p class="para"><span id="dev-view-links-indexterm-1" class="indexterm"></span>Der Klick eines Hosts ist ein Klick: Er stellt die Schreibmarke
+        dorthin, wo geklickt wurde. Mit <code class="property">links</code> führt
+        ein Klick mit der Befehlstaste dorthin, wohin der Punkt nach
+        Auskunft der Seite oder des Dokuments führt
+        (<code class="methodname">Editor<wbr>.leads_at</code>), und ein einfacher
+        Klick folgt einem Link des Stylesheets, wenn der Punkt in keiner
+        Zeile liegt, die Text des Dokuments enthält – so bei der Zeile
+        eines Kapitels im Inhaltsverzeichnis, in der eine Schreibmarke
+        ohnehin nicht stehen kann
+        (<code class="methodname">Geometry<wbr>.in_text</code>). Kommt
+        <code class="property">lands</code> hinzu, folgt ein einfacher Klick auch
+        dann einem Link, wenn er Text trifft, den das Stylesheet in eine
+        Zeile des Dokuments geschrieben hat (die Seitenzahl in einer
+        Zeile eines Stichwortverzeichnisses). Ausgenommen ist Text, mit
+        dem die Seite dort ein Element zeigt: Dieses Element wählt ein
+        einfacher Klick aus. Folgt der Klick dem Link, geht die
+        Schreibmarke dorthin, wo das Element steht, zu dem der Link führt
+        (<code class="methodname">Editor.land</code>,
+        <a class="xref" href="dev-editor.html#dev-editor-land">Abschnitt 12.6.10</a>).</p>
+<p class="para"><code class="methodname">View.#follows</code> entscheidet nach der
+        Geometrie, wie sie ist, ohne den Kern zu fragen, denn es läuft
+        auch bei jeder Bewegung des Zeigers, um eine Hand zu zeigen. Was
+        es entscheidet und was der Klick dann innerhalb seines Zugs tut,
+        muss übereinstimmen; beide stellen der Geometrie dieselben drei
+        Fragen. Eine Adresse, die aus dem Dokument hinausführt, öffnet
+        die Ansicht nie: <code class="property">on_address</code> wird
+        aufgerufen.</p>
+</section>
+<section id="dev-view-refused" class="section">
+<h3 class="title"><span class="label">13.5.10. </span>Auf <code class="property">on_refused</code> wird gewartet, und der Befehl wird ihm nur genannt, wenn er sich selbst genannt hat</h3>
+<p class="para">Die Hülle um einen Befehl fragt vorher und nachher
+        <code class="methodname">Core.refusals</code> ab und ruft den Listener
+        nur auf, wenn der Befehl mit falsch geantwortet hat
+        <em class="emphasis">und</em> die Zahl sich geändert hat: Ein Befehl,
+        der mit falsch antwortet, weil es nichts zu tun gab, ist keine
+        Ablehnung. Auf den Listener wird innerhalb des Zugs gewartet,
+        weil er gewöhnlich den Kern fragt, was das Element zulässt, und
+        er bekommt <code class="property">asked</code> aus dem
+        <code class="property">declined</code> des Editors, das die Hülle vor dem
+        Befehl leert (<a class="xref" href="dev-editor.html#dev-editor-declined">Abschnitt 12.5.10</a>). Ein
+        Listener, der etwas zeigt und auf den Benutzer wartet, darf
+        dieses Warten nicht in dem Promise unterbringen, das er
+        zurückgibt; der Zug würde mitwarten.</p>
+</section>
+<section id="dev-view-pages" class="section">
+<h3 class="title"><span class="label">13.5.11. </span>„Eine Seite nach oben“ zählt die Zeilen der vollsten Seite</h3>
+<p class="para"><code class="methodname">View.#lines_<wbr>a_page</code> sagt, wie viele
+        Zeilen weit die Tasten Bild auf und Bild ab gehen: die Zahl der
+        verschiedenen Zeilenoberkanten auf der Seite, die die meisten
+        hat, weniger eins; Fußnoten zählen nicht mit, und Zeilen
+        nebeneinander zählen einmal. Früher zählte die Methode die Zeilen
+        der ersten Seite; ein Buch beginnt aber mit einer Titelseite von
+        zwei Zeilen, und die Tasten gingen eine Zeile weit. Ein Maß,
+        das am „Ersten“ von irgendetwas in einem Dokument genommen ist, wird mit einem Buch
+        vor Augen geprüft.</p>
+</section>
+<section id="dev-view-keys" class="section">
+<h3 class="title"><span class="label">13.5.12. </span>Bei einer Taste, die die Ansicht nimmt, wird das Standardverhalten unterbunden, und eine, die etwas öffnet, endet dort</h3>
+<p class="para"><code class="methodname">View.#key</code> benennt jede Bewegung
+        einmal und gibt ihr für die Umschalttaste
+        <code class="property">extend</code> mit; sonst steht dort nichts über das
+        Auswählen. Bei einer Taste, für die die Methode einen Befehl
+        hat, wird das Standardverhalten unterbunden und der Befehl
+        ausgeführt; eine Taste, für die sie keinen hat, bleibt dem
+        Browser überlassen, und so erreicht das Tippen das Textfeld. Zwei
+        Tasten brauchen mehr Sorgfalt. Die Menütaste verlangt vom Browser
+        ein Menü, <em class="emphasis">nachdem</em> die Taste behandelt wurde;
+        deshalb merkt sich die Ansicht in
+        <code class="property">menu_key</code>, dass sie die Taste genommen hat,
+        und unterbindet das Ereignis, das folgt. Und die Eingabetaste
+        zwischen Elementen, F2 und die Menütaste übergeben erst im
+        <code class="literal">then</code> ihres Zugs an einen Listener der Seite,
+        wenn der Bildschirm auf dem neuesten Stand ist, denn was der
+        Listener öffnet, richtet seine Lage nach der gezeichneten
+        Schreibmarke (<a class="xref" href="dev-core.html#dev-core-microtasks">Abschnitt 9.3.3</a> sagt,
+        warum die öffnende Taste nicht weiterwandern darf).</p>
+</section>
+<section id="dev-view-stand-in" class="section">
+<h3 class="title"><span class="label">13.5.13. </span>Die Stellvertreter-Elemente der Tests haben nur, was die Ansicht benutzt</h3>
+<p class="para"><span id="dev-view-stand-in-indexterm-1" class="indexterm"></span>Unter node gibt es kein Dokument.
+        <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> ist ein
+        Stellvertreter: Ein Element besteht aus seinen Attributen, seinen
+        Kindern und seinen Listenern, ein Textfeld aus seinem Text und
+        seiner Auswahl. Die Datei ist kein Test von
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code> (das ist
+        <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>); die beiden Dateien
+        tragen zufällig denselben Namen, und bevor eine neue Datei unter
+        <code class="filename">tests<span class="nb">/w</span>eb/</code> geschrieben wird, wird
+        nachgesehen, ob es sie schon gibt.</p>
+<p class="para">Der Stellvertreter hat, was die Ansicht aufrief, als er
+        geschrieben wurde: <code class="literal">appendChild</code> (aber kein
+        <code class="literal">append</code>), <code class="literal">remove</code>,
+        <code class="literal">replaceChildren</code> und eine
+        <code class="literal">classList</code> mit <code class="literal">add</code>,
+        <code class="literal">remove</code> und <code class="literal">toggle</code>. Baut
+        eine Ansicht ein Element mit einer Methode auf, die dem
+        Stellvertreter fehlt, schlagen
+        <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> und
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> fehl, obwohl keiner
+        dieser Tests das Element ansieht. Die Methode kommt im selben Commit
+        zum Stellvertreter hinzu, mit so wenig Verhalten, wie die Ansicht
+        braucht.</p>
+</section>
+<section id="dev-view-browser" class="section">
+<h3 class="title"><span class="label">13.5.14. </span>Eine Seite in einem echten Browser zeigt, was node nicht zeigt</h3>
+<p class="para"><span id="dev-view-browser-indexterm-1" class="indexterm"></span>Die Tests unter node prüfen, was die Ansicht dem Editor sagt.
+        Sie prüfen nicht den Fokus, den Weg eines Tastendrucks durch die
+        Listener einer Seite, einen Zeiger, der ruht, während die Zeile
+        unter ihm neu erzeugt wird, das Scrollen oder eine
+        Eingabemethode. Eine Änderung an der Ansicht oder an einem
+        Bedienfeld wird deshalb auch in einem Browser ausprobiert, der
+        ohne Fenster über seinen Debugging-Port gesteuert wird (das
+        Rezept steht in <a class="xref" href="dev-testing.html">Kapitel 3</a>). Wer vier
+        Dinge über die Ansicht selbst weiß, spart dort Zeit:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Schreibmarke ist vor dem ersten Klick nur zu sehen,
+            wenn der Treiber den Fokus emuliert; sonst hat das Textfeld
+            keinen, und dem Container fehlt die Klasse
+            <code class="literal">dazy<span class="nb">-f</span>ocused</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Tastenereignis, das der Treiber sendet, wirkt nur mit
+            dem Text eines Wagenrücklaufs als Eingabetaste und nimmt die
+            Zusatztasten als Summe (Alt 1, Strg 2, Meta 4,
+            Umschalt 8): „aus einem Element heraus“ ist auf einem Mac die
+            Wahltaste mit der Befehlstaste, 5.</p>
+</li>
+<li class="listitem"><p class="para">Ein Skript, das den Editor fragt, tut das in einer
+            Funktion, die <code class="methodname">View.run</code> übergeben
+            wird, und wartet von außen auf das, was
+            <code class="methodname">View.run</code> zurückgibt, nie von innen
+            auf <code class="property">busy</code>
+            (<a class="xref" href="dev-view.html#dev-view-told">Abschnitt 13.5.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Mit <code class="property">near</code> werden Seiten außer Sicht
+            nicht gezeichnet und haben keine Blöcke; ein Bildschirmfoto
+            oder eine Abfrage einer fernen Seite zeigt einen leeren
+            Rahmen, und das ist richtig.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-view-counted" class="section">
+<h3 class="title"><span class="label">13.5.15. </span>Was ein Tastendruck die Seite tun lässt, wird gezählt</h3>
+<p class="para"><span id="dev-view-counted-indexterm-1" class="indexterm"></span>Die Satzmaschine setzt einen Tastendruck in einem langen Buch in
+        wenigen Millisekunden. Eine Seite, die danach jede Seite liest,
+        jede Datei schreibt oder jeden Rahmen durchsieht, ist trotzdem
+        langsam, und kein Test, der Richtigkeit prüft, bemerkt es.
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> hält ein Buch von etwa
+        sechzig Seiten in fünfzig Dateien so, wie die Anwendung eines
+        hält, und <em class="emphasis">zählt</em> in der Mitte des Buchs für
+        ein Zeichen, die Eingabetaste, die Rücktaste und einen
+        zurückgenommenen Schritt:</p>
+<pre class="screen">
+for a command in its middle the pages the engine says / the geometry works out / the files written to say which are another / the canvases drawn / the pages read for a screen reader -- a character 1/1/1/1/5, a second 1/1/1/1/5, a step of the caret 0/1/0/0/0, the Enter key 2/2/1/2/5, ...</pre>
+<p class="para">Ein Zählwert ist auf jedem Rechner derselbe; eine Zeit besagt
+        auf einem anderen Rechner nichts. Jede Spalte hat ihre Regel an anderer
+        Stelle, und eine Änderung, die eine von ihnen mit der Länge des
+        Buchs wachsen lässt, hat diese Regel verletzt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Gezählt</th>
+<th class="entry" scope="col">Klein gehalten durch</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Seiten, die die Geometrie ausrechnet, und gefüllte Zeilen</td>
+<td class="entry"><a class="xref" href="dev-geometry.html#dev-geometry-parts">Abschnitt 11.3.1</a>, <a class="xref" href="dev-geometry.html#dev-geometry-place">Abschnitt 11.3.4</a></td>
+</tr>
+<tr class="row"><td class="entry">Seiten, die nach verschobenen Indizes oder einem verlorenen Absatz durchgesehen werden</td>
+<td class="entry"><a class="xref" href="dev-geometry.html#dev-geometry-shift">Abschnitt 11.3.3</a>, <a class="xref" href="dev-editor.html#dev-editor-take">Abschnitt 12.5.4</a></td>
+</tr>
+<tr class="row"><td class="entry">Dateien, die geschrieben werden, um zu sagen, welche sich geändert haben</td>
+<td class="entry">ein Schritt sagt, in welche Datei er geschrieben wird (<code class="methodname">Core.touched</code>; <a class="xref" href="dev-session.html">Kapitel 7</a>, <a class="xref" href="dev-app-page.html">Kapitel 19</a>)</td>
+</tr>
+<tr class="row"><td class="entry">gezeichnete Canvas-Elemente</td>
+<td class="entry"><a class="xref" href="dev-view.html#dev-view-stale">Abschnitt 13.5.6</a></td>
+</tr>
+<tr class="row"><td class="entry">Seiten, die für einen Screenreader gelesen werden</td>
+<td class="entry"><a class="xref" href="dev-view.html#dev-view-blocks">Abschnitt 13.5.8</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ist ein Tastendruck in einem Browser langsam und stimmen die
+        Zählwerte, dann ist der nächste Schritt ein Profil über etwa
+        zwanzig Tastendrücke, keine Vermutung: Die eine Funktion, die
+        die Zeit kostet, wird meist sofort genannt. Ein Treiber, den ein Zeitlimit
+        beendet hat, lässt seine Seite weiterarbeiten; vor der nächsten
+        Messung wird der Browser neu gestartet.</p>
+</section>
+</section>
+<section id="dev-view-tests" class="section">
+<h2 class="title"><span class="label">13.6. </span>Die Tests</h2>
+<p class="para"><span id="dev-view-tests-indexterm-1" class="indexterm"></span><span id="dev-view-tests-indexterm-2" class="indexterm"></span>Vier Tests lassen die Ansicht unter node mit den
+      Stellvertreter-Elementen laufen.
+      <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> ist der Test des
+      Textfelds: der Absatz der Schreibmarke an jeder Stelle des Briefs,
+      Auswahlen, <code class="function">difference</code>, Tippen, eine
+      Eingabemethode, die Zwischenablage, was in Worten gesagt wird.
+      <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code> prüft, was die Seiten
+      Block für Block sagen, und die Elemente, die dafür geschrieben
+      werden. <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> prüft die Ansicht
+      ohne Optionen an der Ansicht mit jeder einzelnen Option.
+      <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> zählt.</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/reading.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/blocks.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/hosted.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/work.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+<p class="para">Der Zeiger hat keinen Test unter node: Klicks erreichen den
+      Editor in den Tests als Aufrufe von
+      <code class="methodname">Editor<wbr>.click</code>, und was die Listener eines
+      Rahmens mit einem Mausereignis tun, wird in einem Browser
+      ausprobiert. <code class="filename">tests/<wbr>web/<wbr>long.mjs</code> gehört nicht
+      zur Suite; es misst, was ein Tastendruck in einem langen Dokument
+      kostet, und wird von Hand ausgeführt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-editor.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 12. Der Editor ohne Bildschirm</span></a><a rel="next" class="next" href="dev-panels.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 14. Die Bedienfelder</span></a></nav>
+</footer>
+</body>
+</html>

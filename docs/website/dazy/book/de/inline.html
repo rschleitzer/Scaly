@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Auszeichnungen und Elemente in der Zeile – Das dazy-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazy-Buch">
+<link rel="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten">
+<link rel="prev" href="caret.html" title="Kapitel 3. Schreibmarke, Tippen und Auswählen">
+<link rel="next" href="elements.html" title="Kapitel 5. Der Pfad, die Karten und der Katalog">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../inline.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazy-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-editing.html">Teil I. Auf der Seite bearbeiten</a></li><li><span aria-current="page">Kapitel 4. Auszeichnungen und Elemente in der Zeile</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="caret.html" title="Kapitel 3. Schreibmarke, Tippen und Auswählen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-editing.html" title="Teil I. Auf der Seite bearbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazy-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="elements.html" title="Kapitel 5. Der Pfad, die Karten und der Katalog"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../inline.html">English</a></nav>
+</header>
+<main id="text">
+<section id="inline" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Auszeichnungen und Elemente in der Zeile</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="inline.html#inline-row"><span class="label">4.1. </span>Die erste Reihe der Leiste</a></li>
+<li class="section"><a href="inline.html#inline-selection"><span class="label">4.2. </span>Mit einer Auswahl</a></li>
+<li class="section"><a href="inline.html#inline-empty"><span class="label">4.3. </span>Ohne Auswahl: das Element, das wartet</a></li>
+<li class="section"><a href="inline.html#inline-part"><span class="label">4.4. </span>In der Mitte ausschalten</a></li>
+<li class="section"><a href="inline.html#inline-keys"><span class="label">4.5. </span>Fett und kursiv per Taste</a></li>
+<li class="section"><a href="inline.html#inline-field"><span class="label">4.6. </span>Jedes andere Element</a></li>
+<li class="section"><a href="inline.html#inline-attributes"><span class="label">4.7. </span>Elemente, die ein Attribut brauchen</a><ol>
+<li class="section"><a href="inline.html#inline-unset"><span class="label">4.7.1. </span>Wenn das Stylesheet widerspricht</a></li>
+</ol>
+</li>
+<li class="section"><a href="inline.html#inline-not"><span class="label">4.8. </span>Was die erste Reihe nicht tut</a></li>
+</ol>
+</nav>
+<p class="para">Technisches Schreiben lebt von den kleinen Elementen in einer
+    Textzeile: einem Dateinamen, einem Befehl, einem Begriff, wo er
+    eingeführt wird, einem betonten Wort. Dieses Kapitel handelt von der
+    ersten Reihe der Leiste, die solche Elemente über Text legt und wieder
+    wegnimmt, mit und ohne Auswahl.</p>
+<section id="inline-row" class="section">
+<h2 class="title"><span class="label">4.1. </span>Die erste Reihe der Leiste</h2>
+<p class="para"><span id="inline-row-indexterm-1" class="indexterm"></span><span id="inline-row-indexterm-2" class="indexterm"></span>Von links nach rechts enthält die Reihe vier Arten von Dingen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Symbole</dt>
+<dd class="listitem"><p class="para"><span id="inline-row-indexterm-3" class="indexterm"></span>Ein kräftiges B, ein geneigtes I, ein x mit einer kleinen 2
+            darunter, ein x mit einer kleinen 2 darüber und zwei spitze
+            Klammern: fett, kursiv, tiefgestellt, hochgestellt und Code.
+            Das sind die Elemente, für die jeder ein Bild kennt. Für
+            welches Element jedes Symbol steht, sagt der Dokumenttyp;
+            bei DocBook sind es <code class="code">emphasis</code> mit der Rolle
+            <code class="code">strong</code>, <code class="code">emphasis</code>,
+            <code class="code">subscript</code>, <code class="code">superscript</code> und
+            <code class="code">code</code>. Lassen Sie den Zeiger auf einem Symbol
+            ruhen, und Sie lesen seinen Namen, sein Element und eine
+            Zeile dazu, wann es zu verwenden ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Schaltfläche für jedes Element, das das Dokument im Text verwendet</dt>
+<dd class="listitem"><p class="para">DocBook erlaubt in einem Absatz etwa achtzig Elemente mit
+            Text. Keine Leiste kann sie alle zeigen, und kein Autor
+            verwendet sie alle. Deshalb stehen die Schaltflächen für die
+            Elemente, die <em class="emphasis">dieses Dokument</em> in seinem
+            Text schon verwendet, jedes unter dem Namen, den seine
+            Deklaration ihm gibt (<span class="guibutton">literal</span>,
+            <span class="guibutton">filename</span>,
+            <span class="guibutton">command</span>), das am häufigsten verwendete
+            zuerst. In einem großen Referenzhandbuch können es zwanzig
+            werden, in manchem Buch weniger als zehn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Feld <span class="guilabel">element …</span> (Element …)</dt>
+<dd class="listitem"><p class="para">Jedes andere Element, über seinen Namen (<a class="xref" href="inline.html#inline-field">Abschnitt 4.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Liste <span class="guilabel">xref →</span></dt>
+<dd class="listitem"><p class="para">Ein Verweis auf einen anderen Teil des Dokuments (<a class="xref" href="links.html#links-xref">Abschnitt 8.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Schaltflächen folgen der Schreibmarke. Nach jedem Befehl
+      fragt der Editor den Dokumenttyp, was das Dokument dort zulässt, wo
+      die Schreibmarke jetzt steht, und zeigt es:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">eine Schaltfläche wird <em class="emphasis">gedrückt</em>
+          gezeigt, wenn die Schreibmarke oder die ganze Auswahl in ihrem
+          Element steht;</p>
+</li>
+<li class="listitem"><p class="para">eine Schaltfläche ist <em class="emphasis">grau</em> und lässt
+          sich nicht drücken, wo das Dokument ihr Element nicht zulässt.
+          Zwischen zwei Absätzen sind alle grau, weil dort kein Text
+          steht.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="inline-selection" class="section">
+<h2 class="title"><span class="label">4.2. </span>Mit einer Auswahl</h2>
+<p class="para"><span id="inline-selection-indexterm-1" class="indexterm"></span>Wählen Sie ein Wort aus und drücken Sie
+      <span class="guibutton">filename</span>. Das Wort ist nun ein
+      <code class="code">filename</code>, die Seite zeigt es so, wie das Stylesheet
+      Dateinamen setzt, und die Schaltfläche ist gedrückt. Drücken Sie sie
+      noch einmal, und das Element ist fort; das Wort bleibt.</p>
+<p class="para">Eine Auswahl kann größer sein als ein Wort, und der Editor tut,
+      was nötig ist, damit das Dokument wohlgeformt und gültig
+      bleibt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Auswahl, die durch mehrere Elemente läuft, wird mit so
+          vielen Stücken überdeckt, wie sich aus diesen Elementen
+          ergeben. Wählen Sie
+          von der Mitte eines Absatzes bis zur Mitte des nächsten aus und
+          drücken Sie das Symbol für Kursiv: Jeder Absatz bekommt ein
+          eigenes <code class="code">emphasis</code>.</p>
+</li>
+<li class="listitem"><p class="para">Wird ein Element von einem Teil seines Textes weggenommen,
+          so wird es geteilt. Wählen Sie das mittlere Wort eines
+          <code class="code">emphasis</code> aus drei Wörtern aus, drücken Sie das
+          Symbol für Kursiv, und es bleiben zwei Hervorhebungen, eine vor
+          dem Wort und eine dahinter.</p>
+</li>
+<li class="listitem"><p class="para">Ein Element wird in ein anderes gelegt, wenn der Dokumenttyp
+          das erlaubt: ein <code class="code">replaceable</code> in ein
+          <code class="code">userinput</code>, ein <code class="code">code</code> in ein
+          <code class="code">emphasis</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Schaltfläche, die den Namen eines Elements trägt, meint
+      dieses Element, gleich welche Attribute es hat. Ein Element, das ein
+      Symbol hat wie <code class="code">emphasis</code>, bekommt keine zweite
+      Schaltfläche mit seinem Namen.</p>
+</section>
+<section id="inline-empty" class="section">
+<h2 class="title"><span class="label">4.3. </span>Ohne Auswahl: das Element, das wartet</h2>
+<p class="para"><span id="inline-empty-indexterm-1" class="indexterm"></span><span id="inline-empty-indexterm-2" class="indexterm"></span>Sie tippen einen Satz, und das nächste Wort ist ein Befehl.
+      Drücken Sie <span class="guibutton">command</span>, ohne dass etwas
+      ausgewählt ist. Drei Dinge geschehen zugleich:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Ein leeres Element <code class="code">command</code> kommt an der
+          Schreibmarke in das Dokument, und die Schreibmarke steht darin.
+          Der Pfad zeigt <samp class="computeroutput">… › para ›
+          command</samp>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="inline-empty-indexterm-3" class="indexterm"></span>Die Schreibmarke nimmt die Form des Textes an, den dieses
+          Element haben wird, noch bevor ein einziges Zeichen getippt ist:
+          seine Höhe und seine Lage auf der Zeile, geneigt für eine
+          Hervorhebung, klein und tief für etwas Tiefgestelltes.</p>
+</li>
+<li class="listitem"><p class="para">Die Schaltfläche ist gedrückt.</p>
+</li>
+</ol>
+</div>
+<p class="para">Tippen Sie nun den Befehl. Wenn Sie fertig sind, drücken Sie
+      einmal <kbd class="keycap">Pfeil rechts</kbd>. Die Schreibmarke geht über das
+      Ende des Elements hinweg zurück in den Absatz, und Sie schreiben den
+      Satz weiter.</p>
+<p class="para">Das Ganze, das Element und was Sie hineingetippt haben, wird
+      als eines rückgängig gemacht.</p>
+<p class="para">Ein leeres Element, das nicht genutzt wurde, bleibt nicht. Wenn
+      Sie die Schaltfläche drücken und es sich dann anders überlegen,
+      verschwindet das Element wieder, als wäre es nie gekommen, und es
+      bleibt nichts rückgängig zu machen. Es verschwindet, wenn Sie die
+      Schaltfläche ein zweites Mal drücken, wenn Sie die Schreibmarke
+      anderswohin bewegen, wenn Sie irgendetwas anderes am Dokument tun,
+      und bevor das Dokument gespeichert wird. Auf diese
+      Weise können Sie ein Dokument nicht mit leeren Elementen übersäen.</p>
+<p class="para">Wird die Schaltfläche direkt hinter Text gedrückt, der schon in
+      einem solchen Element steht, oder direkt davor, legt sie kein
+      zweites Element neben das erste: Die Schreibmarke geht in das
+      vorhandene, und was Sie tippen, setzt es fort.</p>
+</section>
+<section id="inline-part" class="section">
+<h2 class="title"><span class="label">4.4. </span>In der Mitte ausschalten</h2>
+<p class="para"><span id="inline-part-indexterm-1" class="indexterm"></span>Die Schaltfläche wirkt auch in der anderen Richtung. Stellen Sie
+      die Schreibmarke mitten in einen Text, der ein <code class="code">command</code>
+      ist, ohne etwas auszuwählen, und drücken Sie
+      <span class="guibutton">command</span>. Das Element wird an der Schreibmarke
+      <em class="emphasis">geteilt</em>: Aus ihm werden zwei, eines vor der
+      Schreibmarke und eines dahinter, und die Schreibmarke steht zwischen
+      ihnen, im Absatz. Schreibmarke, Schaltfläche und Pfad zeigen sofort,
+      wie das gesetzt wird, was Sie als Nächstes tippen, denn der Platz,
+      an dem es stehen wird, ist da:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;refer&#60;/<span class="t">emphasis</span>&#62;X&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;ence&#60;/<span class="t">emphasis</span>&#62;</code></pre>
+<p class="para">Hier wurde das Symbol für Fett mitten in einem fetten Wort
+      ausgeschaltet und ein X getippt. Das X und die Teilung werden als
+      eines rückgängig gemacht.</p>
+<p class="para">Auch eine Teilung, die nicht genutzt wird, bleibt nicht. Bewegen
+      Sie die Schreibmarke weg, ohne zu tippen, drücken Sie die
+      Schaltfläche noch einmal oder wählen Sie Rückgängig, und die beiden
+      Hälften sind wieder ein Element, und es bleibt nichts rückgängig zu
+      machen. Mehrere Schaltflächen, die nacheinander gedrückt werden,
+      ergeben einen einzigen Platz: Eine Auszeichnung, die ein- und wieder
+      ausgeschaltet wird, lässt das Dokument, wie es war.</p>
+<p class="para">Am <em class="emphasis">Ende</em> des Textes eines Elements wird
+      nichts geteilt. Wird die Auszeichnung dort ausgeschaltet, geht die
+      Schreibmarke einfach aus dem Element heraus und steht hinter
+      ihm.</p>
+</section>
+<section id="inline-keys" class="section">
+<h2 class="title"><span class="label">4.5. </span>Fett und kursiv per Taste</h2>
+<p class="para"><span id="inline-keys-indexterm-1" class="indexterm"></span><span id="inline-keys-indexterm-2" class="indexterm"></span><kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd> und
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">I</kbd>
+      (auf einem Mac <kbd class="keycap">Befehl</kbd>) tun, was das Symbol für
+      Fett und das Symbol für Kursiv tun, mit einer Auswahl und ohne. Ist
+      nichts ausgewählt, wird die Schreibmarke sofort kräftiger oder
+      geneigt, und was Sie tippen, ist fett oder kursiv.</p>
+<p class="para">Was <span class="quote">„fett“</span> bedeutet, ist Sache des Dokumenttyps.
+      DocBook hat dafür kein Element; es hat</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;must not&#60;/<span class="t">emphasis</span>&#62;</code></pre>
+<p class="para">und das schreiben das Symbol für Fett und
+      <kbd class="keycap">Strg</kbd>+<kbd class="keycap">B</kbd>. Ein Text, der schon mit
+      <code class="code">role="bold"</code> ausgezeichnet ist, gilt ebenfalls als
+      fett.</p>
+<p class="para">Fett und kursiv sind in DocBook dasselbe Element, nur durch ein
+      Attribut unterschieden, und ein Text kann beides sein: Dann liegt
+      ein <code class="code">emphasis</code> im anderen, das ohne die Rolle außen,
+      gleich, was Sie zuerst gedrückt haben.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">emphasis</span>&#62;&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;reference&#60;/<span class="t">emphasis</span>&#62;&#60;/<span class="t">emphasis</span>&#62;</code></pre>
+<p class="para">Jedes der beiden wird für sich ein- und ausgeschaltet, mit
+      seiner Taste oder seinem Symbol, mit einer Auswahl und ohne. In
+      Text, der beides ist, ist die Schreibmarke geneigt und kräftig;
+      schalten Sie Fett mitten in einem solchen Wort aus, und die
+      Schreibmarke bleibt geneigt, in der kursiven Hervorhebung um die
+      beiden fetten Hälften. Text, der von hier in ein anderes Programm
+      kopiert wird, geht als fett und kursiv hinaus und kommt als beides
+      herein.</p>
+</section>
+<section id="inline-field" class="section">
+<h2 class="title"><span class="label">4.6. </span>Jedes andere Element</h2>
+<p class="para"><span id="inline-field-indexterm-1" class="indexterm"></span>Wenn Sie zum ersten Mal ein Element brauchen, das das Dokument
+      noch nicht verwendet hat, gibt es dafür keine Schaltfläche. Klicken
+      Sie in das Feld <span class="guilabel">element …</span> und beginnen Sie,
+      seinen Namen zu tippen. Eine Liste unter dem Feld zeigt die Elemente
+      mit Text, die das Dokument an der Schreibmarke zulässt und die keine
+      Schaltfläche haben; sie wird eingeengt, während Sie tippen. Hat der
+      Dokumenttyp zu einem Element eine Zeile mit einem Rat, zeigt die
+      Liste sie neben dem Namen.</p>
+<p class="para">Drücken Sie <kbd class="keycap">Eingabe</kbd>, um das Element zu übernehmen,
+      dessen Namen Sie getippt haben, oder das erste, das mit dem
+      Getippten beginnt; oder klicken Sie auf einen Namen in der Liste.
+      Das Element wird über die Auswahl gelegt oder kommt leer an der
+      Schreibmarke herein, genau so, als hätten Sie eine Schaltfläche
+      gedrückt. Von da an ist es ein Element, das das Dokument verwendet,
+      und es hat seine Schaltfläche. <kbd class="keycap">Esc</kbd> verlässt das
+      Feld, ohne etwas zu übernehmen. Wird das Feld rot, kann an der
+      Schreibmarke kein Element dieses Namens stehen.</p>
+<p class="para">Das Feld lässt sich nicht benutzen, wo kein Element mit Text
+      stehen kann, zum Beispiel zwischen zwei Absätzen.</p>
+</section>
+<section id="inline-attributes" class="section">
+<h2 class="title"><span class="label">4.7. </span>Elemente, die ein Attribut brauchen</h2>
+<p class="para">Was ein Element außer seinem Namen ausmacht, sind seine
+      Attribute. Sie werden in der Karte des Elements festgelegt (<a class="xref" href="elements.html#elements-card">Abschnitt 5.3</a>), nicht in der Leiste: Keine Schaltfläche
+      steht für ein Element mit einem bestimmten Wert, mit der einen
+      Ausnahme des Symbols für Fett.</p>
+<p class="para"><span id="inline-attributes-indexterm-1" class="indexterm"></span>Manche Elemente sind jedoch ohne ein Attribut nichts. Ein
+      <code class="code">link</code> in DocBook muss sagen, wohin es führt. Wenn Sie
+      ein solches Element wählen, öffnet sich zuerst eine kleine Karte
+      unter der Schaltfläche und fragt nach dem, was nötig ist: bei einem
+      <code class="code">link</code> nach seinem <code class="code">linkend</code>, angeboten als
+      Liste der IDs, die das Dokument hat; bei einem <code class="code">olink</code>
+      nach <code class="code">targetdoc</code>, <code class="code">targetptr</code> und
+      <code class="code">localinfo</code>. Füllen Sie die Karte aus und drücken Sie
+      <span class="guibutton">insert</span> (einfügen). Das Element wird zusammen
+      mit dem Attribut über die Auswahl gelegt, in einem Schritt; ist
+      nichts ausgewählt, kommt es an der Schreibmarke herein.</p>
+<section id="inline-unset" class="section">
+<h3 class="title"><span class="label">4.7.1. </span>Wenn das Stylesheet widerspricht</h3>
+<p class="para"><span id="inline-unset-indexterm-1" class="indexterm"></span>Der Dokumenttyp ist nicht der einzige Richter. Ein Stylesheet
+        kann außerstande sein, ein Dokument zu setzen, das die DTD
+        annimmt; die DocBook DSSSL Stylesheets 1.79 zum Beispiel halten
+        bei einem <code class="code">link</code> an, das nirgendwohin führt (die
+        dazy-Stylesheets für DocBook setzen alles, was der Dokumenttyp
+        zulässt). Hinterlässt ein Befehl ein solches Dokument, nimmt der
+        Editor den Befehl zurück, als wäre er nicht gegeben worden, und
+        teilt Ihnen mit, was die Satzmaschine gemeldet hat:</p>
+<pre class="screen">
+not done: the stylesheet does not set the document so -- ...</pre>
+<p class="para">Ihre Auswahl ist dieselbe wie vorher, und es gibt nichts
+        rückgängig zu machen oder wiederherzustellen.</p>
+</section>
+</section>
+<section id="inline-not" class="section">
+<h2 class="title"><span class="label">4.8. </span>Was die erste Reihe nicht tut</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Element, das in einer Zeile steht, aber selbst keinen
+          Text aufnimmt, etwa ein Verweis oder eine Gleichung, hat keine
+          Schaltfläche. Es kommt über den Katalog der Schreibmarke herein
+          (<a class="xref" href="elements.html#elements-catalogue">Abschnitt 5.4</a>), ein Verweis über seine
+          Liste.</p>
+</li>
+<li class="listitem"><p class="para">Das Feld bietet an, was das Dokument an der Schreibmarke
+          zulässt. Bei einer langen Auswahl, die durch andere Elemente
+          reicht, kann ein dort angebotenes Element für einen Teil der
+          Auswahl dennoch abgelehnt werden.</p>
+</li>
+<li class="listitem"><p class="para">Reicht die Auswahl in andere Elemente hinein und wird das
+          Element in mehreren Stücken gelegt, kommen die Stücke ohne
+          die Attribute, nach denen gefragt wurde.</p>
+</li>
+<li class="listitem"><p class="para">Der erste Schritt der Schreibmarke aus einem Platz heraus,
+          der für das angelegt wurde, was Sie als Nächstes tippen – ein
+          leeres Element oder eine Teilung –, verwirft den Platz und
+          lässt die Schreibmarke dort, wo sie stand, bevor die
+          Schaltfläche gedrückt wurde. Erst ein zweiter Schritt führt
+          weiter.</p>
+</li>
+<li class="listitem"><p class="para">In manchen Absätzen steht der ganze Text in Elementen, zum
+          Beispiel in einem, der aus einer einzigen Hervorhebung besteht.
+          Dort hat die Schreibmarke zwischen den Hälften einer geteilten
+          Auszeichnung die Form des Zeichens, an dem sie steht, nicht die
+          des einfachen Absatzes: Dieser zeigt keinen eigenen Text, von
+          dem sie eine Form nehmen könnte.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="caret.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Schreibmarke, Tippen und Auswählen</span></a><a rel="next" class="next" href="elements.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Der Pfad, die Karten und der Katalog</span></a></nav>
+</footer>
+</body>
+</html>
