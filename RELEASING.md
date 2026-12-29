@@ -31,10 +31,10 @@ release workflow and the installer gate read it; the installers ask for none
 and take what `downloads/latest` names (`SCALY_VERSION` picks another).
 
 **A published toolchain version does not change.** Its archives are out,
-installed and cached under their names. `tools/publish-install.sh` refuses a
-version whose archive is already at scaly.io, so every release begins with
-raising `VERSION`. (`--overwrite` exists for an upload that went wrong, not
-for a change.)
+installed and cached under their names. `tools/publish-install.sh` refuses to
+put other files under a version whose checksums are at scaly.io, so every
+release begins with raising `VERSION`. (`--overwrite` exists for a version
+that went out with a wrong file in it, not for a change.)
 
 **Each package has its own version**, by the rules `scaly publish` checks:
 
@@ -88,11 +88,13 @@ declarations break.
    and refuses a version scaly.io already has.
 6. **The upload.** `tools/publish-install.sh --run <run id>` fetches the
    run's archives, makes the source archive of THIS tree, and uploads: the
-   seven files, `SHA256SUMS` and `SHA256SUMS-<version>`, then
-   `downloads/latest`, the two installers last; then it marks the GitHub
-   release as the latest. `--dry-run` shows the
-   uploads and sends nothing. It says so when the run's commit and this
-   tree's differ.
+   seven files, then `SHA256SUMS-<version>` -- from there on the version is
+   published, and without it no installer installs it --, then
+   `SHA256SUMS` and `downloads/latest`, the two installers last; then it
+   marks the GitHub release as the latest. `--dry-run` shows the uploads,
+   says whether the version is published already and sends nothing. It says
+   so when the run's commit and this tree's differ. An upload that broke
+   off is run again as it was.
 7. **The documentation.** `docs/books.sh` sets the books anew -- the
    pages and the PDFs of Scaly's own three handbooks from the set
    `docs/scaly-book.xml`, whose cards it writes onto

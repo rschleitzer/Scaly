@@ -1,0 +1,59 @@
+; Control for xfail_store_local_variant: the payload is built on a page that
+; outlives the routine, or is the caller's own, and the store stands.
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Choice union (Words: String  Nums: Array[int]  Nil)
+
+procedure fill_host(host: ref[Page], mutable c: ref[Choice], n: int)
+{
+    let a Array[int]^host()
+    for i in n
+        a.add(i * 3)
+    c := Choice.Nums(a)
+}
+
+procedure fill_given(mutable c: ref[Choice], given: ref[Array[int]])
+{
+    let a: Array[int] given
+    c := Choice.Nums(a)
+}
+
+; a local of this frame is no target that outlives it
+procedure kept_here(n: int) returns int
+{
+    var c: Choice Choice.Nil()
+    let a Array[int]()
+    for i in n
+        a.add(i * 3)
+    c := Choice.Nums(a)
+    choose c
+        when x: Nums
+            x[n - 1]
+        else
+            0
+}
+
+procedure last(c: ref[Choice]) returns int
+{
+    choose c
+        when x: Nums
+            x[499]
+        else
+            0
+}
+
+procedure run()
+{
+    var c: Choice Choice.Nil()
+    fill_host(Page.allocate_page(), &c, 500)
+    let mine Array[int]()
+    for i in 500
+        mine.add(i * 3)
+    var d: Choice Choice.Nil()
+    fill_given(&d, &mine)
+    if last(&c) = 1497 and last(&d) = 1497 and kept_here(500) = 1497
+        print "PASS"
+    else
+        print "FAIL"
+}
+run()

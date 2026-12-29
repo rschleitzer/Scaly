@@ -169,9 +169,9 @@
   put the change into the next version: tools/next-version.sh json &lt;version&gt;</screen>
     <para>The toolchain has a version of its own, the file
       <filename>VERSION</filename>, and the same rule:
-      <filename>tools/publish-install.sh</filename> refuses a version
-      the site already has, unless it is told to overwrite an upload
-      that went wrong, and the release workflow
+      <filename>tools/publish-install.sh</filename> refuses to put other
+      files under a version the site already has, unless it is told to
+      overwrite them, and the release workflow
       refuses to build one. A release therefore raises
       <filename>VERSION</filename> before anything is built or put up
       (<xref linkend="dev-release"/>).</para>

@@ -182,10 +182,10 @@
     <title>What a Machine Must Have</title>
     <para><indexterm><primary>installing</primary><secondary>what a machine must have</secondary></indexterm>To install, on macOS and Linux: <command>curl</command> or
       <command>wget</command>, and <command>tar</command>. The installer
-      stops at once without them. With <command>sha256sum</command> or
-      <command>shasum</command> it checks what it fetched; without
-      either it installs unchecked and says so
-      (<xref linkend="install-verifying-installer"/>).</para>
+      stops at once without them. And <command>sha256sum</command> or
+      <command>shasum</command>, with which it checks what it fetched;
+      without either it installs nothing unless it is told to go on
+      unchecked (<xref linkend="install-verifying-installer"/>).</para>
     <para>To install, on Windows: Windows PowerShell 5.1 and the
       <command>tar.exe</command> of the system directory, which Windows
       has had since Windows 10, version 1803.</para>

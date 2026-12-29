@@ -139,8 +139,8 @@ sh install.sh</programlisting>
           <userinput>scaly run</userinput> and print its greeting, and
           where there is a C compiler it must build the same program
           with <userinput>scaly build</userinput>, and the program
-          built must run. That build compiles the standard library into
-          the cache, so your first build finds it there.</para>
+          built must run. For this the cache is a directory of the
+          temporary one, so the check leaves nothing in your own.</para>
       </listitem>
       <listitem>
         <para>Only now is what was installed before touched. The
@@ -179,8 +179,7 @@ sh install.sh</programlisting>
       ends, with an error as well as without. So a run that fails at any
       step before the tenth leaves an installed toolchain and its links
       exactly as they were. On a machine without one it leaves at most
-      the prefix, with no toolchain in it, and what the check of the
-      ninth step had put into the cache by then.</para>
+      the prefix, with no toolchain in it.</para>
   </section>
 
   <section xml:id="install-installer-layout">
@@ -462,10 +461,9 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       </listitem>
     </itemizedlist>
     <para>Then it checks the seed's files against the checksums that
-      came with them, where the machine has
-      <command>sha256sum</command> or <command>shasum</command>,
-      compiles the few C and assembly files of the
-      runtime and the one C++ file, builds the three programs side by
+      came with them, compiles the few C and assembly files of the
+      runtime — on macOS the host of the graphics card among them — and
+      the one C++ file, builds the three programs side by
       side — each linked into one module, optimised as a whole, compiled
       and linked —, and with the new compiler builds the runtime
       archive. The script itself says of this: about a minute. From
@@ -531,7 +529,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           nothing is installed.</para>
       </listitem>
       <listitem>
-        <para>It fetches the checksums and checks both archives, then
+        <para>It fetches the checksums and checks both archives
+          (<xref linkend="install-verifying-installer"/>), then
           unpacks both into
           <filename role="made">toolchain.new</filename> in the prefix,
           the programs over the packages.</para>
@@ -653,6 +652,13 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
               the archives themselves</entry>
           </row>
           <row>
+            <entry><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm><envar>SCALY_UNCHECKED</envar></entry>
+            <entry><literal>1</literal>: archives that cannot be checked
+              are installed all the same; one with a wrong sum is
+              not</entry>
+            <entry>the same</entry>
+          </row>
+          <row>
             <entry><envar>SCALY_NO_MODIFY_PATH</envar></entry>
             <entry><literal>1</literal>: no profile is written</entry>
             <entry><literal>1</literal>: the <envar>Path</envar> is
@@ -699,15 +705,13 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       <envar>ProgramFiles(x86)</envar>, <envar>Path</envar>, the two
       variables of the processor —, <envar>WindowsSdkDir</envar> for
       where a Windows SDK lies, and <envar>SSH_CONNECTION</envar>: in a
-      remote shell Microsoft's installer is run without its window. For
-      its two checks it clears <envar>SCALY_HOME</envar> and sets
-      <envar>SCALY_CACHE</envar>, and puts both back as they
-      were. <filename role="made">install.sh</filename> does not: the
-      programs it starts for its check read these two as they always
-      do, so a <envar>SCALY_HOME</envar> that is set sends the new
-      programs to the packages of that directory, and a
-      <envar>SCALY_CACHE</envar> that is set names the cache the check
-      fills.</para>
+      remote shell Microsoft's installer is run without its window. For the
+      programs they start to check the new toolchain, both installers
+      clear <envar>SCALY_HOME</envar> and set
+      <envar>SCALY_CACHE</envar> to a temporary directory: what is
+      proved is the toolchain just unpacked, with its own packages, and
+      not one these variables name. In your shell both stay as they
+      were.</para>
   </section>
 
   <section xml:id="install-installer-stops">
@@ -739,9 +743,17 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           there;</para>
       </listitem>
       <listitem>
-        <para>an archive is not listed in the checksums of its version,
-          or is not the bytes they name: the download is damaged or not
-          the one published;</para>
+        <para>an archive cannot be checked: the checksums of the version
+          could not be fetched or are no list of checksums, the archive
+          is not listed in them, or there is neither
+          <command>sha256sum</command> nor <command>shasum</command> —
+          <envar>SCALY_UNCHECKED</envar><literal>=1</literal> goes
+          on without the check
+          (<xref linkend="install-verifying-installer"/>);</para>
+      </listitem>
+      <listitem>
+        <para>an archive is not the bytes its checksum names: the
+          download is damaged or not the one published;</para>
       </listitem>
       <listitem>
         <para>the archive does not unpack, or lacks the seed or the
@@ -758,9 +770,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           did not build it, or the program built did not run.</para>
       </listitem>
     </itemizedlist>
-    <para>Not finding the checksums of a version, having neither
-      <command>sha256sum</command> nor <command>shasum</command>, and
-      not getting a C compiler are no errors: the installer says each
+    <para>Not getting a C compiler is no error: the installer says so
       and goes on.</para>
   </section>
 </chapter>

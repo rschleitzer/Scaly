@@ -28,26 +28,40 @@
           nicht ausgepackt.</para>
       </listitem>
       <listitem>
-        <para>Ist für die Version keine solche Datei veröffentlicht, meldet
-          das Installationsskript, dass die Archive nicht geprüft werden, und
-          installiert.</para>
+        <para>Lässt sich die Datei nicht holen, oder ist das, was
+          stattdessen kommt, keine Liste von Prüfsummen – eine leere
+          Antwort, die Seite eines Netzes, das erst eine Anmeldung
+          verlangt –, wird nichts installiert.</para>
       </listitem>
       <listitem>
         <para>Unter macOS und Linux braucht die Prüfung
           <command>sha256sum</command> oder <command>shasum</command>; auf
-          einem Rechner, der keines von beiden hat, meldet das
-          Installationsskript, dass die Archive nicht geprüft werden, und
-          installiert. Unter Windows prüft die PowerShell selbst.</para>
+          einem Rechner, der keines von beiden hat, wird nichts installiert.
+          Unter Windows prüft die PowerShell selbst.</para>
       </listitem>
     </itemizedlist>
-    <para>Lesen Sie also die ersten Zeilen eines Laufs: Wurde eine
-      Installation nicht geprüft, steht es dort.</para>
+    <para><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm>Ein Archiv, das sich nicht prüfen lässt, wird also nicht
+      installiert. Eine Prüfung, die entfällt, sobald ihre Liste fehlt,
+      könnte jeder abschalten, der Ihnen eine einzige kleine Datei
+      vorenthalten kann. Jede Version, die veröffentlicht wurde, hat ihre
+      Liste, auch die nicht mehr angebotenen; lässt sie sich nicht holen,
+      liegt es an der Leitung oder an etwas auf dem Weg, und dann hilft
+      ein neuer Versuch. Die Meldung nennt, was fehlt, und den einen Weg
+      daran vorbei,
+      <envar>SCALY_UNCHECKED</envar><literal>=1</literal>:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_UNCHECKED=1 sh</programlisting>
+    <programlisting language="sh">$env:SCALY_UNCHECKED = '1'; irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>Damit wird ein Archiv, das sich nicht prüfen lässt, installiert,
+      und eine Zeile, die mit
+      <computeroutput>scaly-install: WARNING:</computeroutput> beginnt,
+      meldet es. Ein Archiv mit einer falschen Prüfsumme wird auch dann
+      nicht installiert.</para>
     <para>Drei weitere Prüfungen folgen. Werden die Programme aus dem Seed
       gebaut, werden dessen sieben Dateien an der Datei
       <filename role="made">SHA256SUMS</filename> geprüft, die mit ihnen kam,
-      und eine Abweichung beendet das Installationsskript; auf einem Rechner,
-      der keines der beiden Prüfprogramme hat, entfällt diese Prüfung, und
-      nichts weist darauf hin. Unter macOS und Linux werden fertige Programme nur
+      und eine Abweichung beendet das Installationsskript, ebenso ein Seed,
+      der keine solche Datei mitbringt, sofern nicht wie oben auf die
+      Prüfung verzichtet wurde. Unter macOS und Linux werden fertige Programme nur
       genommen, wenn der Compiler unter ihnen auf diesem Rechner ein Programm
       kompiliert. Und welcher Weg auch immer gegangen wurde: Die neue
       Toolchain muss ein Programm ausführen und, wenn sie es kann, eines

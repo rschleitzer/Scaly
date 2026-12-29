@@ -180,10 +180,9 @@
   put the change into the next version: tools/next-version.sh json &lt;version&gt;</screen>
     <para>Die Toolchain hat eine eigene Version, die Datei
       <filename>VERSION</filename>, und für sie gilt dieselbe Regel:
-      <filename>tools/publish-install.sh</filename> lehnt eine Version ab,
-      die es auf der Website schon gibt, sofern man das Skript nicht
-      anweist, eine Version zu überschreiben, deren Hochladen misslungen
-      ist, und der Workflow für ein Release weigert sich, eine solche
+      <filename>tools/publish-install.sh</filename> lehnt es ab, andere
+      Dateien unter einer Version hochzuladen, die es auf der Website
+      schon gibt, sofern man es nicht anweist, sie zu überschreiben, und der Workflow für ein Release weigert sich, eine solche
       Version zu bauen.
       Bei einem Release wird deshalb <filename>VERSION</filename>
       angehoben, bevor irgendetwas gebaut oder hochgeladen wird

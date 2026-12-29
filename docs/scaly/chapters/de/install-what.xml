@@ -187,10 +187,11 @@
     <title>Was ein Rechner haben muss</title>
     <para><indexterm><primary>Installieren</primary><secondary>was ein Rechner haben muss</secondary></indexterm>Zum Installieren unter macOS und Linux: <command>curl</command>
       oder <command>wget</command>, und <command>tar</command>. Ohne sie
-      bricht das Installationsskript sofort ab. Mit
-      <command>sha256sum</command> oder <command>shasum</command> prüft
-      es, was es geholt hat; fehlen beide, installiert es ungeprüft und
-      meldet das (<xref linkend="install-verifying-installer"/>).</para>
+      bricht das Installationsskript sofort ab. Dazu
+      <command>sha256sum</command> oder <command>shasum</command>, womit
+      es prüft, was es geholt hat; fehlen beide, installiert es nichts,
+      es sei denn, man lässt es ausdrücklich ungeprüft weitermachen
+      (<xref linkend="install-verifying-installer"/>).</para>
     <para>Zum Installieren unter Windows: Windows PowerShell 5.1 und das
       Programm <command>tar.exe</command> aus dem Systemverzeichnis, das
       Windows seit Windows 10, Version 1803, mitbringt.</para>

@@ -5,6 +5,10 @@
 # (tools/make-bindist.sh) — installed by docs/website/install.sh into a scratch
 # prefix, and what a newcomer does with the result, from a directory OUTSIDE
 # the tree with SCALY_HOME unset.
+#   checks     tests/install/checks.sh: an archive that cannot be checked
+#              against its published sum stops the installer
+#   publish    tests/install/publish.sh: the order of the upload, and what
+#              counts as published
 #   payload    the tarball carries the seed and the standard packages and none
 #              of the compiler's, the language server's or the ports' sources
 #   license    the installer shows LICENSE and installs nothing without its
@@ -42,7 +46,8 @@
 #              installer stops before unpacking, the installation in place runs
 #   seed       a second installation over the first, offered programs that do
 #              not start: the installer says so, builds from the SEED, and the
-#              result runs and links
+#              result runs and links; its runtime archive has the members of
+#              the ready-made one
 # The installer's seed route repeats the recipe of tools/build-from-seed.sh; this suite is
 # what notices when the two have drifted apart (the installer on scaly.io did
 # not link for weeks in 2026-09 and nothing was red).
@@ -122,6 +127,11 @@ grep -q 'scaly-install: the license is accepted' "$TMP/license-yes.log" || lic="
 [ -e "$LP" ] && lic="$lic prefix-made"
 unset SCALY_PREFIX SCALY_INSTALL_BASE SCALY_NO_MODIFY_PATH
 [ -z "$lic" ] && ok || bad "license:$lic"
+
+# checks, publish: the two that need no build
+for part in checks publish; do
+  if "$HERE/$part.sh" > "$TMP/$part.log" 2>&1; then ok; else bad "$part: $(tr '\n' ' ' < "$TMP/$part.log")"; fi
+done
 
 # The toolchain's version is the tree's (the VERSION file); the installer is
 # asked for none and takes what downloads/latest names, as a user's does.
@@ -295,11 +305,15 @@ printf '#!/bin/sh\nexit 1\n' > "$TMP/broken/libexec/scalyc"
 chmod 755 "$TMP/broken/libexec/scalyc"
 system="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
 tar -czf "$TMP/base2/downloads/scaly-$VER-$system.tar.gz" -C "$TMP/broken" libexec lib
+( cd "$TMP/base2/downloads" && sha scaly-"$VER"*.tar.gz | sed 's/ \*/  /' > "SHA256SUMS-$VER" )
+members() { ar t "$1" | grep -v '^__\.SYMDEF' | LC_ALL=C sort | tr '\n' ' '; }
 if install "$TMP/base2" "$TMP/seed.log"; then
   grep -q 'do not start on this system' "$TMP/seed.log" && grep -q 'from the seed' "$TMP/seed.log" \
     && [ ! -e "$PREFIX/toolchain.new" ] \
     && [ "$("$B/scaly" run hello.scaly 2>/dev/null)" = "Hello, World!" ] \
     && "$B/scalyc" -o h_s hello.scaly > seed_scalyc.log 2>&1 && [ "$(./h_s)" = "Hello, World!" ] \
+    && { [ "$(members "$PREFIX/toolchain/lib/libscaly.a")" = "$(members "$TMP/elsewhere/lib/libscaly.a")" ] \
+         || { echo "the runtime archive holds $(members "$PREFIX/toolchain/lib/libscaly.a")and not $(members "$TMP/elsewhere/lib/libscaly.a")" >> "$TMP/seed.log"; false; }; } \
     && ok || bad "seed: the installation from the seed does not run: $(tail -3 "$TMP/seed.log" | tr '\n' ' ')"
 else
   bad "seed: rc=$? $(tail -4 "$TMP/seed.log" | tr '\n' ' ')"

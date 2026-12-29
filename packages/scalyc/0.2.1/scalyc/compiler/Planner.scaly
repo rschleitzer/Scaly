@@ -631,6 +631,8 @@ define Planner
         rr_unknown: ref[Array[String]]
         rr_local_names: Array[String]
         rr_local_class: Array[size_t]
+        ; the locals bound to an empty container (ops_are_empty_array#)
+        rr_empty_names: Array[String]
         rr_local_arg: Array[size_t]
         rr_local_concept: Array[String]
         rr_param_names: Array[String]
@@ -678,6 +680,7 @@ define Planner
                 rr_unknown := &Array[String]^this()
                 rr_local_names := Array[String]^this()
                 rr_local_class := Array[size_t]^this()
+                rr_empty_names := Array[String]^this()
                 rr_local_arg := Array[size_t]^this()
                 rr_local_concept := Array[String]^this()
                 rr_param_names := Array[String]^this()
@@ -43412,6 +43415,95 @@ define Planner
                     0
         }
 
+        ; escape_check_value_store#: the store of a VALUE takes its header
+        ; along and leaves its buffer. Where the value is a local filled on
+        ; this frame -- by its name, a field of it, a part of a construction or
+        ; the payload of a variant -- and the target outlives the frame, the
+        ; target keeps a buffer that goes back with it. What the page rules
+        ; could build on the caller's page is not on this frame any more
+        ; (promoted_binding_names) and passes.
+        procedure escape_check_value_store(mutable this: Planner, act: PlannedAction)
+        {
+            if escape_checking = false or escape_census
+                return
+            if act.source = null or act.target = null
+                return
+            if act.source.length <> 1 or act.target.length <> 1
+                return
+            let src act.source[0]
+            if this.store_target_outlives(act.target[0]) = false
+                return
+            if this.value_holds_frame_buffer(src, 0) = false
+                return
+            let cur_fn instantiated_functions.get escape_fn_index
+            if cur_fn <> null
+                this.file := String^this(cur_fn.file)
+            this.add_diagnostic(src.loc, "the value stored here holds a buffer built on this routine's page, which dies when it returns - the store copies only the value's header: build it on a page the target outlives ('^name'), or on the caller's page ('#')")
+            this.escape_note_found()
+        }
+
+        ; a field of a parameter, what a parameter refers to, or a global --
+        ; but the program's own statements end with the program
+        function store_target_outlives(this: Planner, target: PlannedOperand) returns bool
+        {
+            choose target.expr
+                when v: Variable
+                    return target.member_access <> null and target.member_access.length > 0 and this.escape_name_is_current_param(v.name)
+                when g: GlobalRef
+                {
+                    let fp instantiated_functions.get escape_fn_index
+                    return fp <> null and fp.name <> "main"
+                }
+                when c: PlannedCall
+                {
+                    if c.is_operator = false or c.name <> "*" or c.args = null or c.args.length <> 1
+                        return false
+                    let base c.args[0]
+                    choose base.expr
+                        when bv: Variable
+                            return this.escape_name_is_current_param(bv.name)
+                        else
+                            return false
+                }
+                else
+                    return false
+        }
+
+        function value_holds_frame_buffer(this: Planner, v: PlannedOperand, depth: size_t) returns bool
+        {
+            if depth > 4 or this.census_type_is_ref_like(v.result_type) or this.type_owns_buffer(v.result_type, 0) = false
+                return false
+            choose v.expr
+                when lv: Variable
+                {
+                    if v.member_access = null
+                        return this.holder_buffer_local(v)
+                    ; a field of the local: its own part, unless a reference
+                    ; on the way leads elsewhere
+                    if this.census_type_is_ref_like(lv.variable_type)
+                        return false
+                    for hop in (*v.member_access)
+                        if hop.is_method or this.census_type_is_ref_like(hop.result_type)
+                            return false
+                    let base PlannedOperand(v.loc, v.expr, null, lv.variable_type)
+                    return this.holder_buffer_local(base)
+                }
+                when t: PlannedTuple
+                {
+                    if t.components = null or Planner.lifetime_is_reference(t.life)
+                        return false
+                    for c in (*t.components)
+                        if c.value <> null and c.value.length = 1
+                            if this.value_holds_frame_buffer(c.value[0], depth + 1)
+                                return true
+                    return false
+                }
+                when vc: VariantConstruction
+                    return vc.value <> null and this.value_holds_frame_buffer((*vc.value), depth + 1)
+                else
+                    return false
+        }
+
         ; box_holds_frame_buffer#: a boxed value that is, or whose positional
         ; construction holds, a by-value local whose buffer is this frame's
         ; (deep_by_value_local#: a binding promoted onto a caller page the
@@ -43630,6 +43722,7 @@ define Planner
             if escape_found
                 return
             this.escape_handle_store(act)
+            this.escape_check_value_store(act)
             ; `x := Ctor(..., &local, ...)` gives x a frame address in a field,
             ; as `let x Ctor(...)` does
             if act.target <> null and act.source <> null
@@ -45209,6 +45302,56 @@ define Planner
             if gate_all and escape_census = false
                 return
             escape_found := true
+        }
+
+        ; ops_are_empty_array#: `Array[T]()` without a sigil -- the container
+        ; that grows by itself, holding nothing yet
+        function ops_are_empty_array(ops: Vector[Operand]) returns bool
+        {
+            if ops.length < 2 or ops.length > 3
+                return false
+            let hp ops.get 0
+            let lp ops.get(ops.length - 1)
+            if hp = null or lp = null or hp.member_access <> null or lp.member_access <> null
+                return false
+            choose hp.expression
+                when t: scalyc.compiler.Model.Type
+                {
+                    if t.name.length = 0
+                        return false
+                    let np t.name.get(t.name.length - 1)
+                    if np = null or (*np) <> "Array"
+                        return false
+                    choose t.lifetime
+                        when u: Unspecified
+                            0
+                        else
+                            return false
+                }
+                else
+                    return false
+            if ops.length = 3
+            {
+                let mp ops.get 1
+                if mp = null
+                    return false
+                choose mp.expression
+                    when mx: Matrix
+                    {
+                        choose mx.life
+                            when u: Unspecified
+                                0
+                            else
+                                return false
+                    }
+                    else
+                        return false
+            }
+            choose lp.expression
+                when tup: Tuple
+                    return tup.components.length = 0
+                else
+                    return false
         }
 
         function empty_init_allocates_nothing(n: String) returns bool
@@ -49661,6 +49804,7 @@ define Planner
             residence.rr_unknown.length := 0
             residence.rr_local_names.length := 0
             residence.rr_local_class.length := 0
+            residence.rr_empty_names.length := 0
             residence.rr_local_arg.length := 0
             residence.rr_local_concept.length := 0
             residence.rr_local_page_names.length := 0
@@ -50086,6 +50230,20 @@ define Planner
                     if b.item.name <> null
                     {
                         let nm (*b.item.name)
+                        ; an EMPTY container bound to a name is there to be
+                        ; filled: it holds nothing yet (class 4), but what it
+                        ; grows it takes from the page its record lies on
+                        ; (Page.get(this)) -- the caller page, as for any other
+                        ; construction. Read as class 4, `let a build(n)` with
+                        ; `let a Array[int]() ... a.add(i) ... a` was nowhere
+                        ; local, and a store of it through a reference handed
+                        ; out a buffer that went back with the frame, rc 0
+                        let fresh cls = 4 and Planner.ops_are_empty_array(b.operation)
+                        if fresh
+                        {
+                            cls := 1
+                            residence.rr_empty_names.add nm
+                        }
                         let pgi this.rr_page_get_of_param(b.operation)
                         if pgi >= 0
                         {
@@ -50099,7 +50257,7 @@ define Planner
                         residence.rr_local_class.add cls
                         residence.rr_local_arg.add residence.rr_class_arg
                         residence.rr_local_concept.add(String^this(this.rr_binding_concept(b)))
-                        if (cls = 0 or cls = 1) and Planner.persist_names_contain(residence.rr_tainted, nm) = false
+                        if fresh = false and (cls = 0 or cls = 1) and Planner.persist_names_contain(residence.rr_tainted, nm) = false
                             residence.rr_tainted.add nm
                         if cls = 0 and Planner.persist_names_contain(residence.rr_unknown, nm) = false
                             residence.rr_unknown.add nm
@@ -50385,8 +50543,13 @@ define Planner
             }
             let scls this.rr_class_of_ops(a.source)
             let sarg residence.rr_class_arg
-            let jc Planner.rr_join_class((*lcp), (*lap), scls, sarg)
-            let ja Planner.rr_join_arg((*lcp), (*lap), scls, sarg)
+            ; an empty container replaced as a whole takes nothing of its own
+            ; along (rr_empty_names)
+            var own (*lcp)
+            if tpath.length = 1 and Planner.persist_names_contain(residence.rr_empty_names, head)
+                own := 4
+            let jc Planner.rr_join_class(own, (*lap), scls, sarg)
+            let ja Planner.rr_join_arg(own, (*lap), scls, sarg)
             residence.rr_local_class.put(li, jc)
             residence.rr_local_arg.put(li, ja)
             if (jc = 0 or jc = 1) and Planner.persist_names_contain(residence.rr_tainted, head) = false
@@ -62997,8 +63160,15 @@ define Planner
                 choose (*sp)
                     when bd: Binding
                     {
-                        if bd.item.name <> null and (*bd.item.name) = name and this.stored_value_builds(f, owner, bd.operation, depth + 1)
-                            return true
+                        if bd.item.name <> null and (*bd.item.name) = name
+                        {
+                            if this.stored_value_builds(f, owner, bd.operation, depth + 1)
+                                return true
+                            ; a container bound empty is stored by its name
+                            ; once it is filled: its buffer is this routine's
+                            if Planner.ops_are_empty_array(bd.operation)
+                                return true
+                        }
                     }
                     when a: Action
                     {

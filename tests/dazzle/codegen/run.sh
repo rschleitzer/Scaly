@@ -94,7 +94,9 @@ run_case codegen/scaly.dsl scaly.sgm \
   packages/scalyls/0.2.1/scalyls/grammar.scaly \
   editors/vscode/syntaxes/scaly.tmLanguage.json \
   editors/vscode/language-configuration.json \
-  docs/book/words.js || fail=1
+  docs/book/words.js \
+  packages/scaly/0.2.1/scaly/operation.scaly \
+  docs/scaly/grammar.xml || fail=1
 run_case codegen/test-expressions.dsl tests/expressions.sgm \
   docs/scaly/generated-expressions.xml tests/selfhosted/expressions__*.scaly || fail=1
 run_case codegen/test-definitions.dsl tests/definitions.sgm \

@@ -446,14 +446,22 @@
           <option>--partial</option> angegeben ist.</para>
       </listitem>
       <listitem>
-        <para>Es lehnt eine Version ab, die veröffentlicht ist, sofern
-          nicht <option>--overwrite</option> angegeben ist.</para>
+        <para>Es schreibt die Prüfsummen der sieben Archive und dessen, was
+          neben den sechs liegt, und fragt die Website nach denen der
+          Version. Hat die Website sie, ist die Version veröffentlicht,
+          und das Hochladen wird abgelehnt, sofern nicht
+          <option>--overwrite</option> angegeben ist oder beide Byte für
+          Byte gleich sind: Dann wird ein abgebrochenes Hochladen zu Ende
+          gebracht, und nichts Veröffentlichtes ändert sich. Abgelehnt
+          wird auch ein Hochladen, das eine ältere Version wieder zur
+          neuesten machte, und eines, bei dem die Website keine Antwort
+          gibt.</para>
       </listitem>
       <listitem>
-        <para>Es schreibt die Prüfsummen der sieben Archive und dessen, was
-          neben den sechs liegt, und lädt hoch: die beiden Lizenzdateien,
-          die Prüfsummen unter beiden Namen, die Archive, die
-          Buildinfo-Dateien und die Profile; dann
+        <para>Es lädt die beiden Lizenzdateien hoch, die Archive, die
+          Buildinfo-Dateien und die Profile; dann die Prüfsummen unter
+          dem Namen der Version, womit die Version veröffentlicht ist;
+          dann <filename role="made">SHA256SUMS</filename> und
           <filename role="made">latest</filename>; dann die beiden
           Installationsskripte; und eine gepackte Erweiterung für Visual
           Studio Code, wenn in <filename>editors/vscode/</filename> eine
@@ -468,8 +476,8 @@
     </orderedlist>
     <para><option>--dry-run</option> geht diese Schritte durch, gibt für
       jede Datei, die hochgeladen würde, eine Zeile aus und sendet nichts.
-      Ob die Version veröffentlicht ist, wird die Website dabei nicht
-      gefragt: Danach fragt nur ein Lauf, der hochlädt.</para>
+      Es sagt, ob die Version schon veröffentlicht ist, und warum ein
+      Hochladen abgelehnt würde, wenn es so ist.</para>
   </section>
 
   <section xml:id="dev-release-installers">
@@ -493,10 +501,9 @@
           Prüfsummen dieser Version, das Archiv mit den Paketen und dem
           Seed und das Archiv mit den Programmen für sein System und prüft
           jedes Archiv an seiner Zeile der Prüfsummen, bevor es dieses
-          auspackt. Eine Version ohne Prüfsummen wird ungeprüft
-          installiert, und das Installationsskript meldet es; ein Archiv,
-          das nicht aufgeführt ist oder dessen Prüfsumme abweicht, beendet
-          das Skript.</para>
+          auspackt. Ein Archiv, das sich nicht prüfen lässt oder dessen
+          Prüfsumme abweicht, beendet das Skript
+          (<xref linkend="dev-release-must-checked"/>).</para>
       </listitem>
       <listitem>
         <para>Jedes packt in ein Verzeichnis
@@ -550,6 +557,22 @@
             wenn es kein Terminal hat, an dem es fragen könnte, und bei
             <literal>n</literal>, macht bei <literal>y</literal> weiter
             und hat nichts angelegt, wenn es abgelehnt hat.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>checks</literal>, <literal>publish</literal></term>
+        <listitem>
+          <para><indexterm><primary><filename>tests/install/checks.sh</filename></primary></indexterm><indexterm><primary><filename>tests/install/publish.sh</filename></primary></indexterm>Zwei Skripte, die nichts bauen, Sekunden brauchen und
+            sich auch für sich allein ausführen lassen.
+            <filename>tests/install/checks.sh</filename> gibt dem
+            Installationsskript kleine Archive von einem Server auf dem
+            Rechner, wobei die Liste der Prüfsummen fehlt, leer, falsch
+            oder keine Liste ist
+            (<xref linkend="dev-release-must-checked"/>);
+            <filename>tests/install/publish.sh</filename> führt das
+            Hochladen mit einem Verzeichnis anstelle der Website aus und
+            prüft dessen Reihenfolge
+            (<xref linkend="dev-release-must-six"/>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -615,7 +638,8 @@
         <listitem>
           <para>Bekommt das Installationsskript Programme angeboten, die
             nicht starten, meldet es das und baut aus dem Seed; das
-            Ergebnis führt ein Programm aus und linkt eines.</para>
+            Ergebnis führt ein Programm aus und linkt eines. Sein
+            Laufzeitarchiv enthält dieselben Dateien wie das fertige.</para>
         </listitem>
       </varlistentry>
     </variablelist>
@@ -770,14 +794,18 @@
         sorgfältiger Benutzer verglichen hat. Deshalb wird nichts unter
         einer Version hochgeladen, die die Website schon hat.
         <filename>tools/publish-install.sh</filename> fragt die Website
-        nach den Prüfsummen der Version und lehnt ab, wenn es sie gibt; der
+        nach den Prüfsummen der Version und lehnt ab, wenn es sie gibt und
+        sie nicht die der vorliegenden Dateien sind; der
         Job <literal>prepare</literal> des Workflows fragt dasselbe, bevor
         ein Archiv gebaut wird. Das Kennzeichen ist diese eine Datei, damit
         sie auf der Website bleiben kann, auch wenn die Archive einer
-        Version von dort entfernt werden.</para>
-      <para><option>--overwrite</option> beim Hochladen ist für ein
-        Hochladen da, das auf halbem Weg misslungen ist, nicht für eine
-        Änderung: Ein Archiv, das unter seinem alten Namen ersetzt wurde,
+        Version von dort entfernt werden. Sie wird hochgeladen, wenn alles
+        da ist, was sie aufführt; ein Hochladen, das vor ihr abbrach, hat
+        also nichts veröffentlicht und wird einfach wiederholt. Keine
+        Antwort der Website ist kein Nein: Das Hochladen bricht ab.</para>
+      <para><option>--overwrite</option> beim Hochladen ist für eine
+        Version da, die mit einer falschen Datei veröffentlicht wurde,
+        nicht für eine Änderung: Ein Archiv, das unter seinem alten Namen ersetzt wurde,
         hat nicht mehr die Prüfsumme, die sich jemand aufgeschrieben hat,
         und kein Installationsskript sagt einem Benutzer, warum. Wird ein
         Fehler behoben, ist das die nächste Version.</para>
@@ -895,10 +923,40 @@
         keine Installation. Deshalb bricht das Hochladen ab, wenn eines der
         sechs oder etwas, das daneben gehört, nicht in
         <filename role="made">dist/</filename> liegt, und seine Reihenfolge
-        ist fest: die Archive, dann der Zeiger, dann die
+        ist fest: die Archive, dann die Prüfsummen der Version, ohne die kein
+        Installationsskript sie installiert, dann der Zeiger, dann die
         Installationsskripte, die sich ihrerseits geändert haben können, um
         zu den neuen Archiven zu passen. <option>--partial</option> ist für
-        ein Release, das wissentlich ein System auslässt.</para>
+        ein Release, das wissentlich ein System auslässt.
+        <filename>tests/install/publish.sh</filename> prüft die
+        Reihenfolge.</para>
+    </section>
+
+    <section xml:id="dev-release-must-checked">
+      <title>Was sich nicht prüfen lässt, wird nicht installiert</title>
+      <para><indexterm><primary>Prüfsummen</primary><secondary>ein Archiv ohne Prüfsumme wird nicht installiert</secondary></indexterm><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm>Beide Installationsskripte prüfen jedes Archiv an den
+        Prüfsummen seiner Version, und alles, was sie daran hindert,
+        beendet sie: Die Liste lässt sich nicht holen, gleich warum; was
+        kam, ist keine Liste; das Archiv hat keine Zeile darin; der
+        Rechner hat kein Programm, das die Prüfsumme berechnet. Ein
+        Installationsskript, das einen misslungenen Download als „es gibt
+        keine Prüfsummen“ liest, lässt jeden, der eine einzige Datei
+        zurückhalten kann, die Prüfung abschalten, und der Benutzer sieht
+        eine Zeile Ausgabe mehr. Einen Weg daran vorbei gibt es,
+        <envar>SCALY_UNCHECKED</envar>, auf 1 gesetzt; er ist in beiden
+        Installationsskripten derselbe, die Meldung nennt ihn, und was er
+        durchlässt, wird gemeldet. Eine falsche Prüfsumme lässt er nie
+        durch.</para>
+      <para>Eine Version braucht also ihre Liste, um überhaupt installiert
+        zu werden. Was Archive unter einer anderen Adresse anbietet, auch
+        ein Test, legt
+        <filename role="made">SHA256SUMS-<replaceable>v</replaceable></filename>
+        daneben. Ein neuer Weg, etwas zu holen, oder etwas Neues, das
+        geholt wird, geht durch dieselbe Prüfung.
+        <filename>tests/install/checks.sh</filename> sichert das für das
+        Installationsskript der Shell,
+        <filename>tests/install/run-windows.sh</filename> für das
+        andere.</para>
     </section>
 
     <section xml:id="dev-release-must-commit">
@@ -939,11 +997,10 @@
         etwas rot. Bemerkt wird es vom Teil <literal>seed</literal> von
         <filename>tests/install/run.sh</filename>, und deshalb ist diese
         Suite ein Schritt jedes Release. Sie bemerkt einen Weg, der nicht
-        baut oder dessen Ergebnis nicht ein Programm ausführen und eines
-        linken kann;
-        die beiden Rezepte prüft sie nicht aneinander. Eine Datei, die
-        keines jener zwei Programme braucht, kann also im Laufzeitarchiv
-        des Installationsskripts fehlen, während der Teil bestanden ist.</para>
+        baut, dessen Ergebnis nicht ein Programm ausführen und eines
+        linken kann oder dessen Laufzeitarchiv andere Dateien enthält als
+        das fertige. Die beiden Rezepte prüft sie nicht aneinander: Eine
+        abweichende Option fällt nicht auf.</para>
     </section>
 
     <section xml:id="dev-release-must-license">

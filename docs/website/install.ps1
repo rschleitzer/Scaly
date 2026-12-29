@@ -30,6 +30,9 @@
 #                         which <base>/downloads/latest names)
 #   SCALY_INSTALL_BASE    base URL for downloads, or a local directory holding
 #                         the two archives            (default https://scaly.io)
+#   SCALY_UNCHECKED       set to 1 to install archives that cannot be checked
+#                         against their published checksums; without it that
+#                         stops the installation (a wrong sum always does)
 #   SCALY_NO_MODIFY_PATH  set to 1 to leave PATH alone
 #   SCALY_BUILD_TOOLS     install (default) | ask | skip -- what to do when the
 #                         Build Tools are missing
@@ -171,30 +174,56 @@ SOFTWARE.
         }
 
         # ---- the checksums published beside the archives: each archive
-        # against its line before it is unpacked; a version published without
-        # them installs unchecked and says so
+        # against its line before it is unpacked. Whatever keeps an archive
+        # from being checked -- the list cannot be fetched, or is not one, or
+        # has no line for the archive -- STOPS the installation: a check that
+        # whoever sits on the line can switch off by withholding one file
+        # checks nothing. SCALY_UNCHECKED=1 is the one way round it, and says
+        # so in the output; a sum that is WRONG stops even then. Every version
+        # that was published has its list, so none needs it.
+        $unchecked = $env:SCALY_UNCHECKED -eq '1'
         $sumsName = "SHA256SUMS-$version"
         $sums = Join-Path $work 'SHA256SUMS'
-        $haveSums = $false
+        $lines = @()
+        $missing = $null
         if (Test-Path $base -PathType Container) {
             $src = Join-Path $base $sumsName
-            if (Test-Path $src) { Copy-Item $src $sums; $haveSums = $true }
+            if (Test-Path $src) { Copy-Item $src $sums } else { $missing = "there is no $src, the checksums of Scaly $version" }
         } else {
-            try { Invoke-WebRequest -UseBasicParsing -Uri "$base/downloads/$sumsName" -OutFile $sums; $haveSums = $true } catch { }
+            $src = "$base/downloads/$sumsName"
+            try { Invoke-WebRequest -UseBasicParsing -Uri $src -OutFile $sums }
+            catch { $missing = "could not fetch $src, the checksums of Scaly $version ($($_.Exception.Message))" }
         }
-        if ($haveSums) {
-            $lines = Get-Content $sums
-            foreach ($a in $archives) {
-                $want = $null
-                foreach ($l in $lines) {
-                    $f = $l.Trim() -split '\s+'
-                    if ($f.Length -ge 2 -and $f[1] -eq $a) { $want = $f[0].ToLower() }
-                }
-                if (-not $want) { Say "error: $a is not listed in $sumsName"; return }
-                $got = (Get-FileHash -Algorithm SHA256 (Join-Path $work $a)).Hash.ToLower()
-                if ($got -ne $want) { Say "error: checksum mismatch for $a - the download is damaged or not the one published"; return }
+        if (-not $missing) {
+            # a list has lines of a sum and a name and nothing else; an empty
+            # answer or the page some network puts in front of the site is none
+            $lines = @(Get-Content $sums -ErrorAction SilentlyContinue | Where-Object { "$_".Trim() } | ForEach-Object { "$_".Trim() })
+            if ($lines.Count -eq 0 -or @($lines | Where-Object { $_ -notmatch '^[0-9A-Fa-f]{64}\s+\S+$' }).Count -gt 0) {
+                $lines = @()
+                $missing = "what came from $src is not a list of checksums"
             }
-        } else { Say "no checksums published for ${version}: the archives are not checked" }
+        }
+        foreach ($a in $archives) {
+            $why = $missing
+            $want = $null
+            if (-not $why) {
+                foreach ($l in $lines) {
+                    $f = $l -split '\s+'
+                    if ($f[1] -eq $a) { $want = $f[0].ToLower() }
+                }
+                if (-not $want) { $why = "$a is not listed in $sumsName" }
+            }
+            if ($why) {
+                if (-not $unchecked) {
+                    Say "error: $why. What was downloaded cannot be checked, so nothing was installed. To install it unchecked all the same, set SCALY_UNCHECKED=1:  `$env:SCALY_UNCHECKED = '1'; irm $licenseBase/install.ps1 | iex"
+                    return
+                }
+                Say "WARNING: ${why}: $a is not checked (SCALY_UNCHECKED=1)"
+                continue
+            }
+            $got = (Get-FileHash -Algorithm SHA256 (Join-Path $work $a)).Hash.ToLower()
+            if ($got -ne $want) { Say "error: checksum mismatch for $a - the download is damaged or not the one published"; return }
+        }
 
         New-Item -ItemType Directory -Force $prefix | Out-Null
         if (Test-Path $new) { Remove-Item -Recurse -Force $new }

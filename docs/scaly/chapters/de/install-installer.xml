@@ -146,9 +146,9 @@ sh install.sh</programlisting>
           <userinput>scaly run</userinput> ausführen und dessen Gruß
           ausgeben. Gibt es einen C-Compiler, muss es dasselbe Programm auch
           mit <userinput>scaly build</userinput> bauen, und das gebaute
-          Programm muss laufen. Dieser Build kompiliert die
-          Standardbibliothek in den Cache, wo Ihr erster eigener Build sie
-          dann vorfindet.</para>
+          Programm muss laufen. Der Cache liegt dafür im temporären
+          Verzeichnis; die Prüfung hinterlässt also nichts in Ihrem
+          eigenen.</para>
       </listitem>
       <listitem>
         <para>Erst jetzt wird angetastet, was vorher installiert war. Das
@@ -188,8 +188,7 @@ sh install.sh</programlisting>
       einem Schritt vor dem zehnten scheitert, lässt eine installierte
       Toolchain und ihre Links also genau so zurück, wie sie waren. Auf
       einem Rechner ohne Toolchain hinterlässt er höchstens das Präfix, ohne
-      eine Toolchain darin, und was die Prüfung des neunten Schritts bis
-      dahin in den Cache gelegt hatte.</para>
+      eine Toolchain darin.</para>
   </section>
 
   <section xml:id="install-installer-layout">
@@ -473,9 +472,9 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       </listitem>
     </itemizedlist>
     <para>Dann prüft es die Dateien des Seeds an den Prüfsummen, die mit
-      ihnen kamen, sofern der Rechner <command>sha256sum</command> oder
-      <command>shasum</command> hat. Es kompiliert die wenigen C- und
-      Assembler-Dateien des Laufzeitsystems und die eine C++-Datei und baut
+      ihnen kamen. Es kompiliert die wenigen C- und
+      Assembler-Dateien des Laufzeitsystems – unter macOS auch die für die
+      Grafikkarte – und die eine C++-Datei und baut
       die drei Programme gleichzeitig – jedes zu einem einzigen Modul
       gelinkt, als Ganzes optimiert, kompiliert und gelinkt. Mit dem neuen
       Compiler baut es schließlich das Laufzeitarchiv. Das Skript selbst
@@ -546,7 +545,8 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           Programmen wird nichts installiert.</para>
       </listitem>
       <listitem>
-        <para>Es holt die Prüfsummen, prüft beide Archive und packt dann
+        <para>Es holt die Prüfsummen, prüft beide Archive
+          (<xref linkend="install-verifying-installer"/>) und packt dann
           beide in <filename role="made">toolchain.new</filename> im Präfix
           aus, zuerst die Pakete und darüber die Programme.</para>
       </listitem>
@@ -666,6 +666,13 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
               Archive selbst liegen</entry>
           </row>
           <row>
+            <entry><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm><envar>SCALY_UNCHECKED</envar></entry>
+            <entry><literal>1</literal>: Archive, die sich nicht prüfen
+              lassen, werden trotzdem installiert; eines mit falscher
+              Prüfsumme nicht</entry>
+            <entry>dasselbe</entry>
+          </row>
+          <row>
             <entry><envar>SCALY_NO_MODIFY_PATH</envar></entry>
             <entry><literal>1</literal>: Es wird kein Profil
               geschrieben</entry>
@@ -716,15 +723,12 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
       zu erfahren, wo ein Windows SDK liegt, und
       <envar>SSH_CONNECTION</envar>: In einer entfernten Shell wird das
       Installationsprogramm von Microsoft ohne sein Fenster ausgeführt. Für
-      seine beiden Prüfungen löscht das Installationsskript für Windows
-      <envar>SCALY_HOME</envar> und setzt <envar>SCALY_CACHE</envar> und
-      stellt danach beide wieder her, wie sie waren.
-      <filename role="made">install.sh</filename> tut das nicht: Die
-      Programme, die es für seine Prüfung startet, lesen diese beiden
-      Variablen wie immer. Ein gesetztes <envar>SCALY_HOME</envar> schickt
-      die neuen Programme also zu den Paketen jenes Verzeichnisses, und ein
-      gesetztes <envar>SCALY_CACHE</envar> nennt den Cache, den die Prüfung
-      füllt.</para>
+      die Programme, die sie zur Prüfung der neuen Toolchain starten,
+      löschen beide Installationsskripte <envar>SCALY_HOME</envar> und
+      setzen <envar>SCALY_CACHE</envar> auf ein temporäres Verzeichnis:
+      Erprobt wird die eben ausgepackte Toolchain mit ihren eigenen
+      Paketen und keine, die diese Variablen nennen. In Ihrer Shell
+      bleiben beide, wie sie waren.</para>
   </section>
 
   <section xml:id="install-installer-stops">
@@ -756,8 +760,16 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           da.</para>
       </listitem>
       <listitem>
-        <para>Ein Archiv steht nicht in den Prüfsummen seiner Version, oder
-          seine Bytes passen nicht zu der Prüfsumme dort: Der Download
+        <para>Ein Archiv lässt sich nicht prüfen: Die Prüfsummen der Version
+          ließen sich nicht holen oder sind keine Liste von Prüfsummen,
+          das Archiv steht nicht darin, oder es gibt weder
+          <command>sha256sum</command> noch <command>shasum</command>.
+          Mit <envar>SCALY_UNCHECKED</envar><literal>=1</literal>
+          geht es ohne die Prüfung weiter
+          (<xref linkend="install-verifying-installer"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Die Bytes eines Archivs passen nicht zu seiner Prüfsumme: Der Download
           ist beschädigt oder nicht der, der veröffentlicht wurde.</para>
       </listitem>
       <listitem>
@@ -776,10 +788,7 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
           nicht.</para>
       </listitem>
     </itemizedlist>
-    <para>Findet das Installationsskript die Prüfsummen einer Version nicht,
-      gibt es weder <command>sha256sum</command> noch
-      <command>shasum</command> oder ist kein C-Compiler zu bekommen, so
-      ist das kein Fehler: Das Installationsskript meldet es jeweils und
-      macht weiter.</para>
+    <para>Ist kein C-Compiler zu bekommen, so ist das kein Fehler: Das
+      Installationsskript meldet es und macht weiter.</para>
   </section>
 </chapter>

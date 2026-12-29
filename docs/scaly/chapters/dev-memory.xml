@@ -1158,13 +1158,34 @@ print "`sum(3)` `sum_host(Page.allocate_page(), 3)`"</programlisting>
         (<filename>tests/regress/box_caller_page_flow.scaly</filename>). A
         new way to copy a value out of a routine asks both questions, that
         of the value and that of its parts.</para>
-      <para>One way is not judged: a local container assigned by its name
-        through a reference, <literal>out := a</literal> with
-        <literal>out</literal> a <literal>ref[Vector[int]]</literal> or a
-        <literal>ref[Array[u8]]</literal>. The compiler says nothing, and
-        the caller has a header whose buffer went back with the routine;
-        with <envar>SCALY_POISON</envar> it reads the poison pattern. No test holds
-        that. The local is built on the page the target lives on.</para>
+      <para><indexterm><primary><methodname>Planner.escape_check_value_store</methodname></primary></indexterm>A local container stored by its name, <literal>out := a</literal>
+        with <literal>out</literal> a <literal>ref[Array[int]]</literal>, is
+        served as a returned one is: it is built on the caller's page. Rule 8
+        gives the routine that page, and for this it has to count the
+        container as built here. An <literal>Array[int]()</literal> bound to
+        a name holds nothing yet, but it is there to be filled, and what it
+        grows it takes from the page its record lies on; so
+        <methodname>Planner.rr_walk_stmt</methodname> gives the name
+        residence class 1 and not 4, the class of the same construction
+        that is stored empty
+        (<filename>tests/regress/store_local_container_by_name.scaly</filename>).
+        Behind the page rules stands
+        <methodname>Planner.escape_check_value_store</methodname>: after all
+        bodies are planned it refuses a store into a parameter's field or
+        through a parameter where the value, a part of it or the payload of
+        a variant is a local whose buffer is still on this frame
+        (<filename>tests/regress/xfail_store_local_variant.scaly</filename>,
+        against
+        <filename>tests/regress/store_variant_on_page_ok.scaly</filename>).
+        Some ways are seen by neither, and the caller reads freed memory: a
+        field of a local record (<literal>out := h.v</literal>), the binding
+        of a <literal>when</literal>, the value of an
+        <literal>if</literal>, a record whose field was assigned after its
+        construction, a construction assigned to the parameter itself
+        (<literal>out := String(b)</literal>), and a part built with
+        <literal>#</literal> where the caller only hands its own parameter
+        on. There the value is built on the target's page
+        with <literal>^name</literal>.</para>
     </section>
 
     <section xml:id="dev-memory-must-construct">

@@ -17,6 +17,10 @@
 #   install    install.ps1 ends with rc 0 (its own check ran a program and
 #              built one), leaves toolchain\ and no toolchain.new, and touched
 #              neither the user's PATH nor a SCALY_HOME (SCALY_NO_MODIFY_PATH)
+#   checks     no list of checksums, an empty one, one without a line for the
+#              programs: install.ps1 stops, names SCALY_UNCHECKED, and the
+#              installation in place is untouched; with SCALY_UNCHECKED=1 it
+#              installs and says "not checked"; a wrong sum stops even then
 #   run        `scaly run`, arguments handed on (the JIT)
 #   build      `scaly build`, the program run with arguments; no native file
 #              was compiled for it
@@ -124,11 +128,15 @@ else
   finish
 fi
 
+# the checksums beside the archives, as tools/publish-install.sh writes them
+SUMS="$TMP/downloads/SHA256SUMS-$VER"
+( cd "$TMP/downloads" && sha256sum "scaly-$VER.tar.gz" "scaly-$VER-windows-$ARCH.zip" | sed 's/ \*/  /' ) > "$SUMS"
+
 # install
 before=$(user_env)
 if install "$TMP/install.log"; then
   after=$(user_env)
-  grep -q 'scaly run: ok' "$TMP/install.log" \
+  grep -q 'scaly run: ok' "$TMP/install.log" && ! grep -q 'not checked' "$TMP/install.log" \
     && [ -f "$B/scaly.exe" ] && [ -f "$B/scalyc.exe" ] && [ -f "$B/scalyls.exe" ] && [ -d "$T/packages/scaly" ] \
     && [ -f "$T/lib/libscaly.lib" ] && [ ! -e "$PREFIX/toolchain.new" ] && [ "$before" = "$after" ] \
     && ok || bad "install: rc 0 but the prefix is incomplete or the user's environment changed"
@@ -136,6 +144,28 @@ else
   bad "install: rc=$? $(tail -4 "$TMP/install.log" | tr '\n' ' ')"
   finish
 fi
+
+# checks
+cp "$SUMS" "$TMP/sums"
+: > "$T/before"
+chk=""
+stops() {   # <name> <message>
+  if install "$TMP/checks.log"; then chk="$chk $1:installed"; fi
+  grep -q "$2" "$TMP/checks.log" || chk="$chk $1:message"
+  [ -e "$T/before" ] && [ ! -e "$PREFIX/toolchain.new" ] || chk="$chk $1:touched"
+}
+rm "$SUMS";                                       stops missing SCALY_UNCHECKED=1
+: > "$SUMS";                                      stops empty 'not a list of checksums'
+grep -v 'windows' "$TMP/sums" > "$SUMS";          stops line 'is not listed in'
+sed 's/^[0-9a-f]\{8\}/00000000/' "$TMP/sums" > "$SUMS"
+stops wrong 'checksum mismatch'
+export SCALY_UNCHECKED=1
+stops wrong-unchecked 'checksum mismatch'
+rm "$SUMS"
+install "$TMP/checks.log" && grep -q 'WARNING.*not checked' "$TMP/checks.log" && [ ! -e "$T/before" ] || chk="$chk unchecked"
+unset SCALY_UNCHECKED
+cp "$TMP/sums" "$SUMS"
+[ -z "$chk" ] && ok || bad "checks:$chk"
 
 # everything below from a directory that is not the tree, on a bare environment
 mkdir -p "$TMP/work"

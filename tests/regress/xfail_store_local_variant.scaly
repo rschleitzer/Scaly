@@ -1,0 +1,22 @@
+; A union stored through a reference whose payload is a container filled in this
+; routine: the store copies the header, and the buffer goes back with the
+; routine. Accepted at rc 0 before, and the caller read freed memory.
+; Planner.escape_check_value_store#; what stays legal: store_variant_on_page_ok.
+; xfail: error: the value stored here holds a buffer built on this routine's page
+define Choice union (Words: String  Nums: Array[int]  Nil)
+
+procedure fill(mutable c: ref[Choice], n: int)
+{
+    let a Array[int]()
+    for i in n
+        a.add(i * 3)
+    c := Choice.Nums(a)
+}
+
+var c: Choice Choice.Nil()
+fill(&c, 500)
+choose c
+    when x: Nums
+        print "`x[499]`"
+    else
+        print "nil"

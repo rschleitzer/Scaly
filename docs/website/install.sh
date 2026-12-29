@@ -36,6 +36,9 @@
 #   SCALY_VERSION         version to fetch           (default: the newest,
 #                         which <base>/downloads/latest names)
 #   SCALY_INSTALL_BASE    base URL for downloads     (default https://scaly.io)
+#   SCALY_UNCHECKED       set to 1 to install archives that cannot be checked
+#                         against their published checksums; without it that
+#                         stops the installation (a wrong sum always does)
 #   SCALY_NO_MODIFY_PATH  set to 1 to skip editing your shell profile
 #   SCALY_FROM_SEED       set to 1 to build from the seed in any case
 #   SCALY_BUILD_TOOLS     install (default) | skip -- what to do where no C
@@ -253,26 +256,57 @@ NEW="$PREFIX/toolchain.new"
 TOOLCHAIN="$PREFIX/toolchain"
 trap 'rm -rf "$WORK" "$NEW"' EXIT
 
+# The checksums of the version's archives, published beside them: each archive
+# is checked against its line before it is unpacked. Whatever keeps an archive
+# from being checked -- the list cannot be fetched, or is not one, or has no
+# line for the archive, or this machine has no program to compute a sum --
+# STOPS the installation: a check that whoever sits on the line can switch off
+# by withholding one file checks nothing. SCALY_UNCHECKED=1 is the one way
+# round it, and says so in the output; a sum that is WRONG stops even then.
+# Every version that was published has its list, so none needs it.
+UNCHECKED="${SCALY_UNCHECKED:-0}"
+# unchecked <what is missing>: stops, or goes on where that was asked for
+unchecked() {
+  if [ "$UNCHECKED" = 1 ]; then
+    say "WARNING: $1: not checked (SCALY_UNCHECKED=1)"
+    return 0
+  fi
+  die "$1. What was downloaded cannot be checked, so nothing was installed. To install it unchecked all the same, set SCALY_UNCHECKED=1:  curl -fsSL $BASE_URL/install.sh | SCALY_UNCHECKED=1 sh"
+}
 # shasum is a Perl script and a fresh Ubuntu has only coreutils' sha256sum.
 if have sha256sum; then SHA256="sha256sum"
 elif have shasum; then SHA256="shasum -a 256"
-else SHA256=""; fi
-# The checksums of the version's archives, published beside them: each one is
-# checked against its line before it is unpacked. A version published
-# without the file, or a machine with neither tool, installs unchecked and
-# says so.
+else
+  SHA256=""
+  unchecked "neither sha256sum nor shasum is on this machine to compute a checksum with"
+fi
 SUMS="$WORK/SHA256SUMS"
-if ! fetch "$BASE_URL/downloads/SHA256SUMS-$VERSION" "$SUMS"; then
-  rm -f "$SUMS"
-  say "no checksums published for $VERSION: the archives are not checked"
-elif [ -z "$SHA256" ]; then
-  say "neither sha256sum nor shasum here: the archives are not checked"
+SUMS_URL="$BASE_URL/downloads/SHA256SUMS-$VERSION"
+if [ -n "$SHA256" ]; then
+  if ! fetch "$SUMS_URL" "$SUMS"; then
+    rm -f "$SUMS"
+    if [ -n "${SCALY_VERSION:-}" ]; then
+      unchecked "could not fetch $SUMS_URL, the checksums of Scaly $VERSION (is there such a version? Without SCALY_VERSION the newest is installed)"
+    else
+      unchecked "could not fetch $SUMS_URL, the checksums of Scaly $VERSION"
+    fi
+  # a list has lines of a sum and a name and nothing else; an empty answer or
+  # the page some network puts in front of the site is none
+  elif ! awk '{ sub(/\r$/, "") } NF == 0 { next }
+              NF != 2 || length($1) != 64 || $1 ~ /[^0-9a-fA-F]/ { bad = 1 }
+              { n++ } END { exit (bad || !n) }' "$SUMS"; then
+    rm -f "$SUMS"
+    unchecked "what came from $SUMS_URL is not a list of checksums"
+  fi
 fi
 # verify <file>: its SHA-256 against the line of its name in SUMS
 verify() {
-  [ -f "$SUMS" ] && [ -n "$SHA256" ] || return 0
-  want="$(awk -v n="$(basename "$1")" '$2 == n { print $1 }' "$SUMS")"
-  [ -n "$want" ] || die "$(basename "$1") is not listed in SHA256SUMS-$VERSION"
+  [ -f "$SUMS" ] || return 0    # said above, and allowed
+  want="$(awk -v n="$(basename "$1")" '{ sub(/\r$/, "") } $2 == n { print tolower($1) }' "$SUMS")"
+  if [ -z "$want" ]; then
+    unchecked "$(basename "$1") is not listed in SHA256SUMS-$VERSION"
+    return 0
+  fi
   got="$($SHA256 "$1" | awk '{ print $1 }')"
   [ "$got" = "$want" ] || die "checksum mismatch for $(basename "$1") - the download is damaged or not the one published"
 }
@@ -298,6 +332,12 @@ done
 [ -n "$STDLIB" ] || die "distribution missing the standard library (packages/scaly)"
 
 mkdir -p "$WORK/check"
+# The new programs are to find the toolchain they lie in, not the one a
+# SCALY_HOME names, and to compile what they need themselves, not to take it
+# from a cache: their checks (steps 3 and 7) run without the one and with a
+# cache that goes with $WORK. The caller's variables stay as they are.
+unset SCALY_HOME
+SCALY_CACHE="$WORK/cache"; export SCALY_CACHE
 printf 'print("Hello, World!")\n' > "$WORK/check/hello.scaly"
 
 # ---------------------------------------------------------------------------
@@ -390,14 +430,20 @@ fi
 if [ "$READY" = 0 ]; then
 find_llvm
 
-if [ -n "$SHA256" ] && [ -f "$SEED/SHA256SUMS" ]; then
+if [ -z "$SHA256" ]; then
+  unchecked "neither sha256sum nor shasum is on this machine to check the seed with"
+elif [ ! -f "$SEED/SHA256SUMS" ]; then
+  unchecked "$TARBALL holds no seed/SHA256SUMS to check the seed against"
+else
   ( cd "$SEED" && $SHA256 -c SHA256SUMS >/dev/null 2>&1 ) || die "seed checksum mismatch — the download is damaged"
 fi
 
 # ---------------------------------------------------------------------------
 # 4. (seed) The runtime's native files: the fiber context switch (assembly, one file
 #    per ABI), evented I/O, civil time and the catch point (C). Every program
-#    that contains the standard library links them.
+#    that contains the standard library links them. On macOS the graphics
+#    card's host besides, for a program compiled with --gpu: it goes into the
+#    runtime archive (step 6) and on no link of the three programs.
 # ---------------------------------------------------------------------------
 case "$(uname -m)" in
   arm64|aarch64) FCONTEXT="$STDLIB/scaly/fiber/fcontext_arm64.S" ;;
@@ -409,6 +455,11 @@ say "compiling the runtime's native files"
 "$CC" -O2 -c "$STDLIB/scaly/fiber/eio.c"   -o "$WORK/eio.o"        || die "compiling eio.c failed"
 "$CC" -O2 -c "$STDLIB/scaly/time/ctime.c"  -o "$WORK/ctime.o"      || die "compiling ctime.c failed"
 "$CC" -O2 -c "$STDLIB/scaly/memory/panic.c" -o "$WORK/panic.o"     || die "compiling panic.c failed"
+GPU_O=""
+if [ "$OS" = "Darwin" ]; then
+  "$CC" -O2 -c "$STDLIB/scaly/gpu/gpu_darwin.c" -o "$WORK/gpu.o"   || die "compiling gpu_darwin.c failed"
+  GPU_O="$WORK/gpu.o"
+fi
 # the compiler's one C++ file (WebAssembly's exception model): the C
 # compiler's C++ twin, against the headers of the LLVM found above
 [ -f "$LLVM_PREFIX/include/llvm/Target/TargetMachine.h" ] || prerequisites "LLVM $LLVM_MAJOR has no C++ headers under $LLVM_PREFIX/include (its development package)."
@@ -488,15 +539,14 @@ sed 's/^define linkonce_odr /define weak_odr /' "$WORK/libscaly.ll" > "$WORK/lib
 "$OPT" -O2 "$WORK/libscaly_weak.ll" -o "$WORK/libscaly_opt.bc" || die "optimising the standard library failed"
 "$LLC" -relocation-model=pic -O2 -filetype=obj "$WORK/libscaly_opt.bc" -o "$WORK/libscaly.o" \
   || die "compiling the standard library failed"
-"$AR" rcs "$NEW/lib/libscaly.a" "$WORK/libscaly.o" "$WORK/fcontext.o" "$WORK/eio.o" "$WORK/ctime.o" "$WORK/panic.o" \
+"$AR" rcs "$NEW/lib/libscaly.a" "$WORK/libscaly.o" "$WORK/fcontext.o" "$WORK/eio.o" "$WORK/ctime.o" "$WORK/panic.o" ${GPU_O:+"$GPU_O"} \
   || die "ar failed"
 fi   # built from the seed
 
 # ---------------------------------------------------------------------------
 # 7. Prove it, BEFORE anything installed is touched: a program run through
 #    `scaly run`, and one built and run, by the programs of the new toolchain
-#    where it stands. (The first build also compiles the standard library into
-#    the cache -- its key holds no path, so the next build is quick.)
+#    where it stands.
 # ---------------------------------------------------------------------------
 # The programs call `clang` to link and to compile a package's C files unless
 # $SCALY_CC or $CC names another; say so only where `clang` is not what was

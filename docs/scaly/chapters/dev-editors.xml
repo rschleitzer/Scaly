@@ -1295,8 +1295,8 @@ npm run package</programlisting>
       <para>The archives are not in the repository, so "the newest" is
         a fact of one machine's directory. A publisher who did not pack
         hands out the archive of an earlier day again, or none on a
-        fresh checkout, where the script says nothing of it; of the
-        archive it takes it says the file's name.</para>
+        fresh checkout, where the script notes that the published one
+        stays; of the archive it takes it says the file's name.</para>
       <para>No test holds it.</para>
     </section>
   </section>

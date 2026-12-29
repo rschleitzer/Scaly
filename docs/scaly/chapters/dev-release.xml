@@ -417,14 +417,22 @@
           <option>--partial</option> is given.</para>
       </listitem>
       <listitem>
-        <para>It refuses a version that is published, unless
-          <option>--overwrite</option> is given.</para>
+        <para>It writes the checksums of the seven archives and of
+          what lies beside the six, and asks the site for those of the
+          version. Where the site has them, the version is published,
+          and the upload is refused, unless
+          <option>--overwrite</option> is given or the two are the same
+          byte for byte: then an upload that broke off is finished, and
+          nothing published changes. An upload that would make an older
+          version the newest again is refused, and so is one where the
+          site gives no answer.</para>
       </listitem>
       <listitem>
-        <para>It writes the checksums of the seven archives and of
-          what lies beside the six, and uploads: the two license files, the checksums under both
-          names, the archives, the build information and the profiles;
-          then <filename role="made">latest</filename>; then the two
+        <para>It uploads the two license files, the archives, the build
+          information and the profiles; then the checksums under the
+          version's name, with which the version is published; then
+          <filename role="made">SHA256SUMS</filename> and
+          <filename role="made">latest</filename>; then the two
           installers; and a packaged extension for Visual Studio Code
           where one lies in <filename>editors/vscode/</filename>, under
           a name that stays.</para>
@@ -436,9 +444,9 @@
       </listitem>
     </orderedlist>
     <para><option>--dry-run</option> goes through these steps, prints a
-      line for every file it would upload, and sends nothing. It does
-      not ask the site whether the version is published: that is asked
-      only by a run that uploads.</para>
+      line for every file it would upload, and sends
+      nothing. It says whether the version is published already, and
+      where an upload would be refused, why.</para>
   </section>
 
   <section xml:id="dev-release-installers">
@@ -460,9 +468,9 @@
           fetches the checksums of that version, the archive of packages
           and seed and the archive of programs for its system, and holds
           each archive against its line of the checksums before it
-          unpacks it. A version without checksums is installed
-          unchecked, and the installer says so; an archive that is not
-          listed, or whose sum differs, ends it.</para>
+          unpacks it. An archive that cannot be checked, or
+          whose sum differs, ends it
+          (<xref linkend="dev-release-must-checked"/>).</para>
       </listitem>
       <listitem>
         <para>Each unpacks into a directory
@@ -515,6 +523,20 @@
             terminal to ask on, refuses on <literal>n</literal>, goes on
             on <literal>y</literal>, and has made nothing where it
             refused.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>checks</literal>, <literal>publish</literal></term>
+        <listitem>
+          <para><indexterm><primary><filename>tests/install/checks.sh</filename></primary></indexterm><indexterm><primary><filename>tests/install/publish.sh</filename></primary></indexterm>Two scripts that build nothing, take seconds and
+            can be run by themselves.
+            <filename>tests/install/checks.sh</filename> hands the
+            installer small archives from a server on the machine, with
+            the list of checksums missing, empty, wrong or not a list
+            (<xref linkend="dev-release-must-checked"/>);
+            <filename>tests/install/publish.sh</filename> runs the
+            upload with a directory in place of the site and holds its
+            order (<xref linkend="dev-release-must-six"/>).</para>
         </listitem>
       </varlistentry>
       <varlistentry>
@@ -577,7 +599,8 @@
         <listitem>
           <para>Offered programs that do not start, the installer says
             so, builds from the seed, and the result runs a program and
-            links one.</para>
+            links one. Its runtime archive has the members of the
+            ready-made one.</para>
         </listitem>
       </varlistentry>
     </variablelist>
@@ -727,12 +750,15 @@
         compared. So nothing is uploaded under a version the site
         already has. <filename>tools/publish-install.sh</filename> asks
         the site for the version's checksums and refuses when they are
-        there; the workflow's job <literal>prepare</literal> asks the
+        there and are not those of the very files at hand; the workflow's job <literal>prepare</literal> asks the
         same before any archive is built. The mark is that one
         file, so that it can stay on the site where a version's archives
-        are taken down.</para>
-      <para><option>--overwrite</option> of the upload exists for an
-        upload that went wrong half way, not for a change: an archive
+        are taken down. It goes up when everything it lists is there, so
+        an upload that broke off before it has published nothing and is
+        run again as it is. No answer from the site is not a no: the
+        upload stops.</para>
+      <para><option>--overwrite</option> of the upload exists for a version
+        that was published with a wrong file in it, not for a change: an archive
         replaced under its old name no longer has the sum somebody
         wrote down, and no installer tells a user why. A mended fault is
         the next version.</para>
@@ -840,10 +866,35 @@
         installation. So the upload stops when one of the six, or what
         belongs beside it, is not in
         <filename role="made">dist/</filename>, and its order is fixed:
-        archives, then the pointer, then the installers, which may
+        archives, then the version's checksums, without which no
+        installer installs it, then the pointer, then the installers, which may
         themselves have changed to fit the new archives.
         <option>--partial</option> is for a release that knowingly
-        leaves a system out.</para>
+        leaves a system out. <filename>tests/install/publish.sh</filename>
+        holds the order.</para>
+    </section>
+
+    <section xml:id="dev-release-must-checked">
+      <title>What Cannot Be Checked Is Not Installed</title>
+      <para><indexterm><primary>checksums</primary><secondary>an archive without one is not installed</secondary></indexterm><indexterm><primary><envar>SCALY_UNCHECKED</envar></primary></indexterm>Both installers hold every archive against the checksums of
+        its version, and everything that keeps them from it ends them:
+        the list cannot be fetched, whatever the reason; what came is
+        not a list; the archive has no line in it; the machine has no
+        program that computes the sum. An installer that reads a failed
+        fetch as "there are no checksums" lets whoever can hold back one
+        file switch the check off, and the user sees one line of output
+        more. There is one way round,
+        <envar>SCALY_UNCHECKED</envar> set to 1; it is the same in both
+        installers, the message names it, and what it lets through is
+        said. It never lets a wrong sum through.</para>
+      <para>So a version needs its list to be installed at all. What
+        hands out archives under another address, a test among them,
+        lays <filename role="made">SHA256SUMS-<replaceable>v</replaceable></filename>
+        beside them. A new way to fetch something, or a new thing
+        fetched, goes through the same check.
+        <filename>tests/install/checks.sh</filename> holds the shell
+        installer to it, <filename>tests/install/run-windows.sh</filename>
+        the other.</para>
     </section>
 
     <section xml:id="dev-release-must-commit">
@@ -880,11 +931,10 @@
         <literal>seed</literal> of
         <filename>tests/install/run.sh</filename> is what notices, which
         is why the suite is a step of every release. It notices a route
-        that does not build, or whose result does not run a program and
-        link one; it does not hold the two recipes against each other,
-        so a file that neither of those two programs needs can be
-        missing from the installer's runtime archive while the leg
-        passes.</para>
+        that does not build, whose result does not run a program and
+        link one, or whose runtime archive has other members than the
+        ready-made one. It does not hold the two recipes against each
+        other: an option that differs passes.</para>
     </section>
 
     <section xml:id="dev-release-must-license">

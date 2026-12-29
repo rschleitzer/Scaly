@@ -25,12 +25,23 @@
 # published compiler matches the repo. ★The tarball is made of THIS tree and
 # the archives of the run's commit: the script says so when the two differ.
 #
+# ★The order is what makes a version published or not: everything the version
+# is made of (the archives and what lies beside them), then its
+# SHA256SUMS-<ver>, THE MARK -- an installer stops without it, this script and
+# the release workflow ask for it --, then what points at the newest version
+# (SHA256SUMS, latest), the installers last. So an upload that broke off
+# before the mark has published nothing, and is simply run again. One that
+# broke off behind it is run again too, as long as this run's checksums are
+# the published ones, byte for byte: then nothing published changes. Anything
+# else under a published version is refused.
+#
 # Usage: tools/publish-install.sh [version] [--run <id>] [--dry-run] [--partial]
 #   version     default: the tree's VERSION file
 #   --overwrite replace a version that is published already (a published
 #               version does not change: for a botched upload only)
 #   --run <id>  fetch the six archives of that release run into dist/ (gh)
-#   --dry-run   say what would be uploaded, upload and invalidate nothing
+#   --dry-run   say what would be uploaded, and whether the version is
+#               published already; upload and invalidate nothing
 #   --partial   go on although one of the six archives is missing
 set -e
 cd "$(dirname "$0")/.."
@@ -53,7 +64,7 @@ done
 TARBALL="dist/scaly-$VERSION.tar.gz"
 DIST_ID=E3INKQI1B221G9   # same CloudFront distribution as docs/deploy.sh
 
-command -v aws >/dev/null 2>&1 || { echo "publish-install: FAIL — aws CLI not found"; exit 1; }
+[ "$DRY" = 1 ] || command -v aws >/dev/null 2>&1 || { echo "publish-install: FAIL — aws CLI not found"; exit 1; }
 
 # The archives of a release run: the assets of the GitHub release v<version>
 # (the workflow keeps no artifacts -- they count against Actions storage).
@@ -125,19 +136,66 @@ if [ -n "$MISSING" ]; then
   fi
 fi
 
+# What a careful reader checks: SHA256SUMS of the seven files, in the form
+# `shasum -a 256 -c` reads; the same under the version's name: an older
+# version stays what it was and stays there.
+( cd dist && shasum -a 256 "scaly-$VERSION.tar.gz" $(for b in "${BINARIES[@]}" "${EXTRAS[@]}"; do basename "$b"; done) | sed 's/ \*/  /' > SHA256SUMS )
+cp dist/SHA256SUMS "dist/SHA256SUMS-$VERSION"
+
 # A published version does not change: its archives are out, installed and
 # cached under their names. What is there already is not replaced -- the next
 # upload is the next version (the VERSION file). The mark is the version's
-# SHA256SUMS-<version>, which stays where the archives were taken down
-# (those of 0.1.0 to 0.2.28, which carried no license files).
-if [ "$OVERWRITE" = 0 ] && [ "$DRY" = 0 ] && curl -fsSI "https://scaly.io/downloads/SHA256SUMS-$VERSION?t=$(date +%s)" > /dev/null 2>&1; then
-  echo "publish-install: FAIL — version $VERSION is published: a published version does not change. Raise the VERSION file (or --overwrite for a botched upload)."
+# SHA256SUMS-<version>, which goes up when all the archives are there, and
+# stays where they were taken down (those of 0.1.0 to 0.2.28, which carried
+# no license files).
+#
+# site <name> <file>: downloads/<name> as the site has it now, into <file>.
+# 0: it is there; 1: the site says that it is not; 2: the question got no
+# answer -- which is not a no
+ASK="$(mktemp -d)"
+trap 'rm -rf "$ASK" ${FETCH:+"$FETCH"}' EXIT
+site() {
+  local code
+  code="$(curl -sSL -o "$2" -w '%{http_code}' "https://scaly.io/downloads/$1?t=$(date +%s)" 2>/dev/null)" || return 2
+  case "$code" in
+    200) return 0 ;;
+    403|404) return 1 ;;   # the storage says 403 for what it does not have
+    *) return 2 ;;
+  esac
+}
+# refuse <why>: ends an upload; a dry run says it and goes on
+refuse() {
+  if [ "$DRY" = 1 ]; then echo "publish-install: NOTE — an upload would be refused: $1"; return 0; fi
+  echo "publish-install: FAIL — $1"
   exit 1
+}
+there=0; site "SHA256SUMS-$VERSION" "$ASK/sums" || there=$?
+if [ "$there" = 2 ]; then
+  if [ "$OVERWRITE" = 1 ]; then echo "publish-install: NOTE — scaly.io does not say whether version $VERSION is published"
+  else refuse "scaly.io does not say whether version $VERSION is published (downloads/SHA256SUMS-$VERSION); try again"; fi
+elif [ "$there" = 1 ]; then
+  echo "publish-install: version $VERSION is not published yet"
+elif [ "$OVERWRITE" = 1 ]; then
+  echo "publish-install: NOTE — version $VERSION is published and will be OVERWRITTEN (--overwrite)"
+elif ! cmp -s "$ASK/sums" dist/SHA256SUMS; then
+  refuse "version $VERSION is published, and with other files than these: a published version does not change. Raise the VERSION file (or --overwrite for a botched upload)."
+else
+  # the very files that are out: an upload that broke off behind the mark may
+  # be finished -- but `latest` never goes back to an older version by it
+  newest=""
+  if site latest "$ASK/latest"; then newest="$(tr -d ' \r\n' < "$ASK/latest")"; fi
+  case "$newest" in *[!0-9.]*) newest="" ;; esac
+  if [ -z "$newest" ]; then
+    refuse "version $VERSION is published, and scaly.io does not say which version is the newest (downloads/latest); try again"
+  elif python3 -c 'import re, sys
+a, b = ([int(n) for n in re.findall(r"\d+", v)] for v in sys.argv[1:3])
+sys.exit(0 if a > b else 1)' "$newest" "$VERSION"; then
+    refuse "version $VERSION is published, and $newest is the newest: the upload would make $VERSION the newest again"
+  else
+    echo "publish-install: NOTE — version $VERSION is published with exactly these files; nothing of it changes, the upload is finished"
+  fi
 fi
 
-# What a careful reader checks: SHA256SUMS of the seven files, in the form
-# `shasum -a 256 -c` reads.
-( cd dist && shasum -a 256 "scaly-$VERSION.tar.gz" $(for b in "${BINARIES[@]}" "${EXTRAS[@]}"; do basename "$b"; done) | sed 's/ \*/  /' > SHA256SUMS )
 # upload <file> <key> <content-type>
 PATHS=()
 upload() {
@@ -153,11 +211,6 @@ upload() {
 # only that prefix (the page docs/website/license/ links to both)
 upload LICENSE downloads/LICENSE 'text/plain; charset=utf-8'
 upload THIRD-PARTY-LICENSES.txt downloads/THIRD-PARTY-LICENSES.txt 'text/plain; charset=utf-8'
-upload dist/SHA256SUMS downloads/SHA256SUMS 'text/plain; charset=utf-8'
-# ... and the same under the version's name: an older version stays what it
-# was and stays there
-cp dist/SHA256SUMS "dist/SHA256SUMS-$VERSION"
-upload "dist/SHA256SUMS-$VERSION" "downloads/SHA256SUMS-$VERSION" 'text/plain; charset=utf-8'
 upload "$TARBALL" "downloads/scaly-$VERSION.tar.gz" 'application/gzip'
 for b in "${BINARIES[@]}"; do
   case "$b" in
@@ -171,19 +224,26 @@ for e in "${EXTRAS[@]}"; do
     *)           upload "$e" "downloads/$(basename "$e")" 'application/octet-stream' ;;
   esac
 done
-# the pointer after the archives it names, and the installers LAST: they read
-# downloads/latest and fetch what it names, so all of it is there before them
+# the mark, when all it lists is there: from here on the version is published
+upload "dist/SHA256SUMS-$VERSION" "downloads/SHA256SUMS-$VERSION" 'text/plain; charset=utf-8'
+# what speaks of the newest version, after what it names, and the installers
+# LAST: they read downloads/latest and fetch what it names, so all of it is
+# there before them
+upload dist/SHA256SUMS downloads/SHA256SUMS 'text/plain; charset=utf-8'
 printf '%s\n' "$VERSION" > dist/latest
 upload dist/latest downloads/latest 'text/plain; charset=utf-8'
 upload docs/website/install.sh  install.sh  'text/x-shellscript'
 upload docs/website/install.ps1 install.ps1 'text/plain; charset=utf-8'
 
 # Publish the VS Code extension under a STABLE name so the tutorial's install
-# command never goes stale. Picks the newest committed .vsix; rebuild it with
+# command never goes stale. Picks the newest .vsix that lies there
+# (they are not in the repository); rebuild it with
 # `cd editors/vscode && npm run package` before publishing a new version.
 VSIX=$(ls -t editors/vscode/scaly-*.vsix 2>/dev/null | head -1)
 if [ -n "$VSIX" ]; then
   upload "$VSIX" downloads/scaly-vscode.vsix 'application/octet-stream'
+else
+  echo "publish-install: NOTE — no packed extension in editors/vscode/: downloads/scaly-vscode.vsix stays what it is"
 fi
 
 if [ "$DRY" = 1 ]; then
