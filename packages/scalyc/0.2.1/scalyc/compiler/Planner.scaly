@@ -275,6 +275,8 @@ define GenericWork
 (
     var depth: size_t
     var keys: Array[String]
+    ; instances without an end were reported (generic_instance_match#)
+    var too_deep: bool
     ; beside them: the symbols of the routines declared `@inline true`
     ; (Plan.inline_functions)
     var inline_names: Array[String]
@@ -1691,7 +1693,7 @@ define Planner
             current_return_type := null
             planning_template := false
             char_fold_single := false
-            generic_work := &GenericWork^this(0, Array[String]^this(), Array[String]^this())
+            generic_work := &GenericWork^this(0, Array[String]^this(), false, Array[String]^this())
             root_package := String^this("")
             local_closure_names := Array[String]^this()
             local_box_names := Array[String]^this()
@@ -3937,6 +3939,20 @@ define Planner
         {
             var sb StringBuilder()
             sb.append f.name
+            if f.parameters.length > 0
+            {
+                var p: size_t 0
+                while p < f.parameters.length
+                {
+                    if p = 0
+                        sb.append "["
+                    else
+                        sb.append ", "
+                    sb.append(f.parameters[p].name)
+                    p := p + 1
+                }
+                sb.append "]"
+            }
             sb.append("(" as char)
             var i: size_t 0
             while i < f.input.length
@@ -10019,7 +10035,7 @@ define Planner
                                     }
                                     var param_types_vec Vector[PlannedType](param_types_arr)
                                     let bindings this.infer_type_arguments(
-                                        param_types_vec, arg_types
+                                        param_types_vec, arg_types, c.parameters
                                     )
                                     if bindings.length >= c.parameters.length
                                         return init_ptr
@@ -10385,15 +10401,18 @@ define Planner
         ; mutating a caller-supplied accumulator, because passing a
         ; mutable Array as a parameter doesn't propagate in Scaly's
         ; value-semantics model.
+        ; `declared` is the routine's or the type's own list: a name in it is a
+        ; parameter, whatever its length, and another is a type.
         function match_type_pattern(
             this: Planner,
             pattern: PlannedType,
-            actual: PlannedType
+            actual: PlannedType,
+            declared: Vector[GenericParameter]
         ) returns Vector[KeyValuePair[String, PlannedType]]
         {
             var result Array[KeyValuePair[String, PlannedType]]()
 
-            if Planner.is_generic_type_param_name(pattern.name)
+            if Planner.declares_parameter(declared, pattern.name)
             {
                 result.add(KeyValuePair[String, PlannedType](pattern.name, actual))
                 return Vector[KeyValuePair[String, PlannedType]](result)
@@ -10428,7 +10447,7 @@ define Planner
                                 if ap_ptr <> null
                                 {
                                     let inner this.match_type_pattern(
-                                        (*pp_ptr), (*ap_ptr)
+                                        (*pp_ptr), (*ap_ptr), declared
                                     )
                                     var j: size_t 0
                                     while j < inner.length
@@ -10459,7 +10478,8 @@ define Planner
         function infer_type_arguments(
             this: Planner,
             param_types: Vector[PlannedType],
-            arg_types: Vector[PlannedType]
+            arg_types: Vector[PlannedType],
+            declared: Vector[GenericParameter]
         ) returns Vector[KeyValuePair[String, PlannedType]]
         {
             var result Array[KeyValuePair[String, PlannedType]]()
@@ -10476,7 +10496,7 @@ define Planner
                     if a_ptr <> null
                     {
                         let matches this.match_type_pattern(
-                            (*p_ptr), (*a_ptr)
+                            (*p_ptr), (*a_ptr), declared
                         )
                         var j: size_t 0
                         while j < matches.length
@@ -10496,10 +10516,19 @@ define Planner
 
         ; A generic function and its type arguments, as one name: the
         ; instantiations under way (ensure_generic_instance#).
-        procedure generic_instance_key(mutable this: Planner, f: Function, args: Vector[KeyValuePair[String, PlannedType]]) returns String
+        ; (and the declaration's place, for two overloads of one name; and the
+        ; record or namespace that declares it)
+        procedure generic_instance_key(mutable this: Planner, f: Function, args: Vector[KeyValuePair[String, PlannedType]], owner: ref[PlannedType]?) returns String
         {
             var sb StringBuilder()
+            if owner <> null
+            {
+                sb.append owner.mangled_name
+                sb.append "."
+            }
             sb.append f.name
+            sb.append "@"
+            sb.append f.span.start
             for kv in args
             {
                 sb.append "|"
@@ -10535,34 +10564,407 @@ define Planner
                 bind_arr.add(KeyValuePair[String, PlannedType](gp.name, st))
             }
             let bindings Vector[KeyValuePair[String, PlannedType]](bind_arr)
-            let key this.generic_instance_key(f, bindings)
-            ; under way (a generic function calling itself): its symbol made
-            ; as plan_function# makes it -- that is still planning the body
+            let made this.generic_instance_match(f, null, null, bindings)
+            if made = null
+                return m
+            ; the instance's symbol carries its type arguments in its name
+            ; (plan_function#), the match's was made without them
+            MethodMatch^this(mm.method, String^this(made.mangled_name), mm.return_type, mm.parameter_types, mm.requires_page_param,
+                             mm.can_throw, mm.throws_type, mm.is_intrinsic, mm.takes_this, mm.persists_args, mm.return_class, mm.return_arg)
+        }
+
+        ; type_parameters_bound#: is each type parameter of `f` bound where the
+        ; planning stands -- by the instance under way, whose names are the same
+        function type_parameters_bound(this: Planner, f: Function) returns bool
+        {
+            for p in f.parameters
+            {
+                if this.lookup_type_substitution(p.name) = null
+                    return false
+            }
+            true
+        }
+
+        ; parameters_named_in#: did the arguments say each type parameter of
+        ; `f`? One that stands in no parameter's type they do not say.
+        function parameters_named_in(f: Function, found: Vector[KeyValuePair[String, PlannedType]]) returns bool
+        {
+            for p in f.parameters
+            {
+                if Planner.name_substitution_lookup(found, p.name) = null
+                    return false
+            }
+            true
+        }
+
+        ; type_hangs_on_parameter#: does `t` mention a type parameter that
+        ; nothing binds -- a template's own `T`, bare or inside `Rec[T]`?
+        function type_hangs_on_parameter(this: Planner, t: PlannedType) returns bool
+        {
+            if t.variable <> null
+                return true
+            if t.generics <> null
+            {
+                for g in (*t.generics)
+                {
+                    if this.type_hangs_on_parameter(g)
+                        return true
+                }
+                return false
+            }
+            if t.mangled_name.get_length() > 0
+                return false
+            Planner.is_generic_type_param_name(t.name) or this.is_concept_parameter_name(t.name)
+        }
+
+        ; own_type_bindings#: put the bindings of a generic routine, and those
+        ; of the generic record that declares it, in the place of what is in
+        ; force, which is handed back for restore_type_bindings#. In their
+        ; PLACE, not on top: the caller's `T` is another name than the
+        ; callee's, and the first entry of a name wins -- `allocate_slice[
+        ; Rec[T]]` in a generic body made a slice of the caller's `T`
+        ; (generic_foreign_binding.scaly).
+        procedure own_type_bindings(mutable this: Planner, bindings: Vector[KeyValuePair[String, PlannedType]], owner: ref[PlannedType]?) returns ref[Array[KeyValuePair[String, PlannedType]]]
+        {
+            let saved Array[KeyValuePair[String, PlannedType]]^this()
+            for b in type_substitutions
+                saved.add b
+            type_substitutions.length := 0
+            for b in bindings
+                this.define_type_substitution(b.key, b.value)
+            if owner <> null and owner.generics <> null
+            {
+                let given (*owner.generics)
+                let concept this.lookup_concept_any(owner.name)
+                if concept <> null
+                {
+                    var i: size_t 0
+                    while i < concept.parameters.length and i < given.length
+                    {
+                        this.define_type_substitution(concept.parameters[i].name, given[i])
+                        i := i + 1
+                    }
+                }
+            }
+            saved
+        }
+
+        procedure restore_type_bindings(mutable this: Planner, saved: ref[Array[KeyValuePair[String, PlannedType]]])
+        {
+            type_substitutions.length := 0
+            for b in saved
+                type_substitutions.add b
+        }
+
+        function concept_has_parameter(c: Concept, name: String) returns bool
+            Planner.declares_parameter(c.parameters, name)
+
+        function declares_parameter(list: Vector[GenericParameter], name: String) returns bool
+        {
+            for p in list
+            {
+                if p.name = name
+                    return true
+            }
+            false
+        }
+
+        ; binds_parameter_of#: is a parameter of the generic type `c` bound
+        ; already, where the planning stands, to something else than `args`
+        ; say? Not where an argument mentions a parameter's name itself, in a
+        ; template: bound to a type that holds it, a name has no end
+        ; (enter_concept_generic_scope#).
+        function binds_parameter_of(this: Planner, c: Concept, args: Vector[PlannedType]) returns bool
+        {
+            if type_substitutions.length = 0
+                return false
+            var other false
+            var i: size_t 0
+            while i < c.parameters.length and i < args.length
+            {
+                let bound this.lookup_type_substitution(c.parameters[i].name)
+                if bound <> null and Planner.types_equal((*bound), args[i]) = false
+                    other := true
+                for a in args
+                {
+                    if Planner.type_mentions_name(a, c.parameters[i].name)
+                        return false
+                }
+                i := i + 1
+            }
+            other
+        }
+
+        ; generic_instance_match#: the instance of the generic routine `f`
+        ; under `bindings`, planned if it is not under way, as what a call
+        ; resolves to. `owner` is the record, union or namespace that declares
+        ; `f` (null for a free function), `space` the namespace's definition.
+        ; Every resolution of a generic routine comes through here: a call
+        ; never names the template. Only its signature is made
+        ;  - where the instance is under way (a generic routine calling
+        ;    itself): the outer planning finishes it;
+        ;  - where a binding hangs on a type parameter: the call stands in a
+        ;    template, whose instances resolve it again;
+        ;  - where instances nest without an end (`f[T]` calling
+        ;    `f[Rec[T]]`), which is a diagnostic.
+        procedure generic_instance_match(
+            mutable this: Planner,
+            mutable f: Function,
+            owner: ref[PlannedType]?,
+            space: ref[Namespace]?,
+            bindings: Vector[KeyValuePair[String, PlannedType]]
+        ) returns ref[MethodMatch]?
+        {
+            var takes_this false
+            if f.input.length > 0 and f.input[0].name <> null and (*f.input[0].name) = "this"
+                takes_this := true
+            var hangs false
+            for b in bindings
+            {
+                if this.type_hangs_on_parameter(b.value)
+                    hangs := true
+            }
+            ; ... or its owner is a generic type's own template
+            if owner <> null
+            {
+                if this.type_hangs_on_parameter((*owner))
+                    hangs := true
+                let declared this.lookup_concept_any(owner.name)
+                if owner.generics = null and declared <> null and declared.parameters.length > 0
+                    hangs := true
+            }
+            let key this.generic_instance_key(f, bindings, owner)
             var under_way false
             for w in generic_work.keys
             {
                 if w = key
                     under_way := true
             }
-            var symbol String()
-            if under_way
-                symbol := this.generic_instance_symbol(f)
-            else
+            if hangs = false and under_way = false and generic_work.depth >= 100
             {
-                let inst this.instantiate_generic_function(f, bindings)
-                symbol := inst.mangled_name
+                if generic_work.too_deep = false
+                    this.add_diagnostic(f.span, String^this("the instances of '`f.name`' have no end: each asks for another with a larger type argument"))
+                generic_work.too_deep := true
+                hangs := true
             }
-            ; the instance's symbol carries its type arguments in its name
-            ; (plan_function#), the match's was made without them
-            MethodMatch^this(mm.method, String^this(symbol), mm.return_type, mm.parameter_types, mm.requires_page_param,
-                             mm.can_throw, mm.throws_type, mm.is_intrinsic, mm.takes_this, mm.persists_args, mm.return_class, mm.return_arg)
+            var params Array[PlannedType]()
+            if hangs or under_way
+            {
+                ; a type that hangs on a parameter is put in once, behind the
+                ; planning: bound while planning, `T` to `Rec[T]` has no end
+                let none Vector[KeyValuePair[String, PlannedType]]()
+                var planning bindings
+                if hangs
+                    planning := none
+                let saved this.own_type_bindings(planning, owner)
+                var returned: PlannedType Planner.make_void_type()
+                if f.returns_ <> null
+                    returned := this.plan_type((*f.returns_))
+                var thrown: ref[PlannedType]? null
+                if f.throws_ <> null
+                    thrown := &^this this.plan_type((*f.throws_))
+                for item in f.input
+                {
+                    if item.type <> null and (item.name = null or (*item.name) <> "this")
+                        params.add(this.plan_type((*item.type)))
+                }
+                let symbol this.generic_instance_symbol(f, owner)
+                this.restore_type_bindings(saved)
+                if hangs
+                {
+                    var by_name Vector[KeyValuePair[String, PlannedType]](bindings)
+                    returned := Planner.apply_name_substitution(returned, &by_name)
+                    var i: size_t 0
+                    while i < params.length
+                    {
+                        params.put(i, Planner.apply_name_substitution(params[i], &by_name))
+                        i := i + 1
+                    }
+                }
+                var held Vector[PlannedType](params)
+                let paged f.page_parameter <> null or Planner.function_needs_caller_page(this, f)
+                return MethodMatch^this(null, symbol, returned, &held, paged, f.throws_ <> null, thrown, false, takes_this, false, 0, 0)
+            }
+            let inst this.instantiate_generic_function(f, bindings, owner, space)
+            var inst_return: PlannedType Planner.make_void_type()
+            if inst.return_type <> null
+                inst_return := (*inst.return_type)
+            if inst.input <> null
+                for item in (*inst.input)
+                {
+                    if item.item_type <> null and (item.name = null or (*item.name) <> "this")
+                        params.add((*item.item_type))
+                }
+            var held Vector[PlannedType](params)
+            MethodMatch^this(null, inst.mangled_name, inst_return, &held, inst.page_parameter <> null, inst.can_throw, inst.throws_type, false, takes_this, false, 0, 0)
+        }
+
+        ; generic_member_match#: the call of a routine a record, a union or a
+        ; namespace declares, where one of `candidates` (the routines of the
+        ; name) that is generic is meant: with a written list, or because no
+        ; other of the name takes the arguments. Its type arguments are the
+        ; list's or are inferred, and the arguments are held against the
+        ; parameters under them. Null: no generic routine is meant.
+        procedure generic_member_match(
+            mutable this: Planner,
+            mutable candidates: Vector[Function],
+            owner: PlannedType,
+            space: ref[Namespace]?,
+            written: ref[Vector[PlannedType]]?,
+            arg_types: Vector[PlannedType],
+            arg_ops: Vector[PlannedOperand],
+            loc: Span
+        ) returns ref[MethodMatch]?
+        {
+            var any false
+            for c in candidates
+            {
+                if c.parameters.length > 0
+                    any := true
+            }
+            if any = false
+                return null
+            let none Vector[KeyValuePair[String, PlannedType]]()
+            let owned &^this owner
+            if written = null
+            {
+                let saved this.own_type_bindings(none, owned)
+                var plain false
+                for c in candidates
+                {
+                    var plain_f c
+                    if plain_f.parameters.length = 0 and this.method_params_match(plain_f, arg_types, false, true, arg_ops)
+                        plain := true
+                }
+                this.restore_type_bindings(saved)
+                if plain
+                    return null
+            }
+            var unsaid: ref[Function]? null
+            for c in candidates
+            {
+                var f c
+                var start: size_t 0
+                if f.input.length > 0 and f.input[0].name <> null and (*f.input[0].name) = "this"
+                    start := 1
+                if f.parameters.length = 0 or f.input.length - start <> arg_types.length
+                    continue
+                var bound Array[KeyValuePair[String, PlannedType]]()
+                if written <> null
+                {
+                    let list (*written)
+                    if list.length <> f.parameters.length
+                        continue
+                    var i: size_t 0
+                    while i < list.length
+                    {
+                        bound.add(KeyValuePair[String, PlannedType](f.parameters[i].name, list[i]))
+                        i := i + 1
+                    }
+                }
+                else
+                {
+                    var declared Array[PlannedType]()
+                    let saved this.own_type_bindings(none, owned)
+                    var i: size_t start
+                    while i < f.input.length
+                    {
+                        if f.input[i].type <> null
+                            declared.add(this.plan_type((*f.input[i].type)))
+                        i := i + 1
+                    }
+                    this.restore_type_bindings(saved)
+                    let found this.infer_type_arguments(Vector[PlannedType](declared), arg_types, f.parameters)
+                    for p in f.parameters
+                    {
+                        let hit Planner.name_substitution_lookup(found, p.name)
+                        if hit <> null
+                            bound.add(KeyValuePair[String, PlannedType](p.name, (*hit)))
+                    }
+                    if bound.length <> f.parameters.length
+                    {
+                        unsaid := &^this f
+                        continue
+                    }
+                }
+                let bindings Vector[KeyValuePair[String, PlannedType]](bound)
+                let made this.generic_instance_match(f, owned, space, bindings)
+                let saved this.own_type_bindings(bindings, owned)
+                this.report_arg_types_from(f, owner.name, f.name, arg_types, arg_ops, loc, start)
+                this.restore_type_bindings(saved)
+                return made
+            }
+            if unsaid <> null
+            {
+                let f (*unsaid)
+                this.add_diagnostic(loc, String^this("the arguments of '`owner.name`.`f.name`' do not say its type arguments: declared `Planner.signature_text(f)`"))
+                return this.generic_instance_match(f, owned, space, none)
+            }
+            null
+        }
+
+        ; the type arguments written behind a routine's name, `N.g[int](3)`
+        function written_type_arguments(head: PlannedOperand) returns ref[Vector[PlannedType]]?
+        {
+            choose head.expr
+                when t: PlannedType
+                    return t.generics
+                else
+                    return null
+            null
+        }
+
+        ; generic_static_match#: generic_member_match# for a member of `c`
+        ; named without a value, `Type.member(...)`: a record's or a union's
+        ; static, a namespace's function
+        procedure generic_static_match(
+            mutable this: Planner,
+            c: Concept,
+            owner_symbol: String,
+            name: String,
+            written: ref[Vector[PlannedType]]?,
+            arg_types: Vector[PlannedType],
+            arg_ops: Vector[PlannedOperand],
+            loc: Span
+        ) returns ref[MethodMatch]?
+        {
+            ; a static of a generic record is called on an instance of it
+            ; (generic_static_hop#), and that is a method lookup
+            if c.parameters.length > 0
+                return null
+            var space: ref[Namespace]? null
+            var members Vector[Member]()
+            choose c.definition
+                when st: Structure
+                    members := st.members
+                when un: Union
+                    members := un.members
+                when ns: Namespace
+                {
+                    members := ns.members
+                    space := &^this ns
+                }
+                else
+                    0
+            var candidates Array[Function]()
+            for m in members
+                choose m
+                    when f: Function
+                    {
+                        if f.name = name and Planner.function_is_static(f)
+                            candidates.add f
+                    }
+                    else
+                        0
+            let owner PlannedType(loc, c.name, owner_symbol, null, Lifetime.Unspecified(Unspecified()), null, "", null)
+            this.generic_member_match(Vector[Function](candidates), owner, space, written, arg_types, arg_ops, loc)
         }
 
         ; The symbol of a generic free function's instance under the type
         ; substitutions in force, made as plan_function# makes it: its own type
         ; arguments appended to its name, its parameters planned, the caller
         ; page where it takes one.
-        procedure generic_instance_symbol(mutable this: Planner, mutable f: Function) returns String
+        procedure generic_instance_symbol(mutable this: Planner, mutable f: Function, owner: ref[PlannedType]?) returns String
         {
             var nb StringBuilder()
             nb.append f.name
@@ -10580,7 +10982,7 @@ define Planner
                 has_page := true
             if Planner.function_needs_caller_page(this, f)
                 has_page := true
-            let symbol Planner.mangle_function_in(mname, &input_holder, null, has_page, Planner.package_tag(this.function_package(f)))
+            let symbol Planner.mangle_function_in(mname, &input_holder, owner, has_page, Planner.package_tag(this.function_package(f)))
             String^this(symbol)
         }
 
@@ -10593,19 +10995,12 @@ define Planner
         procedure instantiate_generic_function(
             mutable this: Planner,
             mutable f: Function,
-            args: Vector[KeyValuePair[String, PlannedType]]
+            args: Vector[KeyValuePair[String, PlannedType]],
+            owner: ref[PlannedType]?,
+            space: ref[Namespace]?
         ) returns PlannedFunction
         {
-            let saved_len type_substitutions.length
-
-            var i: size_t 0
-            while i < args.length
-            {
-                let kv_ptr args.get i
-                if kv_ptr <> null
-                    this.define_type_substitution(kv_ptr.key, kv_ptr.value)
-                i := i + 1
-            }
+            let saved this.own_type_bindings(args, owner)
 
             ; The body is planned outside the module walk that maintains
             ; `file`, so a diagnostic raised in it named the CALLER's file at
@@ -10615,14 +11010,72 @@ define Planner
             let ffile this.function_origin_file(f)
             if ffile.get_length() > 0
                 this.file := String^this(ffile)
+            else if owner <> null
+            {
+                ; a record's method is in no registry of functions
+                let ofile this.concept_origin_file(owner.name)
+                if ofile <> null and ofile.get_length() > 0
+                    this.file := String^this((*ofile))
+            }
+            ; ... and outside what the call site is in the middle of: its
+            ; locals, `this` among them, its record, a lookup directed to
+            ; another package. A member's body stands in its owner
+            let saved_iso scope_isolation_base
+            scope_isolation_base := scope_bindings.length
+            let saved_struct this.current_structure_name
+            let saved_ns this.current_namespace
+            let saved_ns_name this.current_namespace_name
+            let saved_body_ns this.body_ns_path
+            let saved_planning_ns this.planning_ns_path
+            let saved_package lookup_package
+            let saved_directed lookup_directed
+            let saved_access value_access
+            let saved_qualified qualified_lookup
+            lookup_package := String^this("")
+            lookup_directed := false
+            value_access := false
+            qualified_lookup := false
+            if owner <> null
+            {
+                let owner_name &^this String(owner.name)
+                let path Planner.ns_path_in(owner.mangled_name)
+                if space <> null
+                {
+                    current_namespace := space
+                    current_namespace_name := owner_name
+                    planning_ns_path := this.extend_ns_path(path, owner.name)
+                    body_ns_path := String^this(planning_ns_path)
+                    current_structure_name := null
+                }
+                else
+                {
+                    current_structure_name := owner_name
+                    planning_ns_path := String^this(path)
+                }
+            }
+            ; an instance is a routine of its own, also where a template asks
+            ; for it: what it calls is planned, not left to an instance
+            let saved_template this.planning_template
+            this.planning_template := false
             generic_work.depth := generic_work.depth + 1
-            let key this.generic_instance_key(f, args)
+            let key this.generic_instance_key(f, args, owner)
             generic_work.keys.add(key)
-            let result this.plan_function(f, null)
+            let result this.plan_function(f, owner)
+            this.planning_template := saved_template
             generic_work.keys.length := generic_work.keys.length - 1
             generic_work.depth := generic_work.depth - 1
+            lookup_package := saved_package
+            lookup_directed := saved_directed
+            value_access := saved_access
+            qualified_lookup := saved_qualified
+            current_structure_name := saved_struct
+            current_namespace := saved_ns
+            current_namespace_name := saved_ns_name
+            body_ns_path := saved_body_ns
+            planning_ns_path := saved_planning_ns
+            scope_isolation_base := saved_iso
             this.file := saved_ffile
-            type_substitutions.length := saved_len
+            this.restore_type_bindings(saved)
             result
         }
 
@@ -10711,6 +11164,12 @@ define Planner
                 ; instantiation (s188 hook) receives args built on a
                 ; transient rp; the substituted property types would dangle
                 ; (read as garbage in emit's String hash).
+                ; A binding in force for a parameter of the same name is
+                ; another routine's or type's, and the first entry of a name
+                ; wins: it steps aside while this type is planned.
+                var displaced: ref[Array[KeyValuePair[String, PlannedType]]]? null
+                if this.binds_parameter_of(c, args)
+                    displaced := this.own_type_bindings(Vector[KeyValuePair[String, PlannedType]](), null)
                 var i: size_t 0
                 while i < c.parameters.length
                 {
@@ -10741,6 +11200,13 @@ define Planner
                     }
                     i := i + 1
                 }
+
+                if displaced <> null
+                    for b in (*displaced)
+                    {
+                        if Planner.concept_has_parameter(c, b.key) = false
+                            type_substitutions.add b
+                    }
 
                 ; Plan the underlying definition so the cache records
                 ; the instantiated struct/union. The returned planned
@@ -10821,7 +11287,10 @@ define Planner
                 this.file := saved_ifile
 
                 ; Pop substitutions back to what the caller had.
-                type_substitutions.length := saved_subst_len
+                if displaced <> null
+                    this.restore_type_bindings(displaced as ref[Array[KeyValuePair[String, PlannedType]]])
+                else
+                    type_substitutions.length := saved_subst_len
 
                 ; Pop instantiating-marker. Length-based pop matches the
                 ; type_substitutions discipline above; the add() above
@@ -12084,6 +12553,9 @@ define Planner
             if smc_ref = null
                 return null
             let smc (*smc_ref)
+            let generic this.generic_static_match(smc, this.ns_type_symbol(struct_name, struct_name), fn_name, null, arg_types, arg_ops, loc)
+            if generic <> null
+                return generic
             var static_fn: ref[Function]? null
             ; Same gate as the qualified static path: the fallback below takes
             ; the first same-named static when no arity matches, which is how a
@@ -12321,38 +12793,7 @@ define Planner
                 return null
             var bindings Vector[KeyValuePair[String, PlannedType]](bind_arr)
 
-            let inst this.instantiate_generic_function(f, bindings)
-            var inst_return: PlannedType Planner.make_void_type()
-            if inst.return_type <> null
-                inst_return := (*inst.return_type)
-
-            var ptypes_arr Array[PlannedType]()
-            var pi: size_t 0
-            while pi < arg_types.length
-            {
-                let ap arg_types.get pi
-                if ap <> null
-                    ptypes_arr.add (*ap)
-                pi := pi + 1
-            }
-            var ptypes_vec Vector[PlannedType](ptypes_arr)
-
-            var takes_this: bool false
-            if param_start > 0
-                takes_this := true
-            MethodMatch^this(
-                null,
-                inst.mangled_name,
-                inst_return,
-                &ptypes_vec,
-                inst.page_parameter <> null,
-                inst.can_throw,
-                inst.throws_type,
-                false,
-                takes_this,
-                false,
-                0, 0
-            )
+            this.generic_instance_match(f, null, null, bindings)
         }
 
         procedure resolve_function_call(
@@ -12457,11 +12898,29 @@ define Planner
                     if this.candidate_matches(f, arg_types, true)
                     {
                         let m this.check_function_match(f, arg_types, true, false, arg_ops)
-                        return this.ensure_generic_instance(f, m)
+                        ; a generic one whose type parameter no argument
+                        ; names is matched by its TEMPLATE here: `width[T](n:
+                        ; int)` called `width(4)` read T as a pointer's size
+                        if f.parameters.length = 0 or this.type_parameters_bound(f)
+                            return this.ensure_generic_instance(f, m)
                     }
                 }
                 i := i + 1
             }
+
+            ; The passes that convert an argument are for routines whose
+            ; parameter types stand as written: a generic one takes its types
+            ; from the arguments (Pass 3), not from a type parameter of the
+            ; same name the CALLER has.
+            var plain candidates
+            var plain_arr Array[Function]()
+            for c in candidates
+            {
+                if c.parameters.length = 0
+                    plain_arr.add c
+            }
+            if plain_arr.length < candidates.length
+                plain := Vector[Function](plain_arr)
 
             ; Pass 1.5: a String argument prefers a pointer[i8] overload (its
             ; pre-feature representation) over a pointer[const_char] one. Keeps
@@ -12471,9 +12930,9 @@ define Planner
             ; phantom `_Z5printP10const_char`. A real String-parameter overload
             ; already won in Pass 1, so this never displaces e.g. append(String).
             var i15: size_t 0
-            while i15 < candidates.length
+            while i15 < plain.length
             {
-                let f_ptr candidates.get i15
+                let f_ptr plain.get i15
                 if f_ptr <> null
                 {
                     let f (*f_ptr)
@@ -12487,18 +12946,18 @@ define Planner
             ; WITHOUT narrowing -- widening_method_candidate#'s rule, same
             ; signedness first. `g(n.pos)` with an i32 picked `g(c: char)` over
             ; `g(x: int)` because it was declared first (2026-09-17).
-            let widen_same this.widening_method_candidate(candidates, arg_types, true)
+            let widen_same this.widening_method_candidate(plain, arg_types, true)
             if widen_same <> null
                 return this.check_function_match((*widen_same), arg_types, false, false, arg_ops)
-            let widen_any this.widening_method_candidate(candidates, arg_types, false)
+            let widen_any this.widening_method_candidate(plain, arg_types, false)
             if widen_any <> null
                 return this.check_function_match((*widen_any), arg_types, false, false, arg_ops)
 
             ; Pass 2: compatible matches (types_compatible, allows widening).
             var k: size_t 0
-            while k < candidates.length
+            while k < plain.length
             {
-                let f_ptr candidates.get k
+                let f_ptr plain.get k
                 if f_ptr <> null
                 {
                     let f (*f_ptr)
@@ -12521,9 +12980,9 @@ define Planner
             {
                 this.char_fold_single := single = 0
                 var cf: size_t 0
-                while cf < candidates.length
+                while cf < plain.length
                 {
-                    let f_ptr candidates.get cf
+                    let f_ptr plain.get cf
                     if f_ptr <> null
                     {
                         let f (*f_ptr)
@@ -12572,6 +13031,9 @@ define Planner
                         let expected_arity f.input.length - param_start2
                         if expected_arity = arg_types.length
                         {
+                            ; planned as declared: under the bindings in
+                            ; force a caller's `T` would stand for this one
+                            let in_force this.own_type_bindings(Vector[KeyValuePair[String, PlannedType]](), null)
                             var param_types_arr Array[PlannedType]()
                             var pi: size_t param_start2
                             while pi < f.input.length
@@ -12587,34 +13049,15 @@ define Planner
                                 }
                                 pi := pi + 1
                             }
+                            this.restore_type_bindings(in_force)
                             var param_types_vec Vector[PlannedType](param_types_arr)
 
                             let bindings this.infer_type_arguments(
-                                param_types_vec, arg_types
+                                param_types_vec, arg_types, f.parameters
                             )
-                            if bindings.length >= f.parameters.length
+                            if Planner.parameters_named_in(f, bindings)
                             {
-                                let inst this.instantiate_generic_function(f, bindings)
-                                var inst_return: PlannedType Planner.make_void_type()
-                                if inst.return_type <> null
-                                    inst_return := (*inst.return_type)
-
-                                var gm_takes_this: bool false
-                                if param_start2 > 0
-                                    gm_takes_this := true
-                                return MethodMatch^this(
-                                    null,
-                                    inst.mangled_name,
-                                    inst_return,
-                                    &param_types_vec,
-                                    inst.page_parameter <> null,
-                                    inst.can_throw,
-                                    inst.throws_type,
-                                    false,
-                                    gm_takes_this,
-                                    false,
-                                    0, 0
-                                )
+                                return this.generic_instance_match(f, null, null, bindings)
                             }
                         }
                     }
@@ -17757,6 +18200,15 @@ define Planner
                     ; diamond) perturbed the pool's liveness and aliased
                     ; match_ref onto a recycled slot (two_vec), losing
                     ; the value before the final mangled-name read.
+                    var generic_ns: ref[Concept]? this.resolved_ns_concept(prefix)
+                    if generic_ns = null
+                        generic_ns := this.lookup_namespace_concept(prefix)
+                    if generic_ns <> null
+                    {
+                        let generic this.generic_static_match((*generic_ns), this.ns_type_symbol(prefix, prefix), String^this(suffix), Planner.written_type_arguments(result), arg_types, arg_ops, result.loc)
+                        if generic <> null
+                            return NamespaceArm(generic, "", false, false, false, return_type, false)
+                    }
                     match_ref := this.resolve_dotted_call(prefix, suffix, arg_types, arg_ops)
 
                     if match_ref <> null
@@ -18262,6 +18714,9 @@ define Planner
             if smc_ref <> null
             {
                 let smc (*smc_ref)
+                let generic this.generic_static_match(smc, this.ns_type_symbol(prefix, sconcept), suffix, Planner.written_type_arguments(result), arg_types, arg_ops, result.loc)
+                if generic <> null
+                    return generic
                 var static_fn: ref[Function]? null
                 ; Arity gate for the QUALIFIED STATIC path. Selection
                 ; below takes the FIRST same-named this-less member and
@@ -19965,9 +20420,10 @@ define Planner
                 ; PlannedType.name is already a joined string (unlike
                 ; Model.Type.name's Vector[String]) — no join needed.
                 let lop_name mop_recv.result_type.name
+                let lop_unbound Planner.is_type_parameter(mop_recv.result_type)
                 if Planner.is_primitive_type_name(lop_name) = false
                 {
-                    if Planner.is_generic_type_param_name(lop_name) = false
+                    if lop_unbound = false
                     {
                         ; Non-receiver args for overload resolution: the
                         ; single rhs (the receiver is `this`).
@@ -20059,7 +20515,7 @@ define Planner
                     var eq_gate_ok: bool true
                     if Planner.is_primitive_type_name(eq_gate_ty.name)
                         eq_gate_ok := false
-                    if Planner.is_generic_type_param_name(eq_gate_ty.name)
+                    if Planner.is_type_parameter(eq_gate_ty)
                         eq_gate_ok := false
                     if eq_gate_ok
                     {
@@ -20740,7 +21196,7 @@ define Planner
                             var param_types_vec Vector[PlannedType](param_types_arr)
 
                             let bindings this.infer_type_arguments(
-                                param_types_vec, arg_types
+                                param_types_vec, arg_types, o.parameters
                             )
                             if bindings.length >= o.parameters.length
                             {
@@ -21280,7 +21736,7 @@ define Planner
             ; a generic body planned as its template (`Remote[T].receive`)
             ; has no message type yet: each instantiation checks its own
             var seen Array[String]()
-            let unbound this.planning_template or Planner.is_generic_type_param_name(pointee.name) or this.is_concept_parameter_name(pointee.name)
+            let unbound this.planning_template or Planner.is_type_parameter(pointee) or this.is_concept_parameter_name(pointee.name)
             if unbound = false
                 this.check_message_type(pointee, loc, seen)
 
@@ -21509,6 +21965,9 @@ define Planner
             let candidates this.lookup_methods(lookup_st.name, method_name)
             if candidates.length = 0
                 return null
+            let generic this.generic_member_match(candidates, lookup_st, null, null, arg_types, arg_ops, struct_type.loc)
+            if generic <> null
+                return generic
 
             ; s163: arg-type-aware overload selection. When a struct has
             ; several same-named methods (e.g. String.equals(String) /
@@ -24190,7 +24649,49 @@ define Planner
                 return ""
             if this.is_concept_parameter_name(tname)
                 return ""
+            ; a parameter of the generic routine being planned, bound there
+            if this.lookup_type_substitution(tname) <> null
+                return ""
             tname
+        }
+
+        ; names_a_page#: is a value of this type the PAGE a `^name` needs, one
+        ; reference to a Page in any of its spellings? The Emitter hands what
+        ; the name holds to Page.allocate as it is, so a container, a record or
+        ; a number in its place is written as if it were a page header.
+        function names_a_page(this: Planner, t: PlannedType) returns bool
+        {
+            var held: PlannedType t
+            if Planner.planned_type_is_npo_ref(t)
+            {
+                let gens (*t.generics)
+                held := gens[0]
+            }
+            var pointee: PlannedType held
+            if Planner.type_strip_one_reference(held, &pointee)
+                return Planner.name_tails_equal(pointee.name, String("Page"))
+            ; a template's own type says nothing until it is bound
+            this.planning_template and (held.name = "void" or Planner.is_generic_type_param_name(held.name) or this.is_concept_parameter_name(held.name))
+        }
+
+        ; report_name_is_no_page#: `Pair^a(1, 2)` with an Array `a`. The name
+        ; is in scope, and until this check nothing more was asked: the
+        ; construction allocated from the bytes of the variable. The page a
+        ; container lives on is not taken by itself -- a record of plain
+        ; values has none, and an address inside an oversized block answers a
+        ; page that serves nothing -- so the program names the page.
+        ; Gates xfail_page_name_container, xfail_page_name_field, page_name_ok.
+        procedure report_name_is_no_page(mutable this: Planner, page_name: String, t: PlannedType, loc: Span)
+        {
+            let tname Planner.get_readable_name(t)
+            var sb StringBuilder()
+            sb.append "not a page: "
+            sb.append page_name
+            sb.append " is "
+            sb.append tname
+            sb.append " -- a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page"
+            let pmsg sb.to_string()
+            this.add_diagnostic(loc, String^this(pmsg))
         }
 
         ; report_unknown_page_name#: a `^name` page sigil must NAME something.
@@ -24232,11 +24733,18 @@ define Planner
                 return
             if page_name = "this"
                 return
+            ; a name in scope comes before the caller-page slot of that name,
+            ; as it does for the Emitter
+            let named this.lookup_local_binding(page_name)
+            if named <> null
+            {
+                if this.names_a_page(named.binding_type) = false
+                    this.report_name_is_no_page(page_name, named.binding_type, page_span)
+                return
+            }
             if page_name = "rp"
                 return
             if page_name = "_rp"
-                return
-            if this.lookup_local_binding(page_name) <> null
                 return
             ; The receiver's binding is the WRAPPED form -- `this: Parser`
             ; plans as pointer[Parser] (Planner.is_this_wrapper_name), and the
@@ -24279,8 +24787,20 @@ define Planner
                         }
                     }
                 }
-                if this.get_property_index(rcv.name, page_name) >= 0
+                let field this.lookup_property(rcv.name, page_name)
+                if field <> null
+                {
+                    if field.type <> null
+                    {
+                        var written: Type (*field.type)
+                        if this.has_type_aliases and this.model_type_has_alias(written, 0)
+                            written := this.resolve_model_type_aliases(written, 0)
+                        let field_type Planner.resolve_type_base(written)
+                        if this.names_a_page(field_type) = false
+                            this.report_name_is_no_page(page_name, field_type, page_span)
+                    }
                     return
+                }
             }
             var sb StringBuilder()
             sb.append "unknown page name: "
@@ -24289,7 +24809,7 @@ define Planner
             ; string interpolation. Writing this as the receiver name in ticks
             ; cost one bootstrap: it interpolated the Planner and the arg-type
             ; gate reported "argument 1 is pointer[Planner], expected char".
-            sb.append " -- a page sigil names a pointer[Page] in scope, the "
+            sb.append " -- a page sigil names a ref[Page] or pointer[Page] in scope, the "
             sb.append "receiver, or a page-typed property of the receiver"
             let pmsg sb.to_string()
             this.add_diagnostic(page_span, String^this(pmsg))
@@ -28370,6 +28890,42 @@ define Planner
             this.add_diagnostic(bind.loc, String^this(umsg))
         }
 
+        ; promote_caught_call#: a throwing call whose error leaves this
+        ; routine again -- an arm throws it on, or returns something of it --
+        ; is handed the caller's page: the error lies where the callee built
+        ; it, and on this frame's page it would go back with the frame.
+        ; Null where there is no such page or nothing the error could hold.
+        procedure promote_caught_call(mutable this: Planner, op: PlannedOperand) returns ref[PlannedOperand]?
+        {
+            if this.lookup_local_binding("_rp") = null
+                return null
+            choose op.expr
+                when c: PlannedCall
+                {
+                    if c.can_throw = false or c.requires_page_param = false or c.throws_type = null
+                        return null
+                    if this.value_is_plain((*c.throws_type))
+                        return null
+                    choose c.life
+                        when r: Reference
+                            return null
+                        when cl: Call
+                            return null
+                        else
+                            0
+                    let life Lifetime.Call(scalyc.compiler.Model.Call(op.loc))
+                    let nc PlannedCall(
+                        c.loc, c.name, c.mangled_name, c.is_intrinsic, c.is_operator,
+                        c.can_throw, c.requires_page_param, c.args,
+                        c.result_type, life, c.throws_type, c.is_indirect
+                    )
+                    return PlannedOperand^this(op.loc, PlannedExpression.Call nc, op.member_access, op.result_type)
+                }
+                else
+                    return null
+            null
+        }
+
         ; plan_try: try { binding } catch WhenPatterns else alt.
         procedure plan_try(mutable this: Planner, mutable t: Try) returns PlannedTry
         {
@@ -28379,7 +28935,18 @@ define Planner
             ; scope. So plan the binding in the current scope — do NOT push
             ; a scope around it. plan_when# scopes each catch arm; the else
             ; arm gets its own scope below.
-            let planned_bind this.plan_binding(t.binding)
+            var planned_bind this.plan_binding(t.binding)
+            if planned_bind.operation <> null and planned_bind.operation.length > 0 and Planner.whens_throw(t.catches, t.alternative, false)
+            {
+                let bops (*planned_bind.operation)
+                let caught this.promote_caught_call(bops[bops.length - 1])
+                if caught <> null
+                {
+                    var nops Vector[PlannedOperand]#(bops)
+                    nops.put(bops.length - 1, (*caught))
+                    planned_bind.operation := &nops
+                }
+            }
 
             ; Detect a throwing-call condition. A throws function returns the
             ; Result wrapper { i8 status, [N x i8] data }; on error the data
@@ -28897,6 +29464,12 @@ define Planner
                 let ae_promoted this.restamp_operand_life(collapsed_cond, ae_life)
                 if ae_promoted <> null
                     collapsed_cond := (*ae_promoted)
+            }
+            if Planner.whens_throw(c.cases, c.alternative, false)
+            {
+                let caught this.promote_caught_call(collapsed_cond)
+                if caught <> null
+                    collapsed_cond := (*caught)
             }
             ; s173: peel ref[T]/pointer[T] off the condition type so
             ; plan_when# can resolve the union's variants. A for-in loop
@@ -30966,6 +31539,8 @@ define Planner
         ; method), 8 a sibling of the enclosing structure (`bit(...)` in a
         ; static) -- operation_sibling# --, 9 a qualified static
         ; (`Page.get(x)`, call_arm_static#).
+        ; (`N.g[int]`, a member with its type arguments written, is a type by
+        ; its shape alone: it is the member where the qualifier declares one.)
         procedure operation_name(mutable this: Planner, op: PlannedOperand) returns size_t
         {
             if op.member_access <> null
@@ -30982,7 +31557,12 @@ define Planner
                 when ty: PlannedType
                 {
                     if ty.generics <> null
+                    {
+                        let at ty.name.last_index_of(46)
+                        if at > 0 and this.concept_has_static(ty.name.substring(0, at as size_t), ty.name.substring((at as size_t) + 1, ty.name.get_length() - (at as size_t) - 1))
+                            return 9
                         return 4
+                    }
                     if this.lookup_local_binding(ty.name) <> null
                         return 2
                     if this.is_function(ty.name)
@@ -31696,12 +32276,12 @@ define Planner
                     ; `ElementType^host(...)`)
                     if (c.name = "=" or c.name = "<>") and (Planner.type_is_reference_shaped(left) or Planner.type_is_reference_shaped(right))
                         return
-                    if this.is_structure_name(left.name)
+                    if Planner.is_type_parameter(left) = false and this.is_structure_name(left.name)
                     {
                         this.add_diagnostic(c.loc, String^this("`left.name` declares no operator '`c.name`'"))
                         return
                     }
-                    if this.is_structure_name(right.name)
+                    if Planner.is_type_parameter(right) = false and this.is_structure_name(right.name)
                         this.add_diagnostic(c.loc, String^this("no operator '`c.name`' takes `left.name` and `right.name`: `right.name` declares none"))
                 }
                 else
@@ -38041,7 +38621,7 @@ define Planner
             ; this the stdlib does not build (HashMap, HashSet, HashMapBuilder,
             ; HashSetBuilder, 22 diagnostics). Same question and the same helper
             ; the rest of the compiler asks -- a single uppercase letter.
-            if Planner.is_generic_type_param_name(rumc_last.parent_type.name)
+            if Planner.is_type_parameter(rumc_last.parent_type)
                 return
             ; A fresh type VARIABLE is the constraint solver's placeholder, not a
             ; type that could carry members.
@@ -39152,8 +39732,15 @@ define Planner
         ; `&<^rp-local>` (the slot is frame but the value is Caller) is NOT
         ; flagged — binding_is_frame_local's {Unspecified,Local} gate excludes
         ; Reference life; deferred to a later soundness step.
+        ;   (4) `&n`, `&5`, `&(n + 1)` -- a NUMBER that has no place: the
+        ;                              address is that of a copy in this
+        ;                              frame, a parameter's too (a record
+        ;                              parameter is the caller's memory, a
+        ;                              number is not).
         function operand_addr_is_frame_local(this: Planner, op: PlannedOperand) returns bool
         {
+            if Planner.number_without_place(op)
+                return true
             var result false
             choose op.expr
                 when v: Variable
@@ -39441,7 +40028,7 @@ define Planner
             let n inner_ptr.name
             if n = "pointer" or n = "ref" or Planner.is_value_scalar_name(n) or Planner.is_simd_type_name(n)
                 return null
-            if Planner.is_primitive_type_name(n) or Planner.is_generic_type_param_name(n)
+            if Planner.is_primitive_type_name(n) or Planner.is_type_parameter((*inner_ptr))
                 return null
             inner_ptr
         }
@@ -39456,7 +40043,7 @@ define Planner
             let n operand.name
             if n = "pointer" or n = "ref" or Planner.is_value_scalar_name(n) or Planner.is_simd_type_name(n)
                 return false
-            if Planner.is_primitive_type_name(n) or Planner.is_generic_type_param_name(n)
+            if Planner.is_primitive_type_name(n) or Planner.is_type_parameter(operand)
                 return false
             true
         }
@@ -52367,6 +52954,10 @@ define Planner
                             c_local := true
                         when u: Unspecified
                             c_local := true
+                        ; `T!(...)`: thrown, so it goes where a thrown
+                        ; value goes -- the caller's page
+                        when th: Thrown
+                            c_local := true
                         else
                             0
                     if c_local = false
@@ -52393,6 +52984,8 @@ define Planner
                         when l: Local
                             t_local := true
                         when u: Unspecified
+                            t_local := true
+                        when th: Thrown
                             t_local := true
                         else
                             0
@@ -52646,6 +53239,11 @@ define Planner
                                 out_life := new_life
                                 changed := true
                             }
+                            when th: Thrown
+                            {
+                                out_life := new_life
+                                changed := true
+                            }
                             else
                                 0
                     if changed = false
@@ -52678,6 +53276,15 @@ define Planner
                     let stays_local this.residency_stays_local(t.tuple_type, new_life)
                     choose t.life
                         when l: Local
+                        {
+                            if stays_local = false
+                            {
+                                out_life := new_life
+                                out_region := true
+                                changed := true
+                            }
+                        }
+                        when th: Thrown
                         {
                             if stays_local = false
                             {
@@ -56862,6 +57469,9 @@ define Planner
                 }
                 when a: Action
                     this.collect_returns_action(a)
+                ; a thrown value leaves the frame as a returned one does
+                when th: Throw
+                    this.collect_flow_locals(th.result)
                 when br: Break
                     ; A `break v` inside a repeat whose value escapes carries v
                     ; out of the frame exactly like a return — seed the name-graph
@@ -65302,6 +65912,36 @@ define Planner
         false
     }
 
+    ; number_without_place#: a number, bool or char that lies nowhere in
+    ; memory: bound with `let`, a parameter, a constant, the result of a
+    ; call, an operation or a cast. `&` in front of it answers a COPY
+    ; (Emitter.emit_intrinsic_unary_op#), good for reading. A `var`, a
+    ; global that changes, a field and what a reference leads
+    ; to have a place.
+    function number_without_place(op: PlannedOperand) returns bool
+    {
+        if op.member_access <> null and op.member_access.length > 0
+            return false
+        ; a reference or a pointer is its own answer (address_of_is_identity#)
+        if op.result_type.name = "ref" or op.result_type.name = "pointer"
+            return false
+        if Planner.is_primitive_type_name(op.result_type.name) = false
+            return false
+        choose op.expr
+            when v: Variable
+                return v.is_mutable = false
+            when c: Call
+                return c.is_intrinsic = false or c.name <> "*"
+            when k: Constant
+                return true
+            when t: Tuple
+                return true
+            when a: As
+                return true
+            else
+                return false
+    }
+
     ; is_primitive_type_name: matches the set the C++ Planner treats as not
     ; requiring an implicit return-page parameter. Used both for layout
     ; decisions and for the needs_implicit_return_page check.
@@ -68064,6 +68704,14 @@ define Planner
         false
     }
 
+    ; is_type_parameter#: does `t` name a type parameter that nothing binds?
+    ; A name of one capital letter alone does not say it: `define P(...)` is a
+    ; record, and its type carries the symbol a parameter never has. Asked of
+    ; the name, a construction of `P` was not counted, its operators were not
+    ; found and its closures were not made (one_letter_type.scaly).
+    function is_type_parameter(t: PlannedType) returns bool
+        t.mangled_name.get_length() = 0 and (Planner.is_generic_type_param_name(t.name) or (t.variable <> null and t.name.get_length() > 1))
+
     ; is_generic_type_param_name: single ASCII uppercase letter — how the
     ; grammar encodes a type parameter like `T`, `K`, `V`. Such names
     ; don't get an implicit return page because the instantiator picks
@@ -68114,7 +68762,7 @@ define Planner
 
     function type_mentions_generic_param(t: PlannedType) returns bool
     {
-        if Planner.is_generic_type_param_name(t.name)
+        if Planner.is_type_parameter(t)
             return true
         if t.generics <> null
         {
@@ -69653,6 +70301,171 @@ define Planner
                 0
         false
     }
+    ; ---- what a body throws ---------------------------------------------------
+    ; A thrown error leaves the routine by value like a returned one, and what
+    ; it holds must not stay on the frame. `built_only`: a throw whose value
+    ; may carry something built (R9) -- not a bare variant (`throw E.Empty`) and
+    ; not one of literals; else every way an error leaves an arm: a throw of
+    ; any kind (one without a value passes the caught error on) or a return.
+    function ops_throw(ops: Vector[Operand], built_only: bool) returns bool
+    {
+        var i: size_t 0
+        while i < ops.length
+        {
+            if Planner.operand_throws(ops[i], built_only)
+                return true
+            i := i + 1
+        }
+        false
+    }
+    function action_throws(a: Action, built_only: bool) returns bool
+        Planner.ops_throw(a.source, built_only) or Planner.ops_throw(a.target, built_only)
+    function statement_throws(s: Statement, built_only: bool) returns bool
+    {
+        choose s
+            when a: Action
+                return Planner.action_throws(a, built_only)
+            when bd: Binding
+                return Planner.ops_throw(bd.operation, built_only)
+            when r: Return
+                return built_only = false or Planner.ops_throw(r.result, built_only)
+            when th: Throw
+                return built_only = false or Planner.thrown_carries_built(th.result)
+            when br: Break
+                return Planner.ops_throw(br.result, built_only)
+            else
+                0
+        false
+    }
+    function whens_throw(cases: Vector[When], alternative: ref[Statement]?, built_only: bool) returns bool
+    {
+        var i: size_t 0
+        while i < cases.length
+        {
+            let w cases[i]
+            if Planner.statement_throws(w.consequent, built_only)
+                return true
+            i := i + 1
+        }
+        alternative <> null and Planner.statement_throws((*alternative), built_only)
+    }
+    function operand_throws(op: Operand, built_only: bool) returns bool
+    {
+        choose op.expression
+            when tup: Tuple
+            {
+                var i: size_t 0
+                while i < tup.components.length
+                {
+                    if Planner.ops_throw(tup.components[i].value, built_only)
+                        return true
+                    i := i + 1
+                }
+            }
+            when b: Block
+            {
+                var i: size_t 0
+                while i < b.statements.length
+                {
+                    if Planner.statement_throws(b.statements[i], built_only)
+                        return true
+                    i := i + 1
+                }
+            }
+            when iff: scalyc.compiler.Model.If
+            {
+                if Planner.ops_throw(iff.condition, built_only) or Planner.statement_throws(iff.consequent, built_only)
+                    return true
+                return iff.alternative <> null and Planner.statement_throws((*iff.alternative), built_only)
+            }
+            when ch: Choose
+                return Planner.ops_throw(ch.condition, built_only) or Planner.whens_throw(ch.cases, ch.alternative, built_only)
+            when m: Match
+            {
+                if Planner.ops_throw(m.condition, built_only)
+                    return true
+                var i: size_t 0
+                while i < m.branches.length
+                {
+                    if Planner.statement_throws(m.branches[i].consequent, built_only)
+                        return true
+                    i := i + 1
+                }
+                return m.alternative <> null and Planner.statement_throws((*m.alternative), built_only)
+            }
+            when fo: For
+                return Planner.ops_throw(fo.expression, built_only) or Planner.action_throws(fo.action, built_only)
+            when wh: While
+                return Planner.ops_throw(wh.condition.operation, built_only) or Planner.action_throws(wh.action, built_only)
+            when rep: Repeat
+                return Planner.action_throws(rep.action, built_only)
+            when tr: Try
+                return Planner.ops_throw(tr.binding.operation, built_only) or Planner.whens_throw(tr.catches, tr.alternative, built_only)
+            else
+                0
+        false
+    }
+    ; does the value of a throw hold more than literals? A throw without a
+    ; value passes a caught error on, whatever that holds.
+    function thrown_carries_built(ops: Vector[Operand]) returns bool
+    {
+        if ops.length = 0 or ops.length > 2
+            return true
+        let head ops[0]
+        if head.member_access <> null
+            return true
+        choose head.expression
+            when t: scalyc.compiler.Model.Type
+            {
+                if t.name.length = 0
+                    return true
+                let first t.name[0]
+                if first.get_length() = 0 or first.get(0) < 65 or first.get(0) > 90
+                    return true
+            }
+            else
+                return true
+        if ops.length = 1
+            return false
+        choose ops[1].expression
+            when tup: Tuple
+            {
+                var i: size_t 0
+                while i < tup.components.length
+                {
+                    let v tup.components[i].value
+                    if v.length <> 1 or v[0].member_access <> null
+                        return true
+                    choose v[0].expression
+                        when c: Constant
+                            0
+                        else
+                            return true
+                    i := i + 1
+                }
+                return false
+            }
+            else
+                return true
+        true
+    }
+    ; R9: the routine throws, and what it throws may hold what it built
+    function throws_built_value(pl: Planner, func: Function) returns bool
+    {
+        if func.throws_ = null or Planner.is_extern_impl(func.implementation)
+            return false
+        choose func.implementation
+            when a: Action
+            {
+                if pl.model_value_is_plain((*func.throws_), 0)
+                    return false
+                return Planner.action_throws(a, true)
+            }
+            else
+                0
+        false
+    }
+
     function body_has_call_lifetime(func: Function) returns bool
     {
         if Planner.is_extern_impl(func.implementation)
@@ -72122,6 +72935,15 @@ define Planner
         if Planner.static_name_in_set(pl.store_page_names, Planner.store_key(func))
         {
             Planner.page_probe(func, "R8")
+            return true
+        }
+        ; R9: an error goes to the caller by value, as a result does, and the
+        ; text or the container in it must lie where the caller reads it. The
+        ; return type says nothing of it: `returns int throws E` had no page,
+        ; and a built message was read after its frame went back
+        if Planner.throws_built_value(pl, func)
+        {
+            Planner.page_probe(func, "R9")
             return true
         }
         false

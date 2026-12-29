@@ -1,0 +1,8 @@
+; A construction of a record whose name is one capital letter is counted: the
+; second value overwrote the first field (one_letter_type.scaly).
+; xfail: wrong number of arguments for P: got 2, expected 1
+
+define P(a: int)
+
+let p P(5, 6)
+print "`p.a`\n"

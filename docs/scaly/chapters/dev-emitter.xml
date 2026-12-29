@@ -1608,7 +1608,8 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         (<function>is_concept_template</function>,
         <function>is_uninstantiated_template</function>, which
         knows a template by the one-letter type parameter left in
-        its symbol), and
+        its symbol, and <function>signature_has_unbound_type</function>,
+        which knows it by a parameter's type that nothing resolved), and
         <function>emit_template_stubs</function> gives whatever
         of them is still declared at the end an empty body that
         returns zero.</para>

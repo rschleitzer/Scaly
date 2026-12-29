@@ -14,6 +14,22 @@ template <class T> static inline T& scaly_lvalue(T&& x) { return x; }
 template <class U, class V> static inline U scaly_variant(uint8_t tag, V v) { U u{}; u.tag = tag; __builtin_memcpy(u.data, &v, sizeof v); return u; }
 template <class U> static inline U scaly_unit_variant(uint8_t tag) { U u{}; u.tag = tag; return u; }
 template <class V, class U> static inline V scaly_payload(const U& u) { V v; __builtin_memcpy(&v, u.data, sizeof v); return v; }
+#ifdef __FP_FAST_FMA
+static inline double scaly_mul_add(double a, double b, double c) { return __builtin_fma(a, b, c); }
+#else
+static inline double scaly_mul_add(double a, double b, double c) { return a * b + c; }
+#endif
+#ifdef __FP_FAST_FMAF
+static inline float scaly_mul_addf(float a, float b, float c) { return __builtin_fmaf(a, b, c); }
+#else
+static inline float scaly_mul_addf(float a, float b, float c) { return a * b + c; }
+#endif
+static inline double scaly_mul_error(double a, double b) { return __builtin_fma(a, b, -(a * b)); }
+static inline float scaly_mul_errorf(float a, float b) { return __builtin_fmaf(a, b, -(a * b)); }
+static inline uint64_t scaly_to_bits(double x) { return __builtin_bit_cast(uint64_t, x); }
+static inline uint32_t scaly_to_bitsf(float x) { return __builtin_bit_cast(uint32_t, x); }
+static inline double scaly_from_bits(uint64_t x) { return __builtin_bit_cast(double, x); }
+static inline float scaly_from_bitsf(uint32_t x) { return __builtin_bit_cast(float, x); }
 template <class... T> constexpr size_t scaly_max_size() { size_t m = 0; ((m = sizeof(T) > m ? sizeof(T) : m), ...); return m; }
 template <class... T> struct scaly_tuple;
 template <class T0, class T1> struct scaly_tuple<T0, T1> { T0 _0; T1 _1; };
@@ -77,7 +93,7 @@ int main(int argc, char** argv)
 
 extern "C" int64_t scaly_build_stamp()
 {
-    return (int64_t)13830032674624677943ULL;
+    return (int64_t)327867837847170082ULL;
 }
 
 extern "C" uint64_t scaly_build_traits()

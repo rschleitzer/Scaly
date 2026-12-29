@@ -14,6 +14,22 @@ template <class T> static inline T& scaly_lvalue(T&& x) { return x; }
 template <class U, class V> static inline U scaly_variant(uint8_t tag, V v) { U u{}; u.tag = tag; __builtin_memcpy(u.data, &v, sizeof v); return u; }
 template <class U> static inline U scaly_unit_variant(uint8_t tag) { U u{}; u.tag = tag; return u; }
 template <class V, class U> static inline V scaly_payload(const U& u) { V v; __builtin_memcpy(&v, u.data, sizeof v); return v; }
+#ifdef __FP_FAST_FMA
+static inline double scaly_mul_add(double a, double b, double c) { return __builtin_fma(a, b, c); }
+#else
+static inline double scaly_mul_add(double a, double b, double c) { return a * b + c; }
+#endif
+#ifdef __FP_FAST_FMAF
+static inline float scaly_mul_addf(float a, float b, float c) { return __builtin_fmaf(a, b, c); }
+#else
+static inline float scaly_mul_addf(float a, float b, float c) { return a * b + c; }
+#endif
+static inline double scaly_mul_error(double a, double b) { return __builtin_fma(a, b, -(a * b)); }
+static inline float scaly_mul_errorf(float a, float b) { return __builtin_fmaf(a, b, -(a * b)); }
+static inline uint64_t scaly_to_bits(double x) { return __builtin_bit_cast(uint64_t, x); }
+static inline uint32_t scaly_to_bitsf(float x) { return __builtin_bit_cast(uint32_t, x); }
+static inline double scaly_from_bits(uint64_t x) { return __builtin_bit_cast(double, x); }
+static inline float scaly_from_bitsf(uint32_t x) { return __builtin_bit_cast(float, x); }
 template <class... T> constexpr size_t scaly_max_size() { size_t m = 0; ((m = sizeof(T) > m ? sizeof(T) : m), ...); return m; }
 template <class... T> struct scaly_tuple;
 template <class T0, class T1> struct scaly_tuple<T0, T1> { T0 _0; T1 _1; };
@@ -321,6 +337,24 @@ template <> struct VectorIterator<int64_t>
 };
 #endif
 
+#ifndef SCALY_TYPE_Slice_Luint8__t_R
+#define SCALY_TYPE_Slice_Luint8__t_R
+template <> struct Slice<uint8_t>
+{
+    uint64_t length;
+    uint8_t* data;
+};
+#endif
+
+#ifndef SCALY_TYPE_SliceIterator_Luint8__t_R
+#define SCALY_TYPE_SliceIterator_Luint8__t_R
+template <> struct SliceIterator<uint8_t>
+{
+    Slice<uint8_t> slice;
+    uint64_t position;
+};
+#endif
+
 #ifndef SCALY_TYPE_Slice_Lint64__t_R
 #define SCALY_TYPE_Slice_Lint64__t_R
 template <> struct Slice<int64_t>
@@ -491,12 +525,20 @@ template <> struct Slot<String>
 };
 #endif
 
-#ifndef SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
-template <> struct VectorIterator<List<Slot<String>>>
+#ifndef SCALY_TYPE_Node_LSlot_LString_R_R
+#define SCALY_TYPE_Node_LSlot_LString_R_R
+template <> struct Node<Slot<String>>
 {
-    Vector<List<Slot<String>>>* vector;
-    uint64_t position;
+    Slot<String> element;
+    Node<Slot<String>>* next;
+};
+#endif
+
+#ifndef SCALY_TYPE_ListIterator_LSlot_LString_R_R
+#define SCALY_TYPE_ListIterator_LSlot_LString_R_R
+template <> struct ListIterator<Slot<String>>
+{
+    Node<Slot<String>>* current;
 };
 #endif
 
@@ -509,29 +551,12 @@ template <> struct List<Slot<String>>
 };
 #endif
 
-#ifndef SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
-template <> struct Node<List<Slot<String>>>
+#ifndef SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
+template <> struct VectorIterator<List<Slot<String>>>
 {
-    List<Slot<String>> element;
-    Node<List<Slot<String>>>* next;
-};
-#endif
-
-#ifndef SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
-template <> struct ListIterator<List<Slot<String>>>
-{
-    Node<List<Slot<String>>>* current;
-};
-#endif
-
-#ifndef SCALY_TYPE_List_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_List_LList_LSlot_LString_R_R_R
-template <> struct List<List<Slot<String>>>
-{
-    Node<List<Slot<String>>>* head;
-    Node<List<Slot<String>>>* tail;
+    Vector<List<Slot<String>>>* vector;
+    uint64_t position;
 };
 #endif
 
@@ -572,29 +597,38 @@ template <> struct Array<List<Slot<String>>>
 };
 #endif
 
+#ifndef SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
+template <> struct Node<List<Slot<String>>>
+{
+    List<Slot<String>> element;
+    Node<List<Slot<String>>>* next;
+};
+#endif
+
+#ifndef SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
+template <> struct ListIterator<List<Slot<String>>>
+{
+    Node<List<Slot<String>>>* current;
+};
+#endif
+
+#ifndef SCALY_TYPE_List_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_List_LList_LSlot_LString_R_R_R
+template <> struct List<List<Slot<String>>>
+{
+    Node<List<Slot<String>>>* head;
+    Node<List<Slot<String>>>* tail;
+};
+#endif
+
 #ifndef SCALY_TYPE_Vector_LList_LSlot_LString_R_R_R
 #define SCALY_TYPE_Vector_LList_LSlot_LString_R_R_R
 template <> struct Vector<List<Slot<String>>>
 {
     uint64_t length;
     List<Slot<String>>* data;
-};
-#endif
-
-#ifndef SCALY_TYPE_Node_LSlot_LString_R_R
-#define SCALY_TYPE_Node_LSlot_LString_R_R
-template <> struct Node<Slot<String>>
-{
-    Slot<String> element;
-    Node<Slot<String>>* next;
-};
-#endif
-
-#ifndef SCALY_TYPE_ListIterator_LSlot_LString_R_R
-#define SCALY_TYPE_ListIterator_LSlot_LString_R_R
-template <> struct ListIterator<Slot<String>>
-{
-    Node<Slot<String>>* current;
 };
 #endif
 
@@ -1212,24 +1246,6 @@ template <> struct HashMapBuilder<String, uint64_t>
 {
     uint64_t length;
     Vector<List<Slot<KeyValuePair<String, uint64_t>>>>* slots;
-};
-#endif
-
-#ifndef SCALY_TYPE_Slice_Luint8__t_R
-#define SCALY_TYPE_Slice_Luint8__t_R
-template <> struct Slice<uint8_t>
-{
-    uint64_t length;
-    uint8_t* data;
-};
-#endif
-
-#ifndef SCALY_TYPE_SliceIterator_Luint8__t_R
-#define SCALY_TYPE_SliceIterator_Luint8__t_R
-template <> struct SliceIterator<uint8_t>
-{
-    Slice<uint8_t> slice;
-    uint64_t position;
 };
 #endif
 
@@ -3511,6 +3527,13 @@ void Tape_bwd_attention(Tape&, int64_t) asm("_ZN4Tape13bwd_attentionEi");
 void Tape_bwd_add(Tape&, int64_t) asm("_ZN4Tape7bwd_addEi");
 void Tape_bwd_add_bcast(Tape&, int64_t) asm("_ZN4Tape13bwd_add_bcastEi");
 void Tape_init(Tape&) asm("_ZN4TapeC1Ev");
+bool is_nan_bits3f64(double, uint64_t) asm("_Z15is_nan_bits3f643f643u64");
+double infinity_f643f64(double) asm("_Z16infinity_f643f643f64");
+scaly_tuple<double, double> quotient3f64(double, double, double, double, double, double) asm("_Z12quotient3f643f643f643f643f643f643f64");
+double atan_core3f64(double, double, double, double, double, double) asm("_Z13atan_core3f643f643f643f643f643f643f64");
+double atan23f64(double, double) asm("_Z9atan23f643f643f64");
+double atan2_far3f64(double, double) asm("_Z13atan2_far3f643f643f64");
+double exp_finish3f64(double, int64_t, double) asm("_Z14exp_finish3f643f643i643f64");
 
 static inline void* scaly_rt_force_frame(scaly_frame* f) { return (void*)scaly_force_frame((Frame*)f); }
 static inline void scaly_rt_release_frame(scaly_frame* f) { scaly_release_frame((Frame*)f); }
@@ -3746,7 +3769,7 @@ template <class T> static void Vector_init9(Vector<T>&, List<T>&);
 int64_t Vector3(Vector<int64_t>&, uint64_t) asm("_ZN6VectorIiEixEm");
 template <class T> static void Array_add7(Array<T>&, T&);
 template <class T> static void Vector_put3(Vector<T>&, uint64_t, T&);
-template <class T> static void Slice_put3(Slice<T>&, uint64_t, T&);
+template <class T> static void Slice_put4(Slice<T>&, uint64_t, T&);
 template <class T> static void List_add3(List<T>&, T&);
 template <class T> static void List_add_on3(List<T>&, Page*, T&);
 template <class T> static void Array_put3(Array<T>&, uint64_t, T&);
@@ -6579,7 +6602,7 @@ template <class T> static void Vector_put3(Vector<T>& scaly_self, uint64_t i, T&
 }
 
 // packages/scaly/0.2.1/scaly/containers/Slice.scaly
-template <class T> static void Slice_put3(Slice<T>& scaly_self, uint64_t index, T& value)
+template <class T> static void Slice_put4(Slice<T>& scaly_self, uint64_t index, T& value)
 {
     Slice<T>* this_ = &scaly_self;
     if ((index >= this_->length))
@@ -18972,4 +18995,161 @@ __attribute__((weak)) void Tape_init(Tape& scaly_self)
 {
     Tape* this_ = &scaly_self;
     this_->nodes = (*({ Array<TapeNode>* scaly_t1 = (Array<TapeNode>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<TapeNode>), alignof(Array<TapeNode>)); *scaly_t1 = Array<TapeNode>{}; (void)0; scaly_t1; }));
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) bool is_nan_bits3f64(double probe, uint64_t b)
+{
+    return (((b & 9223372036854775807ULL)) > 9218868437227405312ULL);
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) double infinity_f643f64(double probe)
+{
+    uint64_t b = 9218868437227405312ULL;
+    return scaly_from_bits(b);
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) scaly_tuple<double, double> quotient3f64(double probe, double ah, double al, double bh, double bl, double inv)
+{
+    double q = ((double)((double)(ah) * (double)(inv)));
+    double nq = ((double)((double)(((double)0)) - (double)(q)));
+    double rest = scaly_mul_add(nq, bh, ah);
+    return scaly_tuple<double, double>{q, ((double)((double)(scaly_mul_add(nq, bl, ((double)((double)(rest) + (double)(al))))) * (double)(inv)))};
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) double atan_core3f64(double probe, double th, double tl, double kh, double kl, double s)
+{
+    double jt = scaly_mul_add(th, ((double)64), ((double)6755399441055744));
+    uint64_t j = ((uint64_t)(((scaly_to_bits(jt) & 127ULL))));
+    double c = ((double)((double)((((double)((double)(jt) - (double)(((double)6755399441055744)))))) * (double)(((double)0.015625))));
+    double nd = ((double)((double)(th) - (double)(c)));
+    double nh = ((double)((double)(nd) + (double)(tl)));
+    double nl = ((double)((double)((((double)((double)(nd) - (double)(nh))))) + (double)(tl)));
+    double dh = scaly_mul_add(th, c, ((double)1));
+    double dl = ({ auto scaly_t1 = scaly_mul_add(th, c, ((double)((double)(((double)1)) - (double)(dh)))); ((double)((double)(scaly_t1) + (double)(((double)((double)(tl) * (double)(c)))))); });
+    scaly_tuple<double, double> u = quotient3f64(probe, nh, nl, dh, dl, ((double)((double)(((double)1)) / (double)(dh))));
+    double z = ((double)((double)((u)._0) * (double)((u)._0)));
+    uint64_t a2_bits = 13817686660931441804ULL;
+    uint64_t a0_bits = 13823048456275842375ULL;
+    double pu = ({ auto scaly_t3 = (((double)((double)(z) * (double)((u)._0)))); ((double)((double)(scaly_t3) * (double)(({ auto scaly_t2 = scaly_mul_add(z, scaly_from_bits(a2_bits), ((double)0.19999999976625352)); scaly_mul_add(z, scaly_t2, scaly_from_bits(a0_bits)); })))); });
+    double ah = scaly_from_bits((*(((ATAN_TABLE) + (int64_t)((2ULL * j))))));
+    double al = scaly_from_bits((*(((ATAN_TABLE) + (int64_t)(((2ULL * j) + 1ULL))))));
+    double sa = ((double)((double)(s) * (double)(ah)));
+    double v1 = ((double)((double)(kh) + (double)(sa)));
+    double b1 = ((double)((double)(v1) - (double)(kh)));
+    double e1 = ({ auto scaly_t4 = (((double)((double)(kh) - (double)((((double)((double)(v1) - (double)(b1)))))))); ((double)((double)(scaly_t4) + (double)((((double)((double)(sa) - (double)(b1))))))); });
+    double su = ((double)((double)(s) * (double)((u)._0)));
+    double v2 = ((double)((double)(v1) + (double)(su)));
+    double e2 = ((double)((double)(su) - (double)((((double)((double)(v2) - (double)(v1)))))));
+    return ((double)((double)(v2) + (double)((({ auto scaly_t6 = (((double)((double)(e1) + (double)(e2)))); ((double)((double)(scaly_t6) + (double)(scaly_mul_add(s, ((double)((double)(al) + (double)((((double)((double)((u)._1) + (double)(pu))))))), kl)))); })))));
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) double atan23f64(double y, double x)
+{
+    double vy = ((double)(y));
+    double vx = ((double)(x));
+    if (is_nan_bits3f64(y, scaly_to_bits(vy)))
+    {
+        return y;
+    }
+    if (is_nan_bits3f64(y, scaly_to_bits(vx)))
+    {
+        return x;
+    }
+    double ay = __builtin_fabs(vy);
+    double ax = __builtin_fabs(vx);
+    double sign = (((((uint64_t)((uint64_t)(scaly_to_bits(vy)) >> (uint64_t)(63LL)))) == 1ULL) ? ((double)((double)(((double)0)) - (double)(((double)1)))) : ((double)1));
+    bool x_negative = ((((uint64_t)((uint64_t)(scaly_to_bits(vx)) >> (uint64_t)(63LL)))) == 1ULL);
+    uint64_t pio2_lo = 4364452196894661639ULL;
+    uint64_t pi_lo = 4368955796522032135ULL;
+    double inf = infinity_f643f64(y);
+    if ((((double)(ay) == (double)(((double)0))) ? true : ((((double)(ax) == (double)(inf)) ? ((double)(ay) < (double)(inf)) : false))))
+    {
+        if (x_negative)
+        {
+            return ((double)((((double)((double)(((double)3.141592653589793)) * (double)(sign))))));
+        }
+        return ((double)((((double)((double)(((double)0)) * (double)(sign))))));
+    }
+    if ((((double)(ax) == (double)(((double)0))) ? true : ((((double)(ay) == (double)(inf)) ? ((double)(ax) < (double)(inf)) : false))))
+    {
+        return ((double)((((double)((double)(((double)1.5707963267948966)) * (double)(sign))))));
+    }
+    if (((double)(ax) == (double)(inf)))
+    {
+        if (x_negative)
+        {
+            return ((double)((((double)((double)(((double)2.356194490192345)) * (double)(sign))))));
+        }
+        return ((double)((((double)((double)(((double)0.7853981633974483)) * (double)(sign))))));
+    }
+    uint64_t far = ((uint64_t)((uint64_t)(scaly_to_bits(ax)) >> (uint64_t)(52LL)));
+    uint64_t far_y = ((uint64_t)((uint64_t)(scaly_to_bits(ay)) >> (uint64_t)(52LL)));
+    if ((((((far < 23ULL) ? (far_y < 23ULL) : false)) ? true : (far > 2023ULL)) ? true : (far_y > 2023ULL)))
+    {
+        return atan2_far3f64(y, x);
+    }
+    if (((double)(ay) <= (double)(ax)))
+    {
+        scaly_tuple<double, double> t = quotient3f64(y, ay, ((double)0), ax, ((double)0), ((double)((double)(((double)1)) / (double)(ax))));
+        if (x_negative)
+        {
+            return ((double)((((double)((double)(({ auto scaly_t1 = (t)._0; auto scaly_t2 = (t)._1; atan_core3f64(y, scaly_t1, scaly_t2, ((double)3.141592653589793), scaly_from_bits(pi_lo), ((double)((double)(((double)0)) - (double)(((double)1))))); })) * (double)(sign))))));
+        }
+        return ((double)((((double)((double)(atan_core3f64(y, (t)._0, (t)._1, ((double)0), ((double)0), ((double)1))) * (double)(sign))))));
+    }
+    scaly_tuple<double, double> t = quotient3f64(y, ax, ((double)0), ay, ((double)0), ((double)((double)(((double)1)) / (double)(ay))));
+    double s = (x_negative ? ((double)1) : ((double)((double)(((double)0)) - (double)(((double)1)))));
+    return ((double)((((double)((double)(({ auto scaly_t5 = (t)._0; auto scaly_t6 = (t)._1; atan_core3f64(y, scaly_t5, scaly_t6, ((double)1.5707963267948966), scaly_from_bits(pio2_lo), s); })) * (double)(sign))))));
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) double atan2_far3f64(double y, double x)
+{
+    double vy = ((double)(y));
+    double vx = ((double)(x));
+    uint64_t big = 9110782046170513408ULL;
+    uint64_t up = 9110782046170513408ULL;
+    uint64_t down = 4030721666496593920ULL;
+    double f = ((({ auto scaly_t1 = __builtin_fabs(vx); ((double)(scaly_t1) > (double)(scaly_from_bits(big))); }) ? true : ({ auto scaly_t2 = __builtin_fabs(vy); ((double)(scaly_t2) > (double)(scaly_from_bits(big))); })) ? scaly_from_bits(down) : scaly_from_bits(up));
+    double sy = ((double)((double)(vy) * (double)(f)));
+    double sx = ((double)((double)(vx) * (double)(f)));
+    return ((double)(atan23f64(sy, sx)));
+}
+
+// packages/scaly/0.2.1/scaly/math.scaly
+__attribute__((weak)) double exp_finish3f64(double probe, int64_t k, double q)
+{
+    uint64_t i = ((uint64_t)(((k & 127LL))));
+    int64_t e = (((k - (((int64_t)(i))))) / 128LL);
+    uint64_t th_bits = (*(((EXP_TABLE) + (int64_t)((2ULL * i)))));
+    uint64_t tl_bits = (*(((EXP_TABLE) + (int64_t)(((2ULL * i) + 1ULL)))));
+    double th = scaly_from_bits(th_bits);
+    double t = scaly_mul_add(th, q, scaly_from_bits(tl_bits));
+    if ((e < (0LL - 1022LL)))
+    {
+        uint64_t sb = ((uint64_t)((uint64_t)((((uint64_t)((((e + 1022LL) + 1023LL)))))) << (uint64_t)(52LL)));
+        double sc = scaly_from_bits(sb);
+        double y = ((double)((double)(th) * (double)(sc)));
+        double low = ((double)((double)(t) * (double)(sc)));
+        double one = ((double)1);
+        double hi = ((double)((double)(one) + (double)(y)));
+        double rest = ((double)((double)((((double)((double)((((double)((double)(one) - (double)(hi))))) + (double)(y))))) + (double)(low)));
+        double scaled = ((double)((double)((((double)((double)(hi) + (double)(rest))))) - (double)(one)));
+        uint64_t tiny = 4503599627370496ULL;
+        return ((double)((((double)((double)(scaled) * (double)(scaly_from_bits(tiny)))))));
+    }
+    double m = ((double)((double)(th) + (double)(t)));
+    if ((e > 1000LL))
+    {
+        uint64_t s1 = ((uint64_t)((uint64_t)((((uint64_t)((((e - 100LL) + 1023LL)))))) << (uint64_t)(52LL)));
+        uint64_t s2 = ((uint64_t)((uint64_t)((((uint64_t)(((100LL + 1023LL)))))) << (uint64_t)(52LL)));
+        return ((double)((({ auto scaly_t1 = ((double)((double)(m) * (double)(scaly_from_bits(s1)))); ((double)((double)(scaly_t1) * (double)(scaly_from_bits(s2)))); }))));
+    }
+    uint64_t s = ((uint64_t)((uint64_t)((((uint64_t)(((e + 1023LL)))))) << (uint64_t)(52LL)));
+    return ((double)((((double)((double)(m) * (double)(scaly_from_bits(s)))))));
 }

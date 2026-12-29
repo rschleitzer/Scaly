@@ -1,0 +1,141 @@
+; Regression: a generic routine a namespace or a record declares, called
+; through it -- `N.g(3)`, `r.g(3)`, `Reg.s(3)` -- is instantiated like a free one,
+; its type arguments inferred or written (`N.g[int](3)`). The call named the
+; TEMPLATE, a routine without a body: any number came back at status 0.
+;
+; Expected: PASS
+
+define N
+{
+    function same[T](x: T) returns T
+        x
+
+    function twice(x: int) returns int
+        x * 2
+
+    ; a sibling, plain and generic, called by its bare name
+    function chain[T](x: T, n: int) returns int
+        twice(n) + (sizeof T as int) + (same(n) - n)
+
+    ; T in no parameter: the list is written
+    function width[T](n: int) returns int
+        n * (sizeof T as int)
+
+    ; one of the name takes the arguments as they are: that one is meant
+    function pick(x: int) returns int
+        1
+    function pick[T](x: T) returns int
+        2
+
+    function count[T](a: Vector[T]) returns int
+        a.length as int
+
+    function down[T](x: T, n: int) returns int
+    {
+        if n = 0
+            return sizeof T as int
+        N.down(x, n - 1)
+    }
+
+    define Inner
+    {
+        function size_of[T](x: T) returns int
+            sizeof T as int
+    }
+}
+
+define Cell[T](v: T)
+{
+    function get(this) returns T
+        v
+
+    ; a generic method of a generic record, answering another instance of it
+    function with[U](this, u: U) returns Cell[U]
+        Cell[U](u)
+}
+
+define Mark(a: int)
+{
+    function tag(this) returns int
+        a
+}
+
+function plus(n: int) returns int
+    n + 1
+
+; ... and one called from its own record: in the record's template what `v`
+; answers is not known, and the instances judge the call of `plus`
+define Box[T](v: T)
+{
+    function tagged[U](this, u: U) returns int
+        plus(v.tag()) + (sizeof U as int)
+
+    function eight(this) returns int
+        this.tagged(3)
+}
+
+define Reg(k: int)
+{
+    function add[T](this, x: T) returns T
+        x + (k as T)
+
+    function same[T](x: T) returns T
+        x
+
+    ; a sibling method and a sibling static
+    function both[T](this, x: T) returns T
+        this.add(x) + same(x)
+
+    function text(this, s: Slice[u8]) returns int
+        s.length as int
+}
+
+define Grid[A](a: A)
+{
+    function pair[B](this, b: B) returns int
+        (sizeof A as int) * 100 + (sizeof B as int)
+}
+
+; called from another generic routine, whose T is another
+function outer[T](x: T, r: Reg) returns int
+{
+    let small N.same(7 as u8)
+    (small as int) + N.width[T](1) + N.chain(small, 1) + (r.add(3) as int)
+}
+
+function check() returns int
+{
+    if N.same(3) <> 3: return 1
+    if N.same[int](4) <> 4: return 2
+    if N.same(2.5) <> 2.5: return 3
+    if N.width[u8](5) <> 5: return 4
+    if N.width[i32](5) <> 20: return 5
+    if N.chain(1 as u8, 10) <> 21: return 6
+    if N.pick(1) <> 1: return 7
+    if N.pick(1.5) <> 2: return 8
+    if N.count(Vector[int](3)) <> 3: return 9
+    if N.down(1 as i32, 4) <> 4: return 10
+    if N.Inner.size_of(1 as i16) <> 2: return 11
+    let r Reg(5)
+    if r.add(3) <> 8: return 12
+    if r.add(3 as u8) <> (8 as u8): return 13
+    if Reg.same(6) <> 6: return 14
+    if r.both(2) <> 9: return 15
+    if r.text("abc") <> 3: return 16
+    let g Grid[i32](1 as i32)
+    if g.pair(1 as u8) <> 401: return 17
+    if outer(1 as i16, r) <> 7 + 2 + 3 + 8: return 18
+    if "`N.same(3)`" <> "3": return 19
+    let c Cell[int](3)
+    let d c.with(2.5)
+    if d.get() <> 2.5 or c.get() <> 3: return 20
+    let b Box[Mark](Mark(4))
+    if b.eight() <> 13 or b.tagged(1 as u8) <> 6: return 21
+    0
+}
+
+let n check()
+if n = 0
+    print "PASS\n"
+else
+    print "FAIL `n`\n"

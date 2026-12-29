@@ -1,0 +1,13 @@
+; A type parameter that stands in no parameter is said by nothing in the call:
+; the list is written, `N.width[u8](4)` (generic_member_call.scaly). It was
+; called as the TEMPLATE, status 0.
+; xfail: the arguments of 'N.width' do not say its type arguments: declared width[T](n: int)
+
+define N
+{
+    function width[T](n: int) returns int
+        n * (sizeof T as int)
+}
+
+let a N.width(4)
+print "`a`\n"

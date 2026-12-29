@@ -1,0 +1,9 @@
+; The same of a free function, also where another of its type parameters is
+; said twice: `width[int, u8](1, 2)` is the call.
+; xfail: no 'width' takes (int, int) - declared: width[T, U](a: T, b: T)
+
+function width[T, U](a: T, b: T) returns int
+    sizeof U as int
+
+let a width(1, 2)
+print "`a`\n"

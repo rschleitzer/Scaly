@@ -1,0 +1,163 @@
+; Regression: an error that holds a built text or container. It leaves the
+; routine by value as a result does, but `returns int throws E` said nothing of
+; what the error holds, so the routine had no caller's page: the text was built
+; on its own frame and read after that frame went back (rc 11 under poison, or
+; another text). Page rule 9 (Planner.throws_built_value#); an error thrown on
+; lies on the page of the routine that throws it on (promote_caught_call#).
+; run-env: SCALY_POISON=1
+; Expected: PASS
+define Fault union (Bad: String  Many: Array[int]  Empty)
+
+function inner(n: int) returns int throws Fault
+{
+    if n = 0
+        throw Fault.Bad("a long built text with number `n` in it")
+    if n = 1
+    {
+        let a Array[int]()
+        for i in 500
+            a.add(i * 3)
+        throw Fault.Many(a)
+    }
+    if n = 2
+    {
+        let s "a named text with number `n` in it"
+        let f Fault.Bad(s)
+        throw f
+    }
+    if n = 5
+        throw Fault.Bad(String!("a marked text with number `n` in it"))
+    if n = 3
+        throw Fault.Bad("literal")
+    if n = 4
+        throw Fault.Empty()
+    n
+}
+
+; an arm throws it on in a new error
+function again(n: int) returns int throws Fault
+{
+    try let v inner(n)
+        when b: Bad
+            throw Fault.Bad(b)
+        when m: Many
+            throw Fault.Many(m)
+        else
+            throw
+    v
+}
+
+; every error is passed on as it is
+function passed(n: int) returns int throws Fault
+{
+    try let v inner(n)
+        else throw
+    v
+}
+
+; through three routines
+function further(n: int) returns int throws Fault
+{
+    try let v passed(n)
+        when b: Bad
+            throw Fault.Bad(b)
+        else
+            throw
+    v
+}
+
+; the text of the error is the result
+function text_of(n: int) returns String
+{
+    try let v inner(n)
+        when b: Bad
+            return b
+        else
+            return "other"
+    "none"
+}
+
+procedure churn() returns int
+{
+    var b Array[int]()
+    for i in 2000
+        b.add(99)
+    let c "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz `b.length as int`"
+    c.length() as int
+}
+
+function call(which: int, n: int) returns int throws Fault
+{
+    if which = 0
+    {
+        try let v inner(n)
+            else throw
+        return v
+    }
+    if which = 1
+    {
+        try let v again(n)
+            else throw
+        return v
+    }
+    try let v further(n)
+        else throw
+    v
+}
+
+procedure expect(which: int, n: int, want: String) returns int
+{
+    try let r call(which, n)
+        when b: Bad
+        {
+            churn()
+            if b = want
+                return 0
+            print "FAIL `which` `n`: `b`"
+            return 1
+        }
+        when m: Many
+        {
+            churn()
+            if "`m.length as int` `m[499]`" = want
+                return 0
+            print "FAIL `which` `n`: many"
+            return 1
+        }
+        when e: Empty
+        {
+            if want = "empty"
+                return 0
+            print "FAIL `which` `n`: empty"
+            return 1
+        }
+    if "`r`" = want
+        return 0
+    print "FAIL `which` `n`: `r`"
+    1
+}
+
+procedure run()
+{
+    var bad 0
+    for which in 3
+    {
+        bad := bad + expect(which, 0, "a long built text with number 0 in it")
+        bad := bad + expect(which, 1, "500 1497")
+        bad := bad + expect(which, 2, "a named text with number 2 in it")
+        bad := bad + expect(which, 3, "literal")
+        bad := bad + expect(which, 4, "empty")
+        bad := bad + expect(which, 5, "a marked text with number 5 in it")
+        bad := bad + expect(which, 7, "7")
+    }
+    let t text_of(0)
+    churn()
+    if (t = "a long built text with number 0 in it") = false
+    {
+        print "FAIL text_of: `t`"
+        bad := bad + 1
+    }
+    if bad = 0
+        print "PASS"
+}
+run()

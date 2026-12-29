@@ -583,23 +583,15 @@ function process(x: int) returns int throws E
       <programlisting>
 throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</programlisting>
       <para>What a thrown value holds must outlive the routine as well, and
-        the compiler does not see to that everywhere yet. Where the
-        routine's own result is a plain value such as a number, and where
-        the string is bound to a name before it is thrown, a string that
-        the routine builds for the error stays in the routine's region,
-        with the suffix or without it, and is gone when the caller reads
-        it. Build such a string in the caller's region with
-        <literal>#</literal>
-        (<xref linkend="types-lifetime-explicit"/>):</para>
+        the compiler sees to that: a string or a container that the routine
+        builds for the error, in the throw itself or bound to a name before
+        it, lies in the caller's region. It needs no mark:</para>
       <programlisting>
-throw ParseError.InvalidSyntax(String#("expected `n`"))</programlisting>
-      <para>That is long enough for a caller that handles the error itself.
-        It is not long enough for one that throws the error on
-        (<xref linkend="types-errors-propagate"/>): the string lies in that
-        caller's region and is gone where the next caller reads it. A text
-        that is a plain literal, as in
-        <literal>ParseError.InvalidSyntax("expected a number")</literal>,
-        needs no <literal>#</literal> and may be thrown on.</para>
+throw ParseError.InvalidSyntax("expected `n`")</programlisting>
+      <para>A caller that throws the error on
+        (<xref linkend="types-errors-propagate"/>), as it is or as part of
+        an error of its own, hands its own caller's region down, so that the
+        string is there for whoever handles the error in the end.</para>
     </section>
   </section>
 
@@ -839,9 +831,8 @@ function dangling() returns pointer[int]
             stands for — for tying an allocation's lifetime to a specific
             longer-lived object, such as a collection it is stored
             into. In a method, <literal>^this</literal> is the region the
-            receiver lives in. Any other name must hold a page: a name
-            bound with <literal>let</literal>, a parameter or a field of
-            the receiver, of type <literal>ref[Page]</literal> or
+            receiver lives in. Any other name must hold a page: a local
+            name, a parameter or a field of the receiver, of type <literal>ref[Page]</literal> or
             <literal>pointer[Page]</literal>.</para></listitem>
         </varlistentry>
         <varlistentry>
@@ -891,16 +882,13 @@ for b in shelf.boxes
     sum := sum + b.v
 print "`sum`"                          ; 6
       </programlisting>
-      <para>The collection itself is not a page. The compiler does not
-        refuse <literal>Box^boxes(v)</literal> today, but the program is
-        wrong: when it runs, it is ended by the system or goes on with
-        numbers without meaning. Today the same happens to
-        <literal>Box^page(3)</literal> where <literal>page</literal> was
-        bound with <literal>var</literal>: bind a page with
-        <literal>let</literal>. Nor does every value live on a page: an
-        <literal>Array</literal> does, and so does a record that holds
-        one, but a local record of plain values lives on the stack and has
-        no page to ask for.</para>
+      <para>The collection itself is not a page, and
+        <literal>Box^boxes(v)</literal> is refused with <literal>not a
+        page</literal>, the name and its type. The compiler does not take
+        the page from the collection by itself, because not every value
+        lives on a page: an <literal>Array</literal> does, and so does a
+        record that holds one, but a local record of plain values lives on
+        the stack and has no page to ask for.</para>
     </section>
 
     <section xml:id="types-lifetime-byvalue">

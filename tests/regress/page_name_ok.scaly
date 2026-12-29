@@ -1,0 +1,86 @@
+; What a page sigil may name: a page bound with let or var, a parameter, a
+; field of the receiver, an optional reference to a page. A page held in a
+; `var` was the variable's SLOT to a construction by position: the object was
+; allocated from the bytes of the frame. Refused beside it:
+; xfail_page_name_container, xfail_page_name_field.
+define Box (v: int)
+
+define Shop (home: ref[Page], n: int)
+{
+    function made(this: Shop) returns ref[Box]
+        &Box^home(n)
+}
+
+function on_let(host: ref[Page]) returns bool
+{
+    let page host
+    let b &Box^page(1)
+    b.v = 1 and Page.get(b) = host
+}
+
+function on_var(host: ref[Page], other: ref[Page]) returns bool
+{
+    var page host
+    let a &Box^page(1)
+    page := other
+    let b &Box^page(2)
+    let c Box^page(3)
+    let d &^page Box(4)
+    if a.v <> 1 or b.v <> 2 or c.v <> 3 or d.v <> 4
+        return false
+    Page.get(a) = host and Page.get(b) = other and Page.get(&c) = other and Page.get(d) = other
+}
+
+function in_loop(host: ref[Page], n: int) returns int
+{
+    var page host
+    var sum 0
+    var i 0
+    while i < n
+    {
+        let b &Box^page(i)
+        if Page.get(b) = host
+            sum := sum + b.v
+        i := i + 1
+    }
+    sum
+}
+
+procedure on_optional(mutable host: ref[Page]?) returns int
+{
+    if host = null
+        return 0
+    let b &Box^host(5)
+    b.v
+}
+
+procedure beside(mutable list: ref[Array[int]]) returns bool
+{
+    let page Page.get(list)
+    let b &Box^page(6)
+    b.v = 6 and Page.get(b) = page
+}
+
+procedure run()
+{
+    let host Page.allocate_page()
+    let other Page.allocate_page()
+    var list Array[int]()
+    list.add(1)
+    let shop Shop(host, 7)
+    if on_let(host) = false
+        print "let"
+    else if on_var(host, other) = false
+        print "var"
+    else if in_loop(host, 10) <> 45
+        print "loop"
+    else if on_optional(host) <> 5
+        print "optional"
+    else if beside(&list) = false
+        print "beside"
+    else if shop.made().v <> 7
+        print "field"
+    else
+        print "PASS"
+}
+run()

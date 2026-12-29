@@ -1,0 +1,9 @@
+; The same among the statements at the top of a program, which are no routine.
+; xfail: bump writes through this argument, and five has no place of its own
+
+procedure bump(mutable n: ref[int])
+    n := n + 1
+
+let five 5
+bump(&five)
+print "`five`"

@@ -1,0 +1,14 @@
+; A procedure that writes its parameter, handed `&` of a number without a
+; place: the write would reach a copy nobody reads again.
+; xfail: bump writes through this argument, and five has no place of its own
+
+procedure bump(mutable n: ref[int])
+    n := n + 1
+
+procedure run()
+{
+    let five 5
+    bump(&five)
+    print "`five`"
+}
+run()

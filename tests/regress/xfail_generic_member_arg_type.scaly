@@ -1,0 +1,12 @@
+; The arguments of a generic member are held against its parameters.
+; xfail: argument type mismatch for N.first: argument 2 is String, expected int
+
+define N
+{
+    function first[T](x: T, n: int) returns T
+        x
+}
+
+let s "text"
+let a N.first(3, s)
+print "`a`\n"

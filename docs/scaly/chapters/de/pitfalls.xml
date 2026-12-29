@@ -94,23 +94,21 @@ if left = 0
 
     <section xml:id="pitfalls-caret">
       <title><code>^</code> ist kein Operator: Das ausschließende Oder ist das Wort <code>xor</code></title>
-      <para><indexterm><primary><code>xor</code> (Operator)</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Der Name eines Operators besteht aus den
+      <para><indexterm><primary><code>xor</code> (Operator)</primary></indexterm><emphasis>Erkannt, mit einer Meldung über Speicherseiten.</emphasis> Der Name eines Operators besteht aus den
         Zeichen <code>+ - * / = % &amp; | ~ &lt; &gt;</code>, und der
         Zirkumflex gehört nicht dazu: Mit einem Namen dahinter ist er die
         Marke, die angibt, in welcher Region ein Wert angelegt wird
         (<xref linkend="types-lifetime-explicit"/>). Zwischen zwei Namen
         werden der Zirkumflex und der zweite Name als eine solche Marke am
-        ersten gelesen. Der heutige Compiler nimmt die Marke dort
-        stillschweigend an, obwohl nichts angelegt wird: Es wird nichts
-        berechnet, und das Programm läuft:</para>
+        ersten gelesen, und was hinter der Marke steht, muss eine
+        Speicherseite sein:</para>
       <programlisting>let a 6
 let b 3
-print "a ^ b is `a ^ b`, a xor b is `a xor b`"</programlisting>
-<screen>a ^ b is 6, a xor b is 5</screen>
-      <para><code>a ^ b</code> lieferte <code>a</code>. So verhält sich
-        der Compiler heute, und darauf lässt sich nichts bauen: Die
-        Zeile ist ein Fehler, was immer sie liefert. Nicht jeder Zirkumflex
-        kommt so weit. Vor einer Zahl, wie in <code>a ^ 2</code>, bricht
+print "a ^ b is `a ^ b`"</programlisting>
+<screen>$ scaly run caret.scaly || echo "exit status $?"
+caret.scaly:3:20: error: not a page: b is int -- a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
+exit status 4</screen>
+      <para>Vor einer Zahl, wie in <code>a ^ 2</code>, bricht
         der Parser mit <computeroutput>expected identifier</computeroutput>
         (Bezeichner erwartet) ab, und ein Name, den das Programm nicht
         kennt, wird als <computeroutput>unknown page name</computeroutput>
@@ -404,36 +402,31 @@ exit status 2</screen>
 
     <section xml:id="pitfalls-one-letter">
       <title>Kein Typ bekommt einen einzelnen Großbuchstaben als Namen</title>
-      <para><indexterm><primary>Generics</primary></indexterm>Ein einzelner Großbuchstabe ist der Name eines Typparameters, wo
-        immer er steht. Ein eigener Typ mit einem solchen Namen wird
-        angenommen, und dann wird die Hälfte dessen, was zu ihm gehört,
-        nicht gefunden:</para>
-      <programlisting>define V(x: int)
+      <para><indexterm><primary>Generics</primary></indexterm>Ein Typparameter ist ein Name in den eckigen Klammern einer
+        generischen Definition, und üblich ist dafür ein einzelner
+        Großbuchstabe. Ein eigener Typ darf so heißen. Hat aber eine
+        generische Definition einen Parameter desselben Namens, meint ihr
+        Rumpf Ihren Typ:</para>
+      <programlisting>define T(x: int)
+
+define Twin[T](v: T)
 {
-    operator +(this, other: V) returns V
-        V(x + other.x)
+    function sum(this) returns T
+        v + v
 }
 
-let sum V(1) + V(2)
-print "`sum.x`"</programlisting>
-<screen>$ scaly run letter.scaly || echo "exit status $?"
-letter.scaly:7:10: error: V declares no operator '+'
+let twin Twin[int](4)
+print "`twin.sum()`"</programlisting>
+<screen>$ scaly run twin.scaly || echo "exit status $?"
+twin.scaly:6:9: error: T declares no operator '+'
 exit status 4</screen>
-      <para>Schlimmer ist, was <emphasis>nicht erkannt</emphasis> wird. Die
-        Werte einer Konstruktion werden nicht mit den Feldern verglichen:
-        Ein Wert eines anderen Typs geht durch, und eine Konstruktion, der
-        ein Wert fehlt, ebenso:</para>
-      <programlisting>define P(x: int, y: int)
-
-let p P("text", 2)
-print "`p.y`"</programlisting>
-<screen>2</screen>
-      <para>Heißt der Typ <code>Point</code>, lehnt der Compiler die Zeile
-        ab. Bei einer generischen Funktion ist es umgekehrt: Ihr
-        Typparameter ist ein einzelner Großbuchstabe und nichts Längeres.
-        <code>function pick[Item](a: Item) returns Item</code> wird mit
-        <computeroutput>unknown type: Item</computeroutput> (unbekannter
-        Typ) abgelehnt.</para>
+      <para><emphasis>Nicht erkannt</emphasis> wird dies: Eine Routine,
+        die einen Record mit einem solchen Namen zurückgibt, legt die Texte
+        und Container darin auf ihrer eigenen Page an, und die ist weg, wenn
+        der Aufrufer sie liest (<xref linkend="pitfalls-escape"/>). Geben Sie
+        dem Typ ein Wort als Namen.</para>
+      <para>Auch ein Typparameter darf ein Wort sein:
+        <code>function pick[Item](a: Item) returns Item</code>.</para>
     </section>
   </section>
 
@@ -535,34 +528,27 @@ exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-generic-named">
-      <title>Eine generische Funktion in einem Namensraum wird mit ihrem bloßen Namen aufgerufen</title>
-      <para><indexterm><primary>Generics</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Wird eine generische Funktion über
-        ihren Namensraum aufgerufen (<xref linkend="def-namespaces"/>),
-        entsteht sie nicht für den Typ ihres Arguments, und was sie
-        liefert, hat keine Bedeutung:</para>
+      <title>Ein Typ, den die Argumente nicht nennen, wird beim Aufruf geschrieben</title>
+      <para><indexterm><primary>Generics</primary></indexterm>Eine generische Funktion nimmt ihre Typen aus ihren Argumenten.
+        Einen Typparameter, der in keinem Parameter steht, nennt keines von
+        ihnen:</para>
       <programlisting>define Tools
 {
-    function count[T](a: Vector[T]) returns int
-        a.length as int
+    function bytes[T](n: int) returns int
+        n * (sizeof T as int)
 }
 
-print "`Tools.count(Vector[int](3))` elements"</programlisting>
-<screen>0 elements</screen>
-      <para>Dasselbe geschieht mit einer generischen Methode eines Records,
-        <code>s.count(v)</code>. Nennen Sie die Funktion in einem
-        <code>use</code> und rufen Sie sie mit ihrem bloßen Namen auf, oder
-        definieren Sie sie auf oberster Ebene:</para>
-      <programlisting>use elements.Tools.count
-
-define Tools
-{
-    function count[T](a: Vector[T]) returns int
-        a.length as int
-}
-
-print "`count(Vector[int](3))` elements"</programlisting>
-<screen>$ scaly run elements.scaly
-3 elements</screen>
+print "`Tools.bytes(3)`"</programlisting>
+<screen>$ scaly run bytes.scaly || echo "exit status $?"
+bytes.scaly:7:8: error: the arguments of 'Tools.bytes' do not say its type arguments: declared bytes[T](n: int)
+exit status 4</screen>
+      <para>Schreiben Sie die Typargumente hinter den Namen,
+        <code>Tools.bytes[u16](3)</code>; das ist 6. Das gilt für eine
+        Funktion in einem Namensraum, für eine Funktion eines Records, die
+        über den Namen des Records aufgerufen wird, und für eine freie. Eine
+        Methode, die an einem Wert aufgerufen wird, <code>s.count(v)</code>,
+        nimmt keine geschriebene Liste: Ihre Typen müssen aus den Argumenten
+        kommen.</para>
     </section>
 
     <section xml:id="pitfalls-generic-mixed">
@@ -580,13 +566,7 @@ print "`count(Vector[int](3))` elements"</programlisting>
 print "`larger(1.0, 2.5)`"</programlisting>
 <screen>2.5</screen>
       <para>Auch wer den Typ nennt, <code>larger[f64](1, 2.5)</code>,
-        wandelt die Argumente damit nicht um. Und eine generische Routine
-        der Standardbibliothek geht in einer anderen generischen Routine
-        schief: <code>allocate_slice[Cell[T]](page, n)</code> legt dort
-        einen Slice von <code>T</code> an, nicht von <code>Cell[T]</code>.
-        An <code>Slice[Cell[T]]</code> gebunden wird das abgelehnt, ohne
-        Typ gebunden nicht. Nehmen Sie stattdessen einen
-        <code>Vector[Cell[T]](n)</code>.</para>
+        wandelt die Argumente damit nicht um.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -1290,32 +1270,39 @@ print "`x_in(&amp;got)`"</programlisting>
     </section>
 
     <section xml:id="pitfalls-address-number">
-      <title>Eine Zahl hat nur in einem <code>var</code> eine Adresse</title>
-      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (Referenz auf einen Wert)</primary></indexterm><emphasis>Nicht erkannt.</emphasis> Eine Zahl, die mit
-        <code>let</code> gebunden oder als Parameter übergeben wurde, liegt
-        nirgends im Speicher. <code>&amp;</code> vor ihrem Namen reicht die
-        Zahl selbst weiter, als wäre sie eine Adresse, und das Programm
-        endet mit Status 139 oder liest etwas anderes:</para>
-      <programlisting role="fragment">procedure show(n: ref[int])
-    print "`n`"
-
-let five 5
-show(&amp;five)</programlisting>
-      <para>Kopieren Sie die Zahl in ein <code>var</code>, und nehmen Sie
-        dessen Adresse. Wird ein Record durch eine Referenz nur
-        gelesen, ist dieser Schritt nicht nötig: <code>&amp;p</code>
-        verweist auf eine Kopie, wenn <code>p</code> ein <code>let</code>
-        ist. Was eine Prozedur durch diese Referenz schreibt, kommt aber nie
-        bei <code>p</code> an, und zwei solche Referenzen auf ein und
-        dasselbe <code>p</code> sind nicht gleich. Einen Record, der
-        geändert werden soll, binden Sie mit <code>var</code>.</para>
+      <title>Die Adresse einer Zahl, die kein <code>var</code> ist, ist die einer Kopie</title>
+      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (Referenz auf einen Wert)</primary></indexterm>Eine Zahl, die mit <code>let</code> gebunden oder als
+        Parameter übergeben wurde, eine Konstante und das Ergebnis eines
+        Aufrufs liegen nirgends im Speicher. <code>&amp;</code> davor
+        liefert eine Referenz auf eine Kopie, und zum Lesen genügt
+        sie:</para>
       <programlisting>procedure show(n: ref[int])
     print "`n`"
 
 let five 5
-var copy five
-show(&amp;copy)</programlisting>
+show(&amp;five)</programlisting>
 <screen>5</screen>
+      <para>Was dorthin geschrieben wird, wäre verloren. Eine Routine, die
+        den Parameter als <code>mutable</code> deklariert, bekommt eine
+        solche Kopie deshalb nicht: <code>bump(&amp;five)</code> wird
+        abgelehnt mit <code>bump writes through this argument, and five
+        has no place of its own</code>. Kopieren Sie die Zahl in ein
+        <code>var</code>, und nehmen Sie dessen Adresse:</para>
+      <programlisting>procedure bump(mutable n: ref[int])
+    n := n + 1
+
+let five 5
+var copy five
+bump(&amp;copy)
+print "`copy`"</programlisting>
+<screen>6</screen>
+      <para>Bei einem Record wird das Zweite <emphasis>nicht
+        erkannt</emphasis>: Auch <code>&amp;p</code> verweist auf eine
+        Kopie, wenn <code>p</code> ein <code>let</code> ist, und was eine
+        Prozedur durch diese Referenz schreibt, kommt ohne Meldung nie bei
+        <code>p</code> an. Auch sind zwei solche Referenzen auf ein und
+        dasselbe <code>p</code> nicht gleich. Einen Record, der geändert
+        werden soll, binden Sie mit <code>var</code>.</para>
     </section>
 
     <section xml:id="pitfalls-other-type">

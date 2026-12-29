@@ -1,0 +1,73 @@
+; `&` of a number that has no place in memory -- a let, a parameter, a
+; constant, a result -- answers a copy in the frame. It answered the number
+; ITSELF as the address: status 139, or a wrong read.
+define LIMIT: int 41
+define Pair (a: int, b: i32)
+mutable level: f64 1.0
+
+function read(n: ref[int]) returns int
+    n
+function read_small(n: ref[i32]) returns int
+{
+    let v: i32 n
+    v as int
+}
+function read_real(n: ref[f64]) returns f64
+    n
+function read_flag(n: ref[bool]) returns bool
+    n
+function read_char(n: ref[char]) returns char
+    n
+function seven() returns int
+    7
+procedure bump(mutable n: ref[int])
+    n := n + 1
+procedure raise(mutable n: ref[f64])
+    n := n + 1.0
+
+function of_parameter(k: int, s: i32, d: f64, b: bool, c: char) returns bool
+    read(&k) = 3 and read_small(&s) = 4 and read_real(&d) = 2.5 and read_flag(&b) and read_char(&c) = "x"
+
+function of_let(p: Pair) returns int
+{
+    let five 5
+    let taken p.b
+    let r &five
+    read(&five) + read_small(&taken) + r
+}
+
+function of_results(k: int) returns int
+    read(&seven()) + read(&(k + 1)) + read(&5) + read(&LIMIT)
+
+function in_loop() returns int
+{
+    var sum 0
+    for i in 4
+        sum := sum + read(&i)
+    sum
+}
+
+procedure of_places() returns bool mutable level
+{
+    var n 1
+    bump(&n)
+    raise(&level)
+    n = 2 and read(&n) = 2 and level = 2.0
+}
+
+procedure run() mutable level
+{
+    if of_parameter(3, 4 as i32, 2.5, true, "x") = false
+        print "parameter"
+    else if of_let(Pair(1, 6 as i32)) <> 16
+        print "let"
+    else if of_results(1) <> 55
+        print "results"
+    else if in_loop() <> 6
+        print "loop"
+    else if of_places() = false
+        print "places"
+    else
+        print "PASS"
+}
+run()

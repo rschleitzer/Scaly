@@ -1,0 +1,35 @@
+; The float methods whose C++ is not one builtin: the bits of a number and
+; back, a product and sum in one go (relaxed: one rounding where the
+; processor has FMA, as the LLVM side takes it), a product's rounding error,
+; and atan2 of the library, which is written with them.
+function bits(x: f64) returns u64
+    x.to_bits()
+
+function bits32(x: f32) returns u32
+    x.to_bits()
+
+function back(b: u64) returns f64
+    b.float_from_bits()
+
+function back32(b: u32) returns f32
+    b.float_from_bits()
+
+function relaxed(a: f64, b: f64, c: f64) returns f64
+    a.mul_add(b, c)
+
+function relaxed32(a: f32, b: f32, c: f32) returns f32
+    a.mul_add(b, c)
+
+function lost(a: f64, b: f64) returns f64
+    a.mul_error(b)
+
+function lost32(a: f32, b: f32) returns f32
+    a.mul_error(b)
+
+let a: f64 1.000000000931322574615478515625
+let b: f32 1.0001220703125
+let half: f32 0.1
+print "`bits(a)` `bits32(b)` `bits(back(4614256656552045848))` `bits32(back32(1078530011))`"
+print "`bits(relaxed(a, 0.1, 0.3))` `bits32(relaxed32(b, half, b))`"
+print "`bits(lost(a, a))` `bits32(lost32(b, b))`"
+print "`bits(atan2(1.0, 0.0 - 2.0))` `bits(atan2(0.0 - 3.0, 4.0))`"

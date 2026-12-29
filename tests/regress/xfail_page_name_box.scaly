@@ -1,0 +1,13 @@
+; The box asks the same of its name: `&^n v` with a number.
+; xfail: not a page: n is int
+
+define Box (v: int)
+
+function boxed(n: int) returns int
+{
+    let b Box(3)
+    let r &^n b
+    r.v
+}
+
+print "`boxed(4)`"

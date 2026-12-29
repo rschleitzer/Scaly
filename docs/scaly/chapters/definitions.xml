@@ -195,7 +195,8 @@ print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 6
       The clause behind a signature takes the bare name of a global, not
       <literal>Ledger.booked</literal>. A namespace has no object, so its
       routines are declared without <literal>this</literal>. A generic
-      function in a namespace is a trap of its own
+      function is called through the namespace like any other; where its
+      arguments do not say its types, the types are written
       (<xref linkend="pitfalls-generic-named"/>).</para>
   </section>
 

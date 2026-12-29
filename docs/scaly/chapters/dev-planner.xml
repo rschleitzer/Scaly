@@ -423,26 +423,38 @@
         and <function>infer_type_arguments</function> matches them
         against the argument types position by position.
         <function>match_type_pattern</function> does one position: a
-        parameter type whose name is one capital letter binds that name
-        to the argument's type. That is how the pass knows a type
-        parameter (<function>is_generic_type_param_name</function>); it
-        does not look at the function's own list. Otherwise the two
+        parameter type whose name stands in the function's own list
+        (<function>declares_parameter</function>) binds that name to
+        the argument's type. Otherwise the two
         names must be equal, and then
         the generic arguments are matched pairwise, so
         <code>Vector[T]</code> against <code>Vector[int]</code> binds
         <code>T</code> and against <code>Array[int]</code> binds
-        nothing. The pass takes the candidate when the bindings found are
-        at least as many as the function's type parameters — a count:
-        it does not ask whether each parameter is bound, nor whether
-        two positions that bind one parameter bind it alike. Then
-        <function>instantiate_generic_function</function> pushes the
-        bindings and calls <function>plan_function</function>, which
-        records the instance among the planned routines.</para>
+        nothing. The pass takes the candidate when
+        each of the function's type parameters is bound
+        (<function>parameters_named_in</function>); it does not ask
+        whether two positions that bind one parameter bind it alike:
+        the first one counts. Then
+        <function>generic_instance_match</function> has
+        <function>instantiate_generic_function</function> put the
+        bindings in the place of those in force and call
+        <function>plan_function</function>, which records the instance
+        among the planned routines.</para>
       <para>A type parameter that stands only in the return type has
         nothing to be inferred from. The caller writes the list,
         <code>f[u64](n)</code>, and the overload choice binds it by
         position before any other pass
         (<function>instantiate_explicit_generic_call</function>).</para>
+      <para>A generic routine that a namespace, a record or a union
+        declares is resolved by
+        <function>generic_member_match</function>, which the lookup of a
+        method and those of a static ask first. It takes the generic
+        routine when a list is written or when no other routine of the
+        name takes the arguments, infers or binds the list in the same
+        way, and holds the arguments against the parameters. The
+        instance is planned with its owner: in the owner's scope, with
+        the owner's own type arguments bound, and with the owner in its
+        symbol.</para>
       <para><indexterm><primary>templates of generic routines</primary></indexterm>A generic function is planned once more, as written:
         <function>plan_function</function> (in
         <function>plan_function_planned</function>, which it wraps)
@@ -995,7 +1007,9 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         candidate only to compare them, in a routine that keeps nothing
         (<function>candidate_matches</function>);
         <function>check_function_match</function> builds the
-        <classname>MethodMatch</classname> for the winner alone.</para>
+        <classname>MethodMatch</classname> for the winner alone. The
+        passes that convert an argument leave the generic candidates
+        out, whose types come from the arguments as they are.</para>
     </section>
 
     <section xml:id="dev-planner-calls-methods">
@@ -1396,6 +1410,23 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         and
         <filename>tests/regress/xfail_address_of_cell_type.scaly</filename>,
         whose expected messages name the two types.</para>
+      <para>A number without a place — a <code>let</code>, a parameter, a
+        constant, a result — has no address of its own either, and no type
+        that is one already. The Emitter puts a copy into the frame and
+        answers its address. Two rules follow, and both ask
+        <function>number_without_place</function>. The type is that of a
+        reference into the frame, a parameter's too, so that the escape
+        check refuses to let it out. And
+        <methodname>WriteCensus.note_lost_write</methodname> refuses the
+        argument where the callee writes the parameter, since the write
+        would reach nothing the program can read again. A record is not
+        asked the second question. Held by
+        <filename>tests/regress/address_of_number.scaly</filename>;
+        the two refusals by
+        <filename>tests/regress/xfail_address_of_parameter_returned.scaly</filename>,
+        <filename>tests/regress/xfail_address_of_number_written.scaly</filename>
+        and
+        <filename>tests/regress/xfail_address_of_number_written_top.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-planner-must-reference">
@@ -1636,15 +1667,20 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         <function>report_generic_without_arguments</function> refuses a
         construction of a generic record without its arguments instead
         of constructing the template. A call or a construction must
-        never come out bound to a template. The inference pass does not
-        hold this by itself: it counts bindings
-        (<xref linkend="dev-planner-generics-functions"/>), so where one
-        type parameter is bound at two positions, another that no
-        position names is still left unbound, and its
-        <code>sizeof</code> is the placeholder's.</para>
+        never come out bound to a template. So a way to resolve a call
+        that meets a routine with type parameters of its own hands it to
+        <function>generic_instance_match</function>, which answers an
+        instance; and where a type parameter is neither written nor said
+        by an argument, the call is refused. That goes for the members
+        of a namespace and of a record too: a call that takes the
+        declaration as it stands compiles, runs an empty body and
+        answers any number.</para>
       <para>Held by
         <filename>tests/regress/generic_free_function.scaly</filename>,
-        <filename>tests/regress/generic_free_function_widths.scaly</filename>
+        <filename>tests/regress/generic_free_function_widths.scaly</filename>,
+        <filename>tests/regress/generic_member_call.scaly</filename>,
+        <filename>tests/regress/xfail_generic_free_unsaid.scaly</filename>,
+        <filename>tests/regress/xfail_generic_member_unsaid.scaly</filename>
         and
         <filename>tests/regress/xfail_generic_without_arguments.scaly</filename>.</para>
     </section>
@@ -1667,6 +1703,56 @@ missing.scaly:5:7: error: function not found: shwo</screen>
         owes the same call.</para>
       <para>Held by
         <filename>tests/regress/generic_nested_instance.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-bindings">
+      <title>An Instance Is Planned Under Its Own Bindings Alone</title>
+      <para><indexterm><primary>rules of the Planner for generics</primary><secondary>the bindings of an instance</secondary></indexterm>Nearly every generic routine calls its type parameter
+        <code>T</code>, and <property>type_substitutions</property>
+        answers the first entry of a name. Bindings that are only added
+        behind those in force are therefore not seen: in an instance for
+        <code>int</code>, <code>allocate_slice[Rec[T]]</code> would make
+        a slice of <code>int</code>, and every element would be read and
+        written at the wrong stride, without a message. So
+        <function>own_type_bindings</function> puts the bindings of the
+        routine, and those of the generic type that declares it, in the
+        place of the caller's, and
+        <function>restore_type_bindings</function> brings these back;
+        <function>instantiate_generic</function> does the same for a type
+        where a parameter of its name is bound to something else. The
+        caller's locals, its record and its namespace are set aside with
+        them. A binding that itself mentions a type parameter, as in a
+        template, is not planned under at all: <code>T</code> bound to
+        <code>Rec[T]</code> has no end, so
+        <function>generic_instance_match</function> makes only the
+        signature and puts the type in afterwards, once.</para>
+      <para>Held by
+        <filename>tests/regress/generic_foreign_binding.scaly</filename>,
+        <filename>tests/regress/generic_member_call.scaly</filename>
+        and
+        <filename>tests/regress/xfail_generic_endless.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-parameter">
+      <title>A Type Parameter Is Known by Its Missing Symbol, Not by One Letter</title>
+      <para><indexterm><primary>rules of the Planner for generics</primary><secondary>what a type parameter is</secondary></indexterm>A check that leaves a value alone because its type is
+        still a type parameter asks
+        <function>is_type_parameter</function> of the planned type: a
+        parameter nothing binds has no symbol, a record has one
+        (<xref linkend="dev-planner-must-identity"/>). Asked of the name,
+        <function>is_generic_type_param_name</function>, a record
+        <code>P</code> passes for a parameter: its constructions are
+        not counted, its operators are not found, and nothing says so.
+        The question of the name is left where only a type as written
+        is at hand. <function>needs_implicit_return_page</function> is
+        such a place, and it is a gap: a routine that returns a record
+        of one letter gets no caller page.</para>
+      <para>Held by
+        <filename>tests/regress/one_letter_type.scaly</filename>,
+        <filename>tests/regress/xfail_one_letter_count.scaly</filename>
+        and
+        <filename>tests/regress/xfail_one_letter_component.scaly</filename>.
+        No test holds the gap.</para>
     </section>
 
     <section xml:id="dev-planner-must-template">

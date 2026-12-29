@@ -211,8 +211,10 @@ print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 6
       Signatur nimmt den bloßen Namen einer globalen Variable, nicht
       <literal>Ledger.booked</literal>. Zu einem Namensraum gibt es kein
       Objekt, deshalb werden seine Routinen ohne <literal>this</literal>
-      deklariert. Eine generische Funktion in einem Namensraum ist eine
-      eigene Falle (<xref linkend="pitfalls-generic-named"/>).</para>
+      deklariert. Eine generische Funktion wird über den
+      Namensraum aufgerufen wie jede andere; wo ihre Argumente ihre Typen
+      nicht nennen, werden die Typen geschrieben
+      (<xref linkend="pitfalls-generic-named"/>).</para>
   </section>
 
   <section xml:id="def-extern">

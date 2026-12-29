@@ -1,0 +1,8 @@
+; The copy lies in the frame, a parameter's too: its address leaves no routine.
+; xfail: reference into a local page escapes via return
+
+function keep(k: int) returns ref[int]
+    &k
+
+let r keep(4)
+print "`r`"

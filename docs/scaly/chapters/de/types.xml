@@ -635,26 +635,17 @@ function process(x: int) returns int throws E
       <programlisting>
 throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</programlisting>
       <para>Auch was ein geworfener Wert enthält, muss die Routine überleben,
-        und dafür sorgt der Compiler noch nicht überall. In zwei Fällen bleibt
-        eine Zeichenkette, die die Routine für den Fehler zusammensetzt, in
-        der Region der Routine: wenn deren eigenes Ergebnis ein einfacher Wert
-        wie eine Zahl ist, und ebenso, wenn die Zeichenkette an einen Namen
-        gebunden wird, bevor sie geworfen wird. Das gilt mit dem Suffix wie
-        ohne das Suffix, und wenn der Aufrufer die Zeichenkette liest, ist sie
-        verschwunden. Bauen Sie eine solche Zeichenkette mit
-        <literal>#</literal> in der Region des Aufrufers
-        (<xref linkend="types-lifetime-explicit"/>):</para>
+        und dafür sorgt der Compiler: Eine Zeichenkette oder ein Container,
+        den die Routine für den Fehler baut, im Werfen selbst oder vorher an
+        einen Namen gebunden, liegt in der Region des Aufrufers. Eine Marke
+        ist dafür nicht nötig:</para>
       <programlisting>
-throw ParseError.InvalidSyntax(String#("expected `n`"))</programlisting>
-      <para>Das ist lange genug für einen Aufrufer, der den Fehler selbst
-        behandelt. Es ist nicht lange genug für einen, der den Fehler
-        weiterwirft (<xref linkend="types-errors-propagate"/>): Die
-        Zeichenkette liegt in der Region dieses Aufrufers und ist
-        verschwunden, wenn der nächste Aufrufer sie liest. Ein Text, der ein
-        einfaches Literal ist wie in
-        <literal>ParseError.InvalidSyntax("expected a number")</literal>,
-        braucht kein <literal>#</literal> und darf weitergeworfen
-        werden.</para>
+throw ParseError.InvalidSyntax("expected `n`")</programlisting>
+      <para>Ein Aufrufer, der den Fehler weiterwirft
+        (<xref linkend="types-errors-propagate"/>), unverändert oder als Teil
+        eines eigenen Fehlers, reicht die Region seines eigenen Aufrufers
+        nach unten weiter. So ist die Zeichenkette noch da, wenn der Fehler
+        am Ende behandelt wird.</para>
     </section>
   </section>
 
@@ -916,9 +907,8 @@ function dangling() returns pointer[int]
             bestimmtes, länger lebendes Objekt gebunden, etwa an eine
             Sammlung, in der der Wert abgelegt wird. In einer Methode ist
             <literal>^this</literal> die Region, in der der Empfänger lebt.
-            Jeder andere Name muss eine Speicherseite enthalten: ein mit
-            <literal>let</literal> gebundener Name, ein Parameter oder ein
-            Feld des Empfängers, vom Typ <literal>ref[Page]</literal> oder
+            Jeder andere Name muss eine Speicherseite enthalten: ein lokaler
+            Name, ein Parameter oder ein Feld des Empfängers, vom Typ <literal>ref[Page]</literal> oder
             <literal>pointer[Page]</literal>.</para></listitem>
         </varlistentry>
         <varlistentry>
@@ -969,16 +959,14 @@ for b in shelf.boxes
     sum := sum + b.v
 print "`sum`"                          ; 6
       </programlisting>
-      <para>Die Sammlung selbst ist keine Speicherseite. Der Compiler lehnt
-        <literal>Box^boxes(v)</literal> heute nicht ab, aber das Programm ist
-        falsch: Wenn es läuft, wird es vom System beendet oder rechnet mit
-        Zahlen ohne Bedeutung weiter. Dasselbe geschieht heute bei
-        <literal>Box^page(3)</literal>, wenn <literal>page</literal> mit
-        <literal>var</literal> gebunden wurde: Binden Sie eine Speicherseite
-        mit <literal>let</literal>. Auch lebt nicht jeder Wert auf einer
-        Speicherseite: Ein <literal>Array</literal> tut es und ebenso ein
-        Record, der eines enthält; ein lokaler Record aus einfachen Werten
-        dagegen lebt auf dem Stack und hat keine Seite, nach der man fragen
+      <para>Die Sammlung selbst ist keine Speicherseite, und
+        <literal>Box^boxes(v)</literal> wird abgelehnt: Die Meldung
+        <literal>not a page</literal> nennt den Namen und seinen Typ. Der
+        Compiler nimmt die Seite nicht von selbst aus der Sammlung, denn
+        nicht jeder Wert lebt auf einer Speicherseite: Ein
+        <literal>Array</literal> tut es und ebenso ein Record, der eines
+        enthält; ein lokaler Record aus einfachen Werten dagegen lebt auf
+        dem Stack und hat keine Seite, nach der man fragen
         könnte.</para>
     </section>
 

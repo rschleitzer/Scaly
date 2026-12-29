@@ -1,0 +1,8 @@
+; ... and its components are compared with the fields: the pointer of a text
+; was taken for a String (one_letter_type.scaly).
+; xfail: positional construction: int cannot fill T.s, which is declared String
+
+define T(var s: String)
+
+let t T(5)
+print "made\n"

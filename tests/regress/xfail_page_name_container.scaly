@@ -1,0 +1,14 @@
+; A container is not the page it lives on: `^list` handed the variable itself
+; to the allocator, and the program died or read numbers without meaning.
+; xfail: not a page: list is Array[int]
+
+define Pair (x: int, y: int)
+
+function sum() returns int
+{
+    let list Array[int]()
+    let p Pair^list(1, 2)
+    p.x + p.y
+}
+
+print "`sum()`"

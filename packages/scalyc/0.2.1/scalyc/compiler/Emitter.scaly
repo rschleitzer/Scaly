@@ -2452,6 +2452,32 @@ define Emitter
             -1
         }
 
+        ; page_in_slot#: the page a name of a `^name` stands for.
+        ; A `var`-bound page name resolves to its stack SLOT, not to the page:
+        ; lookup_variable returns the alloca for a mutable binding and the SSA
+        ; value for a `let`. Handing the slot on unloaded made the whole
+        ; construction allocate from the ADDRESS OF THE VARIABLE:
+        ; Page.allocate wrote a page header over the frame. `let ep p`
+        ; worked, `var ep p` corrupted memory or died, with nothing said.
+        ; Only a slot that HOLDS a pointer is loaded, so an SSA parameter (the
+        ; usual `this`) and a by-value struct alloca are untouched. Both
+        ; readers of a page name ask here: resolve_reference_page# (calls and
+        ; boxes) and region_alloc_life# (constructions by position).
+        ; Gate page_name_in_var.
+        procedure page_in_slot(mutable this, mutable val: LLVMValueRef) returns LLVMValueRef
+        {
+            let slot LLVMIsAAllocaInst(val)
+            if slot = null
+                return val
+            let slot_ty LLVMGetAllocatedType(val)
+            if slot_ty = null
+                return val
+            if LLVMGetTypeKind(slot_ty) <> LLVMTypeKind.Pointer()
+                return val
+            let ptr_ty LLVMPointerTypeInContext(context, 0)
+            LLVMBuildLoad2(builder, ptr_ty, val, "page.var.load")
+        }
+
         procedure resolve_reference_page(mutable this, mutable ref_name: String) returns LLVMValueRef
         {
             let nv lookup_variable ref_name
@@ -2479,28 +2505,7 @@ define Emitter
                 let ptr_ty LLVMPointerTypeInContext(context, 0)
                 return LLVMBuildLoad2(builder, ptr_ty, field_ptr, "page.load")
             }
-            var page_val nv
-            ; A `var`-bound page name resolves to its stack SLOT, not to the page:
-            ; lookup_variable returns the alloca for a mutable binding and the SSA
-            ; value for a `let`. Handing the slot on unloaded made the whole
-            ; construction allocate from the ADDRESS OF THE VARIABLE —
-            ; scaly_force_frame returned the stack slot as the "page" and
-            ; Page.allocate then wrote a page header over the frame. `let ep p`
-            ; worked, `var ep p` corrupted memory or SIGSEGVed, with nothing said
-            ; (2026-08-04; the workaround note in Array.scaly is what this cost).
-            ; Only a slot that HOLDS a pointer is loaded, so an SSA parameter (the
-            ; usual `this`) and a by-value struct alloca are untouched.
-            let slot LLVMIsAAllocaInst(page_val)
-            if slot <> null
-            {
-                let slot_ty LLVMGetAllocatedType(page_val)
-                if slot_ty <> null
-                    if LLVMGetTypeKind(slot_ty) = LLVMTypeKind.Pointer()
-                    {
-                        let sptr_ty LLVMPointerTypeInContext(context, 0)
-                        page_val := LLVMBuildLoad2(builder, sptr_ty, page_val, "page.var.load")
-                    }
-            }
+            var page_val this.page_in_slot(nv)
             if ref_name = "this"
             {
                 this.check_receiver_fits_page()
@@ -6297,6 +6302,19 @@ define Emitter
             false
         }
 
+        ; signature_has_unbound_type#: does a parameter or the result mention
+        ; a type parameter nothing bound (Planner.is_type_parameter#)?
+        function signature_has_unbound_type(func: PlannedFunction) returns bool
+        {
+            if func.input <> null
+                for item in (*func.input)
+                {
+                    if item.item_type <> null and Planner.type_mentions_generic_param((*item.item_type))
+                        return true
+                }
+            func.return_type <> null and Planner.type_mentions_generic_param((*func.return_type))
+        }
+
         function type_has_resolved_letter(t: PlannedType) returns bool
         {
             if t.name.get_length() = 1
@@ -6384,6 +6402,10 @@ define Emitter
             ; function whose signature carried one lost its body to the empty
             ; stub, at rc 0 (2026-09-29, the production-stack L1 cache).
             var i: size_t 2
+            ; a routine of a one-letter record or namespace (`_ZN1T4makeEi`):
+            ; no type parameter owns a routine
+            if n > 5 and mangled.starts_with("_ZN1") and mangled.get(5) >= ("0" as char) and mangled.get(5) <= ("9" as char)
+                i := 5
             while i < n
             {
                 let c mangled.get i
@@ -7893,11 +7915,13 @@ define Emitter
                     ; whichever comes first. The name marker alone cannot tell
                     ; them apart; a signature that carries a RESOLVED one-letter
                     ; concept (`T` with a mangled name) is real, not a template.
-                    if is_uninstantiated_template(func.mangled_name)
-                    {
-                        if Emitter.signature_has_resolved_letter(func) = false
-                            return true
-                    }
+                    ; And a parameter of its own that stands in the signature
+                    ; unresolved says it whatever its name is: `pick[Item]`,
+                    ; or `add[T](this, x: T)` of a record `R`.
+                    if Emitter.signature_has_unbound_type(func)
+                        return true
+                    if is_uninstantiated_template(func.mangled_name) and Emitter.signature_has_resolved_letter(func) = false
+                        return true
                     if is_concept_template(func.mangled_name)
                         return true
                     ; Emit the function body
@@ -14543,7 +14567,7 @@ define Emitter
                             }
                         }
                     }
-                    ; `&g` on a mutable module global of INTEGER type is the
+                    ; `&g` on a module global or constant that is a NUMBER is the
                     ; global's ADDRESS (2026-09-19). emit_global_ref LOADS a mutable
                     ; global, and `&` then fell through with that value, so
                     ; `scaly_atomic_add_u64(&counter, 1)` did its atomicrmw on the
@@ -14556,9 +14580,11 @@ define Emitter
                             {
                                 let agv LLVMGetNamedGlobal(llvm_module, ag.mangled_name.c_data())
                                 if agv <> null
-                                    if LLVMIsGlobalConstant(agv) = 0
-                                        if LLVMGetTypeKind(LLVMGlobalGetValueType(agv)) = LLVMTypeKind.Integer()
-                                            return agv
+                                {
+                                    let ag_kind LLVMGetTypeKind(LLVMGlobalGetValueType(agv))
+                                    if ag_kind = LLVMTypeKind.Integer() or ag_kind = LLVMTypeKind.Double() or ag_kind = LLVMTypeKind.Float()
+                                        return agv
+                                }
                             }
                             else
                                 0
@@ -14984,10 +15010,15 @@ define Emitter
             ; alloca pointer. Mirrors stage-0's `addr.tmp` pattern
             ; (Emitter.cpp ~3735) — required for `let n T(); let p &n` then
             ; `(*p).field` to round-trip through opaque ptr correctly.
+            ; A NUMBER without a place of its own (a `let`, a parameter, a
+            ; result) is spilled the same way: until then `&five` answered the
+            ; number itself as the address. Whatever is no pointer has none;
+            ; that the copy is read and never written is WriteCensus's to say
+            ; (note_lost_write#). Gate address_of_number.
             if op_name = "&"
             {
                 let op_kind LLVMGetTypeKind(LLVMTypeOf op)
-                if op_kind = LLVMTypeKind.Struct()
+                if op_kind <> LLVMTypeKind.Pointer() and op_kind <> LLVMTypeKind.Void()
                 {
                     let tmp entry_alloca(LLVMTypeOf op, "addr.tmp")
                     LLVMBuildStore(builder, op, tmp)
@@ -16692,7 +16723,11 @@ define Emitter
                     page_val_raw := force_frame(local_frame)
                 }
                 if life_is_local = false
-                    page_val_raw := lookup_variable page_var_name
+                {
+                    let named lookup_variable(page_var_name)
+                    if named <> null
+                        page_val_raw := this.page_in_slot(named)
+                }
                 ; A `^field` page sigil (host is a receiver member, not a local/param)
                 ; misses the variable table — resolve it as a field of `this`. Keeps
                 ; `return X^host()` (host a pointer[Page] field) on the receiver's page

@@ -288,6 +288,24 @@ template <> struct VectorIterator<int64_t>
 };
 #endif
 
+#ifndef SCALY_TYPE_Slice_Luint8__t_R
+#define SCALY_TYPE_Slice_Luint8__t_R
+template <> struct Slice<uint8_t>
+{
+    uint64_t length;
+    uint8_t* data;
+};
+#endif
+
+#ifndef SCALY_TYPE_SliceIterator_Luint8__t_R
+#define SCALY_TYPE_SliceIterator_Luint8__t_R
+template <> struct SliceIterator<uint8_t>
+{
+    Slice<uint8_t> slice;
+    uint64_t position;
+};
+#endif
+
 #ifndef SCALY_TYPE_Slice_Lint64__t_R
 #define SCALY_TYPE_Slice_Lint64__t_R
 template <> struct Slice<int64_t>
@@ -458,12 +476,20 @@ template <> struct Slot<String>
 };
 #endif
 
-#ifndef SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
-template <> struct VectorIterator<List<Slot<String>>>
+#ifndef SCALY_TYPE_Node_LSlot_LString_R_R
+#define SCALY_TYPE_Node_LSlot_LString_R_R
+template <> struct Node<Slot<String>>
 {
-    Vector<List<Slot<String>>>* vector;
-    uint64_t position;
+    Slot<String> element;
+    Node<Slot<String>>* next;
+};
+#endif
+
+#ifndef SCALY_TYPE_ListIterator_LSlot_LString_R_R
+#define SCALY_TYPE_ListIterator_LSlot_LString_R_R
+template <> struct ListIterator<Slot<String>>
+{
+    Node<Slot<String>>* current;
 };
 #endif
 
@@ -476,29 +502,12 @@ template <> struct List<Slot<String>>
 };
 #endif
 
-#ifndef SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
-template <> struct Node<List<Slot<String>>>
+#ifndef SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_VectorIterator_LList_LSlot_LString_R_R_R
+template <> struct VectorIterator<List<Slot<String>>>
 {
-    List<Slot<String>> element;
-    Node<List<Slot<String>>>* next;
-};
-#endif
-
-#ifndef SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
-template <> struct ListIterator<List<Slot<String>>>
-{
-    Node<List<Slot<String>>>* current;
-};
-#endif
-
-#ifndef SCALY_TYPE_List_LList_LSlot_LString_R_R_R
-#define SCALY_TYPE_List_LList_LSlot_LString_R_R_R
-template <> struct List<List<Slot<String>>>
-{
-    Node<List<Slot<String>>>* head;
-    Node<List<Slot<String>>>* tail;
+    Vector<List<Slot<String>>>* vector;
+    uint64_t position;
 };
 #endif
 
@@ -539,29 +548,38 @@ template <> struct Array<List<Slot<String>>>
 };
 #endif
 
+#ifndef SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_Node_LList_LSlot_LString_R_R_R
+template <> struct Node<List<Slot<String>>>
+{
+    List<Slot<String>> element;
+    Node<List<Slot<String>>>* next;
+};
+#endif
+
+#ifndef SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_ListIterator_LList_LSlot_LString_R_R_R
+template <> struct ListIterator<List<Slot<String>>>
+{
+    Node<List<Slot<String>>>* current;
+};
+#endif
+
+#ifndef SCALY_TYPE_List_LList_LSlot_LString_R_R_R
+#define SCALY_TYPE_List_LList_LSlot_LString_R_R_R
+template <> struct List<List<Slot<String>>>
+{
+    Node<List<Slot<String>>>* head;
+    Node<List<Slot<String>>>* tail;
+};
+#endif
+
 #ifndef SCALY_TYPE_Vector_LList_LSlot_LString_R_R_R
 #define SCALY_TYPE_Vector_LList_LSlot_LString_R_R_R
 template <> struct Vector<List<Slot<String>>>
 {
     uint64_t length;
     List<Slot<String>>* data;
-};
-#endif
-
-#ifndef SCALY_TYPE_Node_LSlot_LString_R_R
-#define SCALY_TYPE_Node_LSlot_LString_R_R
-template <> struct Node<Slot<String>>
-{
-    Slot<String> element;
-    Node<Slot<String>>* next;
-};
-#endif
-
-#ifndef SCALY_TYPE_ListIterator_LSlot_LString_R_R
-#define SCALY_TYPE_ListIterator_LSlot_LString_R_R
-template <> struct ListIterator<Slot<String>>
-{
-    Node<Slot<String>>* current;
 };
 #endif
 
@@ -1179,24 +1197,6 @@ template <> struct HashMapBuilder<String, uint64_t>
 {
     uint64_t length;
     Vector<List<Slot<KeyValuePair<String, uint64_t>>>>* slots;
-};
-#endif
-
-#ifndef SCALY_TYPE_Slice_Luint8__t_R
-#define SCALY_TYPE_Slice_Luint8__t_R
-template <> struct Slice<uint8_t>
-{
-    uint64_t length;
-    uint8_t* data;
-};
-#endif
-
-#ifndef SCALY_TYPE_SliceIterator_Luint8__t_R
-#define SCALY_TYPE_SliceIterator_Luint8__t_R
-template <> struct SliceIterator<uint8_t>
-{
-    Slice<uint8_t> slice;
-    uint64_t position;
 };
 #endif
 

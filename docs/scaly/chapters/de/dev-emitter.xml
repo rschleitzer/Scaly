@@ -1611,7 +1611,8 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         (<function>is_concept_template</function>,
         <function>is_uninstantiated_template</function>, das eine Vorlage an
         dem Typparameter aus einem Buchstaben erkennt, der in ihrem Symbol
-        übrig ist), und <function>emit_template_stubs</function> gibt jeder
+        übrig ist, und <function>signature_has_unbound_type</function>, das
+        sie am Typ eines Parameters erkennt, den nichts aufgelöst hat), und <function>emit_template_stubs</function> gibt jeder
         von ihnen, die am Ende noch deklariert ist, einen leeren Rumpf, der
         0 zurückgibt.</para>
       <para>Die Typen einer Vorlage sind nicht aufgelöst; ein Rumpf, der aus

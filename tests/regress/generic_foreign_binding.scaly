@@ -1,0 +1,52 @@
+; Regression: the type parameter of a generic routine is its own, also where
+; the routine that calls it has one of the same name. `allocate_slice[Rec[T]]`
+; in a generic body bound the callee's `T` to the CALLER's and made a slice of
+; `T`: what was written and read lay at the wrong stride. A typed binding of it
+; was refused.
+;
+; Expected: PASS
+
+use scaly.memory.Page
+
+define Rec[T](a: T, b: T, c: T)
+
+function size_through[T](x: T, n: int) returns int
+    n * (sizeof T as int)
+
+function widened[T](x: T) returns int
+    size_through(1 as i64, 100) + size_through(x, 1)
+
+function filled[T](host: ref[Page], x: T) returns int
+{
+    var s: Slice[Rec[T]] allocate_slice[Rec[T]](host, 4)
+    var u allocate_slice[Rec[T]](host, 4)
+    var i 0
+    while i < 4
+    {
+        s.put(i as size_t, Rec[T](i as T, x, (i + 10) as T))
+        u.put(i as size_t, Rec[T](x, x, i as T))
+        i := i + 1
+    }
+    var sum 0
+    for r in s
+        sum := sum + (r.a as int) * 100 + (r.c as int)
+    let first u[0]
+    let last u[3]
+    sum + (first.a as int) + (last.c as int)
+}
+
+function check(host: ref[Page]) returns int
+{
+    if widened(1 as u8) <> 801: return 1
+    if filled(host, 5) <> 654: return 2
+    if filled(host, 5 as u8) <> 654: return 3
+    if filled(host, 5 as i32) <> 654: return 4
+    0
+}
+
+let rp Page.allocate_root_page()
+let n check(rp as ref[Page])
+if n = 0
+    print "PASS\n"
+else
+    print "FAIL `n`\n"

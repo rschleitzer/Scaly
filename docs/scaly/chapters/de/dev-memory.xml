@@ -407,7 +407,7 @@
         Routine, die es nicht sagt, entscheidet
         <methodname>Planner.function_needs_caller_page</methodname>, und
         jede Stelle, die einen Aufruf oder eine Definition plant, fragt
-        dort, damit beide übereinstimmen. Acht Regeln werden der Reihe nach
+        dort, damit beide übereinstimmen. Neun Regeln werden der Reihe nach
         geprüft, und die erste, die zutrifft, gewährt die Seite:</para>
       <orderedlist>
         <listitem><para><function>needs_implicit_return_page</function>:
@@ -469,6 +469,17 @@
           konnte die Regel dem Aufruf nicht folgen, so wird der Aufruf
           abgelehnt
           (<methodname>Planner.report_lost_store_page</methodname>).</para></listitem>
+        <listitem><para><methodname>Planner.throws_built_value</methodname>:
+          Die Routine wirft einen Fehler, der eine Zeichenkette, einen
+          Container oder eine Referenz enthalten kann, und wenigstens einer
+          ihrer geworfenen Werte enthält mehr als Literale. Der Rückgabetyp
+          sagt darüber nichts: Eine Routine mit
+          <literal>returns int throws E</literal> gibt den Text in
+          <literal>E</literal> trotzdem heraus. Auch eine Routine, die einen
+          gefangenen Fehler weiterwirft, braucht die Seite, und
+          <methodname>Planner.promote_caught_call</methodname> übergibt sie
+          dem Aufruf, dessen Fehler gefangen wird
+          (<filename>tests/regress/thrown_built_value.scaly</filename>).</para></listitem>
       </orderedlist>
       <para>Auf eine Routine eines anderen Pakets werden die Regeln nicht
         angewendet; ihre Schnittstelle enthält die Antwort, die sich beim
@@ -1395,6 +1406,22 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         noch ein Feld ist, ist ein Fehler und keine Konstruktion, die
         stillschweigend wegfällt
         (<filename>tests/regress/xfail_unknown_page_name.scaly</filename>).</para>
+      <para>Auch ein Name, der bekannt ist, muss eine Speicherseite
+        enthalten: Der Emitter reicht seinen Inhalt unverändert an
+        <code>Page.allocate</code> weiter, und die Bytes eines Containers
+        oder einer Zahl würden beschrieben, als wären sie der Kopf einer
+        Seite. <methodname>Planner.names_a_page</methodname> verlangt genau
+        eine Referenz auf eine <code>Page</code>, in jeder ihrer
+        Schreibweisen, und ein <code>var</code> wird zuerst aus seinem Platz
+        geladen (<methodname>Emitter.page_in_slot</methodname>). Eine neue
+        Art, den Namen einer Seite zu schreiben, geht durch beide. Das
+        sichern
+        <filename>tests/regress/xfail_page_name_container.scaly</filename>,
+        <filename>tests/regress/xfail_page_name_field.scaly</filename>
+        und
+        <filename>tests/regress/xfail_page_name_box.scaly</filename>;
+        was erlaubt bleibt, sichert
+        <filename>tests/regress/page_name_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-memory-must-resident">

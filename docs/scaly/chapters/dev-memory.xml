@@ -374,7 +374,7 @@
         routine that does not,
         <methodname>Planner.function_needs_caller_page</methodname>
         decides, and every place that plans a call or a definition asks
-        it, so that both agree. Eight rules are asked in order, and the
+        it, so that both agree. Nine rules are asked in order, and the
         first that holds grants the page:</para>
       <orderedlist>
         <listitem><para><function>needs_implicit_return_page</function>:
@@ -432,6 +432,16 @@
           state to a callee that keeps what it builds, and the rule
           could not follow the call, the call is refused
           (<methodname>Planner.report_lost_store_page</methodname>).</para></listitem>
+        <listitem><para><methodname>Planner.throws_built_value</methodname>:
+          the routine throws an error that can hold a string, a container
+          or a reference, and one of its throws carries more than literals.
+          The return type says nothing of it: a routine that
+          <literal>returns int throws E</literal> hands out the text of
+          <literal>E</literal> all the same. A routine that throws a caught
+          error on needs the page too, and
+          <methodname>Planner.promote_caught_call</methodname> hands it to
+          the call whose error it catches
+          (<filename>tests/regress/thrown_built_value.scaly</filename>).</para></listitem>
       </orderedlist>
       <para>A routine of another package is not asked the rules; its
         interface carries the answer its own compilation reached
@@ -1295,6 +1305,21 @@ scaly build --release stamp.scaly -o stamp &amp;&amp; ./stamp</programlisting>
         nor a field is an error and not a construction dropped in
         silence
         (<filename>tests/regress/xfail_unknown_page_name.scaly</filename>).</para>
+      <para>A name that is in scope has to hold a page, too: the Emitter
+        hands what it holds to <code>Page.allocate</code> as it is, and the
+        bytes of a container or a number would be written as if they were
+        the header of a page.
+        <methodname>Planner.names_a_page</methodname> asks for one
+        reference to a <code>Page</code>, in any of its spellings, and a
+        <code>var</code> is loaded from its slot first
+        (<methodname>Emitter.page_in_slot</methodname>). A new way to write
+        a page's name goes through both. Held by
+        <filename>tests/regress/xfail_page_name_container.scaly</filename>,
+        <filename>tests/regress/xfail_page_name_field.scaly</filename>
+        and
+        <filename>tests/regress/xfail_page_name_box.scaly</filename>;
+        what stays legal, by
+        <filename>tests/regress/page_name_ok.scaly</filename>.</para>
     </section>
 
     <section xml:id="dev-memory-must-resident">

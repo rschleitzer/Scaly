@@ -89,6 +89,10 @@ define WriteCensus
         ; a note per site, the way the parameter and global rules report
         var cur_let_bad: Array[String]
         var cur_let_offsets: Array[size_t]
+        ; check mode: arguments `&n` of a number that has no place, handed to
+        ; a parameter the callee writes (note_lost_write#)
+        var cur_lost: Array[String]
+        var cur_lost_offsets: Array[size_t]
         ; locals of the body walked whose ADDRESS was taken so far (`&x`), in
         ; program order: from there on the object is published (note_let_store#)
         var cur_addr_taken: Array[String]
@@ -268,6 +272,8 @@ define WriteCensus
             let_texts := Array[String]^this()
             let_fns := Array[size_t]^this()
             cur_let_bad := Array[String]^this()
+            cur_lost := Array[String]^this()
+            cur_lost_offsets := Array[size_t]^this()
             cur_let_offsets := Array[size_t]^this()
             cur_addr_taken := Array[String]^this()
             cur_file_hint := String^this("")
@@ -393,6 +399,7 @@ define WriteCensus
             if check_mode
             {
                 this.run_check(model)
+                this.check_top_statements(plan.statements, model.module_.file)
                 return
             }
             let fns plan.functions
@@ -3417,6 +3424,8 @@ define WriteCensus
                 if a_ptr <> null
                 {
                     let a a_ptr.unwrap()
+                    if counts and conservative = false
+                        this.note_lost_write(a, call.name)
                     if counts
                         if WriteCensus.is_scalar(a.result_type) = false
                             if this.is_local_value(a) = false
@@ -3435,6 +3444,99 @@ define WriteCensus
                 i := i + 1
             }
             this.hit(op.loc.start, String("w-call"), m, WriteCensus.join("-> ", call.name))
+        }
+
+        ; One error for each argument note_lost_write# found in the body walked.
+        procedure report_lost_writes(mutable this: WriteCensus)
+        {
+            var i: size_t 0
+            while i < cur_lost.length
+            {
+                n_violations := n_violations + 1
+                let text cur_lost[i]
+                this.record(cur_lost_offsets[i], text)
+                i := i + 1
+            }
+        }
+
+        ; The statements at the top of a program are no routine of the plan:
+        ; they have no signature to be held against, and only a write that is
+        ; lost is asked there.
+        procedure check_top_statements(mutable this: WriteCensus, stmts: ref[Vector[PlannedStatement]]?, file: String)
+        {
+            if stmts = null
+                return
+            current_file := String^this(file)
+            cur_input := null
+            cur_page := String^this("_rp")
+            cur_name := String^this("")
+            cur_file_hint := String^this(file)
+            cur_pure := false
+            cur_allowed := 0 - (1 as u64)
+            cur_allowed_g := null
+            cur_page_mask := cur_allowed
+            loc_names := Array[String]^this()
+            loc_masks := Array[u64]^this()
+            loc_is := Array[u64]^this()
+            loc_globals := Array[String]^this()
+            cur_lost := Array[String]^this()
+            cur_lost_offsets := Array[size_t]^this()
+            let was_reporting reporting
+            reporting := false
+            var i: size_t 0
+            while i < stmts.length
+            {
+                let s_ptr stmts.get i
+                if s_ptr <> null
+                    this.find_statement(s_ptr.unwrap())
+                i := i + 1
+            }
+            reporting := was_reporting
+            this.report_lost_writes()
+        }
+
+        ; note_lost_write#: `bump(&n)` where bump writes its parameter and `n`
+        ; is a number without a place -- a `let`, a parameter, a result. What
+        ; `&` answers there is a copy (Planner.number_without_place#), so the
+        ; write would reach nothing the program can read again.
+        procedure note_lost_write(mutable this: WriteCensus, a: PlannedOperand, callee: String)
+        {
+            if check_mode = false
+                return
+            if a.member_access <> null and a.member_access.length > 0
+                return
+            choose a.expr
+                when c: Call
+                {
+                    if c.is_intrinsic = false or c.name <> "&" or c.args = null
+                        return
+                    if c.args.length <> 1
+                        return
+                    let inner_ptr c.args.get 0
+                    if inner_ptr = null
+                        return
+                    let inner inner_ptr.unwrap()
+                    if Planner.number_without_place(inner) = false
+                        return
+                    var i: size_t 0
+                    while i < cur_lost_offsets.length
+                    {
+                        if cur_lost_offsets[i] = a.loc.start
+                            return
+                        i := i + 1
+                    }
+                    var what "this number"
+                    choose inner.expr
+                        when v: Variable
+                            what := String(v.name)
+                        else
+                            0
+                    let text "error: `callee` writes through this argument, and `what` has no place of its own: & answers a copy, and what is written there is lost - copy it into a var and take the address of that"
+                    cur_lost.add(String^this(text))
+                    cur_lost_offsets.add(a.loc.start)
+                }
+                else
+                    0
         }
 
         ; A local held BY VALUE (not a reference) is the body's own memory: a
@@ -3871,6 +3973,8 @@ define WriteCensus
                 let before n_sites
                 cur_let_bad := Array[String]^this()
                 cur_let_offsets := Array[size_t]^this()
+                cur_lost := Array[String]^this()
+                cur_lost_offsets := Array[size_t]^this()
                 ; as a gate: judge first, then walk the violating body again to
                 ; place a note at every write, after its error
                 if diagnostics
@@ -3964,6 +4068,7 @@ define WriteCensus
                         }
                     }
                 }
+                this.report_lost_writes()
                 ; R2: a `let` field of a published object was written
                 if cur_let_bad.length > 0
                 {
@@ -4636,6 +4741,7 @@ define WriteCensus
             in_atomic_op := call.name.starts_with(String("scaly_atomic_"))
             let census pc as ref[PointerCensus]
             var written census.extern_declared_writes(call.name)
+            let declared written <> EXTERN_UNDECLARED
             if written = EXTERN_UNDECLARED
                 written := WriteCensus.extern_writes(call.name)
             var m: u64 0
@@ -4649,6 +4755,8 @@ define WriteCensus
                 if a_ptr <> null
                 {
                     let a a_ptr.unwrap()
+                    if declared and (written & bit) <> (0 as u64)
+                        this.note_lost_write(a, call.name)
                     if (written & bit) <> (0 as u64)
                         if WriteCensus.is_scalar(a.result_type) = false
                         {

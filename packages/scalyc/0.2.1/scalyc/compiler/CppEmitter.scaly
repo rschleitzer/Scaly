@@ -98,11 +98,13 @@ define CppEmitter
     var f_key: Array[String]        ; the templates: the routine of the source ...
     var f_name: Array[String]       ; ... their name
     var f_params: Array[String]     ; ... their parameters, tab-separated
+    var calls_mul_add: bool         ; a relaxed product and sum is written: the build's FMA decides its last bit
 )
 {
     init()
     {
         skip_tests := false
+        calls_mul_add := false
         fn_mangled := Array[String]()
         fn_names := Array[String]()
         fn_slots := Array[size_t]()
@@ -254,6 +256,17 @@ define CppEmitter
         out.append "template <class U, class V> static inline U scaly_variant(uint8_t tag, V v) { U u{}; u.tag = tag; __builtin_memcpy(u.data, &v, sizeof v); return u; }\n"
         out.append "template <class U> static inline U scaly_unit_variant(uint8_t tag) { U u{}; u.tag = tag; return u; }\n"
         out.append "template <class V, class U> static inline V scaly_payload(const U& u) { V v; __builtin_memcpy(&v, u.data, sizeof v); return v; }\n"
+        ; the float methods no builtin does alone (Emitter.define_float_helper#):
+        ; mul_add has one rounding where the build's processor has FMA and
+        ; two where not, mul_error is a product's rounding error, exactly
+        out.append "#ifdef __FP_FAST_FMA\nstatic inline double scaly_mul_add(double a, double b, double c) { return __builtin_fma(a, b, c); }\n#else\nstatic inline double scaly_mul_add(double a, double b, double c) { return a * b + c; }\n#endif\n"
+        out.append "#ifdef __FP_FAST_FMAF\nstatic inline float scaly_mul_addf(float a, float b, float c) { return __builtin_fmaf(a, b, c); }\n#else\nstatic inline float scaly_mul_addf(float a, float b, float c) { return a * b + c; }\n#endif\n"
+        out.append "static inline double scaly_mul_error(double a, double b) { return __builtin_fma(a, b, -(a * b)); }\n"
+        out.append "static inline float scaly_mul_errorf(float a, float b) { return __builtin_fmaf(a, b, -(a * b)); }\n"
+        out.append "static inline uint64_t scaly_to_bits(double x) { return __builtin_bit_cast(uint64_t, x); }\n"
+        out.append "static inline uint32_t scaly_to_bitsf(float x) { return __builtin_bit_cast(uint32_t, x); }\n"
+        out.append "static inline double scaly_from_bits(uint64_t x) { return __builtin_bit_cast(double, x); }\n"
+        out.append "static inline float scaly_from_bitsf(uint32_t x) { return __builtin_bit_cast(float, x); }\n"
         out.append "template <class... T> constexpr size_t scaly_max_size() { size_t m = 0; ((m = sizeof(T) > m ? sizeof(T) : m), ...); return m; }\n"
         ; a tuple (Planner.tuple_type#): its components in order, field k
         ; named _k -- a struct of their types, as the LLVM emitter lays it out
@@ -493,9 +506,13 @@ define CppEmitter
         if CppEmitter.has_main(text)
         {
             whole.append "\nextern \"C\" int64_t scaly_build_stamp()\n{\n    return (int64_t)`CppEmitter.text_hash(text)`ULL;\n}\n"
-            ; and its traits (Emitter.emit_build_traits#): the layout; no FMA
-            ; class -- C++ calls no mul_add of Scaly's
-            whole.append "\nextern \"C\" uint64_t scaly_build_traits()\n{\n    return 0x10000ULL | ((uint64_t)sizeof(void*) << 8);\n}\n"
+            ; and its traits (Emitter.emit_build_traits#): the layout, and
+            ; whether the program calls mul_add, with the build's FMA class
+            whole.append "\nextern \"C\" uint64_t scaly_build_traits()\n{\n"
+            if this.calls_mul_add
+                whole.append "#ifdef __FP_FAST_FMA\n    return 0x10003ULL | ((uint64_t)sizeof(void*) << 8);\n#endif\n    return 0x10002ULL | ((uint64_t)sizeof(void*) << 8);\n}\n"
+            else
+                whole.append "    return 0x10000ULL | ((uint64_t)sizeof(void*) << 8);\n}\n"
         }
         if File.write_from_string(path, whole.to_string()) = false
         {
@@ -4781,18 +4798,20 @@ define CppEmitter
             return this.operand(all[1])
         ; a float's methods (Emitter.emit_float_intrinsic#'s list): the
         ; compiler's builtins of the same operation, f32 with the suffix f
-        ; -- no header needed. mul_add and mul_error stay untranslated: their
-        ; bodies differ by target.
+        ; -- no header needed --, and what no builtin does alone the
+        ; preamble's own.
         let builtin CppEmitter.float_builtin(c.name)
         if builtin.get_length() > 0
         {
             var suffix String()
-            if c.result_type.name = "f32"
+            if c.result_type.name = "f32" or c.result_type.name = "u32"
                 suffix := String("f")
+            if c.name = "float.mul_add"
+                calls_mul_add := true
             var sb StringBuilder()
             var pre StringBuilder()
             let held_ahead CppEmitter.ahead(c.args, 0)
-            sb.append "__builtin_`builtin``suffix`("
+            sb.append "`builtin``suffix`("
             var i: size_t 0
             while i < all.length
             {
@@ -4812,26 +4831,34 @@ define CppEmitter
         this.untranslated("intrinsic `c.name`")
     }
 
-    ; the builtin of a float method, or empty
+    ; the C++ routine of a float method, or empty
     function float_builtin(name: String) returns String
     {
         match name
             case "float.sqrt"
-                return String("sqrt")
+                return String("__builtin_sqrt")
             case "float.floor"
-                return String("floor")
+                return String("__builtin_floor")
             case "float.ceil"
-                return String("ceil")
+                return String("__builtin_ceil")
             case "float.trunc"
-                return String("trunc")
+                return String("__builtin_trunc")
             case "float.round_even"
-                return String("rint")
+                return String("__builtin_rint")
             case "float.abs"
-                return String("fabs")
+                return String("__builtin_fabs")
             case "float.copy_sign"
-                return String("copysign")
+                return String("__builtin_copysign")
             case "float.fma"
-                return String("fma")
+                return String("__builtin_fma")
+            case "float.mul_add"
+                return String("scaly_mul_add")
+            case "float.mul_error"
+                return String("scaly_mul_error")
+            case "float.to_bits"
+                return String("scaly_to_bits")
+            case "float.float_from_bits"
+                return String("scaly_from_bits")
         String()
     }
 

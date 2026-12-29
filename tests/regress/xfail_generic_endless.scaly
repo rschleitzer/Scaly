@@ -1,0 +1,14 @@
+; An instance that asks for a larger one has no end.
+; xfail: the instances of 'grow' have no end
+
+define Rec[T](a: T)
+
+function grow[T](x: T, n: int) returns int
+{
+    if n = 0
+        return 0
+    grow(Rec[T](x), n - 1)
+}
+
+let a grow(1, 3)
+print "`a`\n"

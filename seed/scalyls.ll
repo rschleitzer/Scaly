@@ -32,19 +32,19 @@ target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:
 %_Z4NodeI6VectorI6StringEE = type { %_Z6VectorI6StringE, ptr }
 %_Z12ListIteratorI6VectorI6StringEE = type { ptr }
 %_Z7HashSetI6StringE = type { ptr }
-%_Z6VectorI4ListI4SlotI6StringEEE = type { i64, ptr }
 %_Z4ListI4SlotI6StringEE = type { ptr, ptr }
+%_Z4NodeI4SlotI6StringEE = type { %_Z4SlotI6StringE, ptr }
+%_Z4SlotI6StringE = type { { ptr }, i64 }
+%_Z12ListIteratorI4SlotI6StringEE = type { ptr }
+%_Z6VectorI4ListI4SlotI6StringEEE = type { i64, ptr }
 %_Z14VectorIteratorI4ListI4SlotI6StringEEE = type { ptr, i64 }
-%_Z4ListI4ListI4SlotI6StringEEE = type { ptr, ptr }
-%_Z4NodeI4ListI4SlotI6StringEEE = type { %_Z4ListI4SlotI6StringEE, ptr }
-%_Z12ListIteratorI4ListI4SlotI6StringEEE = type { ptr }
 %_Z5SliceI4ListI4SlotI6StringEEE = type { i64, ptr }
 %_Z13SliceIteratorI4ListI4SlotI6StringEEE = type { %_Z5SliceI4ListI4SlotI6StringEEE, i64 }
 %_Z5ArrayI4ListI4SlotI6StringEEE = type { i64, i64, ptr }
 %_Z13ArrayIteratorI4ListI4SlotI6StringEEE = type { ptr, i64 }
-%_Z12ListIteratorI4SlotI6StringEE = type { ptr }
-%_Z4NodeI4SlotI6StringEE = type { %_Z4SlotI6StringE, ptr }
-%_Z4SlotI6StringE = type { { ptr }, i64 }
+%_Z4ListI4ListI4SlotI6StringEEE = type { ptr, ptr }
+%_Z4NodeI4ListI4SlotI6StringEEE = type { %_Z4ListI4SlotI6StringEE, ptr }
+%_Z12ListIteratorI4ListI4SlotI6StringEEE = type { ptr }
 %_Z14HashSetBuilderI6StringE = type { i64, ptr }
 %_Z5SliceImE = type { i64, ptr }
 %_Z13SliceIteratorImE = type { %_Z5SliceImE, i64 }
@@ -404,32 +404,23 @@ target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:
 %_Z4ListI8FunctionB6scalycB4v0_2E = type { ptr, ptr }
 %_Z4NodeI8FunctionB6scalycB4v0_2E = type { %_Z8FunctionB6scalycB4v0_2, ptr }
 %_Z12ListIteratorI8FunctionB6scalycB4v0_2E = type { ptr }
-%_Z14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr, i64 }
-%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { i64, ptr }
-%_Z13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { %_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE, i64 }
-%_Z13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr, i64 }
-%_Z12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr }
 %_Z14VectorIteratorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE = type { ptr, i64 }
 %_Z5SliceI12KeyValuePairI1K8NameableB6scalycB4v0_2EE = type { i64, ptr }
 %_Z13SliceIteratorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE = type { %_Z5SliceI12KeyValuePairI1K8NameableB6scalycB4v0_2EE, i64 }
 %_Z13ArrayIteratorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE = type { ptr, i64 }
 %_Z12ListIteratorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE = type { ptr }
-%_Z12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { ptr }
+%_Z14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr, i64 }
+%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { i64, ptr }
+%_Z13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { %_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE, i64 }
+%_Z13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr, i64 }
+%_Z12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr }
+%_Z12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr }
 %_Z14VectorIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { ptr, i64 }
 %_Z5SliceI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { i64, ptr }
 %_Z13SliceIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { %_Z5SliceI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE, i64 }
 %_Z13ArrayIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { ptr, i64 }
-%_Z12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE = type { ptr }
-%_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, ptr }
+%_Z12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE = type { ptr }
 %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE = type { i64, ptr }
-%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, i64 }
-%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, ptr }
-%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, i64 }
-%_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, i64, ptr }
-%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, i64 }
-%_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, ptr }
-%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr }
-%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr }
 %_Z12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2E = type { %_Z8NameableB6scalycB4v0_2, %_Z8NameableB6scalycB4v0_2 }
 %_Z8NameableB6scalycB4v0_2 = type { i8, <{ [22 x i64], [0 x i8] }> }
 %_Z14VectorIteratorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE = type { ptr, i64 }
@@ -440,6 +431,15 @@ target datalayout = "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:
 %_Z4ListI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE = type { ptr, ptr }
 %_Z4NodeI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE = type { %_Z12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2E, ptr }
 %_Z12ListIteratorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE = type { ptr }
+%_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, ptr }
+%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, i64 }
+%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, ptr }
+%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, i64 }
+%_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { i64, i64, ptr }
+%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, i64 }
+%_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr, ptr }
+%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr }
+%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE = type { ptr }
 %_Z6VectorI8PropertyB6scalycB4v0_2E = type { i64, ptr }
 %_Z8PropertyB6scalycB4v0_2 = type { %_Z4SpanB6scalycB4v0_2, i1, { ptr }, ptr, ptr, %_Z6VectorI9AttributeB6scalycB4v0_2E }
 %_Z14VectorIteratorI8PropertyB6scalycB4v0_2E = type { ptr, i64 }
@@ -6708,8 +6708,6 @@ while.exit:                                       ; preds = %while.cond
   br label %if.end
 }
 
-declare i64 @_ZN6String4hashEv(ptr)
-
 define linkonce_odr ptr @_ZN6VectorI6VectorI6StringEE3getEm(ptr noalias %0, i64 %1) {
 entry:
   %load.struct = load %_Z6VectorI6VectorI6StringEE, ptr %0, align 8
@@ -8065,6 +8063,8 @@ while.exit:                                       ; preds = %while.cond
   br label %if.end
 }
 
+declare i64 @_ZN6String4hashEv(ptr)
+
 define linkonce_odr void @_ZN6VectorI6StringEixEm(ptr noalias sret({ ptr }) %0, ptr noalias %1, i64 %2) {
 entry:
   %deref.tmp = alloca { ptr }, align 8
@@ -8140,7 +8140,141 @@ if.end10:                                         ; preds = %while.body
   br label %while.cond
 }
 
-declare i64 @_ZN7hashing9get_primeEm(i64)
+define linkonce_odr ptr @_ZN4ListI4SlotI6StringEE8get_headEv(ptr %0) {
+entry:
+  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %0, align 8
+  %head = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 0
+  %eq = icmp eq ptr %head, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %addr.gep = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 0
+  %addr.hop = load ptr, ptr %addr.gep, align 8
+  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %addr.hop, i32 0, i32 0
+  ret ptr %addr.gep1
+}
+
+define linkonce_odr ptr @_ZN12ListIteratorI4SlotI6StringEE4nextEv(ptr %0) {
+entry:
+  %old_current = alloca ptr, align 8
+  %load.struct = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
+  %current = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct, 0
+  %ne = icmp ne ptr %current, null
+  br i1 %ne, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct1 = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
+  %current2 = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct1, 0
+  store ptr %current2, ptr %old_current, align 1
+  %load.struct3 = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
+  %current4 = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct3, 0
+  %deref = load %_Z4NodeI4SlotI6StringEE, ptr %current4, align 8
+  %next = extractvalue %_Z4NodeI4SlotI6StringEE %deref, 1
+  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI4SlotI6StringEE, ptr %0, i32 0, i32 0
+  store ptr %next, ptr %current5, align 8
+  %old_current6 = load ptr, ptr %old_current, align 8
+  %addr.gep = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %old_current6, i32 0, i32 0
+  ret ptr %addr.gep
+
+if.else:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; No predecessors!
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN4ListI4SlotI6StringEE5countEv(ptr %0) {
+entry:
+  %sret.result = alloca %_Z12ListIteratorI4SlotI6StringEE, align 8
+  call void @_ZN4ListI4SlotI6StringEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI6StringEE) %sret.result, ptr null, ptr %0)
+  %list_iterator = alloca ptr, align 8
+  store ptr %sret.result, ptr %list_iterator, align 1
+  %i = alloca i64, align 8
+  store i64 0, ptr %i, align 1
+  br label %while.cond
+
+while.cond:                                       ; preds = %while.body, %entry
+  %list_iterator1 = load ptr, ptr %list_iterator, align 8
+  %call = call ptr @_ZN12ListIteratorI4SlotI6StringEE4nextEv(ptr %list_iterator1)
+  %ne = icmp ne ptr %call, null
+  br i1 %ne, label %while.body, label %while.exit
+
+while.body:                                       ; preds = %while.cond
+  %i2 = load i64, ptr %i, align 8
+  %add = add i64 %i2, 1
+  store i64 %add, ptr %i, align 1
+  br label %while.cond
+
+while.exit:                                       ; preds = %while.cond
+  %i3 = load i64, ptr %i, align 8
+  ret i64 %i3
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI6StringEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI6StringEE) %0, ptr %1, ptr %2) {
+entry:
+  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %2, align 8
+  %head = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 0
+  %tuple = alloca %_Z12ListIteratorI4SlotI6StringEE, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI4SlotI6StringEE, ptr %tuple, i32 0, i32 0
+  store ptr %head, ptr %tuple.field, align 1
+  %tuple.val = load %_Z12ListIteratorI4SlotI6StringEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI4SlotI6StringEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %1) {
+entry:
+  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %0, align 8
+  %tail = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 1
+  %eq = icmp eq ptr %tail, null
+  br i1 %eq, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %head = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 0
+  store ptr %1, ptr %head, align 8
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %tail1 = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 1
+  %field.deref = load ptr, ptr %tail1, align 8
+  %next = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %field.deref, i32 0, i32 1
+  store ptr %1, ptr %next, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
+  %tail2 = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 1
+  store ptr %1, ptr %tail2, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI6StringEE3addE4SlotI6StringE(ptr %0, ptr %1) {
+entry:
+  %own_page = call ptr @_Z3getPv(ptr %0)
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4SlotI6StringEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4SlotI6StringEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z4SlotI6StringE, ptr %1, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z4SlotI6StringE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %tuple.region)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI6StringEE6add_onER4Page4SlotI6StringE(ptr %0, ptr %1, ptr %2) {
+entry:
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4SlotI6StringEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4SlotI6StringEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z4SlotI6StringE, ptr %2, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z4SlotI6StringE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %tuple.region)
+  ret void
+}
 
 define linkonce_odr ptr @_ZN6VectorI4ListI4SlotI6StringEEE3getEm(ptr noalias %0, i64 %1) {
 entry:
@@ -8264,142 +8398,6 @@ entry:
   store ptr %1, ptr %vector, align 8
   %position1 = getelementptr inbounds nuw %_Z14VectorIteratorI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 1
   store i64 0, ptr %position1, align 8
-  ret void
-}
-
-define linkonce_odr ptr @_ZN4ListI4ListI4SlotI6StringEEE8get_headEv(ptr %0) {
-entry:
-  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, align 8
-  %head = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 0
-  %eq = icmp eq ptr %head, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %addr.gep = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
-  %addr.hop = load ptr, ptr %addr.gep, align 8
-  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %addr.hop, i32 0, i32 0
-  ret ptr %addr.gep1
-}
-
-define linkonce_odr ptr @_ZN12ListIteratorI4ListI4SlotI6StringEEE4nextEv(ptr %0) {
-entry:
-  %old_current = alloca ptr, align 8
-  %load.struct = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
-  %current = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct, 0
-  %ne = icmp ne ptr %current, null
-  br i1 %ne, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct1 = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
-  %current2 = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct1, 0
-  store ptr %current2, ptr %old_current, align 1
-  %load.struct3 = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
-  %current4 = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct3, 0
-  %deref = load %_Z4NodeI4ListI4SlotI6StringEEE, ptr %current4, align 8
-  %next = extractvalue %_Z4NodeI4ListI4SlotI6StringEEE %deref, 1
-  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
-  store ptr %next, ptr %current5, align 8
-  %old_current6 = load ptr, ptr %old_current, align 8
-  %addr.gep = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %old_current6, i32 0, i32 0
-  ret ptr %addr.gep
-
-if.else:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; No predecessors!
-  ret ptr null
-}
-
-define linkonce_odr i64 @_ZN4ListI4ListI4SlotI6StringEEE5countEv(ptr %0) {
-entry:
-  %sret.result = alloca %_Z12ListIteratorI4ListI4SlotI6StringEEE, align 8
-  call void @_ZN4ListI4ListI4SlotI6StringEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI6StringEEE) %sret.result, ptr null, ptr %0)
-  %list_iterator = alloca ptr, align 8
-  store ptr %sret.result, ptr %list_iterator, align 1
-  %i = alloca i64, align 8
-  store i64 0, ptr %i, align 1
-  br label %while.cond
-
-while.cond:                                       ; preds = %while.body, %entry
-  %list_iterator1 = load ptr, ptr %list_iterator, align 8
-  %call = call ptr @_ZN12ListIteratorI4ListI4SlotI6StringEEE4nextEv(ptr %list_iterator1)
-  %ne = icmp ne ptr %call, null
-  br i1 %ne, label %while.body, label %while.exit
-
-while.body:                                       ; preds = %while.cond
-  %i2 = load i64, ptr %i, align 8
-  %add = add i64 %i2, 1
-  store i64 %add, ptr %i, align 1
-  br label %while.cond
-
-while.exit:                                       ; preds = %while.cond
-  %i3 = load i64, ptr %i, align 8
-  ret i64 %i3
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI6StringEEE) %0, ptr %1, ptr %2) {
-entry:
-  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %2, align 8
-  %head = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 0
-  %tuple = alloca %_Z12ListIteratorI4ListI4SlotI6StringEEE, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %tuple, i32 0, i32 0
-  store ptr %head, ptr %tuple.field, align 1
-  %tuple.val = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %1) {
-entry:
-  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, align 8
-  %tail = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 1
-  %eq = icmp eq ptr %tail, null
-  br i1 %eq, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %head = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
-  store ptr %1, ptr %head, align 8
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %tail1 = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 1
-  %field.deref = load ptr, ptr %tail1, align 8
-  %next = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %field.deref, i32 0, i32 1
-  store ptr %1, ptr %next, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
-  %tail2 = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 1
-  store ptr %1, ptr %tail2, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE3addE4ListI4SlotI6StringEE(ptr %0, ptr %1) {
-entry:
-  %own_page = call ptr @_Z3getPv(ptr %0)
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4ListI4SlotI6StringEEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z4ListI4SlotI6StringEE, ptr %1, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z4ListI4SlotI6StringEE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %tuple.region)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE6add_onER4Page4ListI4SlotI6StringEE(ptr %0, ptr %1, ptr %2) {
-entry:
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4ListI4SlotI6StringEEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z4ListI4SlotI6StringEE, ptr %2, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z4ListI4SlotI6StringEE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %tuple.region)
   ret void
 }
 
@@ -9439,6 +9437,142 @@ if.end:                                           ; preds = %if.else, %if.then
   ret void
 }
 
+define linkonce_odr ptr @_ZN4ListI4ListI4SlotI6StringEEE8get_headEv(ptr %0) {
+entry:
+  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, align 8
+  %head = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 0
+  %eq = icmp eq ptr %head, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %addr.gep = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
+  %addr.hop = load ptr, ptr %addr.gep, align 8
+  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %addr.hop, i32 0, i32 0
+  ret ptr %addr.gep1
+}
+
+define linkonce_odr ptr @_ZN12ListIteratorI4ListI4SlotI6StringEEE4nextEv(ptr %0) {
+entry:
+  %old_current = alloca ptr, align 8
+  %load.struct = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
+  %current = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct, 0
+  %ne = icmp ne ptr %current, null
+  br i1 %ne, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct1 = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
+  %current2 = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct1, 0
+  store ptr %current2, ptr %old_current, align 1
+  %load.struct3 = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, align 8
+  %current4 = extractvalue %_Z12ListIteratorI4ListI4SlotI6StringEEE %load.struct3, 0
+  %deref = load %_Z4NodeI4ListI4SlotI6StringEEE, ptr %current4, align 8
+  %next = extractvalue %_Z4NodeI4ListI4SlotI6StringEEE %deref, 1
+  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
+  store ptr %next, ptr %current5, align 8
+  %old_current6 = load ptr, ptr %old_current, align 8
+  %addr.gep = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %old_current6, i32 0, i32 0
+  ret ptr %addr.gep
+
+if.else:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; No predecessors!
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN4ListI4ListI4SlotI6StringEEE5countEv(ptr %0) {
+entry:
+  %sret.result = alloca %_Z12ListIteratorI4ListI4SlotI6StringEEE, align 8
+  call void @_ZN4ListI4ListI4SlotI6StringEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI6StringEEE) %sret.result, ptr null, ptr %0)
+  %list_iterator = alloca ptr, align 8
+  store ptr %sret.result, ptr %list_iterator, align 1
+  %i = alloca i64, align 8
+  store i64 0, ptr %i, align 1
+  br label %while.cond
+
+while.cond:                                       ; preds = %while.body, %entry
+  %list_iterator1 = load ptr, ptr %list_iterator, align 8
+  %call = call ptr @_ZN12ListIteratorI4ListI4SlotI6StringEEE4nextEv(ptr %list_iterator1)
+  %ne = icmp ne ptr %call, null
+  br i1 %ne, label %while.body, label %while.exit
+
+while.body:                                       ; preds = %while.cond
+  %i2 = load i64, ptr %i, align 8
+  %add = add i64 %i2, 1
+  store i64 %add, ptr %i, align 1
+  br label %while.cond
+
+while.exit:                                       ; preds = %while.cond
+  %i3 = load i64, ptr %i, align 8
+  ret i64 %i3
+}
+
+define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI6StringEEE) %0, ptr %1, ptr %2) {
+entry:
+  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %2, align 8
+  %head = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 0
+  %tuple = alloca %_Z12ListIteratorI4ListI4SlotI6StringEEE, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %tuple, i32 0, i32 0
+  store ptr %head, ptr %tuple.field, align 1
+  %tuple.val = load %_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %1) {
+entry:
+  %load.struct = load %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, align 8
+  %tail = extractvalue %_Z4ListI4ListI4SlotI6StringEEE %load.struct, 1
+  %eq = icmp eq ptr %tail, null
+  br i1 %eq, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %head = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 0
+  store ptr %1, ptr %head, align 8
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %tail1 = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 1
+  %field.deref = load ptr, ptr %tail1, align 8
+  %next = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %field.deref, i32 0, i32 1
+  store ptr %1, ptr %next, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
+  %tail2 = getelementptr inbounds nuw %_Z4ListI4ListI4SlotI6StringEEE, ptr %0, i32 0, i32 1
+  store ptr %1, ptr %tail2, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE3addE4ListI4SlotI6StringEE(ptr %0, ptr %1) {
+entry:
+  %own_page = call ptr @_Z3getPv(ptr %0)
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4ListI4SlotI6StringEEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z4ListI4SlotI6StringEE, ptr %1, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z4ListI4SlotI6StringEE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %tuple.region)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4ListI4SlotI6StringEEE6add_onER4Page4ListI4SlotI6StringEE(ptr %0, ptr %1, ptr %2) {
+entry:
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4ListI4SlotI6StringEEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4ListI4SlotI6StringEEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z4ListI4SlotI6StringEE, ptr %2, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z4ListI4SlotI6StringEE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4ListI4SlotI6StringEEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI4ListI4SlotI6StringEEE4linkEP4NodeI4ListI4SlotI6StringEEE(ptr %0, ptr %tuple.region)
+  ret void
+}
+
 define linkonce_odr void @_ZN6VectorI4ListI4SlotI6StringEEEC1E4ListI4ListI4SlotI6StringEEE(ptr %0, ptr %1) {
 entry:
   %deref.tmp = alloca %_Z4ListI4SlotI6StringEE, align 8
@@ -9497,141 +9631,7 @@ while.exit:                                       ; preds = %while.cond
   br label %if.end
 }
 
-define linkonce_odr ptr @_ZN12ListIteratorI4SlotI6StringEE4nextEv(ptr %0) {
-entry:
-  %old_current = alloca ptr, align 8
-  %load.struct = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
-  %current = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct, 0
-  %ne = icmp ne ptr %current, null
-  br i1 %ne, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct1 = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
-  %current2 = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct1, 0
-  store ptr %current2, ptr %old_current, align 1
-  %load.struct3 = load %_Z12ListIteratorI4SlotI6StringEE, ptr %0, align 8
-  %current4 = extractvalue %_Z12ListIteratorI4SlotI6StringEE %load.struct3, 0
-  %deref = load %_Z4NodeI4SlotI6StringEE, ptr %current4, align 8
-  %next = extractvalue %_Z4NodeI4SlotI6StringEE %deref, 1
-  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI4SlotI6StringEE, ptr %0, i32 0, i32 0
-  store ptr %next, ptr %current5, align 8
-  %old_current6 = load ptr, ptr %old_current, align 8
-  %addr.gep = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %old_current6, i32 0, i32 0
-  ret ptr %addr.gep
-
-if.else:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; No predecessors!
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN4ListI4SlotI6StringEE8get_headEv(ptr %0) {
-entry:
-  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %0, align 8
-  %head = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 0
-  %eq = icmp eq ptr %head, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %addr.gep = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 0
-  %addr.hop = load ptr, ptr %addr.gep, align 8
-  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %addr.hop, i32 0, i32 0
-  ret ptr %addr.gep1
-}
-
-define linkonce_odr i64 @_ZN4ListI4SlotI6StringEE5countEv(ptr %0) {
-entry:
-  %sret.result = alloca %_Z12ListIteratorI4SlotI6StringEE, align 8
-  call void @_ZN4ListI4SlotI6StringEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI6StringEE) %sret.result, ptr null, ptr %0)
-  %list_iterator = alloca ptr, align 8
-  store ptr %sret.result, ptr %list_iterator, align 1
-  %i = alloca i64, align 8
-  store i64 0, ptr %i, align 1
-  br label %while.cond
-
-while.cond:                                       ; preds = %while.body, %entry
-  %list_iterator1 = load ptr, ptr %list_iterator, align 8
-  %call = call ptr @_ZN12ListIteratorI4SlotI6StringEE4nextEv(ptr %list_iterator1)
-  %ne = icmp ne ptr %call, null
-  br i1 %ne, label %while.body, label %while.exit
-
-while.body:                                       ; preds = %while.cond
-  %i2 = load i64, ptr %i, align 8
-  %add = add i64 %i2, 1
-  store i64 %add, ptr %i, align 1
-  br label %while.cond
-
-while.exit:                                       ; preds = %while.cond
-  %i3 = load i64, ptr %i, align 8
-  ret i64 %i3
-}
-
-define linkonce_odr void @_ZN4ListI4SlotI6StringEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI6StringEE) %0, ptr %1, ptr %2) {
-entry:
-  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %2, align 8
-  %head = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 0
-  %tuple = alloca %_Z12ListIteratorI4SlotI6StringEE, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI4SlotI6StringEE, ptr %tuple, i32 0, i32 0
-  store ptr %head, ptr %tuple.field, align 1
-  %tuple.val = load %_Z12ListIteratorI4SlotI6StringEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI4SlotI6StringEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %1) {
-entry:
-  %load.struct = load %_Z4ListI4SlotI6StringEE, ptr %0, align 8
-  %tail = extractvalue %_Z4ListI4SlotI6StringEE %load.struct, 1
-  %eq = icmp eq ptr %tail, null
-  br i1 %eq, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %head = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 0
-  store ptr %1, ptr %head, align 8
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %tail1 = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 1
-  %field.deref = load ptr, ptr %tail1, align 8
-  %next = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %field.deref, i32 0, i32 1
-  store ptr %1, ptr %next, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
-  %tail2 = getelementptr inbounds nuw %_Z4ListI4SlotI6StringEE, ptr %0, i32 0, i32 1
-  store ptr %1, ptr %tail2, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4SlotI6StringEE3addE4SlotI6StringE(ptr %0, ptr %1) {
-entry:
-  %own_page = call ptr @_Z3getPv(ptr %0)
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4SlotI6StringEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4SlotI6StringEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z4SlotI6StringE, ptr %1, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z4SlotI6StringE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %tuple.region)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4SlotI6StringEE6add_onER4Page4SlotI6StringE(ptr %0, ptr %1, ptr %2) {
-entry:
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI4SlotI6StringEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI4SlotI6StringEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z4SlotI6StringE, ptr %2, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z4SlotI6StringE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI4SlotI6StringEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI4SlotI6StringEE4linkEP4NodeI4SlotI6StringEE(ptr %0, ptr %tuple.region)
-  ret void
-}
+declare i64 @_ZN7hashing9get_primeEm(i64)
 
 define linkonce_odr void @_ZN14HashSetBuilderI6StringE10reallocateEm(ptr %0, i64 %1) {
 entry:
@@ -53104,291 +53104,6 @@ while.exit:                                       ; preds = %while.cond
   br label %if.end
 }
 
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr noalias %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr noalias %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7get_ptrEm(ptr noalias %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr noalias %0, i64 %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr noalias %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8is_emptyEv(ptr %0) {
-stub.entry:
-  ret i1 false
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2, i64 %3) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10slice_fromEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8slice_toEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret i1 false
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE11starts_withE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret i1 false
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE9ends_withE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret i1 false
-}
-
-define linkonce_odr ptr @_ZN13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr noalias %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr noalias %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr noalias %0) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10get_lengthEv(ptr %0) {
-stub.entry:
-  ret i64 0
-}
-
-define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_capacityEv(ptr %0) {
-stub.entry:
-  ret i64 0
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6extendEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5clearEv(ptr %0) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6appendE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr i64 @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
-stub.entry:
-  ret i64 0
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr noalias %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6add_onER4Page6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr noalias %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
 define linkonce_odr ptr @_ZN6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE3getEm(ptr noalias %0, i64 %1) {
 stub.entry:
   ret ptr null
@@ -53674,6 +53389,291 @@ stub.entry:
   ret void
 }
 
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr noalias %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr noalias %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7get_ptrEm(ptr noalias %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr noalias %0, i64 %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z14VectorIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr noalias %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8is_emptyEv(ptr %0) {
+stub.entry:
+  ret i1 false
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2, i64 %3) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10slice_fromEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8slice_toEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret i1 false
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE11starts_withE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret i1 false
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE9ends_withE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret i1 false
+}
+
+define linkonce_odr ptr @_ZN13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13SliceIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr noalias %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr noalias %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr noalias %0) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10get_lengthEv(ptr %0) {
+stub.entry:
+  ret i64 0
+}
+
+define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_capacityEv(ptr %0) {
+stub.entry:
+  ret i64 0
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6extendEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5clearEv(ptr %0) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13ArrayIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6appendE5SliceI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E5ArrayI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr ptr @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
+stub.entry:
+  ret i64 0
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr noalias %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6add_onER4Page6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr noalias %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEC1E4ListI6VectorI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
 define linkonce_odr i1 @_ZN7HashMapI1K8NameableB6scalycB4v0_2E8containsE1K(ptr noalias %0, ptr %1) {
 stub.entry:
   ret i1 false
@@ -53682,6 +53682,41 @@ stub.entry:
 define linkonce_odr ptr @_ZN7HashMapI1K8NameableB6scalycB4v0_2E3getE1K(ptr noalias %0, ptr %1) {
 stub.entry:
   ret ptr null
+}
+
+define linkonce_odr ptr @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr ptr @_ZN12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+stub.entry:
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
+stub.entry:
+  ret i64 0
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4linkEP4NodeI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6add_onER4Page4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
 }
 
 define linkonce_odr ptr @_ZN6VectorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE3getEm(ptr noalias %0, i64 %1) {
@@ -53710,41 +53745,6 @@ stub.entry:
 }
 
 define linkonce_odr void @_ZN14VectorIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEEC1E6OptionIR6VectorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE8get_headEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr ptr @_ZN12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE4nextEv(ptr %0) {
-stub.entry:
-  ret ptr null
-}
-
-define linkonce_odr i64 @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE5countEv(ptr %0) {
-stub.entry:
-  ret i64 0
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE) %0, ptr %1, ptr %2) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE4linkEP4NodeI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE3addE4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE6add_onER4Page4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1, ptr %2) {
 stub.entry:
   ret void
 }
@@ -53964,42 +53964,42 @@ stub.entry:
   ret void
 }
 
-define linkonce_odr void @_ZN6VectorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEEC1E4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-stub.entry:
-  ret void
-}
-
-define linkonce_odr ptr @_ZN12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+define linkonce_odr ptr @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE8get_headEv(ptr %0) {
 stub.entry:
   ret ptr null
 }
 
-define linkonce_odr ptr @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
+define linkonce_odr ptr @_ZN12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE4nextEv(ptr %0) {
 stub.entry:
   ret ptr null
 }
 
-define linkonce_odr i64 @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
+define linkonce_odr i64 @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE5countEv(ptr %0) {
 stub.entry:
   ret i64 0
 }
 
-define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE) %0, ptr %1, ptr %2) {
 stub.entry:
   ret void
 }
 
-define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE4linkEP4NodeI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE4linkEP4NodeI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
 stub.entry:
   ret void
 }
 
-define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE3addE4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
+define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE3addE4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
 stub.entry:
   ret void
 }
 
-define linkonce_odr void @_ZN4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE6add_onER4Page4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr %2) {
+define linkonce_odr void @_ZN4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE6add_onER4Page4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEE(ptr %0, ptr %1, ptr %2) {
+stub.entry:
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEEC1E4ListI4ListI4SlotI12KeyValuePairI1K8NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
 stub.entry:
   ret void
 }
@@ -54044,1361 +54044,6 @@ stub.entry:
   ret i1 false
 }
 
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr noalias %0, i64 %1) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr noalias %0, i64 %1) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.289, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7get_ptrEm(ptr noalias %0, i64 %1) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr noalias %0, i64 %1, ptr %2) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.290, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
-  ret void
-}
-
-define linkonce_odr ptr @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-entry:
-  %load.struct = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %vector = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %eq = icmp eq ptr %vector, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %load.struct2 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %vector3 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %deref = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %vector3, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 0
-  %eq4 = icmp eq i64 %position, %length
-  br i1 %eq4, label %if.then5, label %if.end6
-
-if.then5:                                         ; preds = %if.end
-  ret ptr null
-
-if.end6:                                          ; preds = %if.end
-  %load.struct7 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position8 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
-  %add = add i64 %position8, 1
-  %position9 = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %add, ptr %position9, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %load.struct10 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position11 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 1
-  %sub = sub i64 %position11, 1
-  %call = call ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7get_ptrEm(ptr %deref.recv, i64 %sub)
-  ret ptr %call
-}
-
-define linkonce_odr void @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-entry:
-  %position = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %position, align 8
-  %vector = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store ptr %1, ptr %vector, align 8
-  %position1 = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %position1, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr noalias %2) {
-entry:
-  %struct.init = alloca %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  call void @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %struct.init, ptr %2)
-  %sret.body = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.291, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.292, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
-  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
-  ret void
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8is_emptyEv(ptr %0) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %eq = icmp eq i64 %length, 0
-  ret i1 %eq
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr %1) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %mul = mul i64 %length, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %tuple = alloca %_Z5SliceI2u8E, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
-  store i64 %mul, ptr %tuple.field, align 1
-  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr %data, ptr %tuple.field2, align 1
-  %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2, i64 %3) {
-entry:
-  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %from = alloca i64, align 8
-  store i64 %2, ptr %from, align 1
-  %to = alloca i64, align 8
-  store i64 %3, ptr %to, align 1
-  %from1 = load i64, ptr %from, align 8
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %gt = icmp ugt i64 %from1, %length
-  br i1 %gt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %load.struct2 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length3 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  store i64 %length3, ptr %from, align 1
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %to4 = load i64, ptr %to, align 8
-  %load.struct5 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length6 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct5, 0
-  %gt7 = icmp ugt i64 %to4, %length6
-  br i1 %gt7, label %if.then8, label %if.end9
-
-if.then8:                                         ; preds = %if.end
-  %load.struct10 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length11 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 0
-  store i64 %length11, ptr %to, align 1
-  br label %if.end9
-
-if.end9:                                          ; preds = %if.then8, %if.end
-  %from12 = load i64, ptr %from, align 8
-  %to13 = load i64, ptr %to, align 8
-  %gt14 = icmp ugt i64 %from12, %to13
-  br i1 %gt14, label %if.then15, label %if.end16
-
-if.then15:                                        ; preds = %if.end9
-  %to17 = load i64, ptr %to, align 8
-  store i64 %to17, ptr %from, align 1
-  br label %if.end16
-
-if.end16:                                         ; preds = %if.then15, %if.end9
-  %to18 = load i64, ptr %to, align 8
-  %from19 = load i64, ptr %from, align 8
-  %sub = sub i64 %to18, %from19
-  %load.struct20 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct20, 1
-  %from21 = load i64, ptr %from, align 8
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %from21
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
-  store i64 %sub, ptr %tuple.field, align 1
-  %tuple.field22 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
-  store ptr %ptr.add, ptr %tuple.field22, align 1
-  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10slice_fromEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
-entry:
-  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %2, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %2, i64 %3, i64 %field.val)
-  %sret.body = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %sret.result, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %sret.result, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8slice_toEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
-entry:
-  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %2, i64 0, i64 %3)
-  %sret.body = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %sret.result, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %sret.result, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  %ne = icmp ne i64 %length, %length2
-  br i1 %ne, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret i1 false
-
-if.end:                                           ; preds = %entry
-  %load.struct3 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length4 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
-  %eq = icmp eq i64 %length4, 0
-  br i1 %eq, label %if.then5, label %if.end6
-
-if.then5:                                         ; preds = %if.end
-  ret i1 true
-
-if.end6:                                          ; preds = %if.end
-  %load.struct7 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
-  %load.struct8 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %data9 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
-  %load.struct10 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length11 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 0
-  %mul = mul i64 %length11, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call = call i32 @memcmp(ptr %data, ptr %data9, i64 %mul)
-  %eq12 = icmp eq i32 %call, 0
-  ret i1 %eq12
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE11starts_withE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  %gt = icmp ugt i64 %length, %length2
-  br i1 %gt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret i1 false
-
-if.end:                                           ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %0, i64 0, i64 %field.val)
-  %call = call i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %sret.result, ptr %1)
-  ret i1 %call
-}
-
-define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE9ends_withE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  %gt = icmp ugt i64 %length, %length2
-  br i1 %gt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret i1 false
-
-if.end:                                           ; preds = %entry
-  %load.struct3 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length4 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
-  %load.struct5 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length6 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct5, 0
-  %sub = sub i64 %length4, %length6
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %0, i64 %sub, i64 %field.val)
-  %call = call i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %sret.result, ptr %1)
-  ret i1 %call
-}
-
-define linkonce_odr ptr @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-entry:
-  %load.struct = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
-  %load.struct1 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %slice = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %slice, 0
-  %ge = icmp uge i64 %position, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct2 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %slice3 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %slice3, 1
-  %load.struct4 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position5 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %position5
-  %load.struct6 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position7 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 1
-  %add = add i64 %position7, 1
-  %position8 = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %add, ptr %position8, align 8
-  ret ptr %ptr.add
-}
-
-define linkonce_odr void @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %position = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %position, align 8
-  %slice = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.load = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  store %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %field.load, ptr %slice, align 8
-  %position1 = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %position1, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-entry:
-  %struct.init = alloca %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  call void @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %struct.init, ptr %2)
-  %sret.body = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
-entry:
-  %data = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data, align 8
-  %length = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 0, ptr %length, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr noalias %1) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
-  store i64 %length, ptr %tuple.field, align 1
-  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
-  store ptr %data, ptr %tuple.field2, align 1
-  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr noalias %1) {
-entry:
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %mul = mul i64 %length, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %tuple = alloca %_Z5SliceI2u8E, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
-  store i64 %mul, ptr %tuple.field, align 1
-  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
-  store ptr %data, ptr %tuple.field2, align 1
-  %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr noalias %0) {
-entry:
-  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 0, ptr %length, align 8
-  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
-entry:
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %1, ptr %length, align 8
-  %gt = icmp ugt i64 %1, 0
-  br i1 %gt, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call1 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
-  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr %call1, ptr %data, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %mul2 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call3 = call ptr @memset(ptr %deref.recv, i32 0, i64 %mul2)
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %data4 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data4, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %call3, %if.then ], [ null, %if.else ]
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %length1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %length, ptr %length1, align 8
-  %load.struct2 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length3 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %gt = icmp ugt i64 %length3, 0
-  br i1 %gt, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct4 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length5 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 0
-  %mul = mul i64 %length5, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call6 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
-  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr %call6, ptr %data, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %field.inplace7 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
-  %deref.recv8 = load ptr, ptr %field.inplace7, align 8
-  %load.struct9 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length10 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct9, 0
-  %mul11 = mul i64 %length10, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call12 = call ptr @memcpy(ptr %deref.recv, ptr %deref.recv8, i64 %mul11)
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %data13 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data13, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %call12, %if.then ], [ null, %if.else ]
-  ret void
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %0) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
-  ret ptr %buffer
-}
-
-define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_lengthEv(ptr %0) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  ret i64 %length
-}
-
-define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_capacityEv(ptr %0) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
-  ret i64 %capacity
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0) {
-entry:
-  %first_cap = alloca i64, align 8
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
-  %eq = icmp eq ptr %buffer, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  store i64 1, ptr %first_cap, align 1
-  %gt = icmp ugt i64 ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64), 0
-  br i1 %gt, label %if.then1, label %if.end2
-
-if.end:                                           ; preds = %entry
-  %load.struct20 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity21 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct20, 1
-  %mul22 = mul i64 %capacity21, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le23 = icmp ule i64 %mul22, 1024
-  %load.struct24 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer25 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct24, 2
-  %load.struct26 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity27 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct26, 1
-  %load.struct28 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity29 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct28, 1
-  %mul30 = mul i64 %capacity29, 2
-  store i64 %mul30, ptr %first_cap, align 1
-  %new_capacity = load i64, ptr %first_cap, align 8
-  %mul31 = mul i64 %new_capacity, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le32 = icmp ule i64 %mul31, 1024
-  br i1 %le32, label %if.then33, label %if.end34
-
-if.then1:                                         ; preds = %if.then
-  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  store i64 %udiv, ptr %first_cap, align 1
-  br label %if.end2
-
-if.end2:                                          ; preds = %if.then1, %if.then
-  %first_cap3 = load i64, ptr %first_cap, align 8
-  %lt = icmp ult i64 %first_cap3, 1
-  br i1 %lt, label %if.then4, label %if.end5
-
-if.then4:                                         ; preds = %if.end2
-  store i64 1, ptr %first_cap, align 1
-  br label %if.end5
-
-if.end5:                                          ; preds = %if.then4, %if.end2
-  %first_cap6 = load i64, ptr %first_cap, align 8
-  %mul = mul i64 %first_cap6, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le = icmp ule i64 %mul, 1024
-  br i1 %le, label %if.then7, label %if.end8
-
-if.then7:                                         ; preds = %if.end5
-  %first_cap9 = load i64, ptr %first_cap, align 8
-  %mul10 = mul i64 %first_cap9, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call11 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul10, i64 8)
-  %buffer12 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call11, ptr %buffer12, align 8
-  %first_cap13 = load i64, ptr %first_cap, align 8
-  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %first_cap13, ptr %capacity, align 8
-  ret void
-
-if.end8:                                          ; preds = %if.end5
-  %first_cap14 = load i64, ptr %first_cap, align 8
-  %mul15 = mul i64 %first_cap14, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call16 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul15, i64 8)
-  %buffer17 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call16, ptr %buffer17, align 8
-  %first_cap18 = load i64, ptr %first_cap, align 8
-  %capacity19 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %first_cap18, ptr %capacity19, align 8
-  ret void
-
-if.then33:                                        ; preds = %if.end
-  %new_capacity35 = load i64, ptr %first_cap, align 8
-  %mul36 = mul i64 %new_capacity35, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call37 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul36, i64 8)
-  %buffer38 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call37, ptr %buffer38, align 8
-  %new_capacity39 = load i64, ptr %first_cap, align 8
-  %capacity40 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %new_capacity39, ptr %capacity40, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %mul41 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call42 = call ptr @memcpy(ptr %deref.recv, ptr %buffer25, i64 %mul41)
-  ret void
-
-if.end34:                                         ; preds = %if.end
-  %call43 = call ptr @_ZN4Page23allocate_exclusive_pageEv(ptr %call)
-  %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
-  %new_capacity45 = load i64, ptr %first_cap, align 8
-  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %lt47 = icmp ult i64 %new_capacity45, %udiv46
-  br i1 %lt47, label %if.then48, label %if.end49
-
-if.then48:                                        ; preds = %if.end34
-  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  store i64 %udiv50, ptr %first_cap, align 1
-  br label %if.end49
-
-if.end49:                                         ; preds = %if.then48, %if.end34
-  %new_capacity51 = load i64, ptr %first_cap, align 8
-  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
-  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call53, ptr %buffer54, align 8
-  %new_capacity55 = load i64, ptr %first_cap, align 8
-  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %new_capacity55, ptr %capacity56, align 8
-  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
-  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
-  %eq61 = icmp eq i1 %le23, false
-  br i1 %eq61, label %if.then62, label %if.end63
-
-if.then62:                                        ; preds = %if.end49
-  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
-  br label %if.end63
-
-if.end63:                                         ; preds = %if.then62, %if.end49
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
-  %eq = icmp eq ptr %buffer, null
-  br i1 %eq, label %if.then, label %lor.rhs
-
-if.then:                                          ; preds = %lor.rhs, %entry
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %lor.rhs
-  %load.struct4 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer5 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 2
-  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length7 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 0
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer5, i64 %length7
-  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %1, align 8
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
-  %load.struct8 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length9 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 0
-  %add = add i64 %length9, 1
-  %length10 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %add, ptr %length10, align 8
-  ret void
-
-lor.rhs:                                          ; preds = %entry
-  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 1
-  %eq3 = icmp eq i64 %length, %capacity
-  br i1 %eq3, label %if.then, label %if.end
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %add = add i64 %length, %1
-  %new_length = alloca i64, align 8
-  store i64 %add, ptr %new_length, align 1
-  %new_length1 = load i64, ptr %new_length, align 8
-  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length3 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %lt = icmp ult i64 %new_length1, %length3
-  br i1 %lt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.293, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 2
-  %eq = icmp eq ptr %buffer, null
-  br i1 %eq, label %if.then4, label %lor.rhs
-
-if.then4:                                         ; preds = %lor.rhs, %if.end
-  %new_length9 = load i64, ptr %new_length, align 8
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %new_length9)
-  br label %if.end5
-
-if.end5:                                          ; preds = %if.then4, %lor.rhs
-  %gt10 = icmp ugt i64 %1, 0
-  br i1 %gt10, label %if.then11, label %if.end12
-
-lor.rhs:                                          ; preds = %if.end
-  %new_length7 = load i64, ptr %new_length, align 8
-  %load.struct8 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
-  %gt = icmp ugt i64 %new_length7, %capacity
-  br i1 %gt, label %if.then4, label %if.end5
-
-if.then11:                                        ; preds = %if.end5
-  %load.struct13 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer14 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct13, 2
-  %load.struct15 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length16 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct15, 0
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer14, i64 %length16
-  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call = call ptr @memcpy(ptr %ptr.add, ptr %2, i64 %mul)
-  br label %if.end12
-
-if.end12:                                         ; preds = %if.then11, %if.end5
-  %load.struct17 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length18 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct17, 0
-  %add19 = add i64 %length18, %1
-  %length20 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %add19, ptr %length20, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  %field.inplace1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace1, align 8
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  %field.inplace1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace1, align 8
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %1) {
-entry:
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0)
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
-  %gt = icmp ugt i64 %1, %capacity
-  br i1 %gt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
-  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %capacity3 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 1
-  %mul = mul i64 %capacity3, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le = icmp ule i64 %mul, 1024
-  %mul4 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le5 = icmp ule i64 %mul4, 1024
-  br i1 %le5, label %if.then6, label %if.else
-
-if.end:                                           ; preds = %if.end24, %entry
-  ret void
-
-if.then6:                                         ; preds = %if.then
-  %mul8 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call9 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul8, i64 8)
-  %buffer10 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call9, ptr %buffer10, align 8
-  br label %if.end7
-
-if.else:                                          ; preds = %if.then
-  %mul11 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call12 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul11, i64 8)
-  %buffer13 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call12, ptr %buffer13, align 8
-  br label %if.end7
-
-if.end7:                                          ; preds = %if.else, %if.then6
-  %if.value = phi ptr [ %call9, %if.then6 ], [ %call12, %if.else ]
-  %capacity14 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %1, ptr %capacity14, align 8
-  %load.struct15 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct15, 0
-  %gt16 = icmp ugt i64 %length, 0
-  br i1 %gt16, label %if.then17, label %if.end18
-
-if.then17:                                        ; preds = %if.end7
-  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %load.struct19 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length20 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct19, 0
-  %mul21 = mul i64 %length20, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call22 = call ptr @memcpy(ptr %deref.recv, ptr %buffer, i64 %mul21)
-  br label %if.end18
-
-if.end18:                                         ; preds = %if.then17, %if.end7
-  %eq = icmp eq i1 %le, false
-  br i1 %eq, label %if.then23, label %if.end24
-
-if.then23:                                        ; preds = %if.end18
-  %call25 = call ptr @_ZN4Page3getEPv(ptr %buffer)
-  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call25)
-  br label %if.end24
-
-if.end24:                                         ; preds = %if.then23, %if.end18
-  br label %if.end
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6extendEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2) {
-entry:
-  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %add = add i64 %length, %2
-  %lt = icmp ult i64 %add, %length
-  br i1 %lt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.294, i64 %2, i64 %length)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct3 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 2
-  %eq = icmp eq ptr %buffer, null
-  br i1 %eq, label %if.then1, label %lor.rhs
-
-if.then1:                                         ; preds = %lor.rhs, %if.end
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %1, i64 %add)
-  br label %if.end2
-
-if.end2:                                          ; preds = %if.then1, %lor.rhs
-  %length5 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
-  store i64 %add, ptr %length5, align 8
-  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %buffer7 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 2
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer7, i64 %length
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
-  store i64 %2, ptr %tuple.field, align 1
-  %tuple.field8 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
-  store ptr %ptr.add, ptr %tuple.field8, align 1
-  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-
-lor.rhs:                                          ; preds = %if.end
-  %load.struct4 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 1
-  %gt = icmp ugt i64 %add, %capacity
-  br i1 %gt, label %if.then1, label %if.end2
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.295, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
-  ret ptr %ptr.add
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5clearEv(ptr %0) {
-entry:
-  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 0, ptr %length, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ge = icmp uge i64 %1, %length
-  br i1 %ge, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.296, i64 %1, i64 %field.val)
-  br label %if.end
-
-if.end:                                           ; preds = %if.then, %entry
-  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
-  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
-  ret void
-}
-
-define linkonce_odr ptr @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-entry:
-  %load.struct = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %array = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %eq = icmp eq ptr %array, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %load.struct1 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
-  %load.struct2 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %array3 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %deref = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %array3, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 0
-  %eq4 = icmp eq i64 %position, %length
-  br i1 %eq4, label %if.then5, label %if.end6
-
-if.then5:                                         ; preds = %if.end
-  ret ptr null
-
-if.end6:                                          ; preds = %if.end
-  %load.struct7 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position8 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
-  %add = add i64 %position8, 1
-  %position9 = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %add, ptr %position9, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %call = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %deref.recv)
-  %load.struct10 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %position11 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 1
-  %sub = sub i64 %position11, 1
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %call, i64 %sub
-  ret ptr %ptr.add
-}
-
-define linkonce_odr void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
-entry:
-  %array = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store ptr %1, ptr %array, align 8
-  %position = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %position, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-entry:
-  %struct.init = alloca %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  call void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %struct.init, ptr %2)
-  %sret.body = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1) {
-entry:
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %call = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %1)
-  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
-  store i64 %length, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
-  store ptr %call, ptr %tuple.field1, align 1
-  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6appendE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
-  %field.val = load i64, ptr %field.inplace, align 8
-  %field.inplace1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace1, align 8
-  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
-entry:
-  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 0, ptr %length, align 8
-  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %capacity, align 8
-  %buffer = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr null, ptr %buffer, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
-entry:
-  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 0, ptr %length, align 8
-  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 0, ptr %capacity, align 8
-  %buffer = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr null, ptr %buffer, align 8
-  %gt = icmp ugt i64 %1, 0
-  br i1 %gt, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %capacity1 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store i64 %1, ptr %capacity1, align 8
-  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %le = icmp ule i64 %mul, 1024
-  br i1 %le, label %if.then2, label %if.else
-
-if.end:                                           ; preds = %if.end3, %entry
-  ret void
-
-if.then2:                                         ; preds = %if.then
-  %mul4 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call5 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul4, i64 8)
-  %buffer6 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call5, ptr %buffer6, align 8
-  br label %if.end3
-
-if.else:                                          ; preds = %if.then
-  %mul7 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call8 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul7, i64 8)
-  %buffer9 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
-  store ptr %call8, ptr %buffer9, align 8
-  br label %if.end3
-
-if.end3:                                          ; preds = %if.else, %if.then2
-  %if.value = phi ptr [ %call5, %if.then2 ], [ %call8, %if.else ]
-  br label %if.end
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
-  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %length1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %length, ptr %length1, align 8
-  %load.struct2 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length3 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
-  %gt = icmp ugt i64 %length3, 0
-  br i1 %gt, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct4 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length5 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 0
-  %mul = mul i64 %length5, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call6 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
-  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr %call6, ptr %data, align 8
-  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  %deref.recv = load ptr, ptr %field.inplace, align 8
-  %call7 = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %1)
-  %load.struct8 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length9 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 0
-  %mul10 = mul i64 %length9, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call11 = call ptr @memcpy(ptr %deref.recv, ptr %call7, i64 %mul10)
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %data12 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data12, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %call11, %if.then ], [ null, %if.else ]
-  ret void
-}
-
-define linkonce_odr ptr @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
-entry:
-  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %head = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %eq = icmp eq ptr %head, null
-  br i1 %eq, label %if.then, label %if.end
-
-if.then:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; preds = %entry
-  %addr.gep = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  %addr.hop = load ptr, ptr %addr.gep, align 8
-  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %addr.hop, i32 0, i32 0
-  ret ptr %addr.gep1
-}
-
-define linkonce_odr ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
-entry:
-  %old_current = alloca ptr, align 8
-  %load.struct = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %current = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %ne = icmp ne ptr %current, null
-  br i1 %ne, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct1 = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %current2 = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
-  store ptr %current2, ptr %old_current, align 1
-  %load.struct3 = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %current4 = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
-  %deref = load %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %current4, align 8
-  %next = extractvalue %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 1
-  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store ptr %next, ptr %current5, align 8
-  %old_current6 = load ptr, ptr %old_current, align 8
-  %addr.gep = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %old_current6, i32 0, i32 0
-  ret ptr %addr.gep
-
-if.else:                                          ; preds = %entry
-  ret ptr null
-
-if.end:                                           ; No predecessors!
-  ret ptr null
-}
-
-define linkonce_odr i64 @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
-entry:
-  %sret.result = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr null, ptr %0)
-  %list_iterator = alloca ptr, align 8
-  store ptr %sret.result, ptr %list_iterator, align 1
-  %i = alloca i64, align 8
-  store i64 0, ptr %i, align 1
-  br label %while.cond
-
-while.cond:                                       ; preds = %while.body, %entry
-  %list_iterator1 = load ptr, ptr %list_iterator, align 8
-  %call = call ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %list_iterator1)
-  %ne = icmp ne ptr %call, null
-  br i1 %ne, label %while.body, label %while.exit
-
-while.body:                                       ; preds = %while.cond
-  %i2 = load i64, ptr %i, align 8
-  %add = add i64 %i2, 1
-  store i64 %add, ptr %i, align 1
-  br label %while.cond
-
-while.exit:                                       ; preds = %while.cond
-  %i3 = load i64, ptr %i, align 8
-  ret i64 %i3
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
-entry:
-  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %2, align 8
-  %head = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %tuple = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
-  store ptr %head, ptr %tuple.field, align 1
-  %tuple.val = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %tail = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
-  %eq = icmp eq ptr %tail, null
-  br i1 %eq, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %head = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store ptr %1, ptr %head, align 8
-  br label %if.end
-
-if.else:                                          ; preds = %entry
-  %tail1 = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  %field.deref = load ptr, ptr %tail1, align 8
-  %next = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %field.deref, i32 0, i32 1
-  store ptr %1, ptr %next, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %if.then
-  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
-  %tail2 = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr %1, ptr %tail2, align 8
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr noalias %1) {
-entry:
-  %own_page = call ptr @_Z3getPv(ptr %0)
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %1, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %tuple.region)
-  ret void
-}
-
-define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6add_onER4Page6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr noalias %2) {
-entry:
-  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE }, ptr null, i64 0, i32 1) to i64))
-  %field.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
-  %tuple.field = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 0
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %field.load, ptr %tuple.field, align 1
-  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 1
-  store ptr null, ptr %tuple.field1, align 1
-  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %tuple.region)
-  ret void
-}
-
-define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
-entry:
-  %deref.tmp = alloca %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, align 8
-  %i = alloca i64, align 8
-  %list_iterator = alloca ptr, align 8
-  %sret.result = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
-  %call = call ptr @_ZN4Page3getEPv(ptr %0)
-  %call1 = call i64 @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5countEv(ptr %1)
-  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
-  store i64 %call1, ptr %length, align 8
-  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length2 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
-  %gt = icmp ugt i64 %length2, 0
-  br i1 %gt, label %if.then, label %if.else
-
-if.then:                                          ; preds = %entry
-  %load.struct3 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %length4 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
-  %mul = mul i64 %length4, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
-  %call5 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
-  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr %call5, ptr %data, align 8
-  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr null, ptr %1)
-  store ptr %sret.result, ptr %list_iterator, align 1
-  store i64 0, ptr %i, align 1
-  br label %while.cond
-
-if.else:                                          ; preds = %entry
-  %data12 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
-  store ptr null, ptr %data12, align 8
-  br label %if.end
-
-if.end:                                           ; preds = %if.else, %while.exit
-  ret void
-
-while.cond:                                       ; preds = %while.body, %if.then
-  %list_iterator6 = load ptr, ptr %list_iterator, align 8
-  %call7 = call ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %list_iterator6)
-  %while.tobool = icmp ne ptr %call7, null
-  br i1 %while.tobool, label %while.body, label %while.exit
-
-while.body:                                       ; preds = %while.cond
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %deref.tmp, ptr align 1 %call7, i64 ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64), i1 false)
-  %load.struct8 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
-  %data9 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
-  %i10 = load i64, ptr %i, align 8
-  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data9, i64 %i10
-  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %deref.tmp, align 8
-  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
-  %i11 = load i64, ptr %i, align 8
-  %add = add i64 %i11, 1
-  store i64 %add, ptr %i, align 1
-  br label %while.cond
-
-while.exit:                                       ; preds = %while.cond
-  br label %if.end
-}
-
 define linkonce_odr ptr @_ZN6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE3getEm(ptr noalias %0, i64 %1) {
 entry:
   %load.struct = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, align 8
@@ -55426,7 +54071,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.297, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.289, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -55463,7 +54108,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.298, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.290, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -55560,7 +54205,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.299, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.291, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -55580,7 +54225,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5SliceI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.300, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.292, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -56146,7 +54791,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.301, i64 %1, i64 %field.val)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.293, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -56288,7 +54933,7 @@ entry:
   br i1 %lt, label %if.then, label %if.end
 
 if.then:                                          ; preds = %entry
-  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.302, i64 %2, i64 %length)
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.294, i64 %2, i64 %length)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -56349,7 +54994,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.303, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.295, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -56376,7 +55021,7 @@ entry:
 if.then:                                          ; preds = %entry
   %field.inplace = getelementptr inbounds nuw %_Z5ArrayI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %0, i32 0, i32 0
   %field.val = load i64, ptr %field.inplace, align 8
-  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.304, i64 %1, i64 %field.val)
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.296, i64 %1, i64 %field.val)
   br label %if.end
 
 if.end:                                           ; preds = %if.then, %entry
@@ -56745,6 +55390,1361 @@ while.body:                                       ; preds = %while.cond
   %ptr.add = getelementptr inbounds %_Z12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2E, ptr %data9, i64 %i10
   %store.load = load %_Z12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2E, ptr %deref.tmp, align 1
   store %_Z12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2E %store.load, ptr %ptr.add, align 1
+  %i11 = load i64, ptr %i, align 8
+  %add = add i64 %i11, 1
+  store i64 %add, ptr %i, align 1
+  br label %while.cond
+
+while.exit:                                       ; preds = %while.cond
+  br label %if.end
+}
+
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr noalias %0, i64 %1) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr noalias %0, i64 %1) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.297, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7get_ptrEm(ptr noalias %0, i64 %1) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr noalias %0, i64 %1, ptr %2) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.298, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
+  ret void
+}
+
+define linkonce_odr ptr @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+entry:
+  %load.struct = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %vector = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %eq = icmp eq ptr %vector, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %load.struct2 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %vector3 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %deref = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %vector3, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 0
+  %eq4 = icmp eq i64 %position, %length
+  br i1 %eq4, label %if.then5, label %if.end6
+
+if.then5:                                         ; preds = %if.end
+  ret ptr null
+
+if.end6:                                          ; preds = %if.end
+  %load.struct7 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position8 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
+  %add = add i64 %position8, 1
+  %position9 = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %add, ptr %position9, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %load.struct10 = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position11 = extractvalue %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 1
+  %sub = sub i64 %position11, 1
+  %call = call ptr @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7get_ptrEm(ptr %deref.recv, i64 %sub)
+  ret ptr %call
+}
+
+define linkonce_odr void @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
+entry:
+  %position = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %position, align 8
+  %vector = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store ptr %1, ptr %vector, align 8
+  %position1 = getelementptr inbounds nuw %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %position1, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr noalias %2) {
+entry:
+  %struct.init = alloca %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  call void @_ZN14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %struct.init, ptr %2)
+  %sret.body = load %_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z14VectorIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr ptr @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.299, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.300, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %1
+  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
+  ret void
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8is_emptyEv(ptr %0) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %eq = icmp eq i64 %length, 0
+  ret i1 %eq
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr %1) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %mul = mul i64 %length, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %tuple = alloca %_Z5SliceI2u8E, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
+  store i64 %mul, ptr %tuple.field, align 1
+  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
+  store ptr %data, ptr %tuple.field2, align 1
+  %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2, i64 %3) {
+entry:
+  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %from = alloca i64, align 8
+  store i64 %2, ptr %from, align 1
+  %to = alloca i64, align 8
+  store i64 %3, ptr %to, align 1
+  %from1 = load i64, ptr %from, align 8
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %gt = icmp ugt i64 %from1, %length
+  br i1 %gt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %load.struct2 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length3 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  store i64 %length3, ptr %from, align 1
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %to4 = load i64, ptr %to, align 8
+  %load.struct5 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length6 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct5, 0
+  %gt7 = icmp ugt i64 %to4, %length6
+  br i1 %gt7, label %if.then8, label %if.end9
+
+if.then8:                                         ; preds = %if.end
+  %load.struct10 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length11 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 0
+  store i64 %length11, ptr %to, align 1
+  br label %if.end9
+
+if.end9:                                          ; preds = %if.then8, %if.end
+  %from12 = load i64, ptr %from, align 8
+  %to13 = load i64, ptr %to, align 8
+  %gt14 = icmp ugt i64 %from12, %to13
+  br i1 %gt14, label %if.then15, label %if.end16
+
+if.then15:                                        ; preds = %if.end9
+  %to17 = load i64, ptr %to, align 8
+  store i64 %to17, ptr %from, align 1
+  br label %if.end16
+
+if.end16:                                         ; preds = %if.then15, %if.end9
+  %to18 = load i64, ptr %to, align 8
+  %from19 = load i64, ptr %from, align 8
+  %sub = sub i64 %to18, %from19
+  %load.struct20 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct20, 1
+  %from21 = load i64, ptr %from, align 8
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %from21
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
+  store i64 %sub, ptr %tuple.field, align 1
+  %tuple.field22 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
+  store ptr %ptr.add, ptr %tuple.field22, align 1
+  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10slice_fromEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
+entry:
+  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %2, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %2, i64 %3, i64 %field.val)
+  %sret.body = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %sret.result, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %sret.result, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8slice_toEPN4scaly6memory4PageEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2, i64 %3) {
+entry:
+  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %2, i64 0, i64 %3)
+  %sret.body = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %sret.result, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %sret.result, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  %ne = icmp ne i64 %length, %length2
+  br i1 %ne, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret i1 false
+
+if.end:                                           ; preds = %entry
+  %load.struct3 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length4 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
+  %eq = icmp eq i64 %length4, 0
+  br i1 %eq, label %if.then5, label %if.end6
+
+if.then5:                                         ; preds = %if.end
+  ret i1 true
+
+if.end6:                                          ; preds = %if.end
+  %load.struct7 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
+  %load.struct8 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %data9 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
+  %load.struct10 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length11 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 0
+  %mul = mul i64 %length11, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call = call i32 @memcmp(ptr %data, ptr %data9, i64 %mul)
+  %eq12 = icmp eq i32 %call, 0
+  ret i1 %eq12
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE11starts_withE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  %gt = icmp ugt i64 %length, %length2
+  br i1 %gt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret i1 false
+
+if.end:                                           ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %0, i64 0, i64 %field.val)
+  %call = call i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %sret.result, ptr %1)
+  ret i1 %call
+}
+
+define linkonce_odr i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE9ends_withE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %sret.result = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %load.struct = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %load.struct1 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length2 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  %gt = icmp ugt i64 %length, %length2
+  br i1 %gt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret i1 false
+
+if.end:                                           ; preds = %entry
+  %load.struct3 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length4 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
+  %load.struct5 = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length6 = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct5, 0
+  %sub = sub i64 %length4, %length6
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8subsliceEmm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr %0, i64 %sub, i64 %field.val)
+  %call = call i1 @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6equalsE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %sret.result, ptr %1)
+  ret i1 %call
+}
+
+define linkonce_odr ptr @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+entry:
+  %load.struct = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
+  %load.struct1 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %slice = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  %length = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %slice, 0
+  %ge = icmp uge i64 %position, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct2 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %slice3 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %data = extractvalue %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %slice3, 1
+  %load.struct4 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position5 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data, i64 %position5
+  %load.struct6 = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position7 = extractvalue %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 1
+  %add = add i64 %position7, 1
+  %position8 = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %add, ptr %position8, align 8
+  ret ptr %ptr.add
+}
+
+define linkonce_odr void @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %position = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %position, align 8
+  %slice = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.load = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  store %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %field.load, ptr %slice, align 8
+  %position1 = getelementptr inbounds nuw %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %position1, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+entry:
+  %struct.init = alloca %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  call void @_ZN13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %struct.init, ptr %2)
+  %sret.body = load %_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z13SliceIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
+entry:
+  %data = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data, align 8
+  %length = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 0, ptr %length, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr noalias %1) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
+  store i64 %length, ptr %tuple.field, align 1
+  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
+  store ptr %data, ptr %tuple.field2, align 1
+  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_bytesEv(ptr noalias sret(%_Z5SliceI2u8E) %0, ptr noalias %1) {
+entry:
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %mul = mul i64 %length, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %load.struct1 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %data = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %tuple = alloca %_Z5SliceI2u8E, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 0
+  store i64 %mul, ptr %tuple.field, align 1
+  %tuple.field2 = getelementptr inbounds nuw %_Z5SliceI2u8E, ptr %tuple, i32 0, i32 1
+  store ptr %data, ptr %tuple.field2, align 1
+  %tuple.val = load %_Z5SliceI2u8E, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI2u8E, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr noalias %0) {
+entry:
+  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 0, ptr %length, align 8
+  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
+entry:
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %1, ptr %length, align 8
+  %gt = icmp ugt i64 %1, 0
+  br i1 %gt, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call1 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
+  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr %call1, ptr %data, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %mul2 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call3 = call ptr @memset(ptr %deref.recv, i32 0, i64 %mul2)
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %data4 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data4, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %call3, %if.then ], [ null, %if.else ]
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %length1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %length, ptr %length1, align 8
+  %load.struct2 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length3 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %gt = icmp ugt i64 %length3, 0
+  br i1 %gt, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct4 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length5 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 0
+  %mul = mul i64 %length5, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call6 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
+  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr %call6, ptr %data, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %field.inplace7 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
+  %deref.recv8 = load ptr, ptr %field.inplace7, align 8
+  %load.struct9 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length10 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct9, 0
+  %mul11 = mul i64 %length10, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call12 = call ptr @memcpy(ptr %deref.recv, ptr %deref.recv8, i64 %mul11)
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %data13 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data13, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %call12, %if.then ], [ null, %if.else ]
+  ret void
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %0) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
+  ret ptr %buffer
+}
+
+define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_lengthEv(ptr %0) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  ret i64 %length
+}
+
+define linkonce_odr i64 @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_capacityEv(ptr %0) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
+  ret i64 %capacity
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0) {
+entry:
+  %first_cap = alloca i64, align 8
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
+  %eq = icmp eq ptr %buffer, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  store i64 1, ptr %first_cap, align 1
+  %gt = icmp ugt i64 ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64), 0
+  br i1 %gt, label %if.then1, label %if.end2
+
+if.end:                                           ; preds = %entry
+  %load.struct20 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity21 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct20, 1
+  %mul22 = mul i64 %capacity21, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le23 = icmp ule i64 %mul22, 1024
+  %load.struct24 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer25 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct24, 2
+  %load.struct26 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity27 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct26, 1
+  %load.struct28 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity29 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct28, 1
+  %mul30 = mul i64 %capacity29, 2
+  store i64 %mul30, ptr %first_cap, align 1
+  %new_capacity = load i64, ptr %first_cap, align 8
+  %mul31 = mul i64 %new_capacity, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le32 = icmp ule i64 %mul31, 1024
+  br i1 %le32, label %if.then33, label %if.end34
+
+if.then1:                                         ; preds = %if.then
+  %udiv = udiv i64 32, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  store i64 %udiv, ptr %first_cap, align 1
+  br label %if.end2
+
+if.end2:                                          ; preds = %if.then1, %if.then
+  %first_cap3 = load i64, ptr %first_cap, align 8
+  %lt = icmp ult i64 %first_cap3, 1
+  br i1 %lt, label %if.then4, label %if.end5
+
+if.then4:                                         ; preds = %if.end2
+  store i64 1, ptr %first_cap, align 1
+  br label %if.end5
+
+if.end5:                                          ; preds = %if.then4, %if.end2
+  %first_cap6 = load i64, ptr %first_cap, align 8
+  %mul = mul i64 %first_cap6, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le = icmp ule i64 %mul, 1024
+  br i1 %le, label %if.then7, label %if.end8
+
+if.then7:                                         ; preds = %if.end5
+  %first_cap9 = load i64, ptr %first_cap, align 8
+  %mul10 = mul i64 %first_cap9, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call11 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul10, i64 8)
+  %buffer12 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call11, ptr %buffer12, align 8
+  %first_cap13 = load i64, ptr %first_cap, align 8
+  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %first_cap13, ptr %capacity, align 8
+  ret void
+
+if.end8:                                          ; preds = %if.end5
+  %first_cap14 = load i64, ptr %first_cap, align 8
+  %mul15 = mul i64 %first_cap14, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call16 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul15, i64 8)
+  %buffer17 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call16, ptr %buffer17, align 8
+  %first_cap18 = load i64, ptr %first_cap, align 8
+  %capacity19 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %first_cap18, ptr %capacity19, align 8
+  ret void
+
+if.then33:                                        ; preds = %if.end
+  %new_capacity35 = load i64, ptr %first_cap, align 8
+  %mul36 = mul i64 %new_capacity35, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call37 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul36, i64 8)
+  %buffer38 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call37, ptr %buffer38, align 8
+  %new_capacity39 = load i64, ptr %first_cap, align 8
+  %capacity40 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %new_capacity39, ptr %capacity40, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %mul41 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call42 = call ptr @memcpy(ptr %deref.recv, ptr %buffer25, i64 %mul41)
+  ret void
+
+if.end34:                                         ; preds = %if.end
+  %call43 = call ptr @_ZN4Page23allocate_exclusive_pageEv(ptr %call)
+  %call44 = call i64 @_ZN4Page12get_capacityEm(ptr %call43, i64 8)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call43)
+  %new_capacity45 = load i64, ptr %first_cap, align 8
+  %udiv46 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %lt47 = icmp ult i64 %new_capacity45, %udiv46
+  br i1 %lt47, label %if.then48, label %if.end49
+
+if.then48:                                        ; preds = %if.end34
+  %udiv50 = udiv i64 %call44, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  store i64 %udiv50, ptr %first_cap, align 1
+  br label %if.end49
+
+if.end49:                                         ; preds = %if.then48, %if.end34
+  %new_capacity51 = load i64, ptr %first_cap, align 8
+  %mul52 = mul i64 %new_capacity51, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call53 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul52, i64 8)
+  %buffer54 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call53, ptr %buffer54, align 8
+  %new_capacity55 = load i64, ptr %first_cap, align 8
+  %capacity56 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %new_capacity55, ptr %capacity56, align 8
+  %field.inplace57 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  %deref.recv58 = load ptr, ptr %field.inplace57, align 8
+  %mul59 = mul i64 %capacity27, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call60 = call ptr @memcpy(ptr %deref.recv58, ptr %buffer25, i64 %mul59)
+  %eq61 = icmp eq i1 %le23, false
+  br i1 %eq61, label %if.then62, label %if.end63
+
+if.then62:                                        ; preds = %if.end49
+  %call64 = call ptr @_ZN4Page3getEPv(ptr %buffer25)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call64)
+  br label %if.end63
+
+if.end63:                                         ; preds = %if.then62, %if.end49
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr %1) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 2
+  %eq = icmp eq ptr %buffer, null
+  br i1 %eq, label %if.then, label %lor.rhs
+
+if.then:                                          ; preds = %lor.rhs, %entry
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %lor.rhs
+  %load.struct4 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer5 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 2
+  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length7 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 0
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer5, i64 %length7
+  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %1, align 8
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
+  %load.struct8 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length9 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 0
+  %add = add i64 %length9, 1
+  %length10 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %add, ptr %length10, align 8
+  ret void
+
+lor.rhs:                                          ; preds = %entry
+  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 1
+  %eq3 = icmp eq i64 %length, %capacity
+  br i1 %eq3, label %if.then, label %if.end
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %add = add i64 %length, %1
+  %new_length = alloca i64, align 8
+  store i64 %add, ptr %new_length, align 1
+  %new_length1 = load i64, ptr %new_length, align 8
+  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length3 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %lt = icmp ult i64 %new_length1, %length3
+  br i1 %lt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.301, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 2
+  %eq = icmp eq ptr %buffer, null
+  br i1 %eq, label %if.then4, label %lor.rhs
+
+if.then4:                                         ; preds = %lor.rhs, %if.end
+  %new_length9 = load i64, ptr %new_length, align 8
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %new_length9)
+  br label %if.end5
+
+if.end5:                                          ; preds = %if.then4, %lor.rhs
+  %gt10 = icmp ugt i64 %1, 0
+  br i1 %gt10, label %if.then11, label %if.end12
+
+lor.rhs:                                          ; preds = %if.end
+  %new_length7 = load i64, ptr %new_length, align 8
+  %load.struct8 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
+  %gt = icmp ugt i64 %new_length7, %capacity
+  br i1 %gt, label %if.then4, label %if.end5
+
+if.then11:                                        ; preds = %if.end5
+  %load.struct13 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer14 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct13, 2
+  %load.struct15 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length16 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct15, 0
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer14, i64 %length16
+  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call = call ptr @memcpy(ptr %ptr.add, ptr %2, i64 %mul)
+  br label %if.end12
+
+if.end12:                                         ; preds = %if.then11, %if.end5
+  %load.struct17 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length18 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct17, 0
+  %add19 = add i64 %length18, %1
+  %length20 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %add19, ptr %length20, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  %field.inplace1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace1, align 8
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  %field.inplace1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace1, align 8
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %0, i64 %1) {
+entry:
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10reallocateEv(ptr %0)
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
+  %gt = icmp ugt i64 %1, %capacity
+  br i1 %gt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
+  %load.struct2 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %capacity3 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 1
+  %mul = mul i64 %capacity3, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le = icmp ule i64 %mul, 1024
+  %mul4 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le5 = icmp ule i64 %mul4, 1024
+  br i1 %le5, label %if.then6, label %if.else
+
+if.end:                                           ; preds = %if.end24, %entry
+  ret void
+
+if.then6:                                         ; preds = %if.then
+  %mul8 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call9 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul8, i64 8)
+  %buffer10 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call9, ptr %buffer10, align 8
+  br label %if.end7
+
+if.else:                                          ; preds = %if.then
+  %mul11 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call12 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul11, i64 8)
+  %buffer13 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call12, ptr %buffer13, align 8
+  br label %if.end7
+
+if.end7:                                          ; preds = %if.else, %if.then6
+  %if.value = phi ptr [ %call9, %if.then6 ], [ %call12, %if.else ]
+  %capacity14 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %1, ptr %capacity14, align 8
+  %load.struct15 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct15, 0
+  %gt16 = icmp ugt i64 %length, 0
+  br i1 %gt16, label %if.then17, label %if.end18
+
+if.then17:                                        ; preds = %if.end7
+  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %load.struct19 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length20 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct19, 0
+  %mul21 = mul i64 %length20, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call22 = call ptr @memcpy(ptr %deref.recv, ptr %buffer, i64 %mul21)
+  br label %if.end18
+
+if.end18:                                         ; preds = %if.then17, %if.end7
+  %eq = icmp eq i1 %le, false
+  br i1 %eq, label %if.then23, label %if.end24
+
+if.then23:                                        ; preds = %if.end18
+  %call25 = call ptr @_ZN4Page3getEPv(ptr %buffer)
+  call void @_ZN4Page25deallocate_exclusive_pageER4Page(ptr %call, ptr %call25)
+  br label %if.end24
+
+if.end24:                                         ; preds = %if.then23, %if.end18
+  br label %if.end
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6extendEm(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, i64 %2) {
+entry:
+  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %add = add i64 %length, %2
+  %lt = icmp ult i64 %add, %length
+  br i1 %lt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  call void @_Z16scaly_panic_sizeP10const_charmm(ptr @.str.302, i64 %2, i64 %length)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct3 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 2
+  %eq = icmp eq ptr %buffer, null
+  br i1 %eq, label %if.then1, label %lor.rhs
+
+if.then1:                                         ; preds = %lor.rhs, %if.end
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7grow_toEm(ptr %1, i64 %add)
+  br label %if.end2
+
+if.end2:                                          ; preds = %if.then1, %lor.rhs
+  %length5 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
+  store i64 %add, ptr %length5, align 8
+  %load.struct6 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %buffer7 = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct6, 2
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer7, i64 %length
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
+  store i64 %2, ptr %tuple.field, align 1
+  %tuple.field8 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
+  store ptr %ptr.add, ptr %tuple.field8, align 1
+  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+
+lor.rhs:                                          ; preds = %if.end
+  %load.struct4 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %capacity = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 1
+  %gt = icmp ugt i64 %add, %capacity
+  br i1 %gt, label %if.then1, label %if.end2
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3getEm(ptr %0, i64 %1) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE2atEm(ptr %0, i64 %1) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.303, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
+  ret ptr %ptr.add
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5clearEv(ptr %0) {
+entry:
+  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 0, ptr %length, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3putEm6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %1, ptr %2) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ge = icmp uge i64 %1, %length
+  br i1 %ge, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %field.inplace = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  call void @_Z15scaly_panic_oobP10const_charmm(ptr @.str.304, i64 %1, i64 %field.val)
+  br label %if.end
+
+if.end:                                           ; preds = %if.then, %entry
+  %load.struct1 = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %buffer = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 2
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %buffer, i64 %1
+  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
+  ret void
+}
+
+define linkonce_odr ptr @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+entry:
+  %load.struct = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %array = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %eq = icmp eq ptr %array, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %load.struct1 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 1
+  %load.struct2 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %array3 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %deref = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %array3, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 0
+  %eq4 = icmp eq i64 %position, %length
+  br i1 %eq4, label %if.then5, label %if.end6
+
+if.then5:                                         ; preds = %if.end
+  ret ptr null
+
+if.end6:                                          ; preds = %if.end
+  %load.struct7 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position8 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct7, 1
+  %add = add i64 %position8, 1
+  %position9 = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %add, ptr %position9, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %call = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %deref.recv)
+  %load.struct10 = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %position11 = extractvalue %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct10, 1
+  %sub = sub i64 %position11, 1
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %call, i64 %sub
+  ret ptr %ptr.add
+}
+
+define linkonce_odr void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %0, ptr %1) {
+entry:
+  %array = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store ptr %1, ptr %array, align 8
+  %position = getelementptr inbounds nuw %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %position, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+entry:
+  %struct.init = alloca %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  call void @_ZN13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E6OptionIR5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEE(ptr %struct.init, ptr %2)
+  %sret.body = load %_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %struct.init, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %struct.init, i64 ptrtoint (ptr getelementptr (%_Z13ArrayIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8as_sliceEv(ptr noalias sret(%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1) {
+entry:
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %call = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %1)
+  %tuple = alloca %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
+  store i64 %length, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 1
+  store ptr %call, ptr %tuple.field1, align 1
+  %tuple.val = load %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6appendE5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %field.inplace = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 0
+  %field.val = load i64, ptr %field.inplace, align 8
+  %field.inplace1 = getelementptr inbounds nuw %_Z5SliceI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace1, align 8
+  call void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE7add_runEmP6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, i64 %field.val, ptr %deref.recv)
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Ev(ptr %0) {
+entry:
+  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 0, ptr %length, align 8
+  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %capacity, align 8
+  %buffer = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr null, ptr %buffer, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1Em(ptr %0, i64 %1) {
+entry:
+  %length = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 0, ptr %length, align 8
+  %capacity = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 0, ptr %capacity, align 8
+  %buffer = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr null, ptr %buffer, align 8
+  %gt = icmp ugt i64 %1, 0
+  br i1 %gt, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %capacity1 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store i64 %1, ptr %capacity1, align 8
+  %mul = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %le = icmp ule i64 %mul, 1024
+  br i1 %le, label %if.then2, label %if.else
+
+if.end:                                           ; preds = %if.end3, %entry
+  ret void
+
+if.then2:                                         ; preds = %if.then
+  %mul4 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call5 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul4, i64 8)
+  %buffer6 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call5, ptr %buffer6, align 8
+  br label %if.end3
+
+if.else:                                          ; preds = %if.then
+  %mul7 = mul i64 %1, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call8 = call ptr @_ZN4Page25allocate_exclusive_bufferEmm(ptr %call, i64 %mul7, i64 8)
+  %buffer9 = getelementptr inbounds nuw %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 2
+  store ptr %call8, ptr %buffer9, align 8
+  br label %if.end3
+
+if.end3:                                          ; preds = %if.else, %if.then2
+  %if.value = phi ptr [ %call5, %if.then2 ], [ %call8, %if.else ]
+  br label %if.end
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %load.struct = load %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %1, align 8
+  %length = extractvalue %_Z5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %length1 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %length, ptr %length1, align 8
+  %load.struct2 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length3 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct2, 0
+  %gt = icmp ugt i64 %length3, 0
+  br i1 %gt, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct4 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length5 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct4, 0
+  %mul = mul i64 %length5, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call6 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
+  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr %call6, ptr %data, align 8
+  %field.inplace = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  %deref.recv = load ptr, ptr %field.inplace, align 8
+  %call7 = call ptr @_ZN5ArrayI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE10get_bufferEv(ptr %1)
+  %load.struct8 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length9 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 0
+  %mul10 = mul i64 %length9, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call11 = call ptr @memcpy(ptr %deref.recv, ptr %call7, i64 %mul10)
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %data12 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data12, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %call11, %if.then ], [ null, %if.else ]
+  ret void
+}
+
+define linkonce_odr ptr @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE8get_headEv(ptr %0) {
+entry:
+  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %head = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %eq = icmp eq ptr %head, null
+  br i1 %eq, label %if.then, label %if.end
+
+if.then:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; preds = %entry
+  %addr.gep = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  %addr.hop = load ptr, ptr %addr.gep, align 8
+  %addr.gep1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %addr.hop, i32 0, i32 0
+  ret ptr %addr.gep1
+}
+
+define linkonce_odr ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %0) {
+entry:
+  %old_current = alloca ptr, align 8
+  %load.struct = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %current = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %ne = icmp ne ptr %current, null
+  br i1 %ne, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct1 = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %current2 = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct1, 0
+  store ptr %current2, ptr %old_current, align 1
+  %load.struct3 = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %current4 = extractvalue %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
+  %deref = load %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %current4, align 8
+  %next = extractvalue %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %deref, 1
+  %current5 = getelementptr inbounds nuw %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store ptr %next, ptr %current5, align 8
+  %old_current6 = load ptr, ptr %old_current, align 8
+  %addr.gep = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %old_current6, i32 0, i32 0
+  ret ptr %addr.gep
+
+if.else:                                          ; preds = %entry
+  ret ptr null
+
+if.end:                                           ; No predecessors!
+  ret ptr null
+}
+
+define linkonce_odr i64 @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5countEv(ptr %0) {
+entry:
+  %sret.result = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr null, ptr %0)
+  %list_iterator = alloca ptr, align 8
+  store ptr %sret.result, ptr %list_iterator, align 1
+  %i = alloca i64, align 8
+  store i64 0, ptr %i, align 1
+  br label %while.cond
+
+while.cond:                                       ; preds = %while.body, %entry
+  %list_iterator1 = load ptr, ptr %list_iterator, align 8
+  %call = call ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %list_iterator1)
+  %ne = icmp ne ptr %call, null
+  br i1 %ne, label %while.body, label %while.exit
+
+while.body:                                       ; preds = %while.cond
+  %i2 = load i64, ptr %i, align 8
+  %add = add i64 %i2, 1
+  store i64 %add, ptr %i, align 1
+  br label %while.cond
+
+while.exit:                                       ; preds = %while.cond
+  %i3 = load i64, ptr %i, align 8
+  ret i64 %i3
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %0, ptr %1, ptr %2) {
+entry:
+  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %2, align 8
+  %head = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %tuple = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, i32 0, i32 0
+  store ptr %head, ptr %tuple.field, align 1
+  %tuple.val = load %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %tuple, i64 ptrtoint (ptr getelementptr (%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i1 false)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %load.struct = load %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %tail = extractvalue %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 1
+  %eq = icmp eq ptr %tail, null
+  br i1 %eq, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %head = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store ptr %1, ptr %head, align 8
+  br label %if.end
+
+if.else:                                          ; preds = %entry
+  %tail1 = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  %field.deref = load ptr, ptr %tail1, align 8
+  %next = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %field.deref, i32 0, i32 1
+  store ptr %1, ptr %next, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %if.then
+  %if.value = phi ptr [ %1, %if.then ], [ %1, %if.else ]
+  %tail2 = getelementptr inbounds nuw %_Z4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr %1, ptr %tail2, align 8
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE3addE6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr noalias %1) {
+entry:
+  %own_page = call ptr @_Z3getPv(ptr %0)
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %own_page, i64 ptrtoint (ptr getelementptr (%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %1, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %tuple.region)
+  ret void
+}
+
+define linkonce_odr void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE6add_onER4Page6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE(ptr %0, ptr %1, ptr noalias %2) {
+entry:
+  %tuple.region = call ptr @_ZN4Page8allocateEmm(ptr %1, i64 ptrtoint (ptr getelementptr (%_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr null, i32 1) to i64), i64 ptrtoint (ptr getelementptr ({ i1, %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE }, ptr null, i64 0, i32 1) to i64))
+  %field.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %2, align 8
+  %tuple.field = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 0
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %field.load, ptr %tuple.field, align 1
+  %tuple.field1 = getelementptr inbounds nuw %_Z4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %tuple.region, i32 0, i32 1
+  store ptr null, ptr %tuple.field1, align 1
+  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4linkEP4NodeI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %tuple.region)
+  ret void
+}
+
+define linkonce_odr void @_ZN6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEEC1E4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE(ptr %0, ptr %1) {
+entry:
+  %deref.tmp = alloca %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, align 8
+  %i = alloca i64, align 8
+  %list_iterator = alloca ptr, align 8
+  %sret.result = alloca %_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, align 8
+  %call = call ptr @_ZN4Page3getEPv(ptr %0)
+  %call1 = call i64 @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE5countEv(ptr %1)
+  %length = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 0
+  store i64 %call1, ptr %length, align 8
+  %load.struct = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length2 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct, 0
+  %gt = icmp ugt i64 %length2, 0
+  br i1 %gt, label %if.then, label %if.else
+
+if.then:                                          ; preds = %entry
+  %load.struct3 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %length4 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct3, 0
+  %mul = mul i64 %length4, ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64)
+  %call5 = call ptr @_ZN4Page8allocateEmm(ptr %call, i64 %mul, i64 8)
+  %data = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr %call5, ptr %data, align 8
+  call void @_ZN4ListI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE12get_iteratorEPN4scaly6memory4PageE(ptr noalias sret(%_Z12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE) %sret.result, ptr null, ptr %1)
+  store ptr %sret.result, ptr %list_iterator, align 1
+  store i64 0, ptr %i, align 1
+  br label %while.cond
+
+if.else:                                          ; preds = %entry
+  %data12 = getelementptr inbounds nuw %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, i32 0, i32 1
+  store ptr null, ptr %data12, align 8
+  br label %if.end
+
+if.end:                                           ; preds = %if.else, %while.exit
+  ret void
+
+while.cond:                                       ; preds = %while.body, %if.then
+  %list_iterator6 = load ptr, ptr %list_iterator, align 8
+  %call7 = call ptr @_ZN12ListIteratorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE4nextEv(ptr %list_iterator6)
+  %while.tobool = icmp ne ptr %call7, null
+  br i1 %while.tobool, label %while.body, label %while.exit
+
+while.body:                                       ; preds = %while.cond
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %deref.tmp, ptr align 1 %call7, i64 ptrtoint (ptr getelementptr (%_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr null, i32 1) to i64), i1 false)
+  %load.struct8 = load %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE, ptr %0, align 8
+  %data9 = extractvalue %_Z6VectorI6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EEE %load.struct8, 1
+  %i10 = load i64, ptr %i, align 8
+  %ptr.add = getelementptr inbounds %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %data9, i64 %i10
+  %store.load = load %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE, ptr %deref.tmp, align 8
+  store %_Z6VectorI12KeyValuePairI8NameableB6scalycB4v0_28NameableB6scalycB4v0_2EE %store.load, ptr %ptr.add, align 8
   %i11 = load i64, ptr %i, align 8
   %add = add i64 %i11, 1
   store i64 %add, ptr %i, align 1

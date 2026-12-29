@@ -89,23 +89,20 @@ if left = 0
 
     <section xml:id="pitfalls-caret">
       <title><code>^</code> Is No Operator: Exclusive Or Is the Word <code>xor</code></title>
-      <para><indexterm><primary><code>xor</code> (operator)</primary></indexterm><emphasis>Not caught.</emphasis> An operator's name is made of the
+      <para><indexterm><primary><code>xor</code> (operator)</primary></indexterm><emphasis>Caught, with a message about pages.</emphasis> An operator's name is made of the
         characters <code>+ - * / = % &amp; | ~ &lt; &gt;</code>, and the
         caret is not among them: with a name behind it, it is the mark
         that says in which region a value is built
         (<xref linkend="types-lifetime-explicit"/>). Between two names
         the caret and the second name are read as that mark on the
-        first. The compiler as it is today takes the mark there without
-        a word, though nothing is built: nothing is computed, and the
-        program runs:</para>
+        first, and what stands behind the mark must be a page:</para>
       <programlisting>let a 6
 let b 3
-print "a ^ b is `a ^ b`, a xor b is `a xor b`"</programlisting>
-<screen>a ^ b is 6, a xor b is 5</screen>
-      <para><code>a ^ b</code> answered <code>a</code>. That is what the
-        compiler does today and nothing to build on: the line is a
-        mistake whatever it answers. Not every caret gets this far.
-        Before a number, as in <code>a ^ 2</code>, the parser stops with
+print "a ^ b is `a ^ b`"</programlisting>
+<screen>$ scaly run caret.scaly || echo "exit status $?"
+caret.scaly:3:20: error: not a page: b is int -- a page sigil names a ref[Page] or a pointer[Page]; bind the page to a name first (let page ...) and write ^page
+exit status 4</screen>
+      <para>Before a number, as in <code>a ^ 2</code>, the parser stops with
         <computeroutput>expected identifier</computeroutput>, and a name
         the program does not know is refused as an <computeroutput>unknown
         page name</computeroutput>. The exclusive or of two integers is
@@ -380,35 +377,30 @@ exit status 2</screen>
 
     <section xml:id="pitfalls-one-letter">
       <title>No Type Is Named with One Capital Letter</title>
-      <para><indexterm><primary>generics</primary></indexterm>A single capital letter is the name of a type parameter,
-        wherever it stands. A type of your own with such a name is
-        accepted, and then half of what belongs to it is not
-        found:</para>
-      <programlisting>define V(x: int)
+      <para><indexterm><primary>generics</primary></indexterm>A type parameter is a name in the brackets of a generic
+        definition, and by custom it is a single capital letter. A type of
+        your own may have such a name. But where a generic definition has a
+        parameter of the same name, its body means your type:</para>
+      <programlisting>define T(x: int)
+
+define Twin[T](v: T)
 {
-    operator +(this, other: V) returns V
-        V(x + other.x)
+    function sum(this) returns T
+        v + v
 }
 
-let sum V(1) + V(2)
-print "`sum.x`"</programlisting>
-<screen>$ scaly run letter.scaly || echo "exit status $?"
-letter.scaly:7:10: error: V declares no operator '+'
+let twin Twin[int](4)
+print "`twin.sum()`"</programlisting>
+<screen>$ scaly run twin.scaly || echo "exit status $?"
+twin.scaly:6:9: error: T declares no operator '+'
 exit status 4</screen>
-      <para>Worse is what is <emphasis>not caught</emphasis>. The parts of
-        a construction are not compared with the fields: a value of
-        another type passes, and so does a construction with one value too
-        few:</para>
-      <programlisting>define P(x: int, y: int)
-
-let p P("text", 2)
-print "`p.y`"</programlisting>
-<screen>2</screen>
-      <para>With the name <code>Point</code> the compiler refuses that
-        line. In a generic function it is the other way round: its type
-        parameter is one capital letter and nothing longer.
-        <code>function pick[Item](a: Item) returns Item</code> is refused
-        with <computeroutput>unknown type: Item</computeroutput>.</para>
+      <para>What is <emphasis>not caught</emphasis>: a routine that
+        returns a record with such a name builds the texts and containers
+        in it on its own page, which is gone when the caller reads them
+        (<xref linkend="pitfalls-escape"/>). Name the type with a
+        word.</para>
+      <para>A type parameter may be a word too,
+        <code>function pick[Item](a: Item) returns Item</code>.</para>
     </section>
   </section>
 
@@ -506,33 +498,26 @@ exit status 4</screen>
     </section>
 
     <section xml:id="pitfalls-generic-named">
-      <title>A Generic Function in a Namespace Is Called by Its Bare Name</title>
-      <para><indexterm><primary>generics</primary></indexterm><emphasis>Not caught.</emphasis> Called through its namespace
-        (<xref linkend="def-namespaces"/>), a generic function is not made
-        for the type of its argument, and what comes back has no
-        meaning:</para>
+      <title>A Type the Arguments Do Not Say Is Written at the Call</title>
+      <para><indexterm><primary>generics</primary></indexterm>A generic function takes its types from its arguments. A
+        type parameter that stands in no parameter is said by none of
+        them:</para>
       <programlisting>define Tools
 {
-    function count[T](a: Vector[T]) returns int
-        a.length as int
+    function bytes[T](n: int) returns int
+        n * (sizeof T as int)
 }
 
-print "`Tools.count(Vector[int](3))` elements"</programlisting>
-<screen>0 elements</screen>
-      <para>The same happens to a generic method of a record,
-        <code>s.count(v)</code>. Name the function in a <code>use</code>
-        and call it by its bare name, or define it at the top level:</para>
-      <programlisting>use elements.Tools.count
-
-define Tools
-{
-    function count[T](a: Vector[T]) returns int
-        a.length as int
-}
-
-print "`count(Vector[int](3))` elements"</programlisting>
-<screen>$ scaly run elements.scaly
-3 elements</screen>
+print "`Tools.bytes(3)`"</programlisting>
+<screen>$ scaly run bytes.scaly || echo "exit status $?"
+bytes.scaly:7:8: error: the arguments of 'Tools.bytes' do not say its type arguments: declared bytes[T](n: int)
+exit status 4</screen>
+      <para>Write the type arguments behind the name,
+        <code>Tools.bytes[u16](3)</code>, which is 6. That goes for a
+        function in a namespace, a function of a record called through
+        the record's name and a free one. A method called on a value,
+        <code>s.count(v)</code>, takes no written list: its types have to
+        come from the arguments.</para>
     </section>
 
     <section xml:id="pitfalls-generic-mixed">
@@ -549,13 +534,7 @@ print "`count(Vector[int](3))` elements"</programlisting>
 print "`larger(1.0, 2.5)`"</programlisting>
 <screen>2.5</screen>
       <para>Naming the type, <code>larger[f64](1, 2.5)</code>, does not
-        convert the arguments either. And one generic routine of the
-        standard library goes wrong inside another generic routine:
-        <code>allocate_slice[Cell[T]](page, n)</code> there makes a slice
-        of <code>T</code>, not of <code>Cell[T]</code>. Bound to
-        <code>Slice[Cell[T]]</code> it is refused, bound without a type it
-        is not. Use a <code>Vector[Cell[T]](n)</code> in its
-        place.</para>
+        convert the arguments either.</para>
     </section>
 
     <section xml:id="pitfalls-let">
@@ -1238,31 +1217,38 @@ print "`x_in(&amp;got)`"</programlisting>
     </section>
 
     <section xml:id="pitfalls-address-number">
-      <title>A Number Has an Address Only in a <code>var</code></title>
-      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (reference to a value)</primary></indexterm><emphasis>Not caught.</emphasis> A number bound with
-        <code>let</code>, or handed in as a parameter, lies nowhere in
-        memory. <code>&amp;</code> in front of its name hands on the
-        number itself as if it were an address, and the program ends with
-        status 139 or reads something else:</para>
-      <programlisting role="fragment">procedure show(n: ref[int])
-    print "`n`"
-
-let five 5
-show(&amp;five)</programlisting>
-      <para>Copy the number into a <code>var</code> and take the address of
-        that. To read a record through a reference no such step is
-        needed: <code>&amp;p</code> is a reference to a copy where
-        <code>p</code> is a <code>let</code>. What a procedure writes
-        through it, though, never reaches <code>p</code>, and two such
-        references to one <code>p</code> are not the same. A record that
-        is to be changed is bound with <code>var</code>.</para>
+      <title>The Address of a Number That Is No <code>var</code> Is That of a Copy</title>
+      <para><indexterm><primary sortas="&amp;"><code>&amp;</code> (reference to a value)</primary></indexterm>A number bound with <code>let</code>, one handed in as a
+        parameter, a constant and the result of a call lie nowhere in
+        memory. <code>&amp;</code> in front of one answers a reference to
+        a copy, which is good for reading:</para>
       <programlisting>procedure show(n: ref[int])
     print "`n`"
 
 let five 5
-var copy five
-show(&amp;copy)</programlisting>
+show(&amp;five)</programlisting>
 <screen>5</screen>
+      <para>What is written there would be lost, so a routine that
+        declares the parameter <code>mutable</code> is not given such a
+        copy: <code>bump(&amp;five)</code> is refused with <code>bump
+        writes through this argument, and five has no place of its
+        own</code>. Copy the number into a <code>var</code> and take the
+        address of that:</para>
+      <programlisting>procedure bump(mutable n: ref[int])
+    n := n + 1
+
+let five 5
+var copy five
+bump(&amp;copy)
+print "`copy`"</programlisting>
+<screen>6</screen>
+      <para>With a record the second half is <emphasis>not
+        caught</emphasis>: <code>&amp;p</code> is a reference to a copy
+        too where <code>p</code> is a <code>let</code>, and what a
+        procedure writes through it never reaches <code>p</code>, without
+        a message. Two such references to one <code>p</code> are not the
+        same, either. A record that is to be changed is bound with
+        <code>var</code>.</para>
     </section>
 
     <section xml:id="pitfalls-other-type">
